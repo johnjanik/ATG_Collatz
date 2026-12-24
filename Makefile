@@ -6,14 +6,16 @@ PDF := output/pdf/atg-collatz.pdf
 FOLLOWUP := output/pdf/shift-overlap.pdf
 CANCELLATION := output/pdf/cancellation.pdf
 LIFT := output/pdf/lifted-cancellation.pdf
+ENDPOINTS := output/pdf/endpoint-collisions.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift note followup cancellation lift all
+.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
 	$(PYTHON) src/check_overlap.py
 	$(PYTHON) src/check_cancellation.py
 	$(PYTHON) src/check_lift.py
+	$(PYTHON) src/check_endpoints.py
 
 $(BUILD):
 	mkdir -p $@
@@ -49,7 +51,19 @@ reproduce-lift: $(BUILD)/lifted_ranks
 	cmp data/lifted_profile.csv $(BUILD)/lifted_profile.csv
 	$(PYTHON) src/check_lift.py --binaries
 
+reproduce-endpoints: $(BUILD)/endpoint_arcs $(BUILD)/endpoint_collisions
+	$(PYTHON) src/endpoint_arcs.py --arcs $(BUILD)/endpoint_arcs.csv > $(BUILD)/prefix_bounds.csv
+	cmp data/prefix_bounds.csv $(BUILD)/prefix_bounds.csv
+	cmp data/endpoint_arcs.csv $(BUILD)/endpoint_arcs.csv
+	echo m,k,h,starts,X,occupancy,classes > $(BUILD)/endpoint_collisions.csv
+	$(BUILD)/endpoint_collisions 19 12 18 >> $(BUILD)/endpoint_collisions.csv
+	$(BUILD)/endpoint_collisions 30 19 28 >> $(BUILD)/endpoint_collisions.csv
+	$(BUILD)/endpoint_collisions 38 24 36 >> $(BUILD)/endpoint_collisions.csv
+	cmp data/endpoint_collisions.csv $(BUILD)/endpoint_collisions.csv
+	$(PYTHON) src/check_endpoints.py --binaries
+
 reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift $(BUILD)/address_moments $(BUILD)/count_windows
+	$(MAKE) reproduce-endpoints
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -58,7 +72,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift
+note: $(PDF) followup cancellation lift endpoints
+
+endpoints: $(ENDPOINTS)
+
+$(BUILD)/endpoint-plot.pdf: src/plot_endpoints.py data/prefix_bounds.csv | $(BUILD)
+	$(PYTHON) src/plot_endpoints.py
+
+$(ENDPOINTS): note/endpoint-collisions.tex $(BUILD)/endpoint-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/endpoint-collisions.pdf $@
 
 lift: $(LIFT)
 

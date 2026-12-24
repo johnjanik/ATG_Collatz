@@ -1,0 +1,499 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Endpoint collisions and repeated Collatz residuals},pdfsubject={An arc bound through length 419 and a ninth-moment criterion}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Endpoint collisions}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Shift families and exact upper addresses}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Htwo}{H_2}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\ee}{\mathrm e}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Endpoint collisions and repeated residuals\par}
+{\sffamily\large\color{sea}Bounding the shift families in Theorem 4 of [1]\par}
+\smallskip
+\callout{\textbf{Result.} The strict price bound $\PP<45m$ and the family bound $2^{32L}|S|<2^{30m}$ hold for every admissible pair through $m=419$. The uniform asymptotic result remains open. A sufficient condition counts ordered nine-tuples of first-block endpoints agreeing in their low bits. The remaining estimate involves no shift optimization or second-block signs.}
+
+\section{The question and the arithmetic data}
+All logarithms are binary. Set
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p)=0.949955527\ldots,
+ \quad p\le k/m\le0.636,\quad Q=2^m,\quad D=3^k ,
+\]
+where $H_2$ is binary entropy. The shortcut map is $T(a)=a/2$ on even inputs and $(3a+1)/2$ on odd inputs. The first $j$ parity bits determine and are determined by the input mod $2^j$. Adding $2^j$ preserves them and toggles the next parity.
+
+A first word has length $m$, weight $k$ and at least $pi$ ones in every prefix of length $i$. Write $a$ for the number of such words and $X$ for their distinct endpoints $T^m(x_0)\bmod Q$ from inputs $0\le x_0<Q$. A second word with $v_i$ ones through time $i$ requires $k+v_i\ge p(m+i)$ at every step. Let $Y$ be its allowed input residues and $Y_h$ their projection modulo $2^h$. Write $b_h=|Y_h|$, $b=b_m$. Every admissible prefix extends by ones. In particular $b_0=1$.
+
+For $s\in G=\Z/Q\Z$, put $R_s=X\cap(Y-s)$, $C_s=R_s+s$, $r_s=|R_s|$. The tensor joins 48 independent rows with the same shift,
+\[
+ \mathcal T=\sum_{s\in G}\ \sum_{\mathbf x\in R_s^{48}}
+ e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s .
+\]
+Here $s$ is added to each coordinate. Write $\PP$ for its ATG price at the vertices of a unit equilateral triangle, with the conventions of [3, Section 3].
+
+Theorem 4 of [1] asks for $2^{32L}|S|\le 2^{30m+o(m)}$ for certain sets of shifts. They have positive residual at least $2^L$ at a common level, and for every $U\subseteq S$,
+\begin{equation}
+ \min\left(\left|\bigcup_{s\in U}R_s\right|,
+           \left|\bigcup_{s\in U}C_s\right|\right)
+       \ge 2^L |U|^{1/96}.
+ \label{eq:spread}
+\end{equation}
+In particular $r_s\ge 2^L$ on $S$. The finite proof uses only (1). Sections 4--7 address the accumulation of residuals along a single shift.
+
+\newpage
+\section{A family bound at any chosen depth}
+For $0\le h\le m$ set
+\[
+ n_h(c)=\#\{x\in X:x\equiv c\bmod 2^h\},\qquad
+ N_h(z)=\sum_{c:c+z\in Y_h}n_h(c).
+\]
+Both arguments range over $\Z/2^h\Z$. The row union of all shifts congruent to $z$ has size precisely $N_h(z)$. Each eligible second prefix can be completed, and the completing residue $y$ gives a shift $y-x$ in that class. Thus
+\[
+ \sum_z N_h(z)=|X| b_h,\qquad \sum_s r_s=|X|b.
+\]
+
+\topic{Theorem 1 \quad A bound on $|S|$ and on the actual price}
+Suppose $N_h(z)\le U$ for all $z$. Then any $S$ satisfying (1) obeys
+\begin{equation}
+ |S|\le\min\{2^{-L}ab,\;2^{-96L}a b_h U^{95}\}.
+ \label{eq:direct}
+\end{equation}
+Moreover, with $W=U^{31}a\,b_h^{31/95}b^{64/95}$,
+\begin{equation}
+ 2^{32L}|S|\le W,\qquad \Lambda\le W,\qquad \PP\le\tfrac32\log W .
+ \label{eq:W}
+\end{equation}
+Here $\Lambda=\max\sum_s g_s^{32}$ over nonnegative $g_s$ subject to $\sum_{s\in U'}g_s^{96}$ at most the 96th power of the smaller union for every $U'\subseteq G$. As in [1], $E_m-\ov=\log\Lambda-30m$.
+
+\textbf{Proof.} Apply (1) to the members of $S$ in each residue class, then sum to get $2^{96L}|S|\le\sum_z N_h(z)^{96}\le U^{95}a b_h$. The first bound in (2) uses singleton sets. Interpolate the two bounds with weights $64/95,31/95$. For $\Lambda$, use $g_s\le r_s$ and H\"older on $\sum_s(g_s^{96})^{31/95}g_s^{64/95}$.
+
+For $\PP$, group shifts by $z$ in [2, Theorem 9] at parameter one. Write $B_z=\sum_{s\equiv z}r_s$. The price for each nonempty class of active shifts is at most
+$48\log N_h(z)+(96/95)\log(B_z/N_h(z))$, using the row union. In units of $2^{2\PP/3}$ the class estimates sum to at most
+\[
+ \sum_z (N_h(z)^{96})^{31/95} B_z^{64/95}
+ \le \left(\sum_z N_h(z)^{96}\right)^{31/95}(|X|b)^{64/95}\le W.
+\]
+This gives the price bound directly, with no asymptotic error from a covering argument. \hfill$\square$
+
+\newpage
+\section{The exact endpoint as a circular address}
+Write the zero-based one positions of a first word $w$ as $i_1<\dots<i_k$ and let $t=T^m(x_0)$ be its integer endpoint. Composition of the branches gives
+\begin{equation}
+ Qt=D x_0+C_w,\qquad C_w=\sum_{r=1}^k3^{k-r}2^{i_r}.
+ \label{eq:endpoint}
+\end{equation}
+Set $M=2^{m+h}$ for a chosen depth $h$. Define the \emph{integer} $V(w)$ in $[0,M)$ by
+\begin{equation}
+ V(w)=\left[-\sum_{r=1}^k 2^{i_r}3^{-r}\right]_M,\quad
+ u(w)=\floor{V(w)/Q},\quad
+ t\equiv-D u(w)\pmod{2^h}.
+ \label{eq:phase}
+\end{equation}
+Brackets mean the least residue and inverses in (5) are modulo $M$. To prove the last congruence, $D V(w)+C_w\equiv0\bmod M$ implies $V(w)=x_0+Qu(w)$. Substitute (4) and divide by $Q$. In particular the same high address selects the entire string of low endpoint bits. No real-valued approximation of $C_w/D$ is needed.
+
+\topic{Lemma 2 \quad A prefix controls every suffix}
+Cut the word at any $n\le m$. For prefix weight $v$, let $a_v^{(n)}$ count viable prefixes, and $t_v^{(n)}$ count the admissible extensions of one such prefix to weight $k$. The extension count depends only on $n,v$. Put one point on the circle of circumference $M$ for each prefix sum in (5), retaining multiplicity. Let $P_v$ bound the count for weight $v$ in every half-open arc of length $Q$. Then
+\begin{equation}
+ \max_z N_h(z)\le U=\sum_v t_v^{(n)}
+                       \min\{a_v^{(n)},\,b_hP_v\}.
+ \label{eq:arc}
+\end{equation}
+
+\textbf{Proof.} Fix the suffix and the prefix weight. The suffix adds the same quantity to every prefix point, since the indices of its ones start at $v+1$. For a prescribed low shift $z$, the endpoint belongs to $Y_h-z$ in exactly $b_h$ allowed upper addresses by (5), since $D$ is odd. Their preimages are $b_h$ arcs of length $Q$, translated by the suffix contribution. Count prefixes and sum over the suffixes. Merging equal endpoints can only decrease the count. \hfill$\square$
+
+\topic{A carry that changes the endpoint bits}
+Take $m=19$, $k=12$, $h=5$ and $x_0=239$. The ones occur at positions $0,1,2,3,5,6,7,8,9,13,15,17$. Formula (5) gives $V=6{,}291{,}695=239+12Q$, so that $u=12$ and $-3^{12}u\equiv20\bmod32$. Direct iteration gives $t=244$, with the same low five bits. Taking the upper address of each summand separately and adding modulo 32 would give $u=6$. Summing first keeps the carry from the discarded parts.
+
+\newpage
+\section{Many gains along the same shift}
+We use the notation of [1, Eqs.~(8)--(13)]. Keep the original sets for $r_s,n_h,b_h$. Let $r_s^\circ\le r_s$ count matches after the exceptional winding excursions are removed. For $0\le t\le m$, let $F_t(s)$ be the mean of $r^\circ$ over shifts sharing the low $t$ bits of $s$. Write
+\[
+ F_{j+1}-F_j=Z_j+P_j,\qquad
+ A_s=m+r_s-r_s^\circ+F_0+\sum_{j<m}|P_j(s)|.
+\]
+Here $P_j$ denotes the projected increment from [1], distinct from the arc bound on page 3. The residual $Z_j$ is evaluated at the actual next bit. For (7) we use only $A_s>0$, $\sum|P_j(s)|\le A_s$ and $F_0\le A_s$. Define the cumulative gain
+\[
+ G_t(s)=\sum_{j<t}\log\left(1+\frac{Z_j(s)}{F_j(s)+2A_s}\right).
+\]
+This includes negative increments. Counting positive increments alone can overstate the growth that survives to the next level.
+
+\topic{Proposition 3 \quad A first crossing pays for every later test}
+For each $s$ and \emph{simultaneously for all} $t$,
+\begin{equation}
+ 2^{G_t(s)}\le \ee\,\frac{F_t(s)+2A_s}{F_0+2A_s}.
+ \label{eq:gain}
+\end{equation}
+Here $\ee=\exp(1)$. If $2^{G_t(s)}\ge2\ee$, then $F_t(s)\ge A_s 2^{G_t(s)}/\ee$.
+
+\textbf{Proof.} Substitute the difference identity into the product. The ratio to the telescoping product is
+\[
+ \prod_{j<t}\left(1-\frac{P_j(s)}{F_{j+1}(s)+2A_s}\right).
+\]
+Each fraction has magnitude at most $1/2$. Hence each factor is positive and the absolute value of its natural logarithm is at most $|P_j(s)|/A_s$. Summing proves (7). The second assertion follows by rearranging. \hfill$\square$
+
+Let $H_t(s)$ be the corresponding conditional mean of the full ranks $r$. Then $F_t\le H_t$. Define $\calB(T)=\{s:\max_{0\le t\le m}H_t(s)\ge T\}$. It contains every shift of rank at least $T$, and every shift that achieves $2^{G_t}\ge2\ee$ and $A_s2^{G_t}\ge\ee T$ at the same time $t$. We will bound this entire set, including gains that disappear again before the final level.
+
+\newpage
+\section{Which endpoints can sustain a crossing?}
+For an endpoint $x$ write $n_h(x)$ for the size of its class modulo $2^h$. Put
+\[
+ J(x)=\min_{0\le h\le m} b_h n_h(x),\qquad
+ X(T)=\left\{x\in X:J(x)\ge\frac{T}{2(m+1)}\right\}.
+\]
+The minimum is taken separately for each endpoint. A row is retained only if it belongs to sufficiently large classes at \emph{every} resolution. The sizes $n_h$ can be calculated using (4) or (5) and do not depend on the signs of the continuation.
+
+\topic{Theorem 4 \quad A simultaneous bound for the shifts}
+For $T>0$,
+\begin{equation}
+ |\calB(T)|\le\frac{2b}{T}|X(T)|,\qquad
+ |X(T)|<T/2\ \Longrightarrow\ \calB(T)=\varnothing .
+ \label{eq:stop}
+\end{equation}
+In particular for $S$ in (1) with $T=2^L$ this supplies an additional bound on $|S|$. It applies even without the row and column expansion condition if only the singleton ranks are known.
+
+\textbf{Proof.} Assign each discarded row to a minimizing depth $h$. For any fixed shift, all matches from rows discarded at that depth use at most $b_h$ classes. Each such class has fewer than $T/(2(m+1)b_h)$ rows. Thus the discarded rows account for at most $T/2$ matches at \emph{every} shift and hence at every conditional mean.
+
+For each shift that crosses $T$, take its first crossing prefix. Distinct first crossing cylinders are disjoint, and they cover $\calB(T)$. On each the mean number of matches from $X(T)$ is at least $T/2$. Sum over those cylinders. Every surviving row occurs at exactly $b$ shifts in the entire group. This gives (8), as well as the impossibility when fewer than $T/2$ rows survive. \hfill$\square$
+
+\topic{A second way to use first crossings}
+For $q\ge1$, Jensen on each such cylinder gives
+\begin{equation}
+ T^q|\calB(T)|\le\sum_s r_s^q .
+ \label{eq:maximal}
+\end{equation}
+In particular there is no factor $m$ for the choice of crossing time. Equation (7) permits this stopping argument even though $A_s$ itself depends on the full shift. The first crossing is taken for $H_t$, whose value is fixed by the revealed prefix.
+
+\newpage
+\section{Repeated jumps at a fixed threshold}
+The first-crossing test counts shifts with a large conditional mean. We can also count shifts that repeatedly gain and then lose ground \emph{without} reaching such a mean. Use the estimate from [1, Eq.~(9)]
+\[
+ \mathcal A=\sum_s A_s^{32}\le 2^{29.999808m+O(\log m)}.
+\]
+
+\topic{Proposition 4a \quad An exponential bound for repetitions}
+For $T>0$ let $M_T(s)=\#\{j:Z_j(s)\ge T\}$. For any $R\ge T$ and $1\le n\le m$,
+\begin{align}
+ \#\{s:M_T(s)\ge n\}
+ &\le (4/T)^{32}\mathcal A + |\calB(R)| \nonumber\\
+ &\quad+\frac{8|X|b}{3T}
+       \exp\left(-\frac{(n-1/2)T^2}{R^2}\right).
+ \tag{9a}\label{eq:jump}
+\end{align}
+This applies to shifts even if their final rank falls below $T$. Use (8) for the middle term. In particular, at $R=2T$ the last term saves the factor $\exp(-(n-1/2)/4)$ over its prefactor.
+
+\textbf{Proof.} Remove the shifts with $A_s>T/4$ and those in $\calB(R)$. Write $d_j=F_{j+1}-F_j$, $V_t=\sum_{j<t}d_j^2$. On every remaining path with $n$ specified gains, all those $d_j$ are at least $3T/4$ and their sum is at least $(n-1/4)T$. By Cauchy--Schwarz, just after the last of them,
+\[
+ F_t\ge3T/4,\qquad V_t\ge(n-1/4)^2 T^2/n\ge(n-1/2)T^2.
+\]
+
+On the \emph{whole} uniform shift space stop at the first $F_t\ge R$ or the first time both displayed thresholds hold, and at $m$ otherwise. If $F_0\ge R$ there is nothing to show. For $f(u)=u(2R-u)$, the stopped process
+\[
+ f(F_t)\exp(V_t/R^2)
+\]
+is a nonnegative supermartingale. Indeed before stopping the two children are $u\pm d$ in $[0,2R]$, so the average of $f$ at the children is $f(u)-d^2\le f(u)\exp(-d^2/R^2)$ as $f(u)\le R^2$. The square of the jump is the same on both children.
+
+The paths of interest stop below $R$, with $f(F_t)\ge3TR/4$. The initial expectation is at most $2R F_0\le 2R|X|b/Q$. Comparing the two proves (9a). No stopping decision uses $A_s$ or the unrevealed signs. \hfill$\square$
+
+\newpage
+\section{Repeated gains at changing thresholds}
+Equation (13) of [1] concerns growth relative to the current mean. Define the squared positive relative gains by
+\[
+ D_+(s)=\sum_{j<m}\left(\frac{\max(Z_j(s),0)}{F_j(s)+2A_s}\right)^2.
+\]
+In particular $n$ gains of relative size at least $\tau$ force $D_+\ge n\tau^2$.
+
+\topic{Proposition 4b \quad A bound independent of the order of the gains}
+Let $S$ satisfy (1), put $T=2^L$, and let $S_v=\{s\in S:D_+(s)\ge v\}$. For $v\ge0$,
+\begin{equation}
+ |S_v|\le (2/T)^{32}\mathcal A+
+ Q\sqrt{2F_0/T}\exp\left(-\tfrac18(\sqrt v-1/2)_+^2\right).
+ \tag{9b}\label{eq:rel}
+\end{equation}
+Here $x_+=\max(x,0)$. In particular, for $L\le0.907m$,
+\[
+ 2^{32L}|S_{m/8}|\le2^{29.999808m+o(m)}.
+\]
+
+\textbf{Proof.} Discard $A_s>T/2$ at the stated cost. On the remaining shifts in $S$, $F_m=r_s^\circ\ge T/2$ since $r_s\ge T$ and $r_s-r_s^\circ\le A_s$. Write $\gamma_j=(F_{j+1}-F_j)/F_j$, taking zero at $F_j=0$. Since $\sum |P_j|/(F_j+2A_s)\le1/2$, the triangle inequality in Euclidean norm gives
+\[
+ \sqrt{D_+(s)}\le\left(\sum_{j<m}\gamma_j^2\right)^{1/2}+1/2.
+\]
+On the uniform shift space $\sqrt{F_t}\exp(\sum_{j<t}\gamma_j^2/8)$ is a nonnegative supermartingale. At a positive parent the relative increments are opposite with magnitude $u\le1$, and
+\[
+ \left(\frac{\sqrt{1+u}+\sqrt{1-u}}2\right)^2
+   =\frac{1+\sqrt{1-u^2}}2\le1-u^2/4\le\exp(-u^2/4).
+\]
+At a zero parent both children vanish. Compare the expectation at time $m$ to $\sqrt{F_0}$ to obtain (9b). By the entropy bounds on page 9, $Q F_0\le ab\le2^{2dm}$. After multiplying by $T^{32}$ the second term at $v=m/8$ has exponent per $m$ at most
+$1+31.5(0.907)+(2d-1)/2-1/(64\ln 2)+o(1)<29.998+o(1)$. \hfill$\square$
+
+The linear number of positive gains forced by [1] need not give $D_+\ge m/8$. Many smaller gains, or gains spread across widely different absolute sizes, can escape these estimates. The next test takes their endpoint classes into account.
+
+\newpage
+\section{A ninth moment of one block}
+For $1\le q\le32$ and any $h$, define
+\[
+ T_q(h)=\sum_{c\bmod 2^h}n_h(c)^q,\qquad B_q(h)=b_h^{q-1}T_q(h).
+\]
+For integer $q$ the sum counts ordered $q$-tuples of endpoints with equal low $h$ bits, allowing repetitions. For example, at $q=9$ the equalities for chosen representative words $w_1,\ldots,w_9$ are exactly
+\begin{equation}
+ D(x_{0,i}-x_{0,1})+C_{w_i}-C_{w_1}
+       \equiv0\pmod{2^{m+h}}\qquad(2\le i\le9).
+ \label{eq:nine}
+\end{equation}
+The quotient carry in (4) is retained all the way to $m+h$ bits. One must count a single representative per distinct endpoint, or use the larger unmerged count as an upper bound.
+
+\topic{Theorem 5 \quad Collision and shift moments}
+At every $h$,
+\begin{equation}
+ \max_s r_s^q\le B_q(h),\quad T^q|\calB(T)|\le b B_q(h),\quad
+ \boxed{\ \sum_s r_s^{32}\le b B_q(h)^{32/q}.\ }
+ \label{eq:mom}
+\end{equation}
+The same statements hold with $B_q(h)$ replaced by
+$(m+1)^{q-1}\sum_{x\in X} J(x)^{q-1}$.
+
+\textbf{Proof.} Given a shift, its matching rows occupy at most $b_h$ classes. Thus $\sum_{x\in R_s}1/n_h(x)\le b_h$. By H\"older,
+\[
+ r_s^q\le
+ \left(\sum_{x\in R_s}1/n_h(x)\right)^{q-1}\!
+ \sum_{x\in R_s} n_h(x)^{q-1}
+ \le \sum_{x\in R_s}\big(b_h n_h(x)\big)^{q-1}.
+\]
+The case $q=1$ is immediate. Extending to all rows gives the maximum bound. Summing over shifts instead counts each row $b$ times. Apply (9), and bound the 32nd moment by $\max r_s^{32-q}\sum_s r_s^q$, with the evident interpretation for $q=32$. For the varying-depth version assign each $x$ to a minimizing $h$. The preceding class bound gives $\sum_{x\in R_s}1/J(x)\le m+1$. Repeat the argument. \hfill$\square$
+
+For $q=9$, any shift in $S$ forces $2^{9L}\le B_9(h)$, while $|S|\le b B_9(h)2^{-9L}$. The two inequalities together control the full $32$nd power. The factor $b$ here can be substantially smaller than the total number $Q$ of shifts.
+
+\newpage
+\section{How small must the collision count be?}
+Write $\sigma=k/m$, $a_* = H_2(\sigma)$ and $h_*=\floor{a_*m}$. The depth is determined exactly by $2^{h_*}\le m^m/(k^k(m-k)^{m-k})<2^{h_*+1}$. It is near the logarithm of the number of first words, up to the polynomial loss from survival and the fixed weight.
+
+\topic{Corollary 6 \quad A sufficient arithmetic estimate}
+Suppose uniformly for the admissible weights that
+\begin{equation}
+ \boxed{\quad T_9(h_*)\le 2^{(a_*+0.001)m+o(m)}.\quad}
+ \label{eq:open}
+\end{equation}
+Then $\log\sum_s r_s^{32}\le29.99984m+o(m)$. Hence $E_m-\ov\le o(m)$ and $\PP\le45m+o(m)$. Equation (12) is an open hypothesis.
+
+\textbf{Proof.} Put $\delta=\sigma-p$ and $\lambda=\log(p/(1-p))$. The tangent line to $H_2$ at $p$ gives $a_*\le d-\lambda\delta$. For a length-$u$ continuation the final threshold is $pu-\delta m$. Summing the binomial weights with ratio $2^\lambda>1$ gives
+\[
+ \log b_u\le d u+\lambda\delta m,\qquad
+ \frac{\log b_{h_*}}m\le d^2+(1-d)\lambda\delta .
+\]
+This remains true when the threshold is nonpositive. Substitute in (11). The exponent per $m$, up to $o(1)$, is bounded by
+\[
+ d+\frac{32}9(d+8d^2+0.001)
+ +\left[1+\frac{32}9(-1+8(1-d))\right]\lambda\delta.
+\]
+The coefficient in brackets is negative. The constant term is below $29.99984$ using $0.94<d<0.94995554$. Finally $\Lambda\le\sum_s r_s^{32}$ and the slice sum costs at most $\tfrac32\log\sum_s r_s^{32}$ by [2]. \hfill$\square$
+
+\topic{Why nine?}
+At the minimum weight the corresponding entropy calculation with no exponential loss in $T_q$ gives $d+32[d+(q-1)d^2]/q$. At $q=8$ it is about $30.0174$, and at $q=9$ about $29.9963$. Nine is the smallest integer that works in this calculation. A proof of (12) would be stronger than the requested grouping bound. Its failure alone would say little about the actual ATG price.
+
+The trivial bound $T_9(h_*)\le |X|2^{8(m-h_*)}$ from distinctness is far too large. Controlling coincidences of the specific integers in (10) remains a genuine arithmetic requirement.
+
+\newpage
+\section{A necessary concentration for failure}
+There is a way to work with the tail of the endpoint counts instead of proving (12). It permits large individual classes if the same rows disperse at some other resolution.
+
+\topic{Proposition 7 \quad A sufficient bound on the exceptional rows}
+Let $X_{\rm dense}=\{x:J(x)>2^{0.90642m}\}$. The uniform bound follows if
+\begin{equation}
+ |X_{\rm dense}|\le2^{0.9076m+o(m)}
+ \quad\text{uniformly in }k.
+ \label{eq:dense}
+\end{equation}
+In particular, a failure of the grouping bound requires a subsequence with more than $2^{(0.9076+\epsilon)m}$ such endpoints for some fixed $\epsilon>0$.
+
+\textbf{Proof.} Split the rank into its counts on the two row sets. On the complement of $X_{\rm dense}$, assign each row a minimizing depth as on page 5. For each shift the count is at most $(m+1)2^{0.90642m}$. Its sum over shifts is at most $ab\le2^{2dm}$ by the entropy bounds on page 9. Therefore the 32nd moment on this part has exponent at most
+\[
+ 31(0.90642)+2d+o(1)<29.999+o(1).
+\]
+On the dense part the maximum is at most $|X_{\rm dense}|$ and the sum at most $b|X_{\rm dense}|$. We have $b\le2^{0.9538m}$ from the final binomial threshold $2p-0.636>0.6258595$. Under (13) this part has moment exponent at most
+\[
+ 32(0.9076)+0.9538+o(1)=29.997+o(1).
+\]
+Combine using $(u+v)^{32}\le2^{31}(u^{32}+v^{32})$. \hfill$\square$
+
+\topic{A concrete consequence for the exact endpoint formula}
+Since $\lambda<0.774$ and $\delta<0.005071$, page 9 gives $\log b_{h_*}<0.902612m$. Every member of $X_{\rm dense}$ must therefore satisfy
+\[
+ n_{h_*}(x)> 2^{0.003808m}.
+\]
+It must also satisfy $n_h(x)>2^{0.90642m}/b_h$ at all other depths. Thus any failure needs exponentially many endpoints with exponentially many companions in the same classes of (5). Companions may change with $h$, but the central endpoint stays fixed.
+
+This gives a second possible route when very large individual terms in the ninth moment are difficult to exclude. Neither (12) nor (13) has been established asymptotically.
+
+\newpage
+\section{Rigorous counting of the circular arcs}
+For the new finite range we use Theorem 1 and Lemma 2 with $n=50$. This avoids listing the roughly $2^{335}$ viable starts already present at $(365,232)$. The following construction uses a grid only for upper bounds. The interval containing every rounding error is propagated with exact integers.
+
+\topic{The transition for one bit}
+Use $g=2^l$ grid positions on the circle of circumference $M=2^{m+h}$. For the prefix through position $i-1$, weight $v$, write $V$ for its unreduced sum of the least residues in (5). Maintain a histogram of grid indices $z\bmod g$ and a common error interval
+\[
+ gV=Mz+E,\qquad E\in[E_-,E_+].
+\]
+The identity uses an integer lift of $z$ before reduction. Start with the single index zero and zero error. Drop all nodes with $3^v<2^i$.
+
+An even step adds nothing. An odd step into weight $v$ at zero-based position $i-1$ adds $A=[-2^{i-1}3^{-v}]_M$. Rotate the odd parent's histogram by an integer $s$ modulo $g$, and translate its error interval by $gA-Ms$. Add the parent histograms and take the smallest interval containing their error intervals. If $c_0,c_1$ are the centers of the even and odd parent intervals, choose $s$ nearest to $(gA+c_1-c_0)/M$, with ties rounded up and $c_0=0$ if the even parent is absent. Any integer choice gives the invariant. Centering keeps the interval short.
+
+\topic{A certified circular window}
+At final prefix weight $v$ take
+\begin{equation}
+ w_v=\min\left(g,\ceil{\frac{gQ+E_+-E_-}{M}}\right).
+ \label{eq:width}
+\end{equation}
+Every arc of length $Q$ can receive words from at most $w_v$ consecutive grid positions mod $g$. Indeed the possible integer indices lie in a half-open interval of length $(gQ+E_+-E_-)/M$ modulo $g$. Thus the maximum circular sum over $w_v$ consecutive grid positions gives a rigorous $P_v$ for (6).
+
+The suffix counts are obtained by working backwards from the desired final weight $k$, retaining only viable prefixes. There is no enumeration of the $2^m$ shifts. Grid sizes and depths are selected by a search heuristic. The acceptance test is the integer comparison
+\begin{equation}
+ \boxed{\quad U^{2945} a^{95} b_h^{31} b^{64}<2^{2850m}.\quad}
+ \label{eq:cert}
+\end{equation}
+This is $W^{95}<2^{2850m}$ from (3), so it certifies the desired strict inequalities.
+
+\newpage
+\section{The new finite range}
+\topic{Theorem 8 \quad All 444 admissible pairs through length 419}
+For every $1\le m\le419$ and $p\le k/m\le0.636$ we have
+\[
+ \PP<45m,\qquad \Lambda<2^{30m},\qquad
+ |S|<2^{30m-32L}\ \text{for every } S\text{ as in (1)}.
+\]
+\textbf{Computer-assisted proof.} For the 335 earlier pairs through $364$ use the three tests of [2]. They bound $\Lambda$ as well as price by [3, Theorem 4] or by the singleton, whole-family and parameter-one estimates. For the 109 pairs at $365\le m\le419$, 26 pass (15) at $h=0$ and 83 use (6) with $1\le h\le19$. The saved tables contain 1,577 final prefix-weight histograms summarized by their widths and peaks. The calculation and its checks are specified on pages 11 and 15. \hfill$\square$
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{build/endpoint-plot.pdf}
+\end{center}
+The curves show the largest estimate over the admissible $k$ at each $m$. The comparison is between the parameter-one bound at $h=0$ and (3) using the certified depth. They are upper bounds and do not measure the actual price. The smallest certified margin below $45m$ in the new range is greater than $0.577$ bits, at $(418,265)$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & $k$ & $h$ & $b_h$ & $U/a$ & Margin in bits\\
+\midrule
+365&232&6&41&0.83469&7.630\\
+401&255&16&22,318&0.39297&8.611\\
+409&260&16&22,318&0.36913&2.590\\
+412&262&18&82,985&0.34510&2.680\\
+417&265&19&134,855&0.30195&4.080\\
+419&266&17&31,972&0.28545&5.699\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{How far can the prefix method go?}
+The finite proof benefits from the polynomial losses in both word counts. They disappear on the exponential scale. A limitation of (6) can be proved even if its arc counts are exact.
+
+\topic{Proposition 9 \quad Necessary lengths for the estimate (3) with (6)}
+Take $k=\ceil{pm}$ and let $\rho=h/m$, $\eta=n/m$. Put
+\[
+ c=32d+\tfrac{64}{95}d-30,\qquad
+ \rho_0=\frac{c}{31(1-d)-31d/95}=0.83659789\ldots .
+\]
+If $\log W\le30m+o(m)$ along such a sequence with $U$ given by (6), then
+\begin{equation}
+ \rho\ge\rho_0-o(1),\qquad
+ \eta\ge\rho_0/d-o(1)=0.88067058\ldots-o(1).
+ \label{eq:scale}
+\end{equation}
+
+\textbf{Proof.} At this weight $\log a=dm+O(\log m)$ and $\log b_h=dh+O(\log m)$ uniformly in $h$. For the lower bounds, at any positive length $i$ take words of weight $\ceil{pi}$. Rotating just after a minimum of the partial sums of bit minus $p$ gives a viable word since the total is nonnegative. At most $i$ words rotate to a given word. The binomial count is $2^{di+O(\log(i+1))}$. Apply this at $m$ and $h$, noting that the continuation starts with nonnegative slack. The upper bounds follow from page 9.
+
+For each nonempty weight class, partitioning the circle gives $P_v\ge a_v^{(n)}2^{-h}$, and integrality of the actual peak gives $P_v\ge1$. Since $a_v^{(n)}\le2^{dn}$ by the binomial tail, (6) satisfies
+\[
+ U\ge a\max\left\{\frac{b_h}{2^h},\,\min(1,b_h2^{-dn})\right\}.
+\]
+Inserting the first term into (3) requires $c+31d\rho/95-31(1-d)\rho\le o(1)$, which gives the first inequality in (16). Since $c>0$, the second term requires
+\[
+ \eta\ge\rho+\frac{c+31d\rho/95}{31d}-o(1)\ge\rho_0/d-o(1).
+\]
+This proves the claim. \hfill$\square$
+
+\callout{A fixed cut at 50 steps cannot prove the limiting result by (6) and (3). The limitation concerns these two estimates together. It places no lower bound on the price itself, or on methods using different cuts for different endpoints.}
+
+\newpage
+\section{Measuring the ninth moment}
+To test (12) directly, we used three admissible weights with $k=\ceil{pm}$ and the exact entropy depth $h_*$. The counts below are for genuine first blocks. They require neither a permutation model for the endpoints nor a sample of shifts.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$&$k$&$h_*$&Starts $a$&Distinct $|X|$&$T_9(h_*)$\\
+\midrule
+19&12&18&2,652&2,652&12,342\\
+30&19&28&1,900,470&1,900,411&3,641,851\\
+38&24&36&257,978,502&257,975,159&366,015,599\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Counting the words in two ways}
+In the first pass the counter grows the parity word in order, rejecting prefixes that fail survival or cannot reach the requested weight. For an odd bit it adds the term of $C_w$ in (4) using the final $k$. At a leaf it evaluates
+\[
+ x_0=[-D^{-1}C_w]_Q,\qquad x=\left[\frac{D x_0+C_w}{Q}\right]_Q.
+\]
+The numerator is computed in unsigned 128-bit arithmetic. For $m\le38$, $C_w<DQ$ and $D\le3^{38}$, so the sum fits.
+
+The second pass uses the two lifts of each input prefix. If the current state is $t$ after $i$ bits of weight $v$, adding $2^i$ to the input changes it to $t+3^v$. One state is even and one odd. Apply the shortcut branches in parity order and check each resulting endpoint against the first pass before sorting. Finally sort by the low $h_*$ bits and then by the remaining bits, merge duplicates, and tabulate the nonempty class sizes.
+
+\topic{What the counts show}
+At length 38 there are 257,551,471 singleton classes and 211,844 doubletons, with no larger class. Thus $T_9=257{,}551{,}471+2^9(211{,}844)$. At length 30 even one triple contributes $3^9=19{,}683$. A high moment is sensitive to rare concentrations.
+
+All three counts have $T_9<2^{h_*}$. The number of possible classes is still large relative to the number of starts. At $m=38$ the $2^{36}$ possible classes outnumber the starts by a factor of more than 260. These observations verify three instances and give no uniform control on the growth of the high-multiplicity tail.
+
+\newpage
+\section{Reproduction and scope}
+Run the following targets from the root of the ATG\_Collatz repository. Python 3.10 or later suffices for the checks. Regeneration uses a C++17 compiler with unsigned 128-bit integers. Rendering uses ReportLab and pdf\LaTeX.
+
+\begin{itemize}
+ \item \texttt{make check} checks the stated numerical inequalities, interval widths, prefix and suffix counts, saved histograms and price margins. It uses the archived peaks as inputs.
+ \item \texttt{make reproduce-endpoints} recomputes every peak and collision histogram and compares all three tables byte for byte. It tests the two counters against independent small enumerations. Allow about 3 GiB of working memory.
+ \item \texttt{make reproduce} also rebuilds the earlier numerical tables, including the large rank profiles. \texttt{make endpoints} builds this document and the figure.
+\end{itemize}
+
+\topic{Reading the certificates}
+The rows in \texttt{data/prefix\_bounds.csv} are $(m,k,a,b,h,b_h,n,l,U)$. For $h>0$, join on $(m,h,n,l)$ to \texttt{data/endpoint\_arcs.csv}. Its last four fields give the weight $v$, prefix count, width (14) and peak. For $h=0$ use $U=a$. The arithmetic in (15) uses whole integers. The price margins in bits on page 12 are $45m-\tfrac32\log W$, rounded for display. The final two fields of \texttt{data/endpoint\_collisions.csv} give a positive occupancy and the number of classes with that occupancy.
+
+\topic{Research conclusion}
+The crossing argument ties shifts with repeated net gains to endpoints that remain in large classes across depths. Equations (9a) and (9b) bound repeated gains even when some cancel. The exact formula makes that concentration a question about the integers in (10). Either (12) or (13) would suffice. The finite computation proves neither asymptotic estimate. Even the proposed uniform ATG bound would leave further steps in the Collatz reduction [4].
+
+\topic{Earlier notes in this repository}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/d3bf1834e5fa6fcb4b4e16b20d0a125d879a5254/output/pdf/lifted-cancellation.pdf}{\emph{The lifted Collatz path and later shift bits}}, Theorem 4 and Eqs.~(8)--(13).
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/6b41d4a4951659482a582a0705f293db2a69b2ab/output/pdf/shift-overlap.pdf}{\emph{Shift overlap in the Collatz tensor}}, Sections 2 and 10.
+
+[3] \href{https://github.com/johnjanik/ATG_Collatz/blob/a5e4f13c630cdb4df6024b684a91cd7966e9d3a5/output/pdf/cancellation.pdf}{\emph{Winding geometry and cancellation}}, Theorem 4 and Corollary 6.
+
+[4] \href{https://github.com/johnjanik/ATG_Collatz/blob/d008a0b72beb76f19a7ec605555472e0b072f119/output/pdf/atg-collatz.pdf}{\emph{Arithmetic tensor geometry and Collatz}}, Sections 6--9.
+\end{document}

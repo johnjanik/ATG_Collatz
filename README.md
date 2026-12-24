@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[The lifted Collatz path and later shift bits (PDF)](output/pdf/lifted-cancellation.pdf) · [LaTeX source](note/lifted-cancellation.tex) · [Finite results](data/)
+[Endpoint collisions and repeated residuals (PDF)](output/pdf/endpoint-collisions.pdf) · [LaTeX source](note/endpoint-collisions.tex) · [Finite results](data/)
+
+[The lifted Collatz path and later shift bits (PDF)](output/pdf/lifted-cancellation.pdf) · [LaTeX source](note/lifted-cancellation.tex)
 
 [Winding geometry and cancellation (PDF)](output/pdf/cancellation.pdf) · [LaTeX source](note/cancellation.tex)
 
@@ -8,7 +10,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The shift-overlap note proves the strict bound through $m=364$. The latest note bounds the contribution of large winding excursions and proves cancellation on ternary averages at every bit level. The remaining problem is to control the discrepancy between those averages and the actual endpoints. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
+**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The strict bound is now proved for every admissible pair through $m=419$. The latest note controls repeated positive residuals on the same shift and reduces a sufficient asymptotic estimate to a ninth moment of first-block endpoint counts. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
 
 ## Does the trefoil determine the site geometry?
 
@@ -26,9 +28,24 @@ $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
 
-### The uniform bound in Corollary 6
+### Bounding the shift families in Theorem 4
 
-The [latest note](output/pdf/lifted-cancellation.pdf) studies $E_m-\mathcal O=\log_2\Lambda-30m$ using the lift $(k_j,j)$, where $k_j$ counts odd steps. The normal coordinate $2j-3k_j$ must be corrected for the drift of $\log_2 3$ away from $3/2$.
+The [endpoint note](output/pdf/endpoint-collisions.pdf) studies the shift sets $S$ in Theorem 4 of the [lifted path note](output/pdf/lifted-cancellation.pdf). Each subset $U$ must use at least $2^L |U|^{1/96}$ different rows and at least that many columns. The target is $2^{32L}|S|\le 2^{30m+o(m)}$ uniformly in the admissible weights and levels.
+
+* **Counting shifts.** Let $a$ count viable first words, $b=|Y|$, and $b_h$ count the projections of $Y$ modulo $2^h$. If the union of rows over shifts sharing any fixed low $h$ bits has size at most $U_h$, then
+  $$|S|\le\min\left(2^{-L}ab,\ 2^{-96L}a b_h U_h^{95}\right).$$
+  Theorem 1 also bounds the actual price by $\tfrac32\log_2(U_h^{31}a b_h^{31/95}b^{64/95})$.
+* **The exact endpoint.** For a parity word with zero-based one positions $i_r$, form the least residue $V=-\sum_r 2^{i_r}3^{-r}\bmod 2^{m+h}$. Its endpoint modulo $2^h$ is $-3^k\lfloor V/2^m\rfloor$. This keeps the carry from the entire sum. Fixing the suffix and prefix weight rotates the prefix residues by a common amount. Counting them in circular intervals gives a bound for every shift prefix at once.
+* **Repeated residuals.** Theorem 4 of the endpoint note counts each shift at the first time its conditional mean rank crosses the threshold. Proposition 4a gives an exponential bound on repeated positive jumps below a fixed ceiling, even when the final rank is small. Proposition 4b verifies the target for the part of $S$ with $L\le 0.907m$ and squared positive relative gains totaling at least $m/8$. A linear number of smaller gains can evade that test.
+* **What would suffice.** Put $a_*=H_2(k/m)$ and $h_*=\lfloor a_*m\rfloor$. Let $n_h(c)$ count the distinct endpoints in $X$ that equal $c$ modulo $2^h$. By Corollary 6 of the endpoint note, the single-block estimate
+  $$\sum_c n_{h_*}(c)^9\le 2^{(a_*+0.001)m+o(m)}$$
+  would imply $\sum_s r_s^{32}\le2^{29.99984m+o(m)}$. Proposition 7 gives an alternative. Failure of the grouping bound would require more than $2^{(0.9076+\epsilon)m}$ endpoints along a subsequence for some $\epsilon>0$, each satisfying $b_h n_h(x)>2^{0.90642m}$ at **every** depth. Neither sufficient test has been proved uniformly.
+
+**Finite result.** Theorem 8 certifies both $2^{32L}|S|<2^{30m}$ and $\mathcal P<45m$ for all 444 pairs through $m=419$. Of the 109 pairs from 365 to 419, 26 pass at depth zero and 83 use the first 50 parity bits. At $(365,232)$ the old word-count estimate exceeded the target by about 1.87 bits. The new upper estimate is 7.630 bits below it. Proposition 9 proves that keeping the prefix length fixed cannot yield the uniform bound by this particular argument. At critical weight the prefix would have to cover at least $(0.88067058-o(1))m$ steps.
+
+### The lifted path and the uniform bound in Corollary 6
+
+The [lifted path note](output/pdf/lifted-cancellation.pdf) studies $E_m-\mathcal O=\log_2\Lambda-30m$ using the lift $(k_j,j)$, where $k_j$ counts odd steps. The normal coordinate $2j-3k_j$ must be corrected for the drift of $\log_2 3$ away from $3/2$.
 
 * **Actual paths.** An interval of $n$ steps with $w$ odd inputs has multiplier $3^w/2^n$. Proposition 1 bounds the normalized rank norm contributed by words with any interval reaching $2^{0.09232m}$ by $2^{0.906237m+O(\log m)}$, below the target exponent $29/32$.
 * **Averaging and signs.** Fix an integer endpoint for each row. Average its mass over the $3^i$ integers in $[0,3^{k+1})$ sharing its low $k+1-i$ ternary digits. Along each such progression the next sign flips after $2^j$ steps. Theorem 3 bounds the projected signed norm by $2^{0.906244m+O(\log m)}$ whenever $j-i\log_2 3\le0.0453m$. At $i=0$ this recovers the previous range for the original differences.
@@ -84,20 +101,28 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. All four PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. All five PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, and the numerical constants. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, and the numerical constants. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
 | `make reproduce-lift` | Regenerate the dyadic and ternary profiles and compare every rank vector with direct counts on seven small instances. |
-| `make reproduce` | Regenerate and compare all eight tables, including the full profiles, then run the checks. |
-| `make lift` | Render the two panels of signed norms and compile the latest PDF. |
+| `make reproduce-endpoints` | Recompute the three endpoint tables and check both counters against direct enumeration on seven small instances. Allow about 3 GiB of working memory. |
+| `make reproduce` | Regenerate and compare all eleven tables, including the full profiles, then run the checks. |
+| `make endpoints` | Plot the price bounds and compile the endpoint PDF. |
+| `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the three vector figures and compile all four PDFs. |
+| `make note` | Render the four vector figures and compile all five PDFs. |
+
+### Endpoint certificates and collision data
+
+* [Prefix bounds](data/prefix_bounds.csv) give $a,b,h,b_h$, the cut, grid precision and the row union bound for each pair. The [generator](src/endpoint_arcs.py) checks an integer inequality before accepting each bound. Floating-point estimates only choose which grids to try.
+* [Interval peaks](data/endpoint_arcs.csv) give the 1,577 weight classes used by the nonzero depths. The [counter](src/endpoint_arcs.cpp) computes the largest circular window sum on a grid. Interval arithmetic bounds the rounding error for every word. The [checker](src/check_endpoints.py) recomputes all window widths, counts, exponents and price margins. Run `make reproduce-endpoints` to regenerate the peaks themselves.
+* [Endpoint collisions](data/endpoint_collisions.csv) count nonempty classes by occupancy at the entropy depth. The [counter](src/endpoint_collisions.cpp) compares the formula and the shortcut recurrence on each word before merging equal endpoints. At $(38,24)$ the 257,975,159 distinct endpoints give 257,551,471 singleton classes and 211,844 doubletons modulo $2^{36}$. Their ninth moment is 366,015,599.
 
 ### Dyadic and ternary data
 
@@ -110,7 +135,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 
 ### Follow-up data
 
-* [Weight bounds](data/weight_bounds.csv) list every admissible pair through $m=365$. The `certified_by` column gives the first successful test, or `unresolved`. With $a=|A_k|$ and $b=|Y|$, `moment` tests $a^{32}b<2^{30m}$, `wire` tests $a^{48}<2^{44m}$, and `power` tests $a^{48\cdot95}b^{96}<2^{45\cdot95m}$. The [generator](src/weight_bounds.py) counts suffixes backward and uses integer powers. The [checker](src/check_overlap.py) counts them forward and verifies the inequalities with rational bounds on logarithms.
+* [Weight bounds](data/weight_bounds.csv) list every admissible pair through $m=365$. The `certified_by` column gives the first successful test, or `unresolved` under those tests. The endpoint certificates settle the last pair. With $a=|A_k|$ and $b=|Y|$, `moment` tests $a^{32}b<2^{30m}$, `wire` tests $a^{48}<2^{44m}$, and `power` tests $a^{48\cdot95}b^{96}<2^{45\cdot95m}$. The [generator](src/weight_bounds.py) counts suffixes backward and uses integer powers. The [checker](src/check_overlap.py) counts them forward and verifies the inequalities with rational bounds on logarithms.
 * [Rank profiles](data/rank_profile.csv) give the minimum, maximum, value at $u=1$, and exact sum of 32nd powers of the pair counts $c_j(z)$ in Section 7. Multiply each count by $2^{j-m}$ to get its conditional mean rank. [The counter](src/rank_prefix.cpp) uses cyclic convolution with a check on the modulus and direct counts at three addresses for full profiles. At $m=30$ the last parity bit is free. A length-$2^{29}$ transform modulo 3221225473 recovers both equal children. The first 22 levels are independently recovered modulo 998244353. [Python](src/rank_profile.py) evaluates all powers with unbounded integers.
 * [Overlap histograms](data/overlap_19_12.csv) record the [counter's](src/overlap_counts.cpp) parameters followed by coset frequencies and ordered intersection counts by source rank. Rows marked `column_bound` use a certified upper bound from the autocorrelation of $X$. All other intersection sizes are exact. The checker evaluates equations (3)–(5) by rational arithmetic.
 
