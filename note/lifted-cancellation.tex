@@ -1,0 +1,427 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The lifted Collatz path and later shift bits},pdfsubject={A two-scale test for the uniform estimate}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Later shift bits}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Ternary averages and the signed residual}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Htwo}{H_2}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ov}{\mathcal O}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}The lifted Collatz path and later shift bits\par}
+{\sffamily\large\color{sea}A test for the uniform bound in Corollary 6\par}
+\smallskip
+\callout{\textbf{Status.} The bound $E_m-\ov\le o(m)$ remains open. We prove cancellation for the part of the endpoint distribution averaged along ternary progressions, at every dyadic level. We isolate an exact remaining test on the actual endpoints. Two comparison systems show why knowledge of the lifted paths and some of both residue coordinates cannot settle this test by itself.}
+
+\section{What must be bounded}
+Write $\alpha=\log_2 3$, $p=1/\alpha$, $d=H_2(p)=0.949955527\ldots$, where $H_2$ is binary entropy. All logarithms are binary. Use the shortcut map $T(a)=a/2$ for even $a$ and $(3a+1)/2$ for odd $a$. Write $k_j(a)$ for the number of odd inputs in the first $j$ steps. Fix
+\[
+ p\le k/m\le0.636,\qquad Q=2^m,\quad D=3^k,\quad G=\Z/Q\Z.
+\]
+Take first words starting at $0\le a<Q$ with $k_m(a)=k$ and $k_j(a)\ge pj$ for every $j\le m$. Let $X$ be their distinct endpoints $T^m(a)\bmod Q$. Let $Y$ consist of the $y\in G$ satisfying $k+k_j(y)\ge p(m+j)$ for $1\le j\le m$. Each parity word of length $j$ occurs at exactly one residue mod $2^j$. Indeed adding $2^j$ preserves the first $j$ parities and adds the odd integer $3^{k_j}$ at time $j$.
+
+For each shift $s$, write $R_s=X\cap(Y-s)$, $C_s=R_s+s$, $r_s=|R_s|$. Define
+\[
+ \UU=\sum_s r_s^{32},\quad
+ E_m=\log\UU-30m,\quad \ov=\log(\UU/\Lambda).
+\]
+Here $\Lambda$ is the maximum of $\sum_s g_s^{32}$ over $g_s\ge0$ subject to
+\begin{equation}
+ \sum_{s\in S}g_s^{96}\le
+ \min\left\{\left|\bigcup_{s\in S}R_s\right|,
+            \left|\bigcup_{s\in S}C_s\right|\right\}^{96}
+ \quad\text{for every } S\subseteq G.
+ \label{eq:cap}
+\end{equation}
+This is [1, Theorem 4] with $b_s=g_s^{96}$. Taking the two unions, or taking all shifts supported inside a given set, proves equivalence of the two forms. In particular $g_s\le r_s$. Corollary 6 of [1] asks whether
+\[
+ \boxed{\ E_m-\ov=\log\Lambda-30m\le o(m)\quad\text{uniformly in }k.\ }
+\]
+This would give the $45m+o(m)$ arithmetic tensor geometry (ATG) upper bound by grouping shifts. The converse concerns that construction alone.
+
+\newpage
+\section{What the lifted trefoil rules out}
+In the coordinates $(k_j,j)$ of [1,3], the normal coordinate of the trefoil line is $L_j=2j-3k_j$. For an interval of the path with $w$ odd steps in $n$ steps the exact gain is
+\begin{equation}
+ \alpha w-n=\tfrac12\big((2\alpha-3)w-\Delta L\big),\qquad
+ 2^{\alpha w-n}=3^w/2^n .
+ \label{eq:gain}
+\end{equation}
+The drift term cannot be discarded. In particular the move $(2,3)$ has zero transverse displacement and gain $\log(9/8)$. We work on the lift throughout.
+
+For each $x\in X$ choose its least initial representative $a$. Record the integer endpoint $t_x=T^m(a)$ and the associated word. Call a word exceptional if \emph{some contiguous interval} has $\alpha w-n\ge0.09232m$. Remove exceptional words on both sides, giving $X^\circ,Y^\circ$ and the corresponding ranks $r_s^\circ$. Write $\|f\|_{32}=(Q^{-1}\sum_{s\in G}|f(s)|^{32})^{1/32}$.
+
+\topic{Proposition 1 \quad An estimate on actual words}
+Uniformly in $k$,
+\begin{equation}
+ \|r-r^\circ\|_{32}\le 2^{0.906237m+O(\log m)}.
+ \label{eq:rare}
+\end{equation}
+The same bound holds for the difference of the signed increments at every bit level.
+
+\textbf{Proof.} Count \emph{all} binary words under the uniform law. From any chosen starting time the product of the factors $1/2$ and $3/2$ is a nonnegative martingale starting at one. Stop at the first crossing of $2^{0.09232m}$ or the end of the word. Its expectation is still one by conditioning at each step. Taking the union over at most $m$ starting times gives at most $m\,2^{(1-0.09232)m}$ exceptional words. This probability calculation counts a finite set. It places no stochastic assumption on a Collatz trajectory.
+
+For any sets $U,V$ with intersection counts $q_s=|U\cap(V-s)|$, we have $\sum_s q_s=|U||V|$ and $q_s\le |U|$. Hence
+\[
+ \|q\|_{32}\le |U|(|V|/Q)^{1/32}.
+\]
+The same holds on interchanging sides. Each full side has size at most $2^{0.9538m}$ by the binomial tail at $2p-0.636>0.62585950$. Use the exceptional side for $U$ and sum the two bounds. The exponent is at most
+$1-0.09232-(1-0.9538)/32=0.90623625$.
+For signed increments the norm of half the difference of sibling means is bounded by the original norm by convexity. \hfill$\square$
+
+The target exponent for a normalized rank norm is $29/32=0.90625$. Large upward departures from the irrational slope can therefore be removed before the later sign analysis.
+
+\newpage
+\section{How the sign meets the other winding}
+We allow arbitrary subsets of $X,Y$ in this and the next two sections, with the same chosen representatives. For brevity keep the names $X,Y$. The arithmetic identity for a first word with zero-based one positions $a_1,\ldots,a_k$ is
+\[
+ 2^m t_x=3^k a+\sum_{r=1}^k3^{k-r}2^{a_r}.
+\]
+Survival gives $a_r\le\alpha(r-1)$, so $0\le t_x<2D$. A suffix following the $u$th one fixes $t_x$ modulo $3^{k-u}$ by the same identity applied to the suffix.
+
+Place unit masses $\mu$ at the $t_x$ in $[0,3D)\cap\Z$. The padding makes the length a power of three. For $0\le i\le k+1$ define
+\[
+ (P_i\mu)(t)=3^{-i}\sum_{\substack{0\le t'<3D\\t'\equiv t\bmod 3^{k+1-i}}}\mu(t').
+\]
+Thus $P_0$ is the identity and $P_i$ averages away $i$ high ternary digits. Put
+\[
+ f_j(a)=2^{j-m}\#\{y\in Y:y\equiv a\bmod 2^j\},\qquad
+ d_j=f_{j+1}-f_j\quad(0\le j<m).
+\]
+Define $F_{i,j}(s)=\sum_t(P_i\mu)(t)f_j(t+s)$ and
+$D_{i,j}(s)=\sum_t(P_i\mu)(t)d_j(t+s)$. Then $F_{0,j}$ is the conditional mean of $r_s$ given $s\bmod 2^j$. At the lower child $D_{0,j}$ agrees with [2, Eq.~(8)] for the full sets. At the upper child it changes sign.
+
+\topic{Lemma 2 \quad Cancellation along a ternary progression}
+For $\bar r=|X||Y|/Q$,
+\begin{equation}
+ \|D_{i,j}\|_\infty\le \frac{|X|}{3^i}\sum_{0\le a<2^j}|d_j(a)|
+       \le \frac{2^j}{3^i}\bar r .
+ \label{eq:prog}
+\end{equation}
+
+\textbf{Proof.} A progression has odd step $3^{k+1-i}$. Advancing $2^j$ steps adds $2^j$ modulo $2^{j+1}$ and hence flips the sign of $d_j$. Every $2^{j+1}$ consecutive terms cancel. In the leftover segment, terms at distance $2^j$ can again be paired. The unpaired terms have distinct residues modulo $2^j$. Divide by $3^i$, sum over the original unit masses, and use $|d_j|\le f_j$. \hfill$\square$
+
+This is an exact cancellation for a uniform progression. Substituting that progression for the unknown occupied positions without retaining an error would lose the main question.
+
+\newpage
+\section{A bound through and beyond the crossing of scales}
+\topic{Theorem 3 \quad A uniform band at every bit level}
+For $0\le j<m$, the following holds for the original sets and for arbitrary subsets as above,
+\begin{equation}
+ j-\alpha i\le0.0453m\quad\Longrightarrow\quad
+ \|D_{i,j}\|_{32}\le 2^{0.906244m+O(\log m)}.
+ \label{eq:band}
+\end{equation}
+In particular we may take $i=i_j=\max(0,\ceil{p(j-0.0453m)})$. At $i=0$ we recover the earlier range [1, Theorem 3]. At late $j$ this is a result about a projection.
+
+\textbf{Proof.} If $\alpha i\ge j$, use (4) and $\bar r\le 2^{(2d-1)m}$, from concavity of $H_2$ applied to $k/m$ and $2p-k/m$. Otherwise set
+\[
+ h=\ceil{\alpha i},\quad n=j-h,\quad w=\floor{pj}.
+\]
+We have $i=\floor{ph}\le w\le k$, $0\le n\le0.0453m$. On a first word let $l_1,l_2$ be the times just after the $i$th and $w$th ones, respectively, using time zero for count zero. Put $l=l_2-l_1$. Split by these times. For the second word split by the counts $u,v$ in the first $h$ and following $n$ steps. Use the upper bounds
+\[
+ A=\binom{l_1}{i},\quad L=\binom l{w-i},\quad R=\binom{m-l_2}{k-w},
+ \qquad B=\binom h u,\quad V=\binom n v .
+\]
+Let $T$ be the number of final strings of length $m-j$ with weight at least $2pm-k-u-v$.
+
+\topic{Two ways of counting the same pairs}
+Fix a final first-word suffix counted by $R$ and an initial second prefix counted by $B$. Fix the shift. If we also fix the middle first piece counted by $L$, a projected endpoint is fixed modulo $3^{k-i}$ by the suffix after the $i$th one. It is fixed modulo $2^h$ by the second prefix. The product of the moduli is at least $D$. There are at most three integer candidates in $[0,3D)$, and each fixes the second prefix through $j$.
+
+Alternatively fix the middle second piece counted by $V$. The moduli become $3^{k-w}$ and $2^j$, again of product at least $D$. For a fixed first prefix through $l_1$, different middle first pieces could in principle produce the same projected endpoint. The next page accounts for that multiplicity.
+
+\newpage
+\section{A downward excursion pays for multiplicity}
+For the middle first piece let $c_b$ be the number of ones in its first $b$ steps. Record a time $\tau$ attaining
+\[
+ \delta=\max_{0\le b\le l}(b-\alpha c_b)=\tau-\alpha c,\qquad c=c_\tau .
+\]
+Refine the partition by $\tau,c$ and now use
+$L=\binom{\tau}{c}\binom{l-\tau}{w-i-c}$.
+There are only polynomially many classes.
+
+\topic{The integer measured by the lift}
+If the middle one positions are $b_1<\cdots<b_{w-i}$, starting at zero, put
+\[
+ M_{\rm mid}=\sum_{r=1}^{w-i} 3^{w-i-r}2^{b_r}.
+\]
+For a projected endpoint $t$ contributing mass from $t_x$ we know $t\equiv t_x\bmod 3^{k-i}$. With the final first suffix fixed, composition gives
+\[
+ 2^{m-l_1}t\equiv3^{k-w}M_{\rm mid}+2^l C_{\rm suffix}
+ \pmod{3^{k-i}}.
+\]
+Thus $M_{\rm mid}$ is fixed modulo $3^{w-i}$. Also
+$b_r-\alpha(r-1)\le\delta$, so $0\le M_{\rm mid}/3^{w-i}\le m\,2^\delta/3$. Different middle words of the same length and weight give different integers. Indeed reduction modulo $2^l$ recovers the input residue $-3^{-(w-i)}M_{\rm mid}$ and hence all the parities. There are at most $(m+1)2^\delta$ possibilities in that residue class, including the empty case.
+
+\topic{The two bounds with their normalizations}
+For a class contribution $f$ to $F_{i,j}$ we have
+\begin{align*}
+ \|f\|_\infty
+ &\le 3(m+1)\,2^{j-m}3^{-i}\,A R B T\min(L,2^\delta V),\\
+ \E f&\le 2^{-m} A R B T\,L V .
+\end{align*}
+The first line uses the two counts on page 4 and the multiplicity above. Every original word gives mass $3^{-i}$ to each compatible location. For the mean, each pair of words contributes $1/Q$ after averaging the shift, including the normalization of its progression.
+
+Set $\lambda=0.705$ and $\nu=33/32-\lambda=0.32625$. Using
+$\E f^{32}\le\|f\|_\infty^{31}\E f$, bounding the minimum by a weighted geometric mean, and using $\alpha i>h-1$, gives
+\begin{equation}
+ \|f\|_{32}\ll (m+1)\,2^{31n/32-m}A R B T\,L^\lambda V^\nu 2^{(1-\lambda)\delta}.
+ \label{eq:inter}
+\end{equation}
+The exponent $1-\lambda$ is the weight of the second count after interpolation. Omitting it would assume injectivity after the ternary projection.
+
+\newpage
+\section{Checking the gain uniformly}
+The large multiplicity in (6) forces a low-weight segment. Its binomial cost absorbs the entire extra factor. Use
+\[
+ a=3.037,\qquad a_0=1.9,\qquad b=1.6747,\qquad
+ c_0=4.5956,\qquad e=1.6447.
+\]
+First bound $\binom{\tau}{c}$ using $a_0$ and the rest of $L$ using $a$. Rational enclosures give
+\[
+ \lambda\log\frac{1+a}{1+a_0}-(1-\lambda)>0.0414,\qquad
+ \lambda\log\frac{a}{a_0}-(1-\lambda)\alpha<0.0095.
+\]
+It follows that
+\begin{equation}
+ L^\lambda 2^{(1-\lambda)\delta}
+ \le\big((1+a)^l a^{-(w-i)}\big)^\lambda .
+\end{equation}
+Indeed the log of the ratio of the left and right sides of (7) is at most
+$[(1-\lambda)-\lambda\log((1+a)/(1+a_0))]\tau+
+[\lambda\log(a/a_0)-(1-\lambda)\alpha]c$.
+This is at most $-0.0414\tau+0.0095c\le0$, since $0\le c\le\tau$.
+
+Use the binomial theorem for the remaining factors,
+\begin{align*}
+ A R&\le(1+b)^{m-l} b^{w-i-k},\\
+ B T&\le(1+e)^{m-n}e^{k+v-2pm},\qquad
+ V\le(1+c_0)^n c_0^{-v}.
+\end{align*}
+For $T$, a tail of weight $z$ meeting the threshold has $e^{z+k+u+v-2pm}\ge1$. Multiplication by the bound for $B$ cancels $u$.
+
+Substitute in (6). The coefficients of $l,v,k-pm$ are $\lambda\log(1+a)-\log(1+b)$, $\log e-\nu\log c_0$, and $\log(e/b)$, all negative. Since $w-i=pn+O(1)$, the remaining bound on $\log\|f\|_{32}$ is $Mm+Jn+O(\log m)$, with
+\begin{align*}
+ M&=\log(1+b)+\log(1+e)-1-p\log(be)<0.9002341,\\
+ J&=31/32+\nu\log(1+c_0)-\log(1+e)+p\log b-\lambda p\log a\\
+ &\hspace{12mm}<0.1326308.
+\end{align*}
+Hence $M+0.0453J<0.906244$. Sum over the classes and use $|D_{i,j}|\le F_{i,j}$ to finish Theorem 3. \hfill$\square$
+
+\newpage
+\section{The remaining test includes overlap}
+Return to the full sets in (1). Use a circle superscript for the restrictions of Proposition 1. Define the signed residual on the \emph{actual child} of each prefix,
+\begin{equation}
+ Z_j(s)=D^\circ_{0,j}(s)-D^\circ_{i_j,j}(s)
+       =\sum_t\big[(I-P_{i_j})\mu^\circ\big](t)d^\circ_j(t+s).
+ \label{eq:res}
+\end{equation}
+It vanishes for $j\le0.0453m$. For later levels it measures whether the occupied members of each progression tend to have the same next parity advantage. Put
+\[
+ A_s=m+r_s-r_s^\circ+\bar r^\circ+\sum_{j<m}|D^\circ_{i_j,j}(s)|.
+\]
+Telescoping the conditional means and applying Proposition 1 and Theorem 3 gives
+\begin{equation}
+ r_s\le A_s+\sum_{j<m}Z_j(s),\qquad
+ \sum_s A_s^{32}\le 2^{29.999808m+O(\log m)}.
+ \label{eq:budget}
+\end{equation}
+The number in the exponent is $1+32(0.906244)$.
+
+\topic{Theorem 4 \quad A test using only positive residuals and unions}
+For integers $0\le L\le m$, choose a level $j>0.0453m$ and a set $S$ of shifts satisfying both of the following conditions.
+\begin{align}
+ Z_j(s)&\ge 2^L &&(s\in S),\label{eq:pos}\\
+ \min\left(\left|\bigcup_{s\in T}R_s\right|,
+            \left|\bigcup_{s\in T}C_s\right|\right)
+ &\ge 2^L |T|^{1/96} &&(T\subseteq S).\label{eq:spread}
+\end{align}
+Use the \emph{full} row and column sets. Let $K_m$ be the maximum of $2^{32L}|S|$ over such choices, or zero if none exist. Then
+\begin{equation}
+ \boxed{\quad K_m\le\Lambda\le
+ 2^{32}\sum_s A_s^{32}+(4m)^{32}m(m+1)K_m .\quad}
+ \label{eq:pack}
+\end{equation}
+Consequently $E_m-\ov\le o(m)$ holds uniformly if and only if $K_m\le 2^{30m+o(m)}$ uniformly. This formulation needs no estimate of $\ov$ as a separate numerical input.
+
+A failure requires a high positive residual and sufficient expansion on \emph{both} sides, at one common level and threshold. The criterion uses no independence assumption on the signs. In particular an upper estimate can discard a family once its rows or its columns are too concentrated for (11).
+
+\newpage
+\section{Why these particular shifts matter}
+\textbf{Proof of Theorem 4.} For any witness in (10)--(11), assign $g_s=2^L$ on $S$ and zero elsewhere. Intersecting each test set in (1) with $S$ proves feasibility, giving the lower bound.
+
+For the upper bound, take an optimizer $g$ in (1), which exists by compactness. Shifts with $g_s\le2A_s$ cost at most $2^{32}\sum_s A_s^{32}$. If $g_s>2A_s$ then
+\[
+ \sum_j Z_j(s)\ge r_s-A_s\ge g_s-A_s>g_s/2 .
+\]
+Since $A_s\ge m$, select one $j$ with $Z_j(s)\ge g_s/(2m)$ and put
+$L=\floor{\log(g_s/(2m))}$. Group by the pair $j,L$. Each resulting set satisfies (10), and (1) implies (11) since every assigned $g_s$ is at least $2^L$. Its contribution to the objective is at most $(4m)^{32}K_m$. There are at most $m(m+1)$ groups, proving (12). \hfill$\square$
+
+\topic{A further necessary condition along each costly shift}
+Consider a sequence with $\Lambda\ge2^{(30+\eta)m}$, $\eta>0$. Drop shifts with $g_s\le2^{(29/32+\eta/64)m}$, of total weight at most $2^{(30+\eta/2)m}$. We may also drop shifts with $g_s\le 2^{\epsilon m}A_s$, of total weight at most
+$2^{(29.999808+32\epsilon)m+O(\log m)}$. For example take $\epsilon=0.000005+\eta/64$.
+
+Write $F_j=F^\circ_{0,j}(s)$ at a retained shift. Then
+\begin{equation}
+ \sum_{j<m}\log\left(1+\frac{Z_j(s)}{F_j+2A_s}\right)
+ =\log\frac{r_s^\circ+2A_s}{\bar r^\circ+2A_s}+O(1)
+ \ge\epsilon m-O(1).
+ \label{eq:chain}
+\end{equation}
+Indeed replacing $Z_j$ by $F_{j+1}-F_j$ telescopes exactly. The numerator inside the log after clearing the denominator is $F_{j+1}+2A_s-D^\circ_{i_j,j}(s)\ge A_s$. The total change in the logarithms is at most $\sum_j|D^\circ_{i_j,j}(s)|/(A_s\ln 2)\le1/\ln 2$. Also $r_s^\circ+2A_s\ge g_s$ and $\bar r^\circ\le A_s$. Every summand is at most one since $F_{j+1}\le2F_j$ and $|D^\circ_{i_j,j}|\le A_s$. Thus a linear number of later levels must have positive residual on \emph{each} retained shift.
+
+\newpage
+\section{How much information does the lift retain?}
+The next test separates the scalar winding labels from the fine endpoint arithmetic. Work at $k=\ceil{pm}$ and let $h,\ell$ be nonnegative integers with $b=h+\alpha\ell<m$. Partition $[0,Q)\cap\Z$ into residue classes $C$ modulo
+\[
+ B_*=2^h3^\ell.
+\]
+Permute the $Q$ residue labels \emph{within} these classes, replacing each $x\in X$ by $\sigma(x)$ and leaving $Y$ exactly as it was. Keep the first word attached to its relabeled endpoint. Write $\widetilde X=\sigma(X)$ and use tildes for the resulting shift system.
+
+\topic{Precisely what is fixed}
+Every first word, its entire lifted path and its assigned endpoint modulo $B_*$ are preserved. So are all $F_{0,j}$ for $j\le h$ and all actual signed differences at $j<h$, since the low $h$ bits of each endpoint agree. For the integer lifts use $\widetilde t_x=t_x-x+\sigma(x)$, still in $[0,3D)$ since $Q\le D$. Each $\widetilde t_x$ is congruent to $t_x$ modulo $3^\ell$. This preserves the projections $P_i\mu$ whenever $k+1-i\le\ell$, including after any selection by first word. The complete second-block dynamics, including all of its signs, is unchanged.
+
+The change need not preserve $2^m t_x=3^k a+C_{\rm word}$ or the higher ternary digits. These are deliberately comparison systems. They are not proposed Collatz trajectories.
+
+\topic{Theorem 5 \quad Two completions of the same data}
+For $h=\floor{0.02m}$ and $\ell=\floor{0.01m/\alpha}$, there exist two such permutations, for all sufficiently large $m$, with
+\begin{align}
+ \log\widetilde\Lambda_{\rm first}&\le (1+32\cdot0.906034)m+O(\log m),\nonumber\\
+ \log\widetilde\Lambda_{\rm second}&\ge 30.3505m-o(m).
+ \label{eq:compare}
+\end{align}
+The first has even the ungrouped moment below target. In the second, a single shift exceeds the target, leaving no way to recover the desired bound by grouping.
+
+More generally, whenever $b/m\to\beta<1$ the second construction achieves
+\begin{equation}
+ \log\widetilde\Lambda\ge 32\big[d-(1-d)\beta\big]m-o(m).
+ \label{eq:bad}
+\end{equation}
+This exceeds $30m$ by a linear amount for $\beta<(d-30/32)/(1-d)=0.248889\ldots$. Only the second conclusion is asserted over this larger range.
+
+\newpage
+\section{Forcing alignment inside the residue classes}
+\textbf{Proof of (15).} Call a word typical here if every partial count differs from $pj$ by at most $4m^{2/3}$. There are $2^{dm-o(m)}$ typical surviving words of weight $k$. Indeed in the independent Bernoulli law of parameter $p$ the exact weight has probability of order $m^{-1/2}$ by Stirling, while a departure above $m^{2/3}$ in absolute value anywhere costs at most $2m\exp(-2m^{1/3})$ by Hoeffding's inequality. Rotate each remaining word to a minimum of $k_j-pj$. It then survives, satisfies the wider strip and has at most $m$ preimages.
+
+Such words supply $2^{dm-o(m)}$ distinct endpoints. The integer $C_{\rm word}$ is distinct for different words and $0\le C_{\rm word}/D\le m/3$. A fixed integer endpoint determines $C_{\rm word}$ modulo $D$, and $t_x<2D<6Q$. Thus only $O(m)$ copies can be lost per residue. Write $X_0$ for these endpoints and $Y_0$ for the corresponding typical surviving \emph{inputs}, which belong to $Y$. To bound $X_0$ choose a typical witness for each of its residues, regardless of which word was attached on page 9.
+
+\topic{Two bounds for one class}
+Uniformly in $C$ and $s$,
+\begin{equation}
+ |X_0\cap C|,\quad |(Y_0-s)\cap C|\ \le\ 2^{d(m-b)+o(m)}.
+ \label{eq:fib}
+\end{equation}
+For the second estimate enumerate $x\in C$ in steps of $B_*$. The first $h$ parities of $x+s$ are fixed. Among the next $n=\ceil{m-b}$ steps the parity strings are distinct since the step after dividing by $2^h$ is odd and $|C|\le2^n$. Typicality puts their weights within $O(m^{2/3})$ of $pn$.
+
+For the first estimate cut a typical first word after $w=\floor{ph}$ and $k-\ell$ ones, using time zero at count zero. The cuts have times $h+O(m^{2/3})$ and $m-\alpha\ell+O(m^{2/3})$. Fix these times and the quotient $\floor{t_x/Q}$ of the typical witness. Its endpoint modulo $3^\ell$ is fixed by $C$ and the quotient. Hence the final suffix integer is fixed modulo $3^\ell$. Its downward excursion is $O(m^{2/3})$, so page 5 gives at most $2^{o(m)}$ final suffixes. There are at most $2^{d(m-b)+o(m)}$ middle pieces by their lengths and weights. Each choice fixes the endpoint modulo $3^{k-w}$ and $2^h$, leaving at most two candidates. This proves (16).
+
+Average $\sum_C\min(|X_0\cap C|,|(Y_0-s)\cap C|)$ over $s$. Bound each minimum below by the product divided by (16). Since $|C|\ge 2^{m-b-O(1)}$, the average is at least
+$|X_0||Y_0|2^{-b-d(m-b)-o(m)}=2^{dm-(1-d)b-o(m)}$.
+For some shift a permutation realizes at least that many matches. Assigning just $g_s=\widetilde r_s$ in (1) proves (15). \hfill$\square$
+
+\newpage
+\section{A completion below the target}
+\textbf{Proof of the first line of (14).} Independently choose a uniform permutation in each class. Write $\xi_s=\E_\sigma\widetilde r_s$. For fixed $s$,
+\[
+ \xi_s=\sum_C \frac{|X\cap C|\,|(Y-s)\cap C|}{|C|}.
+\]
+Use $|C|^{-1}\le 2^{b-m+1}$ for large $m$. Count pairs in the numerator, allowing either residue $s$ or $s-Q$ for $y-x\bmod B_*$ since $Y-s$ is first reduced modulo $Q$.
+
+Put $w=\floor{ph}$ and cut the first word after its $w$th one at time $l$. For the second word use a prefix of length $h$ and weight $v$. Leave the last $t=\ceil{\alpha\ell}$ steps free and require at least $2pm-k-v-t$ ones in the intervening $m-h-t$ steps. Write
+\[
+ L=\binom l w,\quad R=\binom{m-l}{k-w},\quad V=\binom h v,\quad
+ T=\sum_{z\ge 2pm-k-v-t}\binom{m-h-t}z .
+\]
+For each $x$, the first $h$ second parities are fixed. For each candidate $y$ modulo $B_*$ there are at most two lifts per middle parity word since $|C|\le 2\cdot2^{m-h-t}$. In the other direction fix a first suffix and a second prefix. They determine $t_x$ modulo $3^{k-w}$ and $2^h$, leaving at most two choices. For a class contribution $\xi'$ indexed by $l,v$ we obtain
+\[
+ \|\xi'\|_\infty\ll 2^{b-m}RT\min(L,V),\qquad
+ \E_s \xi'\le 2^{t-m}RLVT.
+\]
+For the mean, count all second tails and average the shift exactly.
+
+Repeat (6) with $n=h$, $i=0$, no multiplicity loss and an extra $2^t$. The tail bound becomes $T\le (1+e)^{m-h-t}e^{k+v+t-2pm}$. Thus
+\[
+ \log\|\xi\|_{32}\le Mm+Jh+
+ \big[1+\log e-\log(1+e)\big]t+O(\log m)
+ \le 0.906034m+O(\log m),
+\]
+where $M$ on the right is the constant from page 6 and the bracket is below $0.314721$.
+
+For distinct source points in one class, the probability all hit the target is at most the product of their single-point probabilities, by sampling without replacement. Classes are independent. Hence $\E_\sigma(\widetilde r_s)_u\le \xi_s^u$ for falling factorials of order $u\le32$. Expanding the ordinary power gives $\E_\sigma\widetilde r_s^{32}\ll1+\xi_s^{32}$. Sum over $s$ and choose a permutation no worse than the mean. Use $\widetilde\Lambda\le\sum_s\widetilde r_s^{32}$. \hfill$\square$
+
+\newpage
+\section{A measurement of the late residual}
+Use the full sets here, before the optional excursion removal. At $m=19,k=12$, the earlier largest signed norm occurs at $j=15$. Divide each norm below by the same $\bar r=2652\cdot14990/2^{19}$. The residual is computed by subtracting the \emph{vectors} before taking norms.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$ & $i$ & Full & After averaging & Residual\\
+\midrule
+15 & 0 & 0.091389 & 0.091389 & 0\\
+15 & 1 & 0.091389 & 0.049339 & 0.080736\\
+15 & 9 & 0.091389 & 0.001209 & 0.091269\\
+17 & 11& 0.089176 & 0.000916 & 0.089424\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{build/lift-plot.pdf}
+\end{center}
+The two panels show normalized $L^{32}$ norms on a common square-root color scale. The orange outline marks $i_j$. The last level $j=18$ vanishes identically and is omitted. The projection is small at the later cuts. Most of the measured imbalance there remains in the residual, which can even have larger norm than the full difference. These values do not give an asymptotic decay rate.
+
+\topic{Exact quantities behind the figure}
+For each $i$ compute the integer vector $3^iF_{i,m}$ by cyclic correlation. Fold the vector by adding opposite halves. At each step record the differences before folding. At level $j$, dividing these differences by $3^i2^{m-j}$ gives $D_{i,j}$ on lower children. Subtract the numerators from $3^i$ times the original ones to obtain the residual numerators. The table stores maxima and sums of second and 32nd powers for both vectors.
+
+\newpage
+\section{What remains to be proved}
+The identity in (2) uses the actual normal coordinate and the drift away from the rational trefoil slope. It yields an exact product whose first crossing controls the exceptional trajectories. In the other direction the downward excursion bounds how many middle words can share one ternary projection. Neither use assigns an intrinsic wire distance to a closed curve.
+
+\topic{The open arithmetic question}
+For the genuine map, prove that every $S$ satisfying (10) and (11) obeys
+\[
+ |S|\le 2^{30m-32L+o(m)}
+\]
+uniformly in the level and the weight. Only $L\ge (29/32)m-o(m)$ can threaten the target since there are at most $Q$ shifts. By (13), a counterexample also requires repeated positive changes along the same shifts. Controlling an unweighted average over shifts would leave these large values unresolved.
+
+The comparison systems explain the role of the exact endpoint formula. A proof relying on the common data of page 9 would have to give the same answer for both permutations. A promising extra input would have to constrain which of the possible upper ternary digits occur together with a particular next parity sign, or show that shifts with such alignment reuse too many rows or columns. Theorem 4 specifies precisely the expansion needed to survive that second test.
+
+\topic{Reproduction}
+From the repository root, \texttt{make check} verifies the saved moments, exponent enclosures, small middle-word multiplicities and finite comparisons. Run \texttt{make reproduce-lift} to regenerate the 356 pairs of resolutions at $(10,7)$ and $(19,12)$ and compare seven small cases with direct counting. The first pair is an external control. Use \texttt{make lift} to build this paper. The transform modulus is checked against an integer upper bound on every coefficient. The checks use rational arithmetic for the displayed numerical bounds. The proofs are mathematical arguments without a Lean formalization.
+
+\topic{References}
+{\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/a5e4f13c630cdb4df6024b684a91cd7966e9d3a5/output/pdf/cancellation.pdf}{\emph{Winding geometry and cancellation}}, Theorems 3--5 and Corollary 6. This supplies the grouping criterion, the earlier entropy constants and the link to the actual tensor price.
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/6b41d4a4951659482a582a0705f293db2a69b2ab/output/pdf/shift-overlap.pdf}{\emph{Shift overlap in the Collatz tensor}}, Eq.~(8) and Theorem 9. The signed child difference in [2] is expressed here using the kernel $d_j$.
+
+[3] J.~A. Janik, \emph{Syracuse Dynamics on the Trefoil Knot}, v3, \S\S2--5, 11. Rational winding, slope correction and the distinction between the displayed torus and the orbit.
+
+[4] \href{https://github.com/johnjanik/ATG_Collatz/blob/d008a0b72beb76f19a7ec605555472e0b072f119/output/pdf/atg-collatz.pdf}{\emph{Arithmetic tensor geometry and Collatz}}, \S\S5--7. Integer endpoint identity, rotation count, 48-fold tensor and connection with two-block survival.}
+\end{document}

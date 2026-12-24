@@ -1,18 +1,20 @@
 # Arithmetic tensor geometry and Collatz
 
-[Winding geometry and cancellation (PDF)](output/pdf/cancellation.pdf) · [LaTeX source](note/cancellation.tex) · [Finite results](data/)
+[The lifted Collatz path and later shift bits (PDF)](output/pdf/lifted-cancellation.pdf) · [LaTeX source](note/lifted-cancellation.tex) · [Finite results](data/)
+
+[Winding geometry and cancellation (PDF)](output/pdf/cancellation.pdf) · [LaTeX source](note/cancellation.tex)
 
 [Shift overlap in the Collatz tensor (PDF)](output/pdf/shift-overlap.pdf) · [LaTeX source](note/shift-overlap.tex)
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The shift-overlap note proves the strict bound through $m=364$. The latest note extends the proved range of the signed estimate and gives a necessary and sufficient test for reaching the asymptotic bound by grouping shifts. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
+**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The shift-overlap note proves the strict bound through $m=364$. The latest note bounds the contribution of large winding excursions and proves cancellation on ternary averages at every bit level. The remaining problem is to control the discrepancy between those averages and the actual endpoints. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
 
 ## Does the trefoil determine the site geometry?
 
 The ATG price of a shared binary wire measures the distance between its sites. Four equally spaced points on the trefoil with intrinsic arclength violate the squared quadrilateral inequality for these distances. A shortest closed geodesic gives the same obstruction on a flat torus. The trefoil embedded in Euclidean space with chord distances remains a possible placement.
 
-At fixed times $i$, an exact winding coordinate $ai-bk_i$ with $b\ne0$ determines the cumulative odd count $k_i$ and conversely. Relabeling it cannot distinguish the trefoil slope from other slopes. Sections 1–2 of the latest note give a test for a stronger geometric claim. Hold the output tensor and sites fixed, change the auxiliary geometry, and compare the resulting bounds including the cost of transporting labels.
+At fixed times $i$, an exact winding coordinate $ai-bk_i$ with $b\ne0$ determines the cumulative odd count $k_i$ and conversely. Relabeling it cannot distinguish the trefoil slope from other slopes. Sections 1–2 of [Winding geometry and cancellation](output/pdf/cancellation.pdf) give a test for a stronger geometric claim. Hold the output tensor and sites fixed, change the auxiliary geometry, and compare the resulting bounds including the cost of transporting labels.
 
 ## The tensor question in Sections 6–7
 
@@ -24,9 +26,20 @@ $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
 
+### The uniform bound in Corollary 6
+
+The [latest note](output/pdf/lifted-cancellation.pdf) studies $E_m-\mathcal O=\log_2\Lambda-30m$ using the lift $(k_j,j)$, where $k_j$ counts odd steps. The normal coordinate $2j-3k_j$ must be corrected for the drift of $\log_2 3$ away from $3/2$.
+
+* **Actual paths.** An interval of $n$ steps with $w$ odd inputs has multiplier $3^w/2^n$. Proposition 1 bounds the normalized rank norm contributed by words with any interval reaching $2^{0.09232m}$ by $2^{0.906237m+O(\log m)}$, below the target exponent $29/32$.
+* **Averaging and signs.** Fix an integer endpoint for each row. Average its mass over the $3^i$ integers in $[0,3^{k+1})$ sharing its low $k+1-i$ ternary digits. Along each such progression the next sign flips after $2^j$ steps. Theorem 3 bounds the projected signed norm by $2^{0.906244m+O(\log m)}$ whenever $j-i\log_2 3\le0.0453m$. At $i=0$ this recovers the previous range for the original differences.
+* **What remains.** Write $Z_j(s)$ for the actual signed increment minus its projection at the first allowed $i$, after removing the exceptional words. For each $j,L$ take shifts with $Z_j(s)\ge2^L$. Consider a subset $S$ for which every $T\subseteq S$ uses at least $2^L |T|^{1/96}$ rows and at least that many columns. Theorem 4 shows that the uniform bound is equivalent to proving $2^{32L}|S|\le 2^{30m+o(m)}$ for all these choices. Equation (13) also forces repeated positive residuals along the same shifts in any failure.
+* **A limitation of winding data.** Theorem 5 gives two comparison systems with identical lifted words, genuine continuations and the same assigned endpoints modulo $2^h3^\ell$, with $h=\lfloor0.02m\rfloor$ and $\ell=\lfloor0.01m/\log_2 3\rfloor$. One meets the target and the other fails it by a linear amount. The comparison changes the fine assignment of endpoints, which the true Collatz map fixes. It supplies no counterexample for Collatz.
+
+At $(m,k)=(19,12)$, before removing exceptional words, the normalized $L^{32}$ imbalance at level 15 is $0.091389$. With nine ternary digits averaged, the projected norm is $0.001209$ and the residual norm is $0.091269$. These are separate vector norms. Page 12 plots every resolution at this weight.
+
 ### Cancellation and overlap together
 
-Equation (8) and Theorem 9 below refer to the [shift-overlap note](output/pdf/shift-overlap.pdf). The [latest note](output/pdf/cancellation.pdf) combines them in Corollary 6 on page 10.
+Equation (8) and Theorem 9 below refer to the [shift-overlap note](output/pdf/shift-overlap.pdf). [Winding geometry and cancellation](output/pdf/cancellation.pdf) combines them in Corollary 6 on page 10.
 
 * **Cancellation.** Theorem 3 extends the estimate on the signed differences $D_j$ to $j\le0.0453m$. Cutting the first parity word after $\lfloor j/\log_2 3\rfloor$ odd steps lets a fixed suffix and the revealed shift bits constrain an endpoint modulo powers of both 3 and 2. This bounds even the sum of absolute values. Cancellation at later levels remains to be proved.
 * **Grouping.** Write $\mathcal U=\sum_s r_s^{32}$. Theorem 4 defines $\Lambda$ by maximizing $\sum_s b_s^{1/3}$ over nonnegative shift weights. For each row set $U$, the weights of all shifts whose rows lie inside $U$ must sum to at most $|U|^{96}$. Impose the same constraints on columns. The best Theorem 9 estimate $P_{\rm grp}$, allowing arbitrary groupings across tensor powers, is $\tfrac32\log_2\Lambda+O(\log(m+1))$ bits.
@@ -71,18 +84,24 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. All three PDFs use pdfLaTeX. The figures in the original and latest notes use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. All four PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the original reductions, small endpoint counts, all 59 signed levels, the weight table, the overlap certificates, and the numerical constants. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, and the numerical constants. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
-| `make reproduce` | Regenerate and compare all seven tables, including the full profiles, then run the checks. |
-| `make cancellation` | Render the signed profile figure and compile the latest PDF. |
+| `make reproduce-lift` | Regenerate the dyadic and ternary profiles and compare every rank vector with direct counts on seven small instances. |
+| `make reproduce` | Regenerate and compare all eight tables, including the full profiles, then run the checks. |
+| `make lift` | Render the two panels of signed norms and compile the latest PDF. |
+| `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the two vector figures and compile all three PDFs. |
+| `make note` | Render the three vector figures and compile all four PDFs. |
+
+### Dyadic and ternary data
+
+[Lifted profiles](data/lifted_profile.csv) give the projected and residual differences on the full sets at $(10,7)$ and $(19,12)$. The [counter](src/lifted_ranks.cpp) takes the smallest initial representative per endpoint and correlates integer masses with the continuation indicator. The [generator](src/lifted_profile.py) folds pairs of children and subtracts before computing moments. For either vector, divide the maximum by `denominator` and the sum of powers of order $a$ by $2^j$ times `denominator` to the power $a$ to obtain the normalized moment. The [checker](src/check_lift.py) verifies consistency with the original data and tests direct ternary averaging independently of the transform.
 
 ### Cancellation and all-shift data
 

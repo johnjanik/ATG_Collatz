@@ -5,13 +5,15 @@ BUILD := build
 PDF := output/pdf/atg-collatz.pdf
 FOLLOWUP := output/pdf/shift-overlap.pdf
 CANCELLATION := output/pdf/cancellation.pdf
+LIFT := output/pdf/lifted-cancellation.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections note followup cancellation all
+.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift note followup cancellation lift all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
 	$(PYTHON) src/check_overlap.py
 	$(PYTHON) src/check_cancellation.py
+	$(PYTHON) src/check_lift.py
 
 $(BUILD):
 	mkdir -p $@
@@ -19,7 +21,7 @@ $(BUILD):
 $(BUILD)/%: src/%.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(BUILD)/rank_prefix $(BUILD)/address_moments: src/ntt.hpp
+$(BUILD)/rank_prefix $(BUILD)/address_moments $(BUILD)/lifted_ranks: src/ntt.hpp
 $(BUILD)/overlap_counts: CXXFLAGS += -march=native
 
 reproduce-overlap: $(BUILD)/rank_prefix $(BUILD)/overlap_counts
@@ -42,7 +44,12 @@ reproduce-intersections: $(BUILD)/large_intersections $(BUILD)/rank_prefix
 	cmp data/large_intersections_19_12.csv $(BUILD)/large_intersections.csv
 	$(PYTHON) src/check_cancellation.py --binaries
 
-reproduce: reproduce-overlap reproduce-profile reproduce-intersections $(BUILD)/address_moments $(BUILD)/count_windows
+reproduce-lift: $(BUILD)/lifted_ranks
+	$(PYTHON) src/lifted_profile.py > $(BUILD)/lifted_profile.csv
+	cmp data/lifted_profile.csv $(BUILD)/lifted_profile.csv
+	$(PYTHON) src/check_lift.py --binaries
+
+reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift $(BUILD)/address_moments $(BUILD)/count_windows
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -51,7 +58,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections $(BUILD)/
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation
+note: $(PDF) followup cancellation lift
+
+lift: $(LIFT)
+
+$(BUILD)/lift-plot.pdf: src/plot_lift.py data/lifted_profile.csv | $(BUILD)
+	$(PYTHON) src/plot_lift.py
+
+$(LIFT): note/lifted-cancellation.tex $(BUILD)/lift-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/lifted-cancellation.pdf $@
 
 cancellation: $(CANCELLATION)
 
