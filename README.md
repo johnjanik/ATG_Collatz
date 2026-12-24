@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[The common remainder (PDF)](output/pdf/common-remainder.pdf) · [LaTeX source](note/common-remainder.tex) · [Finite results](data/)
+[Joint bounds for the moment increments (PDF)](output/pdf/joint-increments.pdf) · [LaTeX source](note/joint-increments.tex) · [Finite results](data/)
+
+[The common remainder (PDF)](output/pdf/common-remainder.pdf) · [LaTeX source](note/common-remainder.tex)
 
 [Separation and the ninth moment (PDF)](output/pdf/ninth-moment.pdf) · [LaTeX source](note/ninth-moment.tex)
 
@@ -14,7 +16,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The strict price bound holds for every admissible pair through $m=419$. The latest note proves a two-block comparison for the ninth moment and identifies a loss from discarding the suffix quotient. A separate finite search excludes nine mutually separated endpoints in one entropy-depth class through $m=122$. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le46.26817m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.941727m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both new bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -31,6 +33,19 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Joint control of the increments in equation (11)
+
+[Joint bounds for the moment increments](output/pdf/joint-increments.pdf) studies equation (11) in [The common remainder](output/pdf/common-remainder.pdf). Write $Q=2^m$, $D=3^k$, $p=1/\log_2 3$ and $d=H_2(p)$. A word survives when its first $j$ parities contain at least $pj$ ones for every $j$. Let $h_u$ count surviving two-block starts $x+Qu$ with $0\le x<Q$.
+
+* **Counting starts.** At $b=\lfloor m/5\rfloor$, let $m_b(c)$ count surviving first words of weight $k$ whose integer endpoints equal $c\bmod 2^b$. Theorem 6 bounds both their sixth and ninth moments. All shifts sharing the same low $b$ bits use a common set of second-block prefixes. Applying Hölder's inequality to their union in Corollary 7 gives $\max_u h_u\le2^{0.941727m+o(m)}$ before merging rows. This argument uses the moment estimate through $k/m=0.642$ and the binomial count above it.
+* **Uniform price.** For $p\le k/m\le0.636$, Theorem 8 inserts the row union bound into [Theorem 1 on grouping shifts](output/pdf/endpoint-collisions.pdf). It gives $\log_2\Lambda\le30.845443m+o(m)$ and $\mathcal P\le46.26817m+o(m)$. The earlier whole-family construction gave a uniform coefficient of about $46.55782$. The price question is stronger than the count in Proposition 5.
+* **Binary increments at the entropy depth.** Set $h=\lfloor mH_2(k/m)\rfloor$, $V=\lfloor(D+\lfloor kD/(3Q)\rfloor)/2^h\rfloor$, $J=\lfloor\log_2 V\rfloor$ and $i=5\lfloor J/4\rfloor$. Theorem 10 proves
+  $$\sum_{j<i}L_j\le0.000706m+o(m).$$
+  At critical weight $i/m$ tends to $0.06255559\ldots$. The earlier estimate below $J$ controlled about $0.05004447m$ bits up to $o(m)$. Theorem 11 gives an upper exponent below $1.325836$ for the full critical ninth moment, improving on $1.330276$. The sufficient target is about $0.950956$.
+* **What remains.** At a given low residue $a$, each lift $v$ specifies a prefix and a translate of a suffix set. Equation (17) retains the full quotient of the suffix constant. Subtract each set's mean on that fiber. Theorem 12 reduces the remaining task to the signed sum of nine centered indicators at the same high digits, after discarding tuples satisfying the short linear relations in (18). The desired upper estimate is equation (19). Theorem 13 controls equal sums of three differences through the last bit. Proposition 14 gives a comparison family showing why this latter statistic leaves room for large ninth moments.
+
+The proof splits the parity sequence into five consecutive blocks and estimates the Fourier transform of each one at the frequencies selected by the common remainder. A cut at the largest value of $j+\log_2(3)(w-w_j)$ lets the binary prefix and ternary suffix estimates account for the real size of the block constant. The spacing lemmas use the subspace theorem and give no effective starting length.
 
 ### The common remainder in Proposition 8 and equation (19)
 
@@ -127,15 +142,15 @@ $$
 
 The next block sees the residue of the right side modulo $Q$. For starts in $[Q,2Q)$ the upper bits have the prescribed value $u=1$. Averages over all $u$ do not settle this case.
 
-Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask whether the tensor joining 48 choices of first and second blocks with the **same** upper bits admits an ATG cost at most $45m+o(m)$ in the near-critical weight range. This would reduce the two-block exponent to at most $0.946$. The simplest binomial lift preserves parity and fails the cost test. Section 9 explains the stronger, address-specific estimate needed for an actual divergence exclusion.
+Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask whether the tensor joining 48 choices of first and second blocks with the **same** upper bits admits an ATG cost at most $45m+o(m)$ in the near-critical weight range. The original implication would reduce the two-block exponent to at most $0.946$. The new direct count improves that consequence independently of the proposed price. The simplest binomial lift preserves parity and fails the cost test. Section 9 explains the stronger, address-specific estimate needed for an actual divergence exclusion.
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All seven PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All eight PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities and the suffix corrections on small cases. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations and both five-block formulas on small cases. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -145,14 +160,22 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-sieve` | Regenerate all 24 entropy-depth exclusion profiles and test both search modes on six smaller instances. |
 | `make reproduce-common` | Recompute the two remainder moment tables. Compare 15 small trees and 96 synthetic graphs with independent searches. |
 | `make reproduce-common-search` | Recompute all 40 searches including the controls. The two runs at length 118 take the most time. |
-| `make reproduce` | Regenerate and compare all nineteen tables, including the full profiles, then run the checks. |
+| `make reproduce-increments` | Regenerate both rotation tables and the primitive Fourier bounds through ten ternary digits. Run the independent checks. |
+| `make reproduce` | Regenerate and compare all twenty-two tables, including the full profiles, then run the checks. |
+| `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
 | `make endpoints` | Plot the price bounds and compile the endpoint PDF. |
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the six vector figures and compile all seven PDFs. |
+| `make note` | Render the seven vector figures and compile all eight PDFs. |
+
+### Joint increment data
+
+* [Primitive Fourier moments](data/primitive_moments.csv) give integer enclosures for the contribution from frequencies prime to three. The [generator](src/primitive_moments.py) lowers each probability to a multiple of $2^{-64}$ at every iteration. Divide `primitive_numerator` plus or minus `error_numerator` by `denominator`. The [checker](src/check_increments.py) separately sums the infinite gap law over residue classes through four trits and verifies the rate inequalities using rational arithmetic.
+* The [frequency counter](src/rotation_counts.py) records [ternary rotations](data/ternary_rotations.csv) for Lemma 5 and [binary rotations](data/rotation_counts.csv) for Lemma 9. Column `close` counts positive differences that can fit into the same phase interval after rotation. One plus this count bounds the occupancy. These are finite checks of the spacing formulas. The binary table includes two weights at $m=1024$.
+* The checker replays both block factorizations and every low-shift group at lengths 10 to 14. It also reconstructs the full difference classes from the shifted suffix sets at five small parameter choices.
 
 ### Common-remainder data
 

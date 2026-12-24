@@ -9,8 +9,9 @@ LIFT := output/pdf/lifted-cancellation.pdf
 ENDPOINTS := output/pdf/endpoint-collisions.pdf
 NINTH := output/pdf/ninth-moment.pdf
 COMMON := output/pdf/common-remainder.pdf
+INCREMENTS := output/pdf/joint-increments.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search common ninth note followup cancellation lift endpoints all
+.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -21,6 +22,7 @@ check:
 	$(PYTHON) src/check_ninth.py
 	$(PYTHON) src/check_sieve.py
 	$(PYTHON) src/check_common.py
+	$(PYTHON) src/check_increments.py
 
 $(BUILD):
 	mkdir -p $@
@@ -90,6 +92,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 	cmp data/entropy_sieve.csv $(BUILD)/entropy_sieve.csv
 	$(PYTHON) src/check_sieve.py --binaries
 
+reproduce-increments: | $(BUILD)
+	$(PYTHON) src/primitive_moments.py > $(BUILD)/primitive_moments.csv
+	cmp data/primitive_moments.csv $(BUILD)/primitive_moments.csv
+	$(PYTHON) src/rotation_counts.py binary > $(BUILD)/rotation_counts.csv
+	cmp data/rotation_counts.csv $(BUILD)/rotation_counts.csv
+	$(PYTHON) src/rotation_counts.py ternary > $(BUILD)/ternary_rotations.csv
+	cmp data/ternary_rotations.csv $(BUILD)/ternary_rotations.csv
+	$(PYTHON) src/check_increments.py
+
 reproduce-common: $(BUILD)/common_remainder $(BUILD)/remainder_moments
 	$(PYTHON) src/remainder_profile.py branches > $(BUILD)/remainder_branches.csv
 	cmp data/remainder_branches.csv $(BUILD)/remainder_branches.csv
@@ -105,6 +116,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-endpoints
 	$(MAKE) reproduce-ninth reproduce-sieve
 	$(MAKE) reproduce-common reproduce-common-search
+	$(MAKE) reproduce-increments
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -113,7 +125,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common
+note: $(PDF) followup cancellation lift endpoints ninth common increments
+
+increments: $(INCREMENTS)
+
+$(BUILD)/increments-plot.pdf: src/plot_increments.py data/primitive_moments.csv | $(BUILD)
+	$(PYTHON) src/plot_increments.py
+
+$(INCREMENTS): note/joint-increments.tex $(BUILD)/increments-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/joint-increments.pdf $@
 
 common: $(COMMON)
 

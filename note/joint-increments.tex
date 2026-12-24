@@ -1,0 +1,614 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Joint bounds for the Collatz moment increments},pdfsubject={Five-block Fourier estimates for endpoint classes and the ATG price}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Joint increments}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}A five-block estimate for Collatz}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\smth}{\operatorname{sm}}
+\newcommand{\aaS}{a_*}
+\newcommand{\bb}{\beta}
+\newcommand{\inc}{\mathcal I}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\ph}{\varphi}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}Joint bounds for the moment increments\par}
+{\sffamily\large\color{sea}The Collatz two-block count and the ATG price\par}
+\smallskip
+\callout{\textbf{Result.} The common remainder gives a uniform upper bound of $46.26817m+o(m)$ bits for the arithmetic tensor geometry (ATG) price. The requested $45m+o(m)$ remains open. A direct count of starts improves on the exponent sought in [4, Proposition 5].}
+
+\section{Three consequences of one estimate}
+Write $T(x)=x/2$ on even inputs and $(3x+1)/2$ on odd inputs. At each step record the input parity. A word survives if the number of ones in every prefix of length $j$ is at least $pj$, where $p=1/\log_2 3$. For $Q=2^m$ let $h_u$ count the $0\le x<Q$ for which $x+Qu$ survives $2m$ steps.
+
+\topic{Counting the prescribed starts}
+For \emph{every} upper address, including $u=1$, we obtain
+\begin{equation}
+ \boxed{\quad \max_{0\le u<Q} h_u \le 2^{0.941727m+o(m)} .\quad}
+ \label{starts}
+\end{equation}
+The one-block entropy exponent is $0.9499555\ldots$ and the desired implication in [4] was $0.946$. We count with multiplicity before merging equal endpoints. Pages 8--10 prove (1) and the new price estimate.
+
+\topic{The cumulative question in [1, equation (11)]}
+Let $J$ denote the earlier spacing depth $j_0$. We prove that the sum through depth $5\floor{J/4}$ costs at most $0.000706m+o(m)$. At the critical slope this depth is about $0.06256m$. For the full ninth moment we lower the critical upper exponent from $1.330276$ to $1.325836$. The target is about $0.950956$.
+
+\topic{The remaining question}
+Pages 15--16 reduce the later increments to a signed joint count with the exact suffix quotient. Tuples satisfying any of a family of short linear relations can be discarded. Pages 17--18 prove an all-level bound on sums of three differences and show why this statistic alone cannot close the argument. These results leave divergence and cycle exclusion open.
+
+\newpage
+\section{The common remainder and the target}
+All logarithms are binary. Put
+\[
+ \alpha=\log 3,\quad d=H_2(p),\quad \sigma=k/m,\quad
+ \aaS=H_2(\sigma),\quad D=3^k,\quad h=\floor{\aaS m},\quad H=2^h,
+\]
+where $H_2$ is binary entropy. Use $p\le\sigma\le0.636$ except where stated. All asymptotic errors are uniform in that range. A viable first word survives and has weight $k$. Its initial input $x\in[0,Q)$, one positions $i_1<\cdots<i_k$ starting at zero and endpoint $t$ satisfy
+\[
+ Qt=Dx+C,\quad C=\sum_{l=1}^k 2^{i_l}3^{k-l},\quad 0<C\le kD/3.
+\]
+Indeed $i_l\le\alpha(l-1)$. A parity prefix of length $s$ specifies one residue of $x\bmod 2^s$, since adding $2^s$ toggles the next parity. Write $[\,\cdot\,]_M$ for least residues, allowing denominators coprime to $M$.
+
+\topic{Quantities from [1, Theorems 6--8]}
+Let $X$ consist of distinct $t\bmod Q$. Choose one representative per row $z$ with constant $C_z$. Write $n_h(c)$ for the number of rows congruent to $c\bmod H$, and $T_9(h)=\sum_c n_h(c)^9$. Put
+\[
+ V=\floor{(D+\floor{kD/(3Q)})/H},\qquad J=\floor{\log V},
+ \qquad R_v=[QHv]_D\quad (|v|\le V).
+\]
+For $t=c+Hv$, $C\equiv Qc+R_v\bmod D$. All nine trajectories share $Qc\bmod D$. Allowing signed lifts lets the common origin move through the whole group.
+
+Take $N=2^n$ the least power of two above $(1+k/3)D$. Let $Z_j(a)$ count pairs $(z,v)$ with $C_z-R_v\equiv a\bmod2^j$. With uniform averages define
+\[
+ F_j=1+2^{j-n}Z_j,\qquad E_j=\av F_j^9,\qquad L_j=\log(E_{j+1}/E_j).
+\]
+By averaging the children, $L_j\ge0$. By [1], $1\le E_0=O(1)$ and $\log E_n=\log(1+T_9(h)/H)+O(\log m)$. The sufficient condition for the ATG bound is
+\begin{equation}
+ \sum_{j<n}L_j\le0.001m+o(m).
+ \label{aim}
+\end{equation}
+Our first step is an estimate on the Fourier transform of a shorter parity block.
+
+\newpage
+\section{New ternary frequencies}
+Write $\e(u)=\exp(2\pi\mathrm i u)$. Read independent bits in reverse order with success probability $\tau$. Let $g_l$ be the successive gaps to ones, counting the success, so $\Pr(g_l=j)=\tau(1-\tau)^{j-1}$ for $j\ge1$. Define in $\Z/3^r\Z$
+\[
+ Y_r=\sum_{l=1}^r3^{l-1}2^{-(g_1+\cdots+g_l)},\qquad
+ f_r(\xi)=\av\,\e(\xi Y_r/3^r).
+\]
+If the bits come from a fixed length-$l$ block of weight $r$ and constant $S$, then $[2^{-l}S]_{3^r}$ is exactly this sum. Any restriction on where the $r$th success occurs can be dropped when upper bounding the probability of a congruence.
+
+For even $q$ write
+\[
+ A_r=\sum_{\xi\bmod3^r}|f_r(\xi)|^q,\quad A_0=1,\qquad
+ D_r=A_r-A_{r-1}=\sum_{3\nmid\xi\bmod3^r}|f_r(\xi)|^q.
+\]
+Reduction to fewer digits preserves the law. Thus $D_r$ is just the contribution from frequencies first appearing at depth $r$.
+
+\topic{Lemma 1 \quad A bound for every longer block}
+For $s\ge0$, $r\ge1$ one has
+\begin{equation}
+ D_{s+r}\le A_sD_r,\qquad
+ A_l\le A_{r-1}(1+D_r)^{l-r+1}\quad(l\ge r).
+ \label{primitive}
+\end{equation}
+\textbf{Proof.} Write $|f|^q$ using $q$ independent copies, with half the signs positive. After the first $s$ gaps of each copy the signed sum has the form
+\[
+ B+3^s\sum_{l=1}^q u_lY_r^{(l)}
+\]
+where $B$ and the units $u_l$ are fixed by these gaps and the remaining copies are independent. Sum over the $3^s$ lifts of each unit frequency modulo $3^r$. The sum vanishes unless $B=0\bmod3^s$. In that case the absolute contribution summed over the base frequencies is at most $3^s D_r$ by H\"older, since each $u_l$ permutes the units. Orthogonality gives probability $A_s/3^s$ for the congruence on $B$. This proves the first bound. Use $A_s\le A_{s+r-1}$ and iterate. \hfill$\square$
+
+The use of $D_r$ in (3) allows a small growth rate even when the first few trits have a substantial bias.
+
+\newpage
+\section{An integer certificate for the rates}
+For $q=4,6$ use the indicated tilt $\tau_q$. The following are outward bounds at $r=10$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$q$&$\tau_q$&Lower $D_{10}$&Upper $D_{10}$&$c_q>\log(1+D_{10})$\\
+\midrule
+4&0.638&0.0297715&0.0297716&0.042325\\
+6&0.6361&0.0001849&0.0001850&0.000267\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $A_r\ll 2^{c_qr}$ for either law at all depths. The finite certificate uses no numerical evaluation of complex phases.
+\begin{center}
+\includegraphics[width=.97\linewidth]{build/increments-plot.pdf}
+\end{center}
+\topic{How to verify the table}
+Start with unit mass at zero at depth zero. To lift from $r-1$ to $r$ start a new array $P$ at zero. For each of 55 simultaneous iterations replace $P(x)$ by
+\[
+ \tau_q\,\mathbf 1_{y\equiv1\bmod3}\,P_{\rm prev}((y-1)/3)
+ +(1-\tau_q)P(y),\qquad y=[2x]_{3^r},
+\]
+rounding down to a multiple of $2^{-64}$. Here the first term is used only when the index is integral. This is a lower approximation to the law by conditioning on the first reversed bit. The success contributes $(1+3Y_{r-1})/2$ and failure gives another independent copy divided by two.
+
+Let $B$ be the $q/2$-fold convolution of the resulting subprobability on $\Z/3^r\Z$. Parseval gives its primitive moment as $3^r\sum B^2-3^{r-1}\sum \bar B^2$, with $\bar B$ folded onto the preceding modulus. The absolute error is at most $2\cdot3^{r-1}q(1-\sum P)$, by the missing mass at each frequency. This is below $6.1\cdot10^{-10}$ at depth ten for both rows.
+
+\newpage
+\section{Why the suffix quotient affects sampling}
+Consider a block of length $b$, weight $w$ and constant $C_B$ computed with positions starting at zero. The block may be inside a surviving word and need not survive on its own. Give each bit string $B$ its product probability $\pi_\lambda(B)=\lambda^w(1-\lambda)^{b-w}$ with $p\le\lambda\le0.636$.
+
+Record the first time $t$ maximizing $j+\alpha(w-w_j)$, where $w_j$ is the number of ones seen by time $j$. Let $r=w-w_t$, $l=b-t$ and
+\[
+ C_B=3^rP+2^t S,\qquad M=2^t3^r .
+\]
+Then $M\ge2^b$, and $r\ge pl$ by comparing to $j=b$. Each term of $C_B$ is at most $M/3$, by comparison just before its one position. Thus $C_B\le bM/3$. This records the real size even when the suffix quotient makes it much larger than $2^b$.
+
+\topic{Lemma 2 \quad Signed sums at the block scale}
+Restrict to fixed $w,t,r$ and define
+\[
+ G(\theta)=\sum_B \pi_\lambda(B)\,\e(\theta C_B).
+\]
+Then, uniformly in these choices,
+\begin{equation}
+ M\int_0^1 |G(\theta)|^q\,d\theta\ll 2^{\bb_q b},
+ \qquad \bb_4=0.02734,\quad \bb_6=0.00067 .
+ \label{energy}
+\end{equation}
+
+\textbf{Proof.} The integral is the probability of exact equality of two sums of $q/2$ independent constants, with every word in the given family. This forces the signed sums of the $P$'s and of the $S$'s to vanish modulo $2^t$ and $3^r$ respectively. For an upper bound remove the maximizing-time condition and keep the lengths and weights on the two sides of the cut. The prefix and suffix events now use disjoint sets of bits.
+
+For the first $t$ bits the common weight $w-r$ allows us to replace each $P$ by $-3^{w-r}x\bmod 2^t$, with $x$ the input residue. Drop the weight constraint after canceling the common unit. Conditional on the preceding parities, the next input bit equals the next parity up to a fixed flip. The next bit of the signed sum includes a fixed carry. Its required value has conditional probability at most $(1+|2\lambda-1|^q)/2$. The resulting prefix factor is at most
+\[
+ 2^{-t}(1+0.272^q)^t .
+\]
+
+\newpage
+\section{From exact sums to sampled frequencies}
+For the remaining $l$ bits keep their common weight $r$ while changing to $\tau_q$. If $l>0$, set $\gamma=r/l\ge p$. The change of law for each word costs
+\[
+ 2^{l\,B(\gamma)},\qquad B(\gamma)=\gamma\log(\lambda/\tau_q)
+              +(1-\gamma)\log((1-\lambda)/(1-\tau_q)).
+\]
+Multiply all suffix constants by the same unit $2^{-l}\bmod3^r$ and drop the finite-length restrictions by extending each reversed string independently. The suffix probability is bounded by $2^{qlB(\gamma)}3^{-r}A_r$. With $l=0$ take this factor to be one.
+
+The function $c_q\gamma+qB(\gamma)$ decreases in $\gamma$ because
+\[
+ c_q+q\log\frac{0.636(1-\tau_q)}{0.364\,\tau_q}<0.
+\]
+At $\gamma=p$, the maximum over $\lambda$ occurs at $p$. With $\KL$ denoting binary relative entropy in bits, both $pc_q+q\KL(p\Vert\tau_q)$ and $\log(1+0.272^q)$ are below $\bb_q$. Multiply the two probability bounds by $2^t3^r$. This proves (4). \hfill$\square$
+
+\topic{Lemma 3 \quad Sampling on a sparse list}
+Suppose any arc of length $2^{-b}$ contains at most $2^{o(m)}$ members of a list of phases $\theta_\xi$, with repetitions. For the block polynomial $G_w$ including \emph{all} words of weight $w$, and $b=O(m)$,
+\begin{equation}
+ \sum_\xi |G_w(\theta_\xi)|^q\le 2^{\bb_q b+o(m)}\qquad(q=4,6).
+ \label{sample}
+\end{equation}
+\textbf{Proof.} First fix $t,r$. Average $|G|^q$ on a length $2^{-b}$ interval starting at each sample and add the integral of its absolute derivative on that interval. This bounds the sample value. Each point lies in at most $2^{o(m)}$ such intervals, so the sum is bounded by
+\[
+ 2^{o(m)}\big(2^b+O(q b M)\big)\int |G|^q .
+\]
+Indeed $|G|^q=|G^{q/2}|^2$. Apply Cauchy--Schwarz to its derivative and Parseval to $G^{q/2}$, of degree at most $qbM$. Use (4), $M\ge2^b$ and the triangle inequality over polynomially many $t,r$. \hfill$\square$
+
+\callout{Controlling only the binary congruence would leave a factor $M/2^b$. The place where we split the block pays for the entire real size using the two congruences together.}
+\newpage
+\section{Using five independent blocks}
+We use counting measure for frequency sums and uniform measure for averages on a finite group. For a mass $\mu$ on $\Z/M\Z$ write $\widehat\mu(\xi)=\sum_x\mu(x)\e(\xi x/M)$. Let $\nu$ be the probability law of a translating variable. The density $f=M(\mu*\nu)$ has Fourier coefficients $\widehat\mu\,\widehat\nu$.
+
+\topic{Lemma 4 \quad A common estimate for the two groups}
+Suppose $\widehat\mu$ is a sum of polynomially many products of five factors from (5), one per length-$b$ block, with possible additional factors of modulus at most one. On a set of frequencies $\mathcal R$, assume each block's phase list satisfies the sampling condition of Lemma 3. Then
+\begin{align}
+ \sum_{\xi\in\mathcal R}|\widehat\mu(\xi)|^{6/5}
+   &\le 2^{0.00067b+o(m)},\nonumber\\
+ \sum_{\xi\in\mathcal R}|\widehat\mu(\xi)|^{9/8}
+   &\le 2^{\bb b+o(m)},\qquad \bb=0.00568.
+ \label{product}
+\end{align}
+Indeed apply H\"older with five equal exponents to each product. For the second inequality the required power is $45/8=(3/16)4+(13/16)6$. Log convexity gives $(3\bb_4+13\bb_6)/16<\bb$. Sum the products by the triangle inequality.
+
+If $|\widehat\nu|$ is bounded by a sum of indicators of such sets with nonnegative coefficients totaling $2^{o(m)}$, the triangle inequality and Hausdorff--Young give
+\begin{equation}
+ \av |f|^6\le 2^{5\bb_6 b+o(m)},\qquad
+ \av |f|^9\le 2^{8\bb b+o(m)}.
+ \label{HY}
+\end{equation}
+For example $\|f\|_9\le\|\widehat\mu\,\widehat\nu\|_{9/8}$ by interpolating Fourier inversion and Parseval.
+
+\topic{Which sets of frequencies occur?}
+A uniform translate over consecutive lifts $-V',\ldots,V'$ gives a geometric sum with modulus bounded by $\min(1,1/(V'\|\theta\|))$, with $\|\cdot\|$ the distance to the nearest integer. Split the phase circle into $V'$ half-open intervals of length $1/V'$. The sum of the suprema of this bound over the intervals is $O(1+\log V')$. Thus it suffices to check (5) on the inverse image of each interval, uniformly in its location. The two applications have different phases.
+
+\callout{For endpoint classes the group has order $3^k$. For the increments it has order $2^i$. In each case five consecutive parity blocks produce five rotations of the same frequency. The spacing proofs use the survival inequality at each block end.}
+
+\newpage
+\section{Endpoint classes at a fifth of the length}
+Here take $b=\floor{m/5}$, $B=2^b$ and $V'=\floor{(D+\floor{kD/(3Q)})/B}$. For pages 8--9 allow the larger range $p\le\sigma\le0.642$. Use $\lambda=p$ throughout this application.
+
+Place mass $\pi_p$ at $[C]_D$ for each word of weight $k$ satisfying the survival tests just at the ends of the five blocks. Call the resulting measure $\mu$. This enlargement is made on positive masses before the Fourier transform. Fixing the five block weights and the at most four final bits leaves independent choices in the blocks. For a block beginning at $s=0,b,\ldots,4b$ and ending at cumulative weight $W$ the contribution to $C$ is $2^s3^{k-W} C_B$. The phase in (5) is therefore
+\[
+ \theta_\xi=2^s\xi/3^W\bmod 1,\qquad 3^W\ge 2^{s+b}.
+\]
+Let $\nu$ be uniform over the shifts $-QBv\bmod D$ for $|v|\le V'$, counting lifts. The intervals on page 7 restrict $[QB\xi]_D/D$.
+
+\topic{Lemma 5 \quad Spacing after each ternary rotation}
+On each such interval, any arc of length $2^{-b}$ contains $2^{o(m)}$ of the $\theta_\xi$.
+
+\textbf{Proof.} We use the $S$-adic subspace theorem [5] as in [2]. In dimension two, with independent linear forms at each of $\infty,2,3$, the product of the absolute values is at least $2^{-o(m)}$ on integer points of height $2^{O(m)}$ where it is nonzero. This follows off finitely many lines for each fixed exponent. Along each exceptional line, multiplying a primitive vector by a nonzero integer increases the product weakly.
+
+Fix $\eps>0$ and subdivide the arc into pieces of length at most $2^{-b-\eps m}$. Two different samples in a piece would give a nonzero integer $r$ with $|r|<D/V'\ll 2^b$ by subtracting the two residues $[QB\xi]_D$. In fact $D/V'\le 2^b+o(1)$ since $V'\ge D/2^b-1$. Thus $|r|\le 2^b<3^W$. The least absolute residue $y$ of $2^s\Delta\xi\bmod3^W$ is nonzero. It satisfies
+\[
+ 2^{m+b-s} y-3^W z=r,\qquad |y|\le3^W 2^{-b-\eps m}.
+\]
+Here $z\ne0$ since $m+b-s\ge2b$. With $U=2^{m+b-s}y$, $V''=3^W z$, take $U,U-V''$ at infinity and the coordinate forms at $2,3$. The product is at most $|yr|/3^W\ll2^{-\eps m}$, impossible for large $m$. Let $\eps$ decrease to zero. \hfill$\square$
+
+\newpage
+\section{A bound before merging endpoints}
+Let $m_b(c)$ count viable \emph{words} with $t\equiv c\bmod B$. Put $\delta=\sigma-p$ and set $\lambda_0=\log(p/(1-p))$. The common mass of a weight-$k$ word under the tilt $p$ is $2^{-dm+\lambda_0\delta m}$.
+
+\topic{Theorem 6 \quad Two moments of the actual class counts}
+For $(q,\eta)=(6,0.00067)$ or $(9,0.00568)$,
+\begin{equation}
+ \log\sum_{c\bmod B}m_b(c)^q
+ \le q(d-\lambda_0\delta)m-(q-1)(1-\eta)b+o(m).
+ \label{shallow}
+\end{equation}
+\textbf{Proof.} Apply (7) to $f=D(\mu*\nu)$ on page 8. For each $0\le a<D$, every word counted by $m_b([a]_B)$ satisfies $t=a+Bv$ for $|v|\le V'$, because $0\le t\le D+\floor{kD/(3Q)}$. Hence
+\[
+ f([Qa]_D)\ \ge\
+ \frac{D}{2V'+1}\,2^{-dm+\lambda_0\delta m}\,m_b([a]_B).
+\]
+Multiplication by $Q$ permutes the group. Each class occurs at least $\floor{D/B}$ times and $D/(2V'+1)\asymp B$. Averaging the $q$th powers proves (8). The choice to keep all words in $\mu$ is essential for using (8) directly on starts. \hfill$\square$
+
+\topic{Corollary 7 \quad All prescribed upper addresses}
+Let $Y$ consist of $0\le y<Q$ whose first $j$ parities have weight at least $pj-\delta m$ for every $j\le m$. Let $y_j$ count its residues modulo $2^j$ and $a_k$ the viable first words. Counting with the same tilt at $p$ gives
+\[
+ \log a_k\le(d-\lambda_0\delta)m,\qquad
+ \log y_j\le dj+\lambda_0\delta m
+\]
+since second prefixes need weight at least $pj-\delta m$. For a shift fixed modulo $B$, all contributing rows lie over at most $y_b$ classes. By H\"older their total number, including repetitions, is at most
+\[
+ U=y_b^{5/6}\left(\sum_{c\bmod B}m_b(c)^6\right)^{1/6}.
+\]
+Inserting (8) and $b=m/5+O(1)$ gives
+\begin{equation}
+ \frac{\log U}m\le d-\frac{1-d-0.00067}{6}-\frac{\lambda_0\delta}{6}+o(1).
+ \label{rows}
+\end{equation}
+The shift is $Du$ because $T^m(x+Qu)=T^m(x)+Du$ on each first word. The constant in (9) is below $0.941727$. For $\sigma>0.642$ use $H_2(0.642)<0.941011$. Summing over $k$ proves (1). \hfill$\square$
+
+\newpage
+\section{What the estimate gives for ATG}
+Return to $p\le\sigma\le0.636$. The two-block tensor in [4] uses 48 independent first inputs with a common upper address at a third site. For the price one may merge equal endpoints and relabel the third site by $s=Du\bmod Q$, as in [3]. The rows available to shift $s$ are $R_s=X\cap(Y-s)$.
+
+\topic{Theorem 8 \quad A uniform improvement in the price}
+For the unit equilateral placement and the ATG price of [3,4],
+\begin{equation}
+ \boxed{\quad \PP\le 46.26817m+o(m).\quad}
+ \label{price}
+\end{equation}
+The grouping quantity $\Lambda$ in [3] satisfies $\log\Lambda\le30.845443m+o(m)$.
+
+\textbf{Proof.} Group shifts with the same residue modulo $2^b$. Even the \emph{union} of the rows over each group lies over the $y_b$ classes used on page 9. By [3, Theorem 1],
+\[
+ \PP\le\tfrac32\log W,\qquad \Lambda\le W,\qquad
+ W=U^{31} a_k y_b^{31/95} y_m^{64/95}.
+\]
+The three counting estimates on page 9 imply
+\[
+ \frac{\log W}{m}
+ \le 32d-\frac{31}{6}(1-d-0.00067)
+       +\left(\frac{31}{475}+\frac{64}{95}\right)d
+       -\frac{31}{6}\lambda_0\delta+o(1).
+\]
+The maximum of the displayed main term is below $30.845443$. This proves (10). \hfill$\square$
+
+\topic{How much more would suffice?}
+For comparison, the whole-family estimate $48\log a_k+(96/95)\log y_m$ from [6] has uniform leading coefficient $46.557820\ldots$. The grouping target $\log W\le30m+o(m)$ would follow at this same depth if the constant in (9) at $\delta=0$ could be lowered to
+\[
+ \frac{30-d-(31/475+64/95)d}{31}=0.91445\ldots
+\]
+with the same dependence on $\delta$.
+
+\callout{The estimate on starts is stronger than what the proposed price would have implied for that count. It does not reverse the implication. A tensor construction still has to account for the cost of a common shift across the 48 copies.}
+\newpage
+\section{Frequencies for the binary increments}
+We now return to (2). Set $b=\floor{J/4}$, $i=5b$ and $B=2^i$. Thus $i-b\le J$, $J=(\alpha\sigma-\aaS)m+O(1)$ and $i<0.078m$ for large $m$. Define $z_v=\floor{QHv/D}$, including for negative $v$. Since $R_v=QHv-Dz_v$, a hit in $Z_i(a)$ requires
+\begin{equation}
+ x\equiv z_v-D^{-1}a\bmod B .
+ \label{prefix}
+\end{equation}
+The lifts share the same translation. We use two measures on $\Z/B\Z$.
+
+\topic{The prefix distribution}
+Give mass $\pi_\lambda$ to the length-$i$ input residues whose words satisfy survival at every block end $b,2b,\ldots,5b$. Use $\lambda=\sigma$ or $\lambda=p$. The full input residue determined by those $i$ bits is $[-C_i/3^{w_i}]_B$. For fixed block weights the transform factors into five block polynomials with phases
+\begin{equation}
+ \theta_\xi=\frac{[-3^{-W}\xi]_{2^{i-s}}}{2^{i-s}},
+ \qquad s=0,b,\ldots,4b,\quad W=w_{s+b}.
+ \label{dyadic}
+\end{equation}
+This follows by summing the individual inverse addresses $-2^s C_B/3^W$ in $\Z/B\Z$. Multiplicative inverses here are binary modular inverses.
+
+\topic{The lift distribution}
+For the correlation with $z_v$ one needs the modulus of the average of $\e(\xi z_v/B)$. Put $r=[QHv]_D$. We have
+\[
+ \e(\xi z_v/B)=\e(2^{m+h-i}\xi v/D)\,\e(-\xi r/(BD)).
+\]
+Expand the second factor over $r\bmod D$. At integer frequency $l$ with $|l|\le(D-1)/2$ its coefficient has modulus $\ll (1+|l|)^{-1}$, uniformly in $0\le\xi<B$, by summing a geometric series. The first two terms near zero can be bounded by one. The resulting lift phases are
+\[
+ \frac{2^{m+h-i}(\xi+lB)}{D}\bmod1.
+\]
+Use the interval majorant on page 7 with $V'=V$ for each $l$. Its total coefficient cost including the sum over $l$ is $O((1+\log V)(1+\log D))$. It remains to prove spacing for (12) on each of these sets.
+
+\newpage
+\section{Spacing after a binary rotation}
+\topic{Lemma 9 \quad A three-variable comparison}
+Take frequencies $0\le\xi<B$ for which $[2^{m+h-i}\xi]_D/D$ lies in any given circular interval of length $1/V$. In each arc of length $2^{-b}$ there are at most $2^{o(m)}$ values of (12), counted with multiplicity.
+
+\textbf{Proof.} Partition the range of $\xi$ into $O(2^{\eps m})$ intervals of length at most $2^{i-\eps m}$, for fixed small $\eps>0$. A pair in one interval mapping into the same arc gives integers
+\[
+ 0<|x|=|\Delta\xi|\le 2^{i-\eps m},\quad
+ x=3^W a+2^{i-s}y,\quad |a|\le 2^{i-s-b},
+ \qquad 2^{m+h-i}x=Dz+r,\quad |r|\le D2^{-J}.
+\]
+Here $z\ne0$ since $2^{m+h-i}>D$ and $r\ne0$ since $|x|<D$. Write $\smth(x)$ for the largest divisor of $|x|$ supported on $2,3$. The two-variable product used on page 8 gives
+\begin{equation}
+ 2^{-o(m)}\le\frac{|x|\,|r|}{D\smth(x)} .
+ \label{small}
+\end{equation}
+Indeed use $U=2^{m+h-i}x$, $V''=Dz$ and discard the additional divisors of $z$. Thus $\smth(x)\gg 2^b$ is impossible as $i-b\le J$. This rules out $a=0$ or $y=0$ because $i-s\ge b$ and $3^W\ge2^{s+b}$.
+
+Set $X'=2^{m+h-i}3^W a$, $Y'=2^{m+h-s}y$, $Z'=Dz$. Use real forms $X',X'+Y',X'+Y'-Z'$ and the coordinate forms at both finite places. The product is at most
+\[
+ \frac{2^{m+h-s-b}3^W\cdot2^{m+h-\eps m}\cdot D2^{-J}}
+      {2^{2(m+h)-i-s}3^W D}
+ \le 2^{-\eps m}.
+\]
+The subspace theorem puts these triples of height $2^{O(m)}$ in finitely many fixed rational planes $uX'+vY'+wZ'=0$ for large $m$. If $v\ne0$, then $3^W\mid vy$, hence $3^W\mid vx$, contradicting (13). If $v=0$, all coordinates are nonzero so $w\ne0$ and $2^{m+h-i}\mid wz$. This is impossible since $0<|z|\ll2^{m+h}/D$ and $i<0.078m$. Thus each small interval contributes at most one frequency. Let $\eps$ decrease to zero. \hfill$\square$
+
+\newpage
+\section{The cumulative bound through five blocks}
+Let $P_\lambda(x)$ denote the mass on the prefix input from page 11. Define the normalized correlation
+\[
+ f_\lambda(a)=\frac{B}{2V+1}\sum_{|v|\le V}
+ P_\lambda\big([z_v-D^{-1}a]_B\big).
+\]
+The change of variable $a\mapsto D^{-1}a$ just permutes the classes. By the frequency expansion on page 11, Lemma 9 and (7),
+\begin{equation}
+ \av_a f_\lambda(a)^9\le 2^{8\bb b+o(m)}
+ \quad\text{for }\lambda=p,\sigma,\qquad \bb=0.00568.
+ \label{correlation}
+\end{equation}
+The majorant applies also to shifted intervals since the term $lB$ cancels in the spacing proof.
+
+\topic{Theorem 10 \quad A joint bound beyond the earlier cutoff}
+At $i=5\floor{J/4}$,
+\begin{equation}
+ \boxed{\quad \sum_{j<i}L_j\le 8\bb b+o(m)
+                        \le 0.000706m+o(m).\quad}
+ \label{partial}
+\end{equation}
+\textbf{Proof.} Every weight-$k$ word has probability $2^{-\aaS m}$ under $\sigma$. For fixed $v,a$, (11) fixes the entire prefix. Even keeping every admissible completion, the number of representatives is at most $2^{\aaS m}P_\sigma([z_v-D^{-1}a]_B)$. Therefore
+\[
+ F_i(a)\le 1+\frac{(2V+1)2^{\aaS m}}N f_\sigma(a).
+\]
+The prefactor is bounded, since $2^{\aaS m}<2H$ and $V\asymp D/H$. Apply (14) and use $E_0\ge1$. The numerical claim follows from $J/m\le\alpha\cdot0.636-H_2(0.636)+o(1)<0.062083+o(1)$. \hfill$\square$
+
+\topic{Which increments does this cover?}
+At critical weight $i/m\to5(1-d)/4=0.06255559\ldots$. At the upper weight edge the limit is about $0.07760334$. The previous argument [1, Theorem 8] gave $o(m)$ below $J$ and $0.000982m+o(m)$ through $J+\floor{0.00046m}$. Here the extra length is $J/4+O(1)$, at least $0.01251m+O(1)$ throughout the range. The proof estimates the moment at the end of the interval and uses nonnegativity for every earlier cut.
+
+\newpage
+\section{An improved bound at the last bit}
+For each $a\bmod B$, let $K(a)$ count the lifts $|v|\le V$ whose input residue (11) passes survival at all five block ends. At given $v$ and a specified \emph{full} difference modulo $N$, there is at most one row. Indeed the differences lie in $(-D,kD/3]$, of length less than $N$, and the constant determines $x\bmod Q$. So $Z_n(a+By)\le K(a)$.
+
+\topic{Theorem 11 \quad A bound on the entire sum}
+Uniformly in the admissible range,
+\begin{align}
+ \sum_{j<n}L_j&\le
+ 8\big(J-(1-d)i+\bb b\big)+o(m)
+ \le 7.51092J+o(m),\nonumber\\
+ \log T_9(h)&\le\aaS m+
+    \min\{7.51092J,\ 8(m-h)\}+o(m).
+ \label{terminal}
+\end{align}
+\textbf{Proof.} Every surviving prefix has weight at least $pi$, hence mass at least $2^{-di}$ under the tilt $p$. It follows that
+\[
+ K(a)\le (2V+1)2^{-(1-d)i} f_p(a).
+\]
+Take the conditional mean over the high digits. Since $\av_y F_n(a+By)=F_i(a)$,
+\[
+ E_n\le\av_a (1+K(a))^8 F_i(a)
+ \le\|1+K\|_9^8\,\|F_i\|_9 .
+\]
+Apply (14) to both factors, using the bound on $F_i$ from page 13. This gives the first line since $i=5b$ and $b=J/4+O(1)$. The comparison on page 2 and the trivial cap of $2^{m-h}$ rows per class prove the second. \hfill$\square$
+
+\topic{Size of the improvement}
+For $k=\ceil{pm}$ we obtain
+\[
+ \limsup_{m\to\infty}m^{-1}\log T_9(h)
+ \le d+8(1-d)\left(1-\tfrac54(1-d)+\tfrac{\bb}{4}\right)<1.325836 .
+\]
+The old coefficient of $J$ was $8d=7.599644\ldots$ [2]. The target in (2) requires a much larger improvement. The step that still allows the loss is bounding every terminal class by the entire list of eligible lifts $K(a)$. A lift needs a compatible suffix at the \emph{same high digits} as all the others.
+\newpage
+\section{A signed test with the exact quotient}
+Fix $a\bmod B$ and let $y\bmod M$, $M=N/B$, denote the remaining high digits of the common difference. For each $|v|\le V$ the prefix in (11) gives weight $w_v$ and constant $P_v$. Put
+\[
+ R'_v=3^{k-w_v},\qquad q_v=\frac{R'_vP_v-R_v-a}{B}.
+\]
+This is an integer by (11) and the prefix composition formula. Even an invalid prefix has $w_v\le i<k$. Let $\mathcal S_v$ be the set of suffix constants on the chosen representatives with that prefix, empty if none exist. For a full word $C=R'_vP_v+B S$. Therefore
+\begin{equation}
+ I_v(y)=\mathbf 1_{\{[y-q_v]_M\in\mathcal S_v\}},\qquad
+ Z_n(a+By)=\sum_v I_v(y).
+ \label{quotient}
+\end{equation}
+Indeed $0\le S<M$ by the bound on $C$, and the constant determines the input. Testing membership requires the pair
+\[
+ \left([y']_{R'_v},\ \floor{y'/R'_v}\right),\qquad y'=[y-q_v]_M,
+\]
+from a single permitted suffix. This retains the quotient from [1, Theorem 1]. Define $\eta_v=|\mathcal S_v|/M$ and $g_v=I_v-\eta_v$. Then $\sum_v g_v=F_n-F_i$ on this fiber.
+
+\topic{Theorem 12 \quad Only tuples without short relations remain}
+Put $K_0=\floor{2^{m/152000}}$, $D_0=3^{k-i}$. For an ordered nine-tuple of lifts, discard it if some nonzero integer vector $(r_j,s_j)_{j=1}^9$ of maximum norm at most $K_0$ satisfies
+\begin{equation}
+ \dist\left(\sum_{j=1}^9(r_j v_j+s_j q_{v_j}),D_0\Z\right)\le K_0.
+ \label{short}
+\end{equation}
+The test depends on $a$. Repetitions are discarded. Then (2) is equivalent to the single upper estimate
+\begin{equation}
+ \boxed{\quad \av_{a,y}\sum_{\text{retained tuples}}\prod_{j=1}^9 g_{v_j}(y)
+                 \le 2^{0.001m+o(m)}.\quad}
+ \label{signed}
+\end{equation}
+The products are signed. Bounding the sum of their absolute values would be stronger than needed.
+
+\newpage
+\section{Proof of the reduction to mixed products}
+\topic{How many lifts can a relation force?}
+Modulo $D_0$ one has $q_v\equiv -B^{-1}a-2^{m+h-i}v$. For any coefficient pair $(r,s)\ne(0,0)$ in (18), the map
+\[
+ v\longmapsto r v+s q_v\bmod D_0
+\]
+is injective on $[-V,V]$ for large $m$. To see this put $c=r-2^{m+h-i}s$. If one coefficient is zero the power of three dividing $c$ is at most $K_0$. Otherwise $c\ne0$ by size. Apply the two-variable theorem on page 8 to $(U,W)=(r,2^{m+h-i}s)$ with coordinate forms at the real and binary places and $U,U-W$ at 3. The product is at most $|rs|3^{-\nu_3(c)}$. Thus
+\[
+ \gcd(c,D_0)\le K_0^2\,2^{o(m)},\qquad
+ D_0/\gcd(c,D_0)>2V,
+\]
+using $i<0.078m$, $J\le0.062083m+O(1)$ and $D\ge Q$. This proves injectivity. For each relation, choose a slot with nonzero coefficient pair. Given the other eight lifts, at most $2K_0+1$ choices remain in this slot.
+
+\topic{Absorbing the discarded terms}
+Put $T=F_n+F_i$ with the low argument understood. Then $\sum_v|g_v|\le T$, $|g_v|\le1$ and $\av T=O(1)$. For a fixed relation, sum over the eight free slots first, bounding the ninth factor by one. Summing over relations gives a bound for the discarded absolute products of $(2K_0+1)^{19}T^8$. Its average is at most
+\[
+ 2^{m/8000+O(1)}(\av T^9)^{7/8}(\av T)^{1/8}
+ \ll 2^{m/8000}E_n^{7/8},
+\]
+since $E_i\le E_n$. The 19 factors account for 18 coefficients and one residual.
+
+Let $G$ denote the left side of (19). Necessity follows from $|G|\le\av T^9\ll E_n$. For sufficiency the complete signed sum averages to $\av(F_n-F_i)^9$. The negative part has absolute mean at most $E_i$. Consequently
+\[
+ E_n\ll E_i+\max(G,0)+2^{m/8000}E_n^{7/8}.
+\]
+By (15) the first term is within the target. If the last term dominates, raising the resulting bound on $E_n^{1/8}$ to the eighth power gives the target as well. This proves Theorem 12. \hfill$\square$
+
+\newpage
+\section{A bound that does reach the final bit}
+There is a different way of combining the same differences. It gives an unconditional cancellation estimate at every depth, and an instructive limit on what additive information can prove.
+
+Write $A_j^{\circ}=F_j-1$. Here use convolution of \emph{densities}, $(f*g)(a)=\av_x f(x)g(a-x)$. The following is the normalized number of equal sums of three differences, with independent lifts on both sides.
+
+\topic{Theorem 13 \quad A sixth Fourier moment}
+For all $0\le j\le n$,
+\begin{equation}
+ \av\left(A_j^{\circ}*A_j^{\circ}*A_j^{\circ}\right)^2\le 2^{0.00067m+O(1)}.
+ \label{triple}
+\end{equation}
+\textbf{Proof.} Conditional averaging commutes with normalized convolution, so consider $j=n$, where $A_n^{\circ}=Z_n$. The mean square is $N^{-5}$ times the count of ordered pairs of triples whose sums agree modulo $N$. Fix all six lifts. Each integer difference is in $(-D,kD/3]$, so there are only $O(1)$ possible multiples of $N$ in the equation. For each, the signed sum of the six constants is specified modulo $D$.
+
+Take six independent length-$m$ words under $\sigma$. Each desired word has mass $2^{-\aaS m}$. Change to $\tau_6=0.6361$ at cost $2^{6m\KL(\sigma\Vert\tau_6)}$ on weight-$k$ words. Multiply the congruence by $2^{-m}\bmod D$ and extend the six reversed words as on page 6. For any specified residue, Fourier inversion bounds the resulting probability by $A_k/D\ll 2^{c_6 k}/D$ using the notation of page 3. All tests dropped here enlarge a positive count.
+
+Since $(2V+1)2^{\aaS m}\ll D$ and $N>D$, the left side of (20) is at most
+\[
+ O(1)\cdot \frac{((2V+1)2^{\aaS m})^6}{N^5D}
+ \,2^{(6\KL(\sigma\Vert\tau_6)+\sigma c_6)m}.
+\]
+The exponent coefficient is at most $6\KL(p\Vert\tau_6)+0.636 c_6<0.00067$. \hfill$\square$
+
+\callout{In (20) one equality links two sums of three differences. In (19) the nine factors are evaluated at the same argument. The next example quantifies the difference between these two tests.}
+
+\newpage
+\section{Why the sixth Fourier moment is insufficient}
+\topic{Proposition 14 \quad A comparison with the same lifts}
+Take $k=\ceil{pm}$ and keep the actual $Q,D,H,N,V,R_v$. There are alternative sets of distinct endpoints and constants satisfying $Qt=Dx+C$, $0<C<D$, $0\le x,t<Q$ and $3\nmid t$ with
+\[
+ E_i\le2^{o(m)},\qquad
+ \av(A_n^{\circ}*A_n^{\circ}*A_n^{\circ})^2=O(1),\qquad
+ \log E_n=4(1-d)m+o(m).
+\]
+These sets need not satisfy the Collatz parity and suffix conditions. They test implications of the two estimates alone.
+
+\textbf{Proof.} Put $P=Q/H$ and $L=2^{\floor{(m-h)/2}}$. Choose each $c<H$ independently with probability $1/L$. For each chosen class take a uniform $L$-subset of the $t=c+Hv$ in $[0,Q)$ prime to three. There are $\asymp P$ possibilities. Put $x=\floor{Qt/D}$ and $C=[Qt]_D$, which is nonzero. The rows $t$ and constants $C$ are distinct. The inputs $x$ can repeat. With probability tending to one the number of classes is $\asymp H/L$. Thus $T_9(h)\asymp H L^8$. The change-of-origin argument of [1, Theorems 6--7] uses only this arithmetic and size control, giving the asserted $\log E_n$.
+
+For each $a\bmod 2^i$ and each fixed signed lift, the condition $C-R_v\equiv a\bmod 2^i$ fixes $x\bmod 2^i$. Each $x$ allows $O(1)$ choices of $t$ as $D<3Q$. Each $t$ has inclusion probability $O(1/P)$. So $\av Z_i(a)\ll VH/2^i\ll D/2^i$ over the random choices. The independent class contributions are bounded by $L(2V+1)$. The exponential Markov inequality for independent variables in $[0,1]$ after rescaling bounds the chance of exceeding a sufficiently large constant times $D/2^i$ by $\exp(-\Omega(D/(2^i LV)))$. This beats a union bound over all $a$, giving $E_i=O(1)$.
+
+For (20) fix six lifts and the multiple of $N$. The required signed sum of $t$ is fixed modulo $D$. With six distinct classes there are at most $Q^5$ choices and joint inclusion probability $O(P^{-6})$. With repeated classes, fix the six high indices. If some class has nonzero net coefficient there are $O(H^4)$ choices of class values, by solving one linear congruence with coefficient of magnitude at most three. Otherwise at most three classes occur. Even ignoring inclusion probabilities this adds $O(P^6H^4)=o(Q^5/P^6)$ since $P^7=o(H)$. Multiplying by $O(V^6/N^5)$ gives expectation $O(1)$. Markov's inequality now gives a simultaneous realization. \hfill$\square$
+
+\newpage
+\section{Checks on the two rotations}
+The asymptotic spacing proofs use the subspace theorem. They give no numerical starting length. The following finite counts check the phase formulas independently of the asymptotic proof.
+
+\topic{Direct tests of candidate differences}
+For Lemma 5, in a single frequency interval the positive differences of the residues $[QB\xi]_D$ are at most $2^b$ for the parameters tested. For a fixed block and end weight $W$, count
+\[
+ 0<r\le2^b,\qquad \big\|2^{-(m+b-s)} r/3^W\big\|<2^{-b},
+\]
+where the inverse is taken modulo $3^W$. The maximum counts over all five blocks and end weights from $\ceil{p(s+b)}$ to $\min(k,s+b)$ are shown at $k=\ceil{pm}$. The list includes some weights that could not occur in a complete word.
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$m$&19&30&38&41&49&60&68&76\\
+$b$&3&6&7&8&9&12&13&15\\
+Maximum&4&2&2&2&6&4&4&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For Lemma 9 start with $0<x<2^i$ and $\|2^{m+h-i}x/D\|<1/V$. Then count those with $\|3^{-W}x/2^{i-s}\|<2^{-b}$ using the binary inverse. Again the last column maximizes over rotations.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$&$k$&$J$&$b$&Initial count&Maximum after rotation\\
+\midrule
+419&266&25&6&42&5\\
+640&407&40&10&1,937&16\\
+1,024&647&53&13&5,910&4\\
+1,024&651&63&15&4,670&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+In either test one plus the corresponding count bounds the occupancy by comparing the samples to the one with least ordering coordinate. Use the residue within the interval in the first test, and the least frequency $\xi$ in the second. The counts certify local spacing only.
+
+\topic{Checking the suffix reconstruction}
+At five small parameter choices the checker independently lists inputs, chooses the least representative per row and compares the complete sets of pairs from (17) with the integer differences. At length eight it also expands the centered products of nine distinct lifts by subset enumeration and a polynomial recurrence. The small tests include auxiliary weights and depths outside the asymptotic question.
+
+\newpage
+\section{Verification and references}
+\topic{Reproduction}
+From the repository root, run the following targets.
+\begin{itemize}
+\item \texttt{make reproduce-increments} regenerates the three tables using only integer operations, compares them byte for byte and runs the checks. The packed convolution reserves enough bits for the product of the two total masses in every coefficient, so no coefficient carries into the next.
+\item \texttt{make check} includes the rational exponent checks, a second exact computation of the trit laws through depth four, the rotation counts, both five-block factorizations and the suffix reconstructions. It treats the deeper primitive moment numerators as data. The preceding target regenerates those numerators.
+\item \texttt{make increments} produces the figure and this PDF. The calculations use Python 3.10 or later. Rendering uses ReportLab and pdf\LaTeX.
+\end{itemize}
+
+\topic{What would finish this approach?}
+In (19) the positions of all nine suffix sets depend on the same low digits $a$. For each retained tuple one needs their signed intersection as the high digits $y$ vary, then a bound for the sum over the tuples and $a$. Theorem 12 shows that a one-sided bound suffices. No absolute value on individual intersections and no uniformity for each particular $a$ is required.
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/fdab1e131827333e2471a569954d31db61470e83/output/pdf/common-remainder.pdf}{\emph{The common remainder}}, Theorems 1 and 6--8, equation (11).
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/41cf6e26931d2cc117325b485071479d59f7915a/output/pdf/ninth-moment.pdf}{\emph{Separation and the ninth moment}}, Theorems 1--2.
+
+[3] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4a95d459a9ff6732a8d0a956f54f75d00220b6d/output/pdf/endpoint-collisions.pdf}{\emph{Endpoint collisions and repeated residuals}}, Theorem 1 and Corollary 6.
+
+[4] \href{https://github.com/johnjanik/ATG_Collatz/blob/d008a0b72beb76f19a7ec605555472e0b072f119/output/pdf/atg-collatz.pdf}{\emph{Arithmetic tensor geometry and Collatz}}, Sections 6--7 and Proposition 5.
+
+[5] H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270. We use the rational subspace theorem for the places $\infty,2,3$ in dimensions two and three.
+
+[6] \href{https://github.com/johnjanik/ATG_Collatz/blob/6b41d4a4951659482a582a0705f293db2a69b2ab/output/pdf/shift-overlap.pdf}{\emph{Shift overlap in the Collatz tensor}}, Proposition 1 and Theorems 2 and 9.
+\end{document}
