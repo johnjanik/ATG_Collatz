@@ -1,10 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
-[Read the research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex) · [Finite results](data/)
+[Winding geometry and cancellation (PDF)](output/pdf/cancellation.pdf) · [LaTeX source](note/cancellation.tex) · [Finite results](data/)
 
-[Read the follow-up on shift overlap (PDF)](output/pdf/shift-overlap.pdf) · [LaTeX source](note/shift-overlap.tex)
+[Shift overlap in the Collatz tensor (PDF)](output/pdf/shift-overlap.pdf) · [LaTeX source](note/shift-overlap.tex)
 
-**Research status.** The proposed uniform ATG bound on two successive Collatz blocks remains open. The follow-up proves the strict bound through $m=364$, gives a lower bound valid for every integral lift modulo two, and identifies the missing cancellation estimate. The exclusion of divergent trajectories and the exclusion of nontrivial positive cycles remain separate open problems.
+[Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
+
+**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The shift-overlap note proves the strict bound through $m=364$. The latest note extends the proved range of the signed estimate and gives a necessary and sufficient test for reaching the asymptotic bound by grouping shifts. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
+
+## Does the trefoil determine the site geometry?
+
+The ATG price of a shared binary wire measures the distance between its sites. Four equally spaced points on the trefoil with intrinsic arclength violate the squared quadrilateral inequality for these distances. A shortest closed geodesic gives the same obstruction on a flat torus. The trefoil embedded in Euclidean space with chord distances remains a possible placement.
+
+At fixed times $i$, an exact winding coordinate $ai-bk_i$ with $b\ne0$ determines the cumulative odd count $k_i$ and conversely. Relabeling it cannot distinguish the trefoil slope from other slopes. Sections 1–2 of the latest note give a test for a stronger geometric claim. Hold the output tensor and sites fixed, change the auxiliary geometry, and compare the resulting bounds including the cost of transporting labels.
 
 ## The tensor question in Sections 6–7
 
@@ -16,9 +24,27 @@ $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
 
+### Cancellation and overlap together
+
+Equation (8) and Theorem 9 below refer to the [shift-overlap note](output/pdf/shift-overlap.pdf). The [latest note](output/pdf/cancellation.pdf) combines them in Corollary 6 on page 10.
+
+* **Cancellation.** Theorem 3 extends the estimate on the signed differences $D_j$ to $j\le0.0453m$. Cutting the first parity word after $\lfloor j/\log_2 3\rfloor$ odd steps lets a fixed suffix and the revealed shift bits constrain an endpoint modulo powers of both 3 and 2. This bounds even the sum of absolute values. Cancellation at later levels remains to be proved.
+* **Grouping.** Write $\mathcal U=\sum_s r_s^{32}$. Theorem 4 defines $\Lambda$ by maximizing $\sum_s b_s^{1/3}$ over nonnegative shift weights. For each row set $U$, the weights of all shifts whose rows lie inside $U$ must sum to at most $|U|^{96}$. Impose the same constraints on columns. The best Theorem 9 estimate $P_{\rm grp}$, allowing arbitrary groupings across tensor powers, is $\tfrac32\log_2\Lambda+O(\log(m+1))$ bits.
+* **Actual cost.** Choose the shift $S$ with probability $r_s^{32}/\mathcal U$. Sample a uniform tuple $A$ of 48 matching rows and take $B=A+S$. Let $\mathcal L=\max(H(S\mid A),H(S\mid B))$ in bits. Theorem 5 bounds the actual cost from below, including for every integral lift modulo two.
+
+With $E_m=\log_2\mathcal U-30m$ and $\mathcal O=\log_2(\mathcal U/\Lambda)$, the resulting comparison is
+
+$$
+E_m-\mathcal L\le\tfrac23\mathcal P-30m\le E_m-\mathcal O+O(\log(m+1)).
+$$
+
+The signed differences determine $E_m$ by the moment identity on page 4. Grouping succeeds exactly when $E_m-\mathcal O\le o(m)$ uniformly. A failure of this test would still leave room for other tensor constructions. At $(m,k)=(19,12)$ the new all-shift count gives $336.1898<\mathcal P\le P_{\rm grp}<336.2243$ and $336.2229<P_{\rm grp}$. At $(30,19)$ the largest $\|D_j\|_{32}/\bar r$ is about $0.005739$ at $j=28$.
+
+### Earlier results from the shift-overlap note
+
 * **What the ranks miss.** Sections 2–4 of the follow-up bound the cost using overlaps among the row and column sets. Corollary 4 gives a condition under which the rank-moment test is sharp up to $o(m)$, even for integral lifts. Sections 5–6 give two families of general shift tensors with identical ranks at every shift and costs on opposite sides of $45m$. These are comparison examples, and neither is asserted to arise from Collatz.
 * **The remaining estimate.** Equation (8) expresses the effect of revealing a shift bit as a signed sum of continuation counts. The moment test is equivalent to bounding the largest normalized $L^{32}$ norm of these differences by $2^{29m/32+o(m)}$. Proposition 7 proves the estimate through $j\le0.0214m$. Equations (11)–(12) give a cumulative test that allows exceptional levels.
-* **What the construction achieves.** Theorem 9 splits a tensor power according to the product of its ranks. For the high ranks one site can test membership after receiving both a row and a shift. This gives $\mathcal P\le48\log_2|X|+\tfrac{96}{95}\log_2|Y|$. At critical weight the whole set of shifts still needs the moment estimate to reach the asymptotic target within this family of bounds. Applying the construction separately to groups with smaller row or column unions is an open direction.
+* **What the construction achieves.** Theorem 9 splits a tensor power according to the product of its ranks. For the high ranks one site can test membership after receiving both a row and a shift. This gives $\mathcal P\le48\log_2|X|+\tfrac{96}{95}\log_2|Y|$. At critical weight the whole set of shifts still needs the moment estimate to reach the asymptotic target within this family of bounds. This motivates using smaller groups.
 * **What the finite results show.** The three upper bounds prove $\mathcal P<45m$ for all 335 admissible pairs through $m=364$ and for $(365,231)$. At $(365,232)$ the best estimate using the two word counts exceeds $45m$ by about 1.87 bits. This gives no lower bound on the actual cost. At $(19,12)$ the overlap calculation puts the cost strictly between 336.014 and 336.225 bits. At $(30,19)$ the ratio $\|r\|_{32}/\bar r$ under uniform shifts is about 1.000461.
 
 ## What changes in the reduction
@@ -45,16 +71,23 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. Both PDFs use pdfLaTeX. The first note also uses ReportLab for its figure.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. All three PDFs use pdfLaTeX. The figures in the original and latest notes use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the original reductions, the signed identity at $m=10$, the weight table, the overlap certificate, and the numerical constants. |
+| `make check` | Check the original reductions, small endpoint counts, all 59 signed levels, the weight table, the overlap certificates, and the numerical constants. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
-| `make reproduce-profile` | Recompute the full rank profile including all 30 bits. The two large arrays alone occupy 4 GiB. |
-| `make reproduce` | Regenerate and compare all five tables, including the full profile, then run the checks. |
+| `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
+| `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
+| `make reproduce` | Regenerate and compare all seven tables, including the full profiles, then run the checks. |
+| `make cancellation` | Render the signed profile figure and compile the latest PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the vector figure and compile both PDFs. |
+| `make note` | Render the two vector figures and compile all three PDFs. |
+
+### Cancellation and all-shift data
+
+* [Signed profiles](data/signed_profile.csv) record the differences $d_j(z)=c_{j+1}(z)-c_{j+1}(z+2^j)$ before multiplication by $2^{j-m}$. The column `delta_at_prefix_one` uses the prefix $3^k\bmod 2^j$ of the shift for $u=1$. The field `unsigned_sum` adds absolute values before combining endpoints, and `abs_sum` does so after cancellation. The last two columns sum the second and 32nd powers of $d_j$.
+* [Large intersections](data/large_intersections_19_12.csv) count all ordered intersections above two thirds of the source rank, taking one source per pair of equivalent shifts. The [counter](src/large_intersections.cpp) uses a difference index to find surviving groups of at most three entries. The [checker](src/check_cancellation.py) bounds unreported intersections by their remaining first moment and checks both price intervals with rational arithmetic.
 
 ### Follow-up data
 

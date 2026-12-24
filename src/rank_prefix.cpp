@@ -1,6 +1,6 @@
 // Coarsened ranks C_j(s) for every j-bit shift. Each count is a
 // correlation of a SET of endpoints with a weighted continuation set.
-// Output is an integer histogram per depth for rank_profile.py.
+// Each depth reports its counts and the signed differences between siblings.
 #include "ntt.hpp"
 #include <algorithm>
 #include <cstdint>
@@ -56,6 +56,19 @@ struct Prefix {
                   << freq.size() << " " << sum << "\n";
         for (auto [c, n] : freq)
             std::cout << c << " " << u64(n) * divisor << "\n";
+    }
+    // Entries at depth j give c_j. Pair the two lifts of each
+    // (j-1)-bit address. Their signed difference is 2^(m-j+1) D_(j-1).
+    template <class T> void differences(const std::vector<T> &values) {
+        using Signed = std::int64_t;
+        std::unordered_map<Signed, int> freq;
+        int half = int(values.size() / 2);
+        auto delta = [&](int i) { return Signed(values[i]) - Signed(values[i + half]); };
+        for (int i = 0; i < half; ++i)
+            ++freq[delta(i)];
+        std::cout << delta(three[k] % half) << " " << freq.size() << "\n";
+        for (auto [c, n] : freq)
+            std::cout << c << " " << n << "\n";
     }
     // Directly test the full-depth correlation at three specified addresses.
     void verify(const std::vector<ntt::Word> &values, int divisor) const {
@@ -132,9 +145,12 @@ struct Prefix {
         std::vector<ntt::Word>().swap(g);
         if (j == m || split)
             verify(f, split ? 2 : 1);
-        if (split)
+        if (split) {
             report(j + 1, f, 2);
+            std::cout << "0 1\n0 " << n << "\n";
+        }
         report(j, f);
+        differences(f);
         // The smaller depths can have counts larger than the modulus.
         std::vector<u64> folded(n / 2);
         for (int i = 0; i < n / 2; ++i)
@@ -142,6 +158,8 @@ struct Prefix {
         std::vector<ntt::Word>().swap(f);
         for (int l = j - 1; l >= 0; --l) {
             report(l, folded);
+            if (l)
+                differences(folded);
             int half = int(folded.size() / 2);
             for (int i = 0; i < half; ++i)
                 folded[i] += folded[i + half];

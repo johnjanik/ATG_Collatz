@@ -4,12 +4,14 @@ PYTHON ?= python3
 BUILD := build
 PDF := output/pdf/atg-collatz.pdf
 FOLLOWUP := output/pdf/shift-overlap.pdf
+CANCELLATION := output/pdf/cancellation.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile note followup all
+.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections note followup cancellation all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
 	$(PYTHON) src/check_overlap.py
+	$(PYTHON) src/check_cancellation.py
 
 $(BUILD):
 	mkdir -p $@
@@ -23,17 +25,24 @@ $(BUILD)/overlap_counts: CXXFLAGS += -march=native
 reproduce-overlap: $(BUILD)/rank_prefix $(BUILD)/overlap_counts
 	$(PYTHON) src/weight_bounds.py > $(BUILD)/weight_bounds.csv
 	cmp data/weight_bounds.csv $(BUILD)/weight_bounds.csv
-	$(PYTHON) src/rank_profile.py > $(BUILD)/rank_profile.csv
+	$(PYTHON) src/rank_profile.py --signed $(BUILD)/signed_profile.csv > $(BUILD)/rank_profile.csv
 	head -n 55 data/rank_profile.csv | cmp - $(BUILD)/rank_profile.csv
+	head -n 52 data/signed_profile.csv | cmp - $(BUILD)/signed_profile.csv
 	$(BUILD)/overlap_counts 19 12 86 45 > $(BUILD)/overlap_19_12.csv
 	cmp data/overlap_19_12.csv $(BUILD)/overlap_19_12.csv
 	$(PYTHON) src/check_overlap.py --binaries
 
 reproduce-profile: $(BUILD)/rank_prefix
-	$(PYTHON) src/rank_profile.py --full > $(BUILD)/full_profile.csv
+	$(PYTHON) src/rank_profile.py --full --signed $(BUILD)/full_signed.csv > $(BUILD)/full_profile.csv
 	cmp data/rank_profile.csv $(BUILD)/full_profile.csv
+	cmp data/signed_profile.csv $(BUILD)/full_signed.csv
 
-reproduce: reproduce-overlap reproduce-profile $(BUILD)/address_moments $(BUILD)/count_windows
+reproduce-intersections: $(BUILD)/large_intersections $(BUILD)/rank_prefix
+	$(BUILD)/large_intersections 19 12 > $(BUILD)/large_intersections.csv
+	cmp data/large_intersections_19_12.csv $(BUILD)/large_intersections.csv
+	$(PYTHON) src/check_cancellation.py --binaries
+
+reproduce: reproduce-overlap reproduce-profile reproduce-intersections $(BUILD)/address_moments $(BUILD)/count_windows
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -42,7 +51,18 @@ reproduce: reproduce-overlap reproduce-profile $(BUILD)/address_moments $(BUILD)
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup
+note: $(PDF) followup cancellation
+
+cancellation: $(CANCELLATION)
+
+$(BUILD)/cancellation-plot.pdf: src/plot_cancellation.py data/signed_profile.csv | $(BUILD)
+	$(PYTHON) src/plot_cancellation.py
+
+$(CANCELLATION): note/cancellation.tex $(BUILD)/cancellation-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/cancellation.pdf $@
 
 followup: $(FOLLOWUP)
 

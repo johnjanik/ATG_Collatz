@@ -1,0 +1,453 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Winding geometry and cancellation in the Collatz tensor},pdfsubject={What grouped shifts can prove}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Deterministic cancellation}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Winding geometry and the two-block estimate}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Htwo}{H_2}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\raggedbottom
+\begin{document}
+\newcommand{\AB}{\mathrm{AB}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\bits}{\log_2}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ent}{\mathsf H}
+\newcommand{\Info}{\mathsf I}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\amb}{\mathcal L}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Winding geometry and cancellation\par}
+{\sffamily\large\color{sea}Testing the trefoil model and the two-block Collatz tensor\par}
+\smallskip
+\callout{\textbf{Status.} The uniform $45m+o(m)$ bound remains open. We extend the unconditional range of the signed estimate from $2.14\%$ to $4.53\%$ of the bit levels. We also give a necessary and sufficient asymptotic test for the \emph{grouping construction} of [2, Theorem 9], and a separate lower bound on the actual price using the uncertainty of a shift after 48 observations.}
+
+\section{Can the trefoil supply the site geometry?}
+In arithmetic tensor geometry (ATG), a site is a location at which tensor legs can be acted on jointly. A compatible functional $H$ measures a distance by pricing a binary wire between sites,
+\[
+ d_H(a,b)=H\left(\sum_{i=0}^1 e_i^{(a)}\otimes e_i^{(b)}\right).
+\]
+Thus a proposed geometry makes concrete demands on the simultaneous prices of many tensors. In [3, \S\S2--5, 11] the $(2,3)$ curve records windings and a rational approximation to $\alpha=\log_2 3$. The display torus, the arithmetic residue spaces and a lifted path are different candidates for such a metric. The manuscript does not assert an isometric realization by ATG.
+
+\topic{Proposition 1 \quad A four-site obstruction}
+The intrinsic arclength metric on the closed trefoil and the intrinsic metric of a flat torus both fail a necessary ATG test. Even on four suitable points, any embedding into a spectral space has multiplicative distortion at least $\sqrt2$.
+
+\textbf{Proof.} A spectral space has a complete geodesic spectral extension which is CAT(0) [4, \S3]. For four points $a,b,c,d$ in it,
+\begin{equation}
+ d(a,c)^2+d(b,d)^2
+ \ \le\ d(a,b)^2+d(b,c)^2+d(c,d)^2+d(d,a)^2 .
+ \label{eq:quad}
+\end{equation}
+Apply the squared midpoint inequality to $b,d$ about the midpoint of $a,c$, add, and use $(u+v)^2\le2(u^2+v^2)$ on the two distances to that midpoint. Four equally spaced points in a length-four circle have left side 8 and right side 4. A shortest lattice direction of a flat torus gives such an isometric circle after rescaling. Indeed a shorter route for a half-period or less would, by the triangle inequality, give a shorter nonzero lattice vector. Rescale a proposed embedding to be noncontracting. Equation (1) then forces $8\le4D^2$ for distortion $D$. \hfill$\square$
+
+The obstruction applies to intrinsic wire distances. The same curve in $\RR^3$ with chord distances is an admissible Euclidean placement. Its distances depend on the embedding. Three equilateral sites alone record no knot type.
+
+\newpage
+\section{A controlled test of the winding hypothesis}
+For the shortcut map $T(t)=t/2$ on even inputs and $(3t+1)/2$ on odd inputs, let $k_i(t)$ count odd inputs in the first $i$ steps. A useful lift of the \emph{arithmetic} path is $(k_i,i)$. At successive odd inputs this records $(n,B_n)$ with $B_n$ the accumulated Syracuse valuation, starting at an odd input. It does not require the empirical display grid in [3]. The transverse displacement from slope $b/a$ is proportional to
+\[
+ L_i^{a,b}=a i-b k_i,\qquad
+ i-\alpha k_i=L_i^{a,b}/a+(b/a-\alpha)k_i.
+\]
+The trefoil gives $(a,b)=(2,3)$. The exact second term matters at linear scale. For $k_i/i\to1/\alpha$ it grows in magnitude proportionally to $i$. Closing the path on the torus forgets the accumulated displacement unless a lift or a winding label is retained.
+
+\topic{Proposition 2 \quad Changing the slope of a local label}
+At any fixed list of times, using the exact integers $L_i^{a,b}$ as labels is equivalent under local relabeling to using $k_i$, for every $b\ne0$. If the samples are taken on a fixed number of tracks over $O(m)$ steps at $r=o(m)$ fixed times, copying them to all three existing sites changes the equilateral price by at most $o(m)$.
+
+\textbf{Proof.} Recover $k_i=(a i-L_i^{a,b})/b$ at each known time. This applies equally to $(2,3)$, $(5,8)$ and $(12,19)$. For sample gaps $\ell_1,\ldots,\ell_r$, the count increments have at most $\prod(\ell_j+1)\le(1+O(m)/r)^r$ possibilities per track, with logarithm $o(m)$. A label locally readable at one site can be copied using two wires, each costing its log alphabet size. Erasing the copies recovers the original tensor. The assertion holds also for $r=0$. \hfill$\square$
+
+Here local readability is essential. It holds for second words on the column site, and for first words on the original row site before merging endpoints. An unrecorded joint decision about an entire tensor entry need not be a local operation.
+
+\topic{What would distinguish a manifold model?}
+Fix the arithmetic tensor and costs at its output sites. Specify how a trajectory chooses an auxiliary point or transports a label, including the cost of making that choice available. Compare the resulting constructions at identical output geometry for different slopes and for the unwrapped path. If a leg of dimension $q$ is moved a distance $d$, a wire pays $d\log_2 q$ [4, \S3]. A strict improvement after this charge would support the usefulness of that geometry. A new output metric alone changes the question.
+
+For example, the cost per step of moving one binary wire from $(k_i,i)$ normally onto the line of slope $b/a$ tends to $|a-bp|/\sqrt{a^2+b^2}$ when $k_i/i\to p=1/\alpha$. This is about $0.029735$, $0.005028$ and $0.000549$ for the three windings above. Closer slopes reduce this cost without changing the exact labels. The next argument uses the lift to choose a cut that permits simultaneous congruences.
+
+\newpage
+\section{The two-block problem}
+All logarithms below are binary. Write $p=1/\alpha$, $d=H_2(p)$ for the binary entropy, $Q=2^m$ and $G=\Z/Q\Z$. Work uniformly over $p\le k/m\le0.636$. Let
+\begin{align*}
+ A_k&=\{0\le a<Q:k_m(a)=k,\ k_i(a)\ge pi\ (1\le i\le m)\},\\
+ X&=\{T^m(a)\bmod Q:a\in A_k\},\\
+ Y&=\{y\in G:k+k_i(y)\ge p(m+i)\ (1\le i\le m)\}.
+\end{align*}
+The first $i$ parities and the input modulo $2^i$ determine one another. Indeed adding $2^i$ preserves those parities and adds $3^{k_i}$ to the state at time $i$, toggling the next parity. The upper bits $u$ of the starting integer act by a shift $s=3^ku\bmod Q$.
+
+For $R_s=X\cap(Y-s)$, $C_s=R_s+s$, $r_s=|R_s|$, the compressed tensor of [1, \S6] and [2, Proposition 1] is
+\begin{equation}
+ \cT=\sum_{s\in G}\ \sum_{\xx\in R_s^{48}}
+ e_{\xx}\otimes e_{\xx+s}\otimes e_s .
+ \label{eq:main}
+\end{equation}
+The sites are $A,B,C$ in that order on the unit equilateral triangle. Use $\cost$ for the supremum of ordinary geometric log-functionals on the whole Euclidean plane over $\RR$ or $\mathbb C$. For each functional, wires cost the logarithm of their size and a three-site label costs $3/2$ times that logarithm. The exponential $2^{2H/3}$ is additive on direct sums and subadditive on sums [4, \S\S3--4]. Outputs of local linear maps cost at most their inputs.
+
+\topic{The target}
+A sufficient test for $\cost(\cT)\le45m+o(m)$ is
+\[
+ \UU=\sum_s r_s^{32}\le 2^{30m+o(m)}.
+\]
+Each fixed shift supplies a wire of size $r_s^{48}$, giving $\cost(\cT)\le\tfrac32\log\UU$ by summation. A positive solution would improve the two-block count by [1, Proposition 5]. The exclusion of divergent trajectories requires additional work.
+
+\topic{Revealing shift bits}
+For $z$ modulo $2^j$ use the representative $0\le z<2^j$ and put
+\[
+ c_j(z)=\#\{(x,y)\in X\times Y:y-x\equiv z\bmod2^j\},
+ \qquad F_j(z)=2^{j-m}c_j(z).
+\]
+This is the conditional mean rank at that prefix. In particular $F_m=r$ and $F_0=\bar r=|X||Y|/Q$. All shift norms use uniform probability on the corresponding residue space.
+
+\newpage
+\section{The signed difference from the earlier note}
+The two children $F_{j+1}(z)$ and $F_{j+1}(z+2^j)$ are $F_j(z)\pm D_j(z)$, respectively. For an eligible second prefix of length $j$ and weight $v$, let $W(j,v)$ count completions, with zero for a failed current threshold. Write $\Delta_{j,v}=W(j+1,v+1)-W(j+1,v)\ge0$. The parity bijection gives [2, Eq.~(8)]
+\begin{equation}
+ D_j(z)=2^{j-m}
+ \sum_{\substack{x\in X\\x+z\ \mathrm{eligible\ through}\ j}}
+    (-1)^{T^j(x+z)+1}\Delta_{j,k_j(x+z)} .
+ \label{eq:delta}
+\end{equation}
+Indeed the two residues agree up to time $j$ and the larger completion count goes to the one with odd next input. Materializing all signs is unnecessary. The unscaled signed sum is $c_{j+1}(z)-c_{j+1}(z+2^j)$.
+
+\topic{What has to cancel}
+The binomial tail at $2p-k/m>1/2$ and concavity of entropy give
+\[
+ \bar r\le 2^{(2d-1)m},\qquad 2d-1=0.89991105\ldots .
+\]
+The triangle inequality, conditional Jensen and $\UU=2^m\|F_m\|_{32}^{32}$ yield
+\[
+ \max_{j<m}\|D_j\|_{32}\le\|F_m\|_{32}
+ \le \bar r+\sum_{j<m}\|D_j\|_{32}.
+\]
+Thus the moment test is equivalent up to $o(m)$ to the bound $2^{29m/32+o(m)}$ on that maximum. One can also use the exact log growth
+\begin{equation}
+ G_j=\log\frac{\E F_{j+1}^{32}}{\E F_j^{32}},\qquad
+ \log\UU=m+32\log\bar r+\sum_{j<m}G_j .
+ \label{eq:tel}
+\end{equation}
+
+\topic{Theorem 3 \quad A longer unconditional range}
+For $0\le j\le0.0453m$ we have
+\begin{equation}
+ \|D_j\|_{32}\le\|F_j\|_{32}\le 2^{0.906244m+O(\log m)} .
+ \label{eq:early}
+\end{equation}
+In fact the same estimate holds for the sum in (3) with absolute values taken before summation, since $\Delta_{j,v}\le W(j,v)$ at every eligible prefix. The previous range in [2, Proposition 7] was $j\le0.0214m$. The improvement uses the $3$-adic endpoint restriction together with the dyadic prefix. It leaves the cancellation at later levels unresolved.
+
+\newpage
+\section{Using both winding directions in one count}
+\textbf{Proof of Theorem 3.} Set $w=\floor{pj}$. Split each first word just after its $w$th one, at time $\ell$ (use $\ell=0$ when $w=0$). The survival condition gives $\ell\le\alpha w\le j$. Partition $X$ by this time, choosing one original word for each endpoint residue. For a fixed class put
+\[
+ L=\binom{\ell}{w},\qquad R=\binom{m-\ell}{k-w}.
+\]
+The class has at most $LR$ elements. The key extra bound is that \emph{each residue modulo $2^j$ has at most $2R$ elements of this class}.
+
+\topic{The congruences behind the bound}
+Fix the parity suffix after $\ell$. Writing $t=T^m(a)$ as an integer, composition gives
+\[
+ 2^{m-\ell}t=3^{k-w}T^\ell(a)+c_{\rm suffix}.
+\]
+Consequently $t\bmod 3^{k-w}$ is fixed. Also $0\le t<2\cdot3^k$. To see this, let $i_h$ be the zero-based position of the $h$th one. Survival just before it gives $i_h\le\alpha(h-1)$, so
+\[
+ 2^m t/3^k=a+\sum_{h=1}^k 2^{i_h}3^{-h}\le a+k/3<2Q .
+\]
+Fixing $t\bmod 2^j$ as well gives one progression of step $2^j3^{k-w}\ge3^k$. There are at most two terms of this progression in the stated interval. Reduction modulo $Q$ preserves the low $j$ bits. This is the place where the cut $3^w\le2^j$ is useful.
+
+\topic{Adding the second prefix}
+Split the second prefixes by weight $v$. Write $V=\binom jv$ and let $T_v$ be the number of length-$(m-j)$ words with weight at least $2pm-k-v$, ignoring intermediate thresholds. The contribution $f_{\ell v}$ to $F_j$ then satisfies
+\[
+ \|f_{\ell v}\|_\infty\le 2^{j-m}RT_v\min(L,2V),
+ \qquad \E f_{\ell v}\le2^{j-m}RT_v\,LV\,2^{-j}.
+\]
+For the mean, each fixed $x$ sees at most $V$ good prefixes as $z$ runs over all addresses. For the maximum, each such prefix permits at most $2R$ endpoints at fixed $z$.
+
+Use $\E f^{32}\le\|f\|_\infty^{31}\E f$. Interpolating the two bounds inside the minimum gives, for $1/32\le\lambda\le1$ and $\mu=33/32-\lambda$,
+\begin{equation}
+ \|f_{\ell v}\|_{32}\le 2\cdot 2^{j-m-j/32}R\,T_v\,L^\lambda V^\mu .
+ \label{eq:pieces}
+\end{equation}
+
+\newpage
+\section{Checking the exponent uniformly}
+To bound (6), take $\lambda=0.705$, $\mu=0.32625$ and use the following positive parameters. The numbers in this proof are terminating decimals interpreted as rationals.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Parameter & Factor & Upper bound\\
+\midrule
+$a=3.037$ & $L$ & $(1+a)^\ell a^{-w}$\\
+$b=1.6747$ & $R$ & $(1+b)^{m-\ell}b^{w-k}$\\
+$c=4.5956$ & $V$ & $(1+c)^j c^{-v}$\\
+$e=1.6447$ & $T_v$ & $(1+e)^{m-j}e^{k+v-2pm}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three inequalities come from the binomial theorem. The last holds by weighting a word of weight $t$ by $e^{t+k+v-2pm}$, at least one on the required tail.
+
+\topic{Uniformity in the three varying weights}
+The coefficients of $\ell,v,k-pm$ in the resulting logarithm are respectively
+\[
+ \lambda\log(1+a)-\log(1+b),\qquad
+ \log e-\mu\log c,\qquad \log(e/b).
+\]
+All three are negative, and all three variables are nonnegative. Replace $w$ by $pj$ at an additive cost $O(1)$. What remains is at most $M m+J j+O(1)$, where
+\begin{align*}
+ M&=\log(1+b)+\log(1+e)-1-p\log(be),\\
+ J&=\tfrac{31}{32}+\mu\log(1+c)-\log(1+e)+p\log b-\lambda p\log a.
+\end{align*}
+The rational enclosures in the accompanying check give
+\[
+ 0.9002340<M<0.9002341,\qquad
+ 0.1326306<J<0.1326308,\qquad M+0.0453J<0.906244 .
+\]
+There are at most $(m+1)^2$ terms in the decomposition by $\ell,v$. Summing by the triangle inequality costs $O(\log m)$ bits. This proves (5), since $|D_j|\le F_j$ by nonnegativity of the children. \hfill$\square$
+
+\topic{Limit of the argument}
+Even the stronger fiber bound only counts \emph{possible} incidences. Once the expression $M m+Jj$ passes $29m/32$, this estimate no longer supplies the needed exponent. We next ask how much of the actual signed growth in (4) can be absorbed by grouping shifts that use common rows or columns.
+
+\newpage
+\section{Testing every grouping in Theorem 9}
+Let $\sg=\{s:r_s>0\}$, $n=|\sg|$ and $H_n=\sum_{i=1}^n1/i$. Theorem 9 of [2] applies to any nonempty $S\subseteq\sg$. Write
+\[
+ x(S)=\min\left(\left|\bigcup_{s\in S} R_s\right|,
+                       \left|\bigcup_{s\in S} C_s\right|\right).
+\]
+In units of $2^{2\cost/3}$ its upper estimate for that family is
+\begin{equation}
+ f_q(S)=x(S)^{32}\left(\sum_{s\in S}(r_s/x(S))^q\right)^{64/(96-q)},
+ \qquad 0\le q\le32 .
+ \label{eq:f}
+\end{equation}
+At $q=0$ this uses all tuples in the smaller union and lets one site test membership. At $q=32$ it sums individual slices. Intermediate values split a tensor power at a product-rank threshold.
+
+For an $N$th power allow arbitrary partitions of $\sg^N$ into families. For a sequence, row sets and column sets are Cartesian products and ranks are products. Let $W_N$ be the minimum sum of (7) over a partition, with $q$ chosen separately per family. Write $P_{\rm grp}=\inf_{N\ge1}\tfrac{3}{2N}\log W_N$. This is the best upper estimate from these rules. It does not include decompositions of a single slice into smaller tensors, basis changes, or unrelated ATG constructions.
+
+\topic{Theorem 4 \quad A single finite optimization}
+Assign a nonnegative real number $b_s$ to each shift in $\sg$. For every $U\subseteq X$ and $V\subseteq Y$ require
+\begin{equation}
+ \sum_{s:R_s\subseteq U} b_s\le |U|^{96},\qquad
+ \sum_{s:C_s\subseteq V} b_s\le |V|^{96}.
+ \label{eq:cap}
+\end{equation}
+Let $\Lambda=\max\sum_s b_s^{1/3}$ over these assignments. Then
+\begin{equation}
+ \boxed{\quad
+ \cost(\cT)\ \le\ P_{\rm grp},\qquad
+ \tfrac32\log\Lambda\ \le\ P_{\rm grp}\ \le\
+ \tfrac32\log\Lambda+2\log H_n .
+ \quad}\label{eq:group}
+\end{equation}
+Since $n\le2^m$, the gap is $O(\log(m+1))$. Thus $\Lambda\le2^{30m+o(m)}$ is necessary and sufficient for this family of constructions to reach the asymptotic target. The lower inequality for $P_{\rm grp}$ by itself is \emph{not} a lower bound on $\cost(\cT)$.
+
+\topic{Why two separate constraints?}
+A family may save cost on either side. Any proposed obstruction has to survive both choices. Equation (8) uses only sets from a single copy even when the grouping is allowed to depend on an entire sequence of shifts.
+
+\newpage
+\section{Why the obstruction persists under powers}
+\textbf{Proof of Theorem 4.} First fix a family $S$ and write $x=x(S)$, $u_s=b_s^{1/3}/x^{32}$. From the smaller union in (8) and the individual constraints,
+\[
+ \sum_{s\in S}u_s^3\le1,\qquad u_s\le(r_s/x)^{32}.
+\]
+Put $\theta=(32-q)/(96-q)$, so $1-\theta=64/(96-q)$ and $3\theta+(1-\theta)q/32=1$. By H\"older,
+\[
+ \sum_{s\in S}u_s\le
+ \left(\sum_{s\in S}u_s^3\right)^\theta
+ \left(\sum_{s\in S}(r_s/x)^q\right)^{1-\theta}.
+\]
+This includes the endpoints by continuity. Hence every $f_q(S)$ pays at least $\sum_{s\in S}b_s^{1/3}$.
+
+\topic{Product feasibility}
+If $b_s$ and $b'_t$ obey the row constraints for two systems with row sets $R_s,R'_t$, their products also obey them. For $U\subseteq X\times X'$ put $U_x=\{y:(x,y)\in U\}$. The weight of pairs with $R_s\times R'_t\subseteq U$ is at most
+\begin{align*}
+ \sum_s b_s\left|\bigcap_{x\in R_s}U_x\right|^{96}
+ &=\sum_{\mathbf y\in (X')^{96}}\,
+   \sum_{s:R_s\subseteq\{x:\mathbf y\in U_x^{96}\}}b_s\\
+ &\le\sum_{\mathbf y\in (X')^{96}}|\{x:\mathbf y\in U_x^{96}\}|^{96}\\
+ &\le |U|^{96}.
+\end{align*}
+The last sum counts choices of two 96-tuples with all cross pairs in $U$. Keeping only the 96 matched pairs gives the upper bound. The column argument is identical. Thus the product of $N$ copies of an optimizer is feasible on the power. Summing the family estimate across any partition gives $W_N\ge\Lambda^N$.
+
+\topic{A partition in the other direction}
+Greedily remove a nonempty set $S$ of remaining shifts minimizing $f_0(S)/|S|$. Give each removed shift this charge $a_s$. For any $T\subseteq\sg$, when $i$ members of $T$ remain, the chosen charge is at most $f_0(T)/i$ by monotonicity. Ordering simultaneous removals arbitrarily gives $\sum_{s\in T}a_s\le H_n f_0(T)$.
+
+Fix $U\subseteq X$. Order $a_s/H_n$ for $R_s\subseteq U$ in descending order. The $i$th value is at most $i^{-1/3}|U|^{32}$ by applying the last bound to the first $i$. Summing cubes gives at most $H_n |U|^{96}$. Likewise for columns. Therefore $b_s=a_s^3/H_n^4$ is feasible and the greedy sum is at most $H_n^{4/3}\Lambda$. Use $N=1$ for the upper bound. \hfill$\square$
+
+\newpage
+\section{A lower bound on the actual tensor price}
+The preceding test quantifies what a particular construction can prove. For a lower bound on every construction, sample a shift $S$ with any distribution $\pi$ on $\sg$. Given $S=s$, sample a uniform row tuple $A$ in $R_s^{48}$ and put $B=A+s$. Write
+\[
+ h=48\sum_s\pi_s\log r_s=\Ent(A\mid S)=\Ent(B\mid S),\qquad
+ I=\min\{\Info(S;A),\Info(S;B)\}.
+\]
+Here $\Ent$ denotes Shannon entropy in bits and $\Info$ mutual information.
+
+\topic{Theorem 5 \quad Decoding the common shift}
+For $Z=\cT$ and every integral $Z\equiv\cT\bmod2$,
+\begin{equation}
+ \boxed{\quad\cost(Z)\ge h+\tfrac32 I .\quad}
+ \label{eq:code}
+\end{equation}
+\textbf{Proof.} Work at fixed $m,k$ and take $N$ independent copies. If $I=0$, pin a shift of maximal rank and use the wire lower bound. Otherwise fix $0<4\delta<I$. Call a shift sequence good if its tuple support size lies between $2^{N(h-\delta)}$ and $2^{N(h+\delta)}$. Draw $M=\floor{2^{N(I-4\delta)}}$ independent shift sequences with law $\pi^N$, allowing repeats for now.
+
+Choose a uniform index and draw its row and matching column. With probability tending to one the chosen sequence is good and both marginal probabilities of the observed tuples are at most $2^{-N(\Ent(A)-\delta)}$ and $2^{-N(\Ent(B)-\delta)}$, respectively. This follows from the law of large numbers for log probabilities.
+
+For a fixed such row $\mathbf a$, an independent competitor has probability at most
+\[
+ 2^{N(h+\delta)}\Prob(A^N=\mathbf a)
+ \ \le\ 2^{-N(\Info(S;A)-2\delta)}
+\]
+of being good and containing that row. Indeed a good sequence containing it assigns conditional probability at least $2^{-N(h+\delta)}$ to it. Apply the same argument to columns. A union bound over competitors gives probability $o(1)$ of either conflict.
+
+Some list therefore has a fraction $1-o(1)$ of its indices good with at least half their tuples private on both sides among the good indices. Repeated sequences cannot survive this test. Retain those indices and choose an equal number $L$ of private tuples for each, with $\log L\ge N(h-\delta)-O(1)$. Project at all three sites. Rows identify their shift sequence and columns do also, so the target is a product of a three-site label of size $(1-o(1))M$ and an $AB$ wire of size $L$.
+
+For a lift the projections and permutations are integral, so the product is recovered modulo two. The modular shared-label theorem [4, \S\S5, 8] gives the same lower bound. Use $\cost(Z^{\otimes N})=N\cost(Z)$, divide by $N$ and let $\delta$ tend to zero after $N\to\infty$. \hfill$\square$
+
+\newpage
+\section{The joint test for cancellation and overlap}
+Take $\pi_s=r_s^{32}/\UU$. Define the remaining uncertainty and the saving allowed by the grouping constraints, respectively, by
+\begin{equation}
+ \amb=\max\{\Ent(S\mid A),\Ent(S\mid B)\},\qquad
+ \ov=\log(\UU/\Lambda).
+ \label{eq:discount}
+\end{equation}
+Both are nonnegative, since $b_s\le r_s^{96}$. The meaning of $\ov$ can also be seen by writing $b_s=r_s^{96}v_s^3$ in (8). Then $2^{-\ov}$ is the maximum possible $\E_\pi v_s$ under those constraints with $0\le v_s\le1$. A large $\ov$ requires that a substantial fraction of the moment cannot retain its full weight.
+
+\topic{Corollary 6 \quad One scalar comparison}
+Put
+\[
+ E_m=\sum_{j<m}G_j-\big(29m-32\log\bar r\big)=\log\UU-30m.
+\]
+Combining Theorems 4 and 5 gives
+\begin{equation}
+ \boxed{\quad E_m-\amb\ \le\ \tfrac23\cost(\cT)-30m
+       \ \le\ E_m-\ov+\tfrac43\log H_n .\quad}
+ \label{eq:joint}
+\end{equation}
+The lower bound also holds for every integral lift. Indeed $h+\tfrac32\Ent(S)=\tfrac32\log\UU$, and $I=\Ent(S)-\amb$. The upper bound follows from (9).
+
+\begin{itemize}
+\item The construction of [2, Theorem 9] with arbitrary grouping succeeds asymptotically \emph{if and only if} $E_m-\ov\le o(m)$ uniformly. The signed sums in (3) determine $E_m$ through (4). The intersections determine $\ov$ through (8).
+\item If $E_m-\amb\ge\epsilon m$ on a subsequence, $\epsilon>0$, even the integral-lift version of the proposed bound is false. This would leave Collatz itself open.
+\item If $\amb=o(m)$, the original moment test is sharp to $o(m)$. More generally, if $\amb-\ov=o(m)$, (12) determines the asymptotic price to that precision.
+\end{itemize}
+
+\topic{What a positive result still needs}
+At the minimum weight $k=\ceil{pm}$, $\log\bar r=(2d-1)m+O(\log m)$ by [2, \S8]. The desired upper estimate in this construction becomes
+\[
+ \sum_j G_j-\ov\le(0.20284625\ldots)m+o(m).
+\]
+The first $4.53\%$ of levels are controlled in the norm formulation. The later levels still need a bound on cancellation or a proof that the grouping saving covers any excess. In particular it would be insufficient to find one expensive group. The optimization must control every feasible assignment in (8).
+
+\newpage
+\section{Measuring cancellation directly}
+Let $d_j(z)=c_{j+1}(z)-c_{j+1}(z+2^j)$, so $D_j=2^{j-m}d_j$. The table gives the maximum of $\|D_j\|_{32}/\bar r$ and a level attaining it. The input $m=10$ is an external control, outside the proposed weight range.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$&$k$& Mean rank & Maximizing $j$ & Maximum ratio\\
+\midrule
+10&7&6.62&7&0.357422\\
+19&12&75.82&15&0.091389\\
+30&19&24,864.80&28&0.005739\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=30$ the figure compares two norms of the signed sum with the mean obtained by taking absolute values \emph{inside} (3). The vertical axis is logarithmic. At $j=29$ both children have equal counts and every term vanishes, so that level is omitted.
+\begin{center}
+\includegraphics[width=.97\linewidth]{build/cancellation-plot.pdf}
+\end{center}
+At level 28 the mean absolute value after summing is between $0.9145\%$ and $0.9146\%$ of the mean before signs. This is substantial cancellation in this instance. The observed ratios for three different weights do not supply a uniform asymptotic rate.
+
+\topic{How to check the numbers}
+The total unsigned count before scaling is $|X|\sum_v N(j,v)\Delta_{j,v}$, where $N(j,v)$ counts eligible second prefixes of weight $v$. Each $x$ runs through every parity prefix once as $z$ varies. The signed counts come from pairing opposite halves of each exact cyclic correlation. For example,
+\[
+ \left(\frac{\|D_j\|_{32}}{\bar r}\right)^{32}
+  =\frac{2^{31j}\sum_z d_j(z)^{32}}{(|X||Y|)^{32}} .
+\]
+We recomputed all levels through $m=30$ at these three weights. The earlier rank tables [2] agree exactly, as does the independent shortened computation through $j=21$ for the differences at $m=30$. The counters were also checked against direct enumeration at small sizes.
+
+\newpage
+\section{A finite separation of the two price tests}
+For $m=19,k=12$ the period of $Y$ is $2^{18}$, so shifts come in pairs $s,s+2^{18}$ with identical rows and translated columns. Write $S_0=[0,2^{18})\cap\Z$ and $U=\sum_{s\in S_0}r_s^{32}$. Pairing the shifts gives $P_{\rm grp}\le1+\tfrac32\log U$. All shifts have positive rank.
+
+\topic{Proposition 7 \quad All-shift bounds, in bits}
+The following intervals are certified by integer counts and rational enclosures.
+\[
+ \boxed{\begin{aligned}
+ 336.1898&<\cost(\cT_{19,12})\le P_{\rm grp}<336.2243,\\
+ 336.2229&<P_{\rm grp}.
+ \end{aligned}}
+\]
+The first lower bound also holds for every integral lift modulo two. The second concerns the cost assigned by the grouping rules alone.
+
+\textbf{Proof.} For $s\in S_0$ and $a=48,96$, set
+\[
+ b_{s,a}=\sum_{t\in S_0\setminus\{s\}} |R_s\cap R_t|^a
+   +\sum_{t\in G\setminus\{s\}} |C_s\cap C_t|^a,\qquad
+ L_a=U-\sum_{s\in S_0} b_{s,a}/r_s^{a-32}.
+\]
+For $a=48$, [2, Theorem 3] gives the lower bound $1+\tfrac32\log L_{48}$ on the price. It deletes tuples that another row family or column shift could use. Here all representatives are kept, replacing the cutoff used in [2].
+
+For $a=96$ assign each member of the pair the weight $(r_s^{96}-b_{s,96})_+/2$ in (8). At least twice this weight in row tuples belong exclusively to the pair, by a union bound. At least twice this weight in column tuples belong exclusively to the individual shift, also for the other member by translation. For rows inside any $U'$ these disjoint witnesses fit in $(U')^{96}$, counting each pair once. The same holds for columns. Thus the assignment is feasible. Since $(1-z)_+^{1/3}\ge1-z$, it gives $\Lambda\ge2^{2/3}L_{96}$. Apply (9).
+
+\topic{Accounting for the smaller intersections}
+The new histogram enumerates every intersection of size $c>2r_s/3$. There are $7{,}294{,}599$ such ordered row comparisons and no such column comparisons. For a source of rank $r$ the sums of all intersection sizes are $r(7495-1)$ for rows and $r(2652-1)$ for columns. Each row occurs at $|Y|/2$ representatives and each column at $|X|$ shifts. After subtracting recorded sizes, use $c^a\le c\floor{2r/3}^{a-1}$ on the remainder. Substitution in $L_a$ gives the displayed bounds. \hfill$\square$
+
+\newpage
+\section{Checks, interpretation and references}
+\topic{Why the search for large intersections is exhaustive}
+Partition the $r$ matches of a source shift into $\ceil{r/3}$ groups as evenly as possible. An intersection larger than $2r/3$ misses fewer matches than there are groups, so some group survives intact. For a row comparison the test translates each matched $x+s$ by $t-s$ into $Y$ modulo its period. For a column comparison it translates each matched $x$ by $s-t$ into $X$ modulo $2^m$.
+
+Index all ordered pairs in the destination set by their difference. The first two members of a group determine which list to inspect. Each destination pair determines a translation. Check the third member if present, remove repeated candidates and count the entire intersection exactly. Repeated residues retain their original multiplicity in the source. For a singleton source the implementation tries all shifts.
+
+\topic{How to reproduce the checks}
+From the repository root, run \texttt{make check} for the saved-table and rational checks. The full run \texttt{make reproduce} regenerates the counts, including the large-intersection histogram and all signed levels. The two large transform arrays alone require 4 GiB. The shorter run \texttt{make reproduce-overlap} covers the first 22 shift bits at $m=30$. Use \texttt{make cancellation} to rebuild this note.
+
+The finite checks use exact arithmetic for acceptance. The figure uses rounded plotting coordinates. The proofs have not been formalized in Lean.
+
+\topic{What the geometry test establishes}
+The closed arclength metric fails already on four sites. Keeping an exact winding at fixed times gives the same local information for every nonzero slope considered here. The lift does help locate a useful arithmetic cut, where one can constrain a single integer in two coprime moduli. Any use of a different manifold to improve (12) still requires a tensor construction that preserves the desired output at controlled cost.
+
+\topic{References}
+{\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/d008a0b72beb76f19a7ec605555472e0b072f119/output/pdf/atg-collatz.pdf}{\emph{Arithmetic tensor geometry and Collatz}}, \S\S5--7, 9. Original tensor and two-block test.
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/6b41d4a4951659482a582a0705f293db2a69b2ab/output/pdf/shift-overlap.pdf}{\emph{Shift overlap in the Collatz tensor}}, especially Eq.~(8) and Theorems 3 and 9. The signed identity from that note appears as (3) here.
+
+[3] J.~A. Janik, \emph{Syracuse Dynamics on the Trefoil Knot}, v3, \S\S2--5, 11. The sampled display and the deterministic orbit are distinguished there.
+
+[4] OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, \S\S3--5, 8. We use spectral extension, the squared midpoint inequality, the value of a common label, Euclidean flats for modular comparison, and modular approximation of shared labels. See also the supplied exposition, \S\S14--15.}
+\end{document}
