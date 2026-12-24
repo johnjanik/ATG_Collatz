@@ -7,8 +7,9 @@ FOLLOWUP := output/pdf/shift-overlap.pdf
 CANCELLATION := output/pdf/cancellation.pdf
 LIFT := output/pdf/lifted-cancellation.pdf
 ENDPOINTS := output/pdf/endpoint-collisions.pdf
+NINTH := output/pdf/ninth-moment.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints note followup cancellation lift endpoints all
+.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -16,6 +17,8 @@ check:
 	$(PYTHON) src/check_cancellation.py
 	$(PYTHON) src/check_lift.py
 	$(PYTHON) src/check_endpoints.py
+	$(PYTHON) src/check_ninth.py
+	$(PYTHON) src/check_sieve.py
 
 $(BUILD):
 	mkdir -p $@
@@ -62,8 +65,32 @@ reproduce-endpoints: $(BUILD)/endpoint_arcs $(BUILD)/endpoint_collisions
 	cmp data/endpoint_collisions.csv $(BUILD)/endpoint_collisions.csv
 	$(PYTHON) src/check_endpoints.py --binaries
 
+reproduce-ninth: $(BUILD)/entropy_fibers $(BUILD)/entropy_lifts
+	echo m,k,cut,h,starts,X,carries,occupancy,classes > $(BUILD)/entropy_fibers.csv
+	$(BUILD)/entropy_fibers 19 12 11 3 2 >> $(BUILD)/entropy_fibers.csv
+	$(BUILD)/entropy_fibers 30 19 20 14 6 >> $(BUILD)/entropy_fibers.csv
+	$(BUILD)/entropy_fibers 38 24 27 22 12 >> $(BUILD)/entropy_fibers.csv
+	$(BUILD)/entropy_fibers 41 26 30 25 15 31 $(BUILD)/entropy_witnesses.csv >> $(BUILD)/entropy_fibers.csv
+	cmp data/entropy_witnesses.csv $(BUILD)/entropy_witnesses.csv
+	cmp data/entropy_fibers.csv $(BUILD)/entropy_fibers.csv
+	echo m,k,cut,h,starts,carries,mask,classes > $(BUILD)/entropy_lifts.csv
+	$(BUILD)/entropy_lifts 19 12 12 18 5 >> $(BUILD)/entropy_lifts.csv
+	$(BUILD)/entropy_lifts 30 19 19 28 8 >> $(BUILD)/entropy_lifts.csv
+	$(BUILD)/entropy_lifts 38 24 26 36 14 >> $(BUILD)/entropy_lifts.csv
+	$(BUILD)/entropy_lifts 41 26 29 38 16 >> $(BUILD)/entropy_lifts.csv
+	cmp data/entropy_lifts.csv $(BUILD)/entropy_lifts.csv
+	$(PYTHON) src/separation.py > $(BUILD)/separation.csv
+	cmp data/separation.csv $(BUILD)/separation.csv
+	$(PYTHON) src/check_ninth.py --binaries
+
+reproduce-sieve: $(BUILD)/entropy_sieve
+	$(PYTHON) src/run_sieve.py > $(BUILD)/entropy_sieve.csv
+	cmp data/entropy_sieve.csv $(BUILD)/entropy_sieve.csv
+	$(PYTHON) src/check_sieve.py --binaries
+
 reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift $(BUILD)/address_moments $(BUILD)/count_windows
 	$(MAKE) reproduce-endpoints
+	$(MAKE) reproduce-ninth reproduce-sieve
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -72,7 +99,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints
+note: $(PDF) followup cancellation lift endpoints ninth
+
+ninth: $(NINTH)
+
+$(BUILD)/ninth-plot.pdf: src/plot_ninth.py data/entropy_fibers.csv | $(BUILD)
+	$(PYTHON) src/plot_ninth.py
+
+$(NINTH): note/ninth-moment.tex $(BUILD)/ninth-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/ninth-moment.pdf $@
 
 endpoints: $(ENDPOINTS)
 

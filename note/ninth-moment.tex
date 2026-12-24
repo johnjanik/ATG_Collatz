@@ -1,0 +1,729 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Separation and the ninth moment of Collatz endpoints},pdfsubject={Arithmetic separation, nine distinct endpoints and the uniform ATG test}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Ninth moment}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Arithmetic separation at the entropy depth}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Htwo}{H_2}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hh}{h_*}
+\newcommand{\sa}{a_*}
+\newcommand{\rough}{\operatorname{core}}
+\newcommand{\smth}{\operatorname{sm}}
+\newcommand{\hyp}{\mathcal H}
+\newcommand{\bits}{\log_2}
+\newcommand{\vii}{\nu_2}
+\newcommand{\viii}{\nu_3}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Separation and the ninth moment\par}
+{\sffamily\large\color{sea}Arithmetic restrictions on Collatz endpoint collisions\par}
+\smallskip
+\callout{\textbf{Result.} A Diophantine argument bounds the number of endpoints in any one residue class. At critical weight it lowers the ninth-moment exponent from about $1.350311$ to $1.330276$. The target is about $0.950956$. A second argument reduces the problem to nine distinct endpoints with a quantitative separation condition on all 36 pairs. At the entropy depth the separated count is zero through $m=114$. At the upper weight edge, dropping a shared remainder provably costs too much. The uniform ATG bound remains open.}
+
+\section{The estimate in Corollary 6 of [1]}
+Use the shortcut map $T(x)=x/2$ on even integers and $(3x+1)/2$ on odd integers. All logarithms are binary. Write
+\[
+ Q=2^m,\quad D=3^k,\quad \alpha=\log 3,\quad p=1/\alpha,\quad
+ p\le \sigma=k/m\le 0.636.
+\]
+An initial word is the parity sequence of $x,T(x),\ldots,T^{m-1}(x)$ for $0\le x<Q$. Retain words of weight $k$ with at least $pi$ ones through each time $i$. Let $a$ count them. Write $X$ for their distinct endpoints $T^m(x)\bmod Q$. Define
+\[
+ n_h(c)=\#\{z\in X:z\equiv c\bmod 2^h\},\qquad
+ T_9(h)=\sum_{c\bmod 2^h} n_h(c)^9.
+\]
+Thus we count ordered tuples with repetition, after merging the endpoints. For binary entropy $H_2$ put $d=H_2(p)$, $\sa=H_2(\sigma)$ and $\hh=\floor{\sa m}$. We have $a\le2^{\sa m}$. The desired estimate is
+\begin{equation}
+ \boxed{\quad T_9(\hh)\le 2^{(\sa+0.001)m+o(m)}
+           \quad\text{uniformly in }k.\quad}
+ \label{aim}
+\end{equation}
+
+For the continuation set $Y$ of [1], put $b=|Y|$, $b_h=|Y\bmod 2^h|$ and $r_s=|X\cap(Y-s)|$. The link to the 48-row tensor at the unit equilateral triangle is
+\[
+ \PP\le\tfrac32\log\sum_s r_s^{32},\qquad
+ \sum_s r_s^{32}\le b\big(b_h^8 T_9(h)\big)^{32/9}.
+\]
+By [1, Theorem 5 and Corollary 6], (1) gives an exponent below $29.99984$ for the sum, hence $\PP\le45m+o(m)$. It is a sufficient condition. The converse is unknown.
+
+\newpage
+\section{An arithmetic inequality for two words}
+Let $i_1<\dots<i_k$ be the zero-based positions of the ones in a retained word $w$. For the integer endpoint $t=T^m(x)$,
+\begin{equation}
+ Qt=Dx+C,\qquad C=C(w)=\sum_{j=1}^k 2^{i_j}3^{k-j},\qquad
+ 0<C/D\le k/3.
+ \label{composition}
+\end{equation}
+The identity follows by composing the branches. Survival just before the $j$th one gives $2^{i_j}\le3^{j-1}$. In particular $t<2D$. The input $x=[-C/D]_Q$ is determined by $C$, where brackets denote the least modular residue using the odd denominator. Distinct words have distinct inputs and distinct $C$. Indeed the first $i$ parities are determined by the low $i$ input bits, and adding $2^i$ toggles the next parity by adding $3^{k_i}$ to the current state, where $k_i$ is the prefix weight.
+
+For a nonzero integer $n$ define $\rough(n)=|n|/(2^{\vii(n)}3^{\viii(n)})$. Write $\smth(n)=|n|/\rough(n)$. Here $\nu_q$ denotes divisibility order at the prime $q$. Write $\Delta$ for a difference of the quantities on two words.
+
+\topic{Theorem 1 \quad Separation after removing factors of 2 and 3}
+For any two words with distinct integer endpoints,
+\begin{equation}
+ \boxed{\quad
+ \Psi=\frac{\rough(\Delta t)\,|\Delta C|}{D\,\smth(\Delta x)}
+       \ \ge\ 2^{-o(m)}.\quad}
+ \label{psi}
+\end{equation}
+The bound is uniform over words and weights. Equivalently for each $\eps>0$ the lower bound $2^{-\eps m}$ holds for all sufficiently large $m$.
+
+\textbf{Proof.} Use the $S$-adic subspace theorem [2] with the two real forms $U,U-V$ and the forms $U,V$ at each of 2 and 3. For any $\eta>0$, outside finitely many lines, with $H=\max(|U|,|V|)$, we have
+\[
+ |U|\,|U-V|\,|UV|_2\,|UV|_3\ge H^{-\eta}.
+\]
+We use $|q|_q=1/q$. The same estimate with a positive constant depending on $\eta$ holds whenever $UV(U-V)\ne0$. On each exceptional line the primitive vector is fixed up to sign. Multiplication by an integer $g\ne0$ multiplies the product by $\rough(g)^2\ge1$. This also handles a formulation restricted to primitive vectors.
+
+Take $U=Q\Delta t$, $V=D\Delta x$. Then $U-V=\Delta C\ne0$, $H\le2QD$, and the displayed product is exactly $\Psi$. Since $\log H=O(m)$, arbitrary $\eta$ gives (3). \hfill$\square$
+
+\newpage
+\section{How many endpoints fit in a class?}
+The prefix agreement of two words is exactly $\vii(\Delta x)$. If their last bits agree on a suffix with $s$ ones, then $3^s$ divides $\Delta t$ by composing that suffix. As $|\Delta C|\le kD/3$, (3) implies
+\begin{equation}
+ \vii(\Delta x)\le\log\rough(\Delta t)+o(m),\qquad
+ \vii(\Delta x)+\alpha s\le\alpha k-h+o(m)
+ \label{length}
+\end{equation}
+when $\Delta t\ne0$ and $2^h\mid\Delta t$. For equal integer endpoints (2) gives $|\Delta x|\le k/3$, so distinct words then agree for only $O(\log m)$ initial steps.
+
+\topic{Theorem 2 \quad A uniform bound for each class}
+For $0\le h\le m$,
+\begin{align}
+ \log\max_c n_h(c)&\le\min\{m-h,\ d(\alpha k-h)\}+o(m),\nonumber\\
+ \log T_9(h)&\le\sa m+8\min\{m-h,\ d(\alpha k-h)\}+o(m).
+ \label{main}
+\end{align}
+
+\textbf{Proof.} Choose one word representing each endpoint. In one class the prefixes of length $\ell=\ceil{\alpha k-h+\eps m}$ distinguish the words by (4) for all sufficiently large $m$. Cap $\ell$ at $m$ if necessary. There are at most $2^{d\ell}$ viable prefixes by the binomial tail at $p\ell$. Let $\eps$ tend to zero. The bound $2^{m-h}$ follows from merging, and $T_9\le|X|(\max n_h)^8$. \hfill$\square$
+
+The arithmetic term also bounds word counts before merging, using the equal-endpoint observation above. More locally, among integer endpoints in $c+2^h J$ for an interval $J$ of length $B\ge1$ the same argument gives at most $2^{o(m)}B^d$ words, since the core of each nonzero difference is at most $B$.
+
+\topic{Size of the gain}
+At $k=\ceil{pm}$, $h=\hh$, the exponent from (5) is $d+8d(1-d)=1.330275715\ldots$, saving $8(1-d)^2=0.02003559\ldots$ over the bound from distinctness. At larger weights the improvement requires $d(\alpha\sigma-\sa)<1-\sa$. The distinctness bound can be better near $0.636$.
+
+\callout{An obstruction remains even at minimum weight. A class may still contain up to $2^{0.047541m+o(m)}$ endpoints by this argument. Size alone would suffice at $2^{0.000125m+o(m)}$. The ninth moment also allows a sparse tail of much larger classes.}
+
+\newpage
+\section{Removing pairs with small separation}
+Fix any one representing word for every $z\in X$, so that (3) defines $\Psi(z,z')$ for distinct rows. One may take the smallest input for definiteness. The next bound counts all neighbors of a fixed row, including ones with different low endpoint bits.
+
+\topic{Lemma 3 \quad A bound on the number of neighbors}
+For any $B\ge1$ and any $z\in X$,
+\begin{equation}
+ \#\{z'\ne z:\Psi(z,z')\le B\}\le B\,2^{o(m)} .
+ \label{neighbors}
+\end{equation}
+
+\textbf{Proof.} Compare other rows to the fixed row, denoted by the index 0. Group rows by the two smooth parts
+\[
+ P=\smth(x_j-x_0),\qquad R=\smth(t_j-t_0).
+\]
+Write $t_j-t_0=Ru_j$. Refine each group by $U\le|u_j|<2U$ with $U$ a power of two. There are $O((m+1)^5)$ groups because $0\le x<Q$ and $0\le t<2D$. In one such group the inequality $\Psi\le B$ forces
+\[
+ |C_j-C_0|\le B D P/U.
+\]
+Take two different rows $j,l$ of that group. Their input difference is divisible by $P$, and the core of the endpoint difference is at most $|u_j-u_l|$ since $R$ has only prime factors 2 and 3. Thus
+\[
+ 2^{-o(m)}\le\Psi(z_j,z_l)
+ \le\frac{2B}{U}|u_j-u_l|.
+\]
+The integers $u_j$ are therefore spaced by at least $U2^{-o(m)}/(2B)$ in an interval of length $4U$. This proves (6) after summing the groups. \hfill$\square$
+
+\topic{Why the third comparison matters}
+Theorem 1 gives a small lower bound for the separation of each pair. It says little directly about how frequently the separation can be close to that lower bound. Comparing two neighbors to each other forces their normalized differences to be spaced apart. This controls how many such neighbors can occur around \emph{each} endpoint.
+
+The $o(m)$ in (6) is independent of $B$ and of the representative choices. No numerical onset for this asymptotic statement is assumed in the computations below.
+
+\newpage
+\section{A test on all 36 pairs}
+Set $\theta=1/8000$. For a given $h$, let $G_9(h)$ count ordered tuples of nine \emph{distinct} elements of $X$, all congruent modulo $2^h$, such that
+\begin{equation}
+ \boxed{\quad \Psi(z_i,z_j)>2^{\theta m}\qquad (1\le i<j\le9).\quad}
+ \label{pairtest}
+\end{equation}
+Every pair is tested with its actual integer lifts and input values.
+
+\topic{Theorem 4 \quad Reduction to separated tuples}
+Uniformly in the admissible parameters,
+\begin{equation}
+ G_9(h)\le T_9(h)
+ \le 2G_9(h)+|X|\,2^{0.001m+o(m)}.
+ \label{absorb}
+\end{equation}
+Consequently (1) is equivalent to the same upper bound on $G_9(\hh)$ alone.
+
+\textbf{Proof.} Count a repeated entry as its own neighbor and include pairs failing (7). By Lemma 3 each entry has at most $K=2^{\theta m+o(m)}$ neighbors. In a class of size $n$, tuples with a specified neighboring pair occupy at most $nK n^7$ choices. Summing over pairs, then applying H\"older, gives
+\[
+ T_9-G_9\le 36K\sum_c n_h(c)^8
+       \le36K\,|X|^{1/8} T_9^{7/8}.
+\]
+If $T_9>2G_9$ then $T_9\le (72K)^8|X|$. Since $8\theta=0.001$ this proves (8). \hfill$\square$
+
+\topic{What the remaining tuples must do}
+For each pair put $i=\log\smth(\Delta x)$, $e=\vii(\Delta t)\ge h$ and $f=\viii(\Delta t)$. From (7), $|\Delta t|<2D$ and (2) we obtain
+\[
+ i+(e-h)+\alpha f
+       <\alpha k-h-\theta m+O(\log m),\qquad
+ |\Delta C|>2^{i+e+\alpha f+\theta m-1}.
+\]
+In particular all nine input prefixes separate early, and large common suffixes consume part of the same allowance. These restrictions hold on every pair of a retained tuple.
+
+\callout{Equation (8) is an absorption argument. It does not assert that the discarded tuples have a small ninth moment in isolation. If the full moment is too large, at least half of it must persist in the separated tuples once the error term is negligible.}
+
+\newpage
+\section{Splitting the words into two sets}
+We now give a second reduction. It replaces complete words by independent choices on the two sides of a cut. It will also explain why a bound for one pair cannot simply be applied eight times.
+
+Let $n=\ceil{m/16}$ and fix the prefix weight $v$. Use every viable prefix of that length and weight, and every suffix of weight $k-v$ whose continuation from $(n,v)$ satisfies survival. Discard empty groups. Their Cartesian product gives precisely the words of that group.
+
+\topic{Two independent summands}
+Use the inverse parity address from [1] at full precision,
+\[
+ V(w)=\left[-\sum_{j=1}^k2^{i_j}3^{-j}\right]_{Q^2}
+        =x+Q u(w),\qquad t\equiv-Du(w)\pmod Q .
+\]
+Indeed $D V+C\equiv0\bmod Q^2$ and $Qt=Dx+C$. Let $V_P,V_S$ be the least residues of the prefix and suffix sums separately, retaining the original signs, indices and positions. Form two sets in $\Z/Q\Z$,
+\[
+ P_v=\big\{\floor{V_P/Q}\big\},\qquad S_v=\big\{\floor{V_S/Q}\big\},
+ \qquad A_v=P_v+S_v .
+\]
+The braces range over the prefixes and suffixes, respectively. For each pair $u(w)$ is the sum of its two labels plus a carry in $\{0,1\}$, modulo $Q$.
+
+For $A\subseteq\Z/Q\Z$ let $M_h(A)$ denote its ninth moment after projection modulo $2^h$, with one entry per element of $A$. Then
+\begin{equation}
+ 2^{-9}\max_v M_h(A_v)\le T_9(h)
+ \le 2^9(m+1)^9\max_v M_h(A_v).
+ \label{sumset}
+\end{equation}
+Indeed let $Z$ be the set of full $u(w)$ labels. Multiplication by the odd number $-D$ preserves all class sizes up to a permutation. Every $A_v$ lies in $Z\cup(Z-1)$, and $Z$ lies in the union of the $A_v\cup(A_v+1)$. The triangle inequality for the $\ell^9$ norm of the count vectors proves (9).
+
+\topic{The role of the carry}
+Dropping this carry can change an individual projected endpoint. Inequality (9) accounts for both possible neighboring residues in each direction. The constants would be unjustified if the full labels were merged only after reducing them modulo $2^h$.
+
+\newpage
+\section{Nine translates of the suffix set}
+Let $h=\hh$ and use a bar for reduction modulo $2^h$. For all sufficiently large $m$, the maps $P_v\to\bar P_v$ and $S_v\to\bar S_v$ each have fibers of size at most two.
+
+\textbf{Proof.} Fix one prefix. If three different full suffix labels have the same low projection, choose a suffix for each. Two of them have the same carry. The resulting words have different full endpoints and agree in their low $h$ bits. This contradicts (4) because
+\[
+ \alpha k-\hh\le (\alpha\cdot0.636-H_2(0.636))m+1
+              <0.0622m+1,\qquad n\ge0.0625m.
+\]
+Here $\alpha\sigma-H_2(\sigma)$ increases in the given interval. Conversely fix the suffix. Two distinct prefix labels with the same low projection and carry would give a nonzero endpoint difference divisible by $2^h3^{k-v}$. This exceeds $2D$ since $h-\alpha v$ grows linearly. \hfill$\square$
+
+\topic{A sufficient test without full labels}
+For each $v$ consider the following intersection count on $\Z/2^h\Z$,
+\begin{equation}
+ I_v=\sum_{\substack{p_1,\ldots,p_9\in\bar P_v\\\text{pairwise distinct}}}
+      \left|\bigcap_{i=1}^9 (\bar S_v+p_i)\right|.
+ \label{intersection}
+\end{equation}
+\textbf{Theorem 5.} If $\max_v I_v\le2^{(\sa+0.001)m+o(m)}$ uniformly, then (1) follows. For sequences $\sigma\to p$ this test is also necessary for (1).
+
+\textbf{Proof of sufficiency.} Let $l(c)$ count pairs of projected labels summing to $c$. Each such pair gives at most four full sums. Thus $M_h(A_v)\le4^9\sum_c l(c)^9$. The sum of $l(c)$ is at most $a$ by the Cartesian product. With $(j)_9=j(j-1)\cdots(j-8)$, we have $I_v=\sum_c(l(c))_9$ and for every integer $j\ge0$,
+\begin{equation}
+ (j)_9\le j^9\le8^8j+(9^9/9!)(j)_9.
+ \label{falling}
+\end{equation}
+Use the first term for $j<9$, and the decreasing ratio $j^9/(j)_9$ for $j\ge9$. Apply (9) and $a\le2^{\sa m}$. \hfill$\square$
+
+Only the short prefix set indexes the translates. Its size is at most $2^{dn}$, so (10) uses fewer than $2^{0.535m+O(1)}$ ordered choices. It still requires control of their intersections.
+
+\newpage
+\section{Merging and the limit of the reduction}
+\topic{Necessity in Theorem 5 at the critical slope}
+Let $W(c)$ count complete words with $u(w)\equiv c\bmod 2^h$, before any merging. Each projected pair in $l(c)$ supplies a distinct word with label $c$ or $c+1$. Thus $l(c)\le W(c)+W(c+1)$. By (2) at most $1+k/3$ inputs reach any one integer endpoint. The interval $[0,2D)$ contains at most $1+2D/Q$ lifts of a given full residue. Consequently
+\[
+ I_v\le 2^9\big((1+k/3)(1+2D/Q)\big)^9\,T_9(h).
+\]
+If $\sigma\to p$, then $\log(D/Q)=o(m)$. This proves necessity. At fixed $\sigma>p$ the factor can be exponential. In that range (9) remains a two-sided estimate for the set of distinct full sums.
+
+\topic{How much independence would suffice?}
+For any fixed $v$, if the $|\bar P_v|$ translates had independent uniform offsets in a group of order $2^h$, the mean of their ordered distinct-index count would be
+\[
+ (|\bar P_v|)_9\,|\bar S_v|^9\,2^{-8h}
+ \le a^9 2^{-8h}\le 2^{\sa m+8}.
+\]
+This calculation only locates the target scale. The offsets in (10) are deterministic. There is no independence assumption in Theorem 5.
+
+\topic{A sharp obstruction to using only the label counts}
+At the critical slope put $h=\floor{dm}$, $P=2^{\floor{d(1-d)m}}$, $S=2^{\floor{d^2m}}$. Consider the model sets in $\Z/Q\Z$
+\[
+ \{i+2^h i:0\le i<P\},\qquad \{j:0\le j<S\}.
+\]
+Both project injectively modulo $2^h$. For large $m$, $P+S<2^h$ and $P<2^{m-h}$, so all $PS$ full sums are distinct. Yet every low residue from $P-1$ through $S-1$ has $P$ lifts in the sumset. Its ninth moment therefore has exponent
+\[
+ d^2+9d(1-d)=d+8d(1-d).
+\]
+This example uses the critical cut fraction $1-d$ for the model sizes. It shows that cardinalities, individual injectivity and distinct full sums alone allow the exponent in (5). It makes no claim to realize the arithmetic in (2), (3) or (7) with Collatz words.
+
+\newpage
+\section{An effective separation certificate}
+We can certify a prefix length at specific $(m,k,h)$ using only integers. The calculation uses the tolerances in (2) directly and needs no explicit constants from the subspace theorem.
+
+\topic{Proposition 6 \quad A modular distance test}
+Write $\|u\|_D=\min_{j\in\Z}|u-jD|$ and set
+\[
+ N=\floor{\frac{D(3Q-3+k)}{3Q\,2^h}},\qquad
+ b=\min_{1\le r\le N}\|2^{m+h-n}r\|_D.
+\]
+For $1\le N<D$, a cut $n\le m$ suffices to separate all words in each class whenever
+\begin{equation}
+ 3\cdot2^n b>kD,\qquad 3\cdot2^n>k.
+ \label{certificate}
+\end{equation}
+Then $T_9(h)\le a\min\{2^{m-h},P(n)\}^8$, where $P(n)$ counts surviving length-$n$ prefixes of any weight.
+
+\textbf{Proof.} Agreement on the first $n$ bits implies $2^n\mid\Delta x$. For an unequal endpoint pair order the two words so $\Delta t=2^h r>0$. By (2), $r\le N$, and dividing the difference identity by $2^n$ gives
+\[
+ 2^{m+h-n}r\equiv\Delta C/2^n\pmod D,\qquad
+ |\Delta C|/2^n\le kD/(3\cdot2^n).
+\]
+This contradicts (12). For equal integer endpoints use $|\Delta x|\le k/3$. Count the prefixes as on page 3. \hfill$\square$
+
+\topic{How the minimum is certified}
+Set $s=2^{m+h-n}$. The Euclidean algorithm supplies $v,w,b,t$ with
+\[
+ 0<v\le N<w,\quad 0\le t<b,\quad wb+vt=D,\quad
+ sv\equiv\pm b,\quad sw\equiv\mp t\pmod D .
+\]
+After possibly replacing $s$ by $-s$, the vectors $(v,b),(w,-t)$ form a basis of the lattice $y\equiv s x\bmod D$. Indeed the determinant has magnitude $D$, the index of the lattice. In a combination with $0<x\le N$, if the second coefficient is nonpositive then the first is positive, giving $y\ge b$. If the second is positive the first must be negative, giving $y\le-b$. The first vector attains $b$. The verifier checks these identities without repeating the search.
+
+\newpage
+\section{Bounds at large finite lengths}
+We tested (12) at the two extremal admissible weights for $m=41$ and for powers of two from 128 through 16,384. Coincident weights give a single certificate. All 15 certificates are in \texttt{data/separation.csv}.
+
+\topic{What these bounds measure}
+At the entropy depth $\hh$, the distinctness estimate is $T_9\le a\,2^{8(m-\hh)}$. With (12) the saving in its logarithm is
+\[
+ \max\{0,\ 8(m-\hh-\log P(n))\}.
+\]
+We display the cuts for the four largest lengths. Counts and comparisons in the certificates are exact. Logarithms below are rounded.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$&$k$&$\hh$&$n$&$\log P(n)$&Bits saved\\
+\midrule
+2,048 &1,293 &1,944 &116 &102.918 &8.653\\
+4,096 &2,585 &3,890 &218 &198.664 &58.687\\
+8,192 &5,169 &7,781 &424 &393.030 &143.757\\
+16,384&10,338&15,563&837 &783.878 &296.976\\
+\midrule
+2,048 &1,302 &1,937 &137 &122.598 &0\\
+4,096 &2,605 &3,874 &266 &243.879 &0\\
+8,192 &5,210 &7,749 &525 &488.493 &0\\
+16,384&10,420&15,498&1,030&966.863 &0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $(16{,}384,10{,}338)$ the trivial cap on occupancy is $2^{821}$. A prefix of length 837 identifies an individual word within any class. There are fewer than $2^{784}$ such prefixes, accounting for the improvement. The saving at this weight cannot be extrapolated to the upper edge of the interval, as the last four rows show.
+
+\topic{Scale of the outstanding estimate}
+At this same minimum weight the new occupancy bound alone still costs roughly $8\cdot784$ bits above $\log a$. Condition (1) permits just $0.001m=16.384$ bits above $\sa m$, apart from the asymptotic error. A large reduction in the contribution of the most populated classes is still needed.
+
+\callout{These are upper bounds from modular distances and prefix counts. The computation did not enumerate the endpoints at these large lengths. Exact enumeration reaches $m=41$ on the following pages.}
+
+\newpage
+\section{Exact counts at the entropy depth}
+Two independent constructions agree on each of the four admissible pairs through $m=41$. The last row extends the enumeration of [1]. Each depth is computed by the exact inequality $2^{\hh}\le m^m/(k^k(m-k)^{m-k})<2^{\hh+1}$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$&$k$&$\hh$&Starts $a$&Distinct $|X|$&$T_9(\hh)$\\
+\midrule
+19&12&18&2,652&2,652&12,342\\
+30&19&28&1,900,470&1,900,411&3,641,851\\
+38&24&36&257,978,502&257,975,159&366,015,599\\
+41&26&38&1,899,474,678&1,899,374,829&3,199,901,349\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Which coincidences contribute at length 41?}
+First merge words with equal integer endpoint. This removes 6,623 entries. Reducing those integers modulo $2^{41}$ merges a further 93,226. Only then project the merged rows to 38 bits. The table shows the histogram before and after the reduction modulo $2^{41}$. Both columns count nonempty classes modulo $2^{38}$.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Occupancy & Using integer endpoints & Using merged rows\\
+\midrule
+1 & 1,894,250,992 & 1,894,344,080\\
+2 & 2,606,922 & 2,513,972\\
+3 & 1,073 & 935\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the 935 triple classes contribute $935\cdot3^9=18{,}403{,}605$ ordered tuples. The entire ninth moment is less than $2^{38}$.
+
+\topic{A limitation of the small cases}
+At these four lengths $m-\hh$ is $1,2,2,3$, respectively. A single class can contain at most $2^{m-\hh}\le8$ distinct rows even if $X$ is the full group. Thus \emph{none} of these experiments can find nine distinct rows in an entropy-depth class. The measurements test the exact arithmetic and quantify low multiplicities. They give no empirical basis for extrapolating (7) to large lengths.
+
+The first admissible pair with room for nine distinct endpoints is $(60,38)$ at depth 56. The number of viable first words there already exceeds $290$ trillion.
+
+\newpage
+\section{Where distinct nine-tuples first appear}
+For a more informative finite diagnostic keep the input pair $(41,26)$ fixed and vary the depth. Define $F_9(h)=\sum_c(n_h(c))_9$ using (11). This counts every ordered tuple of nine different rows with equal low bits, before applying (7). In particular $G_9(h)\le F_9(h)\le T_9(h)$.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{build/ninth-plot.pdf}
+\end{center}
+The horizontal axis gives the number of low bits retained. The orange curve ends at 32 since the logarithm of a zero count is undefined. The highlighted column is the entropy depth.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$h$&Maximum occupancy&Classes with $\ge9$&$F_9(h)$&$T_9(h)$\\
+\midrule
+30&13&67,421&90,881,481,600&287,541,429,826,539\\
+31&11&430&254,016,000&21,868,691,317,989\\
+32&10&3&4,354,560&2,642,543,020,209\\
+33&8&0&0&535,417,020,819\\
+38&3&0&0&3,199,901,349\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At depth 32, two classes have nine rows and one has ten. This gives $2\cdot9!+10!=4{,}354{,}560$. Every higher depth has zero distinct nine-tuples because refining a class cannot increase its size.
+
+By (11), bounding $F_9(\hh)$ at the exponent in (1) is equivalent to bounding $T_9(\hh)$ there. Theorem 4 goes further by removing pairs with small $\Psi$. These reductions concern asymptotic exponents. The ordinary and distinct moments can be very different at a fixed length.
+
+\newpage
+\section{Testing all 36 inequalities on actual inputs}
+The histogram counts all possible candidates at a fixed depth. To evaluate (7), we also need the actual words. We retrieved all 3,897 inputs from the 430 classes of size at least nine at depth 31. They give 3,896 distinct rows. For each row take the smallest input. This one choice also covers every candidate at depth 32, since those classes refine the classes at depth 31.
+
+\topic{Exact pair test at $m=41$}
+Within each candidate class, join two rows by an edge when (7) holds. For a pair write $A=\rough(\Delta t)|\Delta C|$ and $B=D\,\smth(\Delta x)$. Checking
+\[
+ A^{8000}>2^{41}B^{8000}
+\]
+uses only integers. Nine rows pass together precisely when all 36 edges are present. The table counts unordered subsets and pairs, with no repeats.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Depth & Candidate classes & Pairs & Edges & Subsets of nine & Passing sets\\
+\midrule
+31&430&15,715&8,787&700&0\\
+32&3&117&56&12&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At depth 31 more than half of the pairs pass individually. No subset of nine passes. The largest mutually separated subsets in the candidate classes have sizes distributed as follows.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Largest subset &2&3&4&5&6\\
+\midrule
+Classes at depth 31 &2&114&239&71&4\\
+Classes at depth 32 &0&1&2&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What this tests}
+The computation gives $G_9(31)=G_9(32)=0$ for these representatives. The two depths are deliberately below the entropy depth to permit a nonempty population of candidates. The asymptotic result on page 5 does not give an effective upper bound for the discarded part at length 41.
+
+In particular, the absence of a passing set here does not predict that $G_9(\hh)$ vanishes at larger $m$. A proof needs an upper bound on the \emph{total count} of passing tuples, allowing individual classes to contain many of them.
+
+\newpage
+\section{Two independent constructions}
+Both counters enumerate viable parity words, and both merge endpoint residues. They use different cuts and different arithmetic to construct the integer being counted.
+
+\topic{Inverse addresses at 17 depths}
+The first counter uses the modular sum on page 6 at precision $2m$ bits. At $m=41$ it cuts after 30 steps. At fixed prefix weight, sort $V_P$ by its residue modulo $2^{m+H}$, where $H=m-16$. Each suffix adds $V_S$, a rotation in this order. Moving one cursor per suffix lets us process a range of the upper $H$ address bits at a time. Each product pair occurs once, with its entire carry.
+
+Within a range, sort the keys by the low $H$ bits of $u$, then by the bits in positions $H,\ldots,m-1$ in that order. Repeated keys are merged. Adjacent keys determine the shared prefix lengths and thus the occupancy histograms for all depths $H$ through $m$. The upper address $u$ gives the same histograms as $t$ because $t\equiv-Du\bmod Q$.
+
+\topic{Two shorter forward trajectories}
+At length 41 the second counter cuts at $n=29$. Put $L=2^{m-n}$. A prefix with weight $v$ ends at $a_0$ on its least input. Adding $2^n u$ to this input adds $3^vu$ to $a_0$. Let a compatible suffix on its own input $0\le b_0<L$ have endpoint $b_1$ and weight $k-v$. Put
+\[
+ x'=[-a_0/3^v]_L,\qquad y'=[b_0/3^v]_L,
+ \qquad e=\mathbf 1_{\{x'+y'\ge L\}}.
+\]
+The required high input is $u=x'+y'-Le$. The full integer endpoint is
+\begin{equation}
+ t=\frac{3^{k-v}(a_0+3^v x')}{L}
+     +\left(b_1+\frac{3^{k-v}(3^v y'-b_0)}{L}\right)-De .
+ \label{lifts}
+\end{equation}
+Indeed the actual start of the suffix differs from $b_0$ by $a_0+3^v u-b_0$, a multiple of $L$. Its effect on $b_1$ is multiplication of that difference by $3^{k-v}/L$.
+
+The first two terms of (13) depend separately on prefix and suffix. Process both possible corrections and accept a pair only for its true carry. In each class $c$ set bit $j$ exactly when $c+j2^{\hh}$ occurs. Folding the occupied indices modulo $2^{m-\hh}$ merges precisely the rows in $X$ that coincide.
+
+\newpage
+\section{An exclusion test without enumerating words}
+At the entropy depth, a class first has room for nine distinct rows at $m=60$. The following test handles these longer words without listing them.
+
+\topic{Theorem 7 \quad Two finite exclusions}
+At every admissible pair, with $h=\hh$,
+\begin{align}
+ F_9(h)&=0 &&\text{if }m\le84,\nonumber\\
+ G_9(h)&=0 &&\text{if }m\le114 .
+ \label{finite}
+\end{align}
+The second assertion holds for any representative choices. In fact the search excludes even tuples satisfying the weaker condition $\Psi>1$ on all 36 pairs. These conclusions concern distinct tuples. The ordinary moment still receives contributions from repeated entries.
+
+\topic{A common integer for an entire class}
+Put $H=2^h$ and consider a single class $0\le c<H$. Each integer endpoint in it has the form $t=c+Hv$. Write
+\[
+ Qc=DA+\phi,\quad 0\le\phi<D,\qquad
+ QHv=Dz_v+r_v,\quad 0\le r_v<D .
+\]
+Equation (2) gives an exact parameterization of a possible row. For an integer $j$ put
+\begin{equation}
+ x=A+\delta,\quad \delta=z_v-j,\qquad
+ C=\phi+\rho,\quad \rho=r_v+Dj .
+ \label{labels}
+\end{equation}
+Indeed $j=A+z_v-x$. The two offsets $\delta,\rho$ can be computed before choosing $c$. Furthermore for any two rows of this class,
+\[
+ \Delta x=\Delta\delta,\qquad \Delta C=\Delta\rho,\qquad
+ \rough(\Delta t)=\rough(\Delta v).
+\]
+Both unknowns $A,\phi$ disappear from every pair test.
+
+\topic{The initial list}
+Use $0\le vH\le D+\floor{C_{\max}/Q}$, with $C_{\max}$ defined on page 16. Keep all $j$ for which $[\rho,\rho+D)$ meets the possible integer range for $C$. Since $r_v<D$ and $C>0$, no $j<-1$ is needed. The following search reveals $A$ from its low bits and allows every $0\le\phi<D$ independently at each label. Allowing these extra choices can only enlarge the surviving list.
+
+\newpage
+\section{Which labels can still be completed?}
+Given $A\bmod 2^i$ and a label $(v,j)$, the first $i$ parity bits are determined by $x=A+\delta\bmod 2^i$. Let $w$ be the weight so far, and $C_i$ the partial sum in (2) with \emph{final} weight $k$. Discard any failed prefix or $w+m-i<k$. The remaining sum must lie between
+\begin{align*}
+ L_{i,w}&=2^i(3^{k-w}-2^{k-w}),\\
+ U_w&=\sum_{l=w}^{k-1} 3^{k-l-1}2^{\min(m-k+l,\floor{\alpha l})}.
+\end{align*}
+The lower bound places all remaining ones consecutively starting at $i$. The upper bound places each one as late as allowed by the final weight and by survival immediately before it. Thus $C_{\max}=U_0$. Keep a label only if
+\begin{equation}
+ \rho-C_i\le U_w,\qquad \rho-C_i+D>L_{i,w}.
+ \label{completion}
+\end{equation}
+These inequalities are exactly the test that $C-C_i$ could belong to both required intervals when $\phi$ is free.
+
+\topic{Two further necessary tests}
+Two values of $v$ give the same merged row exactly when they agree modulo $Q/H$. Also $3\nmid t$, since the last odd step produces a unit modulo 3 and all subsequent divisions by two preserve this. Consequently one of the three residue classes of $v$ modulo 3 is forbidden for this $c$.
+
+Try each possible forbidden class, ignoring its labels. There must be nine different residues $v\bmod Q/H$ left for at least one choice. In the stronger search also join two remaining labels exactly when they give different rows, $\Delta\delta\ne0$, and
+\begin{equation}
+ \rough(\Delta v)\,|\Delta\rho|>D\,\smth(\Delta\delta).
+ \label{compat}
+\end{equation}
+Every tuple in (7) gives a clique of size nine by (15). A proper coloring with eight or fewer colors proves that no such clique exists.
+
+\topic{Why the pruning is rigorous}
+Start with $A\bmod1$. For each surviving node, append either next bit and reapply the tests. A genuine tuple retains its labels in the child selected by its own $A$. Failure to find a coloring proves nothing, so such a branch is kept. Thus a level with no survivors proves the corresponding exclusion. This induction does not require that a surviving node have a genuine completion.
+
+\newpage
+\section{The exclusion search and its scope}
+\textbf{Computer-assisted proof of Theorem 7.} For the admissible pairs through $m=57$, $Q/H\le8$ suffices. For the nine pairs from 60 through 84 use (16) and the two residue tests, without (17). For the 15 pairs from 85 through 114 additionally use (17). Every search reaches an empty level. The table lists the first empty depth for every pair requiring a search. All these lengths have only one admissible weight.
+
+\begin{center}
+\begin{tabular}{rrr@{\hspace{26pt}}rrr@{\hspace{26pt}}rrr}
+\toprule
+$m$&$k$&Empty&$m$&$k$&Empty&$m$&$k$&Empty\\
+\midrule
+60&38&21&84&53&65&101&64&24\\
+63&40&23&85&54&8&103&65&16\\
+68&43&21&87&55&8&104&66&34\\
+71&45&40&90&57&8&106&67&27\\
+74&47&35&93&59&10&107&68&40\\
+76&48&27&95&60&8&109&69&37\\
+79&50&62&96&61&45&112&71&32\\
+82&52&80&98&62&29&114&72&23\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The search uses the increasing order of $v$ and then of $j$ in (15). On lists of at most 48 labels before the forbidden class is removed, the stronger search assigns each remaining vertex the first color with no neighbor already assigned to it. It may stop as soon as nine colors are used. Longer lists skip coloring. Each layer count is stored in \texttt{data/entropy\_sieve.csv}. The search checks the full range of inputs at once by the induction on page 16. \hfill$\square$
+
+At $(60,38)$ only 637 nodes survive in total. At $(82,52)$ the number is 420,284,511. At $(85,54)$ it falls to 255 because the test now uses pair constraints. These costs concern different exclusions.
+
+\topic{A bound even if the tree stays nonempty}
+At level $i$, for each $c$ use the node indexed by $\floor{Qc/D}\bmod2^i$. Let $u_i(c)$ count the distinct $v\bmod Q/H$ among all labels there before removing a forbidden class, or zero if pruned. Each ordered tuple of distinct rows specifies a distinct ordered list of these residues within its class. Therefore
+\begin{equation}
+ G_9(h)\le\min_{0\le i\le m}\sum_{c=0}^{H-1}(u_i(c))_9.
+ \label{tree}
+\end{equation}
+This upper bound allows some large classes to survive. Pages 18--21 show why the search needs more information for a uniform estimate.
+
+\newpage
+\section{How much of the remainder matters?}
+The search on page 16 lets each label choose its own $\phi$. This is harmless for proving emptiness. We now quantify its cost when trying to prove a bound on the number of tuples.
+
+For a nonnegative integer $b$, also retain
+\[
+ J_b(c)=\floor{2^b\phi/D},\qquad Qc=DA+\phi,\quad 0\le\phi<D.
+\]
+In (16) intersect the possible remainders with the half-open interval indexed by $J_b(c)$, of width $D/2^b$. That is, require some integer $\phi'$ in this interval to satisfy $L_{i,w}\le\rho-C_i+\phi'\le U_w$. Keep the other tests, including the option of the graph test (17). Write $u_{i,b}(c)$ for the resulting count as in (18), and put
+\[
+ M_b=\min_{0\le i\le m}\sum_{c=0}^{H-1}(u_{i,b}(c))_9 .
+\]
+Here $b$ counts remainder bits and is unrelated to the continuation count on page 1. Thus $M_0$ is the right side of (18).
+
+\topic{Proposition 8 \quad Comparison at full depth}
+At $h=\hh$, for all sufficiently large $m$,
+\begin{equation}
+ G_9(h)\le M_b\le \big(4(1+2D/(Q2^b))\big)^9 T_9(h).
+ \label{comparison}
+\end{equation}
+In particular the bound sought in (1) is equivalent to the same bound on $M_b$ if $b\ge\log(D/Q)-o(m)$. This includes $b=0$ when $k/m\to p$.
+
+\textbf{Proof.} The true remainder is always available, proving the first inequality. Consider any surviving label at $i=m$. Put $x'=A+\delta=x+rQ$ with $0\le x<Q$. From (15), $-k/3\le\delta\le Q+O(m)$ and $0\le A<Q$, so $r\in\{-1,0,1,2\}$. The parity tests give a viable word on $x$ with $C=\rho+\phi'$, since the remaining sum is zero. Its actual endpoint $t'$ satisfies
+\[
+ Qt'=D(x'-rQ)+C=Q(c+Hv-rD)+\phi'-\phi.
+\]
+Thus $q=(\phi'-\phi)/Q$ is an integer of magnitude less than $D/(Q2^b)$. For each fixed $(q,r)$, distinct residues $v\bmod Q/H$ produce distinct full rows in class $c+q-rD\bmod H$. Hence $u_{m,b}(c)$ is bounded by a sum of at most $4(1+2D/(Q2^b))$ translates of $n_h$. Take the $\ell^9$ norm and use $(j)_9\le j^9$. \hfill$\square$
+
+\topic{Recovering the exact classes}
+For $b=\ceil{\log(D/Q)}$ the interval has width at most $Q$, so $q=0$. If we also impose $0\le A+\delta<Q$ at full depth, then $r=0$. Before any pruning for tuple size or compatibility, the surviving lift residues then give \emph{exactly} the rows at $c$. Conversely, all true rows pass every completion test with their own $\phi$.
+
+\newpage
+\section{An obstruction to dropping the remainder}
+Near the upper edge of the weight interval, even a perfect implementation of the tests in (18) loses too much. The problem is pooling different true classes that share the retained information.
+
+\topic{Theorem 9 \quad A lower bound for the relaxed search}
+Suppose $k/m\to s>p$, $h=\hh$ and $b/m\to\lambda$. Define
+\[
+ e=\alpha s-1,\qquad a_0=H_2(s),\qquad
+ f=(1-e)H_2\left(\frac{s-e}{1-e}\right),\qquad
+ \beta=e+f-a_0.
+\]
+For $0\le\lambda<\beta$, even with the graph test (17),
+\begin{equation}
+ \boxed{\qquad \log M_b\ \ge\ (a_0+9(\beta-\lambda))m-o(m).\qquad}
+ \label{loss}
+\end{equation}
+Here $f<a_0$ by strict concavity of entropy, so $\lambda<e$.
+
+\topic{Proof, first step \quad Many words with a fixed prefix}
+For a small fixed $\eta>0$ prescribe $\ell=\ceil{(e+\eta)m}$ initial ones. The limiting remaining density at $\eta=0$ is $(s-e)/(1-e)>p$, since $s-p=pe$ and $2p>1$. For small $\eta$ the suffix can therefore survive on its own. At least a $1/(m-\ell)$ fraction of words of the required suffix weight survive. Rotate a word just after a minimum of its cumulative excess over slope $p$, and count its at most $m-\ell$ rotations. Thus the number of prescribed words is at least $2^{f_\eta m-o(m)}$, where
+\[
+ f_\eta=(1-e-\eta)H_2\left(\frac{s-e-\eta}{1-e-\eta}\right)
+       \longrightarrow f\quad(\eta\downarrow0).
+\]
+Group these words by $(A,J_b)$ for their true class $c$. Within a group they have \emph{distinct} $v\bmod Q/H$. Indeed if $\Delta v=(Q/H)z$, then
+\[
+ Q^2 z-D\Delta x=\Delta\rho,\qquad
+ |\Delta\rho|\le (1+k/3)D,\qquad |z|\le (D/Q)(1+k/(3Q)).
+\]
+For $z=0$ this contradicts $2^\ell\mid\Delta x$ and $\Delta x\ne0$. Otherwise $\Delta\rho\ne0$, since $D$ is odd and $0<|z|<D$. Apply the proof of (3) with $U=Q^2 z$, $V=D\Delta x$. It yields
+\[
+ 2^{-o(m)}\le\frac{\rough(z)|\Delta\rho|}{D\smth(\Delta x)}
+       \le 2^{em-\ell+o(m)},
+\]
+again impossible for large $m$.
+
+\newpage
+\section{Why the pair tests still allow these groups}
+\topic{Proof of Theorem 9, continued}
+In a fixed group, the selected labels of the previous page all pass the prefix and completion tests on the same path of bits of $A$. Each can use its own true remainder in the common interval. To show that these labels are counted in $u_{i,b}$ we must also check that the whole node survives.
+
+For two of the labels let
+\[
+ \Psi'=\frac{\rough(\Delta v)|\Delta\rho|}{D\smth(\Delta x)}.
+\]
+Since $0<|\Delta v|<D$ and $QH\Delta v-D\Delta x=\Delta\rho$, the difference $\Delta\rho$ is nonzero. The proof of (3) with $U=QH\Delta v$ gives $\Psi'\ge2^{-o(m)}$. Lemma 3 applies verbatim with $v,\rho$ in place of $t,C$. The offsets and inputs have $O(m)$ bits, and all the required pair inequalities hold. Thus each label has at most $K=2^{o(m)}$ other labels with $\Psi'\le1$.
+
+Let $N$ be the number of selected words in the group. Some choice of the forbidden class modulo 3 leaves at least $2N/3$ labels. If $N\ge 18(K+1)$, greedy selection gives nine vertices joined on every pair by (17), since each choice removes at most $K+1$ vertices. This clique survives every level. The count before removing the forbidden class is therefore at least $N$ at \emph{every} level for \emph{every} $c$ in this group.
+
+\topic{Summing over groups}
+There are at most $2^{(a_0-e+\lambda)m+o(m)}$ groups. Choose $\eta$ small enough that $f_\eta>a_0-e+\lambda$. Discard groups below the size threshold and the last, possibly truncated, value of $A$. The latter costs at most $2^b Q/H$ words by distinctness, negligible since $1-a_0+\lambda<f_\eta$ in this range for small $\eta$. At least $2^{f_\eta m-o(m)}$ words remain.
+
+For each remaining group there are $2^{(e-\lambda)m+o(m)}$ possible $c$ by counting integers in an interval of length $D/(2^bQ)$. Since $(N)_9\ge(N/2)^9$ for $N\ge18$, H\"older gives at every level
+\[
+ \log\sum_c (u_{i,b}(c))_9
+ \ge \big(e-\lambda+9f_\eta-8(a_0-e+\lambda)\big)m-o(m).
+\]
+Let $\eta$ tend to zero to obtain (20). \hfill$\square$
+
+\callout{At $s=0.636$, $e=0.00803615\ldots$ and $\beta=0.00276249\ldots$. The excess exponent of $M_0$ is at least $0.0248624$, above the allowed $0.001$. Meeting the target with this test requires $\lambda\ge\beta-0.001/9>0.00265137$. The lower bound concerns the relaxed search alone.}
+
+\newpage
+\section{Counting only complete graphs still loses}
+One might try to improve (18) by counting the actual nine-element cliques left by the search. The same obstruction persists even if every label must come from a genuine trajectory.
+
+\topic{Corollary 10 \quad Allowing different true classes in one group}
+For a given $c$, pool the genuine labels of every $c'$ with the same $(A,J_b)$ as $c$. Exclude any label with $3\mid c+Hv$. Count ordered lists of nine different $v\bmod Q/H$ admitting a simultaneous choice of such labels with
+\[
+ \Psi'=\frac{\rough(\Delta v)|\Delta\rho|}{D\smth(\Delta x)}
+           >2^{m/8000}
+\]
+on every pair. Sum over $c$ and call the result $R_b$. It bounds $G_9(h)$ from above since the true labels at $c$ are available. If $\beta-\lambda>1/8000$ in Theorem 9, then
+\[
+ \log R_b\ge (a_0+9(\beta-\lambda))m-o(m).
+\]
+
+\textbf{Proof.} For the prescribed words of page 19, Lemma 3 now gives at most $K=2^{m/8000+o(m)}$ incompatible neighbors per label. Retain groups of size $N\ge 48(K+1)$. Discarding the rest still costs exponentially fewer words, since $\eta$ can be chosen so $f_\eta>a_0-e+\lambda+1/8000$.
+
+In each remaining group one choice of the forbidden class leaves at least $2N/3$ labels. At least a quarter of its $c$ have exactly this forbidden class, since they fill a growing interval of consecutive integers and $3\nmid H$. At each of the nine successive choices at least $2N/3-8(K+1)\ge N/2$ options remain. Their $v\bmod Q/H$ are distinct by page 19. The same summation as on page 20 proves the claim. \hfill$\square$
+
+\topic{Excess exponent forced by pooling at $b=0$}
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Limiting weight $s$&$e$&$\beta$&$9\beta$\\
+\midrule
+0.632&0.001696&0.000572&0.005149\\
+0.634&0.004866&0.001657&0.014913\\
+0.636&0.008036&0.002762&0.024862\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All three lower bounds exceed the $0.001$ allowance. Each selected label has a true remainder, but those remainders need not agree. Consequently these lower bounds do not apply to $G_9$ and give no counterexample to (1).
+
+\newpage
+\section{Verification and the open estimate}
+\topic{Reproducing the computations}
+Run from the repository root. The checks use Python 3.10 or later. Regeneration requires a C++17 compiler supporting unsigned 128-bit integers. The figure and PDF use ReportLab and pdf\LaTeX.
+\begin{itemize}
+\item \texttt{make check} verifies the entropy calculations, all lattice certificates, the archived histograms, the candidate inputs and the exact pair tests. It also tests recovery of the full classes on five small cases. It uses the saved large counts as data.
+\item \texttt{make reproduce-ninth} recomputes the four new tables, compares them byte for byte, then checks both binaries against direct input scans on eight small cases.
+\item \texttt{make reproduce-sieve} reruns all 24 exclusion searches. The checker also computes suffix extrema by dynamic programming and regenerates the trees at 60 and 85 from actual prefix residues. Six smaller cases test both modes against direct enumeration, including positive cases.
+\item \texttt{make reproduce} includes the earlier tables. \texttt{make ninth} renders this note.
+\end{itemize}
+The tables are under \texttt{data/}. The last two columns of \texttt{entropy\_fibers.csv} are occupancy and number of classes. In \texttt{entropy\_lifts.csv} they are the mask on page 14 and its frequency. Each counter records carries at its own cut. Those counts need not agree.
+
+In \texttt{entropy\_witnesses.csv}, the address is $u\bmod 2^{31}$ on page 6. For a selected address the counter returns to each sorted prefix list and finds all compatible terms by a circular interval search. The verifier replays the saved inputs, checks their addresses and verifies coverage against the large-class histograms. In \texttt{separation.csv} the final six fields store $N,v,b,w,t,P(n)$ in hexadecimal for exact verification of (12).
+
+\topic{What remains}
+By (8) and (19), bounding $G_9(\hh)$ or $M_b$ with $b=\ceil{\log(D/Q)}$ would settle (1). At the critical slope even $M_0$ suffices. Theorem 9 proves that using $M_0$ throughout the weight interval cannot work. A separate route is to bound the deterministic intersections in (10).
+
+\callout{The unresolved step is to show that the separated tuples contribute at most $2^{(\sa+0.001)m+o(m)}$ uniformly. Neither a proof nor a counterexample to the uniform ATG bound follows from the current results.}
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4a95d459a9ff6732a8d0a956f54f75d00220b6d/output/pdf/endpoint-collisions.pdf}{\emph{Endpoint collisions and repeated residuals}}, Sections 3, 8--10 and 14. Earlier notes and the full definition of the rank tensor are linked there.
+
+[2] H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270. We use only the two-variable case, with rational forms at the real place and at 2 and 3.
+\end{document}

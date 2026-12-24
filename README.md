@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Endpoint collisions and repeated residuals (PDF)](output/pdf/endpoint-collisions.pdf) · [LaTeX source](note/endpoint-collisions.tex) · [Finite results](data/)
+[Separation and the ninth moment (PDF)](output/pdf/ninth-moment.pdf) · [LaTeX source](note/ninth-moment.tex) · [Finite results](data/)
+
+[Endpoint collisions and repeated residuals (PDF)](output/pdf/endpoint-collisions.pdf) · [LaTeX source](note/endpoint-collisions.tex)
 
 [The lifted Collatz path and later shift bits (PDF)](output/pdf/lifted-cancellation.pdf) · [LaTeX source](note/lifted-cancellation.tex)
 
@@ -10,7 +12,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The strict bound is now proved for every admissible pair through $m=419$. The latest note controls repeated positive residuals on the same shift and reduces a sufficient asymptotic estimate to a ninth moment of first-block endpoint counts. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
+**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The strict bound is now proved for every admissible pair through $m=419$. The new note improves the ninth-moment bound at critical weight and reduces the remaining estimate to counting nine distinct endpoints subject to 36 pair inequalities. An exact finite search excludes such tuples through $m=114$. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
 
 ## Does the trefoil determine the site geometry?
 
@@ -27,6 +29,23 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### The ninth moment in Corollary 6
+
+The [ninth-moment note](output/pdf/ninth-moment.pdf) takes up Corollary 6 of [Endpoint collisions and repeated residuals](output/pdf/endpoint-collisions.pdf). Write $\alpha=\log_2 3$, $d=H_2(1/\alpha)$, $a_*=H_2(k/m)$ and $h_*=\lfloor a_*m\rfloor$. Let $n_h(c)$ count distinct rows of $X$ congruent to $c$ modulo $2^h$. The sufficient estimate is
+
+$$
+T_9(h_*)=\sum_c n_{h_*}(c)^9\le 2^{(a_*+0.001)m+o(m)}.
+$$
+
+* **Arithmetic separation.** Take a representative input $x$ for each row and its integer endpoint $t$. Write $Qt=Dx+C$ with $Q=2^m$ and $D=3^k$. For nonzero $n$ let $\operatorname{sm}(n)$ be its largest divisor of the form $2^i3^j$ and $\operatorname{core}(n)=|n|/\operatorname{sm}(n)$. Theorem 1 applies the subspace theorem at the real place and at 2 and 3 to prove
+  $$\Psi=\frac{\operatorname{core}(\Delta t)|\Delta C|}{D\operatorname{sm}(\Delta x)}\ge 2^{-o(m)}.$$
+  Theorem 2 gives $\log_2 T_9(h)\le a_*m+8\min\{m-h,d(\alpha k-h)\}+o(m)$. At minimum weight, this lowers the exponent at $h_*$ from about $1.350311$ to $1.330276$. The target is about $0.950956$.
+* **What remains to count.** Let $G_9(h)$ count ordered tuples of nine distinct rows in one class with $\Psi>2^{m/8000}$ for all 36 pairs. Comparing two neighbors of the same row gives a bound on the number of pairs with small $\Psi$. Theorem 4 proves
+  $$G_9(h)\le T_9(h)\le 2G_9(h)+|X|\,2^{0.001m+o(m)}.$$
+  Thus the proposed ninth-moment estimate is equivalent to the same estimate for $G_9(h_*)$. Equation (10) gives an alternative sufficient test using intersections of nine translates of a projected suffix set. The deterministic intersections remain uncontrolled.
+* **Finite exclusions.** Write $t=c+2^h v$. The unknown common quotient $\lfloor Qc/D\rfloor$ drops out of every pair difference. Revealing its low bits simultaneously constrains the input prefixes for all possible lifts $v$. Theorem 7 proves that every entropy-depth class has at most eight distinct rows through $m=84$. With the additional pair test, $G_9(h_*)=0$ through $m=114$ for every representative choice. Neither assertion makes the ordinary ninth moment vanish. Equation (18) bounds the count using surviving lifts even if the search tree stays nonempty.
+* **Why the remainder matters.** Write $Qc=DA+\phi$ with $0\le\phi<D$. Proposition 8 gives a test equivalent to the ninth-moment estimate using $\lceil\log_2(D/Q)\rceil$ leading bits of $\phi/D$ along with $A$. At the critical slope even discarding the remainder costs only $2^{o(m)}$. At $k/m\to0.636$, Theorem 9 proves that the same relaxation costs too much. Its excess exponent above $a_*$ is at least $0.0248624$, while the target permits $0.001$. This test requires at least $(0.00265137-o(1))m$ remainder bits. Corollary 10 shows that even genuine labels passing all 36 pair tests can be overcounted when different true classes are pooled. This lower bound applies only to the relaxed count.
 
 ### Bounding the shift families in Theorem 4
 
@@ -101,22 +120,34 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting unsigned 128-bit integers and population counts, such as GCC. All five PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All six PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, and the numerical constants. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes and two exclusion trees. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
 | `make reproduce-lift` | Regenerate the dyadic and ternary profiles and compare every rank vector with direct counts on seven small instances. |
 | `make reproduce-endpoints` | Recompute the three endpoint tables and check both counters against direct enumeration on seven small instances. Allow about 3 GiB of working memory. |
-| `make reproduce` | Regenerate and compare all eleven tables, including the full profiles, then run the checks. |
+| `make reproduce-ninth` | Regenerate the two endpoint histograms, the candidate inputs and the modular certificates. Check both counters on eight small instances. |
+| `make reproduce-sieve` | Regenerate all 24 entropy-depth exclusion profiles and test both search modes on six smaller instances. |
+| `make reproduce` | Regenerate and compare all sixteen tables, including the full profiles, then run the checks. |
+| `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
 | `make endpoints` | Plot the price bounds and compile the endpoint PDF. |
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the four vector figures and compile all five PDFs. |
+| `make note` | Render the five vector figures and compile all six PDFs. |
+
+### Ninth-moment data
+
+* [Class sizes](data/entropy_fibers.csv) come from the [inverse address counter](src/entropy_fibers.cpp). A separate [forward counter](src/entropy_lifts.cpp) records [integer lift masks](data/entropy_lifts.csv) at the entropy depth. Folding the masks modulo $2^{m-h_*}$ and merging gives the same histograms. At $(41,26)$ there are 1,899,374,829 rows and $T_9(38)=3,199,901,349$. The largest class has size three.
+* [Candidate inputs](data/entropy_witnesses.csv) cover all 430 classes of size at least nine at $(41,26)$ and the coarser depth 31. The [checker](src/check_ninth.py) replays every input and tests every pair using the smallest representative of each row. Of 700 unordered nine-element subsets, none satisfies all 36 inequalities.
+* [Modular distance certificates](data/separation.csv) from the [Euclidean algorithm](src/separation.py) prove the prefix separation test in Proposition 6 at 15 parameter choices. At $(16384,10338)$ it saves 296.976 bits in the upper bound for $\log_2 T_9$ over using only the number of lifts. This is a bound without enumerating the endpoints.
+* [Surviving nodes](data/entropy_sieve.csv) give the [search](src/entropy_sieve.cpp) counts after each low bit. The [driver](src/run_sieve.py) selects all admissible pairs through 114 with room for nine rows. Mode 0 tests distinct rows and mode 1 also uses graph coloring for the weaker requirement $\Psi>1$. A [separate Python recursion](src/check_sieve.py) verifies the profiles at lengths 60 and 85.
+
+The search uses signed and unsigned 128-bit arithmetic. In the reported searches $D\le 3^{72}<2^{115}$, $D<2Q$ and $H=2^h\ge Q/64$. Each lift index is below 128. The offsets $\rho$ of (15) lie between $-D$ and $24D$, so the product $\operatorname{core}(\Delta v)|\Delta\rho|$ is less than $128\cdot25D<2^{127}$. The program divides before comparing with the smooth part of the input difference. Binary long division avoids forming $QHv$. After $i$ shortcut steps the unsigned state retains at least $128-i$ correct low bits, enough to determine every subsequent parity through step 114.
 
 ### Endpoint certificates and collision data
 
