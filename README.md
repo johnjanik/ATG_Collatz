@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Separation and the ninth moment (PDF)](output/pdf/ninth-moment.pdf) · [LaTeX source](note/ninth-moment.tex) · [Finite results](data/)
+[The common remainder (PDF)](output/pdf/common-remainder.pdf) · [LaTeX source](note/common-remainder.tex) · [Finite results](data/)
+
+[Separation and the ninth moment (PDF)](output/pdf/ninth-moment.pdf) · [LaTeX source](note/ninth-moment.tex)
 
 [Endpoint collisions and repeated residuals (PDF)](output/pdf/endpoint-collisions.pdf) · [LaTeX source](note/endpoint-collisions.tex)
 
@@ -12,7 +14,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The strict bound is now proved for every admissible pair through $m=419$. The new note improves the ninth-moment bound at critical weight and reduces the remaining estimate to counting nine distinct endpoints subject to 36 pair inequalities. An exact finite search excludes such tuples through $m=114$. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
+**Research status.** The uniform $45m+o(m)$ cost bound on two successive Collatz blocks remains open. The strict price bound holds for every admissible pair through $m=419$. The latest note proves a two-block comparison for the ninth moment and identifies a loss from discarding the suffix quotient. A separate finite search excludes nine mutually separated endpoints in one entropy-depth class through $m=122$. Excluding divergent trajectories and excluding nontrivial positive cycles remain separate open problems.
 
 ## Does the trefoil determine the site geometry?
 
@@ -29,6 +31,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### The common remainder in Proposition 8 and equation (19)
+
+[The common remainder](output/pdf/common-remainder.pdf) follows up on the [ninth-moment note](output/pdf/ninth-moment.pdf). Set $Q=2^m$, $D=3^k$, $a_*=H_2(k/m)$ and $H=2^{\lfloor a_*m\rfloor}$. Write each integer endpoint as $t=c+Hv$, where $0\le c<H$. Nine endpoints in one class must all use the same quotient $A$ and remainder $\phi$ in $Qc=DA+\phi$. Taking pair differences eliminates both.
+
+* **What a suffix must supply.** Cut after $i$ steps at state $y$ with prefix weight $w$. Write $R=3^{k-w}$ and $Z=2^{m-i}t-Ry$. Test whether $Z$ is between the extreme allowed suffix constants and whether some permitted constant $S$ has the same residue modulo $R$ and the same quotient $\lfloor Z/(LR)\rfloor$ on division by $LR$. Theorem 1 repairs each accepted row by one of at most $2(m+1)(2L-1)$ translations. At a halfway cut with $L=m+1$, the resulting ninth moment differs from the true moment by at most a polynomial factor.
+* **Why the quotient matters.** At $k/m\to0.636$ and a halfway cut, Theorem 5 shows that using the interval and residue alone gives a ninth-moment exponent at least $a_*+0.0247356$, above the target $a_*+0.001$. This holds even with the exact common remainder and all 36 separation tests. The excess is an overcount of candidates. Theorem 4 also rules out an interval alone on a tail of length $\lfloor0.00024m\rfloor$ for a different sequence of weights.
+* **The remaining sum.** For one representative per row, put $C_z=Qt_z-Dx_z$. Count the low binary digits of the differences $C_z-[QHv]_D$ for signed lifts $|v|\le V$ as defined on page 10. Theorems 6–8 convert the desired ninth-moment estimate to a bound on the nonnegative increments $L_j$ in equation (11). Their sum for $j<\lfloor\log_2 V\rfloor$ is $o(m)$ uniformly. Proving $\sum_{j=\lfloor\log_2 V\rfloor}^{n-1}L_j\le0.001m+o(m)$ would suffice.
+* **Finite search.** Theorem 9 extends the exclusion $G_9=0$ from $m=114$ to $m=122$. The control allowing separate remainders also excludes these tuples. At $m=118$ the shared test reduces surviving nodes from 71,029,906 to 50,122,506. Page 17 exhibits a branch at $m=122$ where all 36 pair inequalities hold but two of the nine labels require $\phi/D>0.954$ and $\phi/D<0.029$ respectively. The ordinary ninth moment still counts tuples with repeats.
 
 ### The ninth moment in Corollary 6
 
@@ -120,11 +131,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All six PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All seven PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes and two exclusion trees. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities and the suffix corrections on small cases. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -132,13 +143,22 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-endpoints` | Recompute the three endpoint tables and check both counters against direct enumeration on seven small instances. Allow about 3 GiB of working memory. |
 | `make reproduce-ninth` | Regenerate the two endpoint histograms, the candidate inputs and the modular certificates. Check both counters on eight small instances. |
 | `make reproduce-sieve` | Regenerate all 24 entropy-depth exclusion profiles and test both search modes on six smaller instances. |
-| `make reproduce` | Regenerate and compare all sixteen tables, including the full profiles, then run the checks. |
+| `make reproduce-common` | Recompute the two remainder moment tables. Compare 15 small trees and 96 synthetic graphs with independent searches. |
+| `make reproduce-common-search` | Recompute all 40 searches including the controls. The two runs at length 118 take the most time. |
+| `make reproduce` | Regenerate and compare all nineteen tables, including the full profiles, then run the checks. |
+| `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
 | `make endpoints` | Plot the price bounds and compile the endpoint PDF. |
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the five vector figures and compile all six PDFs. |
+| `make note` | Render the six vector figures and compile all seven PDFs. |
+
+### Common-remainder data
+
+* [Search counts](data/common_search.csv) give the number of nodes visited and retained at each depth. The [driver](src/run_common.py) runs the [search](src/common_remainder.cpp) on all 20 admissible pairs at lengths 85 through 122. Mode 1 requires a shared remainder on the prefix grid. Mode 2 checks individual intervals and keeps the same graph test. The [checker](src/check_common.py) independently rebuilds both trees at 85 and 87 and the two prefixes from the example at 122.
+* [Binary moments](data/remainder_branches.csv) use the [integer difference counter](src/remainder_moments.cpp) and [profile generator](src/remainder_profile.py). Columns `p0` through `p8` store the even terms before binomial coefficients, as specified on page 18. At $(30,19)$ there are 1,900,411 representatives and 17,103,699 differences.
+* [Suffix tests](data/remainder_cuts.csv) compare the interval, residue, quotient and exact conditions at each cut. At $(19,12)$ and cut 9, their respective ninth moments are 679,583, 82,844, 82,735 and 12,342. The checker independently tests the translations at lengths 12 and 14.
 
 ### Ninth-moment data
 

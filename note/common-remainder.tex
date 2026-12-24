@@ -1,0 +1,558 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The common remainder in Collatz endpoint collisions},pdfsubject={A two-sided arithmetic test, two obstructions and exact collision counts}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Common remainder}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Nine trajectories at the entropy depth}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sa}{a_*}
+\newcommand{\rough}{\operatorname{core}}
+\newcommand{\smth}{\operatorname{sm}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Xint}{X^{\rm int}}
+\newcommand{\Xter}{X^{\rm ter}}
+\newcommand{\Xband}{X^{(L)}}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}The common remainder\par}
+{\sffamily\large\color{sea}Nine Collatz trajectories and the uniform ATG estimate\par}
+\smallskip
+\callout{\textbf{Result.} A common remainder allows an equivalent moment test using two shorter blocks. The suffix must supply both a ternary residue and information about a quotient. Dropping the quotient loses too much even with the true common remainder. A second formulation controls the first part of a sequence of binary moment increments. The uniform bound remains open.}
+
+\section{Which quantity must be bounded?}
+Use the shortcut map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Logarithms are binary. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad
+ p\le \sigma=k/m\le0.636,\quad \sa=H_2(\sigma),
+\]
+where $H_2$ is binary entropy. Write $Q=2^m$, $D=3^k$, $h=\floor{\sa m}$ and $H=2^h$. Retain $0\le x<Q$ whose first $m$ parities have weight $k$ and whose first $i$ parities have at least $pi$ ones, for every $i$. Call these words viable. Let $X$ be their distinct endpoints $T^m(x)\bmod Q$.
+
+For a set of rows $E\subseteq\Z/Q\Z$ write $n_E(c)$ for the number equal to $c\bmod H$. Define $\T(E)=\sum_{c=0}^{H-1}n_E(c)^9$. We pursue the estimate
+\begin{equation}
+ \boxed{\qquad T_9(h)=\T(X)\le 2^{(\sa+0.001)m+o(m)}.\qquad}
+ \label{target}
+\end{equation}
+Uniformity is over the indicated weights. The count allows repeated rows, after merging all equal full endpoints.
+
+By [2, Corollary 6], (1) would imply $\sum_s r_s^{32}\le2^{29.99984m+o(m)}$ for the ranks of the shared-shift tensor, and hence the arithmetic tensor geometry (ATG) price $\PP\le45m+o(m)$. This route is sufficient. A failure of an auxiliary estimate below would leave the price question open.
+
+\topic{Where the proof stops}
+Theorem 1 controls the cost of replacing an exact suffix by a residue and a quotient interval. Theorem 5 shows why the residue by itself is insufficient. Theorems 6--8 give a different test. The remaining task in that formulation is a bound on the sum of the later terms of (11).
+
+\newpage
+\section{The exact common remainder}
+If the one positions are $0\le i_1<\cdots<i_k<m$, composition gives
+\[
+ t=T^m(x),\qquad Qt=Dx+C,\qquad
+ C=\sum_{j=1}^k2^{i_j}3^{k-j},\qquad 0<C\le kD/3.
+\]
+The last inequality follows from survival just before each one. Since $D$ is odd, $C$ determines $x=[-C/D]_Q$, where brackets denote a least residue. Every length-$i$ parity string corresponds to one residue modulo $2^i$. Indeed adding $2^i$ preserves these parities and toggles the next one by adding the odd integer $3^w$ to the current state, where $w$ is the prefix weight.
+
+\topic{Using equation (19) of [1]}
+Write $t=c+Hv$ with $0\le c<H$. Divide twice,
+\[
+ Qc=DA+\phi,\quad QHv=Dz_v+r_v,\qquad 0\le\phi,r_v<D .
+\]
+For each lift $v$ and integer $j$, put $\delta=z_v-j$ and $\rho=r_v+Dj$. Then
+\begin{equation}
+ \boxed{\quad x=A+\delta,\qquad C=\phi+\rho.\quad}
+ \label{common}
+\end{equation}
+Two lifts represent different rows exactly when their $v$ differ modulo $Q/H$. For a tuple, all nine copies of $A$ and all nine copies of $\phi$ must agree. Proposition 8 of [1] retains leading bits of $\phi/D$ and compares the resulting search to the true moment. Here we impose (2) with the actual $c$ in the analytic tests.
+
+\topic{Two questions about the search}
+\begin{itemize}
+\item How much can one simplify the remaining parity steps when the remainder is already shared? Pages 3--9 give an upper comparison and lower bounds for two simplifications.
+\item Can one sum over the shared variable without losing an exponential factor? Pages 10--13 convert (1) into a sequence of explicit binary inequalities and bound the initial range.
+\end{itemize}
+The finite search uses a necessary condition on a grid. The analytic lower bounds use the stronger condition with the true $c$, so they also constrain any search that only weakens that condition.
+
+\newpage
+\section{What a cut must retain}
+Cut at $i$, put $\ell=m-i$, $B=2^i$ and $M=2^\ell$. For a viable prefix of weight $w$ write $y=T^i(x)$, $r=k-w$ and $R=3^r$. Allow only prefixes that can be completed. Let $\mathcal S_{i,w}$ be the set of constants of all permitted suffixes, with positions counted from zero in the suffix. It depends only on $i,w$ at fixed $m,k$.
+
+For any candidate $x,t$ with $0\le x<Q$ and $t=c+Hv\ge0$, let $C=Qt-Dx$. Thus (2) holds automatically with $j=A+z_v-x$. If $P$ is the prefix constant then
+\begin{equation}
+ Z=Mt-Ry=\frac{C-RP}{B}.
+ \label{cut}
+\end{equation}
+The true condition on the suffix is $Z\in\mathcal S_{i,w}$. Indeed the supplied word would have full constant $RP+BZ=C$ and therefore initial residue $x\bmod Q$.
+
+\topic{Three tests in order of increasing precision}
+Require $3\nmid t$, a necessary condition since there is a last odd step. Always start with the interval $l\le Z\le u$ where $l=\min\mathcal S_{i,w}$ and $u=\max\mathcal S_{i,w}$. Define three sets by projecting the accepted $t$ modulo $Q$ and merging.
+\begin{itemize}
+\item $\Xint_i$ uses just this interval and the preceding conditions.
+\item $\Xter_i$ also asks for $S\in\mathcal S_{i,w}$ with $S\equiv Mt\bmod R$.
+\item $\Xband_i$ asks that the same $S$ also satisfy $\floor{S/(LR)}=\floor{Z/(LR)}$, where $L\ge1$ is integral.
+\end{itemize}
+Thus $X=\smash{X^{(1)}_i}\subseteq\Xband_i\subseteq\Xter_i\subseteq\Xint_i$. The equality follows because $Z-S$ is a multiple of $R$ and the width at $L=1$ is $R$.
+
+The extrema are explicit. Place the remaining ones as early or as late as possible to obtain
+\[
+ l=3^r-2^r,\quad
+ u=\sum_{j=0}^{r-1}3^{r-j-1}
+ 2^{\min(\ell-r+j,\floor{\alpha(w+j)}-i)} .
+\]
+The latest positions increase strictly and respect survival before every one. Both sums are zero for $r=0$. All interval candidates satisfy $0<C\le kD/3$ since both endpoints of the interval come from viable words.
+
+\newpage
+\section{A two-block test at any cut}
+\topic{Theorem 1 \quad Repairing the suffix}
+For every $i$ and integer $L\ge1$,
+\begin{equation}
+ \boxed{\quad \T(X)\le\T(\Xband_i)
+       \le\big(2(m+1)(2L-1)\big)^9\,\T(X).\quad}
+ \label{repair}
+\end{equation}
+Thus one may choose $i=\floor{m/2}$ and $L=m+1$, or any $L=2^{o(m)}$. The bound (1) for these candidate sets is equivalent to (1) itself.
+
+\textbf{Proof.} Take a qualifying label and a witness $S$. There is an integer $q$ with $Z=S+qR$ and $|q|<L$. The actual equation being tested is
+\[
+ Mt=R(y+q)+S.
+\]
+Choose $b=[3^{-w}q]_M$ (zero if $M=1$) and $x'=[x+Bb]_Q$. The prefix stays unchanged. Write $b'=(x'-x)/B$, which equals $b$ or $b-M$. Then
+\begin{equation}
+ T^i(x')=y+3^wb',\qquad
+ t'=t+R\,\frac{3^w b'-q}{M}.
+ \label{translate}
+\end{equation}
+The last expression is integral. It is the true endpoint because $Mt'=R T^i(x')+S$, and divisibility by $M$ uniquely specifies the suffix input residue for the word with constant $S$.
+
+The translation in (5) depends only on $w,q$ and the choice between the two values of $b'$. For a fixed translation, distinct candidate rows go to distinct genuine rows. Therefore $n_{\Xband_i}$ is at most a sum of $2(m+1)(2L-1)$ translates of $n_X$. The triangle inequality in $\ell^9$ proves (4). \hfill$\square$
+
+\topic{Implementing the test without concatenating words}
+For each suffix store the pair $([S]_R,\floor{S/(LR)})$. The query given $y,t$ is
+\[
+ \left([Mt]_R,\ \floor{(\floor{Mt/R}-y)/L}\right).
+\]
+The input and the prefix determine $y$. All nine queries use $t=c+Hv$ for the same $c$. This comparison controls the error introduced by a coarse quotient. It leaves the ninth moment of the resulting simultaneous queries to be bounded.
+
+\newpage
+\section{How to certify an overcount}
+We will show that both cheaper tests on page 3 admit too many tuples, even with one exact remainder and the pair restrictions of [1]. Here and below $o(m)$ is uniform over the individual labels.
+
+\topic{A separation inequality}
+For $a\ne0$ write $\smth(a)=2^{\nu_2(a)}3^{\nu_3(a)}$ and $\rough(a)=|a|/\smth(a)$. For two distinct candidate rows set
+\[
+ \Psi=\frac{\rough(\Delta t)|\Delta C|}{D\smth(\Delta x)}
+ \qquad(\Delta x\ne0).
+\]
+If $\Delta x\ne0$, also $\Delta C\ne0$ since $Qt-Dx=C$ and $|\Delta x|<Q$. Then
+\begin{equation}
+ \Psi\ge 2^{-o(m)} .
+ \label{sep}
+\end{equation}
+The proof of [1, Theorem 1] applies to these candidates. In detail, for $U=Q\Delta t$, $V'=D\Delta x$, the product $|U||U-V'||UV'|_2|UV'|_3$ equals $\Psi$. The $S$-adic subspace theorem [3] bounds this product below by $\max(|U|,|V'|)^{-\eps}$ off finitely many lines for each $\eps>0$. On each exceptional line integer rescaling multiplies the product by the square of the core of the scaling integer. This gives (6) since the heights are $2^{O(m)}$.
+
+\topic{Lemma 2 \quad Many rows force many separated tuples}
+Suppose a candidate set $E$ has $|E|\ge2^{(\sa+g)m-o(m)}$ with $g>0$. Then $\log\T(E)\ge(\sa+9g)m-o(m)$. If $g>\theta=1/8000$, the same lower exponent holds for ordered tuples of nine distinct rows in one class with $\Psi>2^{\theta m}$ on all 36 pairs, using any one witness per row.
+
+\textbf{Proof.} The ordinary bound is H\"older, $\T(E)\ge |E|^9/H^8$. Within a class, different rows have different inputs since a fixed input allows a spread in $t$ of at most $kD/(3Q)<H$ for large $m$. By [1, Lemma 3] each row has at most $K=2^{\theta m+o(m)}$ neighbors failing the pair test. For completeness the counting step is on the next page.
+
+\newpage
+\section{The interval test at critical weight}
+To see the neighbor bound, fix row $0$. Group its neighbors by $P=\smth(x_j-x_0)$, $R'=\smth(t_j-t_0)$ and a dyadic range $U\le |v_j|<2U$ for $v_j=(t_j-t_0)/R'$. There are polynomially many groups. Failure of the pair test implies $|C_j-C_0|\le2^{\theta m}DP/U$. Comparing two members of one group by (6) gives
+\[
+ 2^{-o(m)}\le\Psi(j,l)\le 2^{1+\theta m}|v_j-v_l|/U.
+\]
+Spacing in $[-2U,2U]$ gives the claimed bound. Classes smaller than $16(K+1)$ contain a negligible fraction of the rows if $g>\theta$. In each larger class of size $n$ there are at least $(n/2)^9$ ordered choices by successive selection. Apply H\"older again. \hfill$\square$
+
+\topic{Theorem 3 \quad Exact size exponent for the interval test}
+Take $k=\ceil{pm}$ and $i/m\to 1-\tau$ with $0<\tau<1$. Then
+\begin{equation}
+ \log|\Xint_i|= \big(d+(1-d)\tau\big)m+o(m).
+ \label{critical}
+\end{equation}
+
+\textbf{Proof.} At most $2^{di}$ prefixes survive, by a binomial tail. Each has $2^\ell$ input lifts. Each input allows only $O(m)$ integer endpoints since $1<D/Q<3$. This gives the upper bound.
+
+For the lower bound use $w=\ceil{pi}$. There are $2^{di-o(m)}$ viable prefixes of this weight. Indeed rotating just after a minimum of the cumulative excess over the word's own mean produces a word above that line, losing at most the length as a factor. Here $r=p\ell+O(1)$, so $R/M$ stays between positive constants. In the formula for $u$ every latest position is at least $\alpha j-O(1)$. Thus $u\gg rR$, while $l\le R$. For every lifted input the interval contains a candidate $t$ prime to 3 for large $m$.
+
+Fixing $t$ restricts $x$ to an interval of length $k/3$ by the bound on $C$. Reducing $t$ modulo $Q$ costs a bounded factor because $t<2D$. This proves (7). \hfill$\square$
+
+By Lemma 2 the ordinary test exceeds the allowance for $\tau>1/(9000(1-d))=0.00222024\ldots$. Even the separated version exceeds it when $\tau>1/(8000(1-d))$.
+\newpage
+\section{The effect of omitting a short tail}
+The uniform problem includes weights slightly above the critical slope. Here a suffix with just one zero gives a much larger obstruction. We always use the \emph{actual} $c$ and $\phi$ for every label.
+
+\topic{Theorem 4 \quad A family of interval obstructions}
+Fix $0<\tau\le0.01$, take $\ell=\floor{\tau m}$, $i=m-\ell$, $w=\ceil{pi}$ and $k=w+\ell-1$. Write
+\[
+ s=p(1-\tau)+\tau,\quad e=(\alpha-1)\tau,\quad a_0=H_2(s),\qquad
+ g=\tau+e+(1-\tau-e)H_2\left(\frac{p(1-\tau)-e}{1-\tau-e}\right)-a_0 .
+\]
+These weights are admissible for large $m$ and
+\begin{equation}
+ \log|\Xint_i|\ \ge\ (a_0+g)m-o(m).
+ \label{rare}
+\end{equation}
+
+\textbf{Proof.} Put $b=\ceil{(e+\eta)m}$ for a sufficiently small fixed $\eta>0$. Start the prefix with $b$ ones. For the rest use all the strings of the required weight above their own mean line. The line from $(b,b)$ to $(i,w)$ stays above slope $p$ measured from the origin. By rotation and binomial estimates the prefix count is at least
+\[
+ 2^{(i-b)H_2((w-b)/(i-b))-O(\log m)} .
+\]
+Take all $2^\ell$ input lifts of each prefix. The remaining $r=\ell-1$ ones can precede the one zero, or the zero can follow just the first two ones. The latter is viable since $2-3p>0$. These two choices show $u-l\ge 4(3^{r-2}-2^{r-2})$. Each input therefore supplies $\gg 3^r/M=2^{em+O(1)}$ endpoints with $3\nmid t$.
+
+Fixing an integer $t$ costs at most $1+k/3$ inputs. Moreover, two different such endpoints cannot coincide modulo $Q$. If $\Delta t=Qz\ne0$, then $|z|<2D/Q=2^{em+O(1)}$ and $2^b\mid\Delta x$ by the initial ones. Their inputs differ by the bound on $C$. Equation (6) would give
+\[
+ 2^{-o(m)}\le\Psi\le |z|\,k/(3\cdot 2^b)\le2^{-\eta m+o(m)}.
+\]
+Let $\eta$ tend to zero. \hfill$\square$
+
+\newpage
+\section{How the loss affects the ATG estimate}
+\topic{Two explicit choices in Theorem 4}
+The following entries are strict lower bounds, obtained with rational enclosures for logarithms.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Fraction omitted $\tau$ & $g$ exceeds & $9g$ exceeds & Pair test also fails\\
+\midrule
+0.00021 &0.00011169&0.0010052&Undetermined\\
+0.00024 &0.00012765&0.0011489&Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line already exceeds the allowance in (1) for the ordinary moment of the interval candidates. In the second line $g>1/8000$. By Lemma 2 even enforcing all 36 pair inequalities leaves too many tuples. The interval sets are nested as $i$ increases because fixing the next parity can only restrict the possible completions. Thus using an earlier cut also fails on these sequences. The witnesses used for the separated count remain available at earlier cuts.
+
+\topic{Could the original tensor inequality absorb the excess?}
+Let $b_j$ count prefixes of length $j$ in the continuation set of [2], and write $b=b_m$. Theorem 5 of [2] bounds the sum of the 32nd rank powers by
+\[
+ b\big(b_h^8 T_9(h)\big)^{32/9}.
+\]
+For $\delta=s-p$ and $j/m\to x\in\{1,a_0\}$ one has
+\[
+ \log b_j=xH_2(p-\delta/x)m+o(m).
+\]
+Indeed the final weight must be at least $pj-(k-pm)$. The threshold fraction tends to $p-\delta/x>1/2$. A binomial tail gives the upper bound. For the lower bound rotate strings at the rounded threshold to lie above their mean line. That line respects the available initial credit $k-pm$. Every such prefix extends by ones.
+
+Replacing $T_9$ by the interval bound in the second line above gives an exponent at least
+\[
+ H_2(p-\delta)+\tfrac{32}{9}
+ \left(8a_0H_2(p-\delta/a_0)+a_0+9g\right)>30.00028 .
+\]
+This rules out that substitution even with the weight-dependent continuation counts. It gives no lower bound for the actual tensor price.
+
+\callout{The overcount in this example has a simple source. There are only $\ell$ positions for the missing zero. The interval test fills every integer between the extreme constants, leaving exponentially many possible endpoints per input.}
+
+\newpage
+\section{A ternary residue alone is insufficient}
+In the example on page 7, $u/R\le (r/3)2^{\alpha w-i}\le m$ since $w=\ceil{pi}$. The repair on page 4 therefore works there with the ternary residue alone. The halfway cut can behave differently.
+
+\topic{Theorem 5 \quad Loss from ignoring the quotient}
+Let $k/m\to s=0.636$, $i=\floor{m/2}$ and define
+\[
+ e=\alpha s-1,\quad a_0=H_2(s),\quad
+ f=(1/2-e)H_2\left(\frac{s-p/2-e}{1/2-e}\right)+d/2 .
+\]
+If $(\log L)/m\to\lambda>0$, then
+\begin{equation}
+ \log|\Xband_i|\ge (f+\min(\lambda,e))m-o(m).
+ \label{bandloss}
+\end{equation}
+In particular $\Xter_i$ satisfies the lower bound with $\lambda=e$.
+
+\textbf{Proof.} Take $r=\ceil{p\ell}$ and $w=k-r$. Choose prefixes starting with $b=\ceil{(e+\eta)m}$ ones as on page 7. Choose suffixes of weight $r$ viable on their own. The number of pairs has lower exponent tending to $f$ as $\eta\downarrow0$. Each such suffix satisfies $0<S/R\le r/3$.
+
+Here $\alpha w-i=em+o(m)$ and $\ell-r>em+\Omega(m)$. Thus the latest first one in the suffix gives $u/R\ge 2^{\alpha w-i}/6$. For every pair choose any integer
+\[
+ 0\le q\le\min(L/2,2^{\alpha w-i}/12),\qquad
+ C=RP+B(S+qR).
+\]
+For large $m$, $S+qR\in[l,u]$ and it lies in the same band as $S$, both in the first band. Take $x=[-C/D]_Q$ and $t=(Dx+C)/Q$. The prefix is correct modulo $B$ and $3\nmid t$ because $S$ is a ternary unit. These are legitimate candidates.
+
+At fixed $t$ there are $O(m)$ inputs. Each determines $P$ and $Z=S+qR$ and hence at most $O(m)$ choices of $S$, since $S/R\le r/3$. The suffix is then fixed by its constant. As on page 7, initial agreement prevents further merging modulo $Q$. This proves (9). \hfill$\square$
+
+Since $f+e-a_0>0.00274840$, dropping the quotient forces excess above $0.0247356$ even for separated tuples. For the ordinary test a necessary condition is $\lambda\le a_0-f+0.001/9<0.00539887$. This obstruction persists with the \emph{true} common remainder.
+
+\newpage
+\section{Averaging the common remainder}
+We now give a second route. A change of origin allows us to average over the whole remainder group. The critical point is that one origin is used for the entire tuple.
+
+Choose \emph{one} representative word for each row $z\in X$ and keep its constant $C_z$ and integer endpoint $t_z$. Define
+\[
+ V=\floor{\frac{D+\floor{kD/(3Q)}}H},\qquad
+ R_v=[QHv]_D \quad(-V\le v\le V),
+\]
+and let $W_D(\phi)$ count pairs $(z,v)$ with $C_z-R_v\equiv\phi\bmod D$. These $v$ are relative to a movable origin. For large $m$, $2V+1<D$ and $V\asymp D/H$.
+
+\topic{Theorem 6 \quad A comparison with constant factors}
+\begin{equation}
+ \floor{D/H}\,\T(X)
+ \le \sum_{\phi=0}^{D-1} W_D(\phi)^9
+ \le 9^9\ceil{D/H}\,\T(X).
+ \label{origin}
+\end{equation}
+\textbf{Proof.} Use the bijection $a\mapsto[Qa]_D$ on $0\le a<D$. Every row counted in $n_X(a\bmod H)$ has $t_z=a+Hv$ for a signed $v$ in the stated range. Indeed $0\le t_z\le D+\floor{kD/(3Q)}$. Conversely a pair counted by $W_D([Qa]_D)$ satisfies
+\[
+ t_z=a+Hv+jD,\qquad |j|\le4
+\]
+by the size bounds. Each $z$ occurs at most once because $QH$ is a unit modulo $D$ and $2V<D$. Therefore
+\[
+ n_X(a\bmod H)\le W_D([Qa]_D)\le
+ \sum_{j=-4}^4 n_X((a+jD)\bmod H).
+\]
+Take the $\ell^9$ norm in $a$. Each class occurs $\floor{D/H}$ or $\ceil{D/H}$ times in each translate. \hfill$\square$
+
+\topic{Why this avoids the earlier pooling loss}
+The congruence uses the full residue $\phi$. Moving the origin can introduce a bounded number of translates of \emph{whole} classes. Keeping one representative per row prevents an extra multiplicity from the reduction modulo $Q$. The estimates hold for every such choice.
+
+\newpage
+\section{An exact test by successive binary digits}
+Put $N=2^n$ equal to the least power of two strictly greater than $(1+k/3)D$. Count the \emph{integer} differences $C_z-R_v$ modulo $2^j$ with multiplicity, writing $Z_j(a)$ for their number in class $a$. Define
+\[
+ F_j(a)=1+2^{j-n}Z_j(a),\qquad E_j=2^{-j}\sum_{a\bmod2^j}F_j(a)^9 .
+\]
+The added one keeps the initial moment bounded below. The two child values have mean $F_j(a)$. Let
+\[
+ B_j(a)=\frac{Z_{j+1}(a)-Z_{j+1}(a+2^j)}{2^{n-j}+Z_j(a)},\qquad
+ \langle f\rangle_j=\frac{\sum_a F_j(a)^9 f(a)}{\sum_a F_j(a)^9}.
+\]
+Then $|B_j|\le1$ and the child values are $F_j(1\pm B_j)$.
+
+\topic{Theorem 7 \quad A nonnegative sum equivalent to (1)}
+With
+\[
+ L_j=\log\big(1+36\langle B_j^2\rangle_j+126\langle B_j^4\rangle_j+
+                 84\langle B_j^6\rangle_j+9\langle B_j^8\rangle_j\big)
+\]
+the desired estimate is equivalent to
+\begin{equation}
+ \boxed{\qquad \sum_{j=0}^{n-1} L_j\le 0.001m+o(m).\qquad}
+ \label{binary}
+\end{equation}
+\textbf{Proof.} Expanding the two ninth powers gives $L_j=\log(E_{j+1}/E_j)$. Also $1\le E_0=(1+(2V+1)|X|/N)^9=O(1)$ since $|X|\le2^{\sa m}<2H$.
+
+All differences lie in $(-D,kD/3]$, an interval shorter than $N$. Thus reduction modulo $N$ preserves their exact multiplicities. Each class modulo $D$ is the sum of at most $J=\ceil{k/3}+2$ such counts. By H\"older,
+\[
+ J^{-8}\sum_\phi W_D(\phi)^9\le\sum_a Z_n(a)^9\le\sum_\phi W_D(\phi)^9 .
+\]
+Using $(1+y)^9\le2^8(1+y^9)$ and (10) gives
+$\log E_n=\log(1+\T(X)/H)+O(\log(m+1))$. This proves (11). \hfill$\square$
+
+\topic{A sufficient square estimate}
+Since $|B_j|\le1$ we have $L_j\le (255/\ln 2)\langle B_j^2\rangle_j$. Hence a sufficient bound on the sum of these weighted squares is $(0.001\ln 2/255)m+o(m)$. Equation (11) itself is sharper.
+
+\newpage
+\section{An unconditional range of the binary test}
+\topic{Theorem 8 \quad The first digits}
+Put $j_0=\floor{\log V}$. Uniformly in the admissible weights,
+\begin{align}
+ \sum_{j<j_0} L_j&=o(m),\nonumber\\
+ \log E_i&\le \big(8+\log(\sigma^9+(1-\sigma)^9)\big)(i-j_0)+o(m)
+ \quad(j_0\le i\le m).
+ \label{early}
+\end{align}
+
+\textbf{Proof.} Each low $j_0$-bit residue of $R_v$ occurs at most $2^{o(m)}$ times. Indeed write $QHv=Dz_v+R_v$ by Euclidean division, also for negative $v$. If two residues agree then $2^{j_0}\mid\Delta z_v$. Both $\Delta z_v$ and $\Delta R_v$ are nonzero since $QH>D$ and $2V<D$. The argument for (6), with $U=QH\Delta v$ and $V'=D\Delta z_v$, gives
+\[
+ 2^{-o(m)}\le
+ \frac{\rough(\Delta v)|\Delta R_v|}{D\smth(\Delta z_v)}
+ \le |\Delta v|2^{-j_0}.
+\]
+Spacing proves the assertion. Summing over $z$ now gives $Z_{j_0}(a)\le |X|2^{o(m)}$ and $F_{j_0}(a)\le2^{o(m)}$. This proves the first line.
+
+For the second, use the product probabilities $\pi(P)=\sigma^{|P|_1}(1-\sigma)^{|P|-|P|_1}$ of binary strings. Every weight-$k$ word has mass $2^{-\sa m}$. For fixed $a,v$ the residue $C_z\equiv a+R_v\bmod 2^i$ specifies an input prefix $P_i(v)$ via $x=[-(a+R_v)/D]_{2^i}$. Dropping all completion constraints gives
+\[
+ Z_i(a)\le2^{\sa m}\sum_v\pi(P_i(v)).
+\]
+Condition on $a\bmod2^{j_0}$. The prefix weights $\pi(P_{j_0}(v))$ sum to at most $2^{o(m)}$ by spacing. For each fixed $v$ the next $i-j_0$ parities run uniformly over all strings as the high bits of $a$ vary. Their product probability has normalized $\ell^9$ norm $((\sigma^9+(1-\sigma)^9)/2)^{(i-j_0)/9}$. Apply the triangle inequality over $v$ and use $2^{j_0-n+\sa m}=O(1)$. Averaging over the low bits gives (12). \hfill$\square$
+
+The coefficient is below $2.134$, so the partial sum through $i=j_0+\floor{0.00046m}$ is below $0.000982m+o(m)$. This only controls the initial part of (11).
+
+\callout{By the first line of (12) the whole problem in (11) reduces to the range $j_0\le j<n$. In it, individual uniformity of the next parity string for each $v$ does not say how the different strings are correlated under the same high bits of $a$.}
+
+\newpage
+\section{The binary test on actual endpoints}
+We selected the least input per row and evaluated the moments at $(m,k)=(30,19)$. Here $h=28$, $V=4$, $n=33$. The $1{,}900{,}411$ representatives give $17{,}103{,}699$ integer differences, counted with multiplicity.
+\begin{center}
+\includegraphics[width=.99\linewidth]{build/common-plot.pdf}
+\end{center}
+The graph shows $L_j$ from (11). The last three splits account for about $1.009$ bits. The shift to larger increments has a finite explanation. Once the projected occupancies are small, further bits can separate very few pairs while the normalization still doubles the weight of each occupied child.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$j$&Occupied classes&$\max Z_j$&$\log E_j$&$L_j$\\
+\midrule
+0&1&17,103,699&0.025828&0.000003\\
+16&17,564&2,646&0.026527&0.000052\\
+28&16,824,993&2&0.029166&0.003975\\
+30&17,040,730&2&0.042935&0.029896\\
+31&17,068,510&2&0.072830&0.130977\\
+32&17,077,852&2&0.203807&0.848342\\
+33&17,077,852&2&1.052149&--\\
+\bottomrule
+\end{tabular}
+\end{center}
+At level 32 no further collisions split. Even a singleton contributes to $E_{33}$. A bounded contribution of this type is allowed by $o(m)$. The finite total should not be compared to $0.001m$ while omitting the error term in (11).
+
+\newpage
+\section{Measuring the two suffix checks}
+The following table gives the ordinary ninth moment after merging candidate rows, at $(m,k,h)=(19,12,18)$. Each column uses the exact common class. The band test has $L=m+1$. The exact column requires $Z=S$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Cut $i$&Interval&Plus residue&Plus band&Exact\\
+\midrule
+0&46,132,059&12,342&12,342&12,342\\
+4&7,293,429&113,289&113,289&12,342\\
+7&1,631,559&116,490&114,834&12,342\\
+9&679,583&82,844&82,735&12,342\\
+10&356,605&67,268&67,243&12,342\\
+12&103,072&37,562&37,562&12,342\\
+15&12,342&12,342&12,342&12,342\\
+19&12,342&12,342&12,342&12,342\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At cut 9 the four methods admit $24{,}233$, $8{,}384$, $8{,}275$ and $2{,}652$ different rows. Interval counts decrease under refinement. The suffix tests can fluctuate because at a different cut the suffix supplies a different modulus. At cut zero the suffix table already uses all the words.
+
+\topic{What the counter evaluates}
+Start with every possible input, tracking the current integer state $y$ and weight $w$. Equal states with equal weight may be merged for this calculation. Subsequent states and possible endpoints depend only on that pair. At each cut generate the compatible suffix constants by the recursion
+\[
+ \mathcal S_{i,w}= 2\mathcal S_{i+1,w}
+     \ \cup\ \big(3^{k-w-1}+2\mathcal S_{i+1,w+1}\big).
+\]
+Omit unavailable branches and use $\mathcal S_{m,k}=\{0\}$. For each state, enumerate the integers $t$ with $Ry+l\le Mt\le Ry+u$. Exclude multiples of three, evaluate the two lookups from page 4, and insert the full row in the appropriate sets.
+
+\topic{Limits of the comparison}
+The auxiliary cases at $m=12,14,17$ also test the formulas outside the admissible weight interval. At length 19 the quotient filter has only a small effect. The construction on page 9 exploits a linear excess of odd steps at the cut and concerns a different regime.
+
+\newpage
+\section{An exact search for compatible labels}
+The finite goal is to exclude the separated tuples from [1, Theorem 4] at the entropy depth. Let $G_9(h)$ count the ordered tuples of nine distinct genuine rows in one class with $\Psi>2^{m/8000}$ on all 36 pairs. Here is the earlier comparison,
+\[
+ G_9(h)\le T_9(h)\le 2G_9(h)+|X|\,2^{0.001m+o(m)} .
+\]
+The search uses the weaker pair threshold $\Psi>1$ and considers all inputs. Excluding these tuples proves $G_9(h)=0$ for every choice of representatives.
+
+\topic{Revealing the common input bits}
+Start with the labels in (2). Use $v\ge0$ with $Hv\le D+\floor{C_{\max}/Q}$ and all $j$ for which $[\rho,\rho+D)$ meets the integer interval of possible constants at cut zero. Here $C_{\max}$ is the upper endpoint from page 3 at that cut. At level $i$ write $a=A\bmod 2^i$. The label determines $x\bmod2^i$ and hence the prefix. Reject it if the prefix cannot survive or reach weight $k$.
+
+With $P,R,B,l,u$ from page 3 the interval for a label is
+\[
+ I=[RP+Bl-\rho,\ RP+Bu-\rho]\cap[0,D-1].
+\]
+Drop empty intervals. Every genuine tuple must have a single point in the intersection of its nine intervals on the grid
+\begin{equation}
+ \phi\equiv -Da\bmod 2^i.
+ \label{grid}
+\end{equation}
+Round left endpoints up and right endpoints down to this same grid. Intersecting the rounded intervals is now exact for this necessary condition. At partial depth we do not require that every retained point already produce a valid full $A,c$.
+
+\topic{Simultaneous pair tests}
+One class of $v\bmod3$ is forbidden since $3\nmid c+Hv$. Try all three possibilities. Join labels whose lifts differ modulo $Q/H$, with $\Delta\delta\ne0$ and
+\[
+ \rough(\Delta v)|\Delta\rho|>D\smth(\Delta\delta).
+\]
+This uses $\Delta t=H\Delta v$ and the cancellations in (2). Seek a complete graph on nine vertices with common intersection. If more than 64 labels remain, keep the node without this test. Otherwise branch to the next bit only when such a graph exists for some forbidden class.
+
+\newpage
+\section{Finite exclusions and a control}
+\topic{Theorem 9 \quad A computer-assisted bound}
+At every admissible weight for $m\le122$, the entropy-depth count $G_9(h)$ is zero, independently of the representatives.
+
+\textbf{Proof.} Theorem 7 of [1] covers $m\le114$. For each of the five additional pairs below, the search of page 15 reaches an empty level. Every genuine tuple starts on the root list. Given the next bit of its own $A$, all its labels pass the prefix and completion tests in that child, their graph is complete, and $\phi$ is in every rounded interval. Induction shows that no such tuple can be lost.
+
+To test for a clique of size $n$, remove up to $n-1$ independent sets greedily from the current eligible vertices. If none remain, those sets certify impossibility. Otherwise any clique of size $n$ uses a remaining vertex. Branch on its first such vertex, keeping \emph{all} eligible neighbors except already excluded vertices, including neighbors among the colored vertices. Intersect the current interval with that vertex's interval. Recurse for $n-1$ when the intersection is nonempty. At $n=1$ test each eligible interval directly. Thus the clique check is exhaustive. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{rrr@{\hspace{18pt}}rr@{\hspace{18pt}}rr}
+\toprule
+&&&\multicolumn{2}{c}{Shared remainder}&\multicolumn{2}{c}{Control}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$m$&$k$&$h$&Empty&Surviving nodes&Empty&Surviving nodes\\
+\midrule
+115&73&108&77&11,114,177&84&11,905,477\\
+117&74&111&16&13,713&16&13,713\\
+118&75&111&87&50,122,506&100&71,029,906\\
+120&76&113&59&5,188,497&70&5,724,116\\
+122&77&115&27&474,176&34&475,145\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The column \emph{Empty} is the first depth with no surviving nodes. Totals sum all levels, including the root. The control uses the same clique search but lets every label use its own unrounded interval. The common grid and intersection save $20{,}907{,}400$ surviving nodes at length 118. Both tests suffice for the exclusions.
+
+For the 15 earlier pairs at lengths 85 through 114, both versions agree at every level. The gain there over [1] is from the stronger graph search. The exclusions concern separated tuples only. They neither set $T_9$ to zero nor extend the separate finite price result through length 419 in [2].
+
+\newpage
+\section{A branch that needs the common remainder}
+At $(m,k,h)=(122,77,115)$ take $i=27$ and $A\equiv1{,}832{,}807\bmod 2^{27}$. The separate interval tests leave 35 labels. Across the three choices of forbidden class, the control has just one nine-element clique. Its lifts avoid $2\bmod3$. The labels and individual ranges are shown below. The intervals are rounded \emph{outward} to three decimal places.
+
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+Lift $v$&Offset $j$&Range for $\phi/D$ lies in\\
+\midrule
+3&9&$[0,1]$\\
+7&16&$\boldsymbol{[0,0.029]}$\\
+22&5&$[0,1]$\\
+24&15&$[0,0.459]$\\
+54&14&$[0,1]$\\
+85&13&$[0,1]$\\
+96&4&$[0,1]$\\
+100&11&$[0,1]$\\
+115&0&$\boldsymbol{[0.954,1]}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All 36 pair values exceed $1.043>2^{122/8000}$. Each individual range contains grid points, but the two bold ranges are disjoint. In particular, raising the pair threshold from 1 to the precise threshold would not remove this clique.
+
+The control still has this same unique clique at depth 33 on the extension $A\equiv2{,}551{,}969{,}639\bmod 2^{33}$. There are then 27 labels. Both lists are independently reconstructed from prefix inputs by the Python checker. It enumerates their complete graphs and tests the bounds by integer comparisons.
+
+\callout{This is a local example of the gain from sharing $\phi$. Each pair test compares offsets after eliminating $\phi$. The remaining compatibility condition asks whether the nine labels permit one common value. These are logically different questions.}
+
+\newpage
+\section{Verification and the outstanding estimate}
+\topic{Reproduction from the repository root}
+\begin{itemize}
+\item \texttt{make check} checks the saved data and rational inequalities. It independently regenerates both searches at 85 and 87 and the branch on page 17. Large search profiles are treated as data in this command.
+\item \texttt{make reproduce-common} regenerates the two moment tables. It compares 15 small searches to independent Python recursions and checks 96 synthetic interval graphs against exhaustive subset enumeration.
+\item \texttt{make reproduce-common-search} regenerates and compares all 40 search profiles. Allow time for the two large runs at length 118.
+\item \texttt{make common} draws the figure and compiles this note. The programs use Python 3.10 or later and C++17 with 128-bit integers. The figure uses ReportLab and the paper uses pdf\LaTeX.
+\end{itemize}
+
+The search uses $m\le122$ and $k\le77$. It constructs $(z_v,r_v)$ by long division. Since $-D\le\rho\le kD/3$, $|\Delta\rho|<27D<2^{127}$. The pair comparison uses integer division and rejects smooth parts larger than 27 times the core of $\Delta v$. The unsigned shortcut state retains at least $128-i$ correct low bits after $i$ steps. Python evaluates powers and interval bounds with arbitrary precision.
+
+In \texttt{remainder\_branches.csv}, put $a=Z_{j+1}(y)$, $b=Z_{j+1}(y+2^j)$ and $s=2^{n-j}$. Column $\texttt{p}r$ sums $(s+a+b)^{9-r}(a-b)^r$ over the parents. The terminal row uses $\sum_y(1+Z_n(y))^9$ and zero higher terms. The successive rows verify the identity in Theorem 7 by integer arithmetic.
+
+\topic{The unresolved inequality}
+The most direct remaining estimate is $\sum_{j=j_0}^{n-1}L_j\le0.001m+o(m)$ uniformly. Theorem 8 removes the preceding terms. In the block formulation, (4) permits a halfway cut with polynomial quotient bands. Neither formulation yet controls the number of joint hits at the required exponent.
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/41cf6e26931d2cc117325b485071479d59f7915a/output/pdf/ninth-moment.pdf}{\emph{Separation and the ninth moment}}, Theorems 1, 4 and 7, Proposition 8 and equation (19).
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4a95d459a9ff6732a8d0a956f54f75d00220b6d/output/pdf/endpoint-collisions.pdf}{\emph{Endpoint collisions and repeated residuals}}, Theorems 5 and 8 and Corollary 6.
+
+[3] H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{document}

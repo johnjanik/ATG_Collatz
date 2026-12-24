@@ -8,8 +8,9 @@ CANCELLATION := output/pdf/cancellation.pdf
 LIFT := output/pdf/lifted-cancellation.pdf
 ENDPOINTS := output/pdf/endpoint-collisions.pdf
 NINTH := output/pdf/ninth-moment.pdf
+COMMON := output/pdf/common-remainder.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve ninth note followup cancellation lift endpoints all
+.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -19,6 +20,7 @@ check:
 	$(PYTHON) src/check_endpoints.py
 	$(PYTHON) src/check_ninth.py
 	$(PYTHON) src/check_sieve.py
+	$(PYTHON) src/check_common.py
 
 $(BUILD):
 	mkdir -p $@
@@ -88,9 +90,21 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 	cmp data/entropy_sieve.csv $(BUILD)/entropy_sieve.csv
 	$(PYTHON) src/check_sieve.py --binaries
 
+reproduce-common: $(BUILD)/common_remainder $(BUILD)/remainder_moments
+	$(PYTHON) src/remainder_profile.py branches > $(BUILD)/remainder_branches.csv
+	cmp data/remainder_branches.csv $(BUILD)/remainder_branches.csv
+	$(PYTHON) src/remainder_profile.py cuts > $(BUILD)/remainder_cuts.csv
+	cmp data/remainder_cuts.csv $(BUILD)/remainder_cuts.csv
+	$(PYTHON) src/check_common.py --binaries
+
+reproduce-common-search: $(BUILD)/common_remainder
+	$(PYTHON) src/run_common.py > $(BUILD)/common_search.csv
+	cmp data/common_search.csv $(BUILD)/common_search.csv
+
 reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift $(BUILD)/address_moments $(BUILD)/count_windows
 	$(MAKE) reproduce-endpoints
 	$(MAKE) reproduce-ninth reproduce-sieve
+	$(MAKE) reproduce-common reproduce-common-search
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -99,7 +113,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth
+note: $(PDF) followup cancellation lift endpoints ninth common
+
+common: $(COMMON)
+
+$(BUILD)/common-plot.pdf: src/plot_common.py data/remainder_branches.csv | $(BUILD)
+	$(PYTHON) src/plot_common.py
+
+$(COMMON): note/common-remainder.tex $(BUILD)/common-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/common-remainder.pdf $@
 
 ninth: $(NINTH)
 
