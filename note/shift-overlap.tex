@@ -1,0 +1,400 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Shift overlap in the Collatz tensor},pdfsubject={The cost of a common shift and the remaining moment estimate}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Two-block tensor}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Shift overlap and the cost of a common label}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Htwo}{H_2}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\raggedbottom
+\begin{document}
+\newcommand{\AB}{\mathrm{AB}}
+\newcommand{\BC}{\mathrm{BC}}
+\newcommand{\AC}{\mathrm{AC}}
+\newcommand{\bits}{\log_2}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Stab}{\operatorname{Stab}}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Shift overlap in the Collatz tensor\par}
+{\sffamily\large\color{sea}A two-sided estimate and the obstruction to a rank-only proof\par}
+\smallskip
+\callout{\textbf{Result.} The uniform $45m+o(m)$ upper bound from \S\S6--7 of [1] remains open. We give a construction and a matching lower bound up to an explicit overlap loss. Two general shift tensors have identical ranks at every shift yet lie on opposite sides of $45m$. For Collatz, we isolate the signed sum that controls the rank-moment approach and prove the required bound at the first $2.14\%$ of levels.}
+
+\section{Eliminating duplicate endpoints}
+Let $T(t)=t/2$ for even $t$ and $(3t+1)/2$ for odd $t$. Write $k_i(t)$ for the number of odd inputs to the first $i$ steps. Put $Q=2^m$, $G=\Z/Q\Z$, $p=1/\bits 3$ and $d=H_2(p)=0.9499555\ldots$, with $H_2$ binary entropy. Use $p\le k/m\le0.636$ unless specified. Define
+\begin{align*}
+ A_k&=\{0\le a<Q:k_m(a)=k,\ k_i(a)\ge pi\ (1\le i\le m)\},\\
+ X&=\{T^m(a)\bmod Q:a\in A_k\},\\
+ Y&=\{v\in G:k+k_i(v)\ge p(m+i)\ (1\le i\le m)\}.
+\end{align*}
+Each input modulo $2^i$ determines its first $i$ parity bits bijectively. Indeed, adding $2^i$ leaves them fixed and adds the odd number $3^{k_i(t)}$ to $T^i(t)$, toggling the next parity. In particular $T^m(a+Qu)=T^m(a)+3^ku$. Relabel the third site by $s=3^ku\bmod Q$, a permutation.
+
+\topic{Proposition 1 \quad The compressed tensor}
+Write $R_s=X\cap(Y-s)$, $C_s=R_s+s$ and $r_s=|R_s|$. The tensor of [1] is equivalent under local linear maps in both directions to
+\begin{equation}
+ \cT(X,Y)=\sum_{s\in G}\ \sum_{\xx\in R_s^{48}}
+    e_{\xx}\otimes e_{\xx+s}\otimes e_s .
+ \label{eq:tensor}
+\end{equation}
+Here a scalar shifts every coordinate. Each original slice matrix has rank $r_s$ before taking its power, and $\sum_s r_s=|X||Y|$.
+
+\textbf{Proof.} Keep one row per endpoint $x$. The reverse construction sends $e_x$ to the sum over all its original rows. Apply both maps coordinatewise at the first site. The reduced matrices are partial permutations. Each pair $(x,y)$ occurs at just one shift. \hfill$\square$
+
+This removes multiplicity from the tensor cost. The word counts $h_u$ of [1] retain multiplicity and sum over $k$. They test a stronger condition. The question here concerns (1) for each $k$ separately.
+
+\topic{Which information is missing?}
+A row tuple may work for many shifts. A column tuple may also have many explanations. The ranks count how many matches each shift has, but they omit which tuples are reused. Sections 2--4 measure the effect on cost, and \S\S5--6 show it can be linear in $m$. For the actual Collatz sets, \S\S7--9 identify a sufficient cancellation estimate. Section 10 combines two local constructions to prove the strict cost bound at every admissible pair through $m=364$.
+
+\newpage
+\section{An upper bound that reuses rows}
+Place the three sites $A,B,C$ of (1) at the vertices of a unit equilateral triangle. Let $\cost$ be the supremum of ordinary geometric log-functionals over the whole Euclidean plane, over $\mathbb R$ or $\mathbb C$. All costs are in bits. We use the following rules from [2, \S\S3--4].
+\begin{itemize}
+\item Each functional $H$ decreases weakly under a local linear map and is additive on tensor products. A wire of size $a$ between two sites has value $\bits a$. This wire is the identity $\sum_{i=1}^a e_i\otimes e_i$.
+\item A label of size $a$ shared by all three sites has value $\tfrac32\bits a$. For a direct sum on these sites, $2^{2H/3}$ is additive. A sum is obtained from a direct sum by identifying the output spaces locally, so the same rule gives an upper bound for sums.
+\end{itemize}
+We apply these rules to each $H$ before taking the supremum. In particular, for positive $r_s$,
+\begin{equation}
+ 48\bits r_s\ \le\ \cost(\cT)\ \le\ \tfrac32\bits\UU,\qquad
+ \UU=\sum_{t\in G} r_t^{32}.
+ \label{eq:basic}
+\end{equation}
+Pinning $s$ leaves a wire of size $r_s^{48}$. Summing those wires with a separate label at all three sites costs the right side. In (1) only $C$ is guaranteed to read $s$. How much does the extra labeling cost?
+
+\topic{Theorem 2 \quad Group shifts by a period}
+Take any subgroup $K\le \Stab(Y)=\{h:Y+h=Y\}$, write $g=|K|$ and let $B_0$ be representatives for $G/K$. Then
+\begin{equation}
+ \boxed{\quad\cost(\cT)\le \bits g+\tfrac32\bits U,\qquad
+ U=\sum_{s\in B_0}r_s^{32}=\UU/g .\quad}
+ \label{eq:group}
+\end{equation}
+\textbf{Proof.} For $h\in K$ one has $R_{s+h}=R_s$ and $C_{s+h}=C_s+h$. Use an $\AB$ wire of size $r_s^{48}$ and a $\BC$ wire of size $g$. Site $B$ reads both labels and sends $(\xx,h)$ to $\xx+s+h$. Site $C$ sends $h$ to $s+h$. This constructs one whole coset at cost at most $48\bits r_s+\bits g$. Apply the sum rule over nonempty cosets. \hfill$\square$
+
+\topic{How much can this save for Collatz?}
+Equation (3) saves $\tfrac12\bits g$. At the weights of interest $g$ is at most two. Indeed the last threshold $\ceil{2pm}$ exceeds $\ceil{p(2m-2)}$ since $2p>1$. For large $m$ a second word starting with $\ceil{p(2m-2)}-k$ ones followed by zeros survives to length $m-2$. Its all-zero ending fails, and its all-one ending passes. Thus membership depends on one of the last two bits. Every subgroup of order at least four contains all shifts by multiples of $2^{m-2}$. The parity bijection excludes such a period. The last bit is free exactly when the last threshold is unchanged, by the same prefix argument.
+
+\topic{A finite range from cardinalities alone}
+Set $a=|A_k|$, $b=|Y|$. Then $\UU\le a^{31}\sum_s r_s\le a^{32}b$. Counting words by length and weight, deleting prefixes below the threshold, gives $a^{32}b<2^{30m}$ for all 183 admissible pairs through $m=268$ and for $(269,170)$. This proves $\cost<45m$ there. At $(269,171)$ even $a^{32}(b-a+1)>2^{30m}$. Intervals of lengths $a,b$ have $b-a+1$ full matches of rank $a$, so the sizes alone no longer ensure the moment test. Section 10 settles this pair by a different upper bound.
+
+\newpage
+\section{A lower bound from distinguishable tuples}
+Choose any nonempty set $S\subseteq B_0$ of positive-rank representatives. For each $s\in S$ define
+\begin{align}
+ b_s(S)&=\sum_{\substack{t\in S\\t\ne s}}|R_s\cap R_t|^{48}
+    +\sum_{\substack{t\in S,\,h\in K\\(t,h)\ne(s,0)}}
+                |C_s\cap(C_t+h)|^{48},\nonumber\\
+ n_s&=(r_s^{48}-b_s(S))_+,\qquad
+ L(S)=\sum_{s\in S}\left(r_s^{32}-\frac{b_s(S)}{r_s^{16}}\right).
+ \label{eq:loss}
+\end{align}
+All sums use ordered comparisons. The second sum includes other shifts in the same coset. We allow any certified upper bounds on the intersections in (4), rounding the bounds up to integers if necessary.
+
+\topic{Theorem 3 \quad Disjoint restrictions, including integral lifts}
+Let $Z=\cT$ or let $Z$ be any integral tensor congruent to $\cT$ modulo two. Then
+\begin{equation}
+ \boxed{\quad\cost(Z)\ \ge\ \bits g+\tfrac32\bits\sum_{s\in S} n_s^{2/3}
+ \ \ge\ \bits g+\tfrac32\bits L(S) .\quad}
+ \label{eq:lower}
+\end{equation}
+Use each bound only for a positive logarithm argument. The result also holds before row compression by projecting to the chosen representatives.
+
+\textbf{Proof for the exact tensor.} Project site $C$ to the active cosets. In $R_s^{48}$ delete tuples occurring in any other selected row set $R_t^{48}$. Also delete $\xx$ whenever $\xx+s$ belongs to $(C_t+h)^{48}$ for any other pair $(t,h)$. The union bound leaves at least $n_s$ tuples. The latter test works simultaneously for all translates of the base column, since subtracting a common $h_0\in K$ permutes the comparison shifts.
+
+Keep exactly $n_s$ such rows at site $A$. Each chosen row now identifies its coset. Every remaining column identifies its shift and row, since equality at a common shift forces equality of rows and equality at distinct shifts was excluded. After a local permutation at $B$, the result is a direct sum over $s$ of products of an $\AB$ wire of size $n_s$ and a $\BC$ wire of size $g$. This gives the first inequality. The second follows from $(1-x)_+^{2/3}\ge1-x$ for $x\ge0$. \hfill$\square$
+
+\topic{Why the modular case requires a further step}
+The projections are integral, so a lift restricts to this direct sum modulo two. The modular comparison in [2, \S\S5, 8] applies directly to a \emph{product} of shared labels. To apply it here, we pass to a fixed composition of the direct-sum labels in a tensor power. This yields the entropy term in (5).
+
+\newpage
+\section{When the rank moment is necessary}
+\textbf{Completion of Theorem 3.} Omit zero $n_s$. In the $N$th tensor power of the restricted lift keep at every site the sequences of summands of one type $\pi$, with $N\pi_s$ entries equal to $s$. The label sequence is readable locally on the target. Permute the wire coordinates into the same order for each sequence at each site. Modulo two, the result is a product of three labels with the following sizes.
+\[
+\begin{array}{c|ccc}
+ \text{sites}& ABC & AB & BC\\ \hline
+ \text{size}& N!/\prod_s(N\pi_s)! &\prod_s n_s^{N\pi_s}& g^N
+\end{array}
+\]
+The Euclidean-flat existence theorem and the modular approximation theorem for shared labels [2] give
+\[
+ N\cost(Z)\ge \tfrac32\bits\frac{N!}{\prod_s(N\pi_s)!}
+          +N\sum_s\pi_s\bits n_s+N\bits g .
+\]
+Here $\cost(Z^{\otimes N})=N\cost(Z)$ by additivity for each functional on identical copies. Divide by $N$ and approximate $\pi_s=n_s^{2/3}/\sum_t n_t^{2/3}$ by types. Stirling's formula gives (5). No general modular direct-sum rule is assumed. \hfill$\square$
+
+\topic{Corollary 4 \quad A quantitative alternative}
+Set $K=\{0\}$. For any nonempty set $S$ of positive-rank shifts, put
+\[
+ U_S=\sum_{s\in S}r_s^{32},\qquad
+ \tau_S=\frac1{U_S}\sum_{s\in S}\frac{b_s(S)}{r_s^{16}} .
+\]
+Then every $Z$ as in Theorem 3 satisfies
+\begin{equation}
+ \cost(Z)\ge\tfrac32\bits\frac{U_S}{4(1+\tau_S)} .
+ \label{eq:thin}
+\end{equation}
+\textbf{Proof.} Retain each shift independently with probability $a=1/[2(1+\tau_S)]$. Every collision involves two distinct shifts, so the expected rational lower sum $L$ of the retained set is $aU_S-a^2 U_S\tau_S\ge U_S/[4(1+\tau_S)]$. Some choice attains at least this value. Apply (5). \hfill$\square$
+
+\callout{If a set $S$ carries a $2^{-o(m)}$ fraction of $\UU$ with $1+\tau_S=2^{o(m)}$, the ungrouped upper bound (2) is sharp up to $o(m)$, even after optimizing over integral lifts. Conversely, if $U_S\ge2^{(30+\epsilon)m}$ and some lift costs at most $45m+o(m)$, then $1+\tau_S\ge2^{\epsilon m-o(m)}$. This applies to \emph{every} such $S$.}
+
+Large overlap is necessary for that saving. The converse would need a construction exploiting the particular overlaps. A failed Frobenius approximation or a bad choice of lift alone says nothing about the existence of such a construction.
+
+\newpage
+\section{Identical ranks can straddle the target}
+The following comparison tests what a proof can deduce from the entire vector $(r_s)_{s\in G}$. Both examples have the same ambient group, the same set sizes, and the same power 48 as in (1). We allow arbitrary subsets $X,Y$ in this section and the next.
+
+\topic{Theorem 5 \quad Failure of a rank-only decision rule}
+For every sufficiently large $m$ there are two pairs of sets in $G$ with $|X|=|Y|=2^{dm+O(1)}$ and identical rank at each shift, such that
+\[
+ \cost(\cT_{\rm low})\le 44.6800m+O(1),\qquad
+ \cost(\cT_{\rm high})\ge45.5849m-O(1).
+\]
+The lower bound also holds for all integral lifts of the second tensor modulo two.
+
+\topic{The common rank data}
+Set $a=\floor{0.92m}$, $\ell=\floor{dm}-a$, $H=2^a$, $n=2^\ell$, and $N=Hn$. Work in the subgroup $G'\le G$ of order $Hn^2$, which exists since $2d-0.92<1$. Both pairs will have size $N$ on each side, rank $H$ at every $s\in G'$ and zero outside. The pinning lower bound and the shared-label upper bound in (2) then read
+\[
+ 48\bits H=44.16m+O(1),\qquad
+ \tfrac32\bits\big(|G'|H^{32}\big)=45.62986\ldots m+O(1).
+\]
+
+\topic{The low-cost example}
+Quotient $G'$ by its subgroup $I$ of order $H$. Identify the quotient with $\Z/n^2\Z$. Take $X$ to be the full preimage of $0,\ldots,n-1$ and $Y$ the full preimage of the multiples $nj$ for $0\le j<n$. The $n^2$ differences $nj-i$ are all distinct modulo $n^2$. Thus a shift determines a unique pair $(i,j)$ and matches two full cosets, giving rank $H$.
+
+Fix representatives $x_i,y_j$ for these cosets. At site $C$ replace $s$ by $(i,j,h)$ with $h=s-(y_j-x_i)\in I$. At $A$ and $B$ subtract the appropriate representative from each entry. This factors out an $\AC$ wire and a $\BC$ wire of size $n$ each. The remaining tensor is (1) on $I$ with both sets equal to $I$.
+
+At $A$ and $B$ subtract the first coordinate from the other 47. Their differences agree, producing an $\AB$ wire of size $H^{47}$. The residual tensor is $\sum_{x,h\in I} e_x\otimes e_{x+h}\otimes e_h$. Over $\mathbb C$, Fourier inversion of $\one\{y=x+h\}$ changes this into a diagonal of size $H$. Thus the cost is
+\[
+ 2\bits n+(47+\tfrac32)\bits H=44.67991\ldots m+O(1).
+\]
+Over $\mathbb R$, taking the real part of each complex simple tensor gives at most four real simple tensors. This adds at most three bits to the upper bound.
+
+\newpage
+\section{The high-cost example}
+Quotient the same $G'$ by its subgroup $J$ of order $n$. Write $F=G'/J$, so $|F|=N$, and use bars for projections. Choose $B\subset F$ of size $H$. Take $X$ to be its full preimage and $Y$ a transversal, with one representative $y_v$ for each $v\in F$. Each shift has exactly one matching row in every coset above $b\in B$, namely $y_{b+\bar s}-s$. This proves the required ranks.
+
+Fix a set $S$ of $N$ representatives for $F$ in $G'$. We show that $B$ and the transversal can be chosen so that simultaneously for distinct $s,t\in S$,
+\begin{equation}
+ |C_s\cap C_t|\le12H/n,\qquad |R_s\cap R_t|\le12H/n .
+ \label{eq:rand}
+\end{equation}
+
+\topic{Column intersections}
+First choose each member of $F$ for $B$ independently with probability $1/n$. The column overlap equals $|(B+\bar s)\cap(B+\bar t)|$. For $\delta=\bar t-\bar s\ne0$, it counts directed edges $v\to v+\delta$ with both ends selected. These edges form disjoint cycles. They split into at most three matchings by alternating two colors and using a third for a closing edge when needed. Opposite parallel edges have different colors.
+
+In a matching, the indicators are independent with probability $1/n^2$ each. Their sum $L$ has mean at most $N/n^2=H/n$. For any such sum with mean at most $H/n$,
+\[
+ \Pr[L\ge4H/n]\le 2^{-4H/n}\E[2^L]\le(e/16)^{H/n}.
+\]
+Condition on $|B|=H$. This event has probability at least $1/(N+1)$ since $H$ is a mode of the binomial law. The union bound over three matchings and fewer than $N^2$ pairs still tends to zero since $H/n$ grows exponentially. Fix a successful $B$.
+
+\topic{Row intersections}
+Choose all representatives $y_v$ independently and uniformly in their fibers. Each $b\in B$ contributes a common row precisely if $y_{b+\bar t}-y_{b+\bar s}=t-s$. These are $H$ edges of the same cycles, now with success probability $1/n$. On each matching the tests are independent and the expected total is at most $H/n$. The same tail estimate and union bound prove (7).
+
+\topic{The cost}
+Apply Theorem 3 with $K=\{0\}$, keeping just the shifts in $S$. Then
+\[
+ b_s(S)/H^{48}\le 2N(12/n)^{48}=o(1),
+\]
+because $48(d-0.92)>d$. Hence $\cost\ge48\bits H+\tfrac32\bits N-o(1)=45.58493\ldots m+O(1)$. This proves Theorem 5. \hfill$\square$
+
+These pairs are comparison examples. They do not assert that the Collatz endpoint and continuation sets have either pattern. They isolate the information lost when one retains only ranks.
+
+\newpage
+\section{The signed estimate for Collatz}
+Return to the sets of \S1. Reveal the low bits of the shift $s$ in order. For $0\le j\le m$ and $0\le z<2^j$ put
+\[
+ c_j(z)=\#\{(x,y)\in X\times Y:y-x\equiv z\bmod 2^j\},
+ \qquad F_j(z)=2^{j-m}c_j(z).
+\]
+Then $F_j$ is the conditional mean of $r_s$ given $s\bmod2^j$, with uniform $s$. In particular $F_m(s)=r_s$ and $F_0=\bar r=|X||Y|/Q$. For $j<m$ write
+\[
+ D_j(z)=\tfrac12\big(F_{j+1}(z)-F_{j+1}(z+2^j)\big).
+\]
+The two children have values $F_j(z)\pm D_j(z)$. All $L^{32}$ norms below use uniform \emph{probability} on the appropriate shift residues.
+
+\topic{Proposition 6 \quad The exact cancellation problem}
+Let $W(j,w)$ count permissible completions of a surviving second prefix of length $j$ and weight $w$. Extend it by zero at a failed current threshold. Thus $W(m,w)=\one\{k+w\ge2pm\}$ and, for $j<m$,
+\[
+ W(j,w)=\one\{k+w\ge p(m+j)\}
+          \big(W(j+1,w)+W(j+1,w+1)\big).
+\]
+Write $\Delta_{j,w}=W(j+1,w+1)-W(j+1,w)\ge0$. Call $t$ eligible to $j$ if it meets the second-block inequalities through $j$. Then
+\begin{equation}
+ \boxed{\displaystyle
+ D_j(z)=2^{j-m}
+   \sum_{\substack{x\in X\\ x+z\ \mathrm{eligible\ to}\ j}}
+   (-1)^{T^j(x+z)+1}\Delta_{j,k_j(x+z)} .}
+ \label{eq:signed}
+\end{equation}
+Moreover the two statements below are equivalent, uniformly over the prescribed $k$.
+\begin{equation}
+ \UU\le 2^{30m+o(m)}
+ \qquad\Longleftrightarrow\qquad
+ \max_{0\le j<m}\|D_j\|_{32}\le 2^{(29/32)m+o(m)} .
+ \label{eq:goal}
+\end{equation}
+
+\textbf{Proof.} For $t=x+z$ the two candidate residues $t,t+2^j$ agree through step $j$ and give opposite next parities. Their completions are counted by $W$ because each parity continuation is realized once. If $T^j(t)$ is odd the first residue gets the larger weight, giving the displayed sign. Subtract the two counts and normalize to obtain (8).
+
+Conditional Jensen and the triangle inequality give
+\[
+ \max_j\|D_j\|_{32}\le\|F_m\|_{32}
+       \le \bar r+\sum_{j<m}\|D_j\|_{32}.
+\]
+Indeed the first inequality follows by averaging $|(a-b)/2|^{32}\le(|a|^{32}+|b|^{32})/2$ over sibling pairs. Now $\UU=2^m\|F_m\|_{32}^{32}$, and the mean satisfies the stronger bound on the next page. The factor $m$ costs $o(m)$ bits. \hfill$\square$
+
+\newpage
+\section{An unconditional range and a growth criterion}
+Write $\sigma=k/m$. The first weight and the final second-block threshold alone give
+\[
+ \bar r\le 2^{m[H_2(\sigma)+H_2(2p-\sigma)-1]}
+      \le 2^{(2d-1)m},\qquad 2d-1=0.89991105\ldots .
+\]
+The first inequality uses the binomial tail at $2p-\sigma>1/2$, and the second uses concavity. At $k=\ceil{pm}$ the exponent is sharp. Indeed [1, Proposition 4] gives $2^{dm-O(\log m)}$ distinct endpoints modulo $3^k$. Their integer values are below $2\cdot3^k<6Q$, hence reduction modulo $Q$ loses only a constant factor. The second set contains all surviving words of length $m$ under parity coding.
+
+\topic{Proposition 7 \quad The first $2.14\%$ of levels}
+For $j\le0.0214m$, one has $\|D_j\|_{32}\le\|F_j\|_{32}\le 2^{0.90623m}$, strictly below the required exponent $29/32=0.90625$.
+
+\textbf{Proof.} The first bound holds pointwise in absolute value since the two child counts are nonnegative. For $t>1$ and a fixed $x+z$ with first $j$ parities of weight $w$, the fraction of possible remaining words meeting the final threshold is at most
+\[
+ t^{w+k-2pm}\big((1+t)/2\big)^{m-j}.
+\]
+This follows by majorizing the indicator by the exponential weight of the final surplus. Earlier constraints can only lower the fraction. For uniform $z$ and fixed $x$, $w$ has law $\operatorname{Bin}(j,1/2)$. Apply the $L^{32}$ triangle inequality to the sum over $x$ and use $|X|\le\binom mk\le (1+u)^m u^{-k}$. For $u\ge t$ and $\rho=j/m$ this yields
+\begin{equation}
+ \frac1m\bits\|F_j\|_{32}\le
+ \bits(1+u)-p\bits(ut)
+ +(1-\rho)\bits\frac{1+t}{2}
+ +\frac{\rho}{32}\bits\frac{1+t^{32}}2 .
+ \label{eq:early}
+\end{equation}
+Here $(t/u)^k\le(t/u)^{pm}$. The right side increases with $\rho$ by the power-mean inequality. Take $u=1.71$, $t=1.65$ and $\rho=0.0214$. Even replacing $p$ by the smaller $201897/320000$ gives less than $0.90623$, as can be checked by clearing powers. \hfill$\square$
+
+\topic{How growth accumulates}
+Set $\pi_j(z)=F_j(z)^{32}/\sum_v F_j(v)^{32}$, $a_j=D_j/F_j$ (zero when $F_j=0$) and
+\begin{equation}
+ G_j=\bits\E_{\pi_j}\frac{(1+a_j)^{32}+(1-a_j)^{32}}2
+     =\bits\frac{\E F_{j+1}^{32}}{\E F_j^{32}} .
+ \label{eq:growth}
+\end{equation}
+The second identity follows by summing the two children of each prefix. It weights a split by its actual contribution to the moment. A typical prefix under the uniform law could give a misleading estimate.
+
+\newpage
+\section{What a proof or a counterexample would require}
+Equation (11) telescopes to
+\[
+ \bits\UU=m+32\bits\bar r+\sum_{j<m}G_j,\qquad 0\le G_j\le31.
+\]
+The limits follow by convexity and $|a_j|\le1$. A sufficient estimate, uniform in the first weight, is
+\begin{equation}
+ \sum_{j<m}G_j\le \big[29-32(2d-1)\big]m+o(m)
+                = (0.20284625\ldots)m+o(m).
+ \label{eq:budget}
+\end{equation}
+At $k=\ceil{pm}$ this is equivalent to (9) by sharpness of the mean exponent. For other weights the exact allowance is $29m-32\bits\bar r+o(m)$. For example, bounding $|a_j|\le0.017$ on every positive prefix at all but $o(m)$ levels would suffice, since the logarithm in (11) would then be at most $0.19708$ there. Controlling the weighted average in (11) allows exceptions within each level.
+
+\topic{Corollary 8 \quad A failure needs many levels}
+Suppose $\cost(\cT)\ge(45+\eta)m$ along a sequence, for some fixed $\eta>0$. By (2), $\bits\UU\ge(30+2\eta/3)m$. The mean bound implies
+\[
+ \#\{j:G_j>0.1\}\ \ge\
+ \frac{29-32(2d-1)+2\eta/3-0.1}{31-0.1}\ m
+ \ >\ 0.00332m .
+\]
+Indeed every other level contributes at most $0.1$. Thus an isolated bad final bit, or even $o(m)$ such bits, cannot by itself account for a failure. Many levels must contribute to the excess. Whether it also forces high cost depends on overlap.
+
+\topic{Two ways to settle the test}
+\begin{enumerate}
+\item \textbf{For an upper bound,} prove (9) using (8) for $j>0.0214m$, or prove the cumulative estimate with the exact allowance above. Both tests see distinct endpoints. An argument using independent random signs would have to justify that substitution for the deterministic signs of $T^j(x+z)$.
+\item \textbf{For an obstruction to every integral lift,} exhibit a sequence of sets of shifts with $U_S\ge 2^{(30+\epsilon)m}$ and $1+\tau_S\le 2^{(\epsilon-\eta)m}$ for fixed $\epsilon\ge\eta>0$. Then (6) gives cost at least $(45+3\eta/2)m-O(1)$. This would refute the proposed tensor bound, leaving Collatz itself open.
+\end{enumerate}
+
+\callout{If the moment is too large and all large contributions have exponential overlap, (6) leaves room for a cheaper tensor. Theorem 5 shows why ranks cannot decide that case. The missing ingredient would be a local construction using that overlap. Section 10 tests how far one such construction can go.}
+
+\newpage
+\section{Splitting a tensor power by rank}
+\topic{Theorem 9 \quad An upper bound for any family of shifts}
+Let $\cT_S$ keep any nonempty family $S$ of positive-rank shifts. Put $x=\min(|\bigcup_{s\in S}R_s|,|\bigcup_{s\in S}C_s|)$ and $B_q=\sum_{s\in S}(r_s/x)^q$. For every $0\le q\le32$,
+\begin{equation}
+ \boxed{\displaystyle\cost(\cT_S)\le48\bits x+\frac{96}{96-q}\bits B_q .}
+ \label{eq:power}
+\end{equation}
+For a partition into families, the direct-sum rule combines these upper bounds, allowing separate choices of $q$ and of the smaller union for each family.
+
+\textbf{Proof.} Suppose the row union is smaller. A wire between $A,B$ supplies all $x^{48}$ row tuples, while a wire between $B,C$ supplies the shift. Site $B$ maps $(\xx,s)$ to $e_{\xx+s}$ if the tuple is allowed and to zero otherwise. This gives $48\bits x+\bits|S|$. For the smaller column union reverse the roles and use $-s$.
+
+Take the $N$th tensor power. A sequence of shifts has product rank $r=\prod_i r_{s_i}$ before applying the exponent 48. The sum of $(r/x^N)^q$ over sequences is $B_q^N$. Separate sequences at $r/x^N=B_q^{-N/(96-q)}$.
+\begin{itemize}
+\item \textbf{At or above the threshold,} there are at most $B_q^{96N/(96-q)}$ sequences. Use the preceding construction with the union alphabet of size at most $x^N$.
+\item \textbf{Below the threshold,} apply (2) to the sequence slices. Factoring off the $q$th power gives
+\[
+ \sum_{\rm below}r^{32}\le x^{32N}B_q^N B_q^{-N(32-q)/(96-q)}
+       =x^{32N}B_q^{64N/(96-q)} .
+\]
+\end{itemize}
+Each part costs at most $N$ times the right side of (13). Summing costs at most another $3/2$ bits. Divide by $N$ and let $N$ tend to infinity. \hfill$\square$
+
+\topic{Finite gain and asymptotic limitation}
+For all shifts $|X|\le a\le b=|Y|$, since $A_k\subseteq Y$. At $q=0$ we get $48\bits a+m$. At $q=1$, $B_1=b$, giving $48\bits a+\tfrac{96}{95}\bits b$. Together with \S2 these prove $\cost<45m$ for all 335 admissible pairs through $m=364$ and for $(365,231)$. The first pair needing the power bound is $(350,222)$. At $(365,232)$ the $q=1$ estimate using $a,b$ exceeds $45m$ by between $1.870$ and $1.871$ bits. This leaves the actual cost open.
+
+At $k=\ceil{pm}$, $48\bits x=48dm+O(\log m)>45m$ for large $m$. If $B_{32}\ge1$, all right sides of (13) exceed the target. If $B_{32}<1$, then $B_q\ge B_{32}$ and $96/(96-q)\le3/2$, so $q=32$ gives the best bound. Thus the full-family construction cannot bypass a failing rank moment at critical weight. Smaller unions in a partition may still help.
+
+\newpage
+\section{Finite checks and sources}
+\topic{A narrow interval at $m=19$, $k=12$}
+There are $2{,}652$ distinct endpoints and $14{,}990$ continuations. The period of $Y$ is $2^{18}$, so $g=2$. Take the $27{,}054$ cosets of rank at least 86 out of $262{,}144$ cosets. They contribute between $92.131\%$ and $92.132\%$ of $U$ in (3). The loss charged in (4) is between $1.382\%$ and $1.383\%$ of $U$. The resulting certified interval is
+\[
+ \boxed{336.014<\cost(\cT_{19,12})<336.225\quad\text{bits}.}
+\]
+The lower endpoint applies to every integral lift modulo two. The ungrouped upper estimate is $336.72424$ bits rounded. For the column comparisons with $0<|X\cap(X+\delta)|\le45$, where $\delta=t+h-s$, we use the minimum of this autocorrelation and the two ranks as an upper bound. This is valid since each column lies in its translated $X$. All other column comparisons and all row comparisons are exact. The rational check compares $(g^2L^3)^{500}$ and $(g^2U^3)^{500}$ with the respective powers of two.
+
+\topic{All shifts at three selected weights}
+Here $r_{3^k}$ corresponds to $u=1$. The last column is the maximum of (11) over all levels. The small control case $m=10$ lies outside the proposed weight range.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$m$ & $k$ & $\min r_s$ & $\max r_s$ & $r_{3^k}$ & $\|F_m\|_{32}/\bar r$ & $\max G_j$\\
+\midrule
+10 & 7 & 1 & 14 & 6 & 1.721369 & 5.797926\\
+19 & 12 & 44 & 110 & 81 & 1.130343 & 0.786323\\
+30 & 19 & 24,077 & 25,695 & 25,069 & 1.000461 & 0.002028\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $m=30$ compression reduces $1{,}900{,}470$ starts to $1{,}900{,}411$ endpoints. There are $14{,}048{,}738$ continuations. The free last bit reduces the cyclic correlation to length $2^{29}$. A separate transform of length $2^{22}$ with continuation counts from $W$ gives exactly the same first 22 levels. These finite measurements do not establish (12). At $m=30$ even a cardinality bound suffices, so the informative measurement is the ratio to the mean.
+
+\topic{Reproduction and inputs}
+{\small
+Run \texttt{make check} for integer and rational checks, \texttt{make reproduce} to regenerate the tables (over 4 GiB of memory), and \texttt{make followup} for this PDF. See the repository README for a smaller run. The weight table counts $a$ forward and $b$ backward. A second implementation checks both forward and verifies the three bounds by rational enclosures of logarithms. The arguments have not been formally verified.
+
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/d008a0b72beb76f19a7ec605555472e0b072f119/output/pdf/atg-collatz.pdf}{\emph{Arithmetic tensor geometry and Collatz}}, \S\S5--7. The tensor and the proposed inequality are from that note. Passing the test would imply its Proposition 5, a two-block counting improvement.
+
+[2] OpenAI, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}}, \S\S3--5, 8. We use the results titled \emph{Euclidean flats for modular comparison} and \emph{Modular approximation of shared labels} for the integral-lift extension.}
+\end{document}

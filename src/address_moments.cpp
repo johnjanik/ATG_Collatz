@@ -3,6 +3,7 @@
 // ./address_moments 22 > address_counts.csv
 // All cyclic convolutions are computed exactly modulo a prime greater
 // than every histogram entry. The displayed roots use long double.
+#include "ntt.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -15,43 +16,6 @@ using namespace std;
 using u64 = uint64_t;
 using i64 = int64_t;
 using wide = unsigned __int128;
-constexpr int P = 998244353;
-int power(int a, int b) {
-    i64 y = 1;
-    for (i64 x = a; b; b >>= 1, x = x * x % P)
-        if (b & 1)
-            y = y * x % P;
-    return int(y);
-}
-void transform(vector<int> &v, bool inverse) {
-    int n = v.size();
-    for (int i = 1, j = 0; i < n; ++i) {
-        int b = n >> 1;
-        for (; j & b; b >>= 1)
-            j ^= b;
-        j ^= b;
-        if (i < j)
-            swap(v[i], v[j]);
-    }
-    for (int h = 1; h < n; h <<= 1) {
-        int r = power(3, (P - 1) / (2 * h));
-        if (inverse)
-            r = power(r, P - 2);
-        for (int i = 0; i < n; i += 2 * h) {
-            i64 w = 1;
-            for (int j = i; j < i + h; ++j, w = w * r % P) {
-                int a = v[j], b = int(v[j + h] * w % P);
-                v[j] = a + b >= P ? a + b - P : a + b;
-                v[j + h] = a - b < 0 ? a - b + P : a - b;
-            }
-        }
-    }
-    if (inverse) {
-        int inv = power(n, P - 2);
-        for (int &x : v)
-            x = int(i64(x) * inv % P);
-    }
-}
 wide step(wide x) { return (x & 1) ? (3 * x + 1) / 2 : x / 2; }
 int main(int argc, char **argv) {
     int top = argc > 1 ? stoi(argv[1]) : 22;
@@ -92,16 +56,12 @@ int main(int argc, char **argv) {
                 continue;
             // Correlation at shift 3^k*u is convolution with the first
             // multiset reflected. No fresh upper bits are sampled.
-            vector<int> l(n), r(n);
+            vector<ntt::Word> l(n), r(n);
             for (int z : rows[k])
                 ++l[(-z) & mask];
             for (int z = 0; z < n; ++z)
                 r[z] = threshold[z] <= k;
-            transform(l, false);
-            transform(r, false);
-            for (int z = 0; z < n; ++z)
-                l[z] = int(i64(l[z]) * r[z] % P);
-            transform(l, true);
+            ntt::Short::convolve(l, r);
             for (int u = 0; u < n; ++u)
                 hist[u] += l[(i64(slope) * u) & mask];
         }
