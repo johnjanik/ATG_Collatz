@@ -1,0 +1,353 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Arithmetic tensor geometry and Collatz},pdfsubject={A two-block test for the deterministic valuation problem}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Research note}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Deterministic orbits and the cost of shared information}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\lbl}[1]{\textsf{\textbf{\color{sea}#1}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Htwo}{H_2}
+\newcommand{\cost}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Arithmetic tensor geometry and Collatz\par}
+{\sffamily\large\color{sea}A two-block test for the deterministic valuation problem\par}
+\smallskip
+\callout{\textbf{Assessment.} The best place to test arithmetic tensor geometry (ATG) is the first step beyond the bits specified by the starting integer. A single block already realizes enough surviving words to attain the critical entropy exponent. For the next block, the same integer fixes an otherwise free input. The question is how much this reduces the number of surviving words. No proof of Collatz is claimed.}
+
+\topic{What the reduction actually needs}
+For odd positive $x_0$ use the Syracuse orbit
+\[
+ x_{j+1}=(3x_j+1)/2^{b_j},\qquad b_j=v_2(3x_j+1),\qquad
+ B_n=\sum_{j<n}b_j,\qquad \alpha=\log_2 3.
+\]
+Throughout, \emph{nonperiodic} means never eventually periodic. The exact height identity is
+\begin{equation}
+ \log_2 (x_n/x_0)=n\alpha-B_n+R_n,\qquad
+ R_n=\sum_{j<n}\log_2\!\left(1+\frac{1}{3x_j}\right).
+ \label{eq:log}
+\end{equation}
+The original uncompressed deficit $3O_t-t$ equals $2n-B_n$ after $n$ complete odd-to-odd steps. The valuation excess in the later problem is $B_n-n\alpha$. These quantities have different slopes. At $x_0=1$ they are respectively zero and $(2-\alpha)n$. In particular, two-sided bounded discrepancy around $\alpha n$ cannot characterize convergence.
+
+\topic{Main conclusions}
+\begin{enumerate}
+\item \textbf{A fixed observable suffices.} One order-six character modulo 9 detects every positive orbit avoiding 1. A single real projection gives a uniform numerical margin (\S1).
+\item \textbf{A deterministic bound removes a dependency.} Every nonrepeating orbit has $\sum_j 1/x_j<\infty$. It follows that qualitative stabilized residue cluster extinction (SRCE) is equivalent to eventual periodicity for every start. With cycle elimination, this suffices without an additional exit hypothesis (\S\S2--3).
+\item \textbf{A test of ATG.} The target in \S6 is an explicit upper bound of $45m+o(m)$ bits for a tensor joining two blocks of length $m$. It would improve an exponential counting bound. The simplest polynomial lift fails by a full-rank minor (\S7).
+\end{enumerate}
+
+\topic{Scope of the inputs}
+The phase $\{t\alpha-E_t\}=\{t\alpha\}$ for integer even-step count $E_t$ is independent of the orbit. The 21,632 mixed cells in [2,6] describe a finite sample. Neither statement bounds an individual valuation word. The arguments here use neither a spectral gap nor an assumption that a positive integer samples Haar measure. The ATG statements are used in the form specified in the supplied exposition. The elementary results do not depend on them. Sources and verification limits are on page~\pageref{sources}.
+
+\newpage
+\section{A single character modulo 9}
+The finite shadow theorem in [5, Thm.~19] detects a bad orbit at some conductor. One can specify the conductor, the character and the direction of the bias in advance.
+
+\topic{Proposition 1 \quad A uniform test for every orbit avoiding 1}
+Choose $\chi$ on $(\Z/9\Z)^\times$ by $\chi(2)=e^{-\pi i/3}$. Its order is six, so it lies outside the trivial and parity directions. Put
+\[
+ z_j=\chi(x_{j+1})\overline{\chi(3x_j+1)}=e^{\pi i b_j/3},
+ \qquad f(b)=2-\cos(\pi b/3)-\tfrac{1}{\sqrt 3}\sin(\pi b/3).
+\]
+Both arguments of $\chi$ are units, even when $3\mid x_j$. The equality uses $2^{b_j}x_{j+1}=3x_j+1$. Thus $f(b_j)=2-\Re z_j-\Im z_j/\sqrt3$ is observable from a single edge modulo 9.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+$b\bmod 6$ & 1 & 2 & 3 & 4 & 5 & 0\\
+\midrule
+$f(b)$ & 1 & 2 & 3 & 3 & 2 & 1\\
+$63\,\Pr_{\rm geom}(b\bmod6)$ & 32&16&8&4&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $f(b)\le b$ for every $b\ge1$, and the geometric law $\Pr(b=j)=2^{-j}$ gives $\E_{\rm geom} f=105/63=5/3$.
+
+If an orbit avoids 1, all its odd points are at least 7 since $3\mapsto5\mapsto1$. From (1), or by multiplying the step ratios, we obtain
+\[
+ \frac1n\sum_{j<n}f(b_j)\ \le\ \frac{B_n}{n}
+ \ \le\ \log_2(22/7)+\frac{\log_2(x_0/x_n)}n .
+\]
+The last term has nonpositive limit superior. For the least odd counterexample it is nonpositive for \emph{every} prefix. Since $22^3<32\cdot7^3$, the mean of $f$ on any orbit avoiding 1 falls below the geometric mean asymptotically by at least
+\[
+ 5/3-\log_2(22/7)=0.0145899700\ldots .
+\]
+On an orbit reaching 1 the mean tends to $f(2)=2$. Consequently the assertion that every positive odd start has $\limsup_n n^{-1}\sum_{j<n} f(b_j)>\log_2(22/7)$ is equivalent to Collatz. No equidistribution assumption is needed for this equivalence.
+
+\topic{Sharpness and a limitation}
+For $Z=e^{\pi i b/3}$ the geometric law has $\E Z=i/\sqrt3$. The law assigning masses $2/3,1/3$ to $b=1,3$ has the same $\E Z$ and mean valuation $5/3$. It follows that no affine minorant of $b$ using just $\Re Z,\Im Z$ can give a larger geometric expectation.
+
+Arbitrarily long biased prefixes are possible. For $x_0=2^{L+1}-1$ the first $L$ valuations are all 1, and the orbit increases for those steps. A fixed-length descent test independent of the starting height would fail. The bias estimate is a detector. Its exclusion still requires arithmetic information about the orbit.
+
+\newpage
+\section{How often can a single orbit visit a given scale?}
+Use the shortcut map $T(y)=y/2$ for even $y$ and $T(y)=(3y+1)/2$ for odd $y$. Its odd subsequence is the Syracuse orbit. A Syracuse step uses $b_j$ shortcut steps. Set
+\[
+ p=1/\alpha,\qquad d=\Htwo(p)=-p\log_2 p-(1-p)\log_2(1-p)=0.9499555271\ldots .
+\]
+
+\topic{Proposition 2 \quad A uniform occupation estimate}
+Let $(y_i)$ be an infinite shortcut orbit without repetitions, or one minimal period of a cycle with time taken modulo its length. Write $N_m$ for the number of points in $[2^{m-1},2^m)$. For $m\ge1$,
+\begin{equation}
+ N_m\ \le\ U_m:=\sum_{\substack{0\le k\le m\\3^k+(3/2)^m>2^{m-1}}}\binom{m}{k}
+ \ \ll\ \frac{2^{dm}}{\sqrt m}.
+ \label{eq:shell}
+\end{equation}
+In particular, for every $s>d$ the sum $\sum_i y_i^{-s}$ is bounded by a constant depending only on $s$. The same estimates hold for the subset of odd points.
+
+\topic{Proof}
+\textbf{Count visits by shifting time.} Write $Q=2^m$ and $I=\{i:y_i<Q\}$. The set $I$ is finite by distinctness. Among its indices, those for which $y_{i+m}<Q/2$ inject by $i\mapsto i+m$ into the set of all visits below $Q/2$. On a cycle this shift is a permutation. Subtraction gives
+\[
+ N_m\le\#\{i:y_i<Q,\ y_{i+m}\ge Q/2\}.
+\]
+This comparison allows arbitrary excursions outside the interval. It does not require consecutive visits. A finite nonrepeating segment incurs at most $m$ additional indices at its end.
+
+\textbf{Count the possible starts.} A shortcut word of length $m$ with $k$ odd steps satisfies
+\[
+ T^m(y)=3^k y/2^m+E,\qquad 0\le E\le(3/2)^m-1 .
+\]
+Indeed, the additive term starts at zero and is updated by $E/2$ or $(3E+1)/2$. The first $m$ parities determine $y\bmod Q$ bijectively. Inductively, replacing $y$ by $y+2^t$ preserves the first $t$ parities and changes $T^t(y)$ by the odd number $3^{k_t}$, toggling the next parity. Thus distinct $y<Q$ have distinct words. Each start counted above needs $3^k+(3/2)^m>Q/2$, proving the first bound.
+
+\textbf{Estimate the tail.} For $m\ge5$, $(3/4)^m<1/4$, so $k>p(m-2)$. Since $p>1/2$, successive binomial coefficients beyond that threshold eventually decrease at a ratio bounded away from 1. Stirling's formula gives the second bound in (2). Summing $2^{s(1-m)}U_m$ proves the claim. \hfill$\square$
+
+\callout{The gain comes from an injective time shift on one orbit. No transition probability or independence assumption enters the proof.}
+
+\newpage
+\section{A shorter reduction and a restriction on cycles}
+\topic{Corollary 3 \quad Qualitative SRCE is equivalent to eventual periodicity}
+A nonperiodic positive Syracuse orbit has distinct terms and tends to infinity. Its shortcut orbit has no repetitions either, since a repetition would force periodicity from then on. By (2),
+\[
+ 0\le R_\infty\le \frac{1}{3\ln 2}\sum_{j\ge0}x_j^{-1}<\infty.
+\]
+Hence (1) gives the stronger conclusion
+\begin{equation}
+ B_n-n\alpha=\log_2(x_0/x_n)+R_n\longrightarrow-\infty .
+\end{equation}
+This excludes bounded discrepancy for \emph{all} nonperiodic integer orbits, independently of word complexity. Sublinear but unbounded growth of $n\alpha-B_n$ and growth proportional to $n$ are both still possible under this estimate.
+
+On a positive cycle of $P$ Syracuse steps, the valuation sum $B$ over one period satisfies
+\begin{equation}
+ B-P\alpha=\sum_{j<P}\log_2(1+1/(3x_j))>0.
+ \label{eq:cycle}
+\end{equation}
+Consequently $B_n-n\alpha\to+\infty$ on any eventually periodic orbit, including one entering a hypothetical nontrivial cycle.
+
+The qualitative SRCE statement of [4, paper 5, Problem 1] forbids a word whose canonical residues stabilize to a positive integer and for which $\sup_n(B_n-n\alpha)<\infty$. By the exact coding, stabilization is integer realization. Equation (3) supplies such a word for every nonperiodic orbit, and (4) rules it out for every eventually periodic orbit. This proves the equivalence. A version restricted to infinite high tails has the same implication, since a nonperiodic orbit eventually stays above any fixed floor.
+
+\callout{\textbf{Consequence.} Qualitative SRCE plus exclusion of nontrivial positive cycles is equivalent to Collatz. This bypasses the Exit Inequality for that implication. It proves neither SRCE nor a logarithmic bound on survival time.}
+
+\topic{An effective check on the cycle equation}
+Let $Y$ be the minimum of a cycle, taken over one minimal period. It is odd, since any even point has a smaller successor. Summing (2) gives
+\[
+ 0<B-P\alpha\ll Y^{d-1}/\sqrt{\log Y}\quad(Y\ge2).
+\]
+More explicitly, for $Y\ge2^K$, the right side of (4) is bounded above by $\sum_{m>K} U_m/2^m$, using $\ln2>2/3$. Exact rational estimates give less than $0.94$ for $K=55$ and less than $0.497$ for $K=71$ (see \S8). Thus $B=\ceil{P\alpha}$ in the first range and is the nearest integer in the second. These implications do not assume that a prior computation has excluded any cycle. They show why rounding needs a separate argument when $P$ itself is unbounded.
+
+\newpage
+\section{What arithmetic comparison can see}
+\topic{A joint real and 2-adic condition}
+For a word of positive valuations, put $B_0=0$ and
+\[
+ A_n=\sum_{j<n}3^{n-1-j}2^{B_j},\qquad
+ S_n=\frac{A_n}{3^n}=\sum_{j<n}\frac{2^{B_j}}{3^{j+1}},\qquad
+ 2^{B_n}x_n=3^n x_0+A_n .
+\]
+If a positive integer realizes an infinite nonperiodic word, then
+\[
+ x_0+S_n=\frac{2^{B_n}}{3^n}x_n=x_0\,2^{R_n}
+\]
+converges over $\mathbb R$ and tends to zero in $\Q_2$. In fact, for every $s>d$,
+$\sum_j(2^{B_j}/3^j)^s<\infty$ by (2) and bounded $R_n$.
+
+\callout{\textbf{Exact remaining divergence question.} Can a word with $b_j\ge1$ make $\sum_{j\ge0}2^{B_j}/3^{j+1}$ converge over $\mathbb R$ and have its 2-adic sum equal to the negative of a positive integer?}
+The canonical initial residue is $3^{-n}(2^{B_n}-A_n)\bmod 2^{B_n+1}$. Conversely, if the 2-adic sum equals $-x_0$, the first omitted term gives $v_2(x_0+S_n)=B_n$ exactly, because every later term has strictly larger valuation. Thus $(3^nx_0+A_n)/2^{B_n}$ is an odd positive integer for every $n$, and the recurrence realizes the word. A cycle is impossible because (4) makes $2^{B_n}/3^n$ grow on a subsequence. This proves the stated equivalence. The real sum is positive and is not assumed equal to its 2-adic value.
+
+\topic{Why a single transfer matrix cannot certify a contradiction}
+The natural integral matrix and its Smith factors are
+\[
+ F_n=\begin{pmatrix}3^n&A_n\\0&2^{B_n}\end{pmatrix},\qquad
+ (d_1,d_2)=(1,3^n2^{B_n}).
+\]
+The diagonal entries are coprime, so the invariant factors forget the entire word once $n,B_n$ are fixed. Applying the matrix specialization of [1, \S46] with natural logarithms yields
+\[
+ \log\frac{2}{1+2^{-\lambda B_n}}
+ +\log\frac{2}{1+3^{-\lambda n}}
+ \le\lambda\log\|F_n\|_F.
+\]
+By arithmetic--geometric mean, the left side is at most $\lambda\log|\det F_n|/2$, already bounded by the right side. The limit after division by $\lambda$ at $0^+$ yields exactly this determinant bound. Taking independent tensor powers only repeats the same accounting.
+
+The modulus of the canonical residue grows with $B_n$. In a naive normalization by $2^{B_n}$, denominators can consume that entire precision. The two-error theorem in [1, \S\S24--28] needs a shared-label target, controlled denominators and small \emph{relative} real error on that target. Equation (3) alone supplies none of those tensor hypotheses.
+
+\newpage
+\section{The first block is sharp}
+For a shortcut parity word $w$ of length $m$, let $k_t$ count its ones in the first $t$ positions and $k=k_m$. Write
+\[
+ Q=2^m,\qquad \W_m=\{w:\alpha k_t\ge t\quad(1\le t\le m)\}.
+\]
+Every such word keeps the orbit at least as large as its starting value throughout the block. Put $a_w\in[0,Q)$ for its unique initial residue, $D=3^k$ and $t_w=T^m(a_w)$. The exact lifting identity is
+\begin{equation}
+ T^m(a_w+Qu)=t_w+D u,\qquad
+ Qt_w=D a_w+C_w,\qquad
+ C_w=\sum_{i=1}^k3^{k-i}2^{j_i},
+ \label{eq:lift}
+\end{equation}
+where $0\le j_1<\cdots<j_k<m$ are the positions of the ones. Formula (5) follows by composing the affine branches. We extend $T$ to zero for the residue calculation.
+
+\topic{Proposition 4 \quad Exponent and three readable labels}
+One has $|\W_m|=2^{dm+O(\log m)}$. Even restricting to $k=\ceil{pm}$, at least $2^{dm-O(\log m)}$ words have simultaneously distinct values of $a_w$, $w$ and $t_w\bmod D$.
+
+\textbf{Proof.} The upper bound follows from $k\ge pm$ and the binomial tail. At $k=\ceil{pm}$ the sum of the increments $\alpha w_i-1$ is positive. Rotating a word to start at a minimum of its partial sums makes all prefix sums nonnegative. Each image has at most $m$ originals, so at least $\binom{m}{k}/m$ words survive. By Stirling's formula this has the claimed exponent.
+
+For any surviving word, $j_i\le\alpha(i-1)$ by the prefix condition immediately before the $i$th one. Thus $0\le C_w/D\le k/3$. At fixed $k$ the $C_w$ are distinct, since $C_w\equiv-Da_w\bmod Q$. Fixing $t_w\bmod D$ fixes $C_w\bmod D$, leaving at most $1+\floor{k/3}$ choices. Select one word per label. \hfill$\square$
+
+\topic{What this means for ATG}
+At the three vertices of a unit equilateral triangle form the tensor
+\[
+ L_{m,k}=\sum_{\substack{w\in\W_m\\ k_m=k}}
+          e_{a_w}\otimes e_w\otimes e_{t_w\bmod D}.
+\]
+Write $\cost$ for the supremum of the compatible geometric log-functionals in [1] for this placement. It decreases under local restrictions and assigns cost $\log_2 r$ to a two-site identity of size $r$. The selection in Proposition 4 is a local restriction to a diagonal tensor of size $2^{dm-O(\log m)}$. The half-perimeter is $3/2$. The lower bound for shared labels and the matching upper bound by summing simple tensors give
+$\cost(L_{m,\ceil{pm}})=\tfrac32 dm+O(\log m)$, in bits, with the normalization of [1]. Every selected word is realized at the positive start $Q+a_w$.
+
+The exponent is therefore sharp for this single block. Any improvement must exploit additional information. The next block supplies it through $u=1$ in (5).
+
+\newpage
+\section{An ATG test for two successive blocks}
+Fix $m,k$. Let $A_k$ be the set of initial residues from $\W_m$ with weight $k$. Let $V_k\subset[0,Q)$ consist of the residues whose next word satisfies $\alpha(k+k_j)\ge m+j$ for $1\le j\le m$, where $k_j$ counts odd steps from that residue. For $a\in A_k$ write $t_a=T^m(a)$. Define matrices with rows $a\in A_k$ and columns $v\in V_k$ by
+\[
+ M_u(a,v)=\one\{v\equiv t_a+3^k u\pmod Q\},\qquad 0\le u<Q .
+\]
+Let $h_{u,k}$ be the number of nonzero entries, $h_u=\sum_k h_{u,k}$. Thus $h_1$ counts the starts in $[Q,2Q)$ whose full $2m$-letter word is in $\W_{2m}$. More generally $h_u$ counts words for which the upper half of the initial $2m$ bits represents $u$. In particular $\sum_u h_u=|\W_{2m}|$.
+
+At the first two vertices of a unit equilateral triangle place the rows and columns of a tensor power. At the third vertex place the common upper bits. With the tensor factors grouped accordingly, set
+\[
+ \cT_{m,k}=\sum_{0\le u<Q} M_u^{\otimes48}\otimes e_u .
+\]
+The 48 copies allow independent choices \emph{conditioned on the same $u$}. This is a construction on the set of possible starts. It requires no independence along a trajectory.
+
+\callout{\textbf{Open test.} Prove $\cost(\cT_{m,k})\le45m+o(m)$ uniformly for $p\le k/m\le0.636$. A sufficient construction would be a sum of $2^{o(m)}$ local restrictions of wire products each costing at most $45m+o(m)$, with the arithmetic qualifications in \S7.}
+
+\topic{Proposition 5 \quad What passing the test would buy}
+The test would imply $\max_u h_u\le 2^{0.946m+o(m)}$, a strict improvement on $d=0.9499555\ldots$.
+
+\textbf{Proof.} Each row of $M_u$ has at most one 1, so its rank $r_u$ is the number of occupied columns. Project to $u$ at the third vertex and select one row per occupied column. This recovers a two-site identity of dimension $r_u^{48}$ and cost $48\log_2 r_u$ for $r_u>0$.
+
+For each column, $t_a$ is fixed modulo $Q$. By (5), $0\le t_a<D(1+k/(3Q))\le2D$. A given $t_a$ allows at most $1+\floor{k/3}$ choices of $a$ by Proposition 4's proof. Thus $h_{u,k}\le(1+k/3)(1+2D/Q)r_u$. Under the test, for $s=k/m\le0.636$ the exponent per $m$ is bounded by
+\[
+ 45/48+\alpha s-1+o(1)\le0.945537+o(1).
+\]
+For $s>0.636$, use $\binom{m}{k}\le2^{m\Htwo(s)}$ and $\Htwo(0.636)<0.945954$. Summing over at most $m+1$ values of $k$ proves the assertion. \hfill$\square$
+
+\newpage
+\section{Two routes to the estimate and one failed lift}
+\topic{A measurable sufficient condition}
+For $r_u>0$ the tensor summand in \S6 has cost $48\log_2 r_u$. The direct-sum inequality of [1, \S14] has scale $3/2$ on this triangle. It gives
+\[
+ \cost(\cT_{m,k})\le\tfrac32\log_2\sum_u r_u^{32}
+ \le\tfrac32\log_2\sum_u h_u^{32}.
+\]
+Thus it suffices to prove $\sum_u h_u^{32}\le 2^{30m+o(m)}$. This stronger moment bound would directly give $\max h_u\le2^{(15/16)m+o(m)}$. It is a benchmark for the proposed ATG inequality, not a consequence of ATG. The powers 48 and 32 are chosen so that $48/(3/2)=32$. They leave room above the minimum possible moment exponent $1+32(2d-1)=29.79715\ldots$ from convexity and the exact mean.
+
+\topic{An arithmetic alternative}
+One could instead bound the cost of an integral tensor $Z\equiv\cT_{m,k}\bmod 2$. The same row and column selection produces an identity modulo 2, hence full ordinary rank by a determinant. This suffices for the conclusion of Proposition 5 even without comparing the costs of $Z$ and $\cT_{m,k}$ directly.
+
+For a genuine two-error argument the selected identity must be approximated as $I=Z'+G+L$ with dyadic denominator $2^b$, $G\in2^q\Z$ entrywise, $b/q=o(1)$ and $\|L\|_F=o(\|I\|_F)$. These conditions must hold \emph{on the selected coordinates}. A small global relative error can erase the entire $u=1$ slice. In this format the finite comparison of [1, \S27] loses $o(m)$ bits since the log format size is $O(m)$.
+
+\topic{Proposition 6 \quad The direct binomial lift is too expensive}
+Take $k=\ceil{pm}$. Replace each $M_u$ in \S6 by the integral matrix
+\[
+ Z_u(a,v)=\binom{t_a+D u-v+Q-1}{Q-1}.
+\]
+The top is nonnegative. The parity rule for binomial coefficients gives $Z_u\equiv M_u\bmod2$ because the bottom has $m$ low ones. Yet the tensor formed with these $Z_u$ has cost at least $48dm-O(\log m)>45m$ for large $m$.
+
+\textbf{Proof.} At $u=1$ select distinct $x_i=t_{a_i}+D$ and distinct $v_j$ in increasing order, using the smaller of the two available counts. Both counts are at least $2^{dm-O(\log m)}$ by Proposition 4 and $\W_m\subseteq V_k$ under residue coding. Each entry counts north-east paths from $(v_j,0)$ to $(x_i,Q-1)$. In the determinant, intersecting path families cancel by swapping tails at their first intersection. Disjoint paths preserve order. Such a family exists since $\min x_i\ge Q>\max v_j$ and the size is at most $Q$. Route the rightmost path horizontally at height zero, the next at height one, and so on, using vertical steps elsewhere. The determinant is positive. Taking the 48th power proves the claim. \hfill$\square$
+
+\newpage
+\section{Finite tests and reproducibility}
+\topic{What was counted}
+For $8\le m\le34$, the program enumerates the starts $x\in[2^m,2^{m+1})$ with $T^j(x)\ge x$ for all $j$ through $m$ and through $2m$. The mean column gives the exact mean across upper-bit choices, $|\W_{2m}|/2^m$, rounded for display. Dynamic programming counts words by length and weight, dropping subcritical prefixes.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$m$ & Through $m$ & Through $2m$ & Mean & Observed / mean\\
+\midrule
+16 & 2,114 & 626 & 630.91 & 0.992214\\
+22 & 93,222 & 20,027 & 19,884.44 & 1.007169\\
+26 & 1,037,374 & 198,950 & 198,888.80 & 1.000308\\
+30 & 12,771,274 & 2,063,836 & 2,063,936.50 & 0.999951\\
+34 & 151,917,636 & 21,205,363 & 21,202,093.81 & 1.000154\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\includegraphics[width=\linewidth]{build/addresses.pdf}
+{\small\color{slate}For $8\le m\le22$ an exact cyclic convolution counts every $h_u$. At $m=22$, the range is 19,364 to 20,399 over $2^{22}$ choices. The normalized 32nd moment root is $1.000455$. Finite agreement gives no asymptotic bound.}
+
+\topic{Two independent checks}
+For these finite windows, survival coincides with the prefix condition defining $\W$. Indeed on any surviving prefix the multiplicative correction per odd step is at most $1+1/(3Q)$. For $j\le2m$ and $h=\max\{k:3^k<2^j\}$ the code verifies $(3Q+1)^h<2^j Q^h$ by integers. Thus no subcritical prefix can survive. This finite check is only needed to interpret the numerical table. The divergence argument on page 10 uses the symbolic prefix condition directly.
+
+For (4) the code sums $U_m/2^m$ exactly through $399$. With $a=16/15$, for $m\ge5$ use $k>5(m-2)/8$ in (2) to obtain
+\[
+ U_m/2^m\le a^{10}\big((1+a^8)/(2a^5)\big)^m<2(97/100)^m.
+\]
+The geometric remainder from $400$ gives the rigorous bounds on page 4. The repository commands \texttt{make check} and \texttt{make reproduce} verify the tables and arithmetic.
+
+\newpage
+\setlength{\parskip}{4pt}
+\section{What would settle the divergence question?}
+\topic{An exact criterion using the shortcut parity word}
+If a positive orbit never repeats, write $s_t=\alpha k_t-t$, with $k_t$ the number of odd shortcut steps before $t$. Start at an odd state. At the times $t=B_n$ of odd states, $s_t=n\alpha-B_n\to+\infty$ by (3). Between two such times it increases at the odd step and then decreases. Thus $s_t\to+\infty$ over all times. On any tail, choose an index $i$ attaining the future minimum of $s_t$. Then $s_{i+j}-s_i\ge0$ for every $j$, so the word beginning at $y_i$ belongs to $\W_j$ at every length $j$. Such $y_i$ are arbitrarily large. Conversely an infinite word with this property cannot be eventually periodic on a positive integer orbit, by (4).
+
+\topic{A sufficient quantitative target}
+Let $H_{m,L}$ count the $x\in[2^m,2^{m+1})$ with first $Lm$ shortcut parities in $\W_{Lm}$. The following is a \textbf{strong sufficient hypothesis}, not a consequence of the two-block estimate. At the prescribed upper bits representing 1, for some fixed integer $L>1/(1-d)$, seek
+\begin{equation}
+ H_{m,L}\ \le\ 2^{o(m)}\,\frac{|\W_{Lm}|}{2^{(L-1)m}} .
+\end{equation}
+The right side has exponent $1-L(1-d)$ per $m$, negative for $L=21$ for example. Integrality would therefore force $H_{m,L}=0$ for all sufficiently large $m$. The future-minimum criterion would rule out every nonperiodic orbit, without a linear-forms estimate. Cycle elimination remains separate. A bound of the form (6) would be much stronger than the qualitative criterion.
+
+The restriction to the fixed upper bits in (6) is essential. A uniform version of (6) over all upper bits is false because the all-ones word always survives. Even a successful two-block estimate cannot simply be iterated on overlapping windows. The next problem is to bound the cost of representing a continuation while retaining the specified high bits through all joins.
+
+\callout{\textbf{Recommendation.} First try to prove the two-block test in the narrow weight range $p\le k/m\le0.636$. Use the actual sets $A_k,V_k$ and the carry in (5). A construction that works for arbitrary sets of the same sizes cannot suffice, since one can choose the second set to contain the translated image of the first. The binomial lift in \S7 is a concrete test for any proposed improvement.}
+
+\topic{Sources and verification scope}\label{sources}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.8em,itemsep=3pt]
+\item \emph{Arithmetic Tensor Geometry}, supplied TeX exposition, \S\S14, 24--28, 43--48. The geometric normalization, sum rule and comparison principles here are taken as stated there. No application to other conjectures is used.
+\item J.~A. Janik, \emph{Combinatorial Saturation and Machine-Checked Reduction of the Collatz Conjecture}, February 21, 2026, \S\S3, 6, 8.
+\item J.~A. Janik, \emph{Diophantine Confinement in Syracuse Dynamics}, February 21, 2026, \S\S2, 4, 8. See [4], paper 3, Remark 4.2, for the correction to the drift argument.
+\item J. Janik, \emph{A Reduction Program for the Collatz Conjecture}, June 8, 2026, master dependency document and papers 4--6. The qualitative SRCE definition used here is on PDF page 102.
+\item J.~A. Janik, \emph{Finite Spectral Shadows for the Collatz Valuation Cocycle}, June 12, 2026, \S11, especially Lemmas 26--27 and Theorems 19 and 22.
+\item J.~A. Janik, \emph{Syracuse Dynamics on the Trefoil Knot}, v3, \S\S3, 6, 8, 11.2. The revision separates the sampled display and orbit-independent phase from the integer-orbit question.
+
+\end{enumerate}
+\medskip
+These arguments have finite computational checks. No Lean proof was replayed. The asymptotic hypotheses remain open. No priority claim is made.}
+\end{document}
