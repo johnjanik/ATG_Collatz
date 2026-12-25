@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Surviving lifts (PDF)](output/pdf/surviving-lifts.pdf) · [LaTeX source](note/surviving-lifts.tex) · [Finite results](data/)
+[Quotient forecasts (PDF)](output/pdf/quotient-forecasts.pdf) · [LaTeX source](note/quotient-forecasts.tex) · [Finite results](data/)
+
+[Surviving lifts (PDF)](output/pdf/surviving-lifts.pdf) · [LaTeX source](note/surviving-lifts.tex)
 
 [Quotient populations (PDF)](output/pdf/quotient-populations.pdf) · [LaTeX source](note/quotient-populations.tex)
 
@@ -28,7 +30,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.63786m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.63535m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -45,6 +47,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### The counting problem in equation (36) on page 21
+
+[Quotient forecasts](output/pdf/quotient-forecasts.pdf) studies the count from [Surviving lifts](output/pdf/surviving-lifts.pdf). **The count remains open.** Equation (36) on page 23 of the new note gives a further restriction with the same asymptotic target.
+
+* **Which agreement matters.** Before reading a bit, use the live lifts to predict a quotient sign. Theorem 1 compares that prediction with the actual bias of the next bit. Lemma 2 charges repeated positive imbalances to the same history. At minimum weight, Section 8 controls the part of the ninth moment where the squared positive projection of the final word excess satisfies $\mathcal V_\parallel\le0.0000568m$, even if the full Hamming distance test is inconclusive.
+* **All nine lifts at every restart.** Theorem 3 restricts the remaining count to tuples for which each individual lift has a high score at every starting level. This includes the start of the final run above threshold whenever it starts by level $m$. In (25) the same signed excess must cover both the positive imbalance sum and the squared size of the forecast. On the high bits the comparison also charges disagreement between two conditional sign predictions. When they agree on a concentrated high part, the last quotient can still supply a linear contribution.
+* **Actual endpoint arithmetic.** Proposition 4 intersects the forced binary prefix with a ternary suffix congruence at the same lift. For $m=41$, weight 26 and the deliberately reduced depth 31, the three tests on page 13 reduce 35 live candidates to 13, keeping all nine actual hits. A suffix giving the largest possible excess at one cut may be incompatible with the best suffix at another cut.
+* **Limit of the sign and window arguments.** Theorem 5 changes both the carries between blocks of the constant and the lift labels. Under those changes the same sign identities and bounds on prescribed windows hold, yet the normalized ninth moment has a lower exponential rate above $0.1577$. This comparison makes no claim of a Collatz counterexample.
+* **Certified upper bounds.** Theorem 6 gives $\log_2(1+M/N)\le5.85289J+o(m)$ uniformly and $5.70274J+o(m)$ at minimum weight, where $\log_2 T_9(h)\le1.23535m+o(m)$. Theorem 8 gives the separate bounds $\log_2\sum_z r_z^{18}\le17.400437m+o(m)$, $\log_2\Lambda\le30.423562m+o(m)$ and $\mathcal P\le45.63535m+o(m)$.
 
 ### The signed pair estimate in equation (40) on page 25
 
@@ -217,11 +229,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fourteen PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifteen PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules and the depth-124 certificate. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima and the comparison model. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -236,6 +248,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make reproduce-balanced` | Regenerate the array, rank, path, suffix and comparison tables. Compare all five byte for byte, verify short arrays by exhaustive shifts and check the certificates. The rank calculations use two workers. |
+| `make forecasts` | Plot the nine lifts and build the quotient forecasts PDF. |
 | `make reproduce-histories` | Recompute the new cyclic arrays, the depth-124 upper lists and the six path tests. Compare the three archived tables byte for byte and cross-check the short arrays by direct enumeration. |
 | `make histories` | Plot the minimum-weight thresholds and compile the surviving lifts PDF. |
 | `make reproduce-quotients` | Recompute the exact and pooled histograms and the depth-122 kernel, compare both tables byte for byte and check the certificates. |
@@ -244,7 +258,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 38 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 43 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -252,7 +266,14 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirteen vector figures and compile all fourteen PDFs. |
+| `make note` | Render the fourteen vector figures and compile all fifteen PDFs. |
+
+### Quotient forecasts and the suffix tests
+
+* The [forward calculation](src/balanced_paths.py) produces [42 lift rows](data/balanced_paths.csv) across 15 cases, with scores before and after normalizing the high bits. The [suffix calculation](src/forecast_tail.py) produces [45 tests](data/forecast_tail.csv) of a binary prefix against a ternary residue. The [verifier](src/check_balanced.py) also checks all ten restarts on the complete tree at $(9,6,4)$ and compares the suffix maxima with direct enumeration. Counts and residues use integers. Logged scores are floating-point diagnostics in natural units.
+* The [comparison program](src/balanced_model.py) uses only integers and rational enclosures for the [finite lower bounds](data/balanced_model.csv) in the modified model.
+* The [array driver](src/balanced_arrays.py) adds [29 upper sums](data/balanced_arrays.csv) using the [cyclic array program](src/history_arrays.cpp). At even orders it fixes the first shift at zero and sorts the rest. The [30 fixed schedules](data/balanced_orders.csv) use the same scales as the earlier schedules. Only the [optional search](src/balanced_orders.py) needs SciPy.
+* The [rank calculation](src/balanced_kernel.py) propagates 128 residue classes at orders 17 and 18, and 64 at order 19. Each of the [315 numerators](data/balanced_kernel.csv) uses denominator $2^r 2^{42l}$ for depth $r$ and order $l$. The rate and price checks use rational bounds.
 
 ### Surviving lifts and repeated imbalances
 

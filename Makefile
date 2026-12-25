@@ -16,8 +16,9 @@ LIFT_RANKS := output/pdf/lift-ranks.pdf
 JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
+FORECASTS := output/pdf/quotient-forecasts.pdf
 
-.PHONY: histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -35,6 +36,7 @@ check:
 	$(PYTHON) src/check_height.py
 	$(PYTHON) src/check_quotients.py
 	$(PYTHON) src/check_history.py
+	$(PYTHON) src/check_balanced.py
 
 $(BUILD):
 	mkdir -p $@
@@ -107,6 +109,19 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-balanced: $(BUILD)/history_arrays $(BUILD)/height_kernels
+	$(PYTHON) src/balanced_arrays.py > $(BUILD)/balanced_arrays.csv
+	cmp data/balanced_arrays.csv $(BUILD)/balanced_arrays.csv
+	$(PYTHON) src/balanced_kernel.py > $(BUILD)/balanced_kernel.csv
+	cmp data/balanced_kernel.csv $(BUILD)/balanced_kernel.csv
+	$(PYTHON) src/balanced_model.py > $(BUILD)/balanced_model.csv
+	cmp data/balanced_model.csv $(BUILD)/balanced_model.csv
+	$(PYTHON) src/balanced_paths.py > $(BUILD)/balanced_paths.csv
+	cmp data/balanced_paths.csv $(BUILD)/balanced_paths.csv
+	$(PYTHON) src/forecast_tail.py > $(BUILD)/forecast_tail.csv
+	cmp data/forecast_tail.csv $(BUILD)/forecast_tail.csv
+	$(PYTHON) src/check_balanced.py --binaries
 
 reproduce-histories: $(BUILD)/history_arrays $(BUILD)/height_kernels
 	$(PYTHON) src/history_arrays.py > $(BUILD)/history_arrays.csv
@@ -189,6 +204,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-height
 	$(MAKE) reproduce-quotients
 	$(MAKE) reproduce-histories
+	$(MAKE) reproduce-balanced
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -197,7 +213,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts
+
+forecasts: $(FORECASTS)
+
+$(BUILD)/forecast-plot.pdf: src/plot_forecasts.py data/balanced_paths.csv | $(BUILD)
+	$(PYTHON) src/plot_forecasts.py
+
+$(FORECASTS): note/quotient-forecasts.tex $(BUILD)/forecast-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/quotient-forecasts.pdf $@
 
 histories: $(HISTORIES)
 

@@ -12,7 +12,7 @@ from check_increments import read
 from history_arrays import UNIT
 
 
-def schedules():
+def schedules(extra=()):
     p = 1 / log2(3)
     d = -p * log2(p) - (1 - p) * log2(1 - p)
     rho = p * log2(0.636 / 0.364)
@@ -20,6 +20,7 @@ def schedules():
     choices += [
         (l, u, r, log2(a / UNIT) / r) for l, u, r, num, a in read("history_arrays")
     ]
+    choices.extend(extra)
     choices.append((2, 6293071, 64, 0.004899))
     params = []
     for l, u, r, rate in choices:

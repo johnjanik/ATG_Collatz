@@ -1,5 +1,6 @@
 // Exact upper sums on cyclic arrays, normalized by the equal-shift moment.
 // With odd row count every translation orbit has one zero-sum representative.
+// With even row count instead fix slot zero at zero and sort the rest.
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -43,20 +44,21 @@ struct Array {
   int b, n, r;
   std::vector<Test> tests;
   std::array<int, 10> rows{};
-  std::array<unsigned char, 2048> wt{};
+  std::array<unsigned char, 4096> wt{};
   std::array<int, 10> factorial{};
   U mass = 0;
 
   void evaluate() {
-    int multiplicity = factorial[r];
-    for (int i = 0, j; i < r; i = j) {
+    const int start = (r & 1) ? 0 : 1;
+    int multiplicity = factorial[r - start];
+    for (int i = start, j; i < r; i = j) {
       j = i + 1;
       while (j < r && rows[j] == rows[i])
         ++j;
       multiplicity /= factorial[j - i];
     }
     mass += multiplicity;
-    std::array<unsigned char, 1024> sums{};
+    std::array<unsigned char, 2048> sums{};
     for (int i = 0; i < r; ++i)
       for (int x = 0; x < n; ++x)
         sums[x] += wt[x + rows[i]];
@@ -70,7 +72,11 @@ struct Array {
     }
   }
   void search(int i, int first, int sum) {
-    if (i == r - 1) {
+    if (i == r) {
+      evaluate();
+      return;
+    }
+    if ((r & 1) && i == r - 1) {
       rows[i] = (-sum) & (n - 1);
       if (rows[i] >= first)
         evaluate();
@@ -93,7 +99,7 @@ struct Array {
       }
       wt[n + x] = wt[x];
     }
-    search(0, 0, 0);
+    search((r & 1) ? 0 : 1, 0, 0);
     assert(mass == (U(1) << (b * (r - 1))));
     for (const auto &test : tests)
       std::cout << decimal(test.total) << '\n';
@@ -103,9 +109,8 @@ struct Array {
 int main() {
   Array a;
   int t;
-  if (!(std::cin >> a.r >> a.b >> t) || a.r < 3 || a.r > 9 || !(a.r & 1) ||
-      a.b < 1 || a.b > 10 || a.b * a.r >= 64 || a.b * (a.r - 1) > 52 || t < 1 ||
-      t > 500)
+  if (!(std::cin >> a.r >> a.b >> t) || a.r < 3 || a.r > 9 || a.b < 1 ||
+      a.b > 11 || a.b * a.r >= 64 || a.b * (a.r - 1) > 52 || t < 1 || t > 500)
     return 1;
   a.n = 1 << a.b;
   a.tests.resize(t);

@@ -132,9 +132,9 @@ def pressure_bounds():
     return pressure
 
 
-def check_orders(critical, pressure):
+def schedule_bounds(critical, pressure, name):
     schedules = defaultdict(list)
-    for flag, n, g, i, w, l, u, r in read("history_orders"):
+    for flag, n, g, i, w, l, u, r in read(name):
         assert flag in (0, 1)
         if flag != critical:
             continue
@@ -182,6 +182,11 @@ def check_orders(critical, pressure):
                 for h, y in vertices
             )
         )
+    return results
+
+
+def check_orders(critical, pressure):
+    results = schedule_bounds(critical, pressure, "history_orders")
     print("Savings for 5 to 19 early blocks:", [round(float(x), 7) for x in results])
     lower = [
         [
