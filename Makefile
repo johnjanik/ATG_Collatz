@@ -15,8 +15,9 @@ CARRIES := output/pdf/carry-signs.pdf
 LIFT_RANKS := output/pdf/lift-ranks.pdf
 JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
+HISTORIES := output/pdf/surviving-lifts.pdf
 
-.PHONY: quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -33,6 +34,7 @@ check:
 	$(PYTHON) src/check_lift_ranks.py
 	$(PYTHON) src/check_height.py
 	$(PYTHON) src/check_quotients.py
+	$(PYTHON) src/check_history.py
 
 $(BUILD):
 	mkdir -p $@
@@ -106,6 +108,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
 
+reproduce-histories: $(BUILD)/history_arrays $(BUILD)/height_kernels
+	$(PYTHON) src/history_arrays.py > $(BUILD)/history_arrays.csv
+	cmp data/history_arrays.csv $(BUILD)/history_arrays.csv
+	$(PYTHON) src/history_kernel.py > $(BUILD)/history_kernel.csv
+	cmp data/history_kernel.csv $(BUILD)/history_kernel.csv
+	$(PYTHON) src/survivor_paths.py > $(BUILD)/survivor_paths.csv
+	cmp data/survivor_paths.csv $(BUILD)/survivor_paths.csv
+	$(PYTHON) src/check_history.py --binaries
+
 reproduce-quotients: $(BUILD)/height_kernels
 	$(PYTHON) src/quotient_populations.py > $(BUILD)/quotient_populations.csv
 	cmp data/quotient_populations.csv $(BUILD)/quotient_populations.csv
@@ -177,6 +188,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-lift-ranks
 	$(MAKE) reproduce-height
 	$(MAKE) reproduce-quotients
+	$(MAKE) reproduce-histories
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -185,7 +197,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories
+
+histories: $(HISTORIES)
+
+$(BUILD)/survivors-plot.pdf: src/plot_survivors.py | $(BUILD)
+	$(PYTHON) src/plot_survivors.py
+
+$(HISTORIES): note/surviving-lifts.tex $(BUILD)/survivors-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/surviving-lifts.pdf $@
 
 quotients: $(QUOTIENTS)
 

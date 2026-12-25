@@ -1,0 +1,699 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Surviving lifts},pdfsubject={Signed imbalances along one quotient history}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Surviving lifts}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Signed pair sums and the ninth moment}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathcal R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\Gamma}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\var}{\mathcal V}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\far}{S_{\rm far}}
+\newcommand{\sg}{\operatorname{sgnLaw}}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\mut}{\mathcal I}
+\newcommand{\pos}{\mathcal B}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Surviving lifts\par}
+{\sffamily\large\color{sea}Signed pair sums along a single quotient history\par}
+\smallskip
+
+\callout{Equation (40) on page 25 of [1] remains open. We prove a restriction on repeated positive imbalances. At minimum weight, a failure requires nine distinct surviving words whose average pair distance is strictly below the independent fixed-weight mean. At larger weights we isolate a second possible source of growth in the last quotient.}
+
+\section{What changes when the lifts must survive}
+A large signed sum at a prefix can involve many lifts that disappear later. We first choose a completed integer value, then sample uniformly from its actual hits. This gives a second distribution on earlier quotient signs. Its difference from the distribution of all candidates is measurable in bits.
+
+\topic{Results on the signed sum}
+\begin{itemize}
+\item Theorem 1 gives an exact entropy identity. A positive term in the entropy identity before the last quotient requires alignment of two conditional sign averages. Reversing either sign, or staying at the bias predicted by the word weight, cannot pay.
+\item Theorem 3 bounds the ninth moment with an exponential weight for repeated imbalances. The cost is explicit in the pair distances of the final survivors. The same argument works at a first crossing of a chosen threshold.
+\item Theorem 5 reduces the unresolved estimate to two restricted counts, stated on page~\pageref{sec:two}. At minimum weight only the distance restriction is needed. The reduction keeps each of the nine lifts fixed throughout.
+\end{itemize}
+
+\topic{Unconditional asymptotic upper bounds}
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity, up to $o(m)$ & Previous & Here\\
+\midrule
+$\log(1+M/N)$ in units of $J$ & $5.9176$ & $5.8606$\\
+Same quantity at minimum weight & $5.7738$ & $5.7111$\\
+$\log\sum_s r_s^{17}$ in units of $m$ & $16.47758$ & $16.472277$\\
+ATG price $\PP$ in units of $m$ & $45.64430$ & $45.63786$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two improvements use longer arrays. The price uses a separate estimate for the shift ranks. The price target is $45m+o(m)$.
+
+\newpage
+\section{What the ninth moment counts}
+All logarithms are binary except $\ln$. For the shortcut map $T$, divide an even input by two and send an odd input $x_0$ to $(3x_0+1)/2$. Write $w_j$ for the input parity at step $j$ and $W(s)=\sum_{j<s}w_j$. With binary entropy $H_2$, put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad
+ p\le\sigma=k/m\le0.636,\qquad h=\floor{mH_2(\sigma)}.
+\]
+Take any nonempty set $\W$ of words with $W(m)=k$ and $W(s)\ge ps$ throughout. Minimum weight means $k=\ceil{pm}$. Set
+\[
+ Q=2^m,\quad D=3^k=2^\kappa,\quad x=\kappa-m,\quad H=2^h,\quad A=QH .
+\]
+Each word specifies one input modulo $Q$. Adding $2^j$ to an input preserves $j$ parities and flips the next. Write $[z]_b$ for the least residue modulo $b$. At one positions $i_1<\cdots<i_k$ starting from position zero, form the constant
+\[
+ C(w)=QT^m(x_0)-Dx_0=\sum_{l=1}^k 2^{i_l}3^{k-l}\le kD/3 .
+\]
+Indeed $i_l\le\alpha(l-1)$. These constants are distinct modulo $Q$ since $D$ is odd. Use the lift range from [1],
+\[
+ V=\floor{(D+\floor{kD/(3Q)})/H},\quad L=2V+1,\quad
+ J=\floor{\log V}=\kappa-h+O(1),\qquad R_v=[Av]_D .
+\]
+For large $m$, $4V<D$. Let $N=2^n$ be the least power of two strictly larger than $(1+k/3)D$. In particular $n-m=x+O(\log m)$.
+
+\topic{Every hit has an integer witness}
+For a candidate $(w,v)\in\W\times[-V,V]$ with integral $v$, its address is $U=[C(w)-R_v]_N$. Write $Z(u)$ for the number of hits at $u$. Equality of addresses is equality of the integer differences, as their range has width less than $N$. A fixed lift occurs at most once in a fiber. The normalized moment in question is
+\begin{equation}
+ \frac MN=\frac1N\sum_{u=0}^{N-1} Z(u)^9\ \le\ 2^{0.001m+o(m)} . \label{goal}
+\end{equation}
+The power counts ordered choices with replacement. Conditional on $U=u$, all nine choices must keep their words and their lifts through the last bit.
+
+\newpage
+\section{The signed statistic of [1, equation (40)]}
+Let $P$ sample a uniform candidate. At depth $j$, the history is $a=[U]_{2^j}$. Set
+\[
+ p_{j,v}(a)=2^{j-n}\#\{w\in\W:[C(w)-R_v]_{2^j}=a\},\qquad
+ Y_j(a)=\sum_v p_{j,v}(a).
+\]
+Under uniform address bits these are conditional expectations of the final counts. In particular $Y_0=L|\W|/N$ and $Y_n=Z$. At the current history write
+\[
+ \delta_v=\tfrac12(p_{j+1,v}(a)-p_{j+1,v}(a+2^j)),\qquad
+ b_P=\frac{\sum_v\delta_v}{Y_j}.
+\]
+At empty nodes take zero. The children have values $Y_j(1\pm b_P)$. Hence $b_P$ is the conditional mean of $(-1)^{U_j}$ under $P$, where $U_j$ is bit $j$.
+
+\topic{Distant pairs and the seven remaining slots}
+Put $B_*=2^{0.001m}$, $K=(B_*/Y_0)^{1/8}$, $b_j^*=2^{\max(m,j)-n}$ and $d_j=\floor{K/(m b_j^*)}$. Define
+\begin{align}
+ F_j(a)&=\one_{\{Y_j>K\}}\frac{1}{Y_j^2}
+          \left(\sum_{|v-v'|>d_j}\delta_v\delta_{v'}\right)_+,
+ & \far(u)&=\sum_{j<n}F_j([u]_{2^j}), \label{far}\\
+ S(u)&=\sum_{j<n}b_P([u]_{2^j})^2 .\nonumber
+\end{align}
+The positive part is taken after summing. In these terms [1, (40)] asks whether
+\begin{equation}
+ \sum_{j<n}\frac{\av_{a\bmod 2^j}Y_j(a)^9 F_j(a)}
+ {B_*+\av_{a\bmod 2^j}Y_j(a)^9}=o(m) . \label{signed}
+\end{equation}
+The expectations here are uniform. Seven powers of $Y_j$ remain after cancelling $Y_j^2$. Theorem 2 of [1] proves equivalence with (\ref{goal}) for the indicated profiles.
+
+At fixed lift the low bits determine the prefix through $\min(j,m)$. Thus $|\delta_v|\le p_{j,v}\le b_j^*$. The deleted mass per row is at most $(2d_j+1)b_j^*\le 2K/m+1$. Consequently, on every occupied history,
+\begin{equation}
+ \left|\far-\sum_{j:Y_j>K} b_P^2\right|\le n(2/m+1/K)=O(1) .\label{error}
+\end{equation}
+Indeed $\log Y_0\le b_0:=\log L+mH_2(\sigma)-n\le O(1)$ by the binomial bound. In particular $K$ grows exponentially.
+
+\newpage
+\section{A law on completed histories}
+Take \emph{any} probability law $\nu$ on occupied addresses. Given $U=u$, draw a uniform hit from its $Z(u)$ possibilities. Denote its lift by $I$ and its word by $w$. Under
+\begin{equation}
+ \nu_9(u)=Z(u)^9/M \label{gibbs}
+\end{equation}
+this is one slot of a uniformly sampled ordered nine-tuple with common address. The other eight slots account for the factor $Z(u)^8$ in the law of that hit. This distribution is generally different from $P$.
+
+\topic{The sign forced by the quotient}
+At depth $j<m$ and history $a$, let $P^{\rm pre}_j$ be the prefix constant using the local weight $W(j)$. The prefix is known given $a,I$, by the input congruence $x_0\equiv-D^{-1}(a+R_I)\bmod 2^j$. The integer
+\[
+ z_j=\frac{a+R_I-3^{k-W(j)}P^{\rm pre}_j}{2^j}
+\]
+is the quotient of [1, (17)] with the step taken one bit at a time. With $B=(-1)^{U_j}$, $T_j=2w_j-1$, put
+\begin{equation}
+ C_j^*=B T_j=-(-1)^{z_j} . \label{force}
+\end{equation}
+Indeed $w_j\equiv z_j+U_j\bmod 2$ since the coefficient of the new one is odd. This sign is known \emph{before} exposing $U_j$ if the lift is known. After $m$ bits the remaining address digits are forced by the lift and the complete word.
+
+\topic{Conditional information}
+Write $\sg(t)$ for the law on $\{-1,1\}$ with mean $t$. At each history all the following quantities use $\nu$ and its conditional uniform hit,
+\begin{align*}
+ b&=\av[B\mid a],\qquad r=\av[C_j^*\mid a],\qquad \beta=2\sigma-1,\\
+ \cost_j&=\av_{B\mid a}\KL\big(\operatorname{Law}(T_j\mid a,B)\Vert\sg(\beta)\big),\\
+ \mut_j&=\operatorname{I}(B;I\mid C_j^*,a).
+\end{align*}
+The mutual information is computed in the conditional law at this fixed node. Both costs are nonnegative. The first measures departure from the weight law after seeing the bit. The second measures how much the lift tells us about the bit beyond the quotient sign. In particular $b$ need not equal $b_P$.
+
+\newpage
+\section{The entropy identity}
+Let $\mathsf H$ be Shannon entropy in bits and put $\psi(y)=1-H_2((1+y)/2)$. Write
+\[
+ g=\av_\nu\log Z(U),\qquad D_0=n-\mathsf H(U),\qquad
+ D_I=\log L-\mathsf H(I),\qquad D_h=\sum_{m\le j<n}\av_\nu\psi(b).
+\]
+In $D_h$ use the mean of $B$ at each high-bit history. Equivalently
+$D_h=n-m-\mathsf H(\floor{U/Q}\mid[U]_Q)$, so $0\le D_h\le n-m$.
+
+\topic{Theorem 1 \quad An exact sum over surviving histories}
+For every $\nu$ as above,
+\begin{align}
+ 9g-D_0&=9b_0-9D_I+8D_h+\sum_{j<m}\av_\nu \chi_j,\label{identity}\\
+ \chi_j&=9\psi(r)-\psi(b)-9\cost_j-9\mut_j .\nonumber
+\end{align}
+The maximum over $\nu$ on either side equals $\log(M/N)$, attained by (\ref{gibbs}).
+
+\textbf{Proof.} Uniformity within each fiber gives
+\[
+ \mathsf H(U)+g=\mathsf H(I,w)=\mathsf H(I)+\mathsf H(w\mid I).
+\]
+At fixed lift there is a bijection of exposed prefixes and address histories on their support. By (\ref{force}), at a node before $m$ the new word sign and the new address bit determine each other given the lift. Thus the contribution to $\mathsf H(w\mid I)$ is the average of
+\begin{align*}
+ \mathsf H(B\mid I,a)
+ &=\mathsf H(B\mid C_j^*,a)-\mut_j\\
+ &=\mathsf H(T_j\mid B,a)+\psi(r)-\psi(b)-\mut_j .
+\end{align*}
+The second line expands the joint entropy of $(B,C_j^*)$ in both orders. Each word has weight $k$, hence its negative log likelihood under the independent $\sigma$ law is $mH_2(\sigma)$. Summing the conditional cross-entropies gives
+\[
+ \sum_{j<m}\mathsf H(T_j\mid B,[U]_{2^j})=mH_2(\sigma)-\sum_{j<m}\av_\nu\cost_j .
+\]
+Here $B$ means the bit sign at the indicated level. Substitute and use $D_0=D_h+\sum_{j<m}\av_\nu\psi(b)$ to get (\ref{identity}). Finally $9g-D_0=\log(M/N)-\KL(\nu\Vert\nu_9)$. \hfill$\square$
+
+\callout{The last quotient enters through $8D_h$. The low-bit terms still use only hits that survive the last quotient. Dropping the high bits from the sampling rule would change all these terms.}
+
+\newpage
+\section{When can alignment contribute?}
+\topic{A necessary sign and magnitude test}
+For any law $\nu$ of Theorem 1 we have
+\begin{equation}
+ \chi_j>0\quad\Longrightarrow\quad br>0,\qquad |r|>|b|/3 . \label{signs}
+\end{equation}
+To see this, compare the joint law of $(B,T_j)$ at the node with the law that leaves $B$ unchanged and draws $T_j$ independently with mean $\beta$. The relative entropy is $\cost_j$. Applying the map $(B,T_j)\mapsto BT_j$ gives
+\[
+ \cost_j\ge \KL(\sg(r)\Vert\sg(\beta b)).
+\]
+If $br\le0$ the right side is at least $\KL(\sg(r)\Vert\sg(0))=\psi(r)$, by monotonicity away from the true parameter. This rules out a positive contribution. Also, with $\gamma=1/(2\ln2)$, integrating the series for the logarithm gives
+\begin{equation}
+ \psi(t)=\gamma\sum_{l\ge1}\frac{t^{2l}}{l(2l-1)},\qquad |t|\le1 .\label{series}
+\end{equation}
+The endpoints follow by continuity. If $|r|\le |b|/3$ the series gives $9\psi(r)\le\psi(b)$. This proves (\ref{signs}). Since $\beta\le0.272<1/3$, a positive contribution requires excess alignment beyond $\beta b$.
+
+\topic{Recurrence on one path}
+For example suppose $x=o(m)$ and $\log(M/N)\ge(0.001+\epsilon)m$ with fixed $\epsilon>0$. Under $\nu_9$ the sum of the expectations of $\chi_j$ exceeds $(0.001+\epsilon/2)m$ eventually, since $D_h=o(m)$ and $b_0$ is bounded above. Each $\chi_j$ is at most 9. Thus a positive fraction of histories have a linear number of levels satisfying (\ref{signs}). For instance the expected number of levels with $\chi_j>0.0005$ is at least $0.0005m/9$. A count bounded by $m$ with this mean exceeds half this lower bound with probability bounded away from zero.
+
+This conclusion concerns the law at the nodes visited by the survivors. A single positive term in (\ref{signed}) need not give $\chi_j>0$. To compare the two statistics, we will bound the cumulative discrepancy between the two bit laws and keep the cost of the sign mismatch.
+
+\newpage
+\section{A local inequality with an explicit constant}
+\topic{Lemma 2 \quad Controlling the cost of excess alignment}
+For $z\in\{0,1/8,1/5\}$ let $c=1-z$ and define
+\[
+ A_z=\frac{9\gamma c}{c-9\beta^2},\qquad
+ C_z=A_z-9\gamma=\frac{81\gamma\beta^2}{c-9\beta^2}.
+\]
+For $0.2618\le\beta\le0.272$ and $b,r\in[-1,1]$,
+\begin{align}
+ 9\psi(r)-c\psi(b)&\le A_z(r-\beta b)^2,\label{scalar}\\
+ \chi_j&\le -z\psi(b)+ C_z(r-\beta b)^2-9\mut_j .\label{one}
+\end{align}
+
+\textbf{Proof.} In (\ref{scalar}) it suffices to take $u=|b|,v=|r|$ with matching signs. The quadratic terms satisfy
+\[
+ A_z(v-\beta u)^2-\gamma(9v^2-cu^2)
+ =\frac{\gamma}{c-9\beta^2}(9\beta v-cu)^2 .
+\]
+If $v\le0.54u$, all higher terms of the left side of (\ref{scalar}) are nonpositive since $9(0.54)^4<0.8$. For $v\ge u$ use $\psi(v)\le v^2$ by (\ref{series}) and $A_z(1-\beta)^2>9.233$. The latter product is minimized at $\beta=0.2618,z=0$ by differentiation.
+
+Otherwise put $\lambda=v/u\in[0.54,1]$. We have
+\[
+ \psi(v)\le\gamma v^2+(1-\gamma)v^4,\qquad
+ \psi(u)\ge\gamma u^2+\gamma u^4/6.
+\]
+After division by $u^2$ it suffices to check an affine inequality in $u^2$ at zero and one. Zero follows from the square. At one we need
+\begin{equation}
+ A_z(\lambda-\beta)^2-9\gamma\lambda^2+7c\gamma/6
+              -9(1-\gamma)\lambda^4\ge0 .\label{poly}
+\end{equation}
+The first term increases in $\beta$ because $9\beta\lambda>c$. Take $\beta=0.2618$. Substitute $\lambda=0.54+0.46t$ and write the resulting polynomial as $\sum_{j=0}^4 p_jt^j$. Its Bernstein coefficients $\sum_{j\le i}p_j\binom ij/\binom4j$ are all greater than $0.046$. The rational checks are described on page~\pageref{sec:checks}. The Bernstein basis is nonnegative and sums to one.
+
+Finally Pinsker's inequality in bits and Jensen's inequality give
+$\cost_j\ge\gamma\av_{B\mid a}(\av[T_j\mid B,a]-\beta)^2\ge\gamma(r-\beta b)^2$.
+Subtract $9\cost_j+9\mut_j$ to obtain (\ref{one}). \hfill$\square$
+
+\newpage
+\section{The same lift pair through every level}
+At each occupied address define the mean sign of the word in column $j$ and its total squared deviation,
+\begin{equation}
+ t_j(u)=\frac1{Z(u)}\sum_{(w,v):U=u}(2w_j-1),\qquad
+ \var(u)=\sum_{j<m}(t_j(u)-\beta)^2 .\label{variance}
+\end{equation}
+These are arithmetic statistics of the completed fiber, independent of $\nu$. In particular $t_j(u)$ uses the same set of lifts for every $j$. At a low-bit node,
+\[
+ r-\beta b=\av_\nu[B(t_j(U)-\beta)\mid a].
+\]
+Conditional Jensen gives a bound on the sum of squared deviations by $\av_\nu\var$. Inserting this into Theorem 1 gives
+\begin{align}
+ 9g-D_0\le{}&9b_0-9D_I+(8+z)D_h-zD_0\nonumber\\
+ &+C_z\av_\nu\var-9\sum_{j<m}\av_\nu\mut_j .\label{before}
+\end{align}
+One can subtract a further $C_z$ times the sum of the mean conditional variances of $B(t_j(U)-\beta)$ given $a$. Cancellation between different completed addresses with the same prefix helps.
+
+\topic{An exact pair interpretation}
+Draw two hits independently and uniformly in the fiber at $u$. Denote the mean Hamming distance of their words by $\overline H(u)$, including the possibility of a repeated hit. Then
+\begin{equation}
+ \boxed{\var(u)=4m\sigma(1-\sigma)-2\overline H(u).} \label{hamming}
+\end{equation}
+Indeed the probability of disagreement at $j$ is $(1-t_j(u)^2)/2$ and $\sum_j t_j(u)=m\beta$. Expanding (\ref{variance}) gives (\ref{hamming}). By (\ref{force}) the two words disagree exactly when the two quotient signs disagree, since the address bit is common.
+
+\callout{The natural comparison value $2m\sigma(1-\sigma)$ is the mean distance for two independent, uniformly chosen weight-$k$ words. It is a reference value. No independence assumption on the signs at different levels enters the argument.}
+
+For an ordered nine-tuple sampled within the fiber, the expected sum of all 36 pair distances is $36\overline H(u)$. This observation will convert an average over an entire fiber into a restriction on individual tuples.
+
+\newpage
+\section{Charging repeated positive imbalances}
+\topic{Theorem 3 \quad A weighted ninth moment}
+For the three choices of $z$ in Lemma 2, put $c'_z=z\gamma/4$. Then
+\begin{equation}
+ \boxed{\frac1N\sum_{Z(u)>0}Z(u)^{9+z/2}\,2^{c'_z S(u)-C_z\var(u)}
+ \ \le\ 2^{9b_0+(z/2)\log Y_0+(8+z)(n-m)} .} \label{weighted}
+\end{equation}
+One may use $\far$ in place of $S$ at a cost of $O(1)$ in the exponent by (\ref{error}). The upper bound is uniform over $\W$.
+
+\textbf{Proof.} The address law of a uniform candidate is $P(u)=Z(u)/(NY_0)$. The chain rule for relative entropy gives
+\begin{align*}
+ D_0&=\sum_{j<n}\av_\nu\psi(b),\\
+ \KL(\nu\Vert P)&=D_0-g+\log Y_0
+ =\sum_{j<n}\av_\nu\KL(\sg(b)\Vert\sg(b_P)).
+\end{align*}
+All nodes charged by $\nu$ have positive candidate mass. By Pinsker's inequality,
+\begin{equation}
+ \gamma\av_\nu S\le 2D_0+2\KL(\nu\Vert P)=4D_0-2g+2\log Y_0. \label{compare}
+\end{equation}
+Here $b_P^2\le2b^2+2(b_P-b)^2$. In (\ref{before}) use (\ref{compare}) on $-zD_0$, drop the nonpositive information terms and move $zg/2$ to the left. The result is
+\[
+ (9+z/2)g-D_0+c'_z\av_\nu S-C_z\av_\nu\var
+ \le9b_0+(z/2)\log Y_0+(8+z)D_h .
+\]
+Use $D_h\le n-m$ and maximize the left side over $\nu$. As in Theorem 1 the maximizing law is proportional to the summand of (\ref{weighted}). \hfill$\square$
+
+\topic{A bound on any selected histories}
+On a set $E$ where $\log Z\ge g_*$, $\far\ge s$ and $\var\le v$, it follows that
+\begin{equation}
+ \log\left(\frac1N\sum_{u\in E}Z(u)^9\right)
+ \le (8+z)x+C_z v-c'_z s-zg_*/2+O(\log m).\label{tail}
+\end{equation}
+This penalizes imbalances accumulated on one history, including those arising from candidates that will fail. The deduction does not allow new survivor pairs to be chosen for each bit.
+
+\newpage
+\section{Stopping at a prefix}
+\topic{Corollary 4 \quad An estimate before the last quotient}
+Let $\mathcal L$ be any prefix-free collection of occupied nodes $l=(j,a)$ with $j\le m$. Each such node denotes a cylinder of mass $2^{-j}$ under uniform address bits. Write $Y_l=Y_j(a)$ and $S_l$ for the sum in $S$ over the steps strictly before $j$. Use a uniform candidate in that cylinder to compute the mean signs $t_i(l)$, counting every compatible completion. Put $\var_l=\sum_{i<j}(t_i(l)-\beta)^2$. Then
+\begin{equation}
+ \sum_{l\in\mathcal L}2^{-j}Y_l^{\,9+z/2}
+     2^{c'_zS_l-C_z\var_l}
+ \le 2^{9b_0+(z/2)\log Y_0} .\label{stop}
+\end{equation}
+In particular one can stop on the first crossing of a condition depending on $Y_j$, the accumulated signed score, or both.
+
+\textbf{Proof.} Choose a law $\nu$ on the selected leaves and then a uniform candidate at the chosen leaf. Complete the tree with unselected leaves of zero $\nu$-mass. Write $\ell$ for the random leaf and $\tau$ for its depth. Now $g=\av_\nu\log Y_\ell$, $D_0=\av_\nu\tau-\mathsf H(\ell)$ and
+\[
+ \mathsf H(I,w)=\mathsf H(\ell)+\av_\nu(n-\tau+\log Y_\ell)
+                =n-D_0+g.
+\]
+Conditional on $I$, the prefix bijection holds up to the leaf because the stopping decision uses only exposed address bits. Expand $\mathsf H(w\mid I)$ up to stopping as in Theorem 1. For the remaining suffix use its entropy conditional on $\ell,I$, bounded by the cross-entropy against independent $\sigma$ bits of the remaining length. Together the exposed and unexposed cross-entropies sum to $mH_2(\sigma)$, since the complete word has weight $k$.
+
+Thus (\ref{before}) holds with $D_h=0$ and the stopped variables, with an additional nonpositive suffix divergence. For (\ref{compare}) use leaf probabilities $2^{-j}$ and $2^{-j}Y_l/Y_0$ on the completed tree. Maximization on the selected leaves gives (\ref{stop}). \hfill$\square$
+
+\topic{Why stopping can help}
+A large count at the first crossing may have no large terminal descendant. The bound above still controls its mass if its compatible completions have little excess agreement on the exposed bits. An arbitrary collection of nested crossings could charge the same candidates repeatedly. Prefix-freeness prevents this.
+
+\newpage
+\section{How much agreement would a failure need?}
+For large $m$ the following upper bounds on $C_z$ and lower bounds on $c'_z$ follow from Lemma 2. Use $\beta\to2p-1$ at minimum weight.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$z$ & $C_z$ uniformly & $C_z$ at minimum weight & $c'_z$\\
+\midrule
+$0$ & $12.938$ & $10.465$ & $0$\\
+$1/8$ & $20.670$ & $15.538$ & $0.02254$\\
+$1/5$ & $32.226$ & $21.910$ & $0.03606$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $g_*=0.000125m$. The discarded occupied addresses with $\log Z<g_*$ have normalized ninth moment at most $Y_0\,2^{8g_*}=O(2^{0.001m})$. At minimum weight, $x=O(1)$. Write $s=\far/m$ and use the last two columns of the table as $\widehat C_z,\widehat c_z$. The lower region of the figure is given by
+\begin{equation}
+ \frac{\var}{m}\le
+ \max_z\frac{0.001+\widehat c_z s+0.000125z/2}{\widehat C_z} .\label{region}
+\end{equation}
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{build/survivors-plot.pdf}
+\end{center}
+{\small\color{slate}The horizontal coordinate uses the sum in (\ref{far}) divided by $m$. The vertical coordinate is $10^4\var/m$, twice the pair-distance shortfall per step in units of $10^{-4}$. The lines are consequences of (\ref{weighted}), independent of any empirical fit.}
+
+Each address satisfying (\ref{region}) can be assigned to a maximizing $z$. The exponential factor multiplying $Z^9$ in (\ref{weighted}), using (\ref{error}), is at least $2^{-0.001m-O(1)}$ on the assigned part. Sum over the three choices to obtain (\ref{goal}) there. For example, when $s\ge0.10$ this controls $\var/m\le0.000210$. At any $s$ it controls $\var/m\le0.0000955$.
+
+\newpage
+\section{Two restricted counts}\label{sec:two}
+For a completed ordered nine-tuple let
+\[
+ \mathcal D=\sum_{1\le i<j\le9}\Ham(w^{(i)},w^{(j)}),\qquad
+ \mu=2\sigma(1-\sigma).
+\]
+For each occupied $u$ put $a=[u]_Q$ and $l=\floor{\log Z(u)}$. Count its possible high parts at comparable multiplicity by
+\begin{equation}
+ R(a,l)=\#\{0\le y<N/Q:2^l\le Z(a+Qy)<2^{l+1}\} .\label{shell}
+\end{equation}
+This counts all completions of the same low address in that size range. It does not require the high parts to use the same lifts as one another. Each tuple at any one high part must have nine actual hits there.
+
+\topic{Theorem 5 \quad A reduction to agreement and the last quotient}
+Keep only addresses with $\log Z\ge0.000125m$ and tuples of nine distinct lifts. Let $A_{\rm near}$ count those with
+\begin{equation}
+ \mathcal D\le36(\mu-0.000019)m .\label{near}
+\end{equation}
+Let $A_{\rm sparse}$ count those with
+\begin{equation}
+ R(a,l)<2^{n-m-0.00006m} .\label{sparse}
+\end{equation}
+For any nonempty $\W$ as on page 2, uniformly,
+\begin{equation}
+ \frac MN\ \ll\ 2^{0.001m}+\frac{A_{\rm near}+A_{\rm sparse}}{N}. \label{reduce}
+\end{equation}
+At minimum weight $A_{\rm sparse}=0$ eventually, and (\ref{near}) can be tightened to
+\begin{equation}
+ \mathcal D\le36(\mu-0.0000477)m<16.7641m . \label{nearmin}
+\end{equation}
+The same minimum-weight statement holds along any sequence $x=o(m)$ with $2^{0.001m+o(m)}$ in (\ref{reduce}).
+
+\callout{Each of the two counts is at most $M$. Thus bounding just their sum by $N2^{0.001m+o(m)}$ is equivalent to (\ref{goal}). With the profiles of [1, (2)] this is equivalent to the original signed pair estimate (\ref{signed}).}
+
+\newpage
+\section{Proof of Theorem 5}
+\topic{From a large variance to many close nines}
+First discard the small multiplicities as on page~\pageref{region}. For the remaining addresses, the chance of a repeated lift in nine draws is at most $36/Z$, exponentially small. If $\var>0.00004m$, then (\ref{hamming}) implies
+\[
+ \av\left[\frac{\mathcal D}{36m}\,\middle|\,u\right]<\mu-0.000020 .
+\]
+The random quantity is nonnegative. Its probability of being at most $\mu-0.000019$ is at least $0.000001/(\mu-0.000019)$ by Markov's inequality. After removing repeats we still have a fixed positive fraction, uniformly for large $m$. Consequently these addresses contribute $O(A_{\rm near})$ before division by $N$. All sparse addresses likewise contribute $O(A_{\rm sparse})$, since almost every tuple there is distinct.
+
+\topic{High parts with many alternatives}
+Group the remaining nonsparse addresses into classes $(a,l)$ of (\ref{shell}). If a class straddles the small-multiplicity cutoff, discard the whole class at the cost of a factor at most $2^8$ in the small-multiplicity bound. In a class where at least half the addresses have $\var>0.00004m$, their moment controls the whole class within a factor $1+2^9$, since the multiplicities vary by less than two. Charge these classes to $A_{\rm near}$.
+
+In every other class take just the addresses with $\var\le0.00004m$. For a fixed $l$, let $E_l$ be the union of these retained parts over $a$, ignoring empty unions. Use the uniform law on $E_l$. Conditional on each low address in its support there are at least $2^{n-m-0.00006m}/2$ equiprobable high parts, so $D_h\le0.00006m+1$. By (\ref{before}) at $z=0$,
+\begin{align*}
+ \log\left(\frac1N\sum_{u\in E_l}Z(u)^9\right)
+ &\le9g-D_0+9\\
+ &\le (8\cdot0.00006+12.938\cdot0.00004)m+O(1)\\
+ &=0.00099752m+O(1).
+\end{align*}
+The first inequality uses the common size range. Since $Z\le L$ there are $O(m)$ ranges. The strict saving absorbs this factor, proving (\ref{reduce}).
+
+At minimum weight use (\ref{weighted}) directly with $z=0$ and $\var\le0.0000955m$. Its rate is at most $10.465\cdot0.0000955<0.001$ up to $o(1)$. Above this variance the distance shortfall exceeds $0.00004775m$. Repeat the first paragraph with $0.0000477$ instead of $0.000019$. For $x=o(m)$ the same strict inequalities hold eventually. \hfill$\square$
+
+\newpage
+\section{What recurrence still has to accomplish}
+Theorem 5 gives a one-sided exclusion for a large collection of paths. It does not rule out every path on which the positive parts in (\ref{far}) recur. We can also keep the recurrence requirement when counting the remaining nines.
+
+\topic{The last consecutive run}
+Suppose $M/N\ge B_*2^{\epsilon m}$ along a sequence for a fixed $\epsilon>0$. Except on an exponentially small fraction of the ninth moment, $Z>K$ and the last run of nodes with $Y_j>K$ satisfies
+\begin{equation}
+ \sum_{\substack{j<n\\j\ \mathrm{in\ the\ last\ run}}} F_j
+     > c_\epsilon m,\qquad 0<c_\epsilon<\epsilon\ln 2/72 .\label{run}
+\end{equation}
+Here is a quantitative version of [1, page 9]. At each occupied node, the uniform-bit conditional growth factor of $Y^9$ equals
+\[
+ G_j=1+36b_P^2+126b_P^4+84b_P^6+9b_P^8
+       \le\exp(36b_P^2)
+\]
+by coefficient comparison. Use $G_j=1$ at empty nodes. Starting at any deterministic level $l$, $Y_i^9/\prod_{j=l}^{i-1}G_j$ is a nonnegative martingale under uniform address bits. At the start $l$ of the final run, $Y_l\le2K$ for large $m$. On its paths failing (\ref{run}), the product is at most $\exp(36c_\epsilon m+O(1))$ by (\ref{error}), also valid on a subinterval.
+
+Sum the martingale bound over possible $l$ using
+$\av[\one_{\{Y_l\le2K\}}Y_l^9]\le (2K)^8Y_0=256 B_*$. Low endings cost at most $B_*$. This gives the claim. The selected run need not itself start at a stopping time.
+
+\topic{Combining the restrictions}
+By (\ref{reduce}) a fixed positive fraction of the failed moment must come from the restricted tuples. Intersecting with (\ref{run}) retains a positive fraction. At minimum weight we may also require failure of (\ref{region}). This intersection uses exactly the same terminal history in the sign test and all 36 pair distances.
+
+For comparison, [5, Section 5] excluded the range $\mathcal D\ge17.98m$ by a direct count. Here $36\mu$ tends to $16.7657328$ at minimum weight. Theorem 5 reaches below that value by comparing the whole moment to a fraction of its tuples. It gives no separate small upper bound for every omitted tuple class.
+
+\newpage
+\section{Finite tests of the signs and the identity}
+We enumerated every initial residue $0\le x_0<Q$, kept all surviving words of weight $k$, then formed every pair with a lift in $[-V,V]$. At each address bit we compared (\ref{force}) with the observed signs. For the law (\ref{gibbs}) each hit at $u$ is entered with integer mass $Z(u)^8$ in the joint table of the lift and the bit. The table for the two signs is computed separately.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$ & $k$ & $h$ & $|\W|$ & $V$ & $\max Z$ & $M$ & Max levels\\
+\midrule
+9&6&4&12&45&3&$1\,950\,972$&1\\
+12&8&5&85&205&9&$50\,584\,647\,765$&7\\
+14&9&7&173&153&7&$3\,343\,584\,551$&2\\
+\midrule
+11&7&10&30&2&2&$1\,170$&0\\
+12&8&11&85&3&1&$595$&0\\
+19&12&18&2652&2&2&$66\,300$&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final column is the maximum, over occupied terminal addresses, of the number of earlier levels with $F_j>0$. The first three tests deliberately lower $h$ to generate collisions. The last three use entropy depth. Only $(19,12)$ is in the asymptotic weight interval. The sign and entropy identities hold outside that interval too.
+
+\topic{The difference between the two laws}
+At $(12,8,5)$ address $6497$ has eight hits, with lift indices
+\[
+ -197,\ -194,\ -189,\ -30,\ -21,\ -8,\ 153,\ 159 .
+\]
+The distant-pair sums are positive above threshold at levels $1,7,8,10,12,13,14$. At level 8 we have $d_8=0$. Put $a_v=2^{n-8}\delta_v$. Summing $a_v a_{v'}$ over distinct indices gives $4$. Restricting both indices to the eight displayed lifts, keeping the original $a_v$, gives $-8$. Thus a positive sum can change sign when other indices disappear.
+
+At $(19,12,18)$ the expected number of levels with $\chi_j>10^{-11}$ under (\ref{gibbs}) is about $7.33$, while no positive distant-pair sum passes the cutoff. Other terms in (\ref{identity}) outweigh the positive terms.
+
+\topic{Checks and scope}
+The path code checks the full entropy balance to within $10^{-8}$ bits and checks the pair interpretation of $\var$ by direct distances. The finite entropy columns use floating point. All sizes and ninth moments use integer arithmetic. The examples demonstrate why testing one sign average in isolation can be misleading. They cannot establish the required asymptotic estimate.
+
+\newpage
+\section{Longer arrays of shared bits}
+\topic{Theorem 6 \quad Unconditional upper bounds for the exact count}
+With all surviving words, and hence for every subset,
+\begin{equation}
+ \log(1+M/N)\le
+ \begin{cases}
+ 5.8606J+o(m)&\text{uniformly},\\
+ 5.7111J+o(m)&\text{at minimum weight}.
+ \end{cases}\label{rates}
+\end{equation}
+This also gives $\log T_9(h)\le1.23577m+o(m)$ at minimum weight for the sum of ninth powers of the distinct endpoint counts modulo $H$ from [2, (2)].
+
+\textbf{Proof.} We improve the array input to [1, Theorem 5]. With independent uniform rows and columns modulo $2^b$ let
+\[
+ f_{b,\tau}(a)=(2\tau)^{W(b)}(2-2\tau)^{b-W(b)},\quad
+ \ar_{\ell,b}(f)=\av\prod_{i=1}^9\prod_{j=1}^\ell f(x_i+y_j).
+\]
+Here $W(b)$ uses the first $b$ parities of the input $a$. By [4, Lemma 1] the averages for $f_{b,\tau}$ are submultiplicative in $b$. For a fixed test length $b$ this gives a rate $P=b^{-1}\log\ar_{\ell,b}(f_{b,\tau})$ and
+$\log\ar_{\ell,B}(f_{B,\tau})\le BP+O(1)$ at arbitrary length $B$. An upper bound on $P$ also works. In this calculation $P$ denotes a rate.
+
+\topic{An enumeration using translation symmetry}
+Transpose if needed so $r=\min(9,\ell)$ is the number of rows and $l=\max(9,\ell)$ is the number of columns. The new tests all have odd $r$. Put $q=2^b$ and
+\[
+ H_r=\av_a f_{b,\tau}(a)^r=
+ \left(\frac{(2\tau)^r+(2-2\tau)^r}{2}\right)^b,\qquad
+ F(\mathbf x)=\frac1{qH_r}\sum_{y\bmod q}\prod_{i=1}^r f_{b,\tau}(x_i+y).
+\]
+H\"older gives $0\le F\le1$. By translation invariance each orbit has one representative with $\sum_i x_i=0\bmod q$, since $r$ is odd. Consequently
+\begin{equation}
+ \ar_{\ell,b}=H_r^l q^{1-r}\sum_{\sum_i x_i=0\bmod q} F(\mathbf x)^l . \label{array}
+\end{equation}
+Enumerate nondecreasing representatives, forcing the last coordinate, and give each the multinomial number of orderings. The resulting mass must equal $q^{r-1}$.
+
+\newpage
+\section{Integer upper sums and the block estimate}
+For a product in $F$ with total weight $w$ enter the integer
+\[
+ \ceil{2^{50}(2\tau)^w(2-2\tau)^{rb-w}/H_r}.
+\]
+Sum over $y$, cap at $2^{50}q$ and multiply by $2^{12-b}$ to get an upper numerator for $F$ on the grid $2^{-62}$. Before the cap the sum is at most $q(2^{50}+1)$ by H\"older. Use binary powering on this grid with upward rounding after every multiplication. The products fit in 128 bits. Let $U$ be the resulting weighted sum of the power numerators. Its upper bound is $2^{62}q^{r-1}$. The stored numerator for (\ref{array}) on the same grid is $\ceil{H_r^l U/q^{r-1}}$.
+
+The 107 new rows use lengths $10,7,5,5$ at $r=3,5,7,9$ respectively. We retain the earlier rows and the input $P=0.004899$ at $\ell=2,\tau=0.6293071$ from [2, Proposition 11].
+
+\topic{Applying the improved rates}
+Use the crossing cut of [1, pages 18--21]. Stop the recursion at the first $s_*$ with $\alpha W(s_*)\ge h$. Take $s_0=0$, $W_i=W(s_i)$,
+\[
+ s_{i+1}=\min(s_*,J+\ceil{\alpha W_i})\quad\text{until }s_t=s_*,
+ \qquad s_{t+1}=m .
+\]
+Group by cuts and weights. There are polynomially many profiles since $5\le t\le19$ for large $m$ by [1]. Let $B_i=s_{i+1}-s_i$, $e_i=\alpha W_i-s_i$. Then
+\[
+ s_t=h-e_t+O(1),\qquad B_t=J-x+e_t+O(1).
+\]
+For each fixed nine-lift list use the conditional success bounds $U_i$ of [1] on the next common bits. For a block weight indicator $I_i$ on inputs, those bounds give
+\begin{align*}
+ M_\pi/N&\le L^9\av_{\vv}\prod_{i=0}^t U_i(\vv),\\
+ \av_{\vv} U_i^\ell&\le2^{8e_i+o(m)}\ar_{\ell,B_i}(I_i)\qquad(i<t),\\
+ \av_{\vv} U_t^\ell&\le2^{8e_t-(8+\ell)(n-m)+o(m)}\ar_{\ell,B_t}(I_t).
+\end{align*}
+The last discount uses that the low bits of a legal suffix constant determine its high bits. The factor for the last quotient in these estimates is essential.
+
+\newpage
+\section{Verifying the savings}
+At block $i$ average the options $(\ell,\tau,P)$ by the specified mixture weights. Write
+\begin{align*}
+ c_i&=\langle8/\ell\rangle_i,\qquad T_i=9p\langle\log(\tau/(1-\tau))\rangle_i,\\
+ a_i&\le\langle 9(1+p\log\tau+(1-p)\log(1-\tau))-P/\ell-(1-d)\rangle_i .
+\end{align*}
+The symbols $T_i$ here are tilt coefficients. Choose $\lambda_0\ge0$ with $a_{t-1}\le\lambda_0$ and require
+\begin{equation}
+ \sum_i c_i\le8,\qquad
+ T_{i-1}-T_i-c_i+a_i-\lambda_0\ge0\quad(1\le i\le t). \label{dual}
+\end{equation}
+The calculation in [1, pages 20--21] uses H\"older with exponents $\ell/\omega$ for mixture masses $\omega$, compares the indicators with tilted densities on their support and uses (\ref{dual}) to drop the height terms. With $\rho=p\log(0.636/0.364)$ and $y=x/J$ it yields
+\begin{equation}
+ \frac{\log(M_\pi/N)}{J}\le8-
+ \left(\sum_i a_i+\lambda_0(h/J-t)+(T_t+c_t-a_t-\rho)y\right)+o(1).\label{saving}
+\end{equation}
+We check the saving in parentheses at $(h/J,y)=(18.982,0)$ and $(15.23,y)$ for $y=(18.982-15.23)/29.2$ and $0.13$. These are the vertices of the lower envelope in [1]. At minimum weight only the first vertex is needed. The two columns below give lower bounds before the $o(1)$ term.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\hspace{21pt}}rrr@{\hspace{21pt}}rrr@{}}
+\toprule
+$t$ & All & Min. & $t$ & All & Min. & $t$ & All & Min.\\
+\midrule
+5&5.9457&7.8542&10&2.3354&2.9064&15&2.2678&\textbf{2.2889}\\
+6&4.4160&5.8385&11&2.1860&2.6659&16&2.3277&2.3277\\
+7&3.5028&4.5777&12&\textbf{2.1394}&2.4883&17&2.3915&2.3915\\
+8&2.9330&3.7818&13&2.1514&2.3658&18&2.4528&2.4528\\
+9&2.5692&3.2596&14&2.2100&2.3002&19&2.5129&2.5129\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract the worst savings from 8. By the triangle inequality on the ninth norms of the histograms, summing the polynomially many profiles costs $o(m)$ in the logarithm. This gives (\ref{rates}). Keeping one representative per distinct endpoint can only decrease $M$. By [2, (2)] we obtain the bound on $T_9(h)$ since $d+5.7111(1-d)<1.23577$. \hfill$\square$
+
+\newpage
+\section{A separate improvement for shift ranks}
+We refine the order-17 autocorrelation lists in [1, Lemma 6]. Set $q=17$, $\tau=0.5997$ and use $f_{r,\tau}$ from Section 16. With both variables modulo $2^r$ put
+\[
+ K_{r,l}(y)=\av_z f_{r,\tau}(z)f_{r,\tau}(3^l z+y).
+\]
+For each $0\le y<2^{r-1}$ take the mean $u$ and absolute half-difference $v$ of the entries at $y,y+2^{r-1}$. Sort the two lists separately in decreasing order and pair them by rank. Let $L_{r,l}^*$ be the average over ranks of
+\[
+ \Phi_q(u,v)=\tfrac12\big((u+v)^q+(u-v)^q\big)-u^q.
+\]
+For $l=0$ define $B_r^*$ by sorting within each class of $\nu_2(y)$ with zero separate. By [2, Lemmas 9--10], for $a=2(\tau^2+(1-\tau)^2)$,
+\begin{align}
+ B_{r+1}^*&\le\tfrac12\big(a^q B_r^*+(2-a)^q L_{r,1}^*\big),\label{renew}\\
+ B_r^*\le(\eta-1)\eta^{r-1},\qquad \eta>1
+ &\quad\Longrightarrow\quad \av_y K_{j,0}(y)^q\ll\eta^j .\nonumber
+\end{align}
+
+\topic{Lemma 7 \quad A certificate at depth 124}
+With $\eta=1.00678805$ the refined lists give
+\begin{equation}
+ B_{124}^*<0.01559965<(\eta-1)\eta^{123},\qquad \log\eta<0.009760 .\label{kernel}
+\end{equation}
+\textbf{Computation.} Start at depth 20 with $0\le l\le104$. Use integer cyclic correlations with $g=\ceil{2^{19} f_{20,\tau}}$ as in [1, page 22]. The two prime moduli suffice since $\sum g^2$ is smaller than their product. For the contrast, the one-sided error of each unnormalized correlation is bounded by $2^{20}(2\cdot2^{19}+1)$.
+
+Separate the upper lists by residue modulo 64. Keep individual ranks through 64 and then 64 bins per doubling, using the largest entry in each bin. Round up to multiples of $2^{-42}$. Apply the two slope transitions and merge as in [2, (26)--(27)]. Refining both partitions preserves the partial-sum bounds proved there. Re-sort across residues to obtain 105 numerators for $L_{20,0}^*$ and $L_{r,1}^*$ for $20\le r<124$, with denominator $2^r 2^{42q}$. Start from $B_{20}^*\le L_{20,0}^*$, iterate (\ref{renew}) and round up to $2^{-96}$ each time. The final bound rounds to $0.01559964855$. Rational comparison proves (\ref{kernel}). \hfill$\square$
+
+\newpage
+\section{The resulting uniform price}
+Let $X$ be the distinct endpoints modulo $Q$ of the surviving inputs of weight $k$. Let $Y$ consist of continuation inputs satisfying $W(s)\ge ps-(\sigma-p)m$ for all $s\le m$. Define $r_s=|X\cap(Y-s)|$ for shifts modulo $Q$. Use the same 48-row tensor at the unit equilateral placement and grouping quantity $\Lambda$ as in [2, Theorem 14].
+
+\topic{Theorem 8 \quad The price from the rank estimate}
+Uniformly in the admissible weights,
+\begin{align}
+ \log\sum_s r_s^{17}&\le16.472277m+o(m),\label{rank}\\
+ \log\Lambda&\le30.425234m+o(m),\qquad
+ \boxed{\PP\le45.63786m+o(m).}\label{price}
+\end{align}
+
+\textbf{Proof.} Only the rate in the high-bit estimate changes in [1, Theorem 7]. Keep $\lambda=0.6308$ on the first $2\floor{x}$ bits on the input side. Write $\KL_2$ for relative entropy between Bernoulli laws with the indicated success probabilities. Take
+\[
+ E=0.009760+2q\KL_2(p\Vert\tau),\qquad E'=2q\KL_2(p\Vert\lambda).
+\]
+Use (\ref{kernel}) for the remaining input bits and the continuation side. The weighted estimate combining the two difference counts in [1, pages 23--24] gives
+\begin{align*}
+ \log\sum_s r_s^q\le{}&
+ \big(1+q(2d-1)+E\big)m\\
+ &+\big((q-1)(1+0.000639)/2-E+E'\big)x+o(m).
+\end{align*}
+The positive coefficient of $x$ permits substitution of $x/m\le0.636\alpha-1$. This gives (\ref{rank}).
+
+Group shifts by the low $\floor{m/3}$ bits as in [2, Section 22]. For union sizes $N_a$ within the groups, use $\log\max N_a\le0.933592m+o(m)$ and $\log\sum_a N_a\le4dm/3+o(m)$. The bound on the larger of $2\PP/3$ and $\log\Lambda$ is the logarithm of
+\[
+ \left(\sum_a N_a^{96}\right)^{15/79}\left(\sum_s r_s^{17}\right)^{64/79}.
+\]
+The rate is at most
+$\big(15(95\cdot0.933592+4d/3)+64\cdot16.472277\big)/79<30.425234$.
+Multiplying by $3/2$ gives (\ref{price}). \hfill$\square$
+
+The lower bound in [3, Proposition 15] on this particular grouping estimate still applies. Refining the lists alone cannot give the target $45$ by that argument.
+
+\newpage
+\section{The remaining joint estimate}
+Use the original profiles from [1, (2)]. Starting from $s_0=0$ take $s_{i+1}=\min(h,J+\ceil{\alpha W(s_i)})$ until reaching $h$, then append $m$. Group by cuts and weights. Fix one nonempty group as $\W$ throughout the following count.
+
+\topic{A common history for both restrictions}
+Form $\mathcal E$ from the union of tuples in (\ref{near}) and (\ref{sparse}) as defined in Theorem 5, with the sharper version (\ref{nearmin}) at minimum weight. Retain only those with $Z>K$ and
+\begin{equation}
+ \sum_{j\ \mathrm{in\ the\ last\ run},\ j<n}F_j>\frac{m}{\log m}.
+ \label{last}
+\end{equation}
+At minimum weight we may also require that (\ref{region}) fails. The following estimate is equivalent to [1, equation (40) on page 25],
+\begin{equation}
+ \boxed{\displaystyle
+ \#\mathcal E\le N\,2^{0.001m+o(m)}
+ \qquad\text{uniformly over weights and profiles}.} \label{open}
+\end{equation}
+Indeed (\ref{goal}) implies (\ref{open}). Conversely the proof of (\ref{run}) bounds all low endings and all paths failing (\ref{last}) by $O(m) B_*\exp(36m/\log m+O(1))$ after normalization. This is within the target. At minimum weight the controlled region has the same property. Insert these bounds into (\ref{reduce}), where the union is counted at most twice. Apply [1, Theorem 2]. The polynomial number of profiles also permits the ninth-norm comparison of [1, page 3]. By [2, (2)], the resulting bound on all surviving words would suffice for the ATG price.
+
+\topic{Where the proof stops}
+A distance just below the independent mean does not by itself force agreement on a long specified string. The spacing estimates of [1, Sections 10--12] control such specified strings. We lack an upper bound for the number of different strings that produce the smaller total distance in (\ref{nearmin}) while repeatedly visiting the biased nodes in (\ref{last}). For larger $x$, a second issue is concentration of the high part within a fixed low address and multiplicity range. The bound $D_h\le n-m$ alone is too costly there.
+
+\callout{The survivor identity, the weighted inequality and the restricted counts hold unconditionally. Estimate (\ref{open}) and the price bound $45m+o(m)$ remain open. No conclusion on divergence or nontrivial cycles follows.}
+
+\newpage
+\section{Reproduction and sources}\label{sec:checks}
+\topic{Checks from the repository root}
+\begin{itemize}
+\item \texttt{make check} includes \texttt{src/check\_history.py}. It checks the six histograms and entropy balances, the constants in Lemma 2, both sets of 15 block schedules and the rank and price calculations. It also checks the sign reversal at address $6497$ and tests (\ref{stop}) at the first rise above $4Y_0$ or depth $m$ for $(19,12,18)$. The analytic constants use rational enclosures.
+\item \texttt{make reproduce-histories} regenerates three tables in \texttt{build/} and compares them with their archived versions. These are the array bounds, kernel numerators and path statistics. It also compares short cyclic sums with a separate enumeration fixing the first row at zero, and bounds the exact rational averages. Use \texttt{make reproduce-height} for the previous array and order-two inputs and short checks of the correlation program.
+\item \texttt{data/history\_orders.csv} stores the schedules. The flag \texttt{critical} selects the minimum-weight calculation. Divide the multiplier and mixture masses by $10^8$ and the tilts by $10^7$. The optional search \texttt{src/history\_orders.py} uses SciPy. Only the feasible rational inequalities are used in the proof.
+\item \texttt{make histories} builds the vector figure and this document.
+\end{itemize}
+
+\topic{Numerical enclosures}
+For (\ref{poly}) use $\ln2=2\sum_{i\ge0}3^{-2i-1}/(2i+1)$. Keep 16 terms and bound the remaining denominators below by 33 before summing the geometric tail. Check both ends of the resulting interval for $\gamma$ since the coefficients are affine in it. For (\ref{dual}) and (\ref{saving}) use enclosures of binary logarithms as in [1], rounding $a_i$ down and using both sides for $T_i$. The asymptotic estimates imported from [1--3] include uses of the subspace theorem. The calculations give no effective starting length for those estimates.
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/bbaba2499a37d7f26babf54bf8880bfdcdaef930/output/pdf/quotient-populations.pdf}{\emph{Quotient populations}}, Theorem 2, equations (10), (17) and (40), Theorems 5 and 7.
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}, equation (2), Lemmas 6--10, Proposition 11 and Theorem 14.
+
+[3] \href{https://github.com/johnjanik/ATG_Collatz/blob/1ac80fb0f4763be668e51f5030fe948bdb915c3a/output/pdf/lift-ranks.pdf}{\emph{Counting the same nine lifts}}, Theorem 2 and Proposition 15.
+
+[4] \href{https://github.com/johnjanik/ATG_Collatz/blob/97fe23a18fde50199dc31085aacb53ca2c133523/output/pdf/carry-signs.pdf}{\emph{Carry signs and the last quotient}}, Lemma 1.
+
+[5] \href{https://github.com/johnjanik/ATG_Collatz/blob/073ef40fcd39db5bfe85e21aa6da83da30e22fca/output/pdf/shared-digits.pdf}{\emph{Shared digits in nine Collatz suffix sets}}, Sections 4--5.
+\end{document}
