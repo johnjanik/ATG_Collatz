@@ -1,0 +1,184 @@
+// Upper lists for correlations with a relative multiplier 3^d.
+// The output runs are merged by height_kernels.py using integer powers.
+#include "ntt.hpp"
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <utility>
+#include <vector>
+
+using U = std::uint64_t;
+using Wide = __uint128_t;
+using ntt::Word;
+using List = std::vector<U>;
+using Class = std::array<List, 2>; // mean, absolute half-difference
+using Level = std::vector<std::vector<Class>>;
+constexpr U scale = U(1) << 19;
+constexpr U grid = U(1) << 42;
+
+U up(Wide a, U den) {
+    Wide v = (a + den - 1) / den;
+    if (v > UINT64_MAX)
+        throw std::overflow_error("upper list overflow");
+    return U(v);
+}
+
+List bins(U size, U width) {
+    List result{0};
+    // One entry per rank up to width. Then width bins per doubling.
+    for (U j = 0; j < size;) {
+        U step = 1;
+        while (j >= 2 * step * width)
+            step *= 2;
+        j += step;
+        result.push_back(j);
+    }
+    assert(result.back() == size);
+    return result;
+}
+
+template <class P> std::vector<Word> correlation(const std::vector<Word> &f, Word slope) {
+    // sum_x f(x) f(3^d x + t) is the convolution of f with
+    // the push-forward of f by multiplication by -3^d.
+    Word n = f.size();
+    auto c = f;
+    std::vector<Word> a(n);
+    for (Word x = 0; x < n; ++x)
+        a[(-slope * x) & (n - 1)] = f[x];
+    P::convolve(c, a);
+    return c;
+}
+
+std::vector<Class> seed(const std::vector<Word> &f, U energy, Word slope, const List &points,
+                        int mod) {
+    Word n = f.size();
+    auto p = ntt::Short::modulus, q = ntt::Long::modulus;
+    auto a = correlation<ntt::Short>(f, slope);
+    auto b = correlation<ntt::Long>(f, slope);
+    U inv = ntt::Long::power(p, q - 2);
+    auto read = [&](int j) {
+        U delta = (U(b[j]) + q - a[j]) % q;
+        U c = a[j] + U(p) * (delta * inv % q);
+        assert(c <= energy);
+        return c;
+    };
+    U den = 2 * U(n) * scale * scale, err = U(n) * (2 * scale + 1);
+    std::vector<Class> out(mod);
+    for (int h = 0; h < mod; ++h) {
+        Class raw;
+        for (Word j = h; j < n / 2; j += mod) {
+            U x = read(j), y = read(j + n / 2);
+            raw[0].push_back(up(Wide(x + y) * grid, den));
+            raw[1].push_back(up(Wide(std::max(x, y) - std::min(x, y) + err) * grid, den));
+        }
+        for (int k = 0; k < 2; ++k) {
+            auto &v = raw[k];
+            std::sort(v.rbegin(), v.rend());
+            for (size_t j = 0; j + 1 < points.size(); ++j)
+                out[h][k].push_back(v[points[j]]);
+        }
+    }
+    return out;
+}
+
+// Each half is already sorted. Merge with multiplicity, rounding each
+// new bin up to the highest entry it contains.
+List combine(const std::array<List, 2> &z, const List &p, const List &next) {
+    size_t a[2] = {0, 0};
+    U count = 0;
+    List out;
+    out.reserve(next.size() - 1);
+    while (out.size() + 1 < next.size()) {
+        int k = a[0] == z[0].size() || (a[1] < z[1].size() && z[0][a[0]] < z[1][a[1]]);
+        size_t j = a[k]++;
+        count += p[j + 1] - p[j];
+        while (next[out.size()] < count)
+            out.push_back(z[k][j]);
+    }
+    assert(out.size() + 1 == next.size());
+    return out;
+}
+
+Level extend(const Level &v, const List &p, const List &next, int mod, U t, U n) {
+    Level out(v.size() - 1, std::vector<Class>(mod));
+    int three = 1, prev = 1;
+    for (int d = 0; d < int(out.size()); ++d) {
+        for (int h = 0; h < mod; ++h) {
+            std::array<Class, 2> z;
+            for (int b = 0; b < 2; ++b) {
+                int y = h + b * mod;
+                bool odd = y % 2;
+                int u = odd ? (3 * y + 1) / 2 : y / 2;
+                int w = odd ? (d == 0 ? (1 - 3 * y) / 2 : (y - prev) / 2) : (3 * y + 1 - three) / 2;
+                const auto &left = v[d + odd][u % mod];
+                const auto &right = v[std::abs(d - int(odd))][(w % mod + mod) % mod];
+                U a = 2 * (n - t) * (odd ? t : n - t), c = 2 * t * (odd ? n - t : t);
+                for (int k = 0; k < 2; ++k) {
+                    auto &r = z[b][k];
+                    r.reserve(p.size() - 1);
+                    for (size_t j = 0; j + 1 < p.size(); ++j)
+                        r.push_back(up(Wide(a) * left[k][j] + Wide(c) * right[k][j], n * n));
+                }
+            }
+            for (int k = 0; k < 2; ++k)
+                out[d][h][k] = combine({std::move(z[0][k]), std::move(z[1][k])}, p, next);
+        }
+        prev = three;
+        three = three * 3 % (2 * mod);
+    }
+    return out;
+}
+
+void emit(const std::vector<Class> &v, const List &points, int r, int slope) {
+    // Values are constant over the indicated rank ranges within each class.
+    for (size_t h = 0; h < v.size(); ++h)
+        for (size_t j = 0; j + 1 < points.size(); ++j)
+            std::cout << r << ' ' << slope << ' ' << h << ' ' << points[j + 1] - points[j] << ' '
+                      << v[h][0][j] << ' ' << v[h][1][j] << '\n';
+}
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    int start, stop, bits;
+    U width, t, n;
+    if (!(std::cin >> start >> stop >> bits >> width >> t >> n) || bits < 1 || bits > 8 ||
+        start <= bits || start > 20 || stop < start || stop > 64 || width < 1 || width > 256 ||
+        (width & (width - 1)) || t >= n || n > 10000000)
+        return 1;
+    int mod = 1 << bits;
+    Word size = 1u << start;
+    std::vector<Word> weights(start + 1), f(size);
+    for (auto &w : weights)
+        if (!(std::cin >> w) || w >= ntt::Short::modulus)
+            return 1;
+    U energy = 0;
+    for (Word x = 0; x < size; ++x) {
+        U z = x;
+        int w = 0;
+        for (int j = 0; j < start; ++j) {
+            w += int(z & 1);
+            z = z % 2 ? (3 * z + 1) / 2 : z / 2;
+        }
+        f[x] = weights[w];
+        energy += U(f[x]) * f[x];
+        if (energy >= U(ntt::Short::modulus) * ntt::Long::modulus)
+            return 1;
+    }
+    List points = bins(size / 2 / mod, width);
+    Word slope = 1;
+    Level v;
+    for (int d = 0; d <= stop - start; ++d) {
+        v.push_back(seed(f, energy, slope, points, mod));
+        slope = slope * 3 % size;
+    }
+    emit(v[0], points, start, 0);
+    for (int r = start; r < stop; ++r) {
+        emit(v[1], points, r, 1);
+        List next = bins(2 * points.back(), width);
+        if (r + 1 < stop)
+            v = extend(v, points, next, mod, t, n);
+        points = std::move(next);
+    }
+}

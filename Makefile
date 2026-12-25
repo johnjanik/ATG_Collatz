@@ -13,8 +13,9 @@ INCREMENTS := output/pdf/joint-increments.pdf
 SHARED := output/pdf/shared-digits.pdf
 CARRIES := output/pdf/carry-signs.pdf
 LIFT_RANKS := output/pdf/lift-ranks.pdf
+JOINT_PRODUCT := output/pdf/joint-product.pdf
 
-.PHONY: lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -29,6 +30,7 @@ check:
 	$(PYTHON) src/check_shared.py
 	$(PYTHON) src/check_carries.py
 	$(PYTHON) src/check_lift_ranks.py
+	$(PYTHON) src/check_height.py
 
 $(BUILD):
 	mkdir -p $@
@@ -36,7 +38,7 @@ $(BUILD):
 $(BUILD)/%: src/%.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(BUILD)/rank_prefix $(BUILD)/address_moments $(BUILD)/lifted_ranks $(BUILD)/carry_pairs: src/ntt.hpp
+$(BUILD)/rank_prefix $(BUILD)/address_moments $(BUILD)/lifted_ranks $(BUILD)/carry_pairs $(BUILD)/height_kernels: src/ntt.hpp
 $(BUILD)/trit_fourth $(BUILD)/strip_moments: src/fixed_complex.hpp
 $(BUILD)/overlap_counts: CXXFLAGS += -march=native
 
@@ -102,6 +104,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
 
+reproduce-height: $(BUILD)/height_kernels
+	$(PYTHON) src/joint_profiles.py > $(BUILD)/joint_profiles.csv
+	cmp data/joint_profiles.csv $(BUILD)/joint_profiles.csv
+	$(PYTHON) src/height_kernels.py > $(BUILD)/height_kernels.csv
+	cmp data/height_kernels.csv $(BUILD)/height_kernels.csv
+	$(PYTHON) src/height_pressure.py > $(BUILD)/height_pressure.csv
+	cmp data/height_pressure.csv $(BUILD)/height_pressure.csv
+	$(PYTHON) src/check_height.py --binaries
+
 reproduce-lift-ranks: $(BUILD)/carry_pairs
 	$(PYTHON) src/lift_cycles.py > $(BUILD)/lift_cycles.csv
 	cmp data/lift_cycles.csv $(BUILD)/lift_cycles.csv
@@ -155,6 +166,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-shared
 	$(MAKE) reproduce-carries
 	$(MAKE) reproduce-lift-ranks
+	$(MAKE) reproduce-height
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -163,7 +175,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product
+
+joint-product: $(JOINT_PRODUCT)
+
+$(BUILD)/height-plot.pdf: src/plot_height.py | $(BUILD)
+	$(PYTHON) src/plot_height.py
+
+$(JOINT_PRODUCT): note/joint-product.tex $(BUILD)/height-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/joint-product.pdf $@
 
 lift-ranks: $(LIFT_RANKS)
 
