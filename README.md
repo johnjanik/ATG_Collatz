@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Reading Equation (14) (PDF)](output/pdf/reading-equation-14.pdf) · [LaTeX source](note/reading-equation-14.tex) · [Translation check](src/check_reading.py)
+
 [Anchor probabilities (PDF)](output/pdf/anchor-probabilities.pdf) · [LaTeX source](note/anchor-probabilities.tex) · [Finite ratios](data/anchor_ratios.csv)
 
 [Recurring signed differences (PDF)](output/pdf/recurring-differences.pdf) · [LaTeX source](note/recurring-differences.tex) · [Finite results](data/recurring_scores.csv)
@@ -63,6 +65,12 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Which papers address recurrence in equation (14)?
+
+[Reading Equation (14)](output/pdf/reading-equation-14.pdf) gives seven journal references with specific results to read. Pages 3–5 apply the higher-energy identities of Shkredov and Schoen–Shkredov to the retained tuples in [Anchor probabilities](output/pdf/anchor-probabilities.pdf), page 17.
+
+Two ordered tuples with equal integer link differences are translates of one another. Count the translations keeping the selection on both tuples. For $N$ retained tuples, write $E$ for the number of ordered pairs in different bins related by a nonzero translation $t$ with $2^{v_2(t)}3^{v_3(t)}<2^{0.45m}$. The other translations contribute too little to explain a violation at minimum weight. Proving $E/N\le 2^{h-8J+0.001m+o(m)}$ for the nonempty families would suffice. This estimate remains open.
 
 ### Does the bend near rank 220 indicate a phase transition?
 
@@ -320,7 +328,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-three PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-four PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
@@ -339,6 +347,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make reading` | Compile the seven-paper reading guide for equation (14). Run `python3 src/check_reading.py` to reproduce the count in 32 bins. |
 | `make filters` | Plot the rank gaps and the change of maximizer with tilt. Compile the note on anchor probabilities. |
 | `make reproduce-filters` | Recompute and compare all five tables for the rank gaps, quotient tests and seventh moment. Run the numerical checks. |
 | `make recurring` | Plot the ratio of unrestricted to accepted weights and compile the note on recurring signed differences. |
@@ -373,7 +382,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-two vector figures and compile all twenty-three PDFs. |
+| `make note` | Render the twenty-two vector figures and compile all twenty-four PDFs. |
 
 ### Anchor probabilities
 

@@ -1,0 +1,179 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Reading Equation (14)},pdfsubject={Higher energies and recurring Collatz patterns}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Reading Equation (14)}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Higher energies and recurring Collatz patterns}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\copylink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\anc}{\href{https://github.com/johnjanik/ATG_Collatz/blob/48d477c3b305f016d42cdce55f8a3da72755a5ad/output/pdf/anchor-probabilities.pdf}{\emph{Anchor probabilities}}}
+\newcommand{\lift}{\boldsymbol\ell}
+\newcommand{\gap}{\boldsymbol\delta}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\tg}{\mathcal T}
+\newcommand{\eff}{D_{\rm eff}}
+\newcommand{\av}{\mathbb E}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Reading Equation (14)\par}
+{\sffamily\large\color{sea}Seven journal articles relevant to the Collatz count\par}
+\smallskip
+\callout{Start with Shkredov's scalar product identity. Two bins realize the same vector of eight integer link differences exactly when one translation carries all nine links from the first ordered tuple to the second. This lets us count recurrence while keeping the score restrictions on both tuples.}
+
+\section{Three papers to read first}
+We study equation (14) on page 17 of \anc. Articles [1]--[7] are journal publications. Titles link to the journals. Section and equation links to author copies use the numbering in those copies. Pages 3--5 give a separate application to this project. The uniform estimate remains open.
+
+\topic{[1] The same pattern in two different bins}
+I.~D. Shkredov, \paper{10.1090/S0077-1554-2014-00212-0}{Some new results on higher energies}, Transactions of the Moscow Mathematical Society \textbf{74}, 31--63 (online 2014).
+Read \copylink{1212.6414}{Definition 5 and Lemma 6, equation (11)}.
+
+The scalar product of two functions counting multi-point patterns equals a sum of products of pair correlations at one common translation. Use different link sets for the two bins. The score conditions depend on entire tuples. Page 3 shows how to impose both conditions inside the count without assuming they factor by word.
+
+\topic{[2] Why repeated words change the problem}
+T.~Schoen and I.~D. Shkredov, \paper{10.1016/j.jnt.2012.10.010}{Higher moments of convolutions}, Journal of Number Theory \textbf{133} (2013), 1693--1737. Start with \copylink{1110.2986}{equation (7) and Section 3}.
+
+The ninth power of an overlap counts ordered choices with repetition. Our tuples have nine distinct words. Using the falling factorial discards every overlap of size one through eight. On the finite example on page 5, ordinary powers overcount the distinct choices by a factor of about 89.
+
+\topic{[3] Where Collatz arithmetic can enter}
+T.~Tao, \paper{10.1017/fmp.2022.8}{Almost all orbits of the Collatz map attain almost bounded values}, Forum of Mathematics, Pi \textbf{10} (2022), e12. Read Propositions 1.14 and 1.17, Remark 1.16 and Section 7.
+
+Tao conditions on sums of adjacent valuation gaps to recover cancellation in a ternary Fourier coefficient. Try fixing these sums before testing a common translation. The proof uses random geometric gaps. The uniform bounds on individual coefficients decay faster than powers of the length, while here the accepted family can be exponentially rare and the nine inputs are coupled.
+
+\newpage
+\section{Four papers for the next steps}
+\topic{[4] Can two correlated digit systems be truncated?}
+L.~Spiegelhofer, \paper{10.1007/s11856-023-2478-8}{Collisions of digit sums in bases 2 and 3}, Israel Journal of Mathematics \textbf{258} (2023), 475--502. See \copylink{2105.11173}{Section 2.4, especially equations (62)--(64)}.
+
+After differencing, Spiegelhofer bounds the exceptional inputs where carries cross a cut and separates truncated binary and ternary residues by the Chinese remainder theorem. On page 3 the same integer shift determines residues in both systems. A useful analogue would control the exceptional \emph{weighted} mass of shifts. A small exceptional proportion among integers alone is insufficient. Collatz parities are also a nonlinear function of the binary input.
+
+\topic{[5] What would failure of smoothing force?}
+P.~Shmerkin, \paper{10.4007/annals.2019.189.2.1}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, Annals of Mathematics \textbf{189} (2019), 319--391. Read \copylink{1609.07802}{Theorem 2.1, especially part (v)}.
+
+At $q=9$, weak decay of the discrete convolution norm yields regular subsets. At each chosen scale either one set barely branches or the other has nearly full branching. The prefix and tail convolution on page 2 of \href{https://github.com/johnjanik/ATG_Collatz/blob/f75f55ba8d4a616d4e261564ec47011d12778a4a/output/pdf/link-windows.pdf}{\emph{Collatz links and high digits}} is a place to look. First establish the required near equality for a normalized convolution. A large selected ninth moment alone does not establish it.
+
+\topic{[6] Which hypotheses could give a quantitative gain?}
+E.~Rossi and P.~Shmerkin, \paper{10.4171/RMI/1198}{On measures that improve $L^q$ dimension under convolution}, Revista Matemática Iberoamericana \textbf{36} (2020), 2217--2236. Read \copylink{1812.05660}{Propositions 3.1 and 3.2}.
+
+The finite-scale criteria use either uniform growth of ball masses for one factor, with a norm condition on the other, or a porous support paired with a spread-out measure. Test these conditions after conditioning on the cuts. A transfer would need uniform constants and an adequate saving at the actual depth.
+
+\topic{[7] Can one certify an estimate on quotient states?}
+I.~Krasikov and J.~C. Lagarias, \paper{10.4064/aa109-3-4}{Bounds for the $3x+1$ problem using difference inequalities}, Acta Arithmetica \textbf{109} (2003), 237--258. See \copylink{math/0205002}{Section 2, equations (2.7)--(2.14) and Theorem 2.2}.
+
+They certify lower bounds for inverse orbits by a linear program on residue classes. An upper bound here would need a new system of inequalities for pairs of quotient histories with a common shift. Each grouped transition would have to dominate every exact transition represented by the group.
+
+\newpage
+\section{A common translation of nine integer links}
+\topic{Application of [1] and [2] to the retained tuples}
+Fix one of the profiles on page 17 of \anc. Let $\XX$ be its family of retained ordered tuples, including distinctness, weights, survival, marking, terminal equality, bin agreement and the score and support tests. Put $N=|\XX|$. The probability normalization in that note gives
+\[
+ \frac NR=2^{9m\,{\rm KL}_2(p\Vert0.6315)+O(1)}
+      \times\text{the left side of (14)} .
+\]
+Indeed the factor $2^{g_9}$ cancels the inverse correlation in each accepted path probability. Thus the target here is $N\le R\,2^{0.001m+o(m)}$.
+
+Write $Q=2^m$, $D=3^k$, $A=2^{m+h}$ and $C=C(w)$ for the integer in $Q T^m(u)=Du+C$ on the parity word $w$ of weight $k$. It determines the input $u\bmod Q$ and hence the word. The label is $y=[A^{-1}C]_D=Gz+\nu$ with $0\le\nu<G$. Let $A_z$ be the set of links of the words in bin $z$ of the capped profile before the tuple tests. Regard $\XX$ as a set of link vectors.
+
+\topic{The identity with all selections in place}
+Let $n_{\lift}$ count vectors $\mathbf c\in\XX$ with $\lift=(c_i-c_0)_{i=1}^8$ and let $N_t$ count vectors $\mathbf c\in\XX$ for which $\mathbf c+t\mathbf 1\in\XX$. Then
+\[
+ \EE:=\sum_{\lift}n_{\lift}^2=\sum_{t\in\Z} N_t .
+\]
+Indeed two vectors have the same differences exactly when all nine changes equal $t=c'_0-c_0$. Each such pair is counted once. Keep a pair only when both vectors pass their full tests, including all the quotients in their own histories. The identity uses no probabilistic independence.
+
+For fixed source and destination bins $z,z'$ set
+\[
+ r_{zz'}(t)=|A_z\cap(A_{z'}-t)|.
+\]
+Before tuple tests the number of such pairs of distinct-entry vectors is exactly $(r_{zz'}(t))_9$, the product $r(r-1)\cdots(r-8)$ for $r\ge9$ and zero otherwise. After the tests this is an upper bound. The same $t$ shifts every binary input by $-D^{-1}t\bmod Q$ and every label by $A^{-1}t\bmod D$. The same shift must work in both systems.
+
+\topic{Why the lift is useful here}
+Two bins could have the same signed pattern of low labels and different integer lifts. The identity deliberately counts repetitions of the \emph{lift}. At fixed pattern there are only polynomially many lifts, so this stronger agreement costs $o(m)$ bits, as the next page shows.
+
+\newpage
+\section{A smaller set of translations to bound}
+Use binary logarithms, $p=1/\log 3$, $d=H_2(p)$ and $k=\ceil{pm}$. Then $h=dm+O(1)$, $\log R=h+O(1)$ and $\log G=J+O(1)=(1-d)m+O(1)$. Assume $N>0$. Use the uniform law on $\XX$ and put
+\[
+ \eta_9=8\log(2G-1)-H(\gap),\qquad
+ \gap=(\nu_i-\nu_0)_{i=1}^8 .
+\]
+Here $H$ is Shannon entropy in bits. We have $\lift\equiv A\gap\bmod D$ and $0\le C\le kD/3$ on surviving words. Thus a signed pattern has at most polynomially many lifts. By Jensen's inequality,
+\[
+ \log(\EE/N)=\log N+\log\sum_{\lift}(n_{\lift}/N)^2
+ \ \ge\ \log N-H(\lift)
+ \ \ge\ \log N-8J+\eta_9-O(\log m).
+\]
+
+\topic{Discarding shifts that cannot supply this many copies}
+Write $v_b(t)$ for the exponent of a prime $b$ in $|t|$. For $t\ne0$ put $s(t)=2^{v_2(t)}3^{v_3(t)}$. Among $|t|\le kD/3$, at most $2^{0.55m+O(\log m)}$ nonzero shifts have $s(t)\ge 2^{0.45m}$. Indeed there are $O(m^2)$ choices for the two valuations, and at most $2kD/(3s(t))$ nonzero multiples for each choice. Every shift contributes at most $N$. Pairs staying in the same bin, including $t=0$, contribute at most $N2^{s_0}$ in total because the destination anchor fixes $t$ and $s_0=\floor{0.00012515m}$.
+
+Write $\EE_{\rm rem}$ for the contribution from different bins with $t\ne0$ and $s(t)<2^{0.45m}$. Since $9d-8+0.001>0.550599$, a sufficient estimate is
+\[
+ \boxed{\quad \EE_{\rm rem}/N\le 2^{h-8J+0.001m+o(m)} .\quad}
+\]
+Indeed $N\ge R\,2^{(0.001+\epsilon)m}$ for fixed $\epsilon>0$ would force $\EE/N\ge2^{h-8J+(0.001+\epsilon)m-O(\log m)}$ since $\eta_9\ge0$. Thus the discarded shifts cannot account for a violation, even if they are the most common at short lengths.
+
+\topic{Extra room when the effective drop is small}
+If $\eff\le0.0001m$ on a violating family, (10) of \anc\ gives
+\[
+ 13\eta_9\ge8(7\cdot0.00012384-0.00021183-0.0001)m-o(m).
+\]
+Hence $\eta_9>0.000341m$ eventually. In this regime $0.001341$ suffices in place of $0.001$ in the box. These are sufficient tests. An excessive second moment could be caused by very few patterns.
+
+\newpage
+\section{What the 32 bins show}
+Use the reduced-depth experiment from page 22 of \href{https://github.com/johnjanik/ATG_Collatz/blob/9addc395953b0d56b8e56232be4aeaae3cf22f34/output/pdf/recurring-differences.pdf}{\emph{Recurring signed differences}}. Here $(m,k,h)=(22,14,10)$, $G=6561$ and the original profile is $(5,0)$ in the code. Keep the 32 bins with at least 17 hits. For each ordered pair of different bins take the histogram of all integer differences $C'-C$. The frequency of $t$ in that histogram is $r_{zz'}(t)$.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Overlap $r$ & Directed triples $(z,z',t)$ & Contribution with distinct words\\
+\midrule
+1--8 & 275{,}858 & 0\\
+9 & 14 & 5{,}080{,}320\\
+12 & 6 & 479{,}001{,}600\\
+\midrule
+Total & 275{,}878 & 484{,}081{,}920\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Using $r^9$ would give $43{,}247{,}971{,}428$. The six directed matches of size 12 account for $98.95\%$ of the count with distinct words. The positive translations between those three bins are
+\[
+ 14\to194:\ 472{,}392,\qquad
+ 194\to464:\ 708{,}588,\qquad
+ 14\to464:\ 1{,}180{,}980 .
+\]
+As a separate check, select nine of the twelve common labels, sort the integer links and compare their differences. The 220 distinct patterns each occur three times. Restoring simultaneous orderings and choosing different bins gives $220\cdot 3\cdot2\cdot9!=479{,}001{,}600$.
+
+\topic{Why the next calculation should separate the shifts}
+Every one of the 20 directed matches with $r\ge9$ has $s(t)\ge2^{0.45m}$. The boxed test on page 4 concerns the complementary range. This observation is specific to the reduced depth and precedes the full selection on page 3. It gives no asymptotic estimate for that range.
+
+\callout{The next arithmetic question is how often a shift with small $2^{v_2(t)}3^{v_3(t)}$ carries nine distinct links to another bin while both tuples pass the adjusted score tests. A bound on the frequency of such shifts must account for the number of tuples carried by each shift.}
+
+\smallskip
+{\small Reproduce the table with \texttt{python3 src/check\_reading.py} from the repository root. Run \texttt{make reading} to build this guide.}
+\end{document}
