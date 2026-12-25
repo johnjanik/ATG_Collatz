@@ -1,0 +1,676 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Translation entropy},pdfsubject={Carries, renewal times and recurring Collatz patterns}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Translation entropy}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Carries, renewal times and recurring Collatz patterns}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\copylink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\anc}{\href{https://github.com/johnjanik/ATG_Collatz/blob/48d477c3b305f016d42cdce55f8a3da72755a5ad/output/pdf/anchor-probabilities.pdf}{\emph{Anchor probabilities}}}
+\newcommand{\lift}{\boldsymbol\ell}
+\newcommand{\gap}{\boldsymbol\delta}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pairlaw}{\mathsf P}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Translation entropy\par}
+{\sffamily\large\color{sea}Which shifts can carry nine selected Collatz words?\par}
+\smallskip
+\callout{A violation of equation (14) on page 17 of \anc\ would have to produce many different translations. Even after fixing all eight integer differences, shifts preserving a large fraction of a lift carry exponentially little conditional probability. Pages~\pageref{target}--\pageref{second} give two sufficient counts. The uniform estimate remains open.}
+
+\section{The results in brief}
+Take two ordered tuples of nine words with the same eight differences of integer links. Call this vector of differences the lift. The second is a translate of the first by a single integer $t$. We choose the first tuple uniformly from the retained family and the second uniformly among its copies with these differences. Keep every weight, score, bin and terminal test on both sides.
+
+\topic{What a violation would force}
+After deletions of exponentially small probability, write $n$ for the number of copies at the sampled differences. In the minimum-weight window we prove the following conclusions.
+\begin{itemize}
+\item Write $s(t)=2^{v_2(t)}3^{v_3(t)}$ for the largest divisor of $|t|$ supported on 2 and 3. It suffices to count pairs in different bins with
+\[
+                 0<|t|,\qquad s(t)<2^{0.29m}.
+\]
+The previous cutoff [1] was $2^{0.45m}$. The new argument also discards short lists of residues chosen separately for each source tuple.
+\item Any prescribed list of at most $n\,2^{0.000012m}$ shifts for each lift misses almost all the conditional probability. A binary subtraction estimate supplies the exponential gain over $n$.
+\item Group the copies by every fourth odd position and the last odd position. For observed groups of sizes $u,v\ge 2^{0.1m}$ in one slot, even a list of $\sqrt{uv}\,2^{0.000070m}$ shifts chosen for those two groups carries exponentially little probability.
+\end{itemize}
+
+\topic{How the four methods fit together}
+Shkredov's identity counts pairs with the same translation. Conditioning on carries, motivated by Spiegelhofer, quantifies how spread out the translation must be. Grouping gaps as in Tao's proof supplies fixed positions for a second carry estimate. Shmerkin's inverse theorem restricts the scales where shifts preserving a projected distribution can branch. We give the hypotheses for this last inference explicitly.
+
+\newpage
+\section{Which family is sampled?}
+Use binary logarithms and Shannon entropy in bits. The shortcut map $T$ sends an even $u$ to $u/2$ and an odd $u$ to $(3u+1)/2$. Write $w_i$ for the parity before step $i$, $0\le i<m$, and $W(i)$ for the number of ones strictly before $i$. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad k=\ceil{pm},
+ \qquad Q=2^m,\quad D=3^k .
+\]
+Use weight $W(m)=k$ and survival $e_i=\alpha W(i)-i\ge0$. With $u$ the starting input, the integer link satisfies
+\[
+ Q T^m(u)=Du+C(w),\qquad C(w)=\sum_{i:w_i=1}2^i3^{k-W(i+1)}\le kD/3 .
+\]
+The bound follows by dividing each summand by $D$. At bit $i$ of $C$, earlier positions supply a known digit, the current one contributes $w_i$ modulo two, and later ones do not enter. Hence $C\bmod 2^i$ determines the first $i$ parities. In particular the links are injective even modulo $Q$.
+
+\topic{Bins, restrictions and normalization}
+With $[\,\cdot\,]_D$ the least nonnegative residue, use [2, pp.~9, 17]
+\begin{align*}
+ h&=\floor{mH_2(k/m)},\quad A=2^{m+h},\quad
+ V=\floor{(D+\floor{kD/(3Q)})/2^h},\\
+ J&=\floor{\log V},\quad G=3^{\floor{\log_3(2V+1)}},\quad R=D/G,\\
+ y&=[A^{-1}C]_D=Gz+\nu,\qquad 0\le\nu<G .
+\end{align*}
+Thus $\log R=h+O(1)=dm+O(1)$ and $\log G=J+O(1)=(1-d)m+O(1)$.
+
+Work in one original profile and one common twenty-block profile of [2, (14)]. Take its retained ordered nines of distinct words in a bin, with the marking, exact quotient, support and adjusted score tests unchanged. Heights are at most $0.00052m$ and there are at most $2^{s_0}$ words per bin, $s_0=\floor{0.00012515m}$. Denote this family by $\XX_0$. For example, every member satisfies $g_9-L_9>0.000990m$ in the notation of [2].
+
+Multiplying the left side of [2, (14)] by $2^{9m\KL_2(p\Vert0.6315)+O(1)}$ gives $|\XX_0|/R$. We call a sequence with
+\begin{equation}
+        \log(|\XX_0|/R)\ge(0.001+\eps)m,\qquad \eps>0\ \text{fixed},
+        \label{fail}
+\end{equation}
+a violation. The question here concerns this window of the reduction.
+
+\newpage
+\section{Equal lifts and the probability of a pair}
+Use any nonempty subfamily $\XX$ of size $N$. Write $c_i=C(w^{(i)})$ for its links in slots $0\le i\le8$, and put
+\[
+ \lift=(c_i-c_0)_{i=1}^8,\qquad \gap=(\nu_i-\nu_0)_{i=1}^8 .
+\]
+Call $\lift$ the lift. Since $\lift\equiv A\gap\bmod D$ and $0\le c_i\le kD/3$, there are at most polynomially many lifts per signed pattern. Given $\lift$, the anchor $c_0$ determines the tuple. Let $S_{\lift}$ be the set of its possible values, $n_{\lift}=|S_{\lift}|$ and
+\[
+ r_{\lift}(t)=|\{x\in S_{\lift}:x+t\in S_{\lift}\}|.
+\]
+Equality of the lifts says that all nine coordinates move by exactly the same $t$. The scalar product identity of Shkredov [5] in the selected family takes the form
+\begin{equation}
+ \EE=\sum_{\lift}n_{\lift}^2=\sum_{\lift,t}r_{\lift}(t).
+ \label{identity}
+\end{equation}
+It follows by counting ordered pairs. This proof also works for selection rules that depend jointly on all nine words.
+
+\topic{Why sample a copy at the same lift?}
+Under $\pairlaw$, sample a tuple uniformly, then choose an independent uniform tuple conditional on its lift. Each such pair has mass $1/(N n_{\lift})$. Write $t=c'_0-c_0$. Both marginals are uniform on $\XX$. For an event $F$ on pairs let $\EE_F$ count its pairs without weights. Then
+\begin{align}
+ \EE_F/N&=\av_{\pairlaw}(n_{\lift}\ind_F),\nonumber\\
+ \log(\EE_F/N)&\ge \log N-8J+\eta-o(m)
+       \quad\text{if }\pairlaw(F)=1-o(1),\label{jensen}\\
+ \eta&=8\log(2G-1)-H(\gap)\ge0.\nonumber
+\end{align}
+Indeed Jensen gives $\log\pairlaw(F)+\av(\log n_{\lift}\mid F)$ as a lower bound. Since $0\le\log n_{\lift}\le m$, conditioning changes the mean by $o(m)$. The original mean is $\log N-H(\lift)$, and $H(\lift)\le 8J-\eta+O(\log m)$.
+
+\callout{Small probability under this sampling rule suffices for a necessary lower bound on the surviving count. A discarded class could still make a large contribution to the unweighted second moment.}
+
+\newpage
+\section{Which words can be removed?}\label{regular}
+The following restrictions apply simultaneously to all slots. Under independent Bernoulli bits of parameter $p$, each weight-$k$ word has mass $2^{-h+O(1)}$. A bad event of probability at most $2^{-0.000002m+o(m)}$ therefore costs at most
+\[
+ 9\cdot 2^{h-0.000002m+8s_0+o(m)}
+\]
+tuples, by filling the other slots in its bin. This is exponentially negligible in (\ref{fail}), since $8\cdot0.00012515-0.001=0.0000012$.
+
+\topic{A restriction on sets of bit positions}
+Require more than $0.516|I|$ ones on every set $I$ of at least $0.53m$ positions made up of at most $0.001m$ disjoint intervals. The endpoints give at most $2^{H_2(0.002)m+o(m)}$ choices. The union bound and the Bernoulli lower tail give an exceptional probability at most
+\[
+ 2^{[H_2(0.002)-0.53\KL_2(0.516\Vert p)]m+o(m)}
+       \le 2^{-0.00017m+o(m)} .
+\]
+The restriction is imposed before looking at a lift or a distribution on its copies.
+
+\topic{Grouping the odd steps}
+Following the grouping in Tao [7, \S7.1], let $-1=a_0<a_1<\cdots<a_k$ list the odd positions, with the initial $-1$ a convention. Let $g_j=a_j-a_{j-1}$. For $r=2,4$ record the sums $b_{r,j}$ of consecutive disjoint groups of $r$ gaps, starting with $g_1$. Include the sum of a short final group if present, and the final zero run $m-1-a_k$. Call this record $\gamma_r$. The record $\gamma_2$ determines $\gamma_4$.
+
+For example the contribution of a complete pair $j$ to the link is exactly
+\[
+ 3^{k-2j}\,2^{a_{2j-2}}
+       \left(3\cdot2^{g_{2j-1}}+2^{b_{2,j}}\right).
+\]
+Thus fixing the sums retains the position and weight at group boundaries and leaves $b_{2,j}-1$ possible splits before survival. For one uniform surviving word the survival conditions at a given record act separately on the splits, since the boundary heights are fixed. The joint selection of nines can couple all these choices.
+
+\newpage
+\section{Three estimates from renewal times}\label{renewal}
+Extend the Bernoulli sequence indefinitely. The gaps are independent geometric variables on the positive integers with success parameter $p$. For fixed $r$ the complete sums are independent with law
+\[
+ \pi_r(b)=\binom{b-1}{r-1}p^r(1-p)^{b-r},\qquad b\ge r .
+\]
+We use this law only to bound the number of words removed before selection. In particular, the geometric parameter and the subsequent conditioning differ from the Fourier problem in [7].
+
+\topic{Restrictions and the numerical margins}
+Keep the words satisfying all three inequalities
+\begin{align}
+ \sum_{j\le\floor{k/2}}\log(b_{2,j}-1)&\le0.28m, \label{two}\\
+ \sum_{j\le\floor{k/4}}-\log\pi_4(b_{4,j})&\le0.45m, \label{four}\\
+ \sum_{j\le\ceil{k/4}}b_{4,j}\ind_{\{b_{4,j}>16\}}&\le0.002m. \label{long}
+\end{align}
+For the last inequality, completing a short group in the extended sequence can only increase the sum. For the three single-group summands $Y$ in order, the upper bounds on $\av 2^{Y/32}$ are
+\[
+ 1.019301,\qquad 1.062727,\qquad 1.000178 .
+\]
+For threshold $u m$ and upper bound $M$ the exceptional exponent saved is $u/32-(p/r)\log M$ up to $o(1)$. The three savings exceed $0.000049$, $0.000218$ and $0.000021$. Section~\ref{checks} gives the certificate.
+
+\topic{Consequences at fixed lift}
+Each $\gamma_2$ allows at most $2^{0.28m}$ words by (\ref{two}). There are at most $2^{0.45m+O(\log m)}$ possible $\gamma_4$ by (\ref{four}), since the product of the complete group probabilities is at least $2^{-0.45m}$ and the end data cost $O(\log m)$ bits. Each slot is injective on the copies of a lift.
+
+Remove all tuples failing Section~\ref{regular}, (\ref{two})--(\ref{long}) or the additional test (\ref{lower}) of Section~\ref{typical} in any slot. In the resulting family remove entire lifts of size below $2^{0.5505m}$. This last cost is at most $2^{8J+0.5505m+O(\log m)}$, since the number of lifts is at most $2^{8J+O(\log m)}$ and
+\[
+             9d-8+0.001>0.550599 .
+\]
+Henceforth $\XX$ denotes this trimmed family. In (\ref{fail}) it retains a fraction $1-2^{-\Omega(m)}$ of $\XX_0$.
+
+\newpage
+\section{The entropy supplied by a hidden borrow}\label{carry}
+Spiegelhofer [6, \S2.4] controls exceptional carries across a digit cut. Here we keep the dependence across adjacent digits and use the uncertainty of the outgoing borrow. The next inequality is for arbitrary binary distributions.
+
+Let $X,Y$ be independent and identically distributed modulo $2^m$, and $Z=X-Y\bmod 2^m$. Write $X_{<i}$ for the low $i$ bits,
+\[
+ q_i=\Prb(X_i=1\mid X_{<i}),\qquad
+ A_i=\av(1-2q_i)^2,\qquad c=1/(2\ln 2)>0.72 .
+\]
+Then
+\begin{equation}
+ H(Z)-H(X)\ge cL,\quad
+ L=\sum_{i=0}^{m-1}A_i(1-A_i)+
+ \sum_{i=0}^{m-2}\pos{A_{i+1}-(1+A_i)/2}^2 .
+ \label{carryineq}
+\end{equation}
+
+\textbf{Proof.} For a bit of sign bias $b$ the entropy deficit is
+\[
+ F(b)=1-H_2((1-b)/2)=
+     \sum_{j\ge1}\frac{b^{2j}}{(2j-1)2j\ln 2}.
+\]
+Given both prefixes the borrow is known and the output bias is a signed product of the two input biases. Each even moment of the input bias is in $[0,1]$ and becomes its square after multiplication. Thus
+\[
+ H(Z_i\mid X_{<i},Y_{<i})-H(X_i\mid X_{<i})\ge cA_i(1-A_i).
+\]
+
+For the additional gain at bit $i+1$, reveal $X_{<i},Y_{<i},Z_i$ in place of just $Z_{<i+1}$. This can only lower the entropy. Relative to also revealing $X_i,Y_i$ we gain at least $c$ times the mean conditional variance of the finer output bias, since $F(b)-cb^2$ is convex.
+
+At fixed prefixes write $p_j=\Prb(X_i=j\mid X_{<i})$, with $b_j$ the next input sign bias given this prefix and bit $j$. Use primes for $Y$ and set unused biases to zero. The equal cases $00,11$ have the same outgoing borrow. The unequal cases $01,10$ have opposite borrows. In each class, multiply the variance by the class probability. Dropping the resulting denominators, which are at most one, gives the lower bound
+\[
+ p_0p_1p'_0p'_1
+ \left[(b_0b'_0-b_1b'_1)^2+(b_0b'_1+b_1b'_0)^2\right].
+\]
+The bracket factors as $(b_0^2+b_1^2)((b'_0)^2+(b'_1)^2)$.
+
+\newpage
+\section{Two quantitative entropy gains}\label{gains}
+Averaging the preceding expression gives $(\av p_0p_1(b_0^2+b_1^2))^2$. Here
+\[
+ \av p_0p_1(b_0^2+b_1^2)
+   =A_{i+1}-\av\sum_j p_j^2 b_j^2
+   \ge A_{i+1}-(1+A_i)/2 .
+\]
+It is also nonnegative. Summing the bit estimates by the chain rule proves (\ref{carryineq}). \hfill$\square$
+
+\topic{From the bias sequence to a set of positions}
+Let $I=\{i:A_i\le1/2\}$. Each exit from $I$ uses a disjoint adjacent pair $x=A_i\le1/2<y=A_{i+1}$. It costs at least $1/4$ in $L$, since
+\[
+ x(1-x)+y(1-y)+\pos{y-(1+x)/2}^2
+       \ge x(1-x)+(1-x)^2/4\ge1/4.
+\]
+For fixed $x$ the last two terms on the left are nonincreasing in $y\ge1/2$. Thus $I$ has at most $4L+1$ runs. Also
+\[
+ \sum_{i\in I} A_i\le 2L,\qquad
+ \sum_{i\notin I}(1-A_i)\le 2L,\qquad H(X)\le |I|+mH_2(L/m)
+\]
+when $L/m\le1/2$. For the last bound use $2\min(q,1-q)\le4q(1-q)$ outside $I$, pad with zeros and use concavity.
+
+\topic{A uniform distribution on any subset of retained links}
+If $H(X)\ge0.54m$, then
+\begin{equation}
+                 H(Z)-H(X)\ge0.00017m . \label{gain1}
+\end{equation}
+Otherwise $L<0.000237m$. Since $H_2(0.000237)<0.004$, the set $I$ contains more than $0.53m$ positions and has at most $0.001m$ runs for large $m$. The parity bit is the link bit up to a prefix-dependent flip. By Cauchy--Schwarz its mean density of ones on $I$ is at most
+\[
+              \tfrac12+\tfrac12\sqrt{2L/|I|}<0.516 ,
+\]
+contradicting Section~\ref{regular}.
+
+\topic{Within any one record of four-gap sums}
+If $\gamma_4$ is fixed and $H(X)\ge0.095m$, then
+\begin{equation}
+                 H(Z)-H(X)\ge0.00093m . \label{gain2}
+\end{equation}
+Indeed $L<0.0013m$ would be necessary for failure. At each group end the parity is fixed, so $A_i=1$ there and throughout the final zero run. Each group of length at most 16 meeting $I$ contains an exit and contributes at most 15 positions. Hence $|I|\le60L+0.002m$ by (\ref{long}), giving $H(X)<0.095m$.
+
+\newpage
+\section{From entropy to a bound on repeated shifts}\label{bsg}
+For a set $S$ of $n$ links, reduce modulo $Q$ and write $r_S^*(z)$ for the modular difference count. Put $E(S)=\sum_z r_S^*(z)^2$. We obtain
+\begin{equation}
+ E(S)\le n^3 2^{-\kappa m}
+ \quad\begin{cases}
+ \kappa=0.000016 & n\ge 2^{0.5505m},\\
+ \kappa=0.000090 & n\ge 2^{0.1000m},\ \gamma_4\text{ fixed}.
+ \end{cases} \label{energy}
+\end{equation}
+Integer difference counts satisfy the same bound since merging classes increases the sum of squares. Translations preserve $E(S)$.
+
+\topic{A graph argument with explicit losses}
+Here is the Balog--Szemerédi--Gowers argument needed for the constants. Suppose $E(S)>n^3/K$ where $K=2^{\kappa m}$. Join two copies of $S$ when $x-y\in P=\{z:r_S^*(z)\ge n/(2K)\}$. Then $|P|\le2Kn$. The other differences contribute at most $n^3/(2K)$, so the graph has density at least $\beta=1/(2K)$.
+
+Take $B$ to be the neighborhood of a random right vertex. We have $\av|B|^2\ge\beta^2 n^2$. Call a pair of left vertices bad if it has fewer than $\beta^2 n/64$ common neighbors. The expected number $b$ of ordered bad pairs inside $B$ is at most $\beta^2 n^2/64$. Choose $B$ with
+\[
+                   |B|^2-32 b\ge\beta^2 n^2/2 .
+\]
+Keep the vertices $U\subset B$ with at most $|B|/4$ bad partners in $B$. Then $|U|\ge |B|/2$. Each $x,x'\in U$ has at least $|B|/2$ possible middle vertices in $B$ good for both. Thus there are $\gg\beta^5 n^3$ walks of length four between them.
+
+The four left-minus-right labels determine a walk given its start. Their alternating sum is $x-x'$. Choosing one pair per difference therefore gives
+\[
+ |U-U|\ll\frac{|P|^4}{\beta^5 n^3}\ll K^9 n\ll K^{10}|U| .
+\]
+In the first case $|U|\ge 2^{0.54m}$ eventually. In the second $|U|\ge 2^{0.095m}$ and it inherits the record. The entropy of the difference of two independent uniform points in $U$ is at most $\log|U-U|$. This contradicts (\ref{gain1}) or (\ref{gain2}), since $10\kappa$ is strictly below the corresponding gain. \hfill$\square$
+
+\newpage
+\section{Short lists and different renewal records}\label{lists}
+For a fixed lift abbreviate $S=S_{\lift}$ and $n=n_{\lift}$. Given that lift, the law of the integer shift $t$ under $\pairlaw$ is $r_{\lift}(t)/n^2$. By (\ref{energy}),
+\begin{align}
+ \Prb\left(r_{\lift}(t)>n2^{-0.000014m}\mid\lift\right)&\le 2^{-0.000002m},\label{popular}\\
+ \Prb(t\in B_{\lift}\mid\lift)&\le 2^{-0.000002m}
+ \quad (|B_{\lift}|\le n2^{0.000012m}). \label{list}
+\end{align}
+Use the second moment divided by the threshold in the first bound and Cauchy--Schwarz in the second. The list may use the lift and the family. It must be fixed before choosing either copy within this lift.
+
+\topic{What the records force in every slot}
+For any fixed slot and source, the chance that the destination has a $\gamma_2$ on a prescribed list of at most $2^{0.27m}$ records is at most $2^{(0.27+0.28)m}/n$. In particular one can discard pairs with the same $\gamma_2$ in even one slot. Here the list \emph{can} depend on the source. By Section~\ref{renewal}, in either copy the probability that a slot belongs to a $\gamma_4$ class of size below $2^{0.1m}$ at this lift is at most
+\[
+              2^{(0.45+0.1)m+O(\log m)}/n.
+\]
+Both bounds are exponentially small and we can sum them over the nine slots.
+
+\topic{Further spreading inside the observed classes}
+Fix one slot and condition on the lift and the two records $\gamma_4$ in that slot alone. The two links there are independent uniform choices from sets $S,T$ of sizes $u,v$. They have the same difference $t$ as the anchors. When $u,v\ge2^{0.1m}$, the cross-count $r_{S,T}(t)=|S\cap(T-t)|$ satisfies
+\begin{equation}
+ \sum_t r_{S,T}(t)^2\le\sqrt{E(S)E(T)}
+       \le (uv)^{3/2}2^{-0.000090m}. \label{cross}
+\end{equation}
+The first inequality follows by matching equal differences in $S$ and $T$ and applying Cauchy--Schwarz. Thus, with $w=\sqrt{uv}$, we can discard
+\[
+ r_{S,T}(t)>w2^{-0.000080m}\quad\text{or}\quad
+ t\in B_{\lift,S,T},\qquad |B_{\lift,S,T}|\le w2^{0.000070m}
+\]
+at conditional cost at most $2\cdot2^{-0.000010m}$. Take one list per class pair. Average separately for each slot and use a union bound. Conditioning simultaneously on all eighteen records would require new size estimates.
+
+\newpage
+\section{Concentration in one residue per lift}\label{crt}
+The preceding lists concern individual shifts. We next control whole congruence classes of shifts. Choose nonnegative integers $a,b$ with
+\[
+       0.29m\le a+\alpha b<0.29m+\alpha,\qquad P=2^a3^b.
+\]
+For each lift choose any one residue $c_0\bmod P$ and let $\mathcal Y$ consist of the tuples of $\XX$ in the chosen classes. We will prove
+\begin{equation}
+              |\mathcal Y|\le 2^{8J+0.54934m+o(m)} . \label{crtbound}
+\end{equation}
+Selections may differ between lifts. This permits a bound on the most populated residue of each lift simultaneously.
+
+\topic{What remains to specify at the two ends}
+Given the lift, the low $a$ bits of $c_0$ fix the first $a$ parities of the anchor. Let $f$ be the first position of the last $b$ ones in the anchor, or $m$ if $b=0$. Write $E_f=e_f$ for the anchor height there. Since $W(f)=k-b$,
+\[
+ f=m-\alpha b+e_m-E_f,\qquad
+ M=f-a=0.71m-E_f+O(1).
+\]
+If $S$ is the link of the suffix from $f$, then $2^f S\equiv c_0\bmod3^b$ and
+\[
+                0\le S\le (m/3)\,3^b2^{E_f}.
+\]
+Indeed a summand divided by $3^b$ is $2^{E_f-e_i}/3$ at odd position $i$. Thus specifying the suffix costs at most $E_f+O(\log m)$ bits. Its link determines the word at weight $b$.
+
+\topic{New cuts through all nine words}
+Partition $[a,f)$ into 14 consecutive intervals with lengths differing by at most one. Fix $f$ and the cumulative weights of each of the nine slots at every new cut, by taking a largest class. There are only polynomially many choices. These cuts need not coincide with the original twenty. The nine weights at a given new cut may differ.
+
+Give this class the uniform law and recompute $\eta$ from Section 3 in that law. To prove (\ref{crtbound}) we can pay $8J-\eta+O(\log m)$ for the lift. We next bound the conditional entropy of the middle word given this lift. The prefix is known, and we may specify the suffix last.
+
+\newpage
+\section{Offsets when the nine weights differ}\label{spacing}
+For a new interval $[u,u+B)$ write $W_j(u), e_j(u)$ for the cumulative weight and height in slot $j$. Let $P_j,S_j$ be the prefix and remaining suffix links at $u$. With $D_j=3^{k-W_j(u)}$,
+\[
+ c_j=D_jP_j+2^u S_j,\qquad
+ 2^u(S_j-S_0)=\ell_j-D_jP_j+D_0P_0 .
+\]
+Given the lift and the anchor through $u$, all prefixes are known by reducing $c_0+\ell_j$ modulo $2^u$. Hence $Z_j=[S_j-S_0]_{2^B}$ is known, with $Z_0=0$. For $x=[S_0]_{2^B}$ the local input of slot $j$ is
+\begin{equation}
+                [-D_j^{-1}(x+Z_j)]_{2^B} . \label{dilate}
+\end{equation}
+This uses suffix links as coordinates. Unequal weights merely change the odd multipliers in (\ref{dilate}).
+
+\topic{Spacing of the signed labels}
+We adapt [3, pp.~14--15]. Set $E=\max_j e_j(u)$ and $D_{\min}=\min_j D_j=2^{m-u+e_m-E}$. Then $S_j\le(m/3)2^{m-u+e_m}$ and
+\[
+                  2^u(S_j-S_0)\equiv A\delta_j\bmod D_{\min}.
+\]
+If two realizations have equal $Z_j$ but different $\delta_j$, write $v$ for their signed-label difference and $\Delta$ for the difference of their values of $S_j-S_0$. Put
+\[
+        U=2^{m+h-u-B}v,\qquad Y=U-\Delta/2^B.
+\]
+Then $D_{\min}\mid Y$ and $|U-Y|/|U|\ll m2^{-h}$. If $Y=U$ we have $|v|\ge D_{\min}\ge2^{B-E}$. Otherwise the product for the subspace theorem [9], using $U,U-Y$ at infinity and the coordinate forms at 2 and 3, is at most
+\[
+             \frac{|U|\,|U-Y|}{2^{m+h-u-B}D_{\min}}
+                    \ll m|v|2^{E-B}.
+\]
+Consequently $|v|\ge2^{B-E-o(m)}$. Indeed an exponential failure along a subsequence of integer vectors of norm at most $2^{O(m)}$ puts the points on finitely many rational lines. A fixed ratio $Y/U\ne1$ contradicts $Y/U\to1$.
+
+With $r=\max(E,B-J)\le0.000671m+O(1)$, at most $2^{J-B+r+o(m)}$ values of $\delta_j$ fit at one offset. Use all eight coordinates and the entropy chain rule to obtain
+\begin{equation}
+          8B-H(\mathbf Z)\le\eta+8r+o(m). \label{space}
+\end{equation}
+
+\newpage
+\section{A common moment for the fourteen intervals}\label{array}
+Write $\tau=0.553$. For a binary input $x$ at depth $B$ let $w(x)$ be the local odd count. Define
+\begin{align*}
+ F_B(x)&=(2\tau)^{w(x)}(2-2\tau)^{B-w(x)},\\
+ c_B(\mathbf z)&=\av_{x\bmod 2^B}\prod_{j=0}^8 F_B(-D_j^{-1}(x+z_j)),\quad z_0=0,\\
+ \mathcal A_B&=\av_{x_1,\ldots,x_9,y_1,\ldots,y_{14}}
+                \prod_{j=1}^9\prod_{l=1}^{14}F_B(x_j+y_l).
+\end{align*}
+All averages here are independent and uniform in the residue group. The uniform-offset moment satisfies
+\begin{equation}
+       \av_{\mathbf z}c_B(\mathbf z)^{14}\le\mathcal A_B
+         \le 2^{B(\log\mathcal A_4)/4+O(1)} . \label{arraybound}
+\end{equation}
+
+\textbf{Proof.} Introducing a common translation lets $z_0$ also be uniform. Expanding gives the complete array with a different odd dilation in each row. For any nonnegative edge functions $f_{jl}$ the mixed array average is at most
+\[
+                   \prod_{j,l}\mathcal A_B(f_{jl})^{1/126},
+\]
+where each factor uses that function on all edges. Indeed integrate the column variables first, apply H\"older to the fourteen column functions of the rows, then interchange the two sides in each factor and apply H\"older to the nine rows. A common odd dilation or translation preserves each complete average.
+
+For submultiplicativity, condition the row and column variables on their low $b$ bits. Each edge contributes the low density times a high density at an odd affine image of the high row plus column. The multiplier is $3^{w_{\rm low}}$ and the constant includes the carry and the low input's iterate. The mixed inequality bounds the high average by $\mathcal A_{B-b}$. Averaging the low factors gives $\mathcal A_b$. Iterate in blocks of four. \hfill$\square$
+
+\topic{A numerical input already available in [4]}
+The row $(14,5530000,4)$ of \texttt{height\_pressure.csv} gives
+\[
+ \mathcal A_4\le\frac{38902947706532469234121090663}
+                         {4951760157141521099596496896}.
+\]
+With $K=1+p\log\tau+(1-p)\log(1-\tau)$ and $\lambda=p\log(\tau/(1-\tau))$ this yields
+\begin{equation}
+             9K-(\log\mathcal A_4)/56>0.23530,\qquad 9\lambda<1.744 .
+             \label{saving}
+\end{equation}
+
+\newpage
+\section{The cost of the middle and the cutoff}\label{cost}
+For $v_j=W_j(u+B)-W_j(u)$, each acceptable $x$ in (\ref{dilate}) has the same product of weights. Since $v_j-pB=p(e_j(u+B)-e_j(u))$, the log of the number of possible anchor blocks is at most
+\[
+ B(1-9K)-\lambda\sum_{j=0}^8(e_j(u+B)-e_j(u))+\log c_B(\mathbf Z).
+\]
+This bounds the entropy given the lift and preceding anchor bits. With the actual law of $\mathbf Z$ against the uniform law, the relative entropy inequality and (\ref{space})--(\ref{arraybound}) give
+\[
+ 14\av\log c_B(\mathbf Z)\le 8B-H(\mathbf Z)+\log\av_{\rm unif} c_B^{14}
+       \le \eta+8r+B(\log\mathcal A_4)/4+o(m).
+\]
+Sum over the 14 intervals. The heights telescope and the fourteen charges $\eta/14$ cancel the saving $\eta$ in the cost of the lift. Thus, including the suffix and the polynomial partition,
+\begin{align*}
+ \log|\mathcal Y|&\le 8J+(1-0.23530)M+1.744(0.00052)m\\
+               &\hspace{20mm} +8(0.000671)m+E_f+o(m)\\
+ &\le 8J+0.549334236m+o(m).
+\end{align*}
+Here $M=0.71m-E_f+O(1)$, so the net coefficient of $E_f$ is $0.23530$. This proves (\ref{crtbound}). The argument never requires independent offsets at different cuts.
+
+\topic{A choice of residues for every source}
+For fixed $P$ let $m_{\lift}$ be the largest number of anchors in one residue modulo $P$ at lift $\lift$. Choosing a maximizing residue for each lift gives $\sum_{\lift}m_{\lift}\le2^{8J+0.54934m+o(m)}$. Allow any list of at most $2^{0.0012m}$ residues for $t\bmod P$, even depending on the source. In a violation the chance of a match under $\pairlaw$ is at most
+\[
+ \frac{2^{0.0012m}}{N}\sum_{\lift}m_{\lift}
+ \le 2^{(0.54934+0.0012-0.550599)m+o(m)} .
+\]
+Indeed for each source the conditional chance is at most $2^{0.0012m}m_{\lift}/n_{\lift}$.
+
+For nonzero $t$ with $s(t)\ge 2^{0.29m}$ multiply factors 2 and 3 of $|t|$ until first crossing the threshold. This yields a $P$ as in Section~\ref{crt} dividing $t$. The zero residue and a union over $O(m^2)$ choices suffice. We can also drop $t=0$ and all same-bin pairs, whose total probability is at most $2^{s_0-0.5505m}$ by the anchor cap.
+
+\newpage
+\section{What the inverse theorem can detect}\label{inverse}
+Apply Shmerkin [8, Theorem 2.1] at $q=9$. The hypothesis matters here. For instance, let $\mu$ be the uniform probability on a set $S$ in (\ref{energy}), reduced modulo $Q$, and let $\widetilde\mu(x)=\mu(-x)$. In counting-measure norms,
+\[
+ \|\mu*\widetilde\mu\|_9^9
+ \le n^{-7}\|\mu*\widetilde\mu\|_2^2
+ \le 2^{-\kappa m}n^{-8}=2^{-\kappa m}\|\mu\|_9^9.
+\]
+Thus for the full difference law we already have quantitative decay.
+
+\topic{Testing a projection or a restricted set of shifts}
+Project the link distribution to $\Z/2^b\Z$ for any $b\le m$, keeping multiplicities, and denote it by $\mu_b$. Take any probability $\nu$ on shifts modulo $2^b$. Define
+\[
+   \mathcal I_b(\nu)=
+   \frac{\sum_x\mu_b(x)^8\,(\mu_b*\nu)(x)}
+        {\sum_x\mu_b(x)^9}.
+\]
+This quantity is linear in $\nu$. At full depth it is the $\nu$-average of $r_S^*(t)/n$. At any depth H\"older gives
+$\mathcal I_b(\nu)\le\|\mu_b*\nu\|_9/\|\mu_b\|_9$. In particular a list of shifts each preserving high weighted overlap supplies a norm hypothesis by averaging. This convolution uses an independent draw of the shift.
+
+Fix $0<\delta<1-d$ and a minimum block length. There are $\epsilon_0>0$ and a block length $L$ at least this large such that for large $b$,
+\begin{equation}
+        \mathcal I_b(\nu)\ge2^{-\epsilon_0 b} \label{hyp}
+\end{equation}
+has the following consequences. Embed the residues as $x/2^b$ on the circle, padding with $r<L$ low zeros so $B=b+r$ is a multiple of $L$. The norm ratio is unchanged. Translate the two measures separately as in [8]. There exist subsets $A',B'$ of their supports with
+\[
+ \|\mu_b|_{A'}\|_9\ge2^{-\delta B}\|\mu_b\|_9,\qquad
+                 \nu(B')\ge2^{-\delta B}
+\]
+in the translated coordinates. At each step of $L$ high-to-low digits each tree has uniform branching over its occupied parents. Whenever $B'$ has more than one child per parent, $A'$ has at least $2^{(1-\delta)L}$.
+
+This uses parts (A-i), (A-iii), (B-i), (B-iii) and (v) of the theorem. The result also applies under the norm hypothesis alone. We have no numerical lower bound here on $\epsilon_0$.
+
+\newpage
+\section{Which levels can branch?}\label{branch}
+There is a further restriction from the Collatz support. Consider the last $j$ levels, each of $L$ digits, in the trees of Section~\ref{inverse}. Let $s_j$ count levels among them where $B'$ has more than one child per occupied parent. Then
+\begin{equation}
+ (1-\delta)Ls_j\le \theta jL+O(\log m),\qquad
+ \theta=\begin{cases}
+       d & \text{for surviving words},\\
+       2/3 & \text{if the slot has fixed }\gamma_4 .
+ \end{cases} \label{branches}
+\end{equation}
+This holds for every terminal segment of the same two trees.
+
+\textbf{Proof.} Each occupied parent just before the segment has at least $2^{(1-\delta)Ls_j}$ descendant leaves in $A'$. In this parent, the low $jL$ digits distinguish those leaves. Undoing the translation preserves distinctness modulo $2^{jL}$. After removing the padding, the leaves have distinct low $u=\max(0,jL-r)$ link bits. They correspond to distinct parity prefixes of length $u$. Survival forces at least $pu$ ones, giving at most $2^{du+O(\log m)}$ possibilities.
+
+At fixed $\gamma_4$, a complete group of length $l$ containing $q\le4$ ones ends in a one. It contributes at most
+\[
+             \binom{l-1}{q-1}\le 2^{2l/3}
+\]
+possibilities. Check $l\le12$ directly. Thereafter the growth factor is at most $l/(l-3)\le4/3$. A cut through a group contributes only polynomially many choices since there are at most four ones. The zero run has no choices. Multiplying proves (\ref{branches}). \hfill$\square$
+
+\topic{A criterion for ruling out persistent overlap}
+For example, let $b$ be comparable to $m$. Suppose in every translated grid the largest conditional mass of a child under $\nu$ is at most $2^{-\sigma L}$ at every occupied parent, for fixed $\sigma>0$. At each nonbranching level of $B'$ this loses a factor $2^{-\sigma L}$ in its available mass. Applying (\ref{branches}) to the full tree contradicts $\nu(B')\ge 2^{-\delta B}$ if
+\[
+                \sigma\big(1-\theta/(1-\delta)\big)>\delta .
+\]
+This is a sufficient hypothesis. We have not established it for the selected translations. Within one lift the nine projected laws for a common family are translates. Translating them back allows one shared tree. The theorem does not synchronize unrelated extractions at different depths.
+
+\newpage
+\section{A sharper restriction from typical records}\label{typical}
+Include the following further deletion in the trimming of Section~\ref{renewal}. In each slot require, for every string of $n$ consecutive complete four-gap groups with $4n/p\ge0.09m$,
+\begin{equation}
+                 -\sum_{\rm string}\log\pi_4(b_{4,j})\ge0.435(4n/p).
+                 \label{lower}
+\end{equation}
+In the unconditioned geometric model,
+\[
+ \sum_{l\ge4}\pi_4(l)^{33/32}<0.941454,\qquad
+       -0.435/32-(p/4)\log(0.941454)>0.000134 .
+\]
+Apply Markov's inequality to the product of the probabilities raised to $1/32$. Each failure costs at most $2^{-0.000134(4n/p)}$ in probability. There are $O(m^2)$ strings. This meets the deletion budget of Section~\ref{regular}. Perform all the word deletions before discarding small lifts.
+
+\topic{How many low bits can one record support?}
+For $u\ge0.10m$, every surviving prefix of length $u$ contains the first $n=\floor{pu/4}$ complete groups. Fixing $\gamma_4$ fixes their lengths. By (\ref{lower}) the total Bernoulli probability of all such prefixes is at most $2^{-0.435u+O(1)}$. Each prefix has at least $pu$ ones, hence probability at least $2^{-du}$. Thus the number of possible low $u$ link bits at this record is at most
+\begin{equation}
+               2^{(d-0.435)u+O(1)}\le 2^{0.515u+O(1)} . \label{prefixcap}
+\end{equation}
+Use $\theta=0.515$ in (\ref{branches}) whenever $jL-r\ge0.10m$. For example, with $\delta=0.01$ and $b\ge0.11m$, at least $47\%$ of the levels of the extracted shift tree are nonbranching for large $m$.
+
+\topic{An actual deletion for pairs}
+At $u=m$ each slot has at most $2^{0.515m+O(1)}$ links per record. Conditional on any source, a list of $2^{0.035m}$ destination records $\gamma_4$ in that slot catches at most
+\[
+             2^{0.550m+O(1)}/n_{\lift}\le 2^{-0.0005m+O(1)}
+\]
+of the copies. We can exclude the source record itself in every slot under $\pairlaw$. This shows why comparisons within one record require changing the sampling rule.
+
+\newpage
+\section{Which projected overlaps can survive?}\label{deep}
+Fix the source tuple and a slot. Let $S$ consist of that slot's links with the source's lift and four-gap record in this slot. Let $\mu_b$ be the projection of the uniform law on $S$. Write
+\[
+ I_b(t)=\mathcal I_b(\text{point mass at }[t]_{2^b}),\qquad
+ \rho_b=\text{law of }[t]_{2^b}\text{ for a random copy at the lift}.
+\]
+The copy ranges over the entire lift. The overlap $I_b$ tests the preservation of the \emph{source class} by a shift, even if the observed destination leaves that class.
+
+\topic{Deep projections have exponentially small overlap}
+For every $0.96m\le b\le m$ we have
+\begin{equation}
+                \rho_b\{I_b(t)\ge2^{-0.01m}\}\le 2^{-0.006m}
+                \label{deepbound}
+\end{equation}
+eventually. Indeed
+\[
+ \sum_{t\bmod 2^b}I_b(t)=\frac{\sum_x\mu_b(x)^8}{\sum_x\mu_b(x)^9}
+                \le|\operatorname{supp}\mu_b|\le 2^{0.515b+O(1)} .
+\]
+The first inequality follows from positive covariance of the mass and its eighth power under uniform sampling on the support. Since the destination links are distinct modulo $Q$, each shift residue has probability at most $2^{m-b}/n_{\lift}$. Combine the bounds to obtain the exponent
+\[
+           m-b+0.515b+0.01m-0.5505m+O(1)\le-0.0061m+O(1).
+\]
+A union over all depths and slots still has exponentially small probability.
+
+\topic{An inverse test at intermediate depths}
+Fix $\delta=0.01$ in Section~\ref{inverse}. For $0.11m\le b<0.96m$ put $P_b=\{t:I_b(t)\ge2^{-\epsilon_0 b}\}$. Either $\rho_b(P_b)<2^{-\delta b}$ or $\rho_b$ assigns mass at least $2^{-\delta(b+B)}$ to a subset of $P_b$ with the branching restriction of Section~\ref{typical} after translation. Indeed take $\nu=\rho_b(\,\cdot\mid P_b)$ in (\ref{hyp}) and undo the translation of $B'$. This implication uses the actual conditional frequencies of the shifts.
+
+Thus one can also drop hits of $P_b$ for which that tree does not exist, at total cost $2^{-\Omega(m)}$ over all these depths and slots. Neither the existence of a tree nor small overlap bounds the number of accepted lifts.
+
+\newpage
+\section{A sufficient count for equation (14)}\label{target}
+Use the trimmed family $\XX$ and count ordered pairs with identical lifts, retaining the original restrictions on each tuple. Let $F$ impose all of the following.
+\begin{enumerate}
+\item The bins differ, $t\ne0$ and $s(t)<2^{0.29m}$. For each modulus of Section~\ref{crt}, the shift also avoids any one prescribed list of at most $2^{0.0012m}$ residues for this source.
+\item In the whole lift, $r_{\lift}(t)\le n_{\lift}2^{-0.000014m}$ and $t$ avoids the list in (\ref{list}).
+\item In every slot the destination $\gamma_2$ avoids the source's list of at most $2^{0.27m}$ records. In particular one may put the source record on that list.
+\item In each slot both observed $\gamma_4$ classes have sizes $u,v\ge2^{0.1m}$ at this lift. For their link sets $S,T$ require $r_{S,T}(t)\le\sqrt{uv}\,2^{-0.000080m}$ and avoid the class-pair list of Section~\ref{lists}.
+\item In each slot avoid the list of $\gamma_4$ records in Section~\ref{typical}. Require $I_b(t)<2^{-0.01m}$ at the deep projections and impose the intermediate tree test of Section~\ref{deep} whenever $t$ hits $P_b$.
+\end{enumerate}
+Lists can be empty. The shift lists in items 2 and 4 must be chosen at their indicated conditioning, before the particular points inside the classes are known.
+
+\topic{Theorem}
+For each nonempty family it suffices to prove, with one allowed choice of lists,
+\begin{equation}
+      \boxed{\displaystyle \EE_F/N\le 2^{h-8J+0.001m+o(m)} .}
+      \label{main}
+\end{equation}
+In fact, in a violation, Sections~\ref{lists}, \ref{cost}, \ref{typical} and \ref{deep} imply $\pairlaw(F)=1-2^{-\Omega(m)}$ for every allowed choice. By (\ref{jensen}) the exponent on the left would then be at least $h-8J+(0.001+\eps)m+\eta-o(m)$. This proves sufficiency. At effective drop at most $0.0001m$ for the trimmed law, [2, (10)] still gives $\eta\ge0.000341m-o(m)$ as in [1]. In that case $0.001341$ suffices in (\ref{main}).
+
+\topic{Why a diffuse set of shifts remains possible}
+A lift with $n$ copies always has $\sum_t r_{\lift}(t)=n^2$. The new bounds force this mass to spread. They give no upper bound of the required size on how many such lifts and translations pass the scores together. In particular (\ref{main}) can fail through many very small overlaps without giving (\ref{hyp}) for any useful shift law. A large selected count by itself supplies no near equality in convolution.
+
+\newpage
+\section{A second test with common renewal times}\label{second}
+There is a way to require the two anchors to share a $\gamma_4$ record, although agreement is exponentially rare under $\pairlaw$. This changes both the sampling rule and the target exponent.
+
+Group $\XX$ by $(\lift,\gamma_4)$ using the anchor's record. Let $n_*$ denote the size of the sampled group. Draw the first tuple uniformly and the second uniformly in its group. Since there are at most $2^{8J+0.45m+O(\log m)}$ groups, in a violation
+\[
+ \Prb(n_*<2^{0.1m})=2^{-\Omega(m)},\qquad
+ \av\log n_*\ge\log N-8J-0.45m-O(\log m).
+\]
+For groups of size at least $2^{0.1m}$ use the second line of (\ref{energy}) to impose the popularity and list bounds of (\ref{cross}) with $S=T$ the anchor set in the group. Same-bin pairs again cost an exponentially small fraction.
+
+\topic{How much divisibility can a group sustain?}
+For $0.81m\le a+\alpha b<0.81m+\alpha$ fix one residue modulo $2^a3^b$. The prefix is fixed. For each $f$ the suffix costs $E_f+O(\log m)$ bits and the middle has length $l=0.19m-E_f+O(1)$ as in Section~\ref{crt}. The middle contains at least $p(l-0.00052m)$ ones by the height bound. Hence it includes at least $n=\floor{p(l-0.00052m)/4}-1$ complete groups after skipping a possible initial fragment. Their starting cut and lengths are known from the record.
+
+Under independent Bernoulli bits on this middle interval, the prescribed group lengths have probability at most $2^{-0.435(l-0.00052m)+O(1)}$ by (\ref{lower}). Each eligible middle word has probability at least $2^{-dl-0.50(0.00052)m}$ since $p\log(p/(1-p))<0.50$. Including the suffix and the choices of $f$, the log count per residue is at most
+\[
+       0.515(0.19)m+(0.435+0.50+1)0.00052m+O(\log m)<0.099m.
+\]
+The source residue and a union over moduli therefore allow us to require $s(t)<2^{0.81m}$ on different-bin pairs.
+
+\topic{An alternative sufficient inequality}
+Let $\EE_*$ count same-group pairs of size $n_*\ge2^{0.1m}$ passing the restrictions on this page. The proof of (\ref{jensen}) with the new conditioning shows it suffices that
+\begin{equation}
+          \boxed{\displaystyle \EE_*/N\le 2^{h-8J+(0.001-0.45)m+o(m)} .}
+          \label{renewtest}
+\end{equation}
+The exponent is about $0.10060m$. Fixing the group synchronizes every fourth odd position of the anchors, so each change is a sum of differences of within-group link contributions with known boundary factors. The other eight changes must equal that very same integer. The $0.29m$ cutoff of Section~\ref{target} has not been proved under this new sampling rule.
+
+\newpage
+\section{Small translations that really occur}\label{example}
+To test whether arithmetic alone rules out the remaining shifts, take the original profiles of [3] and enumerate every surviving word at the indicated lowered depths $h$. For each profile and each ordered pair of distinct bins, let $r$ count links transported by $t$. A directed match specifies the profile, the two bins and $t$, with $r\ge9$. It carries $(r)_9=r(r-1)\cdots(r-8)$ ordered nines of distinct words. We use no asymptotic height cap, trimming, marking, block profile or adjusted score selection in this experiment.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Matches by $(\log s(t))/m$}& Ordered pairs\\
+\cmidrule(lr){2-4}
+$(m,k,h)$&$<0.29$&$[0.29,0.45)$&$\ge0.45$&below $0.29$\\
+\midrule
+$(19,12,6)$ &0&0&736&0\\
+$(20,13,7)$ &2{,}494&16{,}886&91{,}280&268{,}295{,}328{,}000\\
+$(21,14,8)$ &182&1{,}930&59{,}148&492{,}791{,}040\\
+$(22,14,10)$ &0&0&160&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last row includes all profiles and all bins large enough for nine hits. The 32 bins of [1] form a smaller sample.
+
+\topic{An explicit eleven-link match}
+At $(20,13,7)$ the original profile $(1,0)$ in the code has $G=19683$. The shift
+\[
+          3\longrightarrow51,\qquad t=342692=4\cdot85673,\qquad s(t)=4
+\]
+carries exactly eleven links. The smallest is $2453147$. Its source and destination records, including the final zero run, are
+\[
+               (5,5,5,3,2)\quad\longrightarrow\quad(5,5,4,5,1).
+\]
+All eleven records change. In fact among the $268{,}295{,}328{,}000$ ordered pairs below the new cutoff, $258{,}120{,}898{,}560$ change the four-gap record in every slot. At the other extreme $14{,}515{,}200$ keep it in all nine slots.
+
+\callout{These are genuine integer translations of surviving words. The experiment shows why one must account for changes of the renewal records. It gives no counterexample at the entropy depth and no evidence for the asymptotic size of the selected count.}
+
+\newpage
+\section{Checks and sources}\label{checks}
+\topic{Reproduction}
+Run \texttt{make translation} to compile the note. Run \texttt{make reproduce-translation} to check the table. The rows of \texttt{data/translation\_stats.csv} use ranges 0, 1 and 2 as in Section~\ref{example}. The last four columns count pairs in which every slot keeps the two-gap or four-gap record, then pairs in which every slot changes that record. Mixed cases need not appear in either extreme.
+
+The script \texttt{src/check\_translation.py} bounds all four renewal expectations by summing through 128. For the upper mass use $\binom{b-1}{r-1}p_+^r(1-p_-)^{b-r}$ with $p_-<p<p_+$ from \texttt{check\_shared.py}. The two powers of $\pi_4$ are $31/32$ and $33/32$. For (\ref{long}), sum the excess over one and bound its tail by the uncentered tail. Each upper tail starts at 129 with successive ratio below $1/2$. Five upward square roots on a $2^{-192}$ grid bound the fractional powers.
+
+The checker recomputes the order-14 array in Section~\ref{array}, checks unequal weights at every cut of a finite example and verifies the numerical margins with rational bounds. It also tests (\ref{carryineq}) numerically on every nonempty subset modulo eight. The spacing argument is ineffective and the proofs are not machine formalizations.
+
+\topic{References}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.85em,itemsep=5pt]
+\item \refnote{4f72740b06b212141258c53e974691b6078e2f98}{reading-equation-14}{Reading Equation (14)}, pp.~3--5. The earlier translation test.
+\item \anc, especially pp.~9--17, equations (10) and (14).
+\item \refnote{9addc395953b0d56b8e56232be4aeaae3cf22f34}{recurring-differences}{Recurring signed differences}, pp.~14--15, 22--23.
+\item \refnote{c4be850ece331b33f7aa0eccb395e4bd1081b7d4}{joint-product}{The product across all blocks}. Complete arrays and the short-depth certificate.
+\item I.~D. Shkredov, \paper{10.1090/S0077-1554-2014-00212-0}{Some new results on higher energies}, Trans. Moscow Math. Soc. \textbf{74}, 31--63. \copylink{1212.6414}{Lemma 6, (11)}.
+\item L.~Spiegelhofer, \paper{10.1007/s11856-023-2478-8}{Collisions of digit sums in bases 2 and 3}, Israel J. Math. \textbf{258} (2023), 475--502. \copylink{2105.11173}{Section 2.4}.
+\item T.~Tao, \paper{10.1017/fmp.2022.8}{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math. Pi \textbf{10} (2022), e12. Section 7.1.
+\item P.~Shmerkin, \paper{10.4007/annals.2019.189.2.1}{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, Ann. Math. \textbf{189} (2019), 319--391. \copylink{1609.07802}{Theorem 2.1}.
+\item H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Arch. Math. \textbf{29} (1977), 267--270.
+\end{enumerate}
+\endgroup
+\end{document}
