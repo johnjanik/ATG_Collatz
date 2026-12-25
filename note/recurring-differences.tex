@@ -1,0 +1,719 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Recurring signed differences},pdfsubject={Testing a counterexample and bounding equation (25)}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Recurring signed differences}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Counterexamples and weighted counts}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\gam}{\gamma}
+\newcommand{\core}{\mathcal C}
+
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gap}{\boldsymbol\delta}
+\newcommand{\bZ}{\mathbf Z}
+\newcommand{\bT}{\mathbf T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\kap}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\tc}{\mathcal I}
+\newcounter{result}
+\newcommand{\result}[2]{\refstepcounter{result}\label{#1}\topic{Theorem \theresult\quad #2}}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Recurring signed differences\par}
+{\sffamily\large\color{sea}What would certify a counterexample, and how much weight can recur?\par}
+\smallskip
+\callout{Equation (25) on page 23 of [1] uses the largest binary correlation available at each signed difference. A failure of the bin bound needs enough genuine anchors. We give an equivalent count that keeps their exact weights, a bound on the original sum, and a stronger bound when the anchors are retained. Neither the uniform ATG target nor Collatz is settled here.}
+
+\section{Two questions with different witnesses}
+The first question is what one would have to find. A cycle has a finite integer certificate. A divergent trajectory requires an infinite consistent sequence. A failure of the uniform bin estimate requires many coincidences with a fixed exponential margin at arbitrarily large lengths. None of the three certificates can simply be substituted for another.
+\begin{itemize}
+\item \textbf{The search.} Pages~\pageref{orbit}--\pageref{prelim} describe exact orbit and bin criteria. Page~\pageref{least} gives the integer interval test for a least counterexample and forces survival through 24,726 shortcut steps. Theorem~\ref{th:mark} gives a necessary and sufficient search among words that participate in simultaneous prefix and tail replacements. It addresses the minimum-weight interval of [1, (25)]. The new count keeps the entire exponent of a violation.
+\item \textbf{The original weight.} Theorem~\ref{th:raw} combines all 36 pair tests with the block removal on page~\pageref{remove}. On twenty blocks it proves the required estimate for strengthened roots with log weight at most $0.001095m$ if the sum of the specified height drops is at most $0.00001m$. A second criterion uses the measured distributions of offsets without a height assumption.
+\item \textbf{Genuine anchors.} Theorem~\ref{th:true} raises the log weight cutoff to $0.001296m$ while allowing drops up to $0.0001m$. In this case a violation would put almost all surviving tuples on patterns recurring in at least $2^{h-8J+0.001179m-o(m)}$ bins each.
+\end{itemize}
+
+The last test, on page~\pageref{openpage}, specifies what remains to be counted. Logarithms and entropies are in bits. Asymptotic errors are uniform for a fixed bound on the number of cuts. The spacing argument is ineffective.
+
+\newpage
+\section{A counterexample to Collatz itself}\label{orbit}
+Write $T(u)=u/2$ if $u$ is even and $(3u+1)/2$ if $u$ is odd. In a word $w$ of length $m$ let $W(t)=\sum_{i<t}w_i$, $k=W(m)$ and
+\begin{equation}
+ C(w)=\sum_{i:w_i=1}2^i3^{k-W(i+1)},\qquad
+ Q=2^m,\qquad D=3^k,\qquad u(w)=[-D^{-1}C(w)]_Q .
+ \label{word}
+\end{equation}
+Brackets denote least residues. The inputs of that parity word are exactly $u(w)+Q\Z$. Their outputs satisfy $QT^m(u)=Du+C(w)$. To see sufficiency of the congruence, read the parity modulo two and cancel the first step. Induction gives all the remaining bits.
+
+\topic{Cycle search}
+A nontrivial positive cycle exists if and only if some word has $Q>D$ and
+\[
+ \frac{C(w)}{Q-D}\in\Z,\qquad \frac{C(w)}{Q-D}>2 .
+\]
+The quotient is the starting state and automatically passes (\ref{word}). A nontrivial cycle has a state above two. This test allows nonprimitive repetitions and imposes no survival constraint. A positive cycle must have $Q>D$ since it has an odd step. In particular its complete period cannot be a surviving word.
+
+\topic{Divergence search}
+Put $\alpha=\log 3$, $p=1/\alpha$ and $e_t=\alpha W(t)-t$. Call a word surviving if all $e_t\ge0$. For an integer $L\ge1$, form the sets
+\[
+ B_m(L)=\{u\in[1,L]\cap\Z:\ \exists\,w\text{ surviving of length }m,\,
+                       u\equiv u(w)\pmod{2^m}\}.
+\]
+There is a divergent orbit if and only if $\exists L\ \forall m\ B_m(L)\ne\varnothing$. The finite sets are decreasing, so a single positive start then survives forever. Its orbit cannot enter a cycle by the negative drift on a period. A nonrepeating positive orbit eventually leaves every bounded set.
+
+Conversely on a nonrepeating orbit $e_t\to+\infty$ by [2, Sections 2--3 and 9]. Starting at a future minimum gives the required survivor. The fixed bound $L$ is essential. An equivalent witness is a compatible infinite chain of surviving prefixes for which the residues $u(w)$ eventually stabilize at a positive integer. At a fixed such start the weight $k=\ceil{pm}$ occurs only finitely often because $e_m\to+\infty$. Thus the minimum-weight search below does not follow that orbit forever.
+
+\newpage
+\section{A counterexample to the bin estimate}
+Use $p\le\sigma=k/m\le0.636$, $d=H_2(p)$, $x=e_m$ and the exact convention of [1]. For a surviving word set
+\begin{align}
+ h&=\floor{mH_2(\sigma)},\quad A=Q2^h,\quad
+ V=\floor{(D+\floor{kD/(3Q)})/2^h},\quad J=\floor{\log V},\nonumber\\
+ j&=\floor{\log_3(2V+1)},\quad G=3^j,\quad R=D/G,\qquad
+ y=[A^{-1}C(w)]_D=Gz+\nu,\quad 0\le\nu<G .\label{bin}
+\end{align}
+Here $H_2$ is binary entropy. We have $\log G=J+O(1)$, $\log R=h+O(1)$ and $h+J=m+x+O(1)$. Let $F(z)$ count the words at $z$. The profiled version fixes the start $a$ of the shortest suffix with $j+r$ ones, $r=\floor{j/3}$, and $W(a-2J)$ as in [3, (33)]. The low class $[z]_{3^r}$ varies. Polynomially many profiles suffice, so a ninth moment bound on each implies one for the full histogram by the triangle inequality.
+
+\result{th:terminal}{Three equivalent searches over the full range}
+A failure of the uniform bin estimate means that for some fixed $\eps>0$ and arbitrarily large $m$ there are admissible $k,s$ with
+\begin{equation}
+ 2^{9s}\#\{z:F(z)\ge 2^s\}\ \ge R\,2^{(0.001+\eps)m}.
+ \label{failure}
+\end{equation}
+Equivalently the following quantities exceed $2^{(0.001+\eps')m}$ for some fixed $\eps'>0$ along a sequence, with a possibly different margin.
+\begin{enumerate}
+\item $R^{-1}\sum_z F(z)^9$.
+\item $R^{-1}\sum_b L(b)^9$, where $L$ counts terminal residues $T^m(u(w))\bmod 2^h$ with multiplicity.
+\end{enumerate}
+Here $s$ is an integer. One may restrict to $0.000125m<s<0.933509J$ by total mass (page 4) and [3, Theorem 2]. The first comparison follows by sorting bins into at most $m+1$ dyadic levels. The reverse follows by retaining the heavy bins. For the second comparison one must keep every input. Passing to just one representative per endpoint can destroy a lower bound.
+
+\callout{For a fixed length the finite inequality in (\ref{failure}) can be decided by enumeration. No single length establishes failure of a bound with $o(m)$ in its exponent. The implication from the bin estimate to the ATG price uses additional upper bounds [3, p.~2]. Reversing that implication is unjustified.}
+
+\newpage
+\section{The terminal comparison and the search interval}\label{prelim}
+\textbf{Proof of the terminal comparison.} Let $t=T^m(u(w))$. Since $Q t=D u(w)+C(w)$ and $C(w)\le kD/3$ by survival, $0\le t<2D$ eventually. Also $t\equiv 2^h y\bmod D$. Accordingly
+\[
+ [-D^{-1}t]_{2^h}=
+ \left[\floor{\frac{2^h y}{D}}-\one_{\{t\ge D\}}\right]_{2^h}.
+\]
+Multiplication by $-D^{-1}$ permutes the terminal residues. Bins in (\ref{bin}) cut the unit circle at spacing $1/R$, while the displayed floor uses spacing $2^{-h}$. The spacings differ by a bounded factor. Even with the one-cell adjustment each cell meets $O(1)$ cells of the other histogram in both directions. Refine by both cells and apply $(\sum_{i=1}^c n_i)^9\le c^8\sum_i n_i^9$ both ways. This proves Theorem~\ref{th:terminal}. \hfill$\square$
+
+\topic{The interval in equation (25)}
+From now on take $k=\ceil{pm}$ and a fixed profile as on page 3. Let
+\begin{equation}
+ 0.000125m<s\le s_0=\floor{0.00012515m},\qquad s\in\Z .
+ \label{range}
+\end{equation}
+At each bin retain the first $\min(F(z),2^{s_0})$ words in any fixed order. This table can be built before choosing $s$. It preserves all levels in (\ref{range}). The capped ninth moment divided by $R$ exceeds the target with a fixed margin exactly when there is a failure in this range, up to reducing the margin. Indeed levels through $0.000125m$ contribute at most $2^{0.001m+O(\log m)}$ by total mass $\sum F\le2^{h+1}$.
+
+In the necessity proofs choose $2^s$ of the retained words in each of the bins in (\ref{failure}), now denoted $\E$. Put $b=\log(R/|\E|)$, $M=|\E|2^s$. We will only need
+\begin{equation}
+ b\le 9s-0.001m\le1.01s,\qquad b-s\le0.0000012m .
+ \label{cost}
+\end{equation}
+A proof in this window leaves the other weights and levels open. The cap is used only to make the reverse implication specific to this window.
+
+
+\newpage
+\section{Weights, offsets and a genuine anchor}
+Fix any constant $n_0\ge20$. Use partitions $\pi$ with $n\le n_0$ consecutive blocks of lengths $B_i=t_{i+1}-t_i$, $t_0=0$, $t_n=m$. Compatibility means that in each block all the words in a tuple have the same weight $v_i$. Write $X_i$ for the input residue of the block by (\ref{word}) in local coordinates. The ordered $q$ words in one bin have anchor 0, signed gaps $\gap=(\nu_l-\nu_0)_{1\le l<q}$, link differences $\Delta C=(C_l-C_0)_{1\le l<q}$ and binary offsets
+\[
+ \bZ_i=([X_{il}-X_{i0}]_{2^{B_i}})_{1\le l<q}.
+\]
+The coordinates of $\gap$ are signed integers, and $\Delta C\equiv A\gap\bmod D$. For a given gap there are $O(m)$ lifts per coordinate by the link bound. Put $z_0=0$ and use
+\begin{align}
+ f_{B,t}(u)&=(2t)^w(2-2t)^{B-w},\quad
+ w=\text{odd-step count through $B$ steps from }u,\nonumber\\
+ c_{B,q,t}(\mathbf z)&=2^{-B}\sum_{u\bmod 2^B}\prod_{l=0}^{q-1}f_{B,t}(u+z_l),
+ \nonumber\\ g_{\pi,q,t}&=\sum_i\log c_{B_i,q,t}(\bZ_i).\label{cor}
+\end{align}
+We use $\lambda=0.6308$ for pairs, $\tau=0.6315$ for nines, $g_2=g_{\pi,2,\lambda}$ and $g_9=g_{\pi,9,\tau}$. The quantity in [1, (25)] is
+\begin{equation}
+ W(\Omega)=G^{-8}\sum_{\gap\in\Omega} 2^{g(\gap)},\qquad
+ g(\gap)=\max_{\text{eligible roots at }\gap}g_9 .
+ \label{old}
+\end{equation}
+Use one fixed compatible partition and weights. The goal there is
+\[
+ \log W(\Omega)\le 0.001m-0.6588s-0.00000908m+o(m).
+\]
+The right side before the error is at least $0.00090847118m$.
+
+\topic{What the weight averages over}
+The law $\mu_{B,t}(u)=2^{-B}f_{B,t}(u)$ generates independent parity bits of bias $t$. For $q$ independent inputs with this law, their relative offset vector has density $c_{B,q,t}$ with respect to uniform offsets, by summing over the first input. Most of these inputs need not have the prescribed weight or the correct quotient.
+
+\newpage
+\section{Counting only the successful anchors}\label{exact}
+The following formula applies to any specified family of ordered tuples with one profile of cuts and weights. For a gap $\gap$ and a lift $\ell=\Delta C$ let $\mathcal H$ be a possible sequence of offsets $\bZ_i$. In each block draw the anchor input $u$ with probability proportional to $\prod_{l=0}^{q-1} f_{B_i,t}(u+Z_{il})$ and use the other inputs $u+Z_{il}$ modulo $2^{B_i}$. For fixed $\mathcal H$ draw independently over blocks. Let $a(\gap,\ell,\mathcal H)$ be the probability that these choices produce a tuple in the family, with precisely the specified data. Test every weight, the survival of every word, the terminal equality, and the actual bin and signed labels.
+
+\result{th:counts}{Exact and upper counts}
+With $d_t=-\sigma\log t-(1-\sigma)\log(1-t)$ and $N$ the number of qualifying tuples, define
+\begin{align}
+ W^*_{q,t}&=G^{1-q}\sum_{\gap,\ell,\mathcal H}
+                a(\gap,\ell,\mathcal H)\,2^{g_{\pi,q,t}(\mathcal H)},\nonumber\\
+ \frac NR&=\frac{G^{q-1}}R\,2^{m-qm(1-d_t)} W^*_{q,t}.
+ \label{filtered}
+\end{align}
+At minimum weight the prefactor is $2^{qm\KL_2(p\Vert t)+O(1)}$, where $\KL_2$ is relative entropy in bits. For fixed $\gap,\ell$, $\sum_{\mathcal H}a(\gap,\ell,\mathcal H)\le1$.
+
+\textbf{Proof.} Each accepted tuple has probability $2^{qm(1-d_t)-m-g_{\pi,q,t}}$ in its prescribed history. For the last assertion use the block link $P_i$ and $D_i=3^{k-W(t_i)}$. With vector differences the decision rule is
+\begin{equation}
+ q_0=\ell,\qquad q_i=D_{i+1}\Delta P_i+2^{B_i}q_{i+1},\qquad q_n=0 .
+ \label{trans}
+\end{equation}
+Indeed $C(UV)=3^{\wt V}C(U)+2^{|U|}C(V)$. Before choosing block $i$, the offset vector is forced to be $[-D_i^{-1}q_i]_{2^{B_i}}$. Draw its anchor as above, reject an invalid branch, and take the exact quotient in (\ref{trans}). Each accepted path has the same probability as in its prescribed history. Disjoint paths in this adaptive experiment have total mass at most one. \hfill$\square$
+
+\topic{One lift can give two histories}
+At $(m,k,h)=(12,8,4)$ with depth lowered for this check, split after six bits and take weights $(5,3)$. Four pairs, ordered by increasing label within the bin, have $\delta=334$ and $\ell=1528$. Their first offset is 8. In bins 7 and 8 the next quotient is 34, giving offset 58. In bins 5 and 6 it is 7, giving offset 59. Both histories enter (\ref{filtered}). The checker verifies the formula on all 169 pairs in increasing order over the block weights and on the one group of nine at this cut.
+
+\newpage
+\section{What can be discarded before the search}
+Taking the largest allowed score in (\ref{filtered}) and summing the polynomially many lifts shows that a family with $g_{\pi,q,t}\le T$ has
+\begin{equation}
+ N\le R\,2^{T+qm\KL_2(p\Vert t)+o(m)}
+ \label{small}
+\end{equation}
+at minimum weight. This remains true if \emph{some} compatible partition with at most $n_0$ blocks passes this upper test, by summing over polynomially many choices. We use $2\KL_2(p\Vert\lambda)<0.00000011$ and $9\KL_2(p\Vert\tau)<0.00000908$.
+
+\topic{Two sixth moments}
+Write $c_B=c_{B,2,\lambda}$. For uniform $z\bmod2^B$ the bounds needed here are
+\begin{equation}
+ \av c_B(z)^6\ll 2^{P B},\quad
+ \av c_{B,2,\tau}(z)^6\ll 2^{Q_6 B},\quad
+ P=0.00010369,\qquad Q_6=0.00010943 .
+ \label{rates}
+\end{equation}
+The rational certificates are given on page~\pageref{cert}. The distinction between the two biases matters when the pairs are tested under the nine-input density.
+
+\topic{An individual word test}
+For a block input $u$ put
+\[
+ K_B(u)=\av_{Y\sim\mu_{B,\lambda}} c_B(Y-u)^5 .
+\]
+The mean under $u\sim\mu_{B,\lambda}$ is the first sixth moment in (\ref{rates}) by the difference law on page 5. Call a word regular if on every tested partition
+\begin{equation}
+ \sum_i\log K_{B_i}(X_i)\le(P+0.00000130)m .
+ \label{reg}
+\end{equation}
+Under independent parity bits of bias $\lambda$, the local inputs have independent laws $\mu_{B_i,\lambda}$. Markov's inequality and the polynomial number of partitions put the irregular probability below $2^{-0.00000130m+o(m)}$. Each word of weight $k$ has probability $2^{-h-m\KL_2(p\Vert\lambda)+O(1)}$. Consequently at most $R\,2^{(-0.00000130+0.000000055)m+o(m)}$ words are irregular. By (\ref{cost}) this is exponentially small relative to $M$, even for the smallest permissible total mass. We can impose (\ref{reg}) before choosing any common key.
+
+\newpage
+\section{Removing a whole block from the score}\label{remove}
+In each block put $g_{q,i}=\log c_{B_i,q,t}(\bZ_i)$ with the bias for that $q$. Let $d_i$ be the largest, over the words in this tuple, of $e_{t_i}-\min_{l\ge t_i} e_l$. Put $r_i=\max(d_i,B_i-J)$ and
+\[
+ \Gamma_{2,i}=(5g_{2,i}-PB_i)_+,\qquad
+ \Gamma_{9,i}=(F_i-\tfrac92P_\times B_i)_+ ,
+\]
+where $a_+=\max(0,a)$ and $F_i,P_\times$ are defined on page~\pageref{mixedpage}. Both corrections satisfy $\av_{\bZ_i} c_{B_i,q,t}(\bZ_i)2^{\Gamma_{q,i}}\ll1$ on uniform offsets, by $2^{a_+}\le1+2^a$ and (\ref{rates}), (\ref{mixed}).
+
+\topic{A stronger test for every compatible partition}
+In (\ref{small}) and the tests on the next four pages we may replace $g_q$ by
+\begin{equation}
+ \widehat g_q=\min\left(g_q,\ \min_i
+      \{g_q-g_{q,i}+(q-1)r_i-\Gamma_{q,i}\}\right).
+ \label{omit}
+\end{equation}
+Indeed take the tuples passing $\widehat g_q\le T$. At each signed gap choose one of them maximizing the \emph{original} score. Group the representatives by which term attains the minimum and the drop data, at polynomial cost. The direct term needs only $(2G-1)^{q-1}$ possible gaps. In a group using block $i$, the spacing proof on pages~\pageref{spacepage}--\pageref{mixedpage} gives at most $2^{(q-1)(J-B_i+r_i)+o(m)}$ gaps at each offset. Thus
+\[
+ G^{1-q}\sum_{\gap\ {\rm in\ group}}2^{g_q}
+ \le 2^{T+o(m)}\av_{\bZ_i} c_{B_i,q,t}(\bZ_i)2^{\Gamma_{q,i}}
+ \le 2^{T+o(m)} .
+\]
+This already bounds the unrestricted weight of these representatives. Equation (\ref{filtered}) now gives (\ref{small}) for the accepted tuples.
+
+\topic{Two consequences}
+For a split at $J$ we have $r_0=0$. Even if the first block has exceptionally large correlation, the remaining block alone must clear the test. Thus the part of (\ref{old}) whose maximizing representatives have $g_{9,1}\le0.00090847m$ meets the target with no drop assumption. On the twenty-block profile of page~\pageref{fresh}, $r_i=d_i+O(1)$. If $\widehat g_2>\beta m$, adding the twenty inequalities and using $\sum_i\Gamma_{2,i}\ge5g_2-Pm$ gives
+\begin{equation}
+ g_2\ge L_\beta-O(1),\qquad L_\beta=\max\left\{\beta m,\frac{20\beta m-Pm-D_*}{14}\right\},
+ \qquad D_*=\sum_{i=1}^{19}d_i .
+ \label{forced}
+\end{equation}
+
+\newpage
+\section{What marks a word as a candidate?}\label{markdef}
+Use the capped table of page 4. For some integer $s$ in (\ref{range}), let $n'=\floor{0.4s}$. Take two blocks of length $n'$, one ending by $a$ and one ending at $m$. Replace each by a word of the same length and weight, preserving all other bits. A key records the positions and cumulative weights at the endpoints, the two integer changes of block link and the carry from the final low label into the bin. Require
+\[
+ |l_P|\le m2^{1.004n'},\qquad |l_T|\le 3m2^{n'} .
+\]
+If a block begins at $i$ and ends at $t$, its change in $C$ is $2^i3^{k-W(t)}l$. Division by $A$ modulo $D$ gives the change in $y$. The prefix change is divisible by $G3^r$ modulo $D$ and keeps the low label. The final change adds $[2^{-(h+n')}l_T]_D$ to $y$ modulo $D$. Record whether the low label plus the residue of this last change modulo $G$ reaches $G$.
+
+\topic{A witness for one word}
+Call a word marked if it occurs in a root tuple of nine distinct regular words in one bin with at least $2^{0.1428s-2\sqrt m}$ common keys giving distinct fourth bins. Each key must satisfy the following conditions.
+\begin{itemize}
+\item All four pairings of original and changed pieces belong to the capped table and are regular. The tuples occupy four distinct bins, one bin per corner. All nine use the same changes and carry, preserving the eight signed gaps and the eight full link differences.
+\item At each corner, $\widehat g_9>0.000905m$ on every compatible partition. Every pair there has $\widehat g_2>0.000105m$ on every partition compatible with that pair. The tests include the single block.
+\item Apply also the column restriction of [1, (22)]. If $f_r$ is the fraction of columns with absolute sum of the nine signs equal to $r$ and $D_H$ is the mean pairwise distance divided by $m$, require
+\[
+ \theta(D_H-0.493)+0.111f_1+0.281f_7+0.912f_9<0 ,
+\]
+where $\theta=9\log((v^5+v^{-5})/(v^3+v^{-3}))$, $v=1.3684$. One may drop this last test without changing the equivalence below.
+\end{itemize}
+These are tests on the words and their destinations. They do not require prior knowledge of a violating set.
+
+
+\newpage
+\section{Why the sharper pair test is necessary}
+We show that if (\ref{failure}) holds in (\ref{range}), all but a vanishing fraction of the $M$ selected words are marked. Remove irregular words. By [1, Theorem 5], at most $R2^{-0.006m+o(m)}$ bins contain even one tuple failing the column test. Remove these bins as well. This costs $o(M)$ by (\ref{cost}).
+
+\topic{Rectangle count from a positive fraction of the words}
+Start with \emph{any} subset of the remaining words of size at least $\epsilon_0 M$ for fixed $\epsilon_0>0$. Use only these words at the four corners. For each bin $z$ and key $u$ let $a_{zu}$ be the number of its starting words that admit the key. By the rectangle count of [1, pp.~7--9] before its nine-fold selection, with $W=0.8016$, $D_0=0.7284$, we have
+\begin{equation}
+ \#\{(z,u):a_{zu}>0\}\le |\E|2^{Ws+O(\log m)},\quad
+ \sum_{z,u}a_{zu}\ge|\E|2^{(1+D_0)s-O(\log m)} .
+ \label{rectmass}
+\end{equation}
+For clarity, the product mass in (\ref{cost}) forces $e_a<0.002m$ by Hoeffding's inequality. End the earlier block at a minimum of $e_l-0.004l$ for $n'\le l\le a$. The two backward drops within the blocks are at most $0.004n'$ and $O(1)$, giving the link ranges and individual negative log product masses at least $0.947n'$ and $0.949n'$.
+
+Fix positions, endpoint and minimum data at polynomial cost. Within each choice of outside bits the two blocks form a bipartite graph. If their negative log masses are $l_P',l_T'$, at least half the edges lie in parts with at least $2^{l_P'+l_T'+s-b-O(\log m)}$ edges each, by counting outside strings. Pairing prefixes at a tail, then tails at a prefix pair, gives at least $2^{l_P'+l_T'+3(s-b)-O(\log m)}$ rectangles per edge on average. This is $2^{D_0s-O(\log m)}$ or more. As in [1], the final change is determined by the low class of the destination using the subspace theorem, and the earlier change has polynomial multiplicity at a fixed destination. This permits the distinct-corner restriction in the graph count and gives polynomial loss in passing from keys to distinct fourth bins for one tuple. A fixed positive fraction of $M$ changes only the polynomial factors.
+
+\newpage
+\section{Count pairs before choosing nine}
+Let $c=W-D_0=0.0732$. Retain cells $(z,u)$ of size at least
+$L=2^{(1-c)s-O(\log m)}$, using half the lower bound on the mean from (\ref{rectmass}). At least half the mass remains. Flag an ordered pair within a cell if it fails $\widehat g_2>0.000105m$ at any corner on any compatible partition. A pair at a designated corner and the key determine the starting pair by reversal, so the number of flagged pair incidences is at most
+\begin{equation}
+ 4 R\,2^{0.00010511m+Ws+o(m)}
+ \label{pairbad}
+\end{equation}
+by (\ref{small}). A key fixes the two integer block changes and their positions, and a weight and link determine the piece. This is why the same pair can be charged at most once per key and corner.
+
+Remove cells in which more than $1/100$ of the ordered distinct pairs are flagged. The lost \emph{word incidences} are at most $O(1)/L$ times (\ref{pairbad}), since each deleted cell has size at least $L$. This loss is exponentially small relative to (\ref{rectmass}), as
+\[
+ 0.00010511m < (0.99-2c)s\le 2s-b-2cs.
+\]
+This step pays for two slots. Filling the other seven slots before discarding these cells would have incurred the larger loss in [1].
+
+In each remaining cell a uniform ordered sample of nine distinct words avoids flagged pairs with probability at least $1-36/100$. Its words remain distinct at each corner by reversibility. Convexity, or the size bound $a_{zu}\ge L$ for the eight additional slots, gives at least
+\begin{equation}
+ |\E|2^{9s+(9D_0-8W)s-O(\log m)}
+ =|\E|2^{9s+0.1428s-O(\log m)}
+ \label{inc}
+\end{equation}
+incidences. If the reduced nine-word score fails at a corner, (\ref{small}) and reversal charge at most $4R2^{0.00091408m+Ws+o(m)}$ incidences. This is negligible by $0.00091408m+9cs<0.001m$.
+
+There are at most $|\E|2^{9s}$ starting tuples, so some tuple has at least $2^{0.1428s-O(\log m)}$ good keys, enough after the polynomial destination loss. If a positive fraction of the original words remained unmarked, apply the argument using only those words, after the initial negligible deletions. It would mark nine of them, a contradiction.
+
+\newpage
+\section{An equivalent search with no incidence loss}\label{fresh}
+For each word take the twenty blocks ending at first attainment of $\floor{ik/20}$ ones, $1\le i<20$, and at $m$ for the last block. Its profile records these cuts, their weights, $W(J)$, and the position and weight of a minimum on each future suffix starting at a cut, breaking ties by first occurrence. This also makes the split at $J$ compatible. There are polynomially many profiles.
+
+Count the following ordered tuples in the capped table, and call their total $N_{\rm mark}$.
+\begin{enumerate}
+\item Choose nine distinct marked words in one bin with a common twenty-block profile.
+\item Require $\widehat g_9>0.000990m$ and $\widehat g_2>0.000123m$ for every pair, in each case on every compatible partition with at most $n_0$ blocks.
+\end{enumerate}
+This is a fresh tuple. Each of its words must participate in a genuine nine-word rectangle witness, but their witnesses can differ. Requiring all nine to use one common key here would change the proof.
+
+\result{th:mark}{Necessary and sufficient exponential test}
+The existence of a sequence satisfying (\ref{failure}) in (\ref{range}) at minimum weight is equivalent to
+\begin{equation}
+ \limsup_{m\to\infty}\frac1m\log\left(1+
+       \max_{\text{original profiles}}\frac{N_{\rm mark}}R\right)>0.001 .
+ \label{marked}
+\end{equation}
+Equivalently use the largest $W^*_{9,\tau}$ in (\ref{filtered}) for this test, also maximizing over the twenty-block profiles, and replace $0.001$ by $0.001-9\KL_2(p\Vert\tau)$.
+
+\textbf{Proof.} Necessity starts with the selected words of (\ref{failure}). At least half the bins have at least $2^{s-1}$ marked selections eventually. Take a most populous twenty-block profile in each such bin. This gives $|\E|2^{9s-O(\log m)}$ tuples. A failed pair can be filled out in at most $2^{7s}$ ways in the selected words. By (\ref{small}) the total loss for the two score tests is at most
+\[
+ 36R2^{0.00012311m+7s+o(m)}+R2^{0.00099908m+o(m)} ,
+\]
+negligible by (\ref{cost}). Conversely $N_{\rm mark}\le\sum_z\min(F(z),2^{s_0})^9$, so the dyadic argument on page 4 applies. Equation (\ref{filtered}) and polynomial profile count prove the last equivalence. \hfill$\square$
+
+\newpage
+\section{A sixth moment for each bias}\label{cert}
+Here are details for reproducing (\ref{rates}). Use the renewal estimate of [4, Lemma 9] in the valuation classes of [5, Lemma 13]. For $t=\lambda$ or $\tau$ take the mean $a$ and absolute half-difference $b'$ of the two correlations $c_{r,2,t}(z),c_{r,2,t}(z+2^{r-1})$. Sort the two lists separately within each valuation of $z$ modulo $2^{r-1}$, with zero a singleton. The average over the resulting ranks of
+\[
+ \Phi_6(a,b')=15a^4(b')^2+15a^2(b')^4+(b')^6
+\]
+is denoted $B_r^*$. If $M_l=\av_z c_{l,2,t}(z)^6$, the estimate is
+\[
+ M_{s+r}-M_{s+r-1}\le M_s B_r^*,\qquad
+ B_r^*\le(\eta-1)\eta^{r-1}\ \Longrightarrow\ M_l\ll\eta^l .
+\]
+Indeed conditioning at depth $s$ leaves translates and odd dilations of the remaining input law. Averaging over the last two lifts cancels terms of odd total contrast degree. Taking absolute values and pairing by rank bounds the remaining monomials. All coefficients above are positive. The second implication is induction, enlarging the constant at the first $r$ lengths.
+
+Use the exact cyclic products at depth 20 with the two moduli of [4]. Input weights are rounded up on the $2^{-19}$ grid. Continue the slope recursions with 64 initial ranks and 64 bins per doubling in each residue modulo 64, rounding up on the $2^{-42}$ grid as in [5, pp.~27--28]. The archived $U_{r,i}$ are numerators divided by $2^r2^{42\cdot6}$. Pool valuations at least six for $i=6$. Start with $\sum_{i=0}^6 U_{21,i}$, and round up each step on the $2^{-96}$ grid, using
+\[
+ b_r=\sum_{i=0}^5 U_{r,i}
+ +\min\{U_{r,6},(A_0^6/2)^6 b_{r-6}\},\quad
+ A_0=2(t^2+(1-t)^2).
+\]
+The minimum uses the even-shift recursion six times [5]. In both rows $B_{69}^*\le b_{69}<(\eta-1)\eta^{68}$.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$ & Upper bound on $b_{69}$ & $\eta$ & Upper bound on $\log\eta$\\ \midrule
+0.6308 & 0.0000722230 & 1.000071871 & 0.00010369\\
+0.6315 & 0.0000762396 & 1.000075848 & 0.00010943\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+\section{Measuring the dependence across blocks}\label{spacepage}
+Take one fixed profile of the twenty blocks of page~\pageref{fresh}. In fact the next entropy argument works with any bounded number $n$ of compatible blocks. For a law on eligible tuples, let $H$ be Shannon entropy and put
+\begin{align}
+ \eta_\delta&=8\log(2G-1)-H(\gap),\qquad M_i=8B_i-H(\bZ_i),\nonumber\\
+ \tc&=\sum_i M_i-\eta_\delta .\label{dependence}
+\end{align}
+Thus $M_i$ measures concentration in a block relative to uniform binary offsets. The subtraction charges the restriction on the signed gaps once. These are entropies across the selected bins, before revealing which bin supplies the tuple. The law used in (\ref{dependence}) will be specified separately for the two counts.
+
+\topic{What arithmetic alone gives}
+Let $E_i=e_{t_i}$, $d_i=E_i-\min_{l\ge t_i}e_l$ and $D_*=\sum_{i=1}^{19}d_i$. They are fixed on our twenty-block profile. In particular $d_0=d_{20}=0$. Define
+\begin{equation}
+ D_{\rm eff}=D_*-\tfrac18\sum_i H(\bZ_i\mid\gap).
+ \label{effective}
+\end{equation}
+For every law on this profile,
+\begin{equation}
+ \tc\le19\eta_\delta+8D_{\rm eff}+o(m).
+ \label{spacing}
+\end{equation}
+The correction in (\ref{effective}) is available if the same gap produces many local offsets. For one deterministically selected history per gap it vanishes.
+
+\textbf{Proof.} Write $L_i=\alpha v_i$ and $D_i=3^{k-W(t_i)}$ as on page 6. Our cuts satisfy $L_i\le(m+x)/20+O(1)\le J+O(1)$ by $20(1-d)>1$. Also $B_i-d_i\le L_i$ since the future minimum does not exceed $E_{i+1}$. For one pair let $S_i$ be the suffix link at $t_i$ and $\Delta$ the difference from its anchor. Then
+\[
+ 2^{t_i}\Delta S_i\equiv A\delta\pmod{D_i},\qquad
+ 0\le S_i\le mD_i2^{d_i}/3 .
+\]
+The bound follows by writing the contributions to $S_i/D_i$ as $2^{E_i-e_l}/3$. Pairs with equal binary offset in this block have equal $\Delta S_i$ modulo $2^{B_i}$, by the link identity.
+
+\newpage
+\section{Spacing and the weight of all 36 pairs}\label{mixedpage}
+Subtract the congruences for two pairs with equal block offset but distinct gaps, and put
+\[
+ a'=\delta-\widetilde\delta,\quad U=2^{m+h-t_{i+1}}a',\quad
+ Y=U-(\Delta S_i-\Delta\widetilde S_i)/2^{B_i}.
+\]
+Then $D_i\mid Y$ and $|U-Y|/|U|\le 2m2^{x-h}$. Equality $U=Y$ requires $D_i\mid a'$, hence $|a'|\ge2^{B_i-d_i}$. Otherwise in the $p$-adic subspace theorem [6] take $U,U-Y$ at infinity and the coordinates at 2 and 3. The product is at most
+\[
+ \frac{|U|\,|U-Y|}{2^{m+h-t_{i+1}}D_i}\le 2m|a'|2^{d_i-B_i}.
+\]
+At heights at most $2^{O(m)}$, exponential smallness would force a fixed rational ratio on a subsequence, impossible since $Y/U\to1$ and $Y\ne U$. The signed interval therefore permits at most $2^{J-B_i+r_i+o(m)}$ gaps per single offset, using $r_i=\max(d_i,B_i-J)$ for arbitrary cuts. This argument only needs a common upper bound on the drops and fixed cuts and weights. On our twenty blocks $r_i=d_i+O(1)$. Apply to eight coordinates to give $H(\gap\mid\bZ_i)\le 8(J-B_i+d_i)+o(m)$. Using the chain rule for $H(\gap,\bZ_i)$ and summing proves (\ref{spacing}). \hfill$\square$
+
+\topic{A local moment under the nine-word weight}
+For nine offsets including $z_0=0$ let
+\[
+ F_i(\mathbf z)=\frac58\sum_{0\le j<l\le8}\log c_{B_i}(z_l-z_j),
+ \qquad P_\times=(5P+Q_6)/6 .
+\]
+If $\mathbf z$ is uniform on eight offsets, then
+\begin{equation}
+ \av_{\mathbf z} c_{B_i,9,\tau}(\mathbf z)\,2^{F_i(\mathbf z)}
+ \ll 2^{(9/2)P_\times B_i}.
+ \label{mixed}
+\end{equation}
+Indeed under the density on the left, before the factor $2^{F_i}$, the differences come from nine independent $\mu_{B_i,\tau}$ inputs. Each input belongs to eight pairs. Generalized H\"older for independent variables bounds the product integral by the product of the 36 eighth norms. One can integrate one input at a time, applying ordinary H\"older to its incident factors, with constant factors one to fill any unused share. The eighth power of a pair factor has mean
+\[
+ \av_z c_{B_i,2,\tau}(z)c_{B_i}(z)^5
+ \le (\av c_{B_i,2,\tau}^6)^{1/6}(\av c_{B_i}^6)^{5/6}.
+\]
+Use (\ref{rates}) and $36/8=9/2$. No independence between the 36 differences is needed.
+
+\newpage
+\section{A bound for the sum in equation (25)}\label{rawpage}
+In [1, (25)] it suffices to use roots passing the stronger tests on page~\pageref{markdef}. Indeed start the rectangle count on a largest twenty-block profile, at polynomial cost. In (\ref{inc}) discard roots with fewer than $2^{0.1428s-\sqrt m}$ good keys. They cost at most $|\E|2^{9s+0.1428s-\sqrt m}$ incidences. The rest pass the distinct-destination test and contribute at most $2^{0.8016s+O(\log m)}$ keys per root. This leaves at least $|\E|2^{9s-0.6588s-O(\log m)}$ distinct roots, as required.
+
+Use this subcollection on a fixed compatible partition. For each $\gap\in\Omega$ choose a history attaining $g(\gap)$ in (\ref{old}). Use the probability
+\[
+ p_{\gap}=\frac{2^{g(\gap)}}{\sum_{\beta\in\Omega}2^{g(\beta)}} .
+\]
+All quantities in (\ref{dependence}) here are computed using this probability and these histories.
+
+\result{th:raw}{Charging the original weight}
+Put $C_W=0.00189159m$ on arbitrary compatible cuts. On our twenty blocks take $C_W=\tfrac92(5L_{0.000105}-P_\times m)$ instead. Then
+\begin{equation}
+ \boxed{\quad \log W(\Omega)\le \tc-C_W+o(m).\quad}
+ \label{raw}
+\end{equation}
+Thus $\tc\le0.0028m+o(m)$ suffices throughout (\ref{range}), without a drop restriction. For twenty blocks the part with $g(\gap)\le g_0$ satisfies
+\begin{equation}
+ \log W_{\le g_0}\le
+ \frac{19g_0+8D_*-C_W}{20}+o(m).
+ \label{cutoff}
+\end{equation}
+If $D_*\le0.00001m$, then $C_W\ge0.00272137m$. At $g_0=0.001095m$ the exponent is at most $0.0009081815m+o(m)$, below the target for (\ref{old}).
+
+\textbf{Proof.} For any probability $P'$ with reference $Q'$ and real $F$, the variational inequality is $\av_{P'}F\le\KL_2(P'\Vert Q')+\log\av_{Q'}2^F$, by Jensen. Apply it to $\log c_{B_i,9,\tau}+F_i$ with the observed local law against uniform offsets. By (\ref{mixed}),
+\[
+ \av g+\sum_i\av F_i\le\sum_i M_i+(9/2)P_\times m+o(m).
+\]
+Every pair passes the test, so $\sum_i F_i\ge(9/2)5\cdot0.000105m$. On twenty blocks use $L_{0.000105}$ in place of $0.000105m$ by (\ref{forced}), up to $O(1)$. Now $\log W=\av g-\eta_\delta+O(1)$ gives (\ref{raw}). Restrict to the stated score range and renormalize the law there. Combine (\ref{raw}) and (\ref{spacing}) with $\log W_{\le g_0}\le g_0-\eta_\delta+O(1)$, giving weights $1/20$ and $19/20$ respectively. \hfill$\square$
+
+\newpage
+\section{A counting test without weighted sampling}\label{levels}
+The criterion in (\ref{raw}) can be tested on level sets without sampling the probability $p_{\gap}$. For a fixed choice of a maximizing history per gap, group the gaps by
+\[
+ l=\floor{g(\gap)},\qquad \Omega_l=\{\gap:l\le g(\gap)<l+1\}.
+\]
+There are $O(m)$ groups since the biases are fixed in $(0,1)$. Discard empty groups. For each block let $n_i(z)$ count gaps of this group projecting to offset vector $z$ and set
+\begin{equation}
+ U_l=\sum_i\left(8B_i+
+  \sum_{z:n_i(z)>0}\frac{n_i(z)}{|\Omega_l|}
+                       \log\frac{n_i(z)}{|\Omega_l|}\right)
+    -8\log(2G-1)+\log|\Omega_l| .
+ \label{profile}
+\end{equation}
+The same proof as for (\ref{raw}) with the uniform law on $\Omega_l$ gives
+\[
+ \log W(\Omega)\le\max_l U_l-C_W+o(m).
+\]
+Indeed varying the log score by less than one costs at most one bit per group in this estimate, and the groups add polynomially. Thus a possible failure must keep the same eight signed gaps on a score level whose \emph{simultaneous} projection concentrations exceed the allowance. Measuring the number of possible offsets in each block without their multiplicities does not compute (\ref{profile}).
+
+\topic{How much of the score range did the test remove?}
+On our twenty blocks each strengthened root passes $\widehat g_9>0.000905m$. Adding (\ref{omit}) over the twenty choices and using $\sum_i\Gamma_{9,i}\ge C_W-O(1)$ gives $19g_9\ge20\cdot0.000905m+C_W-8D_*-O(1)$. When $D_*\le0.00001m$ this already forces $g_9>0.00109165m$ eventually. The extra range up to $0.001095m$ in (\ref{cutoff}) is narrow.
+
+\topic{What remains of the original weight}
+On a twenty-block profile with $D_*\le0.00001m$ remove all terms covered by (\ref{cutoff}). If the remaining weight exceeds the target by a fixed exponential margin, some level with $l>0.001095m-O(1)$ then has both
+\[
+ U_l>0.00362984m,\qquad
+ 8\log(2G-1)-\log|\Omega_l|>0.000186m
+\]
+eventually. The second inequality follows by (\ref{spacing}) and the sharper threshold $0.00090847118+0.00272137$ on $U_l$ before rounding.
+
+\callout{The remaining levels could have very few patterns with very high tilted scores. The score pays for all binary inputs that realize an offset. Equation (\ref{filtered}) additionally checks which anchors actually work. This distinction leads to the stronger bound on the next two pages.}
+
+
+\newpage
+\section{A stronger estimate for genuine tuples}
+Take any nonempty subfamily of $N$ tuples from the marked count on a single twenty-block profile. Use its uniform probability, including all multiplicities of signed gaps. For the local input vector $\mathbf X_i=(X_{i0},\ldots,X_{i8})$ define
+\[
+ A_i=\KL_2\big(\operatorname{law}(\mathbf X_i)\ \Vert\,
+                              \mu_{B_i,\lambda}^{\otimes9}\big).
+\]
+
+\result{th:true}{A bound using the true first input}
+Take $C_N=0.00407958m$, raised to $0.00560618m$ if $D_*\le0.0001m$ on the twenty blocks. With (\ref{dependence}) in this actual tuple law,
+\begin{align}
+ \log(N/R)&\le \tc-C_N+o(m)\label{true}\\
+          &\le 19\eta_\delta+8D_{\rm eff}-C_N+o(m).\nonumber
+\end{align}
+In particular a violation requires $\tc>0.00507958m$ in some profile for large $m$. On other compatible partitions use the first inequality with the smaller saving.
+
+\textbf{Proof.} The offset $\bZ_i$ is known from $\gap$, the lift, and the previous inputs by (\ref{trans}). Conditional entropy and the polynomial choice of lifts give
+\begin{align*}
+ \log N
+ &\le H(\gap)+\sum_i H(\mathbf X_i\mid\bZ_i)+O(\log m)\\
+ &= H(\gap)+\sum_i\{H(\mathbf X_i)-8B_i+M_i\}+O(\log m).
+\end{align*}
+Since all nine concatenated words have weight $k$, $\sum_i H(\mathbf X_i)=9m d_\lambda-\sum_i A_i$. Hence
+\begin{equation}
+ \log(N/R)\le \tc+9m\KL_2(p\Vert\lambda)-\sum_i A_i+o(m).
+ \label{chain}
+\end{equation}
+We bound the last sum using the actual anchor in each block. Under the reference product law, the variable
+\[
+ L_i'=\sum_{l=1}^8\big[5\log c_{B_i}(X_{il}-X_{i0})
+                                  -\log K_{B_i}(X_{i0})\big]
+\]
+satisfies $\av(2^{L_i'}\mid X_{i0})=1$ by the definition of $K_B$ on page 7. Therefore $A_i\ge\av_{\rm actual} L_i'$ by the variational inequality. This comparison conditions on a single anchor and pays for its eight partners separately.
+
+\newpage
+\section{Which score levels can still matter?}\label{budgetpage}
+Every anchor is regular. The eight pairs with that anchor have $g_2>0.000123m$. Summing the preceding inequalities yields
+\[
+ \sum_i A_i\ge8(5\cdot0.000123-P-0.00000130)m=0.00408008m.
+\]
+If $D_*\le0.0001m$ on the twenty blocks, (\ref{forced}) raises the pair score to at least $0.000161165m-O(1)$, giving $0.00560668m-O(1)$ instead. Subtract $9m\KL_2(p\Vert\lambda)<0.000000495m$ in the saving and use (\ref{spacing}). This proves Theorem~\ref{th:true}. \hfill$\square$
+
+\topic{A criterion on the actual score, independent of its maximum}
+For the same subfamily, we also have
+\begin{equation}
+ \log(N/R)\le\av_{\rm actual}g_9+0.00000908m-\eta_\delta+o(m).
+ \label{mean}
+\end{equation}
+Indeed replace the reference in (\ref{chain}) by the bias $\tau$. Mapping each nine-input vector to its offsets cannot increase relative entropy. Since their reference density is $c_{B_i,9,\tau}$ against uniform offsets, its contribution to the lower bound on $A_i$ at this bias is $M_i-\av_{\rm actual}\log c_{B_i,9,\tau}(\bZ_i)$. Substitution gives (\ref{mean}). Equivalently, use the adaptive sampling law of page 6 as a code conditional on the given gap and lift.
+
+Combine (\ref{true}) with (\ref{mean}) to cancel $\eta_\delta$. We obtain
+\begin{equation}
+ \log(N/R)\le
+ \frac{19(\av_{\rm actual}g_9+0.00000908m)+8D_{\rm eff}-C_N}{20}
+ +o(m).
+ \label{budget}
+\end{equation}
+In particular if $D_*\le0.0001m$, the tuples with $g_9\le0.001296m$ have count at most $R2^{0.000999517m+o(m)}$. The coefficient is below $0.001$. Page~\pageref{refinement} extends this to the same bounds on mean score and $D_{\rm eff}$.
+
+\callout{The two cutoffs answer different questions. Page~\pageref{rawpage} bounds an unfiltered sum of maxima in [1, (25)] on strengthened roots. Here we bound the number of genuine marked tuples directly. The higher cutoff does not bound that original sum of maxima.}
+
+\newpage
+\section{An improvement when local offsets vary}\label{refinement}
+The stronger saving $0.00560618m$ in Theorem~\ref{th:true} also applies up to $o(m)$ when $D_{\rm eff}\le0.0001m$ and $\rho:=\log(N/R)\ge0.00099916m$, even if $D_*$ is larger. This uses the distribution of the eight pairs with the actual anchor.
+
+For partner $l$ let $H_l$ be the entropy of the ordered pair of words in the tuple law. Given this pair there are at most $2^{7s_0}$ choices for the remaining seven words, so $H_l\ge\log N-7s_0$. Write
+\[
+ \eta_l=\log(2G-1)-H(\delta_l),\quad
+ D_l=D_*-\sum_i H(Z_{il}\mid\delta_l),\quad
+ G_l=\av g_2(0,l) .
+\]
+The two-input versions of (\ref{chain}) and (\ref{mean}) at bias $\lambda$ give, with $u=\rho-7s_0-0.00000011m$,
+\begin{align*}
+ u&\le G_l-\eta_l+o(m),\\
+ u&\le 19\eta_l+D_l-5G_l+Pm+o(m).
+\end{align*}
+For the second line use the single-coordinate spacing bound and lower bound each input divergence by the expectation of $5g_{2,i}$ minus $PB_i+O(1)$. The reference exponential moment is bounded by (\ref{rates}), since the difference of two independent reference inputs has density $c_{B_i}$. The chain proof uses entropy only, so it applies to this possibly nonuniform pair law.
+
+Multiply the first line by 19 and add the second. Then $14G_l\ge20u-D_l-Pm-o(m)$. The average of the $D_l$ is at most $D_{\rm eff}$ because
+\[
+ \sum_{l=1}^8 H(Z_{il}\mid\delta_l)\ \ge\ H(\bZ_i\mid\gap).
+\]
+Here $u\ge0.000123m$. Thus the average of the $G_l$ is at least $0.000161165m-o(m)$. Inserting this average in the anchor calculation on page~\pageref{budgetpage} proves the claim.
+
+\callout{For a subfamily with $D_{\rm eff}\le0.0001m$ and mean $g_9\le0.001296m$, either $\rho<0.00099916m$ already or the improved bound gives $\rho\le0.000999517m+o(m)$. This test depends on the law of the particular subfamily.}
+
+\newpage
+\section{How widely must a pattern recur?}\label{recurpage}
+Suppose a profile of marked tuples gives $N\ge R2^{(0.001+\eps)m}$ with $D_*\le0.0001m$. Include all these tuples in the pattern counts $n_{\gap}$. Put
+\[
+ \Omega_+=\{\gap:n_{\gap}/N\ge 2^{-8J+0.000305m}\}.
+\]
+Then $|\Omega_+|\le2^{8J-0.000305m}$. Each of its patterns occurs in at least
+\begin{equation}
+ 2^{h-8J+0.001179m-o(m)}
+ \label{many}
+\end{equation}
+distinct bins. Indeed in a fixed bin there are at most $2^{s_0}$ anchor words. The gap and anchor fix the other labels $y$. Each label has only $O(m)$ words since $C$ is fixed modulo $D$, $0\le C\le kD/3$ and its exact value fixes the word by (\ref{word}). The claim follows by division and $0.001+0.000305-0.00012515>0.001179$.
+
+\topic{Why this is one common set for almost all the tuples}
+If a fraction $2^{-v}$ of the tuples lies outside $\Omega_+$, on that subfamily the largest gap probability is at most $2^{-8J+0.000305m+v}$. Consequently its deficit is at most $0.000305m+v+O(1)$. Apply (\ref{true}) to this subfamily alone. It gives
+\[
+ 20v\ \ge\ (0.001+\eps+0.00560618-8\cdot0.0001
+                            -19\cdot0.000305)m-o(m).
+\]
+The coefficient on the right is $0.00001118+\eps$. Thus the outside fraction is exponentially small. The low-score fraction on page~\pageref{budgetpage} is also exponentially small. The two deletions can be made together.
+
+\topic{A test by the number of supporting bins}
+In particular if no signed pattern occurs in as many as (\ref{many}) bins, the marked count in this drop range cannot violate the target. For a numerical test one may use the smaller threshold $2^{h-8J+0.001179m}$ for all sufficiently large $m$, by the strict margin above. If large drops are present instead, the second line of (\ref{true}) retains the correction for offsets varying at a fixed gap. When applying that correction after deleting tuples, the entropy must be recomputed on the new subfamily.
+
+\newpage
+\section{Measuring the loss in the maximum}\label{example}
+Use the finite example from [1, p.~22], $(m,k,h)=(22,14,10)$ with $a=5$, $G=6561$. The depth is lowered from 20 to expose repeated patterns. Among bins with at least 17 hits in this profile, exactly 220 nine-subset patterns occur in three bins. They arise by choosing nine of the twelve low labels shared by bins $14,194,464$ in increasing order. All three realizations have the same $\Delta C$, since the difference of two links cancels their common five-bit prefix within each bin.
+
+For each pattern take the one-block offset $[-D^{-1}\Delta C]_Q$. The table sums over all 220 scans. Counts refer to anchor inputs, before weighting.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Constraint added in the scan & Remaining anchors\\ \midrule
+All inputs for each offset vector & 922,746,880\\
+Each of the nine words has weight 14 & 1,379\\
+All prefixes survive & 935\\
+The full integer differences equal $\Delta C$ & 935\\
+The actual high bins agree & 935\\
+All nine words have the specified profile & 660\\
+Bin has at least 17 profile hits & 660\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+ \includegraphics[width=0.98\linewidth]{build/recurring-plot.pdf}
+\end{center}
+{\small\color{slate}For each pattern the numerator is its unrestricted one-block $c_{m,9,\tau}$. The denominator is the contribution of the three selected inputs to that same average. Each scan tests $2^{22}$ anchors.}
+
+Once all weights are 14, each input contributes equally, and the ratio to selected weight is then only $6/3$ or $7/3$. This identifies a large loss from omitting the weight in these examples. It gives no asymptotic saving on the original sum. The sample tests the anchor filter and does not purport to realize the asymptotic rectangle hypotheses.
+
+
+\newpage
+\section{The remaining obstruction}\label{openpage}
+For each twenty-block profile of the marked count on page~\pageref{fresh} perform the following deletions. Use only the prescribed data of the capped table.
+\begin{enumerate}
+\item When $D_*\le0.0001m$, discard tuples with $g_9\le0.001296m$. Also discard patterns supported in fewer than $2^{h-8J+0.001179m}$ bins, measuring support in the profile before the deletions.
+\item At larger drops keep the profile. One may separately discard a subfamily using page~\pageref{refinement} or if the right side in (\ref{budget}) before the $o(m)$ term is at most $0.001m$. Measure entropies in that subfamily. Use at most polynomially many such tests.
+\end{enumerate}
+
+Let $a_{\rm rem}$ be the successful anchor probability of page 6 for this remaining family. Uniformly over the original and twenty-block profiles at minimum weight, the following estimate is equivalent to the desired bin bound in (\ref{range}).
+\begin{equation}
+ \boxed{\quad
+ G^{-8}\sum_{\gap,\ell,\mathcal H}
+       a_{\rm rem}(\gap,\ell,\mathcal H)\,2^{g_9(\mathcal H)}
+ \ \le\ 2^{(0.001-9\KL_2(p\Vert\tau))m+o(m)} .
+ \quad}
+ \label{final}
+\end{equation}
+Indeed sufficiency follows by contradiction from Theorem~\ref{th:mark}. A violating profile has positive exponential margin. At small drops the first step deletes an exponentially small fraction by pages~\pageref{budgetpage}--\pageref{recurpage}. The second step cannot remove the margin. Now use (\ref{filtered}). Necessity follows from the capped ninth moment. This equivalence does not require that a common key be shared by the new group of nine.
+
+\topic{What to look for in a candidate}
+A score alone is insufficient. For example, holding a gap and lift fixed, the distribution of the total number of odd steps over binary anchors can be measured before asking whether all nine weights equal $k$. Any upper bound on the mass at those individual weights can be used in $a_{\rm rem}$, followed by the exact quotient test. The calculation on page~\pageref{example} shows how large this correction can be. We lack a uniform estimate for this probability on the highly recurrent, high-score patterns, as well as control of the profiles with large effective drops.
+
+The original unfiltered question remains open beyond the tests on pages~\pageref{rawpage}--\pageref{levels}. The corrected count (\ref{final}) is an alternative way to settle the lower window. Neither an excessive unfiltered sum nor a failure of this auxiliary bin bound would, by itself, exhibit a Collatz counterexample.
+
+\newpage
+\section{A finite search for a least counterexample}\label{least}
+A positive Collatz counterexample exists if and only if
+\[
+ \exists u\ge2\quad \forall t\ge1\quad T^t(u)\ge u .
+\]
+Indeed a least counterexample cannot descend, and any such $u$ avoids 1. For a proposed prefix of length $m$, the exact search is particularly simple. Write $C_t$ for its first $t$ bits' link. The positive starts $u\ge2$ with these bits and no descent by $m$ are exactly
+\begin{equation}
+ u\equiv u(w)\pmod {2^m},\qquad
+ u\le\min_{\substack{1\le t\le m\\2^t>3^{W(t)}}}
+          \floor{\frac{C_t}{2^t-3^{W(t)}}},
+ \label{interval}
+\end{equation}
+where the empty minimum is infinite. This follows by substituting the affine formula at each cut. To certify a counterexample one needs the same finite $u$ at every length. The finite tests can be nested under any fixed upper bound on $u$.
+
+\topic{Direct computation and a bound beyond the scan}
+The independent scan in \texttt{first\_descent.csv} finds a strict shortcut descent for every $2\le u<2^{26}$. The longest wait was 376 steps, first attained at $63{,}728{,}127$. On these starts, the first descent agreed with the first time $2^t>3^{W(t)}$. We use the actual descent in excluding the starts.
+
+Suppose that $u\ge 2^{26}$ has no descent and $t$ is its first multiplicative drop. Write $k=W(t)$, necessarily positive for an odd start. An even start descends immediately. Then $t=\floor{\alpha k}+1$ because the last step is even and $2^{t-1}\le 3^k<2^t$. Before the $(i+1)$st one, its position is at most $\floor{\alpha i}$ by the first-drop property. Thus
+\[
+ C_t\le U_k,\quad U_0=0,\quad U_{i+1}=3U_i+2^{\floor{\alpha i}},\qquad
+ u\le\floor{\frac{U_k}{2^{\floor{\alpha k}+1}-3^k}} .
+\]
+Compute the floors as the bit length of $3^i$ minus one. For $1\le k\le15{,}600$ the largest upper endpoint is $58{,}068{,}030<2^{26}$ at $k=14{,}936$. The next $k$ gives $t=24{,}727$ and endpoint $206{,}178{,}386$. Thus a least counterexample must survive symbolically through 24,726 steps. The next endpoint merely ceases to exclude all larger candidates. This finite calculation is independent of the bin estimate.
+
+\newpage
+\section{Reproduction and sources}
+\topic{Checking the numerical work}
+\begin{itemize}
+\item \texttt{make check} includes \texttt{src/check\_recurring.py}. It checks the rational inequalities, the two renewal recursions, the cycle equation for every binary word through length 14, and the terminal comparison on 40,663 words across five cases. These tests verify finite identities and bounds. The proofs are not machine formalizations.
+\item \texttt{make reproduce-recurring} regenerates the 126 rows of \texttt{recurring\_kernel.csv} and the 220 rows of \texttt{recurring\_scores.csv}. It compares the files byte for byte and checks small scans against independent parity enumeration. The kernel code uses the existing integer slope and rank calculations.
+\item The same command repeats the scan below $2^{26}$ with a 2,048-step limit and a check before every potentially overflowing multiplication. The scan reports starts still open at the limit separately. Every range finished with none open. Python integer powers supply the weight thresholds. The checker uses unbounded integers for the recorded extrema and the bound in (\ref{interval}).
+\item In \texttt{recurring\_scores.csv} the mask selects nine labels from the sorted list in [1]. The two scaled columns round down the unrestricted correlation times $10^{12}$ and the ratio of that correlation to the selected contribution times $10^6$. For total weight $w$ in a scan the product numerator is $1263^w737^{198-w}$ over $1000^{198}$. All sums are integral before division. The exact repeated lifts and bin filters are checked separately from the binary weight scan.
+\item \texttt{make recurring} draws the vector plot and compiles this note.
+\end{itemize}
+\topic{References}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},itemsep=6pt,leftmargin=1.8em]
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/1ba6698103a32d114e6e408f93b438642775633d/output/pdf/bin-populations.pdf}{\emph{How many bins can recur?}} Theorems 1--5, the three-bin example and equation (25) on page 23.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/d008a0b72beb76f19a7ec605555472e0b072f119/output/pdf/atg-collatz.pdf}{\emph{Arithmetic tensor geometry and Collatz}}. Nonrepeating orbits and future minima.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/f75f55ba8d4a616d4e261564ec47011d12778a4a/output/pdf/link-windows.pdf}{\emph{Collatz links and high digits}}. The exact profile, shortcut inputs and equation (33).
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}. Lemmas 9--10 and the exact modular products.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/be42ccc7906752093fc902fc3eb92cd4c9e70c6f/output/pdf/compatible-suffixes.pdf}{\emph{Compatible suffixes}}. Valuation classes and Lemma 13.
+\item H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\endgroup
+\end{document}

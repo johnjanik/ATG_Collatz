@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+RECURRING := output/pdf/recurring-differences.pdf
 BINS := output/pdf/bin-populations.pdf
 SCATTERED := output/pdf/scattered-bins.pdf
 LINKS := output/pdf/link-windows.pdf
@@ -24,7 +25,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -49,6 +50,7 @@ check:
 	$(PYTHON) src/check_links.py
 	$(PYTHON) src/check_scattered.py
 	$(PYTHON) src/check_bins.py
+	$(PYTHON) src/check_recurring.py
 
 $(BUILD):
 	mkdir -p $@
@@ -126,6 +128,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-recurring: $(BUILD)/height_kernels $(BUILD)/recurring_scans $(BUILD)/descent_scan
+	$(PYTHON) src/descent_scan.py > $(BUILD)/first_descent.csv
+	cmp data/first_descent.csv $(BUILD)/first_descent.csv
+	$(PYTHON) src/recurring_kernel.py > $(BUILD)/recurring_kernel.csv
+	cmp data/recurring_kernel.csv $(BUILD)/recurring_kernel.csv
+	$(PYTHON) src/recurring_scores.py > $(BUILD)/recurring_scores.csv
+	cmp data/recurring_scores.csv $(BUILD)/recurring_scores.csv
+	$(PYTHON) src/check_recurring.py --binaries
 
 reproduce-bins: | $(BUILD)
 	$(PYTHON) src/bin_pairs.py > $(BUILD)/bin_pairs.csv
@@ -276,6 +287,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-links
 	$(MAKE) reproduce-scattered
 	$(MAKE) reproduce-bins
+	$(MAKE) reproduce-recurring
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -284,7 +296,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring
+
+recurring: $(RECURRING)
+
+$(BUILD)/recurring-plot.pdf: src/plot_recurring.py data/recurring_scores.csv | $(BUILD)
+	$(PYTHON) src/plot_recurring.py
+
+$(RECURRING): note/recurring-differences.tex $(BUILD)/recurring-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/recurring-differences.pdf $@
 
 bins: $(BINS)
 

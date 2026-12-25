@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Recurring signed differences (PDF)](output/pdf/recurring-differences.pdf) · [LaTeX source](note/recurring-differences.tex) · [Finite results](data/recurring_scores.csv)
+
 [How many bins can recur? (PDF)](output/pdf/bin-populations.pdf) · [LaTeX source](note/bin-populations.tex) · [Finite results](data/bin_pairs.csv)
 
 [Scattered Collatz bins (PDF)](output/pdf/scattered-bins.pdf) · [LaTeX source](note/scattered-bins.tex) · [Finite results](data/)
@@ -59,6 +61,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### What would a counterexample look like?
+
+[Recurring signed differences](output/pdf/recurring-differences.pdf) continues [equation (25) on page 23](output/pdf/bin-populations.pdf). It distinguishes a positive Collatz counterexample from a failure of the auxiliary bin bound. A failure of that bound would leave the ATG price question open.
+
+* **Orbits.** A counterexample exists exactly when some fixed integer $u\ge2$ has $T^t(u)\ge u$ for all $t\ge1$ under the shortcut map. Pages 2 and 24 give separate tests for cycles and divergence, and an integer interval for each parity prefix. The [finite scan](data/first_descent.csv) excludes every start below $2^{26}$ other than 1 by strict descent. An upper bound on the link at a first multiplicative drop forces a least counterexample to survive symbolically for at least 24,726 steps.
+* **Bins.** In the full range, one can equivalently count terminal residues with multiplicity. At minimum weight and $0.000125m<s\le0.00012515m$, Theorem 3 gives a necessary and sufficient test for failure with a fixed exponential margin along a sequence of lengths. Keep words participating in nine-word replacements at four corners. Count fresh tuples of nine such words in one bin. Each word may have its own replacement witnesses. This recovers the entire exponent of a violation.
+* **Equation (25).** On a sufficient subcollection of roots, all 36 pairs at each corner must have log correlation above $0.000105m$ on every compatible partition of bounded size. Theorem 4 bounds the logarithm of the normalized weighted sum by $\mathcal I-0.00189159m+o(m)$, where $\mathcal I$ sums the entropy deficits of the block offsets and subtracts the deficit of the signed gaps. Page 8 removes one block at a time from the score. For the split at $J$, a remaining score of at most $0.00090847m$ on the maximizing representatives suffices regardless of height. Page 17 gives a test using counts alone. With summed future height drops $D_*\le0.00001m$ at the nineteen cuts, this proves the required estimate for the part with log score at most $0.001095m$.
+* **Counting genuine anchors.** Theorem 5 uses the actual inputs to raise the score cutoff to $0.001296m$ for $D_*\le0.0001m$. In a violating profile with these drops, all but an exponentially small fraction of the tuples would lie on at most $2^{8J-0.000305m}$ signed patterns. Each must occur in at least $2^{h-8J+0.001179m-o(m)}$ different bins. Page 20 also bounds the count when the same difference produces many local offsets. Page 23 gives the remaining weighted count with exact anchor probabilities. Highly recurrent patterns with larger scores and profiles with large effective drops remain open.
 
 ### How many bins can support the same local structure?
 
@@ -297,11 +308,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-one PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-two PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns and the population bounds. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates and the first descent calculation. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -316,6 +327,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make recurring` | Plot the ratio of unrestricted to accepted weights and compile the note on recurring signed differences. |
+| `make reproduce-recurring` | Regenerate and compare the descent scan, depth-69 sixth moments at both biases and all 220 signed-pattern scans. |
 | `make bins` | Plot the population bounds and compile the note on repeated patterns. |
 | `make reproduce-bins` | Regenerate the eight pattern counts, compare them byte for byte and verify the population certificates. |
 | `make scattered` | Draw the shared tail labels and compile the note on scattered bins. |
@@ -338,7 +351,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 58 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 61 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -346,7 +359,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty vector figures and compile all twenty-one PDFs. |
+| `make note` | Render the twenty-one vector figures and compile all twenty-two PDFs. |
+
+### Recurring signed differences
+
+* Build the [descent scanner](src/descent_scan.cpp) with `make build/descent_scan`. Run `python3 src/descent_scan.py --bits 26 --depth 2048` to repeat the [dyadic ranges](data/first_descent.csv). The `open` column counts starts without strict descent through the selected horizon. The scanner stops on integer overflow. The [checker](src/check_recurring.py) computes the height envelope with exact powers.
+* The [sixth-moment tables](data/recurring_kernel.csv) use the existing integer kernel generator. The checker verifies the rates, numerical margins and small exact cases. `make reproduce-recurring` also scans all $2^{22}$ binary inputs for each of the [220 patterns](data/recurring_scores.csv) recurring in three bins of the previous lowered-depth example. Of 922,746,880 pattern and input pairs, 1,379 pass the nine individual weights and 660 belong to the specified bins and profile. This finite comparison measures the effect of keeping the anchor conditions.
 
 ### How many bins can recur?
 
