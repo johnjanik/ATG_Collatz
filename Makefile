@@ -17,9 +17,10 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -39,6 +40,7 @@ check:
 	$(PYTHON) src/check_history.py
 	$(PYTHON) src/check_balanced.py
 	$(PYTHON) src/check_compatible.py
+	$(PYTHON) src/check_anchor.py
 
 $(BUILD):
 	mkdir -p $@
@@ -113,6 +115,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-anchors: $(BUILD)/height_kernels $(BUILD)/history_arrays
+	$(PYTHON) src/anchor_cells.py > $(BUILD)/anchor_cells.csv
+	cmp data/anchor_cells.csv $(BUILD)/anchor_cells.csv
+	$(PYTHON) src/anchor_arrays.py > $(BUILD)/anchor_arrays.csv
+	cmp data/anchor_arrays.csv $(BUILD)/anchor_arrays.csv
+	$(PYTHON) src/anchor_rank.py > $(BUILD)/anchor_rank.csv
+	cmp data/anchor_rank.csv $(BUILD)/anchor_rank.csv
+	$(PYTHON) src/check_anchor.py --binaries
 
 reproduce-compatible: $(BUILD)/height_kernels
 	$(PYTHON) src/compatible_paths.py > $(BUILD)/compatible_overlaps.csv
@@ -221,6 +232,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-histories
 	$(MAKE) reproduce-balanced
 	$(MAKE) reproduce-compatible
+	$(MAKE) reproduce-anchors
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -229,7 +241,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors
+
+anchors: $(ANCHORS)
+
+$(BUILD)/anchor-plot.pdf: src/plot_anchor.py src/anchor_votes.py | $(BUILD)
+	$(PYTHON) src/plot_anchor.py
+
+$(ANCHORS): note/anchor-translations.tex $(BUILD)/anchor-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/anchor-translations.pdf $@
 
 compatible: $(COMPATIBLE)
 

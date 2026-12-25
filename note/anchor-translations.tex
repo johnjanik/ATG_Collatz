@@ -1,0 +1,830 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Translations at one anchor},pdfsubject={Counting successful Collatz translations}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Translations at one anchor}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Simultaneous middle words}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\var}{\mathcal V}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\scr}{\mathcal S}
+\newcommand{\cost}{\mathcal J}
+\newcommand{\density}{\mathcal D}
+\newcommand{\Mod}{\mathcal M}
+\newcommand{\gain}{G}
+\newcommand{\eps}{\epsilon}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{H_2}
+\newcommand{\qq}{\delta}
+\newcommand{\degw}{\mathcal D}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Translations at one anchor\par}
+{\sffamily\large\color{sea}Counting simultaneous middle words in the Collatz tensor\par}
+\smallskip
+
+\callout{Equation (52) on page 31 of [1] holds for all levels $s\ge0.94995J$. The elementary ceiling is $dJ+o(m)$ with $d\approx0.94995553$. The unconditional improvement is narrow. On specified families it extends much further. The uniform ATG target remains open.}
+
+\section{How many translations can succeed together?}
+Fix the anchor word. Theorem 12 of [1] gives a list of translations of its middle constant. With many successes we can sample several of them, with replacement, at this \emph{same} anchor. The samples have two uses.
+
+\begin{itemize}
+\item Their first $J$ parities identify the translations up to subexponential ambiguity once the first anchor block is known. Later, each possible next bit of the anchor constant predicts a vector of partner parities. The other choice gives its complement.
+\item Each full later window narrows the sampled label to $2^{o(m)}$ possibilities again. This puts a lower bound on the entropy of its parities in that window. The resulting prediction of the anchor bit saves enough information to count the highest levels.
+\end{itemize}
+
+A second argument reorganizes all the anchors at once. A power of three comparable to the length of the lift interval turns the count into a convolution of the prefix and suffix sets. We prove a restriction on short additive relations between the suffix translations. We also give a comparison showing why one needs the arithmetic of the prefixes even with the true suffixes and the true interval.
+
+\topic{Where to find the remaining problem}
+Page~\pageref{fixed} gives a single set of possible completions shared by every initial word in a group. Equation (\ref{remaining}) on page~\pageref{remaining} asks how often a shift of that set contains many initial words at once. It is enough to answer this at the intermediate levels.
+
+\topic{Numerical outcome}
+The separate estimate for the 48-row tensor at the unit equilateral placement gives $\PP\le45.62603m+o(m)$, improving the previous $45.62873m+o(m)$. The proposed bound is $45m+o(m)$. Convergence and nontrivial positive cycles remain open.
+
+\newpage
+\section{The exact common anchor}
+Use $\log=\log_2$, $\alpha=\log 3$, $p=1/\alpha$, $d=\HH(p)$ with $\HH$ binary entropy. Fix $p\le\sigma=k/m\le0.636$. Minimum weight means $k=\ceil{pm}$. Set
+\begin{align*}
+ h&=\floor{m\HH(\sigma)},\quad Q=2^m,\quad D=3^k,\quad A=2^{m+h},\quad x=\alpha k-m,\\
+ N&=\min\{2^n:2^n>(1+k/3)D\},\qquad
+ V=\floor{(D+\floor{kD/(3Q)})/2^h},\\
+ L&=2V+1,\quad J=\floor{\log V}=\alpha k-h+O(1),\quad R_v=[Av]_D .
+\end{align*}
+Brackets denote the least nonnegative residue. In particular $\log(N/L)=h+O(\log m)$ and $0.05m<J<0.062083m$ eventually.
+
+Let $\W$ be the surviving words of length $m$ with $W(t)=\sum_{i<t}w_i\ge pt$ for all $t$ and $W(m)=k$, or a subfamily when indicated. The shortcut map halves an even input and sends an odd input $a$ to $(3a+1)/2$. Its parity word has constant
+\begin{equation}
+ C(w)=\sum_{i:w_i=1}2^i3^{k-W(i+1)}\le kD/3,\qquad
+ Z(u)=\#\{(w,v):C(w)-R_v=u,\ |v|\le V\}.
+ \label{address}
+\end{equation}
+Each summand is at most $D/3$ by survival. Use integer addresses, all lying in a range shorter than $N$. The sufficient estimate in [1, (2)] and [3, (2)] is
+\begin{equation}
+ M=\sum_{u\in\Z}Z(u)^9,\qquad M/N\le 2^{0.001m+o(m)}.
+ \label{target}
+\end{equation}
+
+Taking just one input per distinct endpoint can only decrease $Z$. Also $(1+Z)^9\le2^8(1+Z^9)$, so (\ref{target}) implies the representative estimate needed for the ATG construction.
+
+Write $\G=\{\delta\in\Z:|\delta|<D,\ \delta\equiv A l\bmod D,\ |l|\le 2V\}$. Since $4V<D$ eventually, $l=l(\delta)$ is unique and $|\G|=8V+1$. A partner $w'$ of $w$ has label $\delta=C(w')-C(w)\in\G$. Each label specifies at most one word by the parity recursion on page~\pageref{forced}.
+
+For nine words with these differences from the first, the exact weight is the number of $v$ satisfying simultaneously for every label
+\begin{equation}
+ |v+l(\delta)|\le V,\qquad 0\le R_v+\delta<D,
+ \label{range}
+\end{equation}
+including $\delta=0$. These two tests give $R_v+\delta=R_{v+l(\delta)}$ as integers.
+
+\newpage
+\section{From Theorem 12 to a counting problem}
+In the groups of [1, Section 24], a boundary $\eta$ specifies a prefix and suffix, leaving a common set $\mathcal X$ of legal middle constants. With $i$ prefix bits and $j$ suffix ones put $P_0=2^i3^j$. The full constant is $B_\eta+P_0X$. Theorem 11 there makes the lookup
+\[
+ \delta\in\G,\qquad \delta\equiv B_\eta-B_{\eta_1}\pmod{P_0}
+\]
+unique when it exists for those groups. For anchor $(\eta_1,X)$ the partner is present precisely when the lookup succeeds and
+\[
+ X+\frac{\delta+B_{\eta_1}-B_\eta}{P_0}\ \in\mathcal X .
+\]
+Thus the degree $\degw(w)$ below counts the successful \emph{boundaries}, including repetitions of a translation from different boundaries. It includes the anchor.
+\begin{equation}
+ \degw(w)=\#\{w'\in\W:C(w')-C(w)\in\G\},\quad
+ F_s=\#\{w\in\W:\degw(w)\ge 2^s\} .
+ \label{deg}
+\end{equation}
+
+Theorem 12 of [1] sums the weight (\ref{range}) over those simultaneous translations. Its comparison, proved for any such set of distinct constants in [2, Theorem 1], gives
+\begin{equation}
+ M\le L T\le11^8 M,\qquad T=\sum_{w\in\W}\degw(w)^8 .
+ \label{transfer}
+\end{equation}
+This is a global comparison. Some tuples in $T$ have no common anchor lift. No step replaces a terminal integer equality by a free choice of high quotient.
+
+Since $2^{8s}F_s\le T\le\sum_s 2^{8(s+1)}F_s$ over integer levels from zero through $\log|\G|$, the question in [1, (52)] is
+\begin{equation}
+ \boxed{2^{8s}F_s\le(N/L)\,2^{0.001m+o(m)}.}\label{goal}
+\end{equation}
+A bound for the full family applies to every group. Conversely there are polynomially many original groups, so a uniform proof for them suffices by the triangle inequality for ninth norms of $Z$. The first levels $8s\le0.001m$ follow from $|\W|\le2^h\cdot2$.
+
+\newpage
+\section{Results for large degrees}
+For a partner word start at $t_0=0$. Put $e_i=\alpha W(t_i)-t_i$, $y_i=e_i/J$ and form the next window by
+\begin{equation}
+ t_{i+1}=J+\ceil{\alpha W(t_i)}=t_i+J+\ceil{e_i}.
+ \label{window}
+\end{equation}
+Stop before exceeding $m$. These windows are auxiliary and can cross earlier profile cuts. We call $[t_i,t_{i+1})$ a full window. There are boundedly many. The data of the cuts and their weights constitute a profile here.
+
+\topic{Theorem 1 \quad Highest levels}
+For the full family and uniformly for every subfamily, including the groups of [1],
+\begin{equation}
+ s\ge0.94995J\quad\Longrightarrow\quad
+ 2^{8s}F_s\le(N/L)\,2^{-0.1J+o(m)} .
+ \label{highest}
+\end{equation}
+All degrees satisfy $\log\degw(w)\le dJ+o(m)$. The saving in (\ref{highest}) is measured against $N/L$ even before using the allowance $0.001m$.
+
+\topic{Theorem 2 \quad More levels with information on the partners}
+In (\ref{deg}) one may restrict just the partners. The bound on the right of (\ref{highest}) holds for each row when counting partners having at least $r$ full windows with $\sum_{i=1}^{r-1}y_i\le0.03$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Full windows $r$&15&18&19\\ \midrule
+Required $s/J$ at least&0.941&0.934&0.931\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There is also a condition without a height restriction. At each counted anchor take a set of at least $2^{s-o(m)}$ partners, writing $\pi_j$ for the fraction with parity one at position $j$. Assume a uniform error in this size bound. If
+\begin{equation}
+ \sum_{j=J}^{m-1}\KL_2(\pi_j\Vert p)\le0.015J ,
+ \label{div}
+\end{equation}
+then the same bound holds for the number of such anchors when $s\ge0.84J$, or $s\ge0.72J$ at minimum weight. Here $\KL_2$ is binary relative entropy in bits. Condition (\ref{div}) is an assumption on each anchor separately.
+
+\newpage
+\section{How much one window reveals}
+\topic{Lemma 3 \quad Spacing in a full window}
+At fixed anchor and fixed starting weight $u=W(t_i)$, any parity string in a full window occurs for at most $2^{o(m)}$ partner labels. For the first window it suffices to know $C(w)\bmod 2^J$ at the anchor, even if one lists all labels consistent with just that string.
+
+\textbf{Proof.} This is the single-window case of [2, Section 10]. Write $s'=t_i$, $t=t_{i+1}$ and $D'=3^{k-u}$. Take two partner labels $\delta=Al-Dz$ and $\delta'=Al'-Dz'$ with identical observed strings. The contribution of that window to their constants agrees since its starting weight is fixed. For the local prefix constants $P,P'$,
+\[
+ \delta-\delta'\equiv D'(P-P')\pmod{2^t},\qquad
+ |D'P|,|D'P'|\le kD/3.
+\]
+Thus $X=A(l-l')$ differs by $O(mD)$ from $Y=D(z-z')+D'(P-P')$, a multiple of $2^tD'$. Here $2^tD'\ge 2^JD$. Only the low anchor bits were used for the congruence.
+
+If $l\ne l'$, then $|X|\ge A\gg mD$, so $Y\ne0$. If $X=Y$, then $D'\mid(l-l')$ and $D'\ge2^{x+J}$ since $\alpha u\le m-J$. Otherwise use $X,X-Y$ at infinity and both coordinate forms at 2 and 3 in the subspace theorem [5]. The product of absolute values is at most
+\[
+ |X|\,|X-Y|/(A\,2^tD')\ll m|l-l'|2^{-J}.
+\]
+The heights are $2^{O(m)}$. Failure of $|l-l'|\ge2^{J-o(m)}$ gives exponential decay on a sequence, forcing a fixed rational ratio on a subsequence. Since $Y/X\to1$ and $X\ne Y$, that is impossible. The index range has length $4V$ and each index gives at most two labels. This proves the assertion. \hfill$\square$
+
+In the first window the local constant is known modulo $2^J$ after multiplication by $3^{k-W(J)}$. Subtract the low anchor bits and list the labels with this residue. The proof works with $P=P'=0$. At most $(J+1)2^{dJ}$ first strings are possible by survival, proving the degree ceiling in Theorem 1.
+
+\newpage
+\section{Entropy in later windows}
+Suppose an anchor has at least $2^s$ partners of the kind being counted. For the window estimates keep the most frequent profile among them, resolving ties deterministically. It still has at least $2^{s-O(\log m)}$ partners. For (\ref{div}) keep the specified set without further subdivision.
+
+Take a uniformly random partner in the chosen set, conditional on the anchor. For a fixed profile let $B_i=t_{i+1}-t_i$. Since the word is determined by its label, Lemma 3 and entropy subadditivity give
+\begin{equation}
+ \sum_{j=t_i}^{t_{i+1}-1}\HH(\pi_j)\ge s-o(m),\qquad
+ \sum_{j=t_i}^{t_{i+1}-1}(\pi_j-p)=p(e_{i+1}-e_i).
+ \label{entropy}
+\end{equation}
+Indeed the full label entropy is at least $s-o(m)$, and at most $o(m)$ remains after the window is known. The second identity counts ones using the endpoint weights. These inequalities require no independence across positions.
+
+\topic{Lemma 4 \quad Growth of the excess}
+Write $\lambda=p\log(p/(1-p))$ and $\theta=s/J$. The tangent inequality $\HH(z)\le d-(\lambda/p)(z-p)$ implies
+\begin{equation}
+ s\le d B_i-\lambda(e_{i+1}-e_i)+o(m),\qquad
+ y_{i+1}\le2.95y_i+2.05(d-\theta)_++o(1).
+ \label{height}
+\end{equation}
+Here $1+d/\lambda<2.95$, $1/\lambda<2.05$, and $B_i=J+e_i+O(1)$.
+
+For $\theta\ge0.94995$ put $\Delta=0.94995554-0.94995$. Start at $Y_0=0$ and iterate $Y_{i+1}=2.95Y_i+2.05\Delta$. Since
+\[
+ \sum_{i=0}^{11}Y_i<1.298,\qquad (12+1.298)\cdot0.062083<1 ,
+\]
+the first twelve windows exist. More explicitly, if the first $i$ exist, (\ref{height}) bounds $y_i$ by $Y_i+o(1)$. The predicted next endpoint is at most $(i+1+\sum_{\nu\le i}Y_\nu)J+o(m)<m$ for $i\le11$. This induction uses no information about an incomplete last window.
+
+\newpage
+\section{Encoding the anchor from its partners}\label{forced}
+Let $F$ count the anchors under consideration. When $F>0$, choose one uniformly and draw $q$ partners independently with replacement from its chosen set. The entropy of the anchor and ordered labels together is at least
+\begin{equation}
+ \log F+qs-o(m).
+ \label{lower}
+\end{equation}
+Here $q$ is a fixed sample size, possibly larger than nine. The order eight in (\ref{goal}) is unchanged.
+
+\topic{First transmit the low anchor bits}
+Transmit the first $J$ anchor parities with Bernoulli law $p$, at cost at most $dJ$ bits by survival. This determines $C(w)\bmod 2^J$. Transmit each sampled first string with the same law. Its cost is $dJ-\lambda e_1$ by the definition of $e_1$. Then specify the label by its index on the first-window list in Lemma 3, costing $o(m)$ bits. Include any common profile used by the rule for $O(\log m)$ bits. For (\ref{div}), $e_1$ in averaged costs denotes the mean initial excess of the partner set.
+
+\topic{The next bit gives two complementary vectors}
+With low $j$ bits $a=[C(w)]_{2^j}$ known, let $P_j$ be the local constant of a sampled partner's first $j$ parities, of weight $u$. Then
+\begin{equation}
+ z_j=(a+\delta-3^{k-u}P_j)/2^j,\qquad
+ w'_j=[z_j+c]_2
+ \label{rec}
+\end{equation}
+for the next anchor bit $c$. Starting from $z_0=\delta$, this follows by reducing the residual modulo two. A one contributes the odd factor $3^{k-u-1}$ at this position. If there are no ones left, parity one rejects the extension. At the actual word there is never rejection. For $\delta=0$ this also recovers the anchor from its $m$ low bits, proving uniqueness without transmitting the high quotient.
+
+On a trial branch compute (\ref{rec}) for both choices before checking legality. Their vectors are complements. Invalid paths may be assigned zero mass. Each rule below gives total mass at most one, so the expected negative log mass bounds (\ref{lower}) from above by the entropy inequality. This formulation avoids any rounding cost per bit.
+
+\newpage
+\section{A prediction inequality}
+Use $n\le q$ of the sampled labels, say the first $n$. For a candidate anchor bit predicting $a$ ones in those slots assign probability
+\begin{equation}
+ R(a)=\frac1{1+2^{\max(-B,\min(B,\beta(n-2a)))}} .
+ \label{vote}
+\end{equation}
+The probabilities sum to one because $R(n-a)=1-R(a)$. At a fixed anchor the actual number of ones in these slots is binomial with parameters $n,\pi_j$ when averaging over the original independent draws. No claim of conditional independence after seeing the labels is needed. The expected saving relative to a fair bit is
+\begin{equation}
+ G(z)=1+\sum_{a=0}^n \binom{n}{a}z^a(1-z)^{n-a}\log R(a),\qquad z=\pi_j .
+ \label{gain}
+\end{equation}
+We use rules certified on the entire unit interval to satisfy
+\begin{equation}
+ G(z)\ge g+v(z-p)+c(\HH(z)-d),\qquad c,v>0 .
+ \label{minor}
+\end{equation}
+A convex mixture of the probabilities achieves at least the mixture of the gains by concavity of the logarithm.
+
+\topic{Baseline and excess saving}
+A single sampled label can assign probability $p$ to the choice predicting one and $1-p$ to the other. Its expected saving is $1-d+(\lambda/p)(\pi_j-p)$. Use it after the selected full windows. On window $i\ge1$, subtract this baseline from (\ref{minor}) and apply (\ref{entropy}). The extra expected saving divided by $J$ is at least $b_i-o(1)$, where
+\begin{equation}
+ \begin{split}
+ u_i&=g_i-1+d,\qquad w_i=pv_i-\lambda,\\
+ b_i&=u_i-c_i(d-\theta)+(u_i-c_i d)y_i+w_i(y_{i+1}-y_i).
+ \end{split}\label{bill}
+\end{equation}
+
+The baseline costs $d(m-J)-\lambda(x-e_1)$ after the initial block. The initial anchor block costs at most $dJ$. Adding the sampled strings and label indices gives an upper cost of $dm-\lambda x+qdJ-(q-1)\lambda e_1-J\sum_i b_i+o(m)$, averaged over the anchors. This is where identifying the labels from the first block saves $q(1-d)J$ or more compared with listing arbitrary labels.
+
+\newpage
+\section{A test for a specified level}
+The conversion from the baseline to the entropy depth costs very little. Indeed
+\[
+ dm-\lambda x=m\HH(\sigma)+m\KL_2(\sigma\Vert p)
+ \le h+0.002J+O(1),
+\]
+since $\KL_2(0.636\Vert p)<0.0001$ and $J>0.05m$ eventually. Comparing the upper cost with (\ref{lower}) gives the following criterion.
+
+\topic{Proposition 5 \quad Counting at one anchor distribution}
+With $r$ full windows, define
+\begin{align}
+ S&=(q-1)\lambda y_1+\sum_{i=1}^{r-1} b_i ,\nonumber\\
+ \log(2^{8s}F)&\le h+J\left[0.002+q(d-\theta)+8\theta-\av S\right]+o(m).
+ \label{criterion}
+\end{align}
+More generally replace $\sum b_i$ by any lower bound for the extra expected saving over the baseline after the first block, divided by $J$. The expectation is over anchors. A uniform lower bound for $S$ may be used before averaging. It is legitimate for the profile, and hence for the coding rule, to vary with the anchor because the decoder already has it.
+
+\topic{Lemma 6 \quad Rational parameters for (\ref{minor})}
+All the following inequalities hold for $0\le z\le1$. Decimals in the table are exact. The last two columns describe the verification on page~\pageref{certificate}.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+Rule&$n$&$\beta$&$B$&$c$&$v$&$g$&Intervals&Depth\\ \midrule
+1&160&$3/4$&10&73.904&59.931&0.989&22&8\\
+2&160&$1/2$&7&51.634&41.903&0.981&20&7\\
+3&56&$3/8$&6&17.582&18.501&0.832&24&8\\
+4&40&$1/4$&4&6.718&9.457&0.650&23&7\\
+5&40&$1/8$&3&2.309&4.968&0.461&24&6\\
+6&56&$1/8$&3&4.093&6.773&0.566&21&6\\
+7&32&$1/8$&3&1.545&3.996&0.390&21&6\\
+8&40&$1/4$&4&7.284&9.597&0.667&26&7\\
+9&56&$1/4$&4&12&12.794&0.775&25&7\\
+10&32&$3/4$&12&24.006&23.602&0.763&31&8\\
+11&24&$3/4$&12&16.229&17.945&0.667&26&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Certifying the gain curve}\label{certificate}
+\textbf{Proof of Lemma 6.} In the Bernstein basis of degree $n$ on $[0,1]$, the polynomial $G(z)-g-v(z-p)+cd$ has coefficients
+\[
+ 1+\log R(a)-g+v(p-a/n)+cd,\quad 0\le a\le n .
+\]
+On an interval $[l,r]$ take $t=(l+r)/2$. By concavity
+\[
+ \HH(z)\le -(1-z)\log(1-t)-z\log t .
+\]
+The Bernstein coefficients of this affine upper bound on that interval are its values at $l+(r-l)a/n$. Check that the polynomial's lower coefficients dominate $c$ times these upper coefficients. If so, nonnegativity of the basis proves the claim there. Otherwise bisect by repeated averaging of adjacent coefficients and check both children. The table reports all terminal intervals, including the ones touching 0 and 1.
+
+\begin{center}
+ \includegraphics[width=.965\linewidth]{build/anchor-plot.pdf}
+\end{center}
+
+The plotted curves illustrate rule 8. The check in \texttt{src/anchor\_votes.py} uses rationals. Enclose $2^{b/8}$ for nonnegative integer $b$ from above by applying three upward integer square roots to $2^{384+b}$ and dividing by $2^{48}$. Use $\log(1+2^{-u})=\log(1+2^u)-u$ and the directed logarithms of [4]. The verifier uses $0.94995552<d<0.94995554$ and $0.6309297535714<p<0.6309297535715$. \hfill$\square$
+
+\newpage
+\section{Proof of the highest-level estimate}
+Use $q=160$ samples and the twelve full windows guaranteed by Lemma 4. After the initial window the following choices keep the cost of rising heights under control. Use the same ordered samples throughout.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Window index $i$ & Rule or mixture of probabilities from Lemma 6\\ \midrule
+1 through 6 & 1\\
+7 & $0.10$ of 1 and $0.90$ of 2\\
+8 & 3\\
+9 & 4\\
+10 & $0.63$ of 5 and $0.37$ of 6\\
+11 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Eliminating the heights in reverse}
+Use $\theta_0=0.94995$ and $\Delta=0.94995554-\theta_0$ throughout. The right hand cost $q(d-\theta)+8\theta$ decreases with $\theta$ and each $b_i$ increases. Initialize $a=C_0=0$. At a backward step suppose the later terms are at least $C_0+a y_{i+1}+o(1)$. The coefficient of $y_{i+1}$ after adding $b_i$ is $a+w_i$. Its positive part can be discarded. For its negative part $z=\min(0,a+w_i)$, use (\ref{height}). Thus update simultaneously
+\begin{equation}
+ C_0\gets C_0+u_i-c_i\Delta+2.05\Delta z,\qquad
+ a\gets u_i-c_i d-w_i+2.95z .
+ \label{back}
+\end{equation}
+After window 1 include the first-block credit in (\ref{criterion}). This yields
+\[
+ S\ge C_0+2.05\Delta\min(0,a+159\lambda)+o(1).
+\]
+By directed substitution of the eleven rows, the constant on the right exceeds
+\[
+ 0.002+160\Delta+8\theta_0+0.2041 .
+\]
+For example the verifier uses a lower bound for $w_i$ in $z$ and an upper bound in $-w_i$. Thus (\ref{criterion}) gives more than the stated $0.1J$ saving. The degree ceiling was proved in Lemma 3. This proves Theorem 1. \hfill$\square$
+
+The rapid growth permitted by (\ref{height}) is the reason for the narrow unconditional range. At smaller $s$, the same iteration can exhaust the available length before twelve windows have been obtained.
+
+\newpage
+\section{Proof of the wider conditional ranges}
+\topic{A bound on cumulative height}
+Use rule 8 with $q=40$ for $r=18,19$ and rule 9 with $q=56$ for $r=15$. For a constant rule put $u=g-1+d$, $w=pv-\lambda$. The last term of (\ref{bill}) telescopes. Since $w\ge0$, $q\lambda\ge pv$ and $u-cd<0$, the hypothesis on the heights gives
+\begin{equation}
+ S\ge (r-1)(u-c(d-\theta))+0.03(u-cd).
+ \label{low}
+\end{equation}
+The excess over $0.002+q(d-\theta)+8\theta$ is greater than $0.2930$, $0.2111$ and $0.2225$ at the three respective levels for $r=15,18,19$. It increases with $\theta$. This proves the first part of Theorem 2.
+
+\topic{A bound on the divergence}
+For (\ref{div}), use a single rule at every remaining bit, with no window restriction. The identity
+\[
+ \HH(z)-d=-(\lambda/p)(z-p)-\KL_2(z\Vert p)
+\]
+and $\sum_{j\ge J}(\pi_j-p)=p(x-e_1)$ give the following lower bound for the first credit plus extra saving divided by $J$,
+\begin{align}
+ S\ \ge\ &(q-1)\lambda y_1 +u(m/J-1) -0.015c \nonumber\\
+ &+\big(pv-(1+c)\lambda\big)(x/J-y_1).
+ \label{wide}
+\end{align}
+Here $y_1$ uses the mean first excess. Both the coefficient of $x/J$ and the combined coefficient of $y_1$ are nonnegative for rules 10 and 11.
+
+Use rule 10 with $q=32$ and $m/J-1\ge15.1$ for all weights. At minimum weight use rule 11 with $q=24$ and $m/J-1\ge18.98$ eventually. The resulting margins in (\ref{criterion}) exceed $0.1649$ at $0.84J$ and $0.1854$ at $0.72J$, respectively. This finishes Theorem 2. \hfill$\square$
+
+Condition (\ref{div}) measures the one-bit marginals of the \emph{successful} partners at a fixed anchor. Typical parities in the ambient family do not imply this condition after restricting to one translation neighborhood.
+
+\newpage
+\section{A common convolution for all anchors}
+We next use the actual lift interval to reorganize (\ref{transfer}). The modulus in the following split depends only on $m,k,h$. It does not require an injective lookup of a signed difference from two ends.
+
+Take $G=3^j$ the largest power of three at most $L$, and $R=D/G$. Then $L/3<G\le L$ and $\log R=h+O(1)$. Partition the full family by the length $b$ of the shortest suffix with $j$ ones. Write $a=m-b$. The prefix has $k-j$ ones, and the suffix begins with one. Every legal prefix can be followed by every legal suffix in its group, since the weight at the cut is fixed. Write $P,S$ for their local constants and $\scr$ for the set of suffix constants. Thus
+\begin{equation}
+ C=G P+2^a S,\qquad \mu=2^{h+b},\qquad A=2^a\mu .
+ \label{split}
+\end{equation}
+All prefix constants are distinct, and so are all suffix constants, by (\ref{rec}) applied at their respective local lengths and weights.
+
+\topic{A ternary digit calculation}
+For any integer $S$ let
+\begin{equation}
+ \nu(S)=[\mu^{-1}S]_G,\qquad
+ \chi(S)=\left[(S-\mu\nu(S))/G\right]_R,\qquad
+ t(P)=[2^{-a}P]_R .
+ \label{split2}
+\end{equation}
+Fractions inside the brackets for $\chi$ are integers. Use inverses modulo the indicated odd modulus. For $y=[A^{-1}C]_D$ one obtains
+\begin{equation}
+ y=\nu(S)+G\,[\mu^{-1}(t(P)+\chi(S))]_R .
+ \label{trits}
+\end{equation}
+Indeed multiply by $A$ and reduce modulo $GR$. The right side already lies in $[0,D)$.
+
+Let $f(z)=\#\{P:t(P)=z\}$ and define
+\begin{equation}
+ \rho_b(z)=\sum_{S\in\scr} f(z-\chi(S)),\qquad z\in\Z/R\Z .
+ \label{rho}
+\end{equation}
+This is the histogram of $\floor{y/G}$ with the bins permuted by multiplication by $\mu$. A single convolution now records all the simultaneous translations for this grouping. The next step compares its ninth moment with the signed count.
+
+\newpage
+\section{Why these cells suffice}
+\topic{Theorem 7 \quad Keeping the interval at polynomial cost}
+For the full family,
+\begin{equation}
+ m^{-O(1)}\sum_b\sum_z\rho_b(z)^9\le M/L
+ \le m^{O(1)}\sum_b\sum_z\rho_b(z)^9 .
+ \label{cell}
+\end{equation}
+In particular the required estimate (\ref{goal}) for all the original groups is equivalent to
+\begin{equation}
+ \boxed{\sum_z \rho_b(z)^9\le R\,2^{0.001m+o(m)}
+ \qquad\text{uniformly in } b.}
+ \label{cellgoal}
+\end{equation}
+
+\textbf{Proof.} Work first in one group. Count words in the cells
+\[
+ (c,z')=(\floor{C/D},\floor{y/G}),\qquad z'\in\Z/R\Z ,
+\]
+writing $r_{c,z'}$ for the counts. Words in one cell differ in constant by less than $D$ and in $y$ by at most $G-1\le 2V$. Every pair therefore passes the exact $\G$ test. Conversely, partners have first coordinates differing by at most one and circular distance of their $y$'s at most $2V<3G$. Their second coordinates have cyclic distance at most three. Allowing four gives a convenient bound of 27 neighboring cells including the original one.
+
+It follows that
+\begin{equation}
+ \sum r_{c,z'}^9\le T_b\le 27^8\sum r_{c,z'}^9 .
+ \label{neighbors}
+\end{equation}
+For the upper bound sum $r$ times the eighth power of the neighbor sum and use H\"older. The ninth norm of that sum is at most 27 times the ninth norm of $r$, extending by zero in the first coordinate. Dropping the first coordinate costs a factor at most $(1+\floor{k/3})^8$ on ninth powers. Now use (\ref{trits}) and (\ref{transfer}). Finally $\sum M_b\le M\le m^8\sum M_b$ by positivity and H\"older. Since $N/L=R\,2^{O(\log m)}$, this proves both claims. \hfill$\square$
+
+The comparison holds after summing over neighborhoods. In particular the permutation by $\mu$ is applied only after the neighbor estimate.
+
+\newpage
+\section{Additive relations among suffix translations}
+Put $U=\ceil{kD/(3\cdot2^a)}$. By survival $0\le S\le U$ and $0\le P\le kR/3$. Thus $\|f\|_\infty\le1+\floor{k/3}$. Also
+\begin{equation}
+ \log U=b+x+O(\log m)<0.42m,\qquad \log G<0.062083m
+ \label{sizes}
+\end{equation}
+eventually. Indeed $a\ge k-j=p\log R$, $h>0.945m-O(1)$ and $\alpha\sigma-p\HH(\sigma)<0.42$. Conversely $a\le\log R$ by survival.
+
+\topic{Theorem 8 \quad An integer test for short relations}
+For all sufficiently large $m$, take integers $S_i\in[0,U]$ and coefficients $n_i\in\Z$ with $\sum |n_i|\le2^{m/4}$. Then
+\begin{equation}
+ \sum n_i\chi(S_i)=0\ \text{in }\Z/R\Z
+ \quad\Longleftrightarrow\quad
+ \sum n_i S_i=\sum n_i\nu(S_i)=0\ \text{in }\Z .
+ \label{relation}
+\end{equation}
+
+\textbf{Proof.} Write $s_0=\sum n_i S_i$, $v_0=\sum n_i\nu(S_i)$. The left side is $s_0-\mu v_0\in D\Z$. If $v_0=0$, then $|s_0|<D$ by (\ref{sizes}), proving $s_0=0$. Otherwise put $X=\mu v_0$, $Y=X-s_0\in D\Z$. Here $Y\ne0$ since $\mu>2^{m/4}U$, and $X\ne Y$ since $0<|v_0|<D$ and $(D,\mu)=1$.
+Use the forms of Lemma 3. The product of absolute values is at most
+\[
+ |X|\,|X-Y|/(\mu D)\le 2^{m/2}GU/D ,
+\]
+exponentially small by (\ref{sizes}). The heights are $2^{O(m)}$. A fixed rational ratio along a subsequence is impossible because $Y/X\to1$ without equality. The converse follows directly. \hfill$\square$
+
+This argument works uniformly over all the tested relations because the two forms and the set of places are fixed. It supplies no effective starting length.
+
+\newpage
+\section{Consequences for simultaneous translations}
+In particular $\chi$ is injective on the full integer interval $[0,U]$ eventually. For an integer $\ell\ge1$ let $E_\ell(H)$ count pairs of ordered $\ell$-tuples from $H$ with equal sums, in the indicated group. Write $H=\chi(\scr)$. If $2\ell\le2^{m/4}$, Theorem 8 gives
+\begin{equation}
+ \ell^{-1}E_\ell(\scr)\le E_\ell(H)\le E_\ell(\scr),\qquad
+ |\ell H|\le \ell(\ell U+1) .
+ \label{add}
+\end{equation}
+Here $\ell H$ denotes the set of $\ell$-term sums with repetitions. For fixed integer total $S_1+\cdots+S_\ell$, the total of the $\nu(S_i)$ is determined modulo $G$ and lies in $[0,\ell G)$. Thus each class of sums splits at most $\ell$ ways. Use Cauchy--Schwarz for the lower energy bound. The sumset upper bound uses only the forward construction of the translation from these two totals and holds even at finite lengths.
+
+\topic{A necessary condition at one rich cell}
+Suppose $\rho_b(z)\ge2^s$. There must be at least
+\[
+ K=\ceil{2^s/(1+\floor{k/3})}
+\]
+distinct successful suffixes. For each choose a prefix giving $t(P)=z-\chi(S)$. Among the selected prefixes there are at least
+\begin{equation}
+ \frac{K^{2\ell}}{\ell(\ell U+1)}
+ \label{forcedenergy}
+\end{equation}
+ordered pairs of $\ell$-tuples with equal sums of $t(P)$ modulo $R$. This follows by Cauchy--Schwarz on the support in (\ref{add}). Every one of these equalities forces both integer equalities in (\ref{relation}) on the associated suffixes.
+
+This restriction cuts both ways. The lift arithmetic eliminates spurious congruences, but genuine integer sums of suffixes can repeat many times. For example when $b=J+O(1)$ at minimum weight, a set of $2^{dJ+o(m)}$ legal suffixes can have only $2^{J+o(m)}$ possible pair sums after translation. Counting the prefix incidences requires more than injectivity of $\chi$.
+
+\newpage
+\section{Moving the incidence problem to the integers}
+For a fixed group abbreviate $\rho_b$ to $\rho$. For $z\bmod R$ and $|t|\le2U$ define the nonnegative integer
+\begin{equation}
+ f_z(t)=
+ \sum_{\substack{|v|\le2G\\ \mu v\equiv t\bmod G}}
+ f\left(z+\frac{t-\mu v}{G}\right),\qquad r_z=f_z*\one_{\scr}
+ \label{loc}
+\end{equation}
+with zero extension and ordinary integer convolution. In particular $\|f_z\|_\infty\le5\|f\|_\infty$. These functions only use the prefix set and a residue condition.
+
+\topic{Proposition 9 \quad A local ninth moment}
+\begin{equation}
+ (U+1)\sum_z\rho(z)^9\le\sum_{z,t}r_z(t)^9
+ \le 7^9(5U+1)\sum_z\rho(z)^9 .
+ \label{localeq}
+\end{equation}
+
+\textbf{Proof.} If $0\le t\le U$, choose $v=\nu(t)-\nu(S)$ in $f_z(t-S)$ for each $S\in\scr$. These terms give $\rho(z+\chi(t))$, proving the lower bound after summation. Conversely each term uses $v'=v+\nu(S)$ with $|v'|\le3G$ and $\mu v'\equiv t\bmod G$. Thus
+\[
+ r_z(t)\le\sum_{\substack{|v'|\le3G\\ \mu v'\equiv t\bmod G}}
+ \rho\left(z+\frac{t-\mu v'}{G}\right).
+\]
+There are at most seven terms and $-2U\le t\le3U$. Apply H\"older and sum over $z,t$. \hfill$\square$
+
+Consequently (\ref{cellgoal}) can be studied using ordinary shifts of one actual suffix set. Any cancellation gained by averaging over $z$ would have to use how often the \emph{same} prefix function $f$ puts mass on these lists. Replacing each $f_z$ by a separately chosen set can obscure that dependence.
+
+For example $\sum_z\sum_t f_z(t)$ lies between $4(4U+1)\sum f$ and $5(4U+1)\sum f$. This controls the first moment. A ninth moment needs more information even when the first moment is small.
+
+\newpage
+\section{A local estimate and its missing input}
+Write $N_z=\sum_t f_z(t)$, $B_0=5\|f\|_\infty$, and for $d_1=0$ put
+\[
+ C_g(\mathbf d)=\sum_y\prod_{i=1}^9 g(y+d_i),\qquad
+ A_\ell=\sum_{\mathbf d\in\Z^8} C_{\one_\scr}(\mathbf d)^\ell .
+\]
+All sums with a nonzero contribution have finite support.
+
+\topic{Proposition 10 \quad Counting the same eight differences}
+For every positive integer $\ell$,
+\begin{equation}
+ \sum_t r_z(t)^9\le B_0^{8/\ell}N_z^{9-8/\ell}A_\ell^{1/\ell}.
+ \label{localbound}
+\end{equation}
+Indeed expansion gives $\sum_{\mathbf d} C_{f_z}(-\mathbf d) C_{\one_\scr}(\mathbf d)$. Use $\sum C_{f_z}=N_z^9$ and $\sup C_{f_z}\le B_0^8N_z$ and apply H\"older, with the supremum alone for $\ell=1$.
+
+The suffix factor admits a bound by the cyclic arrays of [4, Section 19]. For $0<\tau<1$, let $P_{\ell,b}$ bound the logarithm per bit of the $9$ by $\ell$ array mean defined on page~\pageref{arrays}. Then
+\begin{align}
+ A_\ell&\le2^{b(8+\ell+P_{\ell,b}-9\ell\kappa)},\nonumber\\
+ \kappa&=1+(j/b)\log\tau+(1-j/b)\log(1-\tau).
+ \label{arraylocal}
+\end{align}
+To see this, the expansion chooses $y_1,\ldots,y_\ell$ with $y_l+d_i\in\scr$ for all slots. Reduce modulo $2^b$ and multiply by $-3^{-j}$. Each sum now gives the input residue of that suffix. These data recover all integers in the array by uniqueness of each suffix at its input, and hence $y_l$ and $d_i$ by the first row and column. Simultaneously translating the row shifts and oppositely translating the column shifts leaves every sum unchanged. Thus fixing the first row shift at zero removes one free variable. Each accepted entry has parity weight $j$, so its tilted weight is $2^{b\kappa}$. Positivity gives (\ref{arraylocal}).
+
+The missing input in (\ref{localbound}) is a sufficiently strong upper bound for the powers of $N_z$, or for the correlation before H\"older. We next test how much freedom in the prefix would already invalidate the desired estimate.
+
+\newpage
+\section{Changing a short block can destroy the bound}
+\topic{Theorem 11 \quad A comparison at minimum weight}
+Keep the true survival words of a product subfamily, the original lift interval and remainders, and the signed terminal test (\ref{range}). There is a change to the constants on an intervening block of length less than $0.003m$ with the following properties.
+\begin{itemize}
+\item The first $t=\floor{0.947m}$ steps and the final suffix have their true local constants. The three scaling factors in the concatenation formula are unchanged. In particular every modified constant agrees with the true one modulo $2^t$ and modulo $G$.
+\item Modified constants are still distinct modulo $Q$ and lie in $[0,kD/3]$. With $\widetilde M$ defined by (\ref{address}) and (\ref{target}) for these constants,
+\begin{equation}
+ \log(\widetilde M/N)\ge 8(1-d)(d-0.947)m-o(m)>0.00118m
+ \label{example}
+\end{equation}
+for all sufficiently large $m$.
+\end{itemize}
+
+\textbf{What changes.} The value assigned to a middle word can depend on its preceding prefix. This violates the Collatz rule, where the local constant is a fixed function of that word alone. The comparison tests the strength of the retained arithmetic assumptions.
+
+\topic{Choosing the three pieces}
+Use $G,R$ from (\ref{split}), $a=\floor{\log R}$, $b=m-a$ and $l=a-t$. At minimum weight $a=dm+O(1)$, $b=J+O(1)$ and $0<l<0.003m$ eventually. Use weights $u=\ceil{pt}$, $w=k-j-u$ and $j$ in the three pieces. They equal $p$ times their lengths up to $O(1)$. In each piece take all strings whose weight path stays on or above the chord between its two endpoints. Each has first bit one, and the absolute endpoint heights at $0,t,a,m$ are nonnegative. Every concatenation survives and the shortest suffix with $j$ ones has length $b$.
+
+At least one cyclic rotation of any word stays above its chord, by starting at a minimum of the centered walk. Thus the counts of choices are $2^{dt+o(m)},\,B=2^{dl+o(m)},\,K=2^{db+o(m)}$, respectively, by binomial estimates.
+
+\newpage
+\section{A packing argument with the true suffixes}
+For each true first piece with constant $P_0$, allow prefix values
+\begin{equation}
+ P'=3^wP_0+2^t n,\quad 0\le n<2^l,\qquad
+ \widetilde C=G P'+2^a S .
+ \label{fake}
+\end{equation}
+We will select $B$ distinct values of $n$ for the $B$ middle words at this first piece. Since $2^a\le R$, the contribution of $2^tn$ to $\widetilde C$ is below $D$. The first piece contributes at most $uD/3$. The last contributes at most $jD/3$ by survival at every one in the suffix. Hence $\widetilde C\le kD/3$ eventually as $w\ge3$. Its low $t$ bits recover the true first piece. The next $l$ bits then recover $n$ since $G$ is odd. The remaining bits recover $S\bmod 2^b$ and the true suffix.
+
+\topic{At most one choice per translate}
+For the selection of prefix values use the larger set $H_*=\chi(\{0,\ldots,U\})$, of size $K_*=U+1$ by Theorem 8. The final suffixes still range only over $\scr$. For fixed $P_0$ all $2^l K_*$ differences $t(P')-\chi(S)$ for $0\le S\le U$ are distinct modulo $R$. Indeed equality would give
+\[
+ G\Delta P'=2^a\Delta S-A\Delta\nu+D z,\qquad 2^t\mid z .
+\]
+Thus $X=A\Delta\nu$ is within $O(mD)$ of $Y=Dz$ divisible by $2^tD$. If $\Delta\nu\ne0$, then $0<|\Delta\nu|<G$, $Y\ne0$ and $X\ne Y$. The product in the subspace theorem argument of Lemma 3 is $O(mG/2^t)$, exponentially small. This is impossible for large $m$. If $\Delta\nu=0$, then $z=0$ by size, so $2^a\mid\Delta P'$. But $|\Delta P'|<2^a$ within this first piece. Both differences vanish.
+
+\topic{Choosing common translates}
+Draw independent uniform shifts $r$ modulo $R$ and retain available $n$ with $t(P')\in r+H_*$. Until $B$ distinct choices have been found for a fixed $P_0$, the probability of a new one is at least
+\[
+ (2^l-B)K_*/R\ge 2^{l-1}K_*/R
+\]
+eventually. The distinctness just proved makes the events for different unused pairs disjoint. The expected waiting time for $B$ choices is at most $2BR/(2^l K_*)$.
+
+\newpage
+\section{How large the modified moment becomes}
+Use the same list of $T_0=\ceil{4BR/(2^l K_*)}$ random shifts for all first pieces. Markov's inequality shows that each succeeds with probability at least $1/2$. By linearity some list succeeds for at least half the first pieces. Keep these pieces and all $B$ middle words and $K$ suffixes. At each retained first piece assign the middle words bijectively to $B$ distinct successful choices of $n$. This assignment is independent of the suffix.
+
+The resulting count $\widetilde\rho$ of (\ref{rho}) has support inside the union of $T_0$ translates of $H_*+\chi(\scr)$. This sumset has size at most $2(2U+1)$ by the two totals used in (\ref{add}). The enlarged set in the selection step is essential here. Its size $K_*$ pays for the sumset up to a constant, while only the $K$ true suffixes count toward the mass. Hence
+\begin{align}
+ \log|\operatorname{supp}\widetilde\rho|
+ &\le\log T_0+\log(2(2U+1))\nonumber\\
+ &\le dl+a-l-\log K_*+\log(2(2U+1))+o(m)\nonumber\\
+ &= dm-(1-d)l+o(m).
+ \label{support}
+\end{align}
+The total mass is $2^{dm+o(m)}$. By H\"older,
+\[
+ \sum_z\widetilde\rho(z)^9
+ \ge\frac{(\sum_z\widetilde\rho(z))^9}
+ {|\operatorname{supp}\widetilde\rho|^8}
+ \ge 2^{dm+8(1-d)l-o(m)} .
+\]
+The proof of Theorem 7 uses only the range, distinctness, the split (\ref{split}) and the original interval. All hold for (\ref{fake}), including the constant-factor comparison in [2]. Since $\log(N/L)=dm+o(m)$ and $l=(d-0.947)m+O(1)$, this proves (\ref{example}). \hfill$\square$
+
+\callout{The construction keeps the true terminal quotient test and the true suffix translations. It makes the selection of the intervening constants depend on the initial word. A proof using just the retained properties would also apply to this construction and would give a false estimate.}
+
+In the genuine formula each middle word has the same constant $n$ for every initial word. In particular the choice of a subset of the translates that works for one prefix gives no freedom to reassign the middle constants at another prefix. The comparison does not predict failure of (\ref{goal}) for genuine words.
+
+\newpage
+\section{Finite checks with actual Collatz words}
+Each line uses all surviving words of the given weight. Depths other than the entropy depth are included to produce larger multiplicities. We compute the full moment with signed addresses, the degree count from the integer difference list, and the histograms (\ref{rho}) separately.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$&$k$&$h$&$G$&$\max\degw$&$M$&$LT$&$\sum_{b,z}\rho_b^9$\\ \midrule
+9&6&7&9&1&132&132&12\\
+9&6&4&81&4&1950972&33424482&20202\\
+12&8&10&9&3&13855&146055&595\\
+12&8&8&27&4&2046135&26769135&1615\\
+19&12&18&3&2&66300&105060&2652\\
+19&12&16&9&3&247554&720154&5202\\
+19&12&14&27&4&9121890&94504280&22032\\
+19&12&12&243&8&2736976368&178757577264&851562\\
+19&12&10&729&19&5958314826804&1653991582642290&60018372\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each initial residue modulo $Q$, iterate the shortcut map with the survival check and compute $C=QT^m_{\rm map}(x_0)-Dx_0$. Rebuild the prefix and suffix constants from parities. Check that their product family is complete, that (\ref{split}) holds, and that (\ref{rho}) agrees at every bin with the permuted histogram from $[A^{-1}C]_D$. The $m=9,12$ cases also check the two complementary predictions and the terminal quotient for every successful difference, and both sides of (\ref{localeq}).
+
+\topic{Why the qualifier on length matters}
+For each group count equal ordered pair sums of suffixes, equal sums of the integer pairs $(S,\nu(S))$, and equal sums of $\chi(S)$ modulo $R$, retaining multiplicities. Summing the three counts over $b$ at $(19,12,14)$ gives respectively $5561,4481,4481$. At $(19,12,12)$ they are $872858,611974,958314$. In the second case there are extra modular relations. Theorem 8 is asymptotic at the prescribed entropy depth.
+\topic{Checking the fixed completions on page~\pageref{fixed}}
+At each of the 385 pairs of a suffix group and a cut $1\le t\le a$, the completion formula reproduced every bin with multiplicities retained. In 293 cases all completion multiplicities were one, including all 98 cases at $(19,12,18)$.
+
+\newpage
+\section{Improved bounds for the original moment}\label{arrays}
+\topic{Theorem 12 \quad Uniform ninth-moment estimates}
+For the original words, uniformly over the weight range,
+\begin{equation}
+ \log(1+M/N)\le
+ \begin{cases}
+  5.84262J+o(m)&\text{all weights},\\
+  5.69351J+o(m)&\text{minimum weight}.
+ \end{cases}\label{rates}
+\end{equation}
+At minimum weight the ninth moment $T_9(h)$ of the counts of distinct endpoints modulo $2^h$ satisfies $\log T_9(h)\le1.23489m+o(m)$.
+
+\textbf{Proof.} Refine the array inputs of [1, Theorem 14] following [4, Sections 19--20]. For a length $b$ define $F_\tau(x)=(2\tau)^u(2-2\tau)^{b-u}$ with $u$ the parity weight of input $x$. For independent uniform variables modulo $2^b$ take
+\[
+ P_{\ell,b}\ge b^{-1}\log\av\prod_{i=1}^9\prod_{j=1}^\ell F_\tau(x_i+y_j).
+\]
+Here and in (\ref{arraylocal}) the bound depends on $\tau$. Submultiplicativity in [4] allows a fixed length bound with $O(1)$ loss in the log of the array mean for a longer block. We add the following twelve calculations.
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$\ell$&$b$&Values of $\tau$\\ \midrule
+3&12&0.607,\ 0.609,\ 0.611,\ 0.613\\
+4&9&0.594,\ 0.596,\ 0.598,\ 0.600\\
+5&9&0.584,\ 0.586,\ 0.588,\ 0.590\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For fixed $\mathbf y$ normalize the mean over one $x$ by $H_\ell=\av F_\tau^\ell$, obtaining $F(\mathbf y)\le1$ by H\"older. On one representative per common translation the desired mean equals $H_\ell^9\,2^{-(\ell-1)b}\sum F(\mathbf y)^9$. For odd $\ell$ fix the sum of shifts at zero and for even $\ell$ fix the first shift at zero. Sort the free list up to permutation, counting its multinomial weight, using all coordinates in the odd case. The total multiplicity is $2^{(\ell-1)b}$.
+
+\newpage
+\section{Combining the new array inputs}
+Round the normalized products up to the $2^{-50}$ grid. After summing and dividing by $2^b$, the average is on the $2^{-62}$ grid for $b\le12$. Cap at one and round upward on that grid after each multiplication in binary powering. Store the weighted sum of the ninth-power numerators and the final upward numerator after restoring $H_\ell^9\,2^{-(\ell-1)b}$.
+
+Use the crossing profiles and notation of [4, Section 20]. There are $t$ blocks up to the first crossing $\alpha W\ge h$ and a final block, $5\le t\le19$. For each block $i$ take the archived rational mixture of array bounds, writing angle brackets for the mixture. Put
+\begin{align*}
+ c_i&=\langle 8/\ell\rangle_i,\quad T_i'=9p\langle\log(\tau/(1-\tau))\rangle_i,\\
+ a_i'&\le\langle 9(1+p\log\tau+(1-p)\log(1-\tau))-P_{\ell,b}/\ell-(1-d)\rangle_i .
+\end{align*}
+Include the order-two rate $0.00172186$ at $\tau=0.6315$ of [1]. Check the weights, the nonnegative multiplier $\gamma$ and the conditions of [4],
+\[
+ \sum c_i\le8,\qquad a_{t-1}'\le\gamma,\qquad
+ T_{i-1}'-T_i'-c_i+a_i'-\gamma\ge0\quad (1\le i\le t).
+\]
+The saving from $8J$ in units of $J$ is then at least
+\[
+ \sum_i a_i'+\gamma(h/J-t)
+ +(T_t'+c_t-a_t'-p\log(0.636/0.364))x/J+o(1).
+\]
+Use the vertices $(h/J,x/J)=(18.982,0)$ and $(15.23,y)$ for $y=3.752/29.2,0.13$ as in [4], keeping only the first at minimum weight. The smallest lower bounds before the $o(1)$ term are
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Range&Minimizing $t$&Saving greater than\\ \midrule
+All weights&12&2.1573819\\
+Minimum weight&15&2.3064911\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract from eight and combine the polynomially many profiles by the ninth norm. For the endpoint statement use [3, (2)] and $1+(7-2.3064911)(1-d)<1.23489$. This proves Theorem 12. \hfill$\square$
+
+\newpage
+\section{The separate price estimate}
+\topic{Theorem 13 \quad Unit equilateral placement}
+Use the 48-row construction of [3, Theorem 14] with shift ranks $r_z$ and grouping quantity $\Lambda$. For each weight, $r_z$ counts the intersection of the distinct first endpoints modulo $Q$ with the continuation inputs shifted by $-z$. The continuation satisfies $W(t)\ge pt-(\sigma-p)m$. Uniformly,
+\begin{align}
+ \log\sum_z r_z^{18}&\le17.392865m+o(m),\nonumber\\
+ \log\Lambda&\le30.417350m+o(m),\qquad
+ \boxed{\PP\le45.62603m+o(m).}\label{price}
+\end{align}
+
+\textbf{Proof.} Apply the renewal estimate of [1, Sections 27--30] with $q=18$, $\tau=0.5975$. Its $B_r^*$ averages the increase $((a+b)^q+(a-b)^q)/2-a^q$ with means and absolute contrasts of the paired correlations separately sorted within each valuation class. Use seven classes and a tail of multiples of 128. If $U_{r,j}$ is the upper contribution for valuation $j<7$ and $U_{r,7}$ the pooled tail, [1, Lemma 13] iterated for seven steps gives
+\[
+ B_r^*\le\sum_{j=0}^6 U_{r,j}+
+ \min\left(U_{r,7},(A_0^q/2)^7 b_{r-7}\right),\qquad
+ A_0=2(\tau^2+(1-\tau)^2)
+\]
+when $B_{r-7}^*\le b_{r-7}$. Indeed each even class contracts to its predecessor with sorted partial sums bounded by $A_0$ times the lower ones for both lists. Homogeneity and half the ranks give the factor $A_0^q/2$ per step.
+
+Start with $b_{124}=0.026951345$ from [4, Lemma 7]. Use the seed at 20, 64 initial ranks and 64 bins per doubling in each residue, and the same upward grids as in [1]. The 96 numerators at $r=131,138,\ldots,208$ have denominators $2^r2^{42q}$. Round each new bound up to a multiple of $2^{-96}$. The last comparison is
+\begin{align*}
+ B_{208}^*&<0.007771275<(\eta-1)\eta^{207},\\
+ \eta&=1.003653193,\qquad \log\eta<0.00526084 .
+\end{align*}
+
+\newpage
+\section{What the uniform count still requires}
+By [1, (45)] the last comparison supplies the order-18 rate for the high part. Use $E=0.00526084+36\KL_2(p\Vert0.5975)$ and $E'=36\KL_2(p\Vert0.6308)$ in [1, Theorem 15]. The upper rate for the rank sum is
+\[
+ 1+18(2d-1)+E+
+ \big(17(1.000639)/2-E+E'\big)(0.636\alpha-1)<17.392865 .
+\]
+Grouping by $\floor{m/3}$ low shift bits gives an upper rate for $\max(\log\Lambda,2\PP/3)$ of at most
+\[
+ \frac{14(95\cdot0.933592+4d/3)+64\cdot17.392865}{78}<30.417350 .
+\]
+Multiplying by $3/2$ proves Theorem 13. \hfill$\square$
+
+\topic{A fixed set of completions}
+In each suffix group of Theorem 7 choose a cut $t=\ceil{J+0.01m}$ and group further by $u=W(t)$. Write $l=a-t$ and $w=k-j-u$. Take all legal initial constants $P_0$, all legal local middle constants in $\mathcal X$, and the original suffix set $\scr$. The endpoint weights make these a product. Define in $\Z/R\Z$
+\begin{equation}
+ \mathcal H=\{2^{-l} X+\chi(S): X\in\mathcal X,\ S\in\scr\},\qquad
+ Q_z=\sum_{P_0}\one_{\mathcal H}(z-2^{-a}3^wP_0).
+ \label{fixed}
+\end{equation}
+Every pair giving an element of $\mathcal H$ is unique for sufficiently large $m$. In fact, at a fixed initial word two completions in the same bin of (\ref{trits}) would have $|\Delta y|<G$, $2^t\mid\Delta C$, and $\Delta C=A\Delta y-Dz'$ for some $2^t\mid z'$. A nonzero $\Delta y$ is impossible by the product bound $O(mG/2^t)$ in Theorem 11. Otherwise $2^tD\mid\Delta C$ forces equality by size and then by (\ref{rec}).
+
+Thus $Q_z$ is exactly the bin count for this group. The same set $\mathcal H$ must serve every initial word. This is precisely the property lost in Theorem 11. In particular the support of $Q$ is a sum of the initial set and that one fixed set, and its mass is the product of their sizes when initial values are counted with multiplicity.
+
+\newpage
+\section{An equivalent count on the remaining levels}
+For the fixed sets in (\ref{fixed}), let $B_s=\#\{z\bmod R: Q_z\ge2^s\}$ and $K_0=1+\floor{k/3}$. The following target uses the genuine middle words independently of the initial prefix.
+
+\topic{Corollary 14 \quad The unresolved estimate}
+The original estimate [1, (52)] is equivalent to
+\begin{equation}
+ \boxed{2^{9s} B_s\le R\,2^{0.001m+o(m)}}
+ \label{remaining}
+\end{equation}
+uniformly in $k,b,u$ and the integer levels
+\[
+ 0.001m/8 < s < \ceil{0.94995J}+\ceil{\log K_0}.
+\]
+
+\textbf{Proof.} The further subdivision by $u$ costs at most a polynomial in the sum of ninth powers. By Theorem 7 it suffices and is necessary to bound each $\sum_z Q_z^9$ by the right side of (\ref{remaining}). Decomposing into dyadic levels costs a further polynomial. The exponent is nine here because we count bins. The exponent in (\ref{goal}) is eight because it counts words at anchors.
+
+For $8s\le0.001m$, use $2^s B_s\le\sum Q_z\le 2^{h+1}=O(R)$. At the upper end, each counted bin contains a first-coordinate cell from (\ref{neighbors}) of size at least $2^s/K_0$. Every word in that cell has at least that many partners in the group. Set $s'=s-\ceil{\log K_0}$. Disjointness of the bins gives $2^{s'} B_s\le F_{s'}$. Thus
+\[
+ 2^{9s}B_s\le (2K_0)^9\,2^{8s'} F_{s'}
+ \le R\,2^{-0.1J+o(m)}
+\]
+by Theorem 1 when $s'\ge0.94995J$. This proves the equivalence. \hfill$\square$
+
+\callout{The open step is a bound on the number of shifts $z$ for which \emph{many different initial words} fall into $z-\mathcal H$ together. The completion at each individual hit is unique. Neither the spacing argument nor the two integer equalities of Theorem 8 bound the frequency of these joint events in the displayed range.}
+
+\newpage
+\section{Verification and references}
+\topic{From the repository root}
+\begin{itemize}
+\item \texttt{make check} includes \texttt{src/check\_anchor.py}. It repeats the integer examples, checks all eleven polynomial inequalities by directed bounds and verifies the rational schedules and rate calculations from the archived inputs.
+\item \texttt{make reproduce-anchors} regenerates and compares the three computed tables, then checks small array and correlation cases against direct sums. The two large computations can take tens of minutes. The schedule in \texttt{anchor\_orders.csv} is a fixed rational input. Only the optional search in \texttt{src/anchor\_orders.py} uses SciPy.
+\item \texttt{make anchors} builds the vector figure and this note. The figure is illustrative. The inequalities use rational arithmetic.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File in \texttt{data/}&Content\\ \midrule
+\texttt{anchor\_cells.csv}&Nine finite examples, $-1$ for omitted local sums\\
+\texttt{anchor\_arrays.csv}&Twelve cyclic array upper sums\\
+\texttt{anchor\_orders.csv}&Thirty schedules, weights and multipliers in $10^{-8}$\\
+\texttt{anchor\_rank.csv}&Ninety-six valuation numerators through depth 208\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The generating algorithms follow [1,4]. The spacing steps are separate and non-effective. Earlier numerical inputs can be regenerated using the targets listed in the repository README for the four preceding estimates.
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/be42ccc7906752093fc902fc3eb92cd4c9e70c6f/output/pdf/compatible-suffixes.pdf}{\emph{Compatible suffixes}}, Theorems 11--12, Sections 27--30 and equation (52) on page 31.
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/bbaba2499a37d7f26babf54bf8880bfdcdaef930/output/pdf/quotient-populations.pdf}{\emph{Quotient populations}}, Theorem 1, Section 10 and Sections 18--21.
+
+[3] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}, equation (2), Lemmas 9--12 and Theorem 14.
+
+[4] \href{https://github.com/johnjanik/ATG_Collatz/blob/7e96b428b8c6d31dd76e7b87a25dd733821cce66/output/pdf/quotient-forecasts.pdf}{\emph{Quotient forecasts}}, Sections 19--23 and Lemma 7.
+
+[5] H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{document}

@@ -263,7 +263,8 @@ def check_binary():
 
 def rates(option, rows):
     q, u, seed, depth, bits, width, first = option
-    assert (seed, bits, width, GRID, SCALE) == (20, 6, 64, 1 << 42, 1 << 19)
+    assert bits in (6, 7)
+    assert (seed, width, GRID, SCALE) == (20, 64, 1 << 42, 1 << 19)
     t = F(u, 10**5)
     weights = [
         ceil(SCALE * (2 * t) ** j * (2 - 2 * t) ** (seed - j)) for j in range(seed + 1)

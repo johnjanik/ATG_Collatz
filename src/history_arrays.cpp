@@ -44,7 +44,7 @@ struct Array {
   int b, n, r;
   std::vector<Test> tests;
   std::array<int, 10> rows{};
-  std::array<unsigned char, 4096> wt{};
+  std::array<unsigned char, 8192> wt{};
   std::array<int, 10> factorial{};
   U mass = 0;
 
@@ -58,7 +58,7 @@ struct Array {
       multiplicity /= factorial[j - i];
     }
     mass += multiplicity;
-    std::array<unsigned char, 2048> sums{};
+    std::array<unsigned char, 4096> sums{};
     for (int i = 0; i < r; ++i)
       for (int x = 0; x < n; ++x)
         sums[x] += wt[x + rows[i]];
@@ -110,7 +110,7 @@ int main() {
   Array a;
   int t;
   if (!(std::cin >> a.r >> a.b >> t) || a.r < 3 || a.r > 9 || a.b < 1 ||
-      a.b > 11 || a.b * a.r >= 64 || a.b * (a.r - 1) > 52 || t < 1 || t > 500)
+      a.b > 12 || a.b * a.r >= 64 || a.b * (a.r - 1) > 52 || t < 1 || t > 500)
     return 1;
   a.n = 1 << a.b;
   a.tests.resize(t);
