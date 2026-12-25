@@ -11,8 +11,9 @@ NINTH := output/pdf/ninth-moment.pdf
 COMMON := output/pdf/common-remainder.pdf
 INCREMENTS := output/pdf/joint-increments.pdf
 SHARED := output/pdf/shared-digits.pdf
+CARRIES := output/pdf/carry-signs.pdf
 
-.PHONY: shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -25,6 +26,7 @@ check:
 	$(PYTHON) src/check_common.py
 	$(PYTHON) src/check_increments.py
 	$(PYTHON) src/check_shared.py
+	$(PYTHON) src/check_carries.py
 
 $(BUILD):
 	mkdir -p $@
@@ -32,7 +34,8 @@ $(BUILD):
 $(BUILD)/%: src/%.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) $< -o $@
 
-$(BUILD)/rank_prefix $(BUILD)/address_moments $(BUILD)/lifted_ranks: src/ntt.hpp
+$(BUILD)/rank_prefix $(BUILD)/address_moments $(BUILD)/lifted_ranks $(BUILD)/carry_pairs: src/ntt.hpp
+$(BUILD)/trit_fourth $(BUILD)/strip_moments: src/fixed_complex.hpp
 $(BUILD)/overlap_counts: CXXFLAGS += -march=native
 
 reproduce-overlap: $(BUILD)/rank_prefix $(BUILD)/overlap_counts
@@ -94,6 +97,18 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 	cmp data/entropy_sieve.csv $(BUILD)/entropy_sieve.csv
 	$(PYTHON) src/check_sieve.py --binaries
 
+$(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-carries: $(BUILD)/carry_pairs $(BUILD)/strip_moments $(BUILD)/strip_small
+	$(PYTHON) src/carry_pressure.py > $(BUILD)/carry_pressure.csv
+	cmp data/carry_pressure.csv $(BUILD)/carry_pressure.csv
+	$(PYTHON) src/terminal_arrays.py > $(BUILD)/terminal_arrays.csv
+	cmp data/terminal_arrays.csv $(BUILD)/terminal_arrays.csv
+	$(PYTHON) src/strip_certificate.py > $(BUILD)/strip_moments.csv
+	cmp data/strip_moments.csv $(BUILD)/strip_moments.csv
+	$(PYTHON) src/check_carries.py --binaries
+
 reproduce-shared: $(BUILD)/trit_fourth
 	$(PYTHON) src/trit_certificate.py > $(BUILD)/trit_fourth.csv
 	cmp data/trit_fourth.csv $(BUILD)/trit_fourth.csv
@@ -129,6 +144,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-common reproduce-common-search
 	$(MAKE) reproduce-increments
 	$(MAKE) reproduce-shared
+	$(MAKE) reproduce-carries
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -137,7 +153,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries
+
+carries: $(CARRIES)
+
+$(BUILD)/carry-plot.pdf: src/plot_carries.py data/terminal_arrays.csv | $(BUILD)
+	$(PYTHON) src/plot_carries.py
+
+$(CARRIES): note/carry-signs.tex $(BUILD)/carry-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/carry-signs.pdf $@
 
 shared: $(SHARED)
 

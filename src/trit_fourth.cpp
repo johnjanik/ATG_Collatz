@@ -1,42 +1,8 @@
 // Fourth moment over primitive ternary characters. All values have 59
 // fractional bits. The two certified roots at each level come from Python.
-#include <algorithm>
-#include <cstdint>
-#include <iostream>
-#include <stdexcept>
-#include <string>
-#include <vector>
-
-using I = std::int64_t;
-using W = __int128;
-constexpr I unit = I(1) << 59;
+#include "fixed_complex.hpp"
 constexpr int radix = 32768, warmup = 64, last = 19;
 constexpr int num = 637, den = 1000;
-struct Value {
-    I x, y;
-};
-Value multiply(Value a, Value b) {
-    return {I((W(a.x) * b.x - W(a.y) * b.y) / unit),
-            I((W(a.x) * b.y + W(a.y) * b.x) / unit)};
-}
-std::vector<Value> powers(Value base, int count) {
-    std::vector<Value> p(count);
-    if (W(base.x) * base.x + W(base.y) * base.y > W(unit + 3) * (unit + 3))
-        throw std::runtime_error("root too large");
-    p[0] = {unit, 0};
-    for (int j = 1; j < count; ++j)
-        p[j] = multiply(p[j - 1], base);
-    return p;
-}
-std::string digits(W x) {
-    std::string s;
-    do {
-        s += char('0' + int(x % 10));
-        x /= 10;
-    } while (x);
-    std::reverse(s.begin(), s.end());
-    return s;
-}
 int main() {
     // prev stores only a half orbit. The rest follows by conjugation.
     std::vector<Value> prev;
