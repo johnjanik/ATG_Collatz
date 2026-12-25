@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[How many bins can recur? (PDF)](output/pdf/bin-populations.pdf) · [LaTeX source](note/bin-populations.tex) · [Finite results](data/bin_pairs.csv)
+
 [Scattered Collatz bins (PDF)](output/pdf/scattered-bins.pdf) · [LaTeX source](note/scattered-bins.tex) · [Finite results](data/)
 
 [Collatz links and high digits (PDF)](output/pdf/link-windows.pdf) · [LaTeX source](note/link-windows.tex)
@@ -57,6 +59,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How many bins can support the same local structure?
+
+[How many bins can recur?](output/pdf/bin-populations.pdf) continues [equation (31) on page 33](output/pdf/scattered-bins.pdf). With $2^s$ selected words per bin, write $b=\log_2(R/|\mathcal E|)$ for a set of bins $\mathcal E$. Each ordered nine-tuple in one bin has a pattern of eight signed low-label differences from the first word. The new bounds count all starting bins together, including bins that realize different patterns.
+
+* **Any set of bins.** Theorem 4 gives $b\ge s+\max(0,0.10(s-0.32311J),s-0.44075J)-o(m)$, with more bounds on page 14. At minimum weight there is a gain for $s>0.21432J$ by a linear margin. At $s=J/2$ the bound is $b\ge0.5825J-o(m)$ uniformly and $b\ge0.6444875J-o(m)$ at minimum weight.
+* **The same nine hits.** Under a violation at minimum weight and $0.000125m<s\le0.00012515m$, Theorem 2 forces a single nine-tuple at each of many starting bins to reach at least $2^{0.1428s-o(m)}$ distinct fourth bins. Both signed label differences and exact link differences survive the moves. All four corners must have high binary correlations on every compatible partition of bounded size. Each of the 36 pairs must also pass a separate test at each corner. Theorem 3 counts the bins using the multiplicity of each pattern. Page 13 gives the additional concentration forced when the total height drop at the cuts is small.
+* **One occurrence is enough for a second test.** At minimum weight at most $R\,2^{-0.006m+o(m)}$ bins contain even one nine-tuple with mean pairwise Hamming distance at least $0.493m$. Theorem 5 sharpens this using the distribution of the nine signs in a column. Theorem 6 gives a separate upper-level bound using later bits.
+* **Remaining issue.** The weighted sum on page 23 is sufficient near the lower cutoff. It requires control of the binary correlations at the signed differences that actually support simultaneous replacements. The unrestricted count and the target $45m+o(m)$ remain open.
 
 ### Scattered high-multiplicity bins and equation (33) on page 30
 
@@ -286,11 +297,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-one PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions and four-corner incidences. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns and the population bounds. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -305,6 +316,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make bins` | Plot the population bounds and compile the note on repeated patterns. |
+| `make reproduce-bins` | Regenerate the eight pattern counts, compare them byte for byte and verify the population certificates. |
 | `make scattered` | Draw the shared tail labels and compile the note on scattered bins. |
 | `make reproduce-scattered` | Regenerate both incidence and pair tables, compare them byte for byte and run the new checks. |
 | `make links` | Draw the projected residue counts and compile the note on Collatz links and high digits. |
@@ -325,7 +338,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 57 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 58 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -333,7 +346,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the nineteen vector figures and compile all twenty PDFs. |
+| `make note` | Render the twenty vector figures and compile all twenty-one PDFs. |
+
+### How many bins can recur?
+
+* The [incidence code](src/bin_pairs.py) follows the same anchor through all blocks in [eight exact counts](data/bin_pairs.csv). At $(m,k,h)=(22,14,10)$, 32 bins have at least 17 hits. One pair difference appears in 28 bins. Among 1,424,566 nine-subsets, no pattern appears in more than three bins. All 220 patterns occurring in three bins come from the twelve shared tails in the earlier note. This is a lowered-depth example.
+* The [checker](src/check_bins.py) verifies the [integer multipliers](data/bin_orders.csv) with rational bounds on the logarithms, including both endpoints and the kink of the entropy estimate. The [search](src/bin_orders.py) is optional and uses NumPy and SciPy. Run `python3 src/bin_orders.py > build/bin_orders.csv` to generate candidates after creating the build directory. The verified bounds and the [figure](src/plot_bins.py) use the archived choices.
 
 ### Scattered Collatz bins
 

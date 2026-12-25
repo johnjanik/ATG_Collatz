@@ -1,0 +1,665 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={How many bins can recur?},pdfsubject={Counting repeated patterns in Collatz bins}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}How many bins can recur?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Arithmetic of simultaneous replacements}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\gam}{\gamma}
+\newcommand{\core}{\mathcal C}
+
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gap}{\boldsymbol\delta}
+\newcommand{\bZ}{\mathbf Z}
+\newcommand{\bT}{\mathbf T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\kap}{\kappa}
+\newcommand{\eps}{\varepsilon}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}How many bins can recur?\par}
+{\sffamily\large\color{sea}Counting simultaneous prefix and tail replacements in Collatz\par}
+\smallskip
+
+\callout{At minimum weight, if the count in [1, (31)] fails just above the mass cutoff, exponentially many starting bins must repeat a particular type of nine-hit configuration. The eight signed differences survive both local replacements. The fourth corners are distinct, and the same nine hits have to pass a quantitative test for unusually large binary correlations.}
+
+\section{The bounds in brief}
+Suppose each of $|\E|$ bins out of $R$ contains at least $2^s$ surviving words. Put $b=\log(R/|\E|)$. Total mass gives $b\ge s-o(m)$. The desired bound is $b\ge9s-0.001m-o(m)$. Throughout, logarithms are binary.
+
+\begin{itemize}
+\item \textbf{For arbitrary bins}, Theorem~\ref{th:population} gives, among other bounds,
+\[
+ b\ge s+\max\{0,\ 0.1(s-0.32311J),\ s-0.44075J\}-o(m).
+\]
+At minimum weight one gain is $0.02(s-0.21432J)$. Here $J$ measures the number of low bits within a bin. No spacing between the bins is required.
+\item \textbf{For an individual pattern}, Theorem~\ref{th:support} bounds how many bins can carry it, using its actual link differences. Theorem~\ref{th:entropy} counts entire families by their multiplicities across bins. It applies even if the pattern is chosen after seeing the bin.
+\item \textbf{For common rectangles}, Theorem~\ref{th:rect} gives a test on the number of starting bins. Through $s=0.00012515m$ at minimum weight, a violation requires the same nine words to have at least $2^{0.1428s-o(m)}$ distinct fourth bins and to pass the correlation test on every compatible partition of bounded size. Each of the 36 pairs must also pass a separate test.
+\item \textbf{Even one nine-tuple} with mean pairwise Hamming distance at least $0.493m$ is impossible outside $R2^{-0.006m+o(m)}$ bins at minimum weight, by Theorem~\ref{th:one}.
+\item \textbf{At high levels}, Theorem~\ref{th:top} bounds the number of bins in terms of the actual mean Hamming distance of later parities.
+\end{itemize}
+
+These are restrictions on a counterexample to an auxiliary counting inequality. The unrestricted ATG bound and the Collatz conjecture remain open. The final counting question is on page~\pageref{remaining}.
+
+\newpage
+\section{Which bins and which patterns?}
+Use the notation of [1, pp.~2--3]. Put $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\sigma=k/m\in[p,0.636]$, where $H_2$ is binary entropy. Minimum weight means $k=\ceil{pm}$. For $w=(w_0,\dots,w_{m-1})$ put $W(t)=\sum_{i<t}w_i$ and $e_t=\alpha W(t)-t$. Require $W(m)=k$ and $e_t\ge0$ for every $t$. Write $x=e_m$. The integer link and the exact bin are
+\begin{align}
+ C(w)&=\sum_{i:w_i=1}2^i3^{k-W(i+1)},\qquad
+ y=[A^{-1}C(w)]_D=Gz+\nu,\quad 0\le \nu<G,\label{label}\\
+ D&=3^k,\quad h=\floor{mH_2(\sigma)},\quad A=2^{m+h},\quad
+ V=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\nonumber\\
+ J&=\floor{\log V},\qquad j=\floor{\log_3(2V+1)},\qquad G=3^j,\qquad R=D/G .\nonumber
+\end{align}
+Brackets mean least residues. Thus $\log R=h+O(1)$, $\log G=J+O(1)$, $m+x=h+J+O(1)$ and eventually $0.05m<J<0.062083m$.
+
+Let $\E$ be any nonempty set of exact bins $z$, and keep $2^s$ genuine words in each. The open range in [2, (33)] is
+\[
+ 0.001m/8<s<0.933509J,\qquad
+ \boxed{\quad |\E|\,2^{9s}\le R\,2^{0.001m+o(m)}.\quad}                 \tag{1a}\label{target}
+\]
+We take $s$ integral. It suffices to work in the profile of [2] that fixes the start $a$ of the shortest tail with $j+r$ ones, $r=\floor{j/3}$, and $W(a-2J)$. The low class $[z]_{3^r}$ can vary. Our bounds apply to subfamilies, including the retained words of [1]. A violation means a positive linear margin along a sequence. All $o(m)$ terms are uniform for fixed bounds on the numbers of cuts and words in a tuple.
+
+\topic{A pattern retains the signs}
+For $q$ ordered words in one bin, numbered from zero, put
+\[
+ \gap=(\nu_l-\nu_0)_{1\le l<q}\in (-G,G)^{q-1}\cap\Z^{q-1}.
+\]
+The differences are integers. The common bin cancels before any reduction. Choosing the anchor fixes each other $y$ given $\gap$, with only $O(m)$ words per $y$ by [2, Lemma 1]. In particular a given pattern occurs at most $2^{s+o(m)}$ times per selected bin.
+
+\newpage
+\section{Counting all bins carrying one pattern}
+Use cuts $0=t_0<\cdots<t_n=m$, lengths $B_i=t_{i+1}-t_i$ and block weights $v_i$ for $0\le i<n$. Call the partition compatible when these weights are the same for all words in the tuple. Write $X_i$ for the block link in local coordinates. Let $\bT_i$ be the vector of differences of $X_i$ from the anchor and put
+\[
+ \bZ_i=[-3^{-v_i}\bT_i]_{2^{B_i}} .
+\]
+The shortcut map takes $u$ to $u/2$ if even and $(3u+1)/2$ if odd. Its first $B$ parities are in bijection with $u\bmod 2^B$. The input of a block of weight $v$ and link $X$ is $[-3^{-v}X]_{2^B}$, by iterating the affine identity. Thus $\bZ_i$ records actual input translations.
+
+For $0<\tau<1$, define $f_{B,\tau}(u)=(2\tau)^w(2-2\tau)^{B-w}$, where $w$ counts the odd steps in those $B$ parities. Set $z_0=0$ and define
+\begin{equation}
+ c_{B,q,\tau}(\mathbf z)=2^{-B}\sum_{u\bmod 2^B}\prod_{l=0}^{q-1}f_{B,\tau}(u+z_l),
+ \qquad g_\pi=\sum_i\log c_{B_i,q,\tau}(\bZ_i).
+ \label{gain}
+\end{equation}
+Uniform independent relative translations give mean one in a single block. Actual translations need not have this law.
+
+\newcounter{result}
+\newcommand{\result}[2]{\refstepcounter{result}\label{#1}\topic{Theorem \theresult\quad #2}}
+\result{th:support}{A capacity for each signed pattern}
+Fix cuts and weights $\pi$ and a set $\Omega$ of signed patterns. For each $\gap\in\Omega$ let $g(\gap)$ bound $g_\pi$ from above on the tuples being counted. Their total number $N$ over \emph{all} bins satisfies
+\begin{equation}
+ \frac NR\le
+ 2^{(q-1)x+qm\KL_2(\sigma\Vert\tau)+o(m)}
+ \frac{1}{G^{q-1}}\sum_{\gap\in\Omega}2^{g(\gap)}.
+ \label{capacity}
+\end{equation}
+In particular this bounds the number of bins with at least one such tuple, by taking a singleton for $\Omega$ and multiplying by $R$. For bins with at least $L$ qualifying tuples divide the resulting count by $L$. The bound also holds with a common ceiling $g$ over a polynomial number of profiles, by summation.
+
+
+\newpage
+\section{Why the same anchor suffices}
+\textbf{Proof of Theorem 1.} By survival, $0\le C(w)\le kD/3$. For given $\gap$ each component of the vector of full link differences $\Delta C$ has only $O(m)$ possible lifts of $A\delta_l\bmod D$. Choose these integers once. The link identity is
+\[
+ C(PQ)=3^{\wt Q} C(P)+2^{|P|} C(Q).
+\]
+After the blocks before $i$ are known, subtract their contributions from $\Delta C$ and divide by $2^{t_i}$. The new vector equals
+\[
+ 3^{k-W(t_{i+1})}\bT_i+2^{B_i}\Delta S_{i+1},
+\]
+where $S_{i+1}$ is the link of the suffix at $t_{i+1}$. Thus $\bZ_i$ is fixed before exposing the new anchor input. At the final block the vector determines $\bT_i$ exactly.
+
+Let $r_i$ count ordered local tuples at these translations with all weights $v_i$. Restricting the sum in (\ref{gain}) to these inputs gives
+\[
+ \log r_i\le B_i-q\{B_i+v_i\log\tau+(B_i-v_i)\log(1-\tau)\}
+               +\log c_{B_i,q,\tau}(\bZ_i).
+\]
+Earlier choices can change later translations. To count without assuming independence, take the uniform law on the qualifying tuples for fixed $\Delta C,\gap$. Its entropy is at most $\sum_i\av\log r_i$ by the chain rule. The bound on the \emph{sum} of log correlations holds on every sampled history. Consequently the log count is at most
+\[
+ qh-(q-1)m+qm\KL_2(\sigma\Vert\tau)+g(\gap)+O(1).
+\]
+Here $\KL_2$ is binary relative entropy in bits. Sum over the polynomially many lifts and then over $\gap$. This proves (\ref{capacity}). \hfill$\square$
+
+\topic{A test computable from a single pattern}
+Even if no words have been listed, take the one-block partition. For each lift the offset is $[-3^{-k}\Delta C]_{2^m}$. The largest of the corresponding log correlations provides $g(\gap)$ in (\ref{capacity}). Keeping the exact weight in $r_0$ gives a second, sometimes smaller, upper bound. No census of the starting bins enters either test.
+
+\newpage
+\section{A rare set of binary offsets}
+At minimum weight use $q=9$ and $\tau=0.6315$. The exact identity
+\[
+ \av_{\mathbf z} c_{B,9,\tau}(\mathbf z)^2
+ =\av_{v\bmod 2^B}c_{B,2,\tau}(v)^9
+ \ll 2^{0.00172186 B}
+\]
+follows by expanding the square and conditioning on the difference $v$ between the two anchors. Each of the other eight offsets averages independently. The inequality is the order-nine bound in [4, pp.~27--29]. Thus on the product of the uniform relative offset spaces at all blocks of any such partition,
+\begin{equation}
+ \Pp_{\rm uniform}\{g_\pi\ge \xi m\}
+ \le 2^{-(2\xi-0.00172186)m+o(m)} .
+ \label{rare}
+\end{equation}
+This measures the size of a set. We do not apply this probability law to Collatz words.
+
+\topic{A full-bin count with no height hypothesis}
+Take $\xi=0.000990$. Count tuples for which \emph{some} compatible partition into at most $n_0$ blocks has $g_\pi\le\xi m$, with $n_0$ any fixed integer. There are polynomially many choices of cuts and weights. By (\ref{capacity}), $|\Omega|\le(2G)^8$, $x=O(1)$ and $9\KL_2(p\Vert0.6315)<0.00000908$, their number is at most
+\begin{equation}
+ R\,2^{0.00099908m+o(m)}.
+ \label{typical}
+\end{equation}
+For example, at most $R\,2^{-9s+0.00099908m+v+o(m)}$ bins can have $2^{9s-v}$ such ordered tuples. In a violating family, outside an exponentially small fraction of bins, all but an exponentially small fraction of the tuples must therefore have $g_\pi>0.000990m$ on \emph{every} compatible partition in the test. This follows by taking $v=0.0000004m$ and comparing with (\ref{target}). The corresponding uniform fraction in (\ref{rare}) is at most $2^{-0.00025814m+o(m)}$ for each partition.
+
+\topic{The corresponding pair bound}
+At $\tau=0.6308$, we have $2\KL_2(p\Vert\tau)<0.00000011$. By (\ref{capacity}), for any $\xi$ the count of ordered pairs with $g_\pi\le \xi m$ on some such partition is at most $R\,2^{(\xi+0.00000011)m+o(m)}$. For a fixed partition, the uniform offset fraction with $g_\pi\ge \xi m$ is at most $2^{-(2\xi-0.000011)m+o(m)}$ by the binary fourth moment in [2, Sections 18--19] and Parseval. For example, through $s=0.00014m$, (\ref{target}) holds at minimum weight if every bin has at least $2^{2s-0.000001m}$ pairs passing $g_\pi\le0.000015m$ on some compatible partition. Indeed $7(0.00014)+0.00001611<0.001$.
+
+\callout{A common rectangle can be supported on a very small fraction of the tuples in one bin. To test those particular tuples requires a separate count. We make this count next, including the arithmetic of the fourth destination.}
+
+\newpage
+\section{Distinct fourth bins for the same nine hits}
+Work at minimum weight, in the fixed profile of page 2. Assume
+\begin{equation}
+ 0.000125m<s\le0.00012515m,\qquad b\le9s-0.001m.
+ \label{near}
+\end{equation}
+In particular $b\le1.01s$. Put $n=\floor{0.4s}$. A move changes two disjoint blocks of length $n$, one ending by $a$ and one ending at $m$. Both weights stay fixed. We require that each of the four pairings is among the selected words of its bin. The key records both positions and weights at their endpoints, the two integer link changes and the final carry into the bin. A common key acts on all nine words.
+
+\result{th:rect}{A simultaneous bound on starting bins}
+Use any selection of $2^s$ words per bin of $\E$ as in (\ref{near}). We can also start from a retained subset of at least half the mass. For at least $2^{-o(m)}|\E|$ starting bins there are nine distinct selected words with all of the following properties.
+\begin{enumerate}
+\item There are $2^{0.1428s-o(m)}$ or more common keys with \emph{distinct fourth bins}. Each key gives four distinct bins. The signed vector $\gap$ and the full integer vector $\Delta C$ agree at all four corners.
+\item At each of the four corners of each counted key, on every compatible partition of at most $n_0$ blocks, $g_\pi>0.000905m$ for $\tau=0.6315$. The uniform offset fraction in (\ref{rare}) is at most $2^{-0.00008814m+o(m)}$.
+\item At every corner, \emph{each of its 36 pairs} has $g_\pi>0.000040m$ for $\tau=0.6308$ on every partition of at most $n_0$ blocks compatible with that pair. The uniform offset fraction is at most $2^{-0.000069m+o(m)}$ per test.
+\end{enumerate}
+For the quantitative bound, count an incidence for each ordered nine-tuple and each common key it admits. Suppose $B$ starting bins each support at least $2^{9s+0.1428s-o(m)}$ incidences. If every such incidence has a corner passing $g_\pi\le g$ on some compatible partition, then
+\begin{equation}
+ \boxed{\quad B\le R\,2^{-9s+0.6588s+g+0.00000908m+o(m)} .\quad}
+ \label{starting}
+\end{equation}
+Here and below this count uses keys in the ranges on the next page. With $g=0.000905m$ the last three positive terms sum to less than $0.001m$. The bound counts origins together even if the low-correlation corner varies with the key.
+
+\newpage
+\section{Decoding both replacements}
+Under the Bernoulli law of parameter $\sigma$, the starting mass has probability $2^{s-b+O(1)}$. If the common $e_a$ were at least $0.002m$, then $W(a)-\sigma a\ge0.002pm-O(1)$. Hoeffding's inequality gives probability at most $\exp(-2(0.002pm-O(1))^2/m)$, too small by (\ref{near}). Hence $a=h-\alpha r-e_a+O(1)>0.92m$ and $e_a<0.004(a-n)$.
+
+For each hit choose $t$ minimizing $e_l-0.004l$ on $n\le l\le a$. On $[t-n,t]$ the height drop backwards from $t$ is at most $0.004n$. For $l\ge n$ this follows by minimality. If $t<2n$, comparison with $a$ gives $e_t\le0.004(t-n)$ and handles the earlier $l$. On the final block the corresponding drop is at most $x=O(1)$. Each term of a length-$n$ link ending at $t$ is $2^{n+e_t-e_l}/3$ at a one in position $l$. Thus the two changes $l_1,l_2$ satisfy
+\[
+ |l_1|\le m2^{1.004n},\qquad |l_2|\le 3m2^n .
+\]
+There are at most $2^{2.004n+o(m)}=2^{0.8016s+o(m)}$ keys. We use only choices from fixed endpoint and minimum data, so the ranges also hold for replacement blocks.
+
+\topic{The low class decodes the last change}
+A prefix change contributes a multiple of $G3^r$ to $y$ modulo $D$. A final change contributes $[2^{-(h+n)}l_2]_D$. Suppose two fourth bins coincide even just modulo $3^r$. Their label difference $v$ satisfies $|v|<G$ and
+\[
+ 2^{h+n}v\equiv l_2-\widetilde l_2\pmod {G3^r}.
+\]
+If $v\ne0$, take $U=2^{h+n}v$ and $Y=U-(l_2-\widetilde l_2)$. The product for the subspace theorem [7] with forms $U,U-Y$ at infinity and the coordinates at 2 and 3 is at most $6m2^n/3^r$, exponentially small. Equality $U=Y$ would imply $G3^r\mid v$. Otherwise $Y/U\to1$ precludes a fixed rational ratio along a subsequence, a contradiction since heights are $2^{O(m)}$. Hence $v=0$ and $l_2=\widetilde l_2$ by size.
+
+
+\newpage
+\section{How many common keys are forced?}
+Once the final change is known, equality of the full fourth bins implies equality of $y$ as the low labels agree. The two prefix changes are then equal modulo $3^{W(t)}$ by (\ref{label}). The initial prefix block was chosen with the minimum height on it fixed. By the term formula its link is at most $m3^{W(t)}$, since $n+e_t\le\alpha W(t)$. Thus only $O(m)$ such choices remain. The fixed weight and link recover the block. Distinct final choices change the low class, by comparison with zero. For a fixed starting tuple, discarding polynomial multiplicity gives distinct fourth bins. Each key adds one common integer to the nine links and, by the fixed carry, one common integer to their low labels. Both difference vectors are preserved. A key and any specified corner recover the original words by subtraction on the changed pieces.
+
+\topic{Counting rectangles before grouping by bin}
+For a block with weight $v$, write $l=-v\log\sigma-(n-v)\log(1-\sigma)$. Its value is $n(d+\KL_2(p\Vert\sigma))-p(e_{\rm end}-e_{\rm start})\log(\sigma/(1-\sigma))$. The two values $l_P,l_T$ are at least $0.947n,0.949n$ eventually. Fix the chosen positions, endpoint weights and minima for a collection of at least $2^{s-o(m)}|\E|$ words by pigeonholing. Group them by the bits outside both blocks.
+
+In each group use the bipartite graph whose edges are the selected pairings of the two blocks. There are at most $2^{mH_2(\sigma)-l_P-l_T}$ groups by product probability. The side sizes are at most $2^{l_P},2^{l_T}$. At least half the edges lie in groups with edge count
+\[
+ E\ge 2^{l_P+l_T+s-b-o(m)} .
+\]
+Count ordered prefix pairs at common tails in such a group. Omitting pairs giving the same bin costs $O(m)E$ by the preceding decoding. At least $E^2/2^{l_T+1}$ pairs remain by Cauchy--Schwarz, since $l_P+s-b$ has positive linear margin. Now pair two distinct common tails of the same ordered prefix pair. The average over the at most $2^{2l_P}$ prefix pairs is exponentially large since $l_T+2(s-b)>0.35s$. A second Cauchy--Schwarz gives at least a constant times
+\[
+ E^4/2^{2l_T+2l_P}\ \ge\ E\,2^{0.7284s-o(m)}
+\]
+ordered rectangles. The low classes separate the two tail choices. This gives four distinct bins in each rectangle.
+
+\newpage
+\section{Counting origins from any of the four corners}
+Put $M=2^s|\E|$. For each bin $z$ and key $u$ let $a_{z,u}$ count its starting words admitting this rectangle. Summing the preceding lower bound gives
+\[
+ \sum_{z,u}a_{z,u}\ge M2^{0.7284s-o(m)} .
+\]
+There are at most $|\E|2^{0.8016s+o(m)}$ cells. Omit cells below half the lower bound on their mean. The rest have exponentially many words, so the falling factorial $(a_{z,u})_9$ is comparable with $a_{z,u}^9$. Convexity gives
+\begin{equation}
+ \sum_{z,u}(a_{z,u})_9\ge
+ |\E|\,2^{9s+(9\cdot0.7284-8\cdot0.8016)s-o(m)}
+ =|\E|\,2^{9s+0.1428s-o(m)}.
+ \label{manykeys}
+\end{equation}
+This uses one and the same key for all nine distinct words.
+
+For a tuple at any designated corner, at most $2^{0.8016s+o(m)}$ keys can give it, by reversibility. Applying (\ref{capacity}) with the ceiling $g$ and multiplying by this bound and four gives (\ref{starting}) after division by the required incidence count per bin. With $g=0.000905m$ these incidences are exponentially negligible in (\ref{manykeys}), because
+\[
+ 0.6588(0.00012515)+0.000905+0.00000908<0.001 .
+\]
+If one pair at one corner has $g_\pi\le0.000040m$ on any tested partition, page 5 gives at most $R\,2^{0.00004011m+o(m)}$ such pairs. Each fixes its bin. Fill the other seven slots in at most $2^{7s}$ ways, then count keys as before. Even after summing over all pairs and corners this is negligible in (\ref{manykeys}), since
+\[
+ (7+0.6588)(0.00012515)+0.00004011<0.001 .
+\]
+Call a starting bin qualifying if one tuple has at least $2^{0.1428s-\sqrt m}$ keys surviving all these deletions. If fewer than $|\E|/4$ bins qualify, delete these bins and repeat with the remaining mass of at least $M/4$. The lower bound in (\ref{manykeys}) loses only polynomial factors. There are at most $|\E|2^{9s}$ starting tuples, so the threshold would be exceeded by at least one of them, a contradiction. Use, for instance, $2^{0.1428s-2\sqrt m}$ as the threshold for distinct destinations after the polynomial loss. This proves Theorem~\ref{th:rect}. \hfill$\square$
+
+\callout{The keys may depend on the bin. At each qualifying origin, a \emph{single} eight-dimensional pattern now recurs across exponentially many distinct bins with the same integer link differences.}
+
+\newpage
+\section{Spacing from an exact local difference}
+We turn to the global multiplicity of such patterns. For a compatible partition put
+\[
+ L_i=\alpha v_i,\qquad D_i=3^{k-W(t_i)},\qquad S_i=C(w_{t_i}\dots w_{m-1}).
+\]
+Then $D_i=2^{L_i}D_{i+1}$ and $S_i=D_{i+1}X_i+2^{B_i}S_{i+1}$. Write $d_i$ for a uniform upper bound on $e_{t_i}-\min_{l\ge t_i} e_l$ in the family. We can take $d_0=d_n=0$. The contribution of a one at $l$ to $S_i/D_i$ is $2^{e_{t_i}-e_l}/3$. In particular
+\[
+ 0\le S_i/D_i\le m2^{d_i}/3 .
+\]
+
+\topic{Spacing lemma}
+For $L_i\le J+O(1)$, at a fixed value of one component of $\bT_i$, the corresponding signed gaps from any of the bins lie in a list of size at most
+\begin{equation}
+ 2^{J-L_i+d_{i+1}+o(m)} .
+ \label{list}
+\end{equation}
+The same statement holds using just a bound $|\Delta S_{i+1}|\le m D_{i+1}2^{d_{i+1}}$ on actual differences, with $0\le d_{i+1}\le e_{t_{i+1}}$. This can give a smaller loss.
+
+\textbf{Proof.} Take two pairs with the same integer difference on this block. Their starting bins need not be the same. For each pair,
+\[
+ 2^{t_i}\Delta S_i\equiv A\delta\pmod {D_i}
+\]
+since the contribution before $t_i$ is a multiple of $D_i$. Subtract the two congruences. The common block term cancels. For $a'=\delta-\widetilde\delta\ne0$ put
+\[
+ U=2^{m+h-t_{i+1}}a',\quad
+ E'=\Delta S_{i+1}-\Delta\widetilde S_{i+1},\quad Y=U-E'.
+\]
+Dividing by the power of two modulo $D_i$ gives $D_i\mid Y$. Also $|E'|\le 2mD_{i+1}2^{d_{i+1}}$. Since $\log D_{i+1}=m+x-t_{i+1}-e_{t_{i+1}}$, we have $|E'/U|\le 2m2^{x-h}$. In particular $Y/U\to1$ uniformly.
+
+\newpage
+\section{Repeated differences and entropy}
+If $E'=0$, divisibility forces $D_i\mid a'$ and $|a'|\ge 2^{L_i}$. Otherwise use the same forms as on page 7. Their product is at most
+\[
+ \frac{|U E'|}{2^{m+h-t_{i+1}}D_i}
+ \le 2m|a'|\,2^{-L_i+d_{i+1}} .
+\]
+If $|a'|<2^{L_i-d_{i+1}-\eps m}$ along a sequence with $\eps>0$, the subspace theorem [7] forces a fixed rational ratio along a subsequence. This ratio could only be one, impossible for nonzero $E'$. The argument applies to integer points of height at most $2^{O(m)}$. Packing the signed interval of length $2G$ proves (\ref{list}), including the case of a trivial spacing. \hfill$\square$
+
+\result{th:entropy}{A count for any selected tuples}
+Fix a profile of $n$ compatible blocks with $L_i\le J+O(1)$. Choose \emph{any} $N$ distinct ordered $q$-tuples from within the bins and sample one uniformly. Use Shannon entropy $H$. Write $U_i$ for the ordered $q$ local words and set
+\begin{align*}
+ \eta_q&=(q-1)\log(2G-1)-H(\gap),\qquad D_*=\sum_{i=1}^{n-1}d_i,\\
+ C_\pi&=mH_2(\sigma)-\sum_i B_iH_2(v_i/B_i),\\
+ \Lambda_i&=q B_iH_2(v_i/B_i)-H(U_i).
+\end{align*}
+All these quantities are nonnegative. Then
+\begin{equation}
+ \boxed{\quad \log(N/R)\le(n-1)\eta_q+(q-1)D_*-qC_\pi-\sum_i\Lambda_i+o(m).\quad}
+ \label{entropy}
+\end{equation}
+For instance, if $B$ bins each supply $2^{qs-u}$ qualifying tuples then the left side is at least $qs-u+\log(B/R)$. The entropy is over the whole collection, \emph{before} revealing the starting bin.
+
+\topic{Why twenty blocks suffice}
+Take cuts at first attainment of $\floor{ik/20}$ ones for $1\le i<20$, with the last endpoint at $m$. Then $L_i\le(m+x)/20+O(1)\le J+O(1)$ since $20(1-d)>1$. Cut positions, weights and indices and weights at suffix minima cost only $O(\log m)$ bits to group. Within each bin take the most populous profile, then group bins by that profile. This retains $2^{s-o(m)}$ words in each of at least $2^{-o(m)}|\E|$ bins.
+
+
+\newpage
+\section{From entropy to a bound on the number of bins}
+\textbf{Proof of Theorem~\ref{th:entropy}.} The chain rule and conditioning on the \emph{one} vector $\gap$ give
+\[
+ \log N=H(U_0,\dots,U_{n-1})
+ \le H(\gap)+\sum_i\{H(U_i)-H(\gap)+H(\gap\mid U_i)\}.
+\]
+The local words determine $\bT_i$. By (\ref{list}), the last entropy is at most $(q-1)(J-L_i+d_{i+1})+o(m)$, without any independence assumption on its coordinates. Substitute $\sum L_i=m+x=h+J+O(1)$ and $\sum H(U_i)=q(h-C_\pi)-\sum\Lambda_i+O(1)$. All the terms in $J$ cancel. This proves (\ref{entropy}). \hfill$\square$
+
+\topic{An explicit bound using bin multiplicities alone}
+Suppose each pattern counted occurs in at most $K$ of the selected bins. A pattern accounts for at most $K2^{s+o(m)}$ tuples. Therefore $H(\gap)\ge\log N-\log K-s-o(m)$. If each of $B$ bins supplies at least $2^{qs-u}$ tuples as in Theorem~\ref{th:entropy}, substitution gives
+\begin{equation}
+ \log\frac BR\le -qs+u+
+ \frac{n-1}{n}\big((q-1)J+s+\log K-h\big)
+ +\frac{(q-1)D_*-qC_\pi}{n}+o(m).
+ \label{simultaneous}
+\end{equation}
+Only the multiplicities on this collection are needed. For example use $q=9,n=20,u=o(m)$. The required count follows if
+\[
+ 19\big(8J+s+\log K-h\big)+8D_*-9C_\pi\le0.020m+o(m).
+\]
+We may count just the tuples supported on at most $K$ bins and charge the other tuples separately. A bound on the average multiplicity under uniform sampling of tuples also works, by Jensen applied to the conditional entropy given the pattern.
+
+\topic{Two simpler consequences}
+For $q=2$ the bound $b\ge 2s-19\eta_2-D_*-o(m)$ proves (\ref{target}) through $s=0.00014m$ if $D_*=o(m)$ and $\eta_2\le0.000001m$. For $q=9$ the same argument proves (\ref{target}) throughout the range when $19\eta_9+8D_*\le0.001m+o(m)$. Here one uses all ordered distinct tuples in the selected profile and absorbs the polynomial selection loss.
+
+\newpage
+\section{A common set of recurrent patterns}
+For the family of Theorem~\ref{th:entropy}, let $p_{\gap}$ be the empirical fraction of its tuples with the indicated pattern. For $\lambda>0$ put
+\[
+ \Omega_\lambda=\{\gap:p_{\gap}\ge 2^{-(q-1)J+\lambda m}\},
+ \qquad |\Omega_\lambda|\le2^{(q-1)J-\lambda m}.
+\]
+If a fraction $2^{-v}$ lies outside this set, the entropy of its pattern law is at least $(q-1)J-\lambda m-v$. Apply (\ref{entropy}) to just that fraction. We obtain
+\begin{equation}
+ nv\ge \log(N/R)-(n-1)\lambda m-(q-1)D_*+q C_\pi-o(m).
+ \label{prune}
+\end{equation}
+Zero outside mass satisfies the conclusion automatically. For the full tuple count in comparable bins, a positive linear lower bound on $v$ gives exponentially few exceptions in all but an exponentially small fraction of bins, by Markov's inequality. Each pattern in this single set occurs in at least
+\begin{equation}
+ N\,2^{-(q-1)J+\lambda m-s-o(m)}
+ \label{popular}
+\end{equation}
+different bins since fixing its anchor leaves only polynomial ambiguity.
+
+\topic{Applying this to the common rectangles themselves}
+In the proof of Theorem~\ref{th:rect}, group the roots also by the twenty cuts and suffix minima before counting. This costs a polynomial factor, and all roots of the resulting rectangles come from the same profile. Keep incidences with high correlations at every corner. Discard roots with fewer than $2^{0.1428s-o(m)}$ good keys, using a sublinear slack larger than all log-polynomial losses as on page 9. The remainder still satisfies (\ref{manykeys}) at exponential precision. Dividing by $2^{0.8016s+o(m)}$ bounds the number of \emph{distinct} ordered root tuples below by
+\[
+ N\ge |\E|\,2^{9s-0.6588s-o(m)} .
+\]
+Thus if $D_*\le0.0001m$ in this profile, (\ref{near}) and (\ref{prune}) with $\lambda=0.000004$ force all but an exponentially small fraction of these tuples into at most $2^{8J-0.000004m}$ patterns. Each such pattern occurs in at least
+\[
+ 2^{h-8J-s+0.000921m-o(m)}
+\]
+bins by (\ref{popular}). The estimate uses $0.001-0.6588(0.00012515)+0.000004>0.000921$. The count applies to the roots that actually admit common keys. No uniform draw is presumed to admit a key.
+
+\newpage
+\section{An unconditional population estimate}
+\result{th:population}{Simultaneous upper bounds for arbitrary bins}
+For each applicable row below and every nonempty $\E$ as on page 2,
+\begin{equation}
+ |\E|\le R\,2^{-s-w(s-cJ)+o(m)}.
+ \label{population}
+\end{equation}
+Take the smallest upper bound, including the mass bound $R\,2^{-s+o(m)}$. At $w=1$ one can save an additional $0.20\eta_2$ bits in the general case or $0.10\eta_2$ at minimum weight, using the pair distribution in the profile specified below.
+\begin{center}
+\small
+\begin{tabular}{@{}crr@{\qquad}crr@{}}
+\toprule
+$w$ & All $c$ & Minimum $c$ & $w$ & All $c$ & Minimum $c$\\ \midrule
+1    & 0.44075 & 0.37013 & 0.15 & 0.32416 & 0.21715\\
+0.75 & 0.39000 & 0.30735 & 0.10 & 0.32311 & 0.21559\\
+0.50 & 0.35273 & 0.27393 & 0.05 & --- & 0.21463\\
+0.25 & 0.33280 & 0.22978 & 0.02 & --- & 0.21432\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth]{build/bin-plot.pdf}
+\end{center}
+{\small\color{slate}The curves show the largest certified $w(s/J-c)$ or zero. They have no assumptions on height drops, and the figure omits the possible entropy term. The vertical scales differ.}
+
+For example, at $s=0.5J$ we obtain $b\ge0.5825J-o(m)$ uniformly and $b\ge0.6444875J-o(m)$ at minimum weight, using $w=0.75$. The figure represents these bounds alone. Other estimates in the series may be stronger at particular levels.
+
+\newpage
+\section{Following the pair through the last quotient}
+Use the adaptive cuts of [6, Section 18]. Let $t_0=0$ and stop at $t_n=t_*=\min\{i:\alpha W(i)\ge h\}$, using
+\[
+ t_{i+1}=\min\{t_*,J+\ceil{\alpha W(t_i)}\}\quad(i<n),\qquad t_{n+1}=m.
+\]
+In this section there are $n+1$ blocks. Write $E_i=e_{t_i}$. Survival gives $t_*\le h+O(1)$ and
+\[
+ B_i=J+E_i+O(1)\ (i<n-1),\quad B_{n-1}\le J+E_{n-1}+O(1),\quad
+ B_n=J-x+E_n+O(1).
+\]
+We have $5\le n\le19$. Indeed $15.23<h/J<19$ eventually and $\sum_{i=1}^4\alpha^i<15.23$, so four steps cannot reach the threshold. All steps before the crossing step have length at least $J$. Choose the most populous such profile per bin, then a common profile on at least a reciprocal polynomial fraction of bins. Use uniform ordered distinct pairs of the retained words within these bins, sampled uniformly over all such pairs across the bins. Write $\eta=\eta_2$ for this distribution.
+
+\topic{The binary and terminal lists}
+Let $Z_i$ denote the single binary offset for $i<n$. For $i=n$ let $Z_n$ denote the \emph{integer} difference of the final two links. Then
+\begin{equation}
+ B_i-H(Z_i)\le E_i-\one_{\{i=n\}}x+\eta+o(m).
+ \label{terminal}
+\end{equation}
+For $i<n$ repeat the spacing proof with two pairs with equal binary offset. Their $\Delta S_i$ agree modulo $2^{B_i}$ by the link identity. Take $U=2^{m+h-t_{i+1}}a'$ and $E'=(\Delta S_i-\Delta\widetilde S_i)/2^{B_i}$. Again $D_i\mid U-E'$, $|E'|\le 2mD_i2^{E_i-B_i}$ and $|E'/U|\le 2m2^{x-h}$. This gives spacing $2^{B_i-E_i-o(m)}$ since $\log D_i\ge J-O(1)$ covers equality. Thus $H(\delta\mid Z_i)\le J-B_i+E_i+o(m)$.
+
+For the last block, $Z_n\equiv2^{m+h-t_n}\delta\bmod D_n$ and $\log D_n=J+O(1)$. There are only $O(1)$ gaps per integer difference. Now use $H(Z_i)\ge H(\delta)-H(\delta\mid Z_i)$ in both cases. The terminal right hand side of (\ref{terminal}) can be negative.
+
+
+\newpage
+\section{Local costs for the population bound}
+For the pair law let $r_i(z)$ count ordered block pairs of weight $v_i$ giving $z$ under the rule just used. The chain argument on page 4 gives
+\begin{align}
+ h-b+2s&\le H(\delta)+\sum_i\av\log r_i(Z_i)+o(m),\label{paircost}\\
+ h-b+s&\le\sum_i\log\binom{B_i}{v_i}+o(m).\label{singlecost}
+\end{align}
+The second inequality counts the original selected single words. If only a fraction $2^{-u}$ of the pairs is sampled uniformly, subtract $u$ on the left in (\ref{paircost}) and take $\eta$ from that law.
+
+For order $\ell\ge2$ use nonnegativity of relative entropy with reference mass proportional to $r_i^\ell$. It gives
+\[
+ \av\log r_i(Z_i)\le\frac{1}{\ell}\left(\log\sum_z r_i(z)^\ell-H(Z_i)\right).
+\]
+At the last cut, merging integer differences by their binary offsets only increases the power sum. Use the following certified bounds
+$\av_z c_{B,2,\tau}(z)^\ell\ll2^{PB}$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$\ell$ & $\tau$ & $P$ & Source\\ \midrule
+2  &0.6308&0.000011   &[2, Sections 18--19] and [3]\\
+9  &0.6315&0.00172186 &[4, order-nine estimate]\\
+17 &0.5998&0.00884417 &[5, Lemma 7]\\
+18 &0.5975&0.00452965 &[3, pp.~22--23]\\
+19 &0.5942&0.00923732 &[5, Lemma 7]\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $K_\tau=1+p\log\tau+(1-p)\log(1-\tau)$. Comparing $r_i$ with the tilted sum as on page 4, and using (\ref{terminal}), bounds the local cost by
+\begin{equation}
+ (d-a_i)B_i-T_i(E_{i+1}-E_i)
+    +c_i(E_i-\one_{\{i=n\}}x+\eta)+o(m),\label{local}
+\end{equation}
+where $c_i=1/\ell$, $T_i=2p\log(\tau/(1-\tau))$, $a_i=2K_\tau-c_i P-(1-d)$. Indeed $v_i=p(B_i+E_{i+1}-E_i)$. A second option for either inequality is $(c_i,T_i,a_i)=(0,p\log(\tau/(1-\tau)),K_\tau-(1-d))$. A source fixes its partner at a given offset and the binomial count is bounded by reciprocal product mass. We call this option order zero.
+
+\newpage
+\section{Combining the inequalities}
+Multiply (\ref{paircost}) by $w$ and (\ref{singlecost}) by $1-w$. In each block take the weighted average of (\ref{local}) with these total shares. The single-word share uses only order zero. Use $c_i,T_i,a_i$ for the resulting coefficients. With $\rho=p\log(0.636/0.364)$ and $dm-h\le\rho x+O(1)$, summation gives
+\begin{align}
+ (1+w)s-b\le{}& wJ-\sum_{i=0}^n a_i B_i
+       -\sum_{i=1}^n(T_{i-1}-T_i-c_i)E_i\nonumber\\
+ &+(\rho-T_n-c_n)x-\left(w-\sum_i c_i\right)\eta+wu+o(m).\label{mixed}
+\end{align}
+One may round $a_i$ down before this step. Take $\gamma\ge0$ such that
+\[
+ a_{n-1}\le\gamma,\qquad T_{i-1}-T_i-c_i+a_i\ge\gamma\quad(1\le i\le n).
+\]
+Indeed
+\[
+ \sum_{i<n}a_iB_i\ge\gamma(h-E_n)+
+       \sum_{i<n}(a_i-\gamma)(J+E_i)-O(1)
+\]
+because only the last of those lengths can be short. Substitute the terminal length too. Every free $E_i$ has the required sign. With $y=x/J$, the saving from $wJ$ before the entropy and selection terms is at least $J$ times
+\begin{equation}
+ \sum_i a_i+\gamma(h/J-n)+(T_n+c_n-a_n-\rho)y-o(1). \label{dual}
+\end{equation}
+As in [6, Section 21], $h/J\ge\max(15.23,18.982-29.2y)-o(1)$ and $0\le y\le0.13+o(1)$. For the sloping bound use $(1-d)h\ge dJ-(d+\rho)x-O(1)$. For the others use $h/m\ge H_2(0.636)-o(1)$ and the tangent to $H_2$ at $p$.
+
+The rational check of \texttt{bin\_orders.csv} verifies (\ref{dual}) above $w(1-c)$ at both endpoints and the kink, using only $y=0$ at minimum weight. It checks all $5\le n\le19$, $\sum c_i\le w$ and the indicated extra margins at $w=1$. With $u=0$ this proves Theorem~\ref{th:population}. For a subset of pairs the same estimate costs $wu$ and retains the entropy term. \hfill$\square$
+
+\newpage
+\section{Counting even a single occurrence per bin}
+The estimates so far mainly count bins with many qualifying tuples. There is a separate test for just \emph{one} nine-tuple. It uses the exact link lift at the start, without imposing a height bound or a common profile after that.
+
+For nine words give bit one sign $+1$ and bit zero sign $-1$. Let $f_r$ be the fraction of the $m$ columns whose sign sum has absolute value $r\in\{1,3,5,7,9\}$. Write $D_H$ for mean Hamming distance over the 36 unordered pairs divided by $m$. Then $\sum f_r r^2=81-144 D_H$, by squaring the sum of the signs at each position.
+
+\result{th:one}{A bound for each pattern and for their union}
+For $a_0>1$ define $F(r)=\log(a_0^r+a_0^{-r})$. For a fixed signed pattern $\gap$, the number of bins supporting even one tuple with histogram $(f_r)$ is at most
+\begin{equation}
+ 2^{m[\sum_r f_r F(r)-9(2\sigma-1)\log a_0]+o(m)}.
+ \label{orientationcount}
+\end{equation}
+Multiply by $|\Omega|$ to cover a set of patterns. In particular
+\begin{itemize}
+\item At minimum weight, take $a_0=1.3684$ and $\theta=9(F(5)-F(3))$, so $6.856<\theta<6.857$. Count bins with a tuple satisfying
+\begin{equation}
+ \theta(D_H-0.493)+0.111 f_1+0.281 f_7+0.912 f_9\ge0.
+ \label{column}
+\end{equation}
+For any one pattern the count is at most $2^{0.543590m+o(m)}$. Over \emph{all} patterns, at most $R\,2^{-0.006m+o(m)}$ bins can contain such a tuple. This covers every tuple with $D_H\ge0.493$.
+\item Uniformly in the weight range, at most $R\,2^{-0.00435m+o(m)}$ bins contain a nine-tuple with $D_H\ge0.5$. At minimum weight the exponent $-0.00435$ can be replaced by $-0.05815$.
+\end{itemize}
+
+\topic{Proof of the individual count}
+Fix $\gap$ and the polynomially many possible lifts of $\Delta C$ as on page 4. The eight input differences are now the fixed integers $(A\gap-\Delta C)/D$. Initially the nine inputs differ by known amounts. After revealing the low $l$ bits of the anchor input, changing its next bit flips all nine parities at step $l$. This follows from oddness of the multiplier $3^{W(l)}$ for each word separately.
+
+\newpage
+\section{Using the column counts at all four corners}
+In the resulting binary tree the absolute column sum $r$ is known before the next bit. Assign the two children probabilities proportional to $a_0^r$ and $a_0^{-r}$, with the larger weight on the positive sum. Every successful leaf with histogram $(f_r)$ has probability
+\[
+ 2^{9m(2\sigma-1)\log a_0-m\sum_r f_r F(r)}
+\]
+because all nine words have weight $k$. Each leaf fixes all nine words and hence the bin. The total probability is at most one. Summing over lifts proves (\ref{orientationcount}).
+
+Put $t=(F(5)-F(3))/16$. For $a_0=1.3684$, the five directed numerical checks give
+\[
+ F(r)\le F(3)+t(r^2-9)
+ -0.111\one_{\{r=1\}}-0.281\one_{\{r=7\}}-0.912\one_{\{r=9\}} .
+\]
+Averaging and applying (\ref{column}) bounds the exponent per bit in (\ref{orientationcount}) by
+\[
+ F(3)+t(72-144\cdot0.493)-9(2p-1)\log a_0 <0.543590.
+\]
+There are only polynomially many histograms, and at most $(2G-1)^8$ patterns. At minimum weight $0.543590+8(1-d)-d<-0.006$. For the second claim use $a_0=1.4237$. The same affine upper bound without the three subtractions holds at all five $r$. At $D_H\ge0.5$ the $t$ term is nonpositive. After summation and division by $R$ the exponent per bit is at most
+\[
+ F(3)-9(2\sigma-1)\log a_0+8\alpha\sigma-9H_2(\sigma)+o(1).
+\]
+This is convex in $\sigma$. The endpoint values are less than $-0.05815$ and $-0.00435$ respectively, before the error. \hfill$\square$
+
+\topic{Strengthening the common rectangle conclusion}
+Under (\ref{near}), a corner satisfying (\ref{column}) occurs in at most $R2^{-0.006m+o(m)}$ bins. Each corner bin and each key fix the starting bin by the two link changes and the specified carry. Thus at most
+\[
+ 4 R\,2^{-0.006m+0.8016s+o(m)}\le R\,2^{-0.00589m+o(m)}
+\]
+starting bins have \emph{any} such corner. This is exponentially smaller than $|\E|$ under (\ref{near}). They can be deleted before the rectangle count. Consequently at every corner of the surviving keys the strict reverse of (\ref{column}) holds, along with the high-correlation requirement. Neither marginal count on its own implies the other.
+\newpage
+\section{When the later parities disagree}
+Use $n=4\floor{J/3}$, $N=m-n$ in this section. In each bin retain $2^{s-o(m)}$ hits with a common $W(n)$ and group bins by this value. Let $e=e_n$. Draw a bin uniformly, then $q$ independent hits with replacement in that bin. Give parity one sign $+1$ and parity zero sign $-1$. Let $b_l(z)$ be the mean sign among the retained hits in bin $z$ at $l$. Put
+\[
+ V_*=\frac1N\sum_{l=n}^{m-1}\av_z b_l(z)^2,\qquad
+ U_*=\frac1q+(1-1/q)V_*,\qquad
+ D_0=2p-1+\frac{2p(x-e)}N .
+\]
+Thus the mean Hamming distance between two later strings is $N(1-V_*)/2$.
+
+\result{th:top}{A count from one prefix and complementary later signs}
+Put $\psi(t)=1-H_2((1+t)/2)$, $\lambda=p\log(0.6308/0.3692)$ and $\lambda_p=p\log(p/(1-p))$. For $B$ such bins and any fixed $q\ge 9$,
+\begin{align}
+ \log(B2^{9s}/R)\le{}&(q-1)0.933509J-(q-9)s+(1-d)N+\rho x\nonumber\\
+ &-\big((q-1)\lambda+\lambda_p\big)e
+      -N\psi(D_0/\sqrt{U_*})+o(m).
+ \label{orientation}
+\end{align}
+In particular the following sufficient thresholds give $B2^{9s}\le R2^{o(m)}$. One can impose the cap separately within each bin, then sum over the polynomially many choices of $W(n)$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & & Minimum mean & \multicolumn{2}{c}{Sufficient $s/J$}\\
+$q$ & Cap on $V_*$ & distance divided by $N$ & All weights & Minimum weight\\ \midrule
+90 &0.075&0.4625&0.907&0.875\\
+100&0.080&0.4600&0.916&0.890\\
+200&0.085&0.4575&0.926&0.913\\
+300&0.090&0.4550&0.930&0.922\\
+500&0.095&0.4525&0.933&0.928\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example at minimum weight and $s\ge0.875J$, bins whose selected words disagree on at least $46.25\%$ of later bits on average already satisfy the desired bound. The statistic is computed before revealing any gap.
+
+\newpage
+\section{Recovering all partners from the same prefix}
+\textbf{Proof.} The entropy of the ordered hits is at least $\log B+qs-o(m)$. The anchor's first $n$ bits cost at most $dn-\lambda_p e$ by product mass at $p$. They fix its shortcut input $u$ modulo $2^n$. By [2, Lemma 1], the exact initial input of a word is $(Ay-C)/D$. Consequently a partner with gap $\delta$ starts modulo $2^n$ at
+\[
+ \left[u+\floor{A\delta/D}+v\right]_{2^n},\qquad |v|\le 1+k/3 .
+\]
+Giving $\delta,v$ fixes the entire integer difference of links. The number of possibilities with a surviving prefix of height $e$ is at most
+\begin{equation}
+ 2^{0.933509J-\lambda e+o(m)} .\label{prefixcap}
+\end{equation}
+For clarity, apply [2, Lemmas 3--4 and proof of Theorem 2] to this translated progression. The proof is uniform in the numerator offset, which here includes $D(u+v)$. Split the signed interval into two pieces of length at most $G$ enlarged to length $G$ if needed. The step is $A$, the modulus $D$ and the frequency exponent $m+h-n$. Fix the four block weights of length $n/4$. Survival makes all four spacing losses zero. The negative log product mass is exactly $n(d+\KL_2(p\Vert0.6308))-\lambda e$. This gives (\ref{prefixcap}) by the same fourth moments, with polynomial choices for weights and corrections. It uses no knowledge of the anchor's bin.
+
+After this transmission all inputs are known up to adding the same multiple of $2^n$. Their initial differences are known as integers. At position $l\ge n$, after earlier bits are given, the next common binary digit changes each current state by an odd multiple of that digit modulo two. Indeed the multiplier is $3^{W(l)}$ for the corresponding word. Thus at most two complementary columns are possible, even when the column has zero total sign.
+
+For a uniform later position let $Z$ be the average sign of the $q$ hits there. Then $\av Z=D_0$ and $\av Z^2=U_*$ by sampling within the bin. Before the fresh bit, $|Z|$ is known. Let $b'$ be the conditional mean sign of the orientation, using either ordering if $Z=0$. Then $D_0^2=(\av |Z|b')^2\le U_*\,\av(b')^2$. Convexity of $u\mapsto\psi(\sqrt u)$ on $[0,1]$ by its power series bounds the remaining entropy by $N(1-\psi(D_0/\sqrt{U_*}))$, as in [3, Section 13]. Combining the costs proves (\ref{orientation}).
+
+
+\newpage
+\section{Numerical margins and finite examples}
+To verify the thresholds, round $\sqrt{1/q+(1-1/q)V_{\rm cap}}$ upwards to $a_0$. Since $\psi$ is even and increasing on $[0,1]$, use $\psi(D_0/a_0)$ as a lower bound and then its tangent at $r_0=(2p-1)/a_0$. In each row
+\[
+ \rho<2p\psi'(r_0)/a_0<0.487q,\qquad
+ 0.487<\lambda<\lambda_p .
+\]
+Thus the $x$ and $e$ coefficients have the required signs. Use $N/J\ge16.1-4/3$ eventually, or $19.98-4/3$ at minimum weight. The checker takes the tangent at a slightly lower argument using a rational lower bound for $p$, which gives the same signs and margins. \hfill$\square$
+
+\topic{What a repeated pattern looks like in the earlier example}
+Take $(m,k,h)=(22,14,10)$, $a=5$, $G=6561$ and $R=729$. The depth is deliberately reduced from 20. In this finite example take $W(0)=0$ when $a-2J<0$. Keep every word in each bin containing at least 17 words. There are 565 words across 32 bins. Within each bin order by $(\nu,w)$, using the binary integer with bit $w_i$ at position $i$ to break ties. Enumerate each subset once in that order.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Count & Pairs & Nine hits\\ \midrule
+Subsets & 4,716 & 1,424,566\\
+Distinct signed patterns & 1,137 & 1,424,119\\
+Patterns in at least two bins & 752 & 227\\
+Patterns in at least three bins & 552 & 220\\
+Largest number of bins for one pattern & 28 & 3\\
+Subsets with pattern in another bin & 4,331 & 674\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same three bins, 464, 194 and 14, support all 220 patterns that occur in three bins. These bins share the twelve tails of [1, p.~32]. The $\binom{12}{9}=220$ choices account for the entire three-bin count, as checked by enumeration. At the same depth with $W(15)=11$ and threshold nine, 96 bins support 2,394 nine-subsets. Their 2,394 patterns are all different. These computations give no asymptotic threshold or statistical model.
+
+\newpage
+\section{The remaining counting problem}\label{remaining}
+Use the actual selected words of [1, (31)] and the exact bins of [2, (33)]. Theorem~\ref{th:population} bounds their number simultaneously, with no restriction on how scattered they are. To reach the ATG estimate one needs the stronger exponent $9s-0.001m$ in $b$. Here are two precise ways to use the remaining arithmetic.
+
+\topic{A count on the recurring nine-hit patterns}
+Under (\ref{near}) at minimum weight, restrict to the roots surviving the four-corner tests on pages 9 and 19. For a fixed compatible partition write $\Omega$ for their patterns and $g(\gap)$ for the largest actual $g_\pi$ over the roots with that pattern, using $\tau=0.6315$. One may always use the single block. The desired bound follows if
+\begin{equation}
+ \frac1{G^8}\sum_{\gap\in\Omega}2^{g(\gap)}
+ \le 2^{0.001m-0.6588s-0.00000908m+o(m)} .
+ \label{open}
+\end{equation}
+Indeed the distinct root count on page 13 and (\ref{capacity}) give this implication. It suffices to bound the sum on a subcollection retaining the same exponential lower count. For instance under the stated drop condition on page 13 one may also restrict to $\Omega_{0.000004}$. Only the tuples at genuine simultaneous replacements need be tested. The bound in (\ref{rare}) is for unrestricted binary offsets. It cannot be substituted for this weighted count of exact integer gaps.
+
+\topic{A count at every level}
+Alternatively apply (\ref{simultaneous}) to the roots of small bin multiplicity, now using all within-bin nine-tuples and $u=o(m)$ at $n=20$. Outside that count the patterns recur very often. What remains is to control their joint multiplicity and the height drops, or show that their translations have small enough total weight in (\ref{capacity}). A large value of $D_*$ can make the entropy test ineffective. A common key preserves an entire vector of signed differences, but the number of possible anchors for each preserved vector has not been bounded sharply enough to prove (\ref{target}) in general.
+
+\callout{None of these estimates constructs a divergent Collatz trajectory or requires that a failure of the ATG estimate would produce one. The uniform price target $45m+o(m)$ remains open.}
+
+\newpage
+\section{Verification and references}
+\topic{Repository checks}
+\begin{itemize}
+\item \texttt{make check} includes \texttt{src/check\_bins.py}. It verifies the coefficient inequalities by rational arithmetic and outward bounds on logarithms. It checks the numerical margins for the column bounds, the five Hamming thresholds, the rectangle and entropy examples, and all 210 combinations of population rows and cut counts. The binary autocorrelation certificates are checked in the earlier stages.
+\item \texttt{make reproduce-bins} runs \texttt{src/bin\_pairs.py} to regenerate \texttt{data/bin\_pairs.csv} and compares all eight rows byte for byte. It reconstructs each link difference from the initial integer lift, checks the offsets and terminal quotient, and checks the spacing congruence against a representative at each repeated local difference. The finite tests do not determine a starting length for the subspace theorem.
+\item \texttt{data/bin\_orders.csv} supplies integer multipliers in units of $10^{-9}$. The \texttt{source} column is one for the pair inequality and zero for the single-word inequality. The optional search \texttt{src/bin\_orders.py} uses SciPy. Verification uses the stored rows alone. \texttt{make bins} draws the figure and compiles the note.
+\end{itemize}
+\topic{References}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},itemsep=6pt,leftmargin=1.8em]
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/3455f18c3a1a0254aad5c61b13d8ea204c453283/output/pdf/scattered-bins.pdf}{\emph{Scattered Collatz bins}}. The roots, ordered rectangles and equation (31) on page 33.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/f75f55ba8d4a616d4e261564ec47011d12778a4a/output/pdf/link-windows.pdf}{\emph{Collatz links and high digits}}. Theorem 2 and equation (33) on page 30.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/ca1fe8ce82fcc57c56a9e1dca6d794e5c06aa8f8/output/pdf/fixed-completions.pdf}{\emph{Prefixes with a common completion set}}. The orientation argument and the order-18 certificate.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/be42ccc7906752093fc902fc3eb92cd4c9e70c6f/output/pdf/compatible-suffixes.pdf}{\emph{Compatible suffixes}}. The binary autocorrelation and its order-nine bound.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/7e96b428b8c6d31dd76e7b87a25dd733821cce66/output/pdf/quotient-forecasts.pdf}{\emph{Quotient forecasts}}. Lemma 7 on orders 17 and 19.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/bbaba2499a37d7f26babf54bf8880bfdcdaef930/output/pdf/quotient-populations.pdf}{\emph{Quotient populations}}. Sections 18--21 on terminal cuts and length multipliers.
+\item H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\endgroup
+\end{document}
