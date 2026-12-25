@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+FILTERS := output/pdf/anchor-probabilities.pdf
 RECURRING := output/pdf/recurring-differences.pdf
 BINS := output/pdf/bin-populations.pdf
 SCATTERED := output/pdf/scattered-bins.pdf
@@ -25,7 +26,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -51,6 +52,7 @@ check:
 	$(PYTHON) src/check_scattered.py
 	$(PYTHON) src/check_bins.py
 	$(PYTHON) src/check_recurring.py
+	$(PYTHON) src/check_anchor_filters.py
 
 $(BUILD):
 	mkdir -p $@
@@ -128,6 +130,17 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-filters: $(BUILD)/height_kernels $(BUILD)/recurring_scans
+	$(PYTHON) src/anchor_filters.py $(BUILD)/anchor_prefixes.csv $(BUILD)/anchor_ratios.csv $(BUILD)/anchor_totals.csv
+	cmp data/anchor_prefixes.csv $(BUILD)/anchor_prefixes.csv
+	cmp data/anchor_ratios.csv $(BUILD)/anchor_ratios.csv
+	cmp data/anchor_totals.csv $(BUILD)/anchor_totals.csv
+	$(PYTHON) src/anchor_quotients.py > $(BUILD)/anchor_quotients.csv
+	cmp data/anchor_quotients.csv $(BUILD)/anchor_quotients.csv
+	$(PYTHON) src/anchor_moment.py > $(BUILD)/anchor_moment.csv
+	cmp data/anchor_moment.csv $(BUILD)/anchor_moment.csv
+	$(PYTHON) src/check_anchor_filters.py
 
 reproduce-recurring: $(BUILD)/height_kernels $(BUILD)/recurring_scans $(BUILD)/descent_scan
 	$(PYTHON) src/descent_scan.py > $(BUILD)/first_descent.csv
@@ -288,6 +301,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-scattered
 	$(MAKE) reproduce-bins
 	$(MAKE) reproduce-recurring
+	$(MAKE) reproduce-filters
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -296,7 +310,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters
+
+filters: $(FILTERS)
+
+$(BUILD)/filter-plot.pdf: src/plot_filters.py data/anchor_ratios.csv data/anchor_totals.csv | $(BUILD)
+	$(PYTHON) src/plot_filters.py
+
+$(FILTERS): note/anchor-probabilities.tex $(BUILD)/filter-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/anchor-probabilities.pdf $@
 
 recurring: $(RECURRING)
 

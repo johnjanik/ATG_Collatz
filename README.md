@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Anchor probabilities (PDF)](output/pdf/anchor-probabilities.pdf) · [LaTeX source](note/anchor-probabilities.tex) · [Finite ratios](data/anchor_ratios.csv)
+
 [Recurring signed differences (PDF)](output/pdf/recurring-differences.pdf) · [LaTeX source](note/recurring-differences.tex) · [Finite results](data/recurring_scores.csv)
 
 [How many bins can recur? (PDF)](output/pdf/bin-populations.pdf) · [LaTeX source](note/bin-populations.tex) · [Finite results](data/bin_pairs.csv)
@@ -44,7 +46,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.61582m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933509m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.61574m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933509m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -61,6 +63,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Does the bend near rank 220 indicate a phase transition?
+
+[Anchor probabilities](output/pdf/anchor-probabilities.pdf) investigates the chart on page 22 and the weighted inequality on page 23 of [Recurring signed differences](output/pdf/recurring-differences.pdf).
+
+* **The two largest jumps** occur at ranks 216 to 217 and 217 to 218, from 6.101 to 6.513 to 6.920 million. The horizontal axis sorts different patterns. A single anchor at rank 218 contributes 1.183 million. Its nine odd counts all exceed 14. Requiring each count to equal 14 makes all eight highest ratios exactly 2. Pages 2–4 also vary the tilt while keeping the patterns fixed. The finite maximum switches from 214 to 220 near 0.50160879 and from 220 to 218 near 0.63465199. A phase transition with increasing word length remains unproved.
+* **The joint probability** of the nine weight tests, survival and exact quotient lies between $1.902\cdot10^{-7}$ and $7.387\cdot10^{-7}$ for this reduced-depth experiment. The terminal equality rejects none of the 935 survivors here. In a separate example on page 8 it leaves four of eight, three of which meet the bin condition. Theorems 2–3 give a short terminal test at minimum weight and a probability bound that sums over histories with the same integer lift.
+* **Bin agreement** is checked on page 11 using one residue of the anchor. Only the last two of the twenty blocks contribute for sufficiently large lengths in the minimum-weight regime.
+* **The remaining count** is equation (14) on page 17. For total height drop at most $0.0001m$, Theorem 5 handles adjusted log scores through $0.001332m$, up from the earlier raw cutoff $0.001296m$. The score includes the nine-input probability loss and a contribution from eight pairs on a spanning tree. In a violation, almost every tuple in this range must have a pattern recurring in at least $2^{h-8J+0.001215m+(7/13)L_{\rm tree}}$ bins. Page 17 gives a necessary lower bound on the product of the nine-input probability and eight pair probabilities for every tree. Controlling the remaining high scores and large effective drops is open.
+* **The price estimate** on page 18 keeps the exact first weight in the sum of row counts over shift classes. This independently improves the coefficient from 45.61582 to 45.61574 for the stated tensor and weight range. The target coefficient is 45.
 
 ### What would a counterexample look like?
 
@@ -308,7 +320,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-two PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-three PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
@@ -327,6 +339,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make filters` | Plot the rank gaps and the change of maximizer with tilt. Compile the note on anchor probabilities. |
+| `make reproduce-filters` | Recompute and compare all five tables for the rank gaps, quotient tests and seventh moment. Run the numerical checks. |
 | `make recurring` | Plot the ratio of unrestricted to accepted weights and compile the note on recurring signed differences. |
 | `make reproduce-recurring` | Regenerate and compare the descent scan, depth-69 sixth moments at both biases and all 220 signed-pattern scans. |
 | `make bins` | Plot the population bounds and compile the note on repeated patterns. |
@@ -351,7 +365,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 61 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 66 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -359,7 +373,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-one vector figures and compile all twenty-two PDFs. |
+| `make note` | Render the twenty-two vector figures and compile all twenty-three PDFs. |
+
+### Anchor probabilities
+
+* [The scanner](src/anchor_filters.py) splits the original 220 scans by the first six parities. [Prefix contributions](data/anchor_prefixes.csv) use numerators over the same denominator within each pattern. [Full histograms](data/anchor_totals.csv) count anchors by total odd steps over all nine inputs. In the [ratio table](data/anchor_ratios.csv) the three omitted indices start at zero in the sorted list on page 3. Columns ending in `_e6` store ratios multiplied by a million and rounded down. The `through_148_e6` column omits totals above 148. Columns ending in `_ppm` or `_ppb` give shares of unrestricted weight in parts per million or billion, rounded down.
+* [The quotient calculation](src/anchor_quotients.py) compares two-block transitions and direct enumeration on [five selected examples](data/anchor_quotients.csv). The columns `raw_live` and `raw_success` give rational probabilities under the original tilt before and after exact terminal equality. The `bridge` fraction uses sequential draws from the locally successful inputs. The `bin_raw` and `bin_bridge` columns also impose the signed interval. These examples test the recurrence and do not measure the prevalence of rejected quotients.
+* [The seventh moment](data/anchor_moment.csv) uses the integer kernel code through depth 87. The [checker](src/check_anchor_filters.py) compares the polynomial signs over the full tilt interval, verifies the unique anchor of total 154, and checks the renewal, entropy and price constants with rational arithmetic. The proofs are in the [note](note/anchor-probabilities.tex).
 
 ### Recurring signed differences
 

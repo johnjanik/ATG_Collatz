@@ -1,0 +1,588 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Anchor probabilities},pdfsubject={The endpoint bend and the weighted Collatz count}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Anchor probabilities}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}From the finite plot to the asymptotic count}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\gam}{\gamma}
+\newcommand{\core}{\mathcal C}
+
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\gap}{\boldsymbol\delta}
+\newcommand{\bZ}{\mathbf Z}
+\newcommand{\bT}{\mathbf T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\kap}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wh}{\widehat}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\tc}{\mathcal I}
+\newcounter{result}
+\newcommand{\result}[2]{\refstepcounter{result}\label{#1}\topic{Theorem \theresult\quad #2}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\qq}{\mathbf q}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\boldsymbol\delta}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\eff}{D_{\rm eff}}
+\newcommand{\bd}{\mathsf B}
+\newcommand{\raw}{\mathsf S}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\til}{\boldsymbol\ell}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Anchor probabilities\par}
+{\sffamily\large\color{sea}The bend at rank 218 and the weighted Collatz count\par}
+\smallskip
+\callout{The two largest gaps in the chart on page 22 of [1] are real. The ordering hides a shared arithmetic structure. A separate experiment varying the tilt has two genuine changes of maximizer. Neither calculation establishes a phase transition as the word length grows.}
+
+\section{What the two investigations show}
+\topic{The end of the chart}
+At the original tilt $t=0.6315$ the last eight ratios range from $5.637$ to $7.007$ million. Restrict the numerator to inputs with exactly 14 odd steps in each of the nine trajectories, and all eight ratios equal 2. Pages 2--4 identify the two largest jumps, the role of the shared prefix and the exact changes of maximizer over $1/2<t<1$.
+
+One anchor at rank 218 carries more weight than the entire jump. Its nine odd counts are all above 14. Removing that anchor alone still leaves a steep upper tail. The equal-weight restriction removes the effect across all eight ranks.
+
+\topic{The inequality on page 23 of [1]}
+Theorem~\ref{th:prob} gives a bound on the probability of passing all nine weight tests and the exact terminal quotient. It works on the original histories. A recurrence on integer quotients computes the loss at each step. At minimum weight, the last $O(\log m)$ odd positions suffice to verify the terminal condition after the binary match and survival tests.
+
+Page 11 incorporates the common bin by tracking one residue of the anchor. Theorem~\ref{th:budget} combines this probability with the losses on eight pairs chosen from all 36. With total height drop at most $0.0001m$, the covered log score increases from $0.001296m$ to $0.001332m$ before crediting any losses. A remaining violation must concentrate on still fewer patterns. Page~\pageref{left} specifies the part that has yet to be bounded.
+
+\topic{Uniform price}
+Keeping the exact first weight in a separate tensor estimate improves the upper coefficient from $45.61582$ to $45.61574$. The coefficient 45 and the unrestricted weighted count remain open. Logarithms are binary. All asymptotic statements are uniform over the indicated profiles. The use of the subspace theorem gives no effective starting length.
+
+\newpage
+\section{Where the bend occurs}
+A pattern is a choice of nine of the twelve labels shared by bins 14, 194 and 464 in [1, p.~22]. All $\binom{12}9=220$ choices use length 22, target odd count 14 and reduced depth 10. Each denominator uses the three equally weighted realizations, one per bin. The original rank stays with the pattern when the tilt changes.
+
+\begin{center}
+\includegraphics[width=.988\linewidth]{build/filter-plot.pdf}
+\end{center}
+
+The successive increases from rank 216 to 220 are $0.412538$, $0.406390$, $0.043756$ and $0.043501$ million. The first two are the largest spacings in the entire table. The horizontal axis measures sorted rank. The length and tilt are fixed.
+
+The lower graph varies the tilt for two fixed subsets. Where the relative difference crosses zero, the identity of the largest ratio changes. The proof on page 4 compares all 220 patterns.
+
+\newpage
+\section{What is being amplified?}
+The shared low labels in increasing order are
+\[
+ 227,1201,1331,2338,2663,3539,4286,4351,5033,5098,5747,6007 .
+\]
+Write $S_i(u)$ for the total number of odd steps over the nine translated inputs at anchor $u$ of pattern $i$. With $x=t/(1-t)$ the plotted ratio, in units of one, is
+\begin{equation}
+ R_i(t)=\frac13\sum_{u\bmod 2^{22}} x^{S_i(u)-126}.
+ \label{chart}
+\end{equation}
+All powers of the common normalization cancel. Ranks 218, 219 and 220 omit $2338$ and $2663$, and respectively $4286$, $5033$ and $4351$.
+
+\topic{An exact decomposition by the first six steps}
+The eight shifted inputs differ from their anchor by multiples of $64$ in all 220 cases. They share the first six parities. If these contain $a$ ones then an initial difference $64z$ becomes $3^a z$ after six steps. As the higher 16 bits of the anchor vary, its new low 16 bits run once through every residue, since the multiplier is odd. Thus the suffix histogram depends on the common prefix through $a$ alone. If $H_{i,a}(v)$ counts suffix anchors with total $v$ at the new shifts, then
+\[
+ 3 R_i(t)=\sum_{a=0}^6\binom6a\sum_v H_{i,a}(v)x^{9a+v-126}.
+\]
+At ranks 218--220 the $a=6$ term supplies respectively $90.12\%$, $83.65\%$, $82.56\%$ of the weight, though it uses just $1/64$ of the anchors. This concentration also occurs elsewhere. It alone does not explain the ranking.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Common prefix & Total $126$ & Each $14$ & Also survive\\\midrule
+At most four ones &154,110&0&0\\
+Five ones &1,862,598&1,320&880\\
+Six ones &923,111&59&55\\\midrule
+All, out of 922,746,880 &2,939,819&1,379&935\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 935 also pass the terminal equality. There are 660 selected inputs. Each of the top eight patterns has six inputs passing all weights, four surviving and three selected. The weighted ratios therefore become $6/3$ after imposing the individual counts and $4/3$ after imposing survival.
+
+\topic{Which totals cause the jumps?}
+Split (\ref{chart}) at 148 to isolate the final six totals. In millions, the terms through 148 contribute $+0.5381$ to the first jump and $+0.1308$ to the second. The terms above 148 contribute $-0.1255$ and $+0.2755$. The jumps have different sources.
+
+\newpage
+\section{Two exact crossings in a finite family}
+Only one anchor reaches total 154 anywhere in the chart. At rank 218, $u=3{,}385{,}855$ gives counts $(19,18,17,17,16,16,19,17,15)$. It contributes $(1263/737)^{28}/3$, about 1.183 million. Removing just this input moves the pattern to rank 215. The two largest ratios still stand 0.450 million or more above the third.
+
+Let $P_i(X)=\sum_v n_{iv}X^v$ where $n_{iv}=\#\{u:S_i(u)=v\}$. The degree is at most $n=154$. Every $R_i(t)$ is analytic on $0<t<1$. The ranking is the ranking of the $P_i(x)$.
+
+\result{th:cross}{The full upper envelope for $t>1/2$}
+There are exactly two switches of the largest ratio. The winners on the three successive open intervals are 214, 220 and 218. At a switch the two adjacent winners tie and their derivatives differ. The switch points have the strict enclosures
+\begin{align*}
+ 0.501608788715&<t_1<0.501608788716,\\
+ 0.634651994074&<t_2<0.634651994075 .
+\end{align*}
+
+\textbf{Proof.} These are integer polynomial tests on the 220 complete histograms, reproduced by the checker on page~\pageref{verify}. At $x=1$ all polynomials agree. For $1<x\le7/4$, put $x=1+3y/(4+4y)$. For each $i$ outside $\{214,218,220\}$ all coefficients of
+\[
+ 4^n(1+y)^n(P_{220}-P_i)(1+3y/(4+4y))
+\]
+are nonnegative and the leading coefficient is positive. This covers the right endpoint by a limit. For $x\ge7/4$ all coefficients of $4^n(P_{218}-P_i)((7+y)/4)$ are nonnegative with positive constant for every $i\ne218$.
+
+For $(i,j)=(214,220),(220,218)$ the coefficients of $(P_i-P_j)(1+y)$ in ascending powers have exactly one sign change after zeros are deleted. At each pair of displayed endpoints $t=a/10^{12}$ the signs, in order, are positive and negative, checked by summing
+\[
+ \sum_v(n_{iv}-n_{jv})a^v(10^{12}-a)^{n-v}.
+\]
+Descartes' rule counting multiplicities gives one simple crossing in $x>1$ for each pair. Both precede $7/4$ in the $x$ coordinate. This proves the assertion. \hfill$\square$
+
+At $t=1/2$ all ratios equal $2^{22}/3$. The finite maximum has corners because optimization selects different patterns. An asymptotic phase transition would require a limiting family and control of its limiting rate. A single reduced-depth experiment cannot establish that assertion.
+
+\newpage
+\section{From the binary match to the exact integer}
+Use the shortcut $T(u)=u/2$ for even inputs and $T(u)=(3u+1)/2$ otherwise. For a length-$m$ parity word let $W(t)$ count ones before $t$, $k=W(m)$, $Q=2^m$, $D=3^k$, $\alpha=\log 3$, $p=1/\alpha$ and $e_t=\alpha W(t)-t$. A surviving word has $e_t\ge0$ for every $t$. Its link and input satisfy
+\[
+ C(w)=\sum_{j:w_j=1}2^j3^{k-W(j+1)},\qquad
+ u(w)=[-D^{-1}C(w)]_Q .
+\]
+Brackets denote the least residue. Every input residue has a unique word. Each odd position contributes $2^{-e_j}/3$ to $C/D$, so $0\le C\le kD/3$ on survivors.
+
+Fix $q=2$ or 9 words with an anchor at position zero. Write $\Delta$ for all $q-1$ differences from the anchor. Fix a proposed lift $\til$ with each component of magnitude at most $kD/3$. The binary shifts $[-D^{-1}\til]_Q$ enforce $\Delta C\equiv\til\bmod Q$ once the $q$ weights equal $k$.
+
+\result{th:terminal}{A short terminal test}
+Let $r$ be the least nonnegative integer with $Q3^r>2kD/3$. If $r\le k$, write $a_1>\dots>a_r$ for the last $r$ odd positions in each word, and set
+\[
+ \tagg_r(w)=\sum_{j=1}^r 2^{a_j}3^{j-1}\bmod 3^r.
+\]
+For surviving words passing the binary and weight tests,
+\begin{equation}
+ \Delta C=\til\quad\Longleftrightarrow\quad
+                 \Delta\tagg_r\equiv\til\pmod{3^r}.
+ \label{tag}
+\end{equation}
+Indeed the tag is $C\bmod 3^r$. Each error is divisible by $Q3^r$ and bounded in magnitude by $2kD/3$. At $k=\ceil{pm}$ we have $1\le D/Q<3$, giving $r=O(\log m)$. Only the positions of the last $r$ ones are needed, even if the intervening stretch is long.
+
+The test is short because the possible quotients $(\til-\Delta C)/Q$ already lie in a polynomial-size box at minimum weight. This does not give a lower bound on the mass at any specified quotient.
+
+\newpage
+\section{The probability at a fixed lift}
+Choose cuts $0=t_0<\cdots<t_n=m$, with common cumulative weights $w_i$ for all $q$ words. Write $B_i=t_{i+1}-t_i$, $v_i=w_{i+1}-w_i$, $D_i=3^{k-w_i}$. A local input is a residue modulo $2^{B_i}$. Use $t=0.6308$ for pairs and $t=0.6315$ for nines. For $z_0=0$ and local shifts $\mathbf z=(z_l)_{1\le l<q}$ put
+\begin{align*}
+ f_i(x)&=(2t)^{w(x)}(2-2t)^{B_i-w(x)},\\
+ c_i(\mathbf z)&=2^{-B_i}\sum_x\prod_{l=0}^{q-1} f_i(x+z_l),
+ \qquad g_q=\sum_i\log c_i(\bZ_i).
+\end{align*}
+Here $w(x)$ counts the odd steps in the local word. As in [1, p.~6], start at $\qq_0=\til$. The incoming state forces $\bZ_i=[-D_i^{-1}\qq_i]_{2^{B_i}}$. Draw the anchor $x$ proportionally to the product in $c_i$.
+
+\topic{Local conditions and transition counts}
+Require every word to have local weight $v_i$ and to survive this block starting at height $\alpha w_i-t_i$. Further local tests may depend on the block inputs and the fixed profile alone. Let $R_i(\qq_i)$ be the number of local anchor inputs passing. For their block links $P_i$, take
+\begin{equation}
+ \qq_{i+1}=(\qq_i-D_{i+1}\Delta P_i)/2^{B_i}.
+ \label{step}
+\end{equation}
+The numerator is divisible by $2^{B_i}$ by the shift rule. Let $R_i(\qq_i,\mathbf v)$ count the passing inputs producing state $\mathbf v$. The exact local acceptance probability is
+\begin{equation}
+ \chi_i(\qq_i)=
+ \frac{R_i(\qq_i)(2t)^{qv_i}(2-2t)^{q(B_i-v_i)}}{2^{B_i}c_i(\bZ_i)} .
+ \label{chi}
+\end{equation}
+Conditional on passing, the anchor is uniform on these $R_i$ inputs. Indeed the weight of every successful input is the same. Iterating $C(UV)=3^{\wt V}C(U)+2^{|U|}C(V)$ proves $Q\qq_n=\til-\Delta C$. The final requirement is $\qq_n=0$.
+
+\newpage
+\section{Two probability calculations on the same states}\label{prob}
+Give both recursions terminal value $\one_{\{\qq_n=0\}}$. With $K_i(\mathbf u,\mathbf v)=R_i(\mathbf u,\mathbf v)/R_i(\mathbf u)$, taking zero rows at dead ends, compute
+\begin{align}
+ S_i(\mathbf u)&=\chi_i(\mathbf u)\sum_{\mathbf v}K_i(\mathbf u,\mathbf v) S_{i+1}(\mathbf v),\nonumber\\
+ B_i'(\mathbf u)&=\sum_{\mathbf v}K_i(\mathbf u,\mathbf v) B_{i+1}'(\mathbf v).
+ \label{dp}
+\end{align}
+Write $\raw=S_0(\til)$ and $\bd=B_0'(\til)$. The first is the joint probability under the original tilted draws of all local tests and terminal equality. The second is the probability of reaching zero if we draw uniformly among locally passing choices at each step. It need not be the terminal fraction in the unweighted set of complete words.
+
+\result{th:prob}{A bound that follows each successful history}
+For a successful history $\mathcal H$ of offset vectors define
+\begin{equation}
+ L_q(\mathcal H)=\max\left\{-\log\raw,\,
+                    -\log\bd-\sum_i\log\chi_i(\qq_i)\right\}.
+ \label{loss}
+\end{equation}
+If $a_{\rm rem}(\mathcal H)$ is the original probability of this history with any further terminal selections as on page 23 of [1], then
+\begin{align}
+ a_{\rm rem}(\mathcal H)&\le 2^{-L_q(\mathcal H)},&
+ \sum_{\mathcal H} a_{\rm rem}(\mathcal H)2^{L_q(\mathcal H)}&\le2 .\label{kraft}
+\end{align}
+In particular $\raw\le\bd\max_{\rm successful}\prod_i\chi_i$. Zero success gives no terms.
+
+\textbf{Proof.} On a successful path the original probability is the probability in the second experiment times $\prod_i\chi_i$. These factors depend only on the offsets and fixed profile by (\ref{chi}). Summing within a history gives both individual bounds. Summing after division by $\raw$ gives at most one. Dividing instead by $\bd\prod_i\chi_i$ and summing gives at most one in the second experiment. The larger of the two reciprocal weights is bounded by their sum. Fixing a history first, as in [1], gives the same path probability because the next offsets are forced before each draw. \hfill$\square$
+
+Thus a large raw score matters through $g_q-L_q$. The second inequality in (\ref{kraft}) avoids multiplying by the number of histories. Just a separate small upper bound for each history would not justify this step.
+
+\newpage
+\section{When the last quotient matters}
+For the 220 patterns on page 2 the final lift test rejects none of the 935 surviving inputs with all weights correct. At the original tilt, pattern $i$ has joint probability $\#\text{survivors}/(3R_i)$, between $1.902\cdot10^{-7}$ and $7.387\cdot10^{-7}$. All nine weight tests alone give probabilities between $2.854\cdot10^{-7}$ and $1.035\cdot10^{-6}$.
+
+We chose the following five examples to have recurring exact solutions \emph{and} false terminal quotients. The depths $h$ are reduced. We make no estimate of their prevalence.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrcrrrrc@{}}
+\toprule
+$m$&$k$&$h$&Cut $(t_1,w_1)$&Live&Exact&In bin&$r$&$\bd$\\\midrule
+20&13&6&$(10,7)$&5&3&3&3&$3/5$\\
+20&13&7&$(10,8)$&6&5&3&3&$5/6$\\
+20&13&8&$(7,6)$&3&2&2&3&$2/3$\\
+21&14&6&$(10,7)$&3&2&2&3&$2/3$\\
+24&16&8&$(12,9)$&8&4&3&4&$1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each row fixes nine source inputs, their eight integer link differences and the indicated split. The live column counts anchors satisfying both block weights and survival in every slot. The exact column keeps $\Delta C=\til$. The bin column requires all nine labels to lie in one bin. These final occurrences are in different bins within each example. The tag length $r$ is from Theorem~\ref{th:terminal}.
+
+In the last row the tilted probability of the live conditions is about $1.13208\cdot10^{-5}$. The probability including terminal equality is $5.66040\cdot10^{-6}$. Even all nine weights plus the correct integer lift can leave an extra bin condition. The inputs and full rational probabilities are recorded in the repository.
+
+\topic{Why a conditional probability is needed}
+All five examples have a single live state after the first block, explaining the simple fractions. For a branching check take the pair at $(m,k)=(12,8)$ and lift 1528 from [1, p.~6], with six-bit blocks of weights five and three. The two intermediate quotients are 34 and 7. Before testing the bin, five of seven live pairs end at zero, but $\bd=3/4$. Drawing complete live pairs uniformly would have given $5/7$. The distinction arises because the two states admit different numbers of continuations.
+
+The code compares the full terminal-state histogram in (\ref{step}) with direct enumeration of the surviving words. It checks (\ref{tag}) independently of the state recursion.
+
+\newpage
+\section{The range in which to count}
+From now through page~\pageref{left} take $k=\ceil{pm}$ and $d=H_2(p)$, with $H_2$ binary entropy. Restore the full depth and exact bins of [1].
+\begin{align*}
+ h&=\floor{mH_2(k/m)},\quad A=2^{m+h},\qquad
+ V=\floor{(D+\floor{kD/(3Q)})/2^h},\\
+ J&=\floor{\log V},\qquad G=3^{\floor{\log_3(2V+1)}},\qquad R=D/G,\\
+ y&=[A^{-1}C]_D=Gz+\nu,\qquad 0\le\nu<G .
+\end{align*}
+Thus $\log R=h+O(1)=dm+O(1)$ and $\log G=J+O(1)$. A tuple in one bin has signed pattern $\dd=\Delta\nu$ and lift $\til=\Delta C\equiv A\dd\bmod D$. Each pattern permits only polynomially many lifts by the bound on $C$.
+
+As on page 23 of [1], cap each bin at $2^{s_0}$ words, with $s_0=\floor{0.00012515m}$. Work on any one of the original profiles and any subfamily of ordered nines with common cuts. At cut $t_i$, $1\le i<20$, the word first reaches $\floor{ik/20}$ ones. End at $t_{20}=m$. Fix these cuts and the positions and heights of future minima at all cuts, at polynomial cost. Put
+\[
+ E_i=e_{t_i},\quad d_i=E_i-\min_{u\ge t_i}e_u,\qquad
+ D_*=\sum_{i=1}^{19}d_i.
+\]
+In particular $d_0=0$.
+
+\topic{A uniform height deletion}
+We can discard all tuples containing a word with any $e_u>0.00052m$. At a fixed $0<u<m$, under independent Bernoulli bits of mean $k/m$, such a word of weight $k$ needs opposite deviations at least $p\cdot0.00052m-O(1)$ on the two independent pieces. Hoeffding's inequality and $1/u+1/(m-u)\ge4/m$ give a probability at most
+\[
+ 2^{-8p^2(0.00052)^2(\log e)m+o(m)}\le2^{-0.000001242m+o(m)} .
+\]
+Each weight-$k$ word has mass $2^{-h+O(1)}$. Fill eight other slots in its bin and sum over cuts and slots. The deleted count divided by $R$ has exponent at most $(8\cdot0.00012515-0.000001242)m+o(m)<0.001m$ eventually.
+
+\newpage
+\section{Counting a family from its accepted histories}
+A state reaching zero must be the vector of suffix link differences. On the specified profile it satisfies
+\[
+  2^{t_i}\qq_i\equiv\til\bmod D_i,\qquad
+  \|\qq_i\|_\infty\le mD_i 2^{d_i}/3 .
+\]
+Indeed the summand of a suffix link divided by $D_i$ is $2^{E_i-e_j}/3$. At fixed lift this gives at most $2^{(q-1)d_i+O(\log m)}$ states. When computing (\ref{dp}) with only weights and survival, replace $d_i$ by $E_i$ since the actual future minimum can be as low as zero. Both are at most $0.00052m$ for the cut data retained on page 9. Branches ruled out by these bounds have continuation value zero. Keep their contribution to the local normalization.
+
+Since $B_i=\alpha v_i+E_i-E_{i+1}\le0.05052m+O(1)$ after deletion, the probabilities for nine slots at one lift and profile need at most $2^{0.05468m+O(\log m)}$ arithmetic operations by local enumeration. This counts operations, without a constant bit-cost assumption for exact rationals. It excludes the cost of summing over the patterns.
+
+\topic{An entropy bound for any law}
+For any probability law on qualifying $q$-tuples $U$ with the specified profile, write
+\[
+ \eta_q=(q-1)\log(2G-1)-H(\dd),\qquad
+ \xi_2=0.00000011,\quad \xi_9=0.00000908.
+\]
+Here $H$ is Shannon entropy in bits. Then
+\begin{equation}
+ H(U)-\log R\le\av(g_q-L_q)+\xi_q m-\eta_q+o(m).
+ \label{code}
+\end{equation}
+
+\textbf{Proof.} Give the pattern and lift first at cost $H(\dd)+O(\log m)$. Given these, each accepted path has probability
+\[
+ p_U=2^{qm(1-d_t)-m-g_q},\qquad
+ d_t=-(k/m)\log t-(1-k/m)\log(1-t).
+\]
+This follows by multiplying the anchor probabilities. The local inputs and the words determine one another. By (\ref{kraft}), $p_U2^{L_q-1}$ has sum at most one conditional on the given pattern and lift. Relative entropy bounds conditional entropy by the mean negative log of these masses. Substitute $q\KL_2(p\Vert t)<\xi_q$ and $h+J=m+O(1)$ to obtain (\ref{code}). \hfill$\square$
+
+\newpage
+\section{Adding the signed bin and local probabilities}
+Include $\delta_0=0$. Once $\Delta C=\til\equiv A\dd\bmod D$, the prescribed signed differences and bin agreement are equivalent to one interval test
+\[
+ -\min_l\delta_l\ \le\ \nu_0=[A^{-1}C_0]_G\ <\ G-\max_l\delta_l .
+\]
+Indeed $y_l\equiv y_0+\delta_l\bmod D$. The interval puts every sum in the anchor's bin and hence in $[0,D)$. Conversely the prescribed differences in this bin force the interval. Thus we can sum over all high bins while testing them exactly.
+
+\topic{How much of the anchor to carry}
+Accumulate $A^{-1}2^{t_i}D_{i+1}P_{i0}$ modulo $G$ at each step, where $P_{i0}$ is the anchor block link. Here $\log G=(1-d)m+O(1)$ and $\log D_i=(1-i/20)m+O(1)$. Thus $G$ divides $D_{18}$ eventually. Only the last two blocks can contribute. After the penultimate block there are at most
+\[
+ G/\gcd(G,D_{19})=2^{(0.95-d)m+O(1)}
+\]
+possible accumulated residues. Test the interval on the final transition. With the deletion on page 9, the cost at fixed pattern, lift and profile is at most $2^{0.054725m+O(\log m)}$ arithmetic operations, including the refinement below. This test leaves the cap, marking and further profile restrictions for later.
+
+\topic{Charging histories for their own acceptance rates}
+Group successful paths by the twenty integers $b_i=\floor{-\log\chi_i}$. Each is $O(m)$ by (\ref{chi}) at positive local count, so the number $M$ of groups is polynomial. Let $\raw_{\mathbf b}$ and $\bd_{\mathbf b}$ include the interval and exact quotient in this group, using the two original draw laws unchanged. Propagate the levels with the state. Then
+\[
+ 2^{-20-\sum b_i}\bd_{\mathbf b}\le\raw_{\mathbf b}
+ \le2^{-\sum b_i}\bd_{\mathbf b}.
+\]
+From here on strengthen $L_q$ to $\max\{L_q,-\log\raw_{\mathbf b}\}$ on each history. The sum in (\ref{kraft}) is at most $2+M$ since the new reciprocal contributes at most one per group. This costs only $O(\log m)$ bits in (\ref{code}). For a pair use just its own signed interval. At $m=12$, $k=8$, $h=3$, with the split on page 8 and $(\delta,\ell)=(181,-136)$, two pairs occur at levels $(2,4)$ and two at $(2,5)$. Each group has sequential probability $1/3$.
+
+\newpage
+\section{A seventh moment for the offsets}\label{seven}
+Consider one oriented pair $e$ of the nine slots. Let $\delta_e$ be its signed difference and $Z_{ie}$ the difference of its local inputs modulo $2^{B_i}$. Write
+\begin{align*}
+ \eta_e&=\log(2G-1)-H(\delta_e),\qquad
+ G_e=\av g_2(e),\\
+ D_e&=D_*-\sum_i H(Z_{ie}\mid\delta_e),\qquad P=0.00021183.
+\end{align*}
+
+\result{th:pair}{Pair score versus pattern concentration}
+On any law of the tuples,
+\begin{equation}
+ 7G_e\le20\eta_e+D_e+Pm+o(m).
+ \label{pair}
+\end{equation}
+
+\textbf{Proof.} The arithmetic spacing argument in [1, pp.~14--15] gives
+\[
+ H(\delta_e\mid Z_{ie})\le J-B_i+d_i+o(m).
+\]
+Indeed $B_i-d_i\le\alpha v_i\le J+O(1)$. If two pairs have the same binary offset and different signed gaps, the proof there gives gap separation $2^{B_i-d_i-o(m)}$. It uses the congruence on page 10 and the $p$-adic subspace theorem [4]. The chain rule then gives
+\[
+ \sum_i\big(B_i-H(Z_{ie})\big)\le20\eta_e+D_e+o(m).
+\]
+For the pair bias $0.6308$, the local correlation $c_i$ from page 6 satisfies $\av_{\rm unif} c_i^7\ll 2^{P B_i}$, certified on the next page. Apply the variational inequality
+\[
+ \av_\mu F\le \KL_2(\mu\Vert\nu)+\log\av_\nu 2^F
+\]
+to $7\log c_i$, taking the actual offset law against uniform residues. Sum over the blocks to prove (\ref{pair}). \hfill$\square$
+
+The difference between $D_*$ and $D_e$ is available only when the same signed difference admits several offsets in the observed distribution. The calculation uses their frequencies. A large list of possible offsets could have negligible realized entropy.
+
+\newpage
+\section{How to check the seventh moment}
+Use the autocorrelation renewal inequality of [1, p.~13] and [3, Lemma 13], with order seven. To specify the numerical input, write $c_r$ for the pair correlation at length $r$, $M_r=\av c_r^7$. For $0\le z<2^{r-1}$ form the mean $a$ and absolute half-difference $b$ of $c_r(z)$ and $c_r(z+2^{r-1})$. The increment polynomial is
+\[
+ \frac{(a+b)^7+(a-b)^7}{2}-a^7
+ =21a^5 b^2+35a^3 b^4+7a b^6 .
+\]
+Pair the two decreasing lists within each valuation class of $z$, taking zero separately. Denote the resulting mean of this polynomial by $B_r^*$. The inequalities are
+\[
+ M_{s+r}-M_{s+r-1}\le M_s B_r^*,\qquad
+ B_r^*<(\zeta-1)\zeta^{r-1}\ \Longrightarrow\ M_l\ll\zeta^l .
+\]
+Apply [5, Lemma 9]. Conditioning on the low $s$ bits leaves translates and odd dilations. In the Fourier expansion of the increment the seven frequencies sum to zero and at least one is odd. Cauchy--Schwarz on this set removes the phases and leaves products of autocorrelations at odd multiples of the shift. These multipliers preserve valuation classes. Averaging the two lifts cancels odd contrast degrees. Rearrangement bounds each remaining monomial. Induction with a constant for the first $r$ lengths gives the second implication.
+
+\topic{Integer certificate}
+Use the two exact cyclic convolutions at depth 20, upper rounding the input weights on the $2^{-19}$ grid. Use the slope recursions of [3] with six residue bits, 64 initial ranks and 64 bins per doubling, rounding up on the $2^{-42}$ grid. Divide each stored numerator by $2^r2^{42\cdot7}$ to obtain $U_{r,i}$ for $i=0,\ldots,6$, with valuations from six up pooled. Start at $r=21$ with their sum. At $r=27,33,\ldots,87$ take
+\[
+ b_r=\sum_{i=0}^5 U_{r,i}
+      +\min\{U_{r,6},(A_0^7/2)^6 b_{r-6}\},\qquad
+ A_0=2(0.6308^2+0.3692^2).
+\]
+Round each bound up on the $2^{-96}$ grid. The second option repeats the even-shift inequality six times. The integer comparison gives
+\[
+ B_{87}^*\le b_{87}<(\zeta-1)\zeta^{86},\quad
+ \zeta=1.000146834,\quad \log\zeta<0.00021183.
+\]
+The checker uses the full rational bound $b_{87}<0.00014870$ before decimal rounding.
+
+
+\newpage
+\section{Combining eight pairs on the same nine words}
+Take any nonempty family of $N$ distinct ordered nines as on page 9, with its uniform law. Put
+\[
+ \rho=\log(N/R),\qquad u=\rho-7s_0-\xi_2m,\qquad
+ \eff=D_*-\tfrac18\sum_i H(\bZ_i\mid\dd).
+\]
+Each pair $e$ leaves at most $2^{7s_0}$ choices for the remaining words. Consequently $H(U_e)\ge\log N-7s_0$. Apply (\ref{code}) to its marginal law and then (\ref{pair}) to get
+\begin{align*}
+ G_e&\ge u+\eta_e+\av L_2(e)-o(m),\\
+ 13\eta_e&\ge 7u-Pm-D_e+7\av L_2(e)-o(m).
+\end{align*}
+In this calculation the two-slot experiment uses the lift difference for the pair, with the lower numbered slot as anchor. Take its local conditions to be the same two weight and survival tests throughout.
+
+\topic{Using all 36 pairs}
+For any spanning tree $T$ on the nine slots, its eight signed differences and $\dd$ determine each other by addition. The same fact holds for the offsets in each binary residue group. Thus $\eta_9\ge\sum_{e\in T}\eta_e$ by subadditivity. Also
+\[
+ \sum_{e\in T} H(Z_{ie}\mid\delta_e)
+ \ge\sum_{e\in T} H(Z_{ie}\mid\dd)\ge H(\bZ_i\mid\dd).
+\]
+This gives $\sum_{e\in T}D_e\le8\eff$. Even if each tuple takes its own maximizing tree, we obtain
+\begin{align}
+ L_{\rm tree}&=\max_T\sum_{e\in T}L_2(e),\nonumber\\
+ 13\eta_9&\ge8(7u-Pm-\eff)+7\av L_{\rm tree}-o(m).
+ \label{tree}
+\end{align}
+
+To justify the maximum, partition by the maximizing tree, breaking ties in a fixed order. Apply the fixed-tree bound to each class. The class values of $\rho$ average to $\rho-H(T)$. The class values of $\eta_9$ average to at most $\eta_9+H(T)$, and those of $\eff$ to at most $\eff+20H(T)/8$, by conditioning. All changes are $O(1)$ since $H(T)\le\log(9^7)$. The local experiments are held fixed across classes.
+
+\newpage
+\section{A bound for the weighted count}
+\result{th:budget}{A sufficient estimate on genuine inputs}
+For every nonempty family on page 14, let
+\[
+ \Psi=g_9-L_9-\tfrac7{13}L_{\rm tree}.
+\]
+Then
+\begin{equation}
+ \boxed{\;
+ 69\rho\le13(\av\Psi+\xi_9m)+56(7s_0+\xi_2m)
+            +8(Pm+\eff)+o(m).
+ \;}
+ \label{budget}
+\end{equation}
+The bound $\rho\le\av(g_9-L_9)+\xi_9m+o(m)$ also holds at every height drop.
+
+\textbf{Proof.} Multiply (\ref{code}) at $q=9$ by 13 and substitute (\ref{tree}). The term $56u$ moves $56\rho$ to the left. The second bound uses just $\eta_9\ge0$. \hfill$\square$
+
+\topic{Numerical consequences}
+At $\eff\le0.0001m$ and $\av\Psi\le0.001332m$ the upper bound on $\rho/m$, up to $o(1)$, is
+\[
+ \frac{13(0.001332+\xi_9)+56(7\cdot0.00012515+\xi_2)
+             +8(P+0.0001)}{69}<0.000999908 .
+\]
+If $D_*\le0.0001m$ the same estimate applies directly to the subfamily where $\Psi\le0.001332m$, since $\eff\le D_*$. With zero probability losses the earlier sufficient cutoff in [1] was $0.001296m$.
+
+For example, consider tuples with $g_9\le0.002m$ in this small-drop range. It suffices that $L_9+(7/13)L_{\rm tree}\ge0.000668m$. Either one of the following would suffice on its own.
+\begin{itemize}
+ \item The original probability $\raw$ for nine slots is at most $2^{-0.000668m}$.
+ \item A tree has loss $L_2(e)\ge0.000156m$ on every edge.
+\end{itemize}
+These are thresholds for a proof. We have no general estimate that forces either condition.
+
+\callout{The tree contributes through the entropy of the actual signed differences. No step multiplies probabilities on overlapping pairs under an assumption of independence.}
+
+\newpage
+\section{How many bins must still recur?}
+Suppose $\rho\ge(0.001+\eps)m$ along a sequence for some fixed $\eps>0$. Let $n_{\dd}$ be the number of occurrences of a pattern in this family and set
+\[
+ b_*=0.000403m-\tfrac8{13}D_* .
+\]
+Outside an exponentially small fraction of tuples, each tuple satisfies
+\begin{equation}
+ \frac{n_{\dd}}{N}\ge 2^{-8J+b_*+(7/13)L_{\rm tree}} .
+ \label{frequency}
+\end{equation}
+The loss in this condition belongs to that tuple. Various occurrences of a single pattern may have different losses.
+
+\textbf{Proof.} If the exceptional set is nonempty, write its fraction as $2^{-v}$ and use primes for its uniform law. Since each pattern now has mass at most $2^v n_{\dd}/N$, averaging the logarithm on the exceptions gives
+\[
+ \eta'_9\le b_*+\tfrac7{13}\av' L_{\rm tree}+v+O(1).
+\]
+But $\rho'=\rho-v$ and $u'\ge(0.00012384+\eps)m-v$. Apply (\ref{tree}) to this subfamily with $\eff'\le D_*$. Both the losses and the height drops cancel, leaving
+\[
+ 69v\ge(0.0000014+56\eps)m-o(m),
+\]
+since $8(7\cdot0.00012384-P)-13\cdot0.000403=0.0000014$. This proves (\ref{frequency}). \hfill$\square$
+
+\topic{From frequencies to distinct bins}
+For $D_*\le0.0001m$ one has $b_*>0.000341m$. The typical tuples in (\ref{frequency}) use at most $2^{8J-0.000341m}$ patterns. The pattern of each such tuple must occur, for large $m$, in at least
+\begin{equation}
+ 2^{h-8J+0.001215m+(7/13)L_{\rm tree}}
+ \label{many}
+\end{equation}
+different bins. Indeed a bin has at most $2^{s_0}$ anchor words. Each fixes all other labels $y$ given $\dd$. Each label fixes $C$ modulo $D$, leaving $O(m)$ choices by survival, and $C$ determines the word. Divide $n_{\dd}$ by $2^{s_0}$ times this polynomial and use $0.001+0.000341-0.00012515>0.001215$. The previous constant in this exponent was $0.001179$, without the tree term.
+
+\newpage
+\section{The remaining weighted inequality}\label{left}
+Start with the actual remaining count on page 23 of [1], including its marking, lift and bin requirements. Work separately in each fixed original and twenty-block profile in the window $k=\ceil{pm}$, $0.000125m<s\le s_0$. Use the experiments on pages 6--7 with the prescribed block weights and survival, and the refinement on page 11. Make the following further deletions.
+
+\begin{enumerate}
+ \item Remove tuples containing a word with a height above $0.00052m$. Record the bin support of each signed pattern in this family.
+ \item Remove tuples with $g_9-L_9\le0.000990m$ at any drop.
+ \item For $D_*\le0.0001m$ also remove tuples with $\Psi\le0.001332m$, or whose recorded support falls below (\ref{many}).
+\end{enumerate}
+Count only the surviving tuples in the probability $a_{\rm left}$, keeping the same original draw probabilities. The target for this window is equivalent to
+\begin{equation}
+ G^{-8}\!\sum_{\dd,\til,\mathcal H}
+ a_{\rm left}(\dd,\til,\mathcal H)2^{g_9(\mathcal H)}
+ \ \le\ 2^{(0.001-9\KL_2(p\Vert 0.6315))m+o(m)} .
+ \label{leftsum}
+\end{equation}
+
+\textbf{Proof.} Multiplying the left side by $2^{9m\KL_2(p\Vert 0.6315)+O(1)}$ gives the remaining count divided by $R$, as in [1, (8)]. Necessity follows by inclusion. For sufficiency, a failure with a positive exponential margin survives in some profile by [1, Theorem 3 and p.~23]. The deletion on page 9 cannot remove this margin. The next two score tests each remove counts of exponent strictly below $0.001$ after division by $R$, by Theorem~\ref{th:budget}. The support deletion takes an exponentially small fraction by page 16, applied before both score tests. Thus the same failure would remain in (\ref{leftsum}). \hfill$\square$
+
+\topic{What still has to be controlled}
+For each pattern and lift, the history sum is at most $(2+M)\max_{\mathcal H}2^{g_9-L_9}$ by page 11. More concretely, at small drops let $s_9$ and $s_e$ denote the probabilities $\raw_{\mathbf b}$ in the groups occupied by a retained tuple and its pairs. For \emph{every} spanning tree $T$, that tuple must satisfy
+\[
+ s_9\prod_{e\in T}s_e^{7/13}>2^{0.001332m-g_9},
+\]
+since $L_q\ge-\log\raw_{\mathbf b}$ and $\Psi>0.001332m$. This product is a necessary numerical test, with no assertion of independence. Equation (\ref{budget}) also tests larger drops if the offset entropies are large enough. We lack a uniform bound on the mass with both high adjusted scores and sufficient recurrence, especially at large effective drops.
+
+\newpage
+\section{A separate uniform ATG improvement}
+Return to the unit equilateral placement of [2, Theorem 14], $p\le\sigma=k/m\le0.636$, $\Delta=\sigma-p$. Let $X$ be the distinct surviving first endpoints modulo $Q$ at weight $k$ from $0\le x_0<Q$, and $Y$ the continuation inputs modulo $Q$ with $W(i)\ge pi-\Delta m$ throughout. Set
+\[
+ b=\floor{m/3},\quad r_s=|X\cap(Y-s)|,\quad
+ N_z=\left|\bigcup_{s\equiv z\bmod 2^b} X\cap(Y-s)\right|.
+\]
+Each $x\in X$ contributes once for each class of $Y$ modulo $2^b$. Hence
+\[
+ \sum_z N_z=|X|\,|Y\bmod 2^b|,\quad
+ \log\sum_z N_z\le mK+o(m),\qquad
+ K=H_2(\sigma)+\tfrac13 H_2(4p-3\sigma).
+\]
+Indeed $|X|\le\binom mk$ and the first $b$ parities of a continuation have mean at least $p-\Delta m/b=4p-3\sigma+O(1/m)>1/2$. Parities give a bijection on the low residues. Keeping $\sigma$ here improves the earlier $4d/3$.
+
+\topic{Substitution into the price bound}
+Put $a_t=\log(t/(1-t))$, $\kappa_t=\KL_2(p\Vert t)$. In [2, pp.~25--26] the rates for $\log\max_z N_z$ and $\log\sum_s r_s^{18}$ are bounded by $u$ and $v$ where
+\begin{align*}
+ u&=d+\kappa_{0.63225}+(d+\kappa_{0.6157}-1)/3\\
+   &\quad +(3\cdot0.00091093+0.00000513)/12
+               -(a_{0.63225}-a_{0.6157})\Delta,\\
+ E&=0.00452965+36\kappa_{0.5975},\\
+ v&=1+18(2d-1)+E+
+       \big(17(1+0.00047167)/2-E+36\kappa_{0.6308}\big)\alpha\Delta .
+\end{align*}
+In the same grouping inequality bound $\sum N_z^{96}$ by $(\max N_z)^{95}\sum N_z$. The rate for $2\mathcal P/3$ is at most $g=(14(95u+K)+64v)/78$. It increases since $K'=-a_\sigma+a_{4p-3\sigma}\ge-a_{0.636}$ and $64v'>14(95|u'|+a_{0.636})$. At $\sigma=0.636$, $K<1.266290$, $u<0.93322852$, $v<17.392128$. Before rounding $g<30.410490$. Consequently
+\[
+ \boxed{\mathcal P\le45.61574m+o(m).}
+\]
+This gain uses no assumption on (\ref{leftsum}). The target coefficient remains 45.
+
+\newpage
+\section{Reproduction and sources}\label{verify}
+\topic{From the repository root}
+\begin{itemize}
+ \item \texttt{make filters} builds the two-panel figure and this PDF.
+ \item \texttt{make check} includes \texttt{src/check\_anchor\_filters.py}. It checks the rank order, the polynomial signs and enclosures, terminal probabilities, the seventh-moment comparison and the numerical margins for the count and price. The tests use integers and rationals. They do not formalize the asymptotic proofs.
+ \item \texttt{make reproduce-filters} regenerates the five tables below, compares them byte for byte and runs the new checker. The two compiled helpers use the existing cyclic convolution and binary anchor scan implementations.
+\end{itemize}
+
+\topic{What to read in the data directory}
+\begin{itemize}
+ \item \texttt{anchor\_ratios.csv} restores the sorted ranks and measures the effect of requiring the aggregate weight, then all nine individual weights.
+ \item \texttt{anchor\_prefixes.csv} groups inputs by prefix weight. The table in \texttt{anchor\_totals.csv} records the full histograms used for the polynomial comparisons. These scans keep the original reduced depth.
+ \item \texttt{anchor\_quotients.csv} records the five deliberately chosen tests on page 8. The generator compares direct word enumeration to the recurrence on the full terminal distribution and verifies the signed interval test.
+ \item \texttt{anchor\_moment.csv} contains the integer upper bounds for the seventh moment. The comparison uses the full precision of this table.
+\end{itemize}
+
+\topic{References}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},itemsep=6pt,leftmargin=1.8em]
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/9addc395953b0d56b8e56232be4aeaae3cf22f34/output/pdf/recurring-differences.pdf}{\emph{Recurring signed differences}}. The capped count, the original page 22 experiment and the page 23 inequality.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/f75f55ba8d4a616d4e261564ec47011d12778a4a/output/pdf/link-windows.pdf}{\emph{Collatz links and high digits}}. Theorem 14 and the 48-row tensor at unit equilateral sites.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/be42ccc7906752093fc902fc3eb92cd4c9e70c6f/output/pdf/compatible-suffixes.pdf}{\emph{Compatible suffixes}}. Lemma 13 and the integer bounds for the renewal inequality.
+\item H.-P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}. Lemma 9 on the correlation increment.
+\end{enumerate}
+\endgroup
+\end{document}
