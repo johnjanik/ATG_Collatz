@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Quotient forecasts (PDF)](output/pdf/quotient-forecasts.pdf) · [LaTeX source](note/quotient-forecasts.tex) · [Finite results](data/)
+[Compatible suffixes (PDF)](output/pdf/compatible-suffixes.pdf) · [LaTeX source](note/compatible-suffixes.tex) · [Finite results](data/)
+
+[Quotient forecasts (PDF)](output/pdf/quotient-forecasts.pdf) · [LaTeX source](note/quotient-forecasts.tex)
 
 [Surviving lifts (PDF)](output/pdf/surviving-lifts.pdf) · [LaTeX source](note/surviving-lifts.tex)
 
@@ -30,7 +32,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.63535m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.62873m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -48,9 +50,18 @@ $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
 
+### Compatible suffixes and equation (36) on page 23
+
+[Compatible suffixes](output/pdf/compatible-suffixes.pdf) follows the refined count in [Quotient forecasts](output/pdf/quotient-forecasts.pdf). **Suffix compatibility and the exact terminal quotient can be enforced together. The uniform counting bound remains open.**
+
+* **One word across all cuts.** At cut $t$ with $r$ remaining ones, a legal suffix passing the ternary tag gives an endpoint error divisible by $2^t3^r$. Theorem 1 shows how much binary overlap forces equality as integers. Corollary 2 combines tests on one word. At the 41-step address in Section 7, thirteen indices pass three separate tests. Exactly nine have a common word.
+* **The same nine lifts.** Theorem 6 gives an equivalent estimate on the grid of moduli $2^i3^j$. Theorem 7 permits the next digit to depend on previously revealed information. Corollaries 8–9 force positive gains across many resolutions on each retained tuple. Theorem 10 shows why allowing even a small fraction of the indices outside the specified interval can spoil the count.
+* **Where the arithmetic enters.** Above $J+\epsilon m$ bits of combined resolution with at least one binary digit, the two ends of a word determine at most one signed difference from the anchor in the allowed list. Theorems 11–12 use this to count translated middle words, keeping the exact common anchor in (43). The unresolved estimate is **equation (52) on page 31**. It asks how many anchor words can have many legal translations at once.
+* **Certified estimates.** Theorem 14 gives $\log_2(1+M/N)\le5.84858J+o(m)$ uniformly and $5.69942J+o(m)$ at minimum weight, where $\log_2 T_9(h)\le1.23518m+o(m)$. Separately Theorem 15 gives $\log_2\sum_z r_z^{18}\le17.395058m+o(m)$, $\log_2\Lambda\le30.419149m+o(m)$ and $\mathcal P\le45.62873m+o(m)$.
+
 ### The counting problem in equation (36) on page 21
 
-[Quotient forecasts](output/pdf/quotient-forecasts.pdf) studies the count from [Surviving lifts](output/pdf/surviving-lifts.pdf). **The count remains open.** Equation (36) on page 23 of the new note gives a further restriction with the same asymptotic target.
+[Quotient forecasts](output/pdf/quotient-forecasts.pdf) studies the count from [Surviving lifts](output/pdf/surviving-lifts.pdf). **The count remains open.** Equation (36) on page 23 of *Quotient forecasts* gives a further restriction with the same asymptotic target.
 
 * **Which agreement matters.** Before reading a bit, use the live lifts to predict a quotient sign. Theorem 1 compares that prediction with the actual bias of the next bit. Lemma 2 charges repeated positive imbalances to the same history. At minimum weight, Section 8 controls the part of the ninth moment where the squared positive projection of the final word excess satisfies $\mathcal V_\parallel\le0.0000568m$, even if the full Hamming distance test is inconclusive.
 * **All nine lifts at every restart.** Theorem 3 restricts the remaining count to tuples for which each individual lift has a high score at every starting level. This includes the start of the final run above threshold whenever it starts by level $m$. In (25) the same signed excess must cover both the positive imbalance sum and the squared size of the forecast. On the high bits the comparison also charges disagreement between two conditional sign predictions. When they agree on a concentrated high part, the last quotient can still supply a linear contribution.
@@ -229,11 +240,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifteen PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All sixteen PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima and the comparison model. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words and the staged valuation bounds. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -248,6 +259,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make compatible` | Plot the mixed-digit route and compile the compatible suffixes PDF. |
+| `make reproduce-compatible` | Regenerate the overlap, mixed-grid, middle-word and valuation tables, compare them byte for byte and test short upper lists against direct correlations. The two long calculations can take several minutes each. |
 | `make reproduce-balanced` | Regenerate the array, rank, path, suffix and comparison tables. Compare all five byte for byte, verify short arrays by exhaustive shifts and check the certificates. The rank calculations use two workers. |
 | `make forecasts` | Plot the nine lifts and build the quotient forecasts PDF. |
 | `make reproduce-histories` | Recompute the new cyclic arrays, the depth-124 upper lists and the six path tests. Compare the three archived tables byte for byte and cross-check the short arrays by direct enumeration. |
@@ -258,7 +271,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 43 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 47 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -266,7 +279,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the fourteen vector figures and compile all fifteen PDFs. |
+| `make note` | Render the fifteen vector figures and compile all sixteen PDFs. |
+
+### Compatible suffixes and the exact quotient
+
+* The [path calculation](src/compatible_paths.py) records [153 overlap checks](data/compatible_overlaps.csv) and [170 mixed cells](data/compatible_grid.csv). The [verifier](src/check_compatible.py) checks all cuts against direct iteration at 708 signed addresses and follows an adaptive rule to seven final moduli.
+* The [middle-word calculation](src/compatible_middle.py) compares the [translated intersections and direct counts](data/compatible_middle.csv) at every address in seven finite cases. It checks injectivity of the signed difference list at each chosen modulus.
+* The [staged correlation calculation](src/compatible_kernel.py) keeps six valuation classes and the remaining multiples of 64 at each sampled depth. The [252 upper numerators](data/compatible_kernel.csv) have denominator $2^r2^{42q}$. The [30 rational schedules](data/compatible_orders.csv) use the depth-87 order-nine estimate. Only the [optional schedule search](src/compatible_orders.py) needs SciPy. The price uses the depth-190 order-18 calculation and the earlier depth-124 certificate.
 
 ### Quotient forecasts and the suffix tests
 

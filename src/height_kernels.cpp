@@ -1,6 +1,7 @@
 // Upper lists for correlations with a relative multiplier 3^d.
 // The output runs are merged by height_kernels.py using integer powers.
 #include "ntt.hpp"
+#include "rank_count.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -13,7 +14,7 @@
 using U = std::uint64_t;
 using Wide = __uint128_t;
 using ntt::Word;
-using Ranks = std::vector<Wide>;
+using Ranks = std::vector<RankCount>;
 using List = std::vector<U>;
 using Class = std::array<List, 2>; // mean, absolute half-difference
 using Level = std::vector<std::vector<Class>>;
@@ -27,13 +28,15 @@ U up(Wide a, U den) {
     return U(v);
 }
 
-Ranks bins(Wide size, U width) {
+Ranks bins(RankCount size, U width) {
     Ranks result{0};
     // One entry per rank up to width. Then width bins per doubling.
-    for (Wide j = 0; j < size;) {
-        Wide step = 1;
-        while (j >= 2 * step * width)
-            step *= 2;
+    RankCount step = 1, threshold = 2 * width;
+    for (RankCount j = 0; j < size;) {
+        if (j == threshold) {
+            step += step;
+            threshold += threshold;
+        }
         j += step;
         result.push_back(j);
     }
@@ -79,7 +82,7 @@ std::vector<Class> seed(const std::vector<Word> &f, U energy, Word slope, const 
             auto &v = raw[k];
             std::sort(v.rbegin(), v.rend());
             for (size_t j = 0; j + 1 < points.size(); ++j)
-                out[h][k].push_back(v[points[j]]);
+                out[h][k].push_back(v[points[j].lo]);
         }
     }
     return out;
@@ -89,7 +92,7 @@ std::vector<Class> seed(const std::vector<Word> &f, U energy, Word slope, const 
 // new bin up to the highest entry it contains.
 List combine(const std::array<List, 2> &z, const Ranks &p, const Ranks &next) {
     size_t a[2] = {0, 0};
-    Wide count = 0;
+    RankCount count = 0;
     List out;
     out.reserve(next.size() - 1);
     while (out.size() + 1 < next.size()) {
@@ -140,6 +143,26 @@ std::string decimal(Wide v) {
     return decimal(v / 10) + char('0' + v % 10);
 }
 
+std::string decimal(RankCount v) {
+    if (!v.hi)
+        return decimal(v.lo);
+    // Every bin width is a power of two. In particular a nonzero high
+    // limb means the low limb is zero. Emit an exact shifted integer.
+    assert(v.lo == 0 && !(v.hi & (v.hi - 1)));
+    std::string s = decimal(v.hi);
+    for (int i = 0; i < 128; ++i) {
+        int carry = 0;
+        for (auto j = s.rbegin(); j != s.rend(); ++j) {
+            int t = 2 * (*j - '0') + carry;
+            *j = char('0' + t % 10);
+            carry = t / 10;
+        }
+        if (carry)
+            s.insert(s.begin(), '1');
+    }
+    return s;
+}
+
 void emit(const std::vector<Class> &v, const Ranks &points, int r, int slope) {
     // Values are constant over the indicated rank ranges within each class.
     for (size_t h = 0; h < v.size(); ++h)
@@ -148,12 +171,15 @@ void emit(const std::vector<Class> &v, const Ranks &points, int r, int slope) {
                       << ' ' << v[h][0][j] << ' ' << v[h][1][j] << '\n';
 }
 
-int main() {
+int main(int argc, char **argv) {
+    const bool staged = argc == 3 && std::string(argv[1]) == "--staged";
+    if (argc != 1 && !staged)
+        return 1;
     std::ios::sync_with_stdio(false);
     int start, stop, bits;
     U width, t, n;
     if (!(std::cin >> start >> stop >> bits >> width >> t >> n) || bits < 1 || bits > 8 ||
-        start <= bits || start > 20 || stop < start || stop > 124 || width < 1 || width > 256 ||
+        start <= bits || start > 20 || stop < start || stop > 240 || width < 1 || width > 256 ||
         (width & (width - 1)) || t >= n || n > 10000000)
         return 1;
     int mod = 1 << bits;
@@ -182,10 +208,24 @@ int main() {
         v.push_back(seed(f, energy, slope, points, mod));
         slope = slope * 3 % size;
     }
+    if (staged) {
+        const int first = std::stoi(argv[2]);
+        if (first < start || first > stop || (stop - first) % bits)
+            return 1;
+        for (int r = start; r < stop; ++r) {
+            if (r >= first && (r - first) % bits == 0)
+                emit(v[0], points, r, 0);
+            Ranks next = bins(points.back() + points.back(), width);
+            v = extend(v, points, next, mod, t, n);
+            points = std::move(next);
+        }
+        emit(v[0], points, stop, 0);
+        return 0;
+    }
     emit(v[0], points, start, 0);
     for (int r = start; r < stop; ++r) {
         emit(v[1], points, r, 1);
-        Ranks next = bins(2 * points.back(), width);
+        Ranks next = bins(points.back() + points.back(), width);
         if (r + 1 < stop)
             v = extend(v, points, next, mod, t, n);
         points = std::move(next);

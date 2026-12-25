@@ -18,7 +18,7 @@ GRID = 1 << 42
 PARAMS = {9: F(".6293071"), 17: F(".5985")}
 
 
-def lists(t, start=START, stop=STOP, bits=BITS, width=WIDTH):
+def lists(t, start=START, stop=STOP, bits=BITS, width=WIDTH, first=None):
     w = [
         ceil(SCALE * (2 * t) ** i * (2 - 2 * t) ** (start - i))
         for i in range(start + 1)
@@ -27,8 +27,9 @@ def lists(t, start=START, stop=STOP, bits=BITS, width=WIDTH):
         max(w) < 998244353
         and sum(comb(start, i) * v**2 for i, v in enumerate(w)) < 998244353 * 3221225473
     )
+    flags = [] if first is None else ["--staged", str(first)]
     with Popen(
-        [ROOT / "build/height_kernels"], stdin=PIPE, stdout=PIPE, text=True
+        [ROOT / "build/height_kernels"] + flags, stdin=PIPE, stdout=PIPE, text=True
     ) as child:
         args = [start, stop, bits, width, t.numerator, t.denominator, *w]
         child.stdin.write(" ".join(map(str, args)) + "\n")

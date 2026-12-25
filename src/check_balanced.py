@@ -211,7 +211,7 @@ def check_tree():
     print("Reference masses, all ten restarts", *[round(x, 6) for x in total])
 
 
-def check_schedules():
+def extended_pressure():
     pressure = pressure_bounds()
     table = list(read("balanced_arrays"))
     assert [(r, b, u) for r, u, b, _, _ in table] == [
@@ -224,6 +224,11 @@ def check_schedules():
         count = 1 << ((r - 1) * b)
         assert 0 < num <= UNIT * count and upper == ceil(h**9 * num / count)
         pressure[r, u, b] = logs(F(upper, UNIT))[1] / b
+    return pressure
+
+
+def check_schedules():
+    pressure = extended_pressure()
     lower = [
         [
             594578,

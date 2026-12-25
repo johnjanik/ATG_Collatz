@@ -1,0 +1,868 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Compatible suffixes},pdfsubject={Mixed residues in the Collatz ninth moment}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Compatible suffixes}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}One word through every cut}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\var}{\mathcal V}
+\newcommand{\Ham}{\operatorname{Ham}}
+\newcommand{\scr}{\mathcal S}
+\newcommand{\cost}{\mathcal J}
+\newcommand{\density}{\mathcal D}
+\newcommand{\Mod}{\mathcal M}
+\newcommand{\gain}{G}
+\newcommand{\eps}{\epsilon}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Compatible suffixes\par}
+{\sffamily\large\color{sea}One word through every cut and the exact terminal quotient\par}
+\smallskip
+\callout{We can enforce compatibility in [1, equation (36), p.~23] without losing a single true hit. In the 41-step example, thirteen indices pass the separate tests. Exactly nine have a common word. The uniform estimate for the number of such tuples remains open.}
+
+\section{What compatibility buys}
+A suffix table in [1] records a ternary residue and maximizes a signed score. Intersecting its lists of lift indices at several cuts can use different maximizing suffixes. We keep an integer error at each cut. Two tests are particularly useful.
+
+\begin{itemize}
+\item At one cut, require a binary continuation of the prefix as well as the ternary residue. A sufficient allowance depends on the prefix weight. At several cuts, the earliest ternary condition and the latest binary condition can suffice by themselves, provided the words agree where they overlap.
+\item Vary the number of bits and trits exposed. A ninth moment above the target by an exponential factor would force large positive contributions in a two-dimensional region of resolutions. The same nine lifts can also be tested along paths chosen in response to the digits already exposed.
+\end{itemize}
+
+\topic{What still has to be counted}
+After exact matching, optimizing the restart separately for each lift improves one aggregate score by at most $9\ln(m+1)$. The remaining issue is how often many \emph{actual} lifts can sustain large scores. We construct a comparison with the true Collatz constants, exact integer matching and only a small fraction of lift indices moved outside the prescribed interval. That change suffices to violate the moment target.
+
+For the true interval, Theorem 11 shows that above $J+\eps m$ bits of combined resolution, one binary and ternary test determines at most one signed lift difference. Theorem 12 reduces the remaining count to intersections of translates of the middle words. Equation (\ref{goal}) gives the tail bound still needed.
+
+\topic{Numerical bounds}
+A separate calculation gives $\log(1+M/N)\le5.84858J+o(m)$ uniformly and $5.69942J+o(m)$ at minimum weight. The earlier coefficients were $5.85289$ and $5.70274$. The ATG price bound improves from $45.63535m+o(m)$ to $45.62873m+o(m)$. The target is $45m+o(m)$.
+
+\newpage
+\section{Signed addresses}
+Write $\log=\log_2$ and use $\ln$ for natural logarithms. The shortcut Collatz map sends $x$ to $x/2$ for $x$ even and $(3x+1)/2$ otherwise. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad
+ p\le \sigma=k/m\le0.636,\qquad h=\floor{mH_2(\sigma)}
+\]
+with $H_2$ binary entropy. Minimum weight means $k=\ceil{pm}$. For a word $w$ of length $m$ put $W(t)=\sum_{j<t}w_j$. Require $W(t)\ge pt$ and $W(m)=k$. Let $\W$ consist of all these words or one nonempty profile as below. Set
+\begin{align*}
+ Q&=2^m,\quad D=3^k,\quad A=Q2^h,\quad
+ N=2^n=\min\{2^i:2^i>(1+k/3)D\},\\
+ V&=\floor{\frac{D+\floor{kD/(3Q)}}{2^h}},\qquad
+ L=2V+1,\quad J=\floor{\log V}=\alpha k-h+O(1).
+\end{align*}
+Use the least residue $[x]_a$. A candidate $(w,v)$ has $|v|\le V$ and
+\begin{equation}
+ R_v=[Av]_D,\quad C(w)=\sum_{j:w_j=1}2^j3^{k-W(j+1)},\quad
+ u=C(w)-R_v . \label{signed}
+\end{equation}
+Here $u$ is $u^\sharp$ in [1]. Since $j\le\alpha W(j)$, each summand is at most $D/3$. Hence $u\in(-D,kD/3]$. Reduction modulo $N$ preserves every multiplicity. Recover the signed representative \emph{before} taking ternary residues.
+
+Write $Z(u)$ for the number of candidates there, zero off the support. One lift occurs at most once at $u$ by the parity recursion on page~\pageref{rec}. Our goal is
+\begin{equation}
+ M=\sum_{u\in\Z} Z(u)^9,\qquad B_*=2^{0.001m},\qquad
+ \boxed{M/N\le B_*2^{o(m)}}. \label{target}
+\end{equation}
+
+The original profiles fix cuts and weights. Start at zero and iterate $s\mapsto\min(h,J+\ceil{\alpha W(s)})$ through $h$, then append $m$. Each uncapped step advances by at least $J$. There are polynomially many profiles. A uniform proof for them suffices by the triangle inequality for ninth norms. By [3, (2)] it would imply the proposed ATG upper bound.
+
+\newpage
+\section{The count we start from}
+The set $\E_2$ is exactly that of [1, p.~23], with addresses relabeled by (\ref{signed}). We use the following conclusion there, uniformly in the original profiles,
+\begin{equation}
+ \#\E_2\le M,\qquad M\ll\#\E_2+NB_*2^{o(m)} . \label{prior}
+\end{equation}
+The method below can also be applied directly to $M$ without (\ref{prior}).
+
+\topic{The restrictions inherited from [1]}
+At binary depth $i$, group candidates by $u\bmod 2^i$ and write $Y_{2^i}$ for the size of the cell times $2^i/N$. Thus $Y_1=L|\W|/N=O(1)$ by the entropy bound and $Y_N=Z$. The subscript here is a modulus. In [1] it is a depth.
+\begin{itemize}
+\item The nine lifts are distinct at a common address. Its multiplicity exceeds $(B_*/Y_1)^{1/8}$. On the last run above that threshold the signed sum over distant pairs in [1, (3)] has to be large.
+\item The words agree unusually often, or few high quotients above the low binary address have comparable multiplicity. At minimum weight the second alternative eventually disappears. Use the exact constants and exclusions of [1, p.~3].
+\item The normalized scores $\scr^+_{s,v}$ of [1, Theorem 3] must exceed $\ln B_*$ for each of the nine actual lifts, every restart $0\le s\le m$ and both $\rho=0,1/5$. The minimum-weight condition on the projected variance also applies.
+\item The auxiliary suffix test [1, (35)] uses simultaneous upper bounds for a set of at least $2^{\floor{\log Z}}$ indices. Each split uses the right ternary tag. Their separate maxima can disagree.
+\end{itemize}
+
+We first resolve this last ambiguity exactly. We then derive additional restrictions on the same tuples. Throughout, counting ordered nines with replacement gives an upper bound on any discarded subset. One may use all the new restrictions directly with replacement in (\ref{target}).
+
+\newpage
+\section{The integer error at a cut}\label{rec}
+For signed $u$ and a proposed lift $v$, start at $z_0=u+R_v$. Expose
+\begin{equation}
+ w_j=[z_j]_2,\qquad z_{j+1}=(z_j-w_j3^{k-W(j+1)})/2 . \label{force}
+\end{equation}
+Omit the subtracted term for a zero. Reject a prefix with no legal completion. Oddness of each nonzero coefficient forces the next bit. This uses the full signed quotient, with unexposed high bits still in $z_j$. The terminal condition is $z_m=0$.
+
+At cut $t$ write $a=W(t)$, $r=k-a$, $G=3^r$. With $P$ the local constant of the prefix and $S$ that of a legal suffix $\xi$, using local positions and weights,
+\[
+ C=G P+2^tS,\qquad z_t=(u+R_v-GP)/2^t .
+\]
+The tag of [1, p.~11] says $2^t S\equiv u+Av\bmod G$. It is equivalent to $S\equiv z_t\bmod G$. Hence every admitted suffix has an integer error
+\begin{equation}
+ d_t=(S-z_t)/G,\qquad u'-u=2^tGd_t,\qquad
+ |d_t|<(1+k/3)2^{\alpha a-t},\label{error}
+\end{equation}
+where $u'=C-R_v$ is its actual signed endpoint. For the bound take $u$ in the same signed range as $u'$ and use $D/G=3^a$.
+
+\topic{Theorem 1 \quad A sufficient overlap}
+In addition to the tag, test $S\equiv z_t\bmod 2^b$. This is equivalent to $2^b\mid d_t$. In particular
+\begin{equation}
+ i_t=\ceil{n-\alpha r},\qquad
+ b_t=i_t-t=\alpha a-t+O(\log m) \label{guard}
+\end{equation}
+suffices for exact equality. For $b\le m-t$ the test is agreement with the next $b$ forced bits.
+
+\textbf{Proof.} The tag modulus is odd. Thus both tests hold exactly when $2^{t+b}G$ divides $u'-u$. At $b=b_t$ this modulus is at least $N$, larger than the range. The bit assertion follows from (\ref{force}). If $i_t>m$, retain the surplus congruence after the last parity. Dropping it can change the quotient. \hfill$\square$
+
+\newpage
+\section{Several cuts on a single word}
+Take a set of cuts with prescribed overlaps $b(t)\ge0$. At each cut retain the forced prefix, the legal suffix, the tag and the overlap in Theorem 1. Identify candidates by \emph{both} the lift and the full concatenated word.
+
+\topic{Corollary 2 \quad The extreme tests suffice}
+For a single candidate let
+\[
+ I=\max_t(t+b(t)),\qquad R=\max_t(k-W(t)).
+\]
+Passing all tests is equivalent to
+\begin{equation}
+ 2^I3^R\mid C(w)-R_v-u. \label{lcm}
+\end{equation}
+In particular $I+\alpha R\ge n$ recovers the true hit set. With zero overlaps one may use the earliest tag and the latest prefix, joining on the intervening word.
+
+\textbf{Proof.} The least common multiple of the moduli is exactly $2^I3^R$. Conversely, each binary congruence forces the stipulated prefix by (\ref{force}), and the ternary part gives its tag. Legality is tested on the candidate throughout. \hfill$\square$
+
+There is also a local consistency equation. At two cuts $t<t'$ of one candidate passing the earlier test,
+\begin{equation}
+ 2^{t'-t}d_{t'}=3^{W(t')-W(t)}d_t . \label{transition}
+\end{equation}
+Here the later error is defined by the signed endpoint difference divided by $2^{t'}3^{k-W(t')}$. It is integral exactly when the additional low bits match. This follows from (\ref{error}) even before choosing how to search the suffix table. Equal lift labels alone do not imply (\ref{transition}).
+
+\topic{A bound for shorter tests}
+For fixed modulus $P_0=2^I3^R$ let $n_c=\sum_{u\equiv c\bmod P_0} Z(u)$. Then
+\begin{equation}
+ M\ \le\ \sum_{c\bmod P_0} n_c^9
+ \ \le\ \ceil{N/P_0}^{8}M .\label{loss}
+\end{equation}
+There are at most $\ceil{N/P_0}$ possible signed values per class. Apply the power mean inequality. When the weights at the cuts vary, first split by them to use a fixed modulus. A deficit of $o(m)$ bits costs $2^{o(m)}$ in this count.
+
+\newpage
+\section{A product formula with a common overlap}
+At one cut of a profile suppose $a=W(t)$ is fixed and $i=i_t\le m$. One can also fix $a$ by partitioning into at most $m+1$ groups. Let $B=2^i$ and $G=3^{k-a}$. The coordinates of a signed value are $(x,y)=([u]_B,[u]_G)$.
+
+\topic{Proposition 3 \quad Exact rectangles}
+Use a label $\ell=(v,\xi)$ with $\xi$ a string of $i-t$ bits in positions $[t,i)$. Omit labels with no legal word. Define two indicators.
+\begin{itemize}
+\item $f_\ell(x)$ asks whether $x+R_v\bmod B$ forces a legal prefix through $i$ with weight $a$ at $t$ and the specified string $\xi$.
+\item $g_\ell(y)$ asks for a legal suffix starting at $t$ with initial string $\xi$ and $2^t S\equiv y+Av\bmod G$. Use the weight $a$ at its start.
+\end{itemize}
+With zeros at unused residue pairs, the exact multiplicity and its ninth moment satisfy
+\begin{align}
+ Z(x,y)&=\sum_\ell f_\ell(x)g_\ell(y),\label{rect}\\
+ M&=\sum_{\ell_1,\ldots,\ell_9}
+ \left(\sum_{x\bmod B}\prod_{j=1}^9 f_{\ell_j}(x)\right)
+ \left(\sum_{y\bmod G}\prod_{j=1}^9 g_{\ell_j}(y)\right). \label{rectnine}
+\end{align}
+Here $M$ refers to the specified group.
+
+\textbf{Proof.} A prefix through $i$ is unique. A suffix in the second test can be joined to any such prefix by agreement on $\xi$. The survival and profile constraints on the suffix use only the starting weight and the later bits. If two suffixes work, joining them to the same prefix gives two integer values with equal residues modulo $BG\ge N$. The values agree, then their words agree by (\ref{force}). Conversely every candidate supplies one label and both indicators. The Chinese remainder theorem and expansion give (\ref{rectnine}). \hfill$\square$
+
+Averaging the two factors over unrelated label tuples would discard the dependence that remains to be bounded. For $i>m$ one can instead enumerate the whole forced word and check the surplus bits directly.
+
+\newpage
+\section{The nine hits in the earlier example}
+Use $(m,k,h)=(41,26,31)$ and the stored binary address $4204387439860$ of [1, p.~13]. Here $h$ is deliberately below the entropy depth of 38. There are 2367 lift indices. Eleven have a legal low word after 41 bits. Nine pass the exact quotient. Take all surviving words of weight 26.
+
+\topic{Intersecting the three lists}
+Use no additional binary bits. Each row first counts the test at the indicated cut alone. The two columns at right intersect the rows up to that point. In the last column the same lift and word must be present in each earlier row.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{One cut}&\multicolumn{2}{c}{Intersection}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$t$&Live&Lifts&Words&Lifts only&Lift and word\\ \midrule
+29&35&20&83&20&83\\
+33&30&18&44&17&10\\
+36&22&14&21&13&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus no false word survives the three tests together. The same exact count can be obtained at a single cut with a few more bits. The entries below count $(v,w)$ at that cut only.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$t$ & $b=0$ & 1 & 2 & 3 & 4 & 5 & 6 & $\max b_t$\\ \midrule
+29&83&43&21&15&10&9&9&13\\
+33&44&24&17&12&10&10&9&12\\
+36&21&15&12&10&9&9&9&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column maximizes the sufficient allowance over live prefix weights. Cancellations in $S-z_t$ can make much less overlap sufficient on a particular address. The four false indices in the first table show why matching indices alone does not recover the count.
+
+For example, $v=-731$ passes each cut separately. At $t=29$ its errors are $12,13,14$. None is divisible by $2^{33-29}$, so (\ref{transition}) excludes them all. The extra word surviving the first two cuts is instead at $v=993$, with $d_{29}=-208$ and $d_{33}=-117$. The latter is odd, precluding even one more matching bit.
+
+\callout{These are finite diagnostics. Removing false words does not bound the true multiplicity.}
+
+\newpage
+\section{What the exact scores can save}
+Once the common word is known, use its actual signed excess in [1, (12)] and its exact high part. In particular use the normalized score, subtracting the high-bit loss $\Gamma_s$ of [1, p.~6]. There is no upper replacement by $(n-m)\ln2$ for the logarithmic weight of the high part.
+
+Here is the only score identity needed. Put $w_*=9-\rho$, $\rho\in\{0,1/5\}$. For each $0\le s\le m$ the density $\density_s^+$ and score $\scr^+_{s,v}$ in [1, Theorem 1] satisfy
+\begin{equation}
+ \frac1N\sum_u\density_s^+(u)\le1,\qquad
+ \frac1Z\sum_{v\to u} e^{-\scr^+_{s,v}/w_*}
+   =(\density_s^+(u)/Z^9)^{1/w_*} .\label{score}
+\end{equation}
+The second identity is on occupied addresses. All averages use the $Z$ exact hits, available from the overlap test. Define
+\begin{align}
+ A_\rho(u)&=-w_*\ln\left(\frac1Z\sum_{v\to u}
+            \exp(-\min_s\scr^+_{s,v}/w_*)\right),\label{aggr}\\
+ D_\rho(u)&=\min_s(9\ln Z-\ln\density_s^+(u)).\nonumber
+\end{align}
+
+\topic{Proposition 4 \quad Separate restarts have a limited advantage}
+One has
+\begin{align}
+ D_\rho-w_*\ln(m+1)&\le A_\rho\le D_\rho,\label{loggap}\\
+ N^{-1}\sum_{u:Z>0}Z^9e^{-A_\rho(u)}&\le(m+1)^{w_*} .\label{mass}
+\end{align}
+
+\textbf{Proof.} The mean of the maximum of the $m+1$ exponentials is between the maximum of their means and the sum of their means. Apply (\ref{score}) and take logs. For (\ref{mass}) bound the $w_*$ power of that sum by $(m+1)^{w_*-1}$ times the sum of the powers. Sum over $u$ and apply (\ref{score}) again. \hfill$\square$
+
+We can discard all addresses with $A_\rho\le\ln B_*$ at a polynomial cost times $NB_*$. But (\ref{loggap}) precludes an additional linear saving in this aggregate merely from the independent choices of restart. It does not bound how often $D_\rho$ itself is large.
+
+\newpage
+\section{Expose digits in either order}
+Each point $(i,j)$ with $i,j\ge0$ stands for a modulus $P=2^i3^j$. Use the true signed candidates (\ref{signed}). In the cell $a\bmod P$ write
+\begin{align}
+ p_v&=\frac P N\#\{w:C(w)-R_v\equiv a\bmod P\},\nonumber\\
+ Y_P&=\sum_v p_v,\qquad \Mod_P=\frac1P\sum_{a\bmod P} Y_P(a)^9 .
+ \label{mixed}
+\end{align}
+The subscripts $P,a$ on $p_v$ are suppressed. While $P<N$ one has $p_v\le(P/N)\ceil{N/P}\le2$ since each signed endpoint occurs at most once for a fixed lift. At $P\ge N$ there is no ambiguity at all, so
+\begin{equation}
+ \Mod_P=(P/N)^8 M/N .\label{terminal}
+\end{equation}
+
+At a nonempty cell choose $b=2$ or $3$. The children are $a+cP\bmod bP$, $0\le c<b$. Let $q_v(c)$ be the fraction of the candidates at lift $v$ in child $c$, arbitrary if $p_v=0$. Write $q(c)=\sum_v p_v q_v(c)/Y_P$. These are fractions before multiplying by the modulus. Thus
+\begin{equation}
+ p_v'=bq_v(c)p_v,\qquad Y_{bP}=bq(c)Y_P,\qquad
+ G_b=b^8\sum_c q(c)^9 . \label{children}
+\end{equation}
+With uniform child probabilities the conditional expectation of $Y_{bP}^9$ is $G_bY_P^9$. In particular $1\le G_b\le b^8$.
+
+\topic{A useful boundary}
+On the pure ternary edge $P=3^j\le D$, each word asks for one class of $v\bmod P$ since $A$ is a unit. Consequently
+\[
+ |Y_P-Y_1|\le Y_1P/L .
+\]
+For $P\le L$ this bounds every such cell by $2Y_1$. At an interior point the binary congruence must also use the same $v$ and the actual remainder $R_v$. The ternary count cannot be multiplied by an independent binary probability.
+
+\newpage
+\section{Signed imbalances on the grid}
+For $P<N$ put
+\[
+ K=(B_*/Y_1)^{1/8},\qquad d_0=\floor{K/m},\qquad
+ \delta_{v,c}=p_v(bq_v(c)-1).
+\]
+Use the following quantities at the edge from $P$ to $bP$, set to zero at empty cells,
+\begin{align}
+ V_b&=\frac1b\sum_c (bq(c)-1)^2,\nonumber\\
+ F_b&=\frac{\one_{\{Y_P>K\}}}{bY_P^2}
+ \left(\sum_c\sum_{|v-v'|>d_0}\delta_{v,c}\delta_{v',c}\right)_+,\label{far}\\
+ R_{P,b}&=\frac{\av_{a\bmod P}Y_P^9 F_b}{B_*+\Mod_P} .\label{ratio}
+\end{align}
+Take the positive part only after summing the signed products. The binary case is the squared sign bias with nearby pairs removed. The trit case keeps all three child deviations.
+
+\topic{Lemma 5 \quad Two comparisons}
+Uniformly at occupied cells,
+\begin{equation}
+ |F_b-\one_{\{Y_P>K\}}V_b|=O(1/m),\qquad
+ 8V_b\le G_b-1\le C V_b\label{local}
+\end{equation}
+for an absolute constant $C$.
+
+\textbf{Proof.} With all ordered pairs retained, the square in $V_b$ is exact. For fixed $v,c$ the omitted absolute mass in the other slot is at most $4(2d_0+1)$ since $|\delta_{v,c}|\le2p_v\le4$. The first slot contributes at most $2Y_P$. Divide by $Y_P^2$ above threshold and use $K\gg2^{0.001m/8}$. Taking the positive part contracts the error.
+
+For $0\le z\le3$,
+\[
+ z^9-1-9(z-1)=(z-1)^2(z^7+2z^6+\cdots+7z+8).
+\]
+Average at $z=bq(c)$ over the $b$ children. The linear part vanishes and the last factor lies between 8 and its value at three. \hfill$\square$
+
+\newpage
+\section{An area criterion for the uniform bound}
+Fix any interval $I\subset(0,1)$ of positive length, for instance $[1/3,2/3]$. Write $\mathcal T_I$ for the grid points $2^i3^j<N$ with $i+j>0$ and $j/(i+j)\in I$.
+
+\topic{Theorem 6 \quad A two-dimensional equivalent}
+Uniformly in the profiles, (\ref{target}) is equivalent to
+\begin{equation}
+ \boxed{\sum_{(i,j)\in\mathcal T_I}
+       (R_{2^i3^j,2}+R_{2^i3^j,3})=o(m^2).}\label{area}
+\end{equation}
+The same is true using the whole triangle. Thus exponential failure would have to affect a positive fraction of the resolutions in \emph{every} fixed angular interval.
+
+\textbf{Proof, upper implication.} Write $H_P=B_*+\Mod_P$. From (\ref{children}) and (\ref{local}),
+\begin{align}
+ \frac{H_{bP}}{H_P}-1
+ &=\frac{\av Y_P^9(G_b-1)}{H_P},\nonumber\\
+ R_{P,b}&\ll \log(H_{bP}/H_P)+1/m,\label{upper}\\
+ \log(H_{bP}/H_P)&\ll R_{P,b}+1/m+B_*/H_P .\label{lower}
+\end{align}
+Indeed the ratio belongs to $[1,3^8]$, so its increment and log are comparable. In (\ref{lower}) the mass lost below the threshold is at most $K^8\av Y_P=K^8Y_1=B_*$. All means here are over the parent cells.
+
+Assume (\ref{target}). Along a row, sum (\ref{upper}) over consecutive doublings up to the first modulus at least $N$. By (\ref{terminal}) the last $H_P$ is at most $B_*2^{o(m)}$, and the initial one is at least $B_*$. The logarithms telescope to $o(m)$, with an additional $O(1)$ error. Sum over $O(m)$ rows and repeat on columns using triplings. This proves (\ref{area}) even on the full triangle.
+
+\topic{Why a converse needs more than one path}
+A large sum along one path uses only $O(m)$ grid points. The converse spreads the necessary growth over paths with a continuum of slopes. The paths need no independence assumption.
+
+\newpage
+\section{Spreading a failure across resolutions}
+\textbf{Proof of Theorem 6, continued.} On a sequence violating (\ref{target}), fix $\eps>0$ with $M/N\ge B_*2^{\eps m}$. Start at $P=1$ and repeatedly double or triple until the first $P\ge N$. The number of steps is at most $n=O(m)$. At the start $H_1=B_*+O(1)$, at the end $H_P\ge B_*2^{\eps m}$.
+
+After the first crossing of $B_*2^{\eps m/2}$ by $H_P$, at least $\eps m/2-8\log3$ further logarithmic growth is needed. Monotonicity keeps the last term of (\ref{lower}) exponentially small on this part. Thus, on \emph{every} path,
+\begin{equation}
+ \sum_{P\to bP} R_{P,b}\ge c_\eps m \label{pathsum}
+\end{equation}
+for large $m$. As $V_b\le2$, all summands are bounded by an absolute constant. We can drop the first $\delta m$ steps for a sufficiently small $\delta>0$ depending only on $\eps$ and retain half the lower bound.
+
+Take $\theta$ uniform on a closed interval $I'$ of positive length strictly inside $I$. At step $l$ take
+\begin{equation}
+ j_l=\floor{\theta l},\qquad i_l=l-j_l. \label{rays}
+\end{equation}
+These points form a path since either $i$ or $j$ increases by one. For $l\ge\delta m$ the points belong to the required cone before stopping. The probability of any one such point is at most $1/(l|I'|)$, even with stopping. Averaging (\ref{pathsum}) after the deletion gives
+\[
+ \tfrac12 c_\eps m\le\frac1{\delta m|I'|}
+ \sum_{(i,j)\in\mathcal T_I}\big(R_{2^i3^j,2}+R_{2^i3^j,3}\big).
+\]
+This contradicts (\ref{area}). \hfill$\square$
+
+\callout{The averages in (\ref{ratio}) use different ninth-power weights at different points. A large area sum alone does not exhibit a single nine-tuple following all these cells. The next argument keeps the individual lifts.}
+
+\newpage
+\section{Keep the nine lifts through the grid}
+At a cell take nine lists of candidates, one per slot. Initially every list is the entire cell. Before an exposure one may partition a list and continue separately on \emph{every} part. Each branch keeps the selected part permanently. For the next exposure choose $b=2$ or $3$ using the lists and the current cell. Restrict all nine lists to the same child. Stop at the first $P\ge N$.
+
+An ordered tuple at a common signed address traces one branch. For example one can reveal its lift in a slot by partitioning that list by $v$. One can first reveal successive low trits of $v$, or the word in an overlap, and retain those conditions as the modulus changes. All such rules must be fixed in advance as functions of the information at the node. An exposure cannot use the as yet unobserved child of the traced tuple.
+
+Let $p_l=P|A_l|/N$ for the current lists $A_l$, and $q_l(c)$ their child fractions, $1\le l\le9$. Put
+\begin{equation}
+ D_A=\prod_{l=1}^9p_l,\qquad
+ G_b(A)=b^8\sum_{c=0}^{b-1}\prod_{l=1}^9q_l(c). \label{jointg}
+\end{equation}
+The conditional mean of $D_A$ after exposure is $D_A G_b(A)$. If the lists are pooled, this is the gain of (\ref{children}). With all nine lifts revealed the factors are their own $q_{v_l}$.
+
+\topic{What a positive joint gain means}
+At a nonempty common child, let $\pi(c)$ be proportional to $\prod_l q_l(c)$ over all children. With relative entropy in bits and $U_b$ uniform,
+\begin{equation}
+ \log G_b(A)=8\KL_2(\pi\Vert U_b)-\sum_l\KL_2(\pi\Vert q_l).
+ \label{kl}
+\end{equation}
+Substitute the normalized product and sum on its support. In particular a common concentrated prediction can give a large gain. Disagreement is subtracted. With $b=2$, writing $s_l=q_l(0)-q_l(1)$ gives
+\[
+ G_2(A)=\tfrac12\left(\prod_l(1+s_l)+\prod_l(1-s_l)\right).
+\]
+The signs in the cross terms matter. Joint gains can be less than one.
+
+\newpage
+\section{A bound for adaptive exposures}
+Fix a starting modulus $P_0<N$ and start in a chosen set of its cells, with all nine lists pooled. On a route $\gamma$ let $G(\gamma)$ be the product of the gains in (\ref{jointg}) over the exposure steps. The deterministic rule may branch on any partitions and digits as above.
+
+\topic{Theorem 7 \quad One rule can test all its branches}
+For any $T>0$ the number of ordered terminal tuples on branches with $G(\gamma)\le T$ is at most
+\begin{equation}
+ NT\cdot\frac1{P_0}\sum_{a\ {\rm chosen}} Y_{P_0}(a)^9 .\label{policy}
+\end{equation}
+The terminal modulus may depend on the branch.
+
+\textbf{Proof.} Give a node of modulus $P$ the weight
+\[
+ \frac{D_A}{P\prod_{\rm earlier\ exposures}G_b(A_{\rm then})}.
+\]
+At a partition the weights sum to the original weight by distributivity. At an exposure with positive gain, the sum over children is unchanged by (\ref{jointg}) and the factor $1/b$ in $1/(bP)$. If the gain is zero, there are no common completions and the node can be dropped. A terminal cell corresponds to one signed integer whenever it is occupied. Its weight per ordered tuple is
+\[
+ \frac{(P/N)^9}{P\,G(\gamma)}
+ =\frac{(P/N)^8}{N\,G(\gamma)} .
+\]
+Each tuple from the starting cells occurs exactly once. On the indicated branches the last display is at least $1/(NT)$. Sum the initial weights. \hfill$\square$
+
+\topic{Consequences}
+At $P_0=1$ we can require $\log G(\gamma)>0.001m$ at cost $O(NB_*)$. For example, after revealing all lifts choose the smaller of the two gains at each step, taking two at ties. Along that rule a positive linear sum requires linearly many cells where \emph{both} gains exceed $1+c$ for some fixed $c>0$, since $\log G_b\le8\log3$. Negative terms must still be overcome.
+
+No factor for the number of branches or the number of lift choices appears in (\ref{policy}). Different rules are charged separately. An arbitrary retrospective choice among exponentially many routes would require a further argument.
+
+\newpage
+\section{A last run and an area on each tuple}
+Split the target exponent in half. Set
+\begin{equation}
+ B'=2^{0.0005m},\qquad K'=(B'/Y_1)^{1/8},\qquad \lambda=0.0005 .
+ \label{half}
+\end{equation}
+Addresses with $Z\le K'$ cost at most $NB'$. Otherwise every path ends above $K'$, since its final $Y_P=(P/N)Z$. At the first point of the last uninterrupted run above $K'$ the value of $Y_P$ is at most $3K'$, by (\ref{children}). The root is below threshold for large $m$.
+
+\topic{Corollary 8 \quad Simultaneous tests on one tuple}
+Take the routes (\ref{rays}) for every $0\le\theta\le1$. For each subset $S\subseteq\{1,\ldots,9\}$ reveal only the lifts of the slots in $S$, leaving the other slots pooled. Except for at most $NB_*2^{o(m)}$ tuples, on every such route and for every $S$ we have
+\begin{equation}
+ \sum_{\text{edges of the last run}}\log G_b(A)>\lambda m .\label{run}
+\end{equation}
+Here only edges with parent in the run are included. The assertion includes tuples with replacement after discarding those with $Z\le K'$.
+
+\textbf{Proof.} There are $O(n^2)$ distinct routes since changes in the floors occur only at fractions of denominator at most $n$. Cover the possible starts of a last run by trying each deterministic point on a route. Choose all its cells with $Y_P\le3K'$. Their initial mass in (\ref{policy}) is at most
+\[
+ (3K')^8\av Y_P=3^8B'.
+\]
+Apply the theorem from that point with $T=2^{\lambda m}$, revealing the specified lifts at the start. A run with no edges, starting at an already terminal point, costs at most $3^8NB'$ since $Z\le3K'$. Sum the polynomial number of bounds. \hfill$\square$
+
+The same argument permits any fixed $2^{o(m)}$ collection of additional routes. For example it includes all paths with at most $\floor{\sqrt m}$ changes of direction.
+
+\newpage
+\section{How much agreement must recur?}
+Fix one of the remaining tuples and a subset $S$. At a point $(i,j)$ take $a=[u]_P$. Form $G_{b,S}$ by using the specified lifts and the pooled slots in this cell. The result is independent of the path to the point. Define
+\[
+ H_{b,S}(i,j;u)=\one_{\{Y_P>K'\}}(\log G_{b,S})_+ .
+\]
+The tuple guarantees a common child. Thus all logs on its path are finite.
+
+\topic{Corollary 9 \quad A necessary condition for the same nine}
+For any fixed interval $I$ as in Theorem 6, all tuples retained by Corollary 8 satisfy
+\begin{equation}
+ \sum_{(i,j)\in\mathcal T_I}\left(H_{2,S}(i,j;u)+H_{3,S}(i,j;u)\right)
+ \ \gg_I m^2 \quad\text{for every } S .\label{same}
+\end{equation}
+
+\textbf{Proof.} The sum on each route bounds the left side of (\ref{run}) from above after replacing logs by their positive parts and including all points above $K'$. All terms are at most $8\log3$. Delete the first $\floor{\lambda m/(16\log3)}$ steps. This removes at most half the required sum. Average the remaining path bound over $\theta$ in $I'$ as in Theorem 6. The probability of a remaining point is $O_I(1/m)$, giving (\ref{same}). \hfill$\square$
+
+For $S=\varnothing$ we have $G_{b,S}=G_b$. Let $F_b'$ be (\ref{far}) with $K'$ replacing $K$, including in the distance cutoff. By Lemma 5,
+\[
+ H_{b,\varnothing}\ll F_b'+1/m.
+\]
+The resulting error over the triangle is $O(m)$. Thus the signed distant-pair contributions themselves must have sum $\gg_I m^2$ above the lower threshold, on this very address. For $S$ full the joint gains use the nine actual lift lists. The large sets of cells for different $S$ need not coincide.
+
+\callout{Theorem 6 is an equivalence for an averaged estimate at the original threshold. Corollary 9 is an individual necessary condition after an affordable deletion. Both retain the signed endpoint throughout.}
+
+\newpage
+\section{An exposure with nine fixed indices}
+Use $(m,k,h)=(19,12,10)$ and signed $u=569459$. Again the depth is shortened for a diagnostic. There are 2652 legal words, $V=518$, $n=22$ and thirteen hits. Select the nine smallest lift indices
+\[
+ -504,\ -432,\ -428,\ -410,\ -374,\ -302,\ -51,\ 30,\ 160.
+\]
+At each point we compute both gains using just these nine lists. The line chooses the smaller one at every step. The point after the last step is beyond the grid.
+
+\begin{center}
+\includegraphics[width=.985\linewidth]{build/compatible-plot.pdf}
+\end{center}
+
+The route takes eight ternary steps followed by ten binary steps. At $(0,5)$ and $(0,6)$ the chosen gains are about $0.21939$ and $0.25710$. The log contributions are negative even though the tuple reaches the same exact integer. Across all 170 grid points, 22 have smaller gain below one.
+
+The sum of the eighteen chosen log gains is $80.87929$ bits. Pooling the lifts on the same route gives $36.15723$ bits. Keeping the labels can make a prediction highly concentrated as well as reveal disagreement. The raw size of the labeled sum must therefore be treated with care.
+
+\newpage
+\section{A limitation of compatibility alone}
+We now ask how much of the lift hypothesis can be removed from the counting problem. Keep the Collatz words, all their true constants, and the rule $R_z=[Az]_D$. Change the allowed set of indices. All claims in this section concern that changed problem.
+
+\topic{Theorem 10 \quad Moving a small fraction of the indices}
+At minimum weight and entropy depth, for every sufficiently large $m$ there is a set of $L$ indices modulo $D$, written $z(v)$ for $|v|\le V$, with the following properties. Put $s=\floor{m/100}$, $b=\floor{m/8}$, $t=m-b$, $a=\ceil{pt}$ and $r=k-a$.
+\begin{enumerate}
+\item At most $2^{0.02378m}$ indices are changed, out of $L=2^{(1-d)m+o(m)}$.
+\item For every $v$, writing $\widetilde R_v=R_{z(v)}$, we have
+\begin{align}
+ \widetilde R_v&\equiv R_v\bmod 2^s3^r,\qquad
+ \floor{\widetilde R_v/2^{m-s}}=\floor{R_v/2^{m-s}} .\label{margins}
+\end{align}
+Thus the first $s$ binary digits of the remainder and its entire part from bit $m-s$ upward are unchanged. The original ternary tests are preserved whenever the suffix weight is at most $r$. All ternary tests hold for the new indices on actual hits.
+\item With exact integer endpoints $C(w)-\widetilde R_v$ the full-family moment satisfies
+\begin{equation}
+ \liminf_{m\to\infty}\frac1m\log(\widetilde M/N)
+ \ \ge\ 7d/8+9(0.02378)-1>0.0452 .\label{bad}
+\end{equation}
+\end{enumerate}
+
+In particular the first $s$ forced parities at any given address are unchanged. The final quotient is always checked using the full new remainder. Equality of the high bits of the remainders does not assert equality of the high parts of two different endpoint differences.
+
+\callout{This example violates the required interval of lifts. It gives no lower bound of this size for the original family.}
+
+\newpage
+\section{Construction of the changed index set}
+\textbf{Proof of Theorem 10.} Use all prefixes of length $t$ and weight $a$ which stay above their chord of slope $a/t$. Use all suffixes of length $b$ and weight $r$ above their chord of slope $r/b$. Every concatenation survives. The chord endpoints at the join and the end are both on or above the required line. Each collection has size at least the corresponding binomial coefficient divided by its length, since rotation after a minimum of the centered partial sums gives a word above its chord. The sizes are therefore $2^{dt+o(m)}$ and $2^{db+o(m)}$.
+
+Let $S$ range over the local constants of those suffixes. They are distinct by parity forcing. Take the at least $V$ indices with $R_v\le D/2$, using the symmetry of $v,-v$. Set $H=2^{m-s}$ and $U=2^s3^r$. For each pair $(v,S)$ consider integers $c$ for which
+\begin{equation}
+ 2^t S-c\equiv R_v\bmod U,\qquad
+ 2^t S-c\in H\floor{R_v/H}+[0,H). \label{translate}
+\end{equation}
+The interval is contained in $[0,D)$ for large $m$. Each pair gives at least $\floor{H/U}\gg H/U$ choices. All $c$ lie in $(-D,kD/3]$ because $2^t S$ is a nonnegative part of a legal constant. Hence some fixed $c$ works for at least
+\[
+ \frac{V\,2^{db+o(m)}H}{O(mD) U}
+ =2^{((1-d)7/8-0.02)m+o(m)}
+\]
+pairs, using $\alpha r=b+O(1)$ and $\alpha k=m+O(1)$. The exponent exceeds $0.02378$.
+
+For this $c$ and a fixed $v$, two different $S$ would give values in the same interval differing by a nonzero multiple of $2^t3^r$. Indeed $3^r$ divides their difference in $S$. But $2^t3^r=2^{m+O(1)}>H$. Thus these pairs use distinct $v$. Also $3^r>2V$, so all $R_v$ are distinct modulo $3^r$. A given $S$ cannot be used twice.
+
+\newpage
+\section{Why the count is large}
+Retain $\floor{2^{0.02378m}}$ of the pairs for the fixed $c$. For their indices set $\widetilde R_v=2^tS-c$. For all other indices keep $R_v$. By (\ref{translate}) every new remainder satisfies (\ref{margins}). Distinctness modulo $3^r$ is preserved for the whole list. Since $A$ is a unit modulo $D$, the remainders correspond to distinct $z(v)\bmod D$. Choose $z(v)=v$ when unchanged. Any change must take that lift outside the original interval since $z(v)\equiv v\bmod 3^r$ and $3^r>2V$.
+
+Fix now any of the allowed prefixes with local constant $P$. Every retained pair supplies an actual completed word, with its chosen suffix. For all those words the signed value is exactly
+\begin{equation}
+ 3^rP+2^t S-\widetilde R_v=3^r P+c . \label{collision}
+\end{equation}
+There is no adjustment of the terminal quotient. Distinct prefixes give distinct integers by (\ref{force}) applied to their local constants. Thus
+\[
+ \widetilde M\ge 2^{dt+o(m)}\floor{2^{0.02378m}}^9 .
+\]
+Since $n=m+o(m)$, this proves (\ref{bad}). \hfill$\square$
+
+\topic{Consequences for the proposed approach}
+One original profile in the changed model also violates the target by the ninth-norm inequality. The construction concentrates many different legal suffixes above \emph{each} of a large family of prefixes. Every comparison of suffixes on a given hit uses the same word. A proof relying only on existence of compatible words, the number of available lifts and the margins in (\ref{margins}) would also have to handle this example.
+
+For the actual problem, (\ref{collision}) would require $2^t S-c=[Av]_D$ with $|v|\le V$. In the example the congruence modulo $3^r$ still singles out the original short index, but that index generally gives the wrong remainder as an integer. This locates the extra restriction in (\ref{rectnine}) quite concretely. The arithmetic of the middle digits of that \emph{same} short index cannot be replaced by free choices of representatives.
+
+\newpage
+\section{The transition at the actual lift length}
+Return to $|v|\le V$. The two ends of a word can now determine its \emph{whole signed difference} with an anchor long before they determine the word. Use the list from [2, Theorem 1],
+\begin{equation}
+ \mathcal G=\{q\in\Z: |q|<D,\ q\equiv A l\bmod D,\ |l|\le2V\} .\label{pool}
+\end{equation}
+Each $q$ has a unique $\iota(q)$ for large $m$. The two representatives of a nonzero residue differ by $D$. In particular every $R_v-R_{v'}$ is in this list.
+
+\topic{Theorem 11 \quad Mixed residues below and above $J$}
+Fix $\eps>0$ and write $P=2^i3^j$.
+\begin{enumerate}
+\item For $P\le L$ and any interval of indices $I\subset[-V,V]$, uniformly in the residue $c$,
+\begin{equation}
+ \#\{v\in I:R_v\equiv c\bmod P\}=|I|/P+O(2^{o(m)}) .\label{discrep}
+\end{equation}
+In particular for $\log P\le J-\eps m$, $Y_P=Y_1(1+O(2^{-\eps m+o(m)}))$ in every cell.
+\item For $\log P\ge J+\eps m$ and $i\ge1$, reduction modulo $P$ is injective on $\mathcal G$. Thus already one such pair of boundary conditions fixes each of the eight signed differences with a given anchor, if possible.
+\end{enumerate}
+
+\topic{A rotation estimate for both assertions}
+We first work with $\log P\le0.15m$, which covers the transition since $J<0.07m$ for large $m$. Set $D'=3^{k-j}$, $B=2^i$ and $\theta=2^{m+h-i}/D'$. Then
+\begin{equation}
+ |a|\,\|a\theta\|_{\mathbb R/\Z}\ \ge\ 2^{-o(m)}
+ \qquad(0<|a|\le 4V+2).\label{rotation}
+\end{equation}
+This is asymptotic. The argument uses the same subspace theorem as [3, Section 19].
+
+\newpage
+\section{Proof of the transition}
+For (\ref{rotation}) let $X=2^{m+h-i}a$ and $Y=D'z$ with $z$ nearest to $a\theta$. Here $0<|a|<D'$ and $\theta$ grows exponentially, so $X\ne Y$ and $Y\ne0$. Use the forms $X,X-Y$ at infinity and the coordinates at 2 and 3 in the two-dimensional subspace theorem [4]. The product of the absolute values is at most
+\[
+ |X|\,|X-Y|\,2^{-(m+h-i)}3^{-(k-j)}
+   =|a|\,\|a\theta\|_{\mathbb R/\Z}.
+\]
+The heights are $2^{O(m)}$. Exponential failure along a sequence would force a fixed rational ratio on a subsequence. But $Y/X\to1$ and equality is impossible. This proves the uniform claim.
+
+For (\ref{discrep}), first fix $v=v_0+3^j a$ by the ternary condition. Then $R_v=c_0+3^j[b+Aa]_{D'}$ with $c_0=[c]_{3^j}$ and some integer $b$. The bracket must be $t\bmod B$ for a fixed $0\le t<B$. Writing it as $t+Bx$ gives
+\[
+ x\equiv B^{-1}(b-t)+2^{m+h-i}a \pmod {D'},\qquad 0\le t+Bx<D'.
+\]
+Thus the fraction of the circle tested is $1/B+O(1/D')$ and the rotation is $\theta$. The error from the length correction is $O(1)$.
+
+For clarity, on a remaining interval of $l$ consecutive indices take a reduced Dirichlet approximant $u/q$, $1\le q\le l$, $|\theta-u/q|\le1/(ql)$. By (\ref{rotation}) we have $q\ge l2^{-o(m)}$. On the first $q$ terms, approximate from the exact starting point. Each term is within $1/l\le1/q$ of the equally spaced grid, so the counting error for the arc is $O(1)$. Remove that block and repeat. The number of blocks is at most $2^{o(m)}O(\log(2L))$ by geometric decrease. This proves (\ref{discrep}) since the ternary condition selects $|I|/3^j+O(1)$ indices. Summing over words gives the cell statement.
+
+\newpage
+\section{Recovering a signed difference from the ends}
+To prove injectivity we can reduce to a divisor of $P$ containing 2 whose logarithm is between $J+\min(\eps,0.04)m$ and $0.15m$. Indeed one can start at 2 and multiply by the remaining factors up to the first crossing. Use $P$ for that divisor.
+
+Suppose $q,q'\in\mathcal G$ agree modulo $P$. Then $\iota(q)-\iota(q')=3^j a$ with $|a|\le4V/3^j$. If $a\ne0$, the equality
+\[
+ q-q'=3^j(Aa-D'z),\qquad B\mid z
+\]
+holds for some $z$ since $B\mid A$ and $D'$ is odd. Hence
+\[
+ \|a\theta\|_{\mathbb R/\Z}\le |q-q'|/(BD)<2/B,\qquad
+ |a|\,\|a\theta\|_{\mathbb R/\Z}<8V/P.
+\]
+This contradicts (\ref{rotation}). If $a=0$, then $q-q'$ is a multiple of $D$ of absolute value below $2D$. It is even, so it is zero. This finishes Theorem 11. \hfill$\square$
+
+In Theorem 10 the selected remainders all agree modulo $2^t$ by construction. Here $t=7m/8+O(1)$. By injectivity on $\mathcal G$, which contains every $R_v$, at most one of these selected remainders could have been left unchanged. This proves that the example actually uses indices outside the allowed interval.
+
+\topic{An explicit compatibility rule}
+For each pair of slots $(1,l)$ and each such grid point one can look up
+\begin{equation}
+ q_l\in\mathcal G,\qquad
+ q_l\equiv C(w_l)-C(w_1)\pmod P .\label{lookup}
+\end{equation}
+The right side needs only the first $i$ parities and a suffix containing at least $j$ ones, with the absolute position of its beginning. The earlier contribution is divisible by $3^j$. For many grid points even with incomparable moduli, every lookup for a slot must give \emph{the same integer} $q_l$. Empty lookups or disagreement reject the tuple. At finite $m$ one can check injectivity directly or retain all possibilities.
+
+The result also applies to fixed words at a common mixed cell. Below $J-\eps m$ the true shift list makes every word nearly uniform there. Above $J+\eps m$ even its relative label and the signed wrap are determined from the tested ends. Neither assertion bounds how often the middle of the word will fit.
+
+\newpage
+\section{The middle words that still have to fit}
+Fix $i\ge1$ and $j\ge1$ with $J+\eps m\le\log P\le0.15m$, $P=2^i3^j$. For example take $i=\ceil{J/2+0.01m}$, $j=\ceil{J/(2\alpha)}$. Group by the weight $a$ of the first $i$ positions and the length $b$ of the shortest suffix containing $j$ ones. There are polynomially many groups and the parts are disjoint in position since $k-i>j$. Keep the original profile constraints.
+
+For one group let $\mathcal B$ be the set of boundary words $\eta$ consisting of those first $i$ and last $b$ positions. Let $\mathcal X$ be the set of local constants of the legal middle words of length $m-i-b$. Every combination is permitted since the cut weights are fixed, including the weight $k-j$ at the suffix start. The first suffix bit must be one. The local constants of the first and last pieces are $P_\eta,S_\eta$. Write
+\begin{equation}
+ B_\eta=3^{k-a}P_\eta+2^{m-b}S_\eta,\qquad
+ C=B_\eta+P X,\quad X\in\mathcal X .\label{outer}
+\end{equation}
+There is no multiplicity hidden in $\mathcal X$ by (\ref{force}).
+
+Fix an anchor boundary $\eta_1$. For each $\eta$ let $q(\eta)$ be the unique entry of $\mathcal G$ congruent to $B_\eta-B_{\eta_1}\bmod P$. Omit the boundary if none exists. The corresponding translation is
+\begin{equation}
+ h_{\eta_1}(\eta)=(q(\eta)+B_{\eta_1}-B_\eta)/P .\label{translate2}
+\end{equation}
+In particular $q(\eta_1)=h_{\eta_1}(\eta_1)=0$.
+
+\topic{The integer test}
+With anchor middle constant $X$, the only possible middle constant for boundary $\eta$ is $X+h_{\eta_1}(\eta)$. Thus membership in the very same set $\mathcal X$ tests the entire middle, with no further choice of lifts. The remaining common anchor condition has a separate exact formula.
+
+\newpage
+\section{An exact count with a common anchor}
+Take nine boundaries passing (\ref{translate2}). Write $q_l=q(\eta_l)$, $d_l=\iota(q_l)$ where $\iota(q)$ denotes the index in (\ref{pool}), and $h_l=h_{\eta_1}(\eta_l)$. Include slot one with all three values zero. Define the integer intervals
+\[
+ I_d=\bigcap_l[-V-d_l,V-d_l],\qquad
+ I_q=\bigcap_l[-q_l,D-1-q_l].
+\]
+Put $\mathcal A(\mathbf q)=\#\{v\in I_d:R_v\in I_q\}$. Neither interval depends on the middle constant.
+
+\topic{Theorem 12 \quad Translation formula}
+For this group the true moment is
+\begin{equation}
+ \boxed{M_{\rm group}=\sum_{\eta_1,\ldots,\eta_9}
+ \mathcal A(\mathbf q)\ \left|\bigcap_{l=1}^9(\mathcal X-h_l)\right|.}\label{middlenine}
+\end{equation}
+Moreover, on setting
+\begin{equation}
+ T=\sum_{\eta_1\in\mathcal B}\sum_{X\in\mathcal X}
+   \left(\sum_\eta \one_{\mathcal X}(X+h_{\eta_1}(\eta))\right)^8 ,\label{middle}
+\end{equation}
+with the same omissions, one has $M_{\rm group}\le LT\le 11^8M_{\rm group}$.
+
+\textbf{Proof.} A true tuple gives the differences $q_l=R_{v_l}-R_{v_1}$ by Theorem 11 and (\ref{outer}). The middle conditions are exactly those in (\ref{middlenine}). Conversely take a middle constant in that intersection and $v$ counted by $\mathcal A(\mathbf q)$. Then $v+d_l$ is allowed and $R_v+q_l$ lies in $[0,D)$ and is congruent to $A(v+d_l)\bmod D$. Thus it is precisely $R_{v+d_l}$. All nine signed integers coincide. These constructions are inverse.
+
+For the comparison, the inner sum in (\ref{middle}) counts all words whose constant differs from the anchor constant by an element of $\mathcal G$. It therefore equals $n(w)$ of [2, Theorem 1]. Its proof uses only the indicator of the group's constants and the common range, so it applies to this group. That theorem gives the two bounds. \hfill$\square$
+
+In particular the exact terminal quotient is retained in (\ref{middlenine}). In (\ref{middle}) the joint realizability test is removed only with a proved constant-factor comparison on the total count.
+
+\newpage
+\section{Checking the translation formula}
+In small cases we can test injectivity of the finite list $\mathcal G$ by enumeration. We use all surviving words and group only by the prefix weight and shortest suffix length. Some depths are shortened to produce collisions. The table reports sums over the groups $g$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$&$k$&$h$&$(i,j)$&Groups&$\sum_g M_g$&$L\sum_g T_g$&$M$\\ \midrule
+9&6&7&$(4,1)$&5&132&132&132\\
+12&8&10&$(4,2)$&7&1105&1105&13855\\
+12&8&8&$(1,5)$&2&606315&1268115&2046135\\
+19&12&18&$(1,2)$&6&22440&28560&66300\\
+19&12&18&$(4,1)$&13&13260&13260&66300\\
+19&12&16&$(4,2)$&11&45084&45084&247554\\
+19&12&14&$(4,3)$&11&626280&1597830&9121890\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance $(19,12,18)$ uses the actual entropy depth. Taking one bit and two trits gives $P=18$. All $8V+1=17$ signed differences have distinct residues there. The largest middle set in the six groups has 476 elements. Changing the split changes which words lie in the same group. The full moment in the last column also counts collisions between different groups, which explains why the two group sums need not agree.
+
+\topic{How the counts were checked}
+Enumerate inputs $x$ modulo $Q$ and iterate the shortcut map. Compute $C=QT^m(x)-Dx$ directly. Independently construct $B_\eta$ and the middle constants by local word arithmetic and check (\ref{outer}). For each anchor word and each proposed partner boundary compute (\ref{translate2}) by a residue table. When the translated middle is legal, count the anchor lifts realizing the partner, using both interval restrictions.
+
+Sum first over the anchor lift, raising its number of available partners to the eighth power. This interchanges the sums in (\ref{middlenine}) and avoids explicitly expanding nine lists. Verify the count at \emph{each} integer address against the direct histogram raised to the ninth power. Omitting the two interval restrictions gives the column for (\ref{middle}) after multiplication by $L$.
+
+\newpage
+\section{A separate improvement in the estimates}
+The next calculation bounds the original moment without assuming any conjectural estimate on the translated intersections. It uses the correlation kernels of [3, Lemmas 9--10] and [1, Section 21]. We explain the change to the computation since the treatment of shifts with many trailing zeros has a substantial effect.
+
+At length $r$ take the parity weight $w$ of an input $x\bmod2^r$ and write
+\[
+ f_{r,\tau}(x)=(2\tau)^w(2-2\tau)^{r-w},\qquad
+ K_{r,l}(y)=\av_{x\bmod 2^r} f_{r,\tau}(x)f_{r,\tau}(3^l x+y).
+\]
+Here $l$ is a slope exponent. Use $q$ for the moment order. At $l=0$ and $0\le y<2^{r-1}$ take the mean $a$ and absolute half-difference $b$ of the two values at $y,y+2^{r-1}$. Sort the two lists separately in decreasing order within classes of $\nu_2(y)$, with zero a singleton. Pair by rank in each class. Let $B_r^*$ be the average over all ranks of
+\[
+ \Phi_q(a,b)=((a+b)^q+(a-b)^q)/2-a^q.
+\]
+All monomials have positive coefficients after expanding and deleting cancellations. For both orders used below, the renewal bound in [3] and [1, Section 21] gives
+\begin{equation}
+ B_r^*\le(\eta-1)\eta^{r-1},\quad\eta>1
+ \quad\Longrightarrow\quad
+ \av_y K_{s,0}(y)^q\ll\eta^s .\label{renew}
+\end{equation}
+
+\topic{Sorting upper lists}
+One needs only upper bounds on the initial sums of the sorted lists. This order is preserved by taking positive integer powers, by convexity on each initial segment. Summation by parts against a decreasing list then bounds every mixed monomial. When combining residue classes, the sum of the largest $k$ entries is the maximum over allocations of the $k$ ranks among the classes. Hence the same initial-sum comparison holds after merging. Pooling distinct valuation classes before sorting gives an upper bound by rearrangement.
+
+\newpage
+\section{Separating six valuation classes at a time}
+At every sampled depth, bound the contribution of $\nu_2(y)=a$, $0\le a<6$, separately. Write $U_{r,a}$ for the upper sum divided by the \emph{full} number $2^{r-1}$ of ranks. Use $U_{r,6}$ for the pooled multiples of 64, including zero.
+
+\topic{Lemma 13 \quad A six-step recurrence}
+Put $A_0=2(\tau^2+(1-\tau)^2)$. If $B_{r-6}^*\le b_{r-6}$, then
+\begin{equation}
+ B_r^*\le\sum_{a=0}^5 U_{r,a}
+  +\min\left(U_{r,6},(A_0^q/2)^6 b_{r-6}\right).\label{six}
+\end{equation}
+
+\textbf{Proof.} For the even shifts at zero slope,
+\[
+ K_{r,0}(2z)=2(1-\tau)^2 K_{r-1,0}(z)
+                    +2\tau^2 K_{r-1,0}(3z).
+\]
+Both arguments permute the same lower valuation class and send pairs to pairs. The list of means is bounded in initial sums by $A_0$ times the sorted lower list. The same holds for contrasts by the triangle inequality. Thus the contribution of a fixed even class is bounded by $A_0^q/2$ times that of its predecessor, using homogeneity and the halving of the total number of ranks at the lower depth. Repeat six times for the classes divisible by 64. Pooling those classes directly is a second upper bound. \hfill$\square$
+
+\topic{Implementation}
+Start the slope recursion at depth 20 using all needed slopes. Compute the cyclic correlations of the weights rounded up to multiples of $2^{-19}$ by the two exact modular transforms of [1, p.~21]. Apply the same error allowance to the contrast. Keep means and contrasts separately in each residue modulo 64, with 64 initial ranks and 64 bins per doubling. Use the two slope transitions in [3, Lemma 10 and preceding formulas] with upward rounding to $2^{-42}$.
+
+At zero slope merge the runs within each of the seven groups. The archived numerator for $U_{r,a}$ has denominator $2^r2^{42q}$. The extra factor of two accounts for the half in $\Phi_q$. Round the right side of (\ref{six}) up on the $2^{-96}$ grid.
+
+\newpage
+\section{The bound for the original ninth moment}
+Use $q=9$, $\tau=0.6315$. Begin with the sum of all seven upper bounds at $r=21$ and apply (\ref{six}) in steps of six. At $r=87$ the certificate gives
+\begin{align}
+ B_{87}^*&<0.001323294<(\eta-1)\eta^{86},\nonumber\\
+ \eta&=1.001194209,\qquad \log\eta<0.00172186 .\label{nine}
+\end{align}
+This is a pressure bound for the order-two array of [1, Section 19]. Indeed, conditional on the difference between its two shifts, its nine rows give the ninth power of the same autocorrelation. The multiplicative constant in (\ref{renew}) costs $O(1)$ in log per block.
+
+\topic{Theorem 14 \quad New uniform bounds}
+For the actual lift interval and the entire weight range,
+\begin{equation}
+ \log(1+M/N)\le
+ \begin{cases}
+ 5.84858J+o(m)&\text{uniformly},\\
+ 5.69942J+o(m)&\text{at minimum weight}.
+ \end{cases}\label{rates}
+\end{equation}
+At minimum weight the ninth moment of the distinct endpoint counts at depth $h$ satisfies $\log T_9(h)\le1.23518m+o(m)$.
+
+\textbf{Proof.} Insert (\ref{nine}) as one more choice in the crossing-profile schedule of [1, Section 20]. Use its notation and all earlier pressure inputs. The certificate checks the nonnegative mixtures, their total cost at most eight and all inequalities for the multiplier $\gamma$ there. It evaluates the same lower envelope at the three vertices for all weights and the one vertex at minimum weight. For $5\le t\le19$ early blocks the smallest certified savings from $8J$ are
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Range & $t$ at minimum & Lower saving in units of $J$\\ \midrule
+All weights&12&2.1514220\\
+Minimum weight&15&2.3005812\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract from eight and combine the polynomially many profiles as in [1]. For the endpoint claim use [3, (2)] and $1+(7-2.3005812)(1-d)<1.23518$. \hfill$\square$
+
+\newpage
+\section{A uniform upper bound on the ATG price}
+For $q=18$ and $\tau=0.5975$ start with $B_{124}^*<0.026951345$ from [1, Lemma 7]. Use (\ref{six}) at depths $130,136,\ldots,190$. At the last depth the rational comparisons give
+\begin{align}
+ B_{190}^*&<0.0138183545<(\eta-1)\eta^{189},\nonumber\\
+ \eta&=1.005192340,\qquad \log\eta<0.00747159 .\label{eighteen}
+\end{align}
+
+\topic{Theorem 15 \quad The unit equilateral placement}
+Use the 48-row tensor of [3, Theorem 14]. Let $X$ be the distinct first-block endpoints modulo $Q$, $Y$ the continuation inputs satisfying $W(t)\ge pt-(\sigma-p)m$, and $r_z=|X\cap(Y-z)|$. Write $\Lambda$ for the grouping quantity of that theorem. Uniformly,
+\begin{align}
+ \log\sum_z r_z^{18}&\le 17.395058m+o(m),\nonumber\\
+ \log\Lambda&\le 30.419149m+o(m),\qquad
+ \boxed{\PP\le45.62873m+o(m).}\label{price}
+\end{align}
+
+\textbf{Proof.} In the rank estimate of [1, Theorem 8], use (\ref{renew}) and (\ref{eighteen}) for the conditional high estimate. Keep $\lambda=0.6308$ on the first $2\floor{x}$ parities for $x=\alpha k-m$. In bits put
+\[
+ E=0.00747159+36\KL_2(p\Vert0.5975),\qquad
+ E'=36\KL_2(p\Vert\lambda).
+\]
+The comparison of weights uses $1/2<0.5975<\lambda<p$. Since the coefficient of $x$ is positive, an upper rate for the rank sum is
+\[
+ R=1+18(2d-1)+E+
+ \big(17(1+0.000639)/2-E+E'\big)(0.636\alpha-1)<17.395058 .
+\]
+Group by $\floor{m/3}$ low shift bits as in [1]. The resulting upper rate for $\max(\log\Lambda,2\PP/3)$ is at most
+\[
+ \frac{14(95\cdot0.933592+4d/3)+64\cdot17.395058}{78}<30.419149.
+\]
+Multiply by $3/2$ for the price. \hfill$\square$
+
+This calculation is independent of the open count. It does not establish the proposed price $45m+o(m)$ or resolve the Collatz conjecture.
+
+\newpage
+\section{Two precise forms of the remaining problem}
+\topic{Refining the set on page 23 of [1]}
+For every original profile take $\E_2$ from [1, (36)]. Retain only tuples satisfying the following tests.
+\begin{itemize}
+\item Use one completed word at each lift, including the exact high quotient. Test $A_\rho(u)>\ln B_*$ in (\ref{aggr}) for both values of $\rho$.
+\item Require (\ref{run}) for every subset and every path (\ref{rays}). In particular (\ref{same}) holds. Also require $\log G(\gamma)>0.001m$ for the rule of Theorem 7 starting at the root, revealing all nine lifts and choosing the smaller gain at each step.
+\end{itemize}
+Call this set $\E_3$. Propositions 3--4 and Theorem 1 permit exact matching with no enlargement, and (\ref{mass}), Theorem 7 and Corollary 8 bound the deletions. Thus
+\[
+ \#\E_3\le M\ll\#\E_3+NB_*2^{o(m)} .
+\]
+In particular the goal in [1, (36)] is unchanged if $\E_2$ is replaced by $\E_3$.
+
+\topic{An alternative using only integer translations}
+For each group of Section 24 define
+\begin{equation}
+ D_{\eta_1}(X)=\#\{\eta:X+h_{\eta_1}(\eta)\in\mathcal X\}
+ \label{degree}
+\end{equation}
+using only defined translations. Distinct boundaries are counted separately even when their translations agree. Write $F_s$ for the number of $(\eta_1,X)$ with $D_{\eta_1}(X)\ge 2^s$. A precise equivalent of (\ref{target}) is
+\begin{equation}
+ \boxed{2^{8s}F_s\ \le\ (N/L)\,2^{0.001m+o(m)}
+ \quad\text{uniformly in groups and integers }0\le s\le\log|\mathcal G|.}
+ \label{goal}
+\end{equation}
+Indeed $2^{8s}F_s\le T$, and summing $2^{8(s+1)}F_s$ over $O(m)$ levels bounds $T$ from above. Apply Theorem 12, group domination in one direction and the ninth-norm triangle inequality in the other. Levels $8s\le0.001m$ follow already from $L|\W|/N=O(1)$.
+
+The open step is to bound how many \emph{different} middle constants admit many of these prescribed translations. Uniqueness of the signed difference for one boundary does not control their joint incidence.
+
+\newpage
+\section{Verification and references}
+\topic{Commands from the repository root}
+\begin{itemize}
+\item \texttt{make check} includes \texttt{src/check\_compatible.py}. On the full nine-step example it checks all cuts at 708 signed addresses, the rectangle formula, 110 edges of the moment grid and 20 terminal identities. A rule partitioning two slots at different steps counts 1,950,972 tuples at seven terminal moduli.
+\item \texttt{make reproduce-compatible} regenerates the four computed files below and compares them with their archived copies. The two rank calculations can take several minutes each. The target also checks short upper lists against exact rational correlations, including valuation groups at reduced depths, and tests bin counts beyond $2^{128}$. Earlier numerical inputs can be regenerated with \texttt{make reproduce-balanced}, \texttt{make reproduce-histories} and \texttt{make reproduce-height}.
+\item \texttt{make compatible} builds the vector figure and this PDF.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+File under \texttt{data/} & Contents\\ \midrule
+\texttt{compatible\_overlaps.csv}&153 overlap and cross-cut tests\\
+\texttt{compatible\_grid.csv}&170 cells with four exact gains each\\
+\texttt{compatible\_middle.csv}&Seven direct and translated counts\\
+\texttt{compatible\_kernel.csv}&252 upper numerators in valuation groups\\
+\texttt{compatible\_orders.csv}&Fixed rational input for 30 schedules\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The optional schedule search uses SciPy. Verification uses rational arithmetic and directed bounds for logarithms. Logged examples and the plot use floating point only for illustration. The subspace theorem supplies no effective starting length here.
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/7e96b428b8c6d31dd76e7b87a25dd733821cce66/output/pdf/quotient-forecasts.pdf}{\emph{Quotient forecasts}}, Theorems 1 and 3, Proposition 4, Sections 19--23.
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/bbaba2499a37d7f26babf54bf8880bfdcdaef930/output/pdf/quotient-populations.pdf}{\emph{Quotient populations}}, Theorem 1 and Sections 18--21.
+
+[3] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}, equation (2), Lemmas 9--12 and Theorem 14.
+
+[4] H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{document}
