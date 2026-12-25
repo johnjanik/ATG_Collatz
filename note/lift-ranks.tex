@@ -1,0 +1,800 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Counting the same nine lifts},pdfsubject={Simultaneous window constraints and shift moments}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Counting the same nine lifts}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Window constraints and the ATG price}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Def}{\mathcal D}
+\newcommand{\kk}{\kappa}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+{\sffamily\bfseries\fontsize{22}{26}\selectfont\color{ink}Counting the same nine lifts\par}
+{\sffamily\large\color{sea}Changing pairs of paths, simultaneous observations and the ATG price\par}
+\smallskip
+\callout{\textbf{Result.} A rank calculation extends Theorem 8 of [1] to different pairs in different windows. A cycle of nine observations can specify all eight relative lifts up to $2^{o(m)}$ choices. Full coverage by short observations recovers the ninth moment up to the same factor. The uniform price improves separately to $\PP\le45.68947m+o(m)$. The target $45m+o(m)$ remains open.}
+
+\section{What equation (19) of [1] leaves to count}
+Equation (19) on page 18 of [1] is a filter on nine simultaneous hits. The open estimate immediately below it counts the tuples that pass. Our count uses those hit sets and retains the equality of integer differences. Sections 13--16 test a relaxation. Sections 17--20 show how much coverage recovers the full count.
+
+\topic{Why a cycle matters}
+Test the difference of lifts 1 and 2 in one window, 2 and 3 in the next, and so on, finally testing 9 and 1. There are eight free differences. If each window reveals $8J/9$ bits, the last edge supplies information missed by the other eight. A tree leaves about $8J/9$ bits undetermined. The cycle leaves $o(m)$. The proof handles overlapping windows and arbitrary fixed integer linear combinations, including cases where many constraints repeat information.
+
+\topic{What still needs a bound}
+One prescribed list of observations is cheap. The cost of all lists attained by actual trajectories is the remaining problem. Sections 9--11 give the new test, including an upper bound for any short list of possible observations. Section 12 compares closing a cycle with keeping only a tree.
+
+\topic{Quantitative progress}
+A second calculation bounds the new part of a binary autocorrelation moment at each depth. It improves the coefficient in $\log E_n$ from $6.257J$ to $6.2337J$. At minimum weight the exponent of $T_9(h)$ drops from $1.25812$ to below $1.25697$. Order sixteen gives the new price bound. Section 28 identifies a limit of this route.
+
+\newpage
+\section{The common integer difference}
+Use $T(x)=x/2$ on even integers and $T(x)=(3x+1)/2$ on odd integers. Record the input parity at every step. Logs are binary. Write
+\[
+ \alpha=\log3,\quad p=1/\alpha,\quad d=H_2(p),\quad
+ p\le\sigma=k/m\le0.636,\quad a_*=H_2(\sigma),
+\]
+where $H_2$ denotes binary entropy. A path survives when the weight $W_s$ of its first $s$ parities is at least $ps$ for every prefix. Set
+\[
+ Q=2^m,\quad D=3^k=2^\kk,\quad h=\floor{a_*m},\quad H=2^h,\quad A=QH .
+\]
+For each distinct endpoint modulo $Q$ of a surviving word of weight $k$, take one representative input $0\le x<Q$. Its integer endpoint $t$ and constant $C$ obey
+\[
+ Qt=Dx+C,\qquad C=\sum_{j=1}^k2^{i_j}3^{k-j}\le kD/3,
+\]
+since the zero-based positions of the ones satisfy $i_j\le\alpha(j-1)$. Words of length $s$ specify residues modulo $2^s$ bijectively, since adding $2^s$ flips the next parity. The same constant formula applies to prefixes.
+
+Let $N=2^n$ be the least power of two above $(1+k/3)D$. For the lifts use
+\[
+ V=\floor{(D+\floor{kD/(3Q)})/H},\quad J=\floor{\log V},\qquad
+ Av=Dz_v+R_v,\quad 0\le R_v<D,\quad |v|\le V .
+\]
+A hit at $u\bmod N$ satisfies $C-R_v\equiv u\bmod N$. All hits at $u$ have the same integer difference because its range has length below $N$. Each lift gives at most one hit since $C$ fixes $x\bmod Q$. Let $Z(u)$ be the number of hits, $E_n=\av_u(1+Z)^9$, and $T_9(h)$ the sum of ninth powers of the endpoint counts modulo $H$. By [1--3],
+\begin{equation}
+ \log E_n=\log(1+T_9(h)/H)+O(\log m),\qquad
+ \log E_n\le0.001m+o(m)\ \Longrightarrow\ \PP\le45m+o(m).
+ \label{goal}
+\end{equation}
+The bound on $\log E_n$ in (\ref{goal}) is equivalent to $\av_u K^+(u)\le2^{0.001m+o(m)}$ in [1, page 18], for any fixed window limit. Our upper estimates also apply to all ordered tuples before that filter. In particular they allow repeated lifts.
+
+\newpage
+\section{Which digits of the paths reveal a lift?}
+Write $x_l,t_l,v_l$ for the inputs, integer endpoints and lifts in a simultaneous tuple. The endpoint trits follow from the identity
+\begin{equation}
+ C_l-R_{v_l}=Q(t_l-Hv_l)-D(x_l-z_{v_l}),\qquad
+ t_l-t_j\equiv H(v_l-v_j)\pmod D .
+ \label{trit}
+\end{equation}
+The congruence uses equality of the integer differences. For fixed $u$, the common value of $t_l-Hv_l\bmod D$ is fixed as well.
+
+\topic{An observation after time $s$}
+Let $\lambda$ be a fixed integer row vector on the nine slots, with sum zero. At time $s$ fix the weights $W_l$ in the slots used. Put $W=\max_{\lambda_l\ne0} W_l$, $L=\ceil{\alpha W}$, $g=L-s\ge0$. For $w$ with $L+w\le m$ record
+\begin{equation}
+ d_\lambda=\left[\floor{2^{-g}\sum_l\lambda_l3^{W-W_l}T^s(x_l)}\right]_{2^w}.
+ \label{obs}
+\end{equation}
+Here $[\,\cdot\,]_B$ denotes least residues. The next $g+w$ parities in each slot determine this value. The first $g$ bits are dropped \emph{after} the weighted sum, so its carries are included. Unequal starting weights are allowed.
+
+\topic{Lemma 1 \quad Approximation with a bounded number of bits lost}
+With $B=2^L3^{k-W}$, one has
+\begin{equation}
+ \dist\big(A\lambda\vv-Bd_\lambda,\ B2^w\Z\big)\le O_\lambda(mD).
+ \label{approx}
+\end{equation}
+\textbf{Proof.} Write $P_l$ for the prefix constant. By (\ref{trit}), $x_l-z_{v_l}$ is common modulo $Q$. Thus modulo $QD$,
+\[
+ A\lambda\vv\equiv
+ 2^s3^{k-W}\sum_l\lambda_l3^{W-W_l}T^s(x_l)
+ +\sum_l\lambda_l(R_{v_l}-3^{k-W_l}P_l).
+\]
+The last sum is $O_\lambda(mD)$. The rounding costs at most $B<2D$, and $B2^w$ divides $QD$. \hfill$\square$
+
+Consequently the predicted digit string $[\floor{A\lambda\vv/B}]_{2^w}$ is within $O_\lambda(m)$ cyclic positions of the observation. We can work with either one at a polynomial cost.
+
+\newpage
+\section{A count for simultaneous restrictions}
+Here is the general statement used for all the windows at once. Let $\mathcal S$ be a set of integer vectors in a box of side $2^{J+o(m)}$ in fixed dimension $r$. All linear forms have fixed integer coefficients. Their number is bounded independently of $m$. For every difference $z$ of two vectors impose two kinds of conditions.
+
+\begin{itemize}
+\item For binary observations $\mu_j$, require $\nu_2(\mu_j z)\ge b_j-o(m)$.
+\item For each interval $[L_i,R_i]\subset[0,\kk]$ and form $\lambda_i$, require an integer $V_i$ with
+\begin{equation}
+ |A\lambda_i z-V_i|\le2^{\kk+o(m)},\quad
+ \nu_2(V_i)\ge R_i-o(m),\quad
+ \alpha\nu_3(V_i)\ge\kk-L_i-o(m).
+ \label{condition}
+\end{equation}
+\end{itemize}
+Use $\nu_p(0)=+\infty$. We have $b_j=O(m)$. The errors are uniform. By Lemma 1, equal observations give (\ref{condition}) on $[L,L+w]$. Matching $c$ low trits of a linear combination of endpoints at fixed $u$ gives an interval $[\kk-\alpha c,\kk]$ by taking $V_i=A\lambda_i z$ in (\ref{condition}), since $2^{m+h}>2^\kk$ for large $m$. Here $0\le c\le k$.
+
+For $E\le\QQ^r$ write $F(E)$ for the sum of two integrals of rational ranks,
+\begin{align}
+ F(E)={}&\int_0^\infty \rank\{\mu_j|_E:b_j\ge t\}\,dt\nonumber\\
+ &+\int_0^\kk \rank\{\lambda_i|_E:L_i\le t\le R_i\}\,dt .
+ \label{rank}
+\end{align}
+The second integral counts overlapping observations only to the extent that their forms are independent. It includes trits on the same scale as the parity windows.
+
+\topic{Theorem 2 \quad Simultaneous counting bound}
+\begin{equation}
+ \boxed{\quad |\mathcal S|\le 2^{\Def+o(m)},\qquad
+ \Def=\max_{E\le\QQ^r}\big(J\dim E-F(E)\big).\quad}
+ \label{pack}
+\end{equation}
+Only finitely many rank patterns occur, so the maximum exists. The zero space makes it nonnegative. For one unknown, disjoint windows and a separate terminal interval this recovers the spacing count in [1, Theorem 8]. The new issue is dependence among forms acting on different unknowns.
+
+\newpage
+\section{The spacing argument in several dimensions}
+\topic{Proof of Theorem 2, first step}
+A subsequence argument will be useful. Pass to limits for $J/m$, $b_j/m$, $\kk/m$ and all scaled interval endpoints. Denote $J/m\to j$ and $F(E)/m\to f(E)$. The convergence of the latter is uniform in $E$ because the number of forms and ranks is bounded. The limit of $\Def/m$ is therefore the corresponding maximum.
+
+Consider a sequence of nonzero differences $z$. Pass to a subsequence lying in a rational space $E$ of smallest possible dimension $e$. No proper rational subspace of $E$ contains infinitely many terms. Suppose $\norm{z}_\infty\le2^{\rho m+o(m)}$. We first show
+\begin{equation}
+ e\rho\ \ge\ f(E).
+ \label{gap}
+\end{equation}
+Choose rational coordinates on $E$ and clear fixed denominators. This changes size and divisibility estimates by bounded factors. In the following write $U=Az$ in these $e$ coordinates. Let
+\[
+ Y_i=\lambda_i U-V_i .
+\]
+Pass to a subsequence on which $Y=(Y_i)$ lies in a smallest rational space of dimension $d'$. Every fixed relation on $(U,Y)$ splits into one on $U$ and one on $Y$ along any further infinite subsequence. Indeed a nonzero rational combination of $U$ has magnitude at least a fixed multiple of $A$, whereas every fixed combination of $Y$ is $O(2^{\kk+o(m)})$ and $A/D$ grows exponentially. Thus in the product space of dimension $e+d'$ no proper rational subspace contains infinitely many of our points.
+
+\topic{Three systems of forms}
+Apply the $S$-adic subspace theorem [4] to independent systems at the real place and at 2 and 3. After a fixed change of coordinates the points are integral and of height at most $2^{O(m)}$. A product of the local absolute values below $2^{-\epsilon m}$ would force a proper rational subspace on a subsequence. In dimension one the same conclusion follows from the product formula.
+
+At infinity use coordinates of $U$ and a basis among the $Y_i$. The logarithmic cost is at most
+\[
+ e\log A+e\rho m+d'\kk+o(m).
+\]
+At the finite places we choose different bases to account for the two ends of the intervals. Ties can be fixed in advance and there are only finitely many basis choices.
+
+\newpage
+\section{How the ranks add}
+At 2 choose a basis of the $U$ forms, starting with the $\mu_j$ in decreasing order of $b_j$, keeping a form whenever independent and completing with coordinates. This gives a saving of $e\log A$ and the first integral of (\ref{rank}). For the remaining forms take $V_i=\lambda_i U-Y_i$ in decreasing order of $R_i$, keeping those independent modulo the $U$ forms. Their projected rank above $t$ is
+\[
+ d_2(t)=\dim\Span\{Y_i:R_i\ge t\},
+\]
+where the $Y_i$ are now viewed as coordinate functionals on the small space. The additional saving is at least $\int_0^\kk d_2(t)\,dt-o(m)$. This is the sum of the selected endpoints, by integrating the number selected above each threshold.
+
+At 3 take the $V_i$ in increasing order of $L_i$, keeping independent forms, then complete with integral coordinates. The saving in bits is at least $\int_0^\kk d_3(t)\,dt-o(m)$, where
+\[
+ d_3(t)=\dim\Span\{V_i:L_i\le t\}.
+\]
+This counts $\kk-L_i$ per selected form.
+
+\topic{The dimension inequality}
+The span of these two lists at a fixed $t$ contains every active $\lambda_i U$ because both $Y_i$ and $V_i$ are present for $L_i\le t\le R_i$. Its projection onto the small-space dual has rank $d'$ because each index satisfies $R_i\ge t$ or $L_i\le t$. Hence
+\begin{equation}
+ d_2(t)+d_3(t)\ge d'+\rank\{\lambda_i|_E:L_i\le t\le R_i\}.
+ \label{dim}
+\end{equation}
+The term $d'\kk$ cancels on integration. The logarithm of the product in the subspace theorem is at most $e\rho m-F(E)+o(m)$, proving (\ref{gap}).
+
+\callout{A vanishing error $Y_i$, for instance when two suffixes agree all the way to the end, is allowed. The span calculation accounts for every rational dependence among the errors. No genericity of the original tuple is assumed.}
+
+\newpage
+\section{From spacing to the size of a fiber}
+\topic{Proof of Theorem 2, second step}
+We prove the counting assertion by induction on the dimension. The zero-dimensional case is immediate. Let
+\[
+ \eta=\min_{E\ne0}f(E)/\dim E .
+\]
+By (\ref{gap}), the distance between distinct points in the box is at least $2^{\eta m-o(m)}$ in the maximum norm. Otherwise choose violating differences on a subsequence. Thus if $\eta\ge j$ the bound follows by packing. If the whole space attains the minimum, packing gives the desired $r(j-\eta)$ exponent when $\eta<j$.
+
+Otherwise take a proper nonzero minimizer $E$ of dimension $e$, with $\eta<j$. Project the set onto $\QQ^r/E$, in fixed rational coordinates. Each fiber lies in a translate of $E$ and has size at most $2^{e(j-\eta)m+o(m)}$. To count projected points we must determine the restrictions inherited by the quotient.
+
+\topic{Why the quotient inherits the required forms}
+Subdivide each integral in (\ref{rank}) at all of its endpoints. On each resulting interval take the span $B$ of the active forms. Use on the quotient a basis of $B\cap E^\perp$, clearing fixed denominators. Each such form is an integer combination of the active forms after scaling. For (\ref{condition}) combine their $V_i$ with those same coefficients. The common divisibilities hold with the right and left endpoints of the smaller interval. Combine binary forms in the same way, keeping the required number of bits through the right endpoint of the subinterval.
+
+For the binary integral one may equivalently select a basis of the nested quotient spans from largest bit depth downwards. A form required through a given depth remains available below that depth. Thus the quotient ranks at each interior point are precisely those of the indicated intersections. On $W/E$, for $W\supset E$, their integral is $F(W)-F(E)$ by restriction to $W$ and then to $E$. Rational coordinates on the quotient can again be scaled to be integral.
+
+The induction bound on the projected count has exponent per $m$ at most
+\[
+ \max_{W\supseteq E}\{j(\dim W-e)-f(W)+f(E)\}.
+\]
+Add the fiber exponent $ej-f(E)$ to obtain (\ref{pack}). All subspaces used here can be fixed after passing to the subsequence of limiting ranks and ordered endpoints. This proves the uniform assertion by contradiction. \hfill$\square$
+
+\newpage
+\section{A graph formula and a sharpness test}
+Anchor vertex 1, so $r+1$ vertices have $r$ unknown relative labels. Let each observation use one edge difference, on an interval of length $w_e$. Assume these intervals are disjoint, and that the binary observations give $b$ low bits of every relative label. One common terminal observation of $c$ trits of every relative endpoint may also be used on a disjoint final interval. Set $J'=J-b-\alpha c\ge0$.
+
+\topic{Corollary 3 \quad Only partitions have to be tested}
+For a fixed list the exponent in (\ref{pack}) is
+\begin{equation}
+ \Def=\max_\pi\left((|\pi|-1)J'-\sum_{e\ {\rm crossing}\ \pi} w_e\right).
+ \label{graph}
+\end{equation}
+Here $\pi$ runs over vertex partitions and a crossing edge joins distinct parts.
+
+\textbf{Proof.} Given a rational space $E$, place vertices in the same part exactly when their coordinate functions on $E$ coincide, using zero for the anchor. Every crossing edge has restricted rank one. Also $\dim E\le|\pi|-1$. Conversely take all assignments constant on each part and zero on the anchor part. This realizes dimension $|\pi|-1$ and exactly the stated ranks. \hfill$\square$
+
+\topic{How sharp is this for the arithmetic alone?}
+Take the windows of Lemma 1 and impose only the homogeneous tests
+\[
+ \dist(A(v_i-v_j),B_e2^{w_e}\Z)\le D
+\]
+on the edges, with all relative labels divisible by $2^b3^c$. The number of solutions in $[-V,V]^r$ has logarithm $\Def+o(m)$. For the upper bound subtract two solutions and apply the corollary. For the lower bound fix $\pi$ and give each non-anchor part an independent label in $[0,V]$ divisible by $2^b3^c$, with the anchor part zero. There are $2^{(|\pi|-1)J'+O(1)}$ assignments. On each crossing edge group the residues of $A(v_i-v_j)$ modulo $B_e2^{w_e}$ into bins of width $D$. There are $O(2^{w_e})$ bins since $B_e<2D$.
+
+Take a largest joint bin and subtract one assignment in it from every member. The resulting distinct assignments meet the homogeneous tests. Maximize over $\pi$. This sharpness statement concerns congruences with a tolerance. It does not construct corresponding Collatz hits.
+
+\newpage
+\section{One cycle determines eight differences}
+Number the slots cyclically from 1 to 9. Use nine disjoint observations of width $w$, one for each consecutive pair. Include $b$ binary digits of each relative lift and $c$ trits of each relative endpoint as on page 8.
+
+\topic{Theorem 4 \quad The cost of closing the cycle}
+The exponent is $\Def=(8J'-9w)_+$. For the path missing the closing edge it is $8(J'-w)_+$. Indeed every partition into $a\ge2$ parts cuts at least $a$ cycle edges and at least $a-1$ path edges. For the cycle, $(a-1)J'-aw$ is linear in $a$, and taking the one-part or the singleton partition attains the maximum with zero. The path follows in the same way.
+
+In particular, at $w=\floor{8J'/9}$ the list of $8b$ bits, $8c$ trits and nine observations determines the eight relative lifts up to $2^{o(m)}$ choices. Relative means differences from the first lift. Even if the list is used across different $u$, the forms for these differences have coefficient sum zero, so (\ref{approx}) still works. The retained trits use (\ref{trit}).
+
+\topic{A choice for every profile}
+Take $s_i=\floor{im/9}$ for $0\le i\le9$. In piece $i$ for $0\le i<9$ use edge $(i+1,i+2)$ with 10 read as 1. Use the maximum $W_i$ of the two starting weights and $L_i=\ceil{\alpha W_i}$. For any chosen $0\le\alpha c\le J$, put
+\[
+ w=\min\left(\floor{8(J-\alpha c)/9},\
+  \min_{i<9}\left(\floor{\min(s_{i+1},\kk-\alpha c)-L_i}\right)_+\right),
+ \qquad b=\floor{J-\alpha c-9w/8}.
+\]
+With $w=0$ omit the edge observations. These choices always give $\Def=O(1)$. They use $8J+O(1)$ bits of observations, counting a trit as $\alpha$ bits. The binary padding is explicit when a height makes too few window bits available.
+
+At $k=\ceil{pm}$ and $W_i=\ceil{ps_i}$, $L_i=s_i+O(1)$. With $c=0$ the full width $\floor{8J/9}$ fits easily. Even with $c=\floor{J/(3\alpha)}$ all pieces have sufficient room for their required width. The spacing conclusion uses one joint calculation on the same nine labels.
+
+\newpage
+\section{Joint lists for missing slots}
+Fix $u$ and the complementary hits for a set $I$ of $r$ missing slots, $1\le r\le8$. Fix starting weights and any bounded collection of observations from pages 3--4. A form involving known slots restricts to the missing slots when two candidate tuples are subtracted. We may also use a single state in (\ref{obs}) at fixed $u$, since the common value of $x_l-z_{v_l}$ modulo $Q$ cancels in the subtraction. Compute $\Def$ from these restricted forms.
+
+Choose a known slot $a$ and a partition of the time interval into a bounded number of pieces. With $\gamma_B$ the density of ones in its piece $B$, define
+\[
+ L_a=a_*m-\sum_B |B|H_2(\gamma_B)\ge0 .
+\]
+Suppose the observed values must belong to a list of size at most $2^\omega$ specified by the known data. Its elements can be arbitrary joint lists of the bits, trits and window values. Fix the rules for constructing these lists in advance. We allow $2^{o(m)}$ choices of rules and parameters, with bounded numbers of forms from a fixed finite collection. This includes polynomially many placements, weights and empirical symbol counts.
+
+\topic{Theorem 5 \quad Which lists can be omitted?}
+In the count of [1, page 18] it suffices to keep tuples satisfying, for every chosen list containing their observations,
+\begin{equation}
+ \boxed{\quad\omega+\Def>\tfrac r8(0.001m+L_a).\quad}
+ \label{filter}
+\end{equation}
+\textbf{Proof.} On a violation Theorem 2 bounds the missing completions by $2^{(r/8)(0.001m+L_a)+o(m)}$. The count $Z_a$ with the specified weights in slot $a$ has mean at most $(2V+1)2^{a_*m-L_a}/N\ll2^{-L_a}$. H\"older gives
+\[
+ \av Z_a Z^{8-r}\le(\av Z_a)^{r/8}(\av Z_a Z^8)^{(8-r)/8}
+ \ll2^{-rL_a/8}E_n^{(8-r)/8}.
+\]
+Thus the cost of violations is at most $\sum_{r=1}^8 2^{rm/8000+o(m)} E_n^{(8-r)/8}$. Including the discarded terms of [1, pages 14--18] and absorbing these powers by Young's inequality gives the claim. \hfill$\square$
+
+For separate slot observations on disjoint windows, the positive parts in [1, equation (19)] come from the individual unused lift lengths. The rank calculation also allows one observation to involve several missing slots and the measured pairs to change with time.
+
+\newpage
+\section{Counting attainable lists}
+At the full cycle width, $r=8$ and $\Def=O(1)$. The filter applies, for example, to any prescribed collection of at most $2^{0.0009m}$ possible joint lists given an anchor. Its contribution is at most $2^{0.0009m+o(m)}$ by the first moment of the anchor count. The lists can encode correlations across different windows.
+
+\topic{One concrete gain over independent recovery}
+Take the minimum-weight profile on page 9, $b=c=0$, and
+\[
+ w=\floor{(8J-0.00010m)/9}.
+\]
+Suppose each cycle edge value is restricted to a prescribed set of size at most $2^{0.00009m}$. No equality of parity windows is needed. The simultaneous bound costs at most
+\[
+ 9(0.00009)m+0.00010m+o(m)=0.00091m+o(m).
+\]
+A tree has unused length $8(J-w)$, more than $0.044m$. Using only the two incident lists to recover one missing slot would charge $0.00018m$ for the lists, already above $m/8000$ without a rarity term. The simultaneous estimate meets the target for this family.
+
+\topic{An exact remaining support estimate}
+Use the choice on page 9 with any fixed rule for $c$. At $u$ and a fixed first hit $a$, let $\mathcal C(u,a)$ be the set of distinct observation lists from the tuples counted by $K^+(u)$ in [1]. Include the starting weights in the list. The trits and binary digits are relative to $a$. Each entry in the set is counted once, regardless of the number of tuples producing it. Then
+\begin{equation}
+ \sum_{a\ {\rm hit\ at}\ u}|\mathcal C(u,a)|
+ \ \le\ K^+(u)\ \le\
+ 2^{o(m)}\sum_{a\ {\rm hit\ at}\ u}|\mathcal C(u,a)|.
+ \label{support}
+\end{equation}
+The second inequality uses Theorem 4 and the uniqueness of a hit given $u,v$. Hence the remaining sufficient estimate, equivalent to the moment target, is
+\begin{equation}
+ \boxed{\qquad\frac1N\sum_u\sum_{a\ {\rm hit\ at}\ u}|\mathcal C(u,a)|
+                 \ \le\ 2^{0.001m+o(m)}.\qquad}
+ \label{open}
+\end{equation}
+The size of the available list space can be exponential, about $2^{8J}$ at this resolution. Theorem 4 controls multiplicity. An estimate of how often the lists can be realized with the integer equality of page 2 is still missing.
+
+\newpage
+\section{An exact comparison at finite lengths}
+For each $m=120,140,\ldots,420$ use $k=\ceil{pm}$ and $s_i=\floor{im/9}$. Take $W_i=\ceil{ps_i}$, $L_i=\ceil{\alpha W_i}$ and
+\[
+ w_i=\floor{8J(i+1)/9}-\floor{8Ji/9},\qquad
+ M_i=2^{L_i+w_i}3^{k-W_i}.
+\]
+For edge $i$ enumerate signed steps $|z|<2^J$ with $\dist(Az,M_i\Z)\le D$. The tree count multiplies the first eight list sizes. The closed count requires a permitted step on each edge with sum zero. It is the constant coefficient in the product of the nine Laurent polynomials $\sum_{z\ {\rm allowed}} X^z$.
+\begin{center}
+\includegraphics[width=.99\linewidth]{build/cycle-plot.pdf}
+\end{center}
+At $(m,k,h,J)=(420,265,398,22)$ the first eight lists give $4{,}289{,}924{,}925$ choices. The last list has seven possible steps. Requiring the unique closing step to be in that list leaves $1555$ choices. These counts allow repeated vertices and bound the steps, with no further restriction on the intermediate partial sums.
+
+\callout{This experiment uses the homogeneous arithmetic conditions of page 8. It omits the requirement of nine surviving Collatz paths. Separately, at the coarser cut $(12,8,5)$ the checker verifies the digit prediction on every pair in all 11 fibers with at least nine actual hits, over all admissible windows.}
+
+\newpage
+\section{How many lists can the local checks admit?}
+The next result tests how much of (\ref{open}) follows from spacing and the empirical inequalities alone. We relax the common integer difference, linking a word to a lift only by the specified tests. We keep a single choice of representatives across the entire construction.
+
+\topic{Proposition 6 \quad Many lists with the same lifts across the tests}
+At $k=\ceil{pm}$ put
+\[
+ b_0=\floor{J/4},\quad c_0=\floor{J/(4\alpha)},\quad
+ J'=J-b_0-\alpha c_0,\quad w=\floor{8J'/9}.
+\]
+There is a choice of representatives and nine disjoint edge windows for which at least $2^{8J'-o(m)}$ distinct lists of nine observed differences satisfy the following conditions.
+\begin{itemize}
+\item Each list comes from nine distinct representatives. One tuple of distinct lifts in $[-V,V]$ works for all nine observations in (\ref{approx}), with error at most $2D(1+\sqrt m)$.
+\item All lifts are zero modulo $2^{b_0}3^{c_0}$. The integer endpoints agree modulo $3^{c_0}$, so all $C_l-R_{v_l}$ agree modulo $3^{c_0}$.
+\item The numerical inequalities in [1, Theorem 8 and equation (19)] hold for any prescribed fixed window limit. The total disagreement is below $17.98m$.
+\end{itemize}
+The exponent $8J'/m$ tends to $4(1-d)>0.2001$. The $b_0$ bits and $c_0$ trits of all relative labels are fixed. These lists need not occur in any $\mathcal C(u,a)$.
+
+\topic{Choice of pieces}
+Put $s=\floor{\alpha(k-c_0)}$ and $l=s-\floor{m/10}$. After an initial piece of length $a_0=\ceil{m^{2/3}}$, split $[a_0,l)$ into nine nearly equal consecutive pieces, using one edge per piece as on page 9. Prescribe cumulative weight $\ceil{pj}$ at each piece boundary and at $s,m$. Use the time from $l$ to $s$ for nine independent completions and the time from $s$ to $m$ for one common suffix. Its weight is $c_0$, hence the endpoint congruence by the affine formula. Each early piece has length above $0.09m$, more than enough for $g+w<0.023m$ with $g=O(1)$. Since $W\ge pa_0$, the errors also meet (\ref{local}) on page 17 for large $m$.
+
+\newpage
+\section{Uniform digits for each edge separately}
+Choose independently in each slot
+\[
+ v=2^{b_0}3^{c_0}y,\qquad 0\le y<2^{\floor{J'}}
+\]
+with $y$ uniform. These lifts are in range and are distinct with probability $1-o(1)$. For an edge at time $s_i$ use $W=\ceil{ps_i}$, $L=\ceil{\alpha W}$ and $g=L-s_i$. The predicted $w$-bit observation is the index of the equal subinterval containing the fractional part of $\theta(y_i-y_{i+1})$, with
+\[
+ \theta=\frac{2^{m+h+b_0-L-w}}{3^{k-W-c_0}}.
+\]
+For each edge this index differs from uniform in total variation by $o(1)$, even conditional on the second label. We need no independence between edges.
+
+\topic{Proof of the one-edge assertion}
+Let $R=2^{\floor{(w+J')/2}}$. Dirichlet approximation gives coprime $a,q$ with $1\le q\le R$ and $|q\theta-a|\le1/R$. Write $\theta=2^f/3^j$. Here $\alpha j\ge0.09m$ for large $m$ because the interval $[l,s)$ is reserved. Thus $q<3^j$ and exact equality is impossible. Also $2^f/3^j$ grows exponentially.
+
+Apply [4] to $U=2^f q$, $V'=3^j a$ with $U,U-V'$ at infinity and coordinate forms at 2 and 3. The product is at most $q|q\theta-a|\le q/R$. If $q/R$ were exponentially small on a subsequence we would obtain a fixed rational ratio. The ratio tends to one but equality is impossible. Hence $q\ge R2^{-o(m)}$.
+
+On each consecutive run of $q$ values of $y_i$, the fractional parts differ by at most $1/R$ on the circle from a translate of a full grid of mesh $1/q$. The error in mass per bin is $O(1/q+1/R)$. The last incomplete run costs at most $q/2^{\floor{J'}}$ in total mass. Since $J'-w$ is linear in $m$, this proves the assertion.
+
+\topic{Leaving room for a surviving beginning}
+Round the predicted integer down to a multiple $d_i$ of $2^a$, now using $a=\floor{(\log m)/2}$. Its top $w-a$ bits are within $o(1)$ of uniform in total variation. The rounding error is below $\sqrt m$. Prescribing input difference $2^g d_i$ modulo $2^{g+w}$ ensures (\ref{obs}) and the claimed tolerance in (\ref{approx}).
+
+\newpage
+\section{Building the words without losing typical frequencies}
+In each piece construct the two edge words for the first $g+w$ steps. For an exactly uniform upper part of $d_i$, start with $g+a$ odd steps on both paths. This is possible since their input difference is zero in those bits.
+
+After that, one fresh uniform bit of the difference decides whether the next parities agree. Indeed, fixing the low input bits and toggling the next input bit flips the next parity. The common input bit lets us select either of the two complementary parity columns. All carries from earlier choices are fixed. Thus agreement is a fair coin at each new position, independent of the past.
+
+\topic{Maintaining the prefix inequality}
+For the next $\ceil{m^{2/3}}$ positions choose both odd whenever they agree and alternate the odd slot on disagreements. Each path has at least half the number of steps plus half the number of agreements, less one, in odd steps. The drift $3/4-p$ is positive. The initial surplus tends to infinity. By the binomial tail bound the chance of a crossing is $o(1)$, summing $O(\exp(-c n))$ over lengths $n$ beyond a constant times the initial surplus. The surplus at the end is at least a fixed positive multiple of $m^{2/3}$ with probability $1-o(1)$.
+
+On the remaining positions choose both odd with probability $2p-1/2$ on agreement and choose the odd slot fairly on disagreement. The pair law in order $00,01,10,11$ is
+\[
+ (3/4-p,\ 1/4,\ 1/4,\ p-1/4).
+\]
+It has marginals $p$. Hoeffding's inequality and a union bound keep all deviations below $m^{3/5}$ with probability $1-o(1)$. The required boundary weight can then be reached with ending density $p+o(1)$.
+
+\topic{Finishing the pieces}
+Independently choose endings of their prescribed weights above the line joining the two ends, which suffices for survival. Use the same rule for the initial piece, the other seven words, the independent pieces $[l,s)$ and the common suffix. Such words have at least a polynomial fraction of their fixed weight class by rotating after a minimum. Equivalently the conditioning costs only a polynomial under independent bits at the specified density.
+
+On every subinterval of length at least $\sqrt m$ within each regular segment, the empirical symbol law is within $o(1)$ of the indicated law with probability $1-o(1)$. Use tolerance $m^{-1/8}$ and a union bound, allowing the polynomial conditioning cost. For the coupled segment the seven other rows are independent of the pair. Page 14 transfers the estimates to each actual edge. There are only nine edges.
+
+\newpage
+\section{Checking every empirical inequality}
+Write $r$ for the number of missing slots in [1, equation (19)], $B,C$ for the tested bit and trit lengths, and $P$ for the total length of the disjoint parity windows. All entropies below are conditional on the complementary symbols and measured in bits. We claim that, simultaneously with probability $1-o(1)$, the three description costs are at least
+\begin{align*}
+ B H_v &\ge r\min\{(B-b_0)_+,J'\}-o(m),\\
+ C H_t &\ge 0.4r\min\{(C-c_0)_+,J/\alpha\}-o(m),\\
+ \sum_i a_i H_i &\ge 0.8r(P-\alpha c_0)_+-o(m).
+\end{align*}
+For the first line, the next $\floor{J'}$ bits after $b_0$ are independent uniform strings across slots, by odd multiplication. For the third, split at the finitely many segment boundaries and condition on the segment. Each bit of the pair law on page 15 has entropy above $0.8$ even given its partner. Other regular bits are independent across slots. Short segments and initial buffers have total length $o(m)$. The common suffix occupies $\alpha c_0+O(1)$ positions. Every fixed partition in the rarity test has $L_a=o(m)$, uniformly, by the same frequency estimates. Normalized total disagreement is at most $72p(1-p)+1/2+o(1)<17.98$.
+
+For the second line use the first $j\le\floor{J/\alpha}$ trits beyond the common suffix. The suffix acts by an affine map with invertible multiplier modulo $3^j$ on the preceding endpoint after subtracting the common low trits and dividing by $3^{c_0}$. The independent pieces contain more than $j$ ones, so their last $j$ gaps determine this residue regardless of the entering state. Before conditioning, read these pieces backwards as Bernoulli bits of density $\tau=p+o(1)$, extended indefinitely. The endpoint law modulo $3^j$ is $\sum_{i=1}^j3^{i-1}2^{-(g_1+\cdots+g_i)}$ for the successive gaps to ones. A possible first trit fixes the parity of the gap. Iterating after each possible gap bounds any atom by $(2-\tau)^{-j}$ [5, Section 3]. Conditioning costs a polynomial. Fix the common suffix and the complementary strings. The missing residues are independent. An empirical table allows at most $2^{jH}$ missing strings. Since $\log(2-p)>0.4$, a union bound over tables and lengths proves the second line, with $o(m)$ slack. Revealing segment boundaries only reduces conditional entropy.
+
+The packing term in [1] is at least $r(J-B-\alpha C-P)_+$. Together the four terms are at least $0.2r(J-b_0-2\alpha c_0)-o(m)>0.002rm$, enough for every test. For each pair the matching low digits number at most $b_0+o(m)$ bits and $c_0+o(m)$ trits by the same laws. The frequency estimates bound agreement in a fixed number of disjoint windows by $\alpha c_0+o(m)$. Thus [1, Theorem 8] charges at most $3J/4+o(m)$ against $\log|\Delta v|=J+o(m)$ with high probability by the uniform draws.
+
+Endpoints are distinct modulo $Q$ with high probability. Indeed they differ after $c_0+o(m)$ trits, while a multiple of both $3^{c_0}$ and $Q$ in their difference range must vanish since $D<3Q$. Each endpoint modulo $Q$ has $O(m)$ words by the bound on $C$ and $t<2D$. Choose one witness per successful lift tuple. Independent uniform representative selection retains each witness with probability $\gg m^{-9}$, so some selection keeps $2^{9J'-o(m)}$ lift tuples. By Theorem 4 each list allows $2^{o(m)}$ relative lifts and at most $2^{J'}$ anchors. Division proves Proposition 6. \hfill$\square$
+
+\newpage
+\section{When do the local tests recover the full moment?}
+There is a second way to count. Instead of recovering the lift indices, count how many different errors in the common integer equality can survive the windows. This gives a converse to Lemma 1 at the level of moments. It allows the number of tests to grow.
+
+Let a candidate consist of a representative and a lift, with value $U_l=C_l-R_{v_l}$. Let $M=\sum_u Z(u)^9$ count ordered nines with equal values. The following also works if we restrict the candidate set, or take all surviving words and count with multiplicity, provided $Z$ uses that same set. Use integer forms $\lambda$ of sum zero from a fixed finite collection. Apply either test below to a tuple of candidates.
+\begin{itemize}
+\item On a binary window use (\ref{obs}) and require
+\begin{equation}
+ \dist(A\lambda\vv-Bd_\lambda,B2^w\Z)
+ \le K_\lambda D,\qquad K_\lambda=2+(1+W/3)\|\lambda\|_1/2 .
+ \label{local}
+\end{equation}
+This covers $[L,L+w]$. The bound follows for exact hits from Lemma 1, since the positive and negative parts of $\lambda$ each have mass $\|\lambda\|_1/2$ and $0\le 3^{k-W_l}P_l\le WD/3$.
+\item For $0\le c_i\le k$ terminal trits require $\lambda(t-H\vv)=0\bmod 3^{c_i}$, where $t$ is the vector of integer endpoints. Equivalently $\lambda U=0\bmod 3^{c_i}$ by (\ref{trit}).
+\end{itemize}
+
+Choose $0\le\beta\le m$ integral and $c=\ceil{(\kk-\beta)/\alpha}$. On $[0,\beta]$ let $r_2(x)$ be the rational rank of the forms in binary windows covering $x$. On $[0,c]$ let $r_3(y)$ be the rank of the terminal forms with $c_i\ge y$. Define
+\[
+ \Delta=\int_0^\beta(8-r_2(x))\,dx+\alpha\int_0^c(8-r_3(y))\,dy .
+\]
+
+\topic{Theorem 7 \quad Counting errors across windows}
+Choose at most $a$ tests per tuple, possibly depending on its words. Let $\mathcal L$ count tuples passing them all. With $\Delta_*$ an upper bound on $\Delta$ for these tuples,
+\begin{equation}
+ \boxed{\quad M\le\mathcal L\le 2^{\Delta_*+O((a+1)\log m)}M .\quad}
+ \label{cover}
+\end{equation}
+For edge observations the integrands without the factor $\alpha$ are the number of connected components minus one, counting isolated vertices. Thus a different spanning tree at every scale is enough. The comparison applies to the unrestricted moment, before any empirical filtering.
+
+\newpage
+\section{Proof by lifting the errors one interval at a time}
+The lower bound follows from necessity of each test. Fix all test parameters, including the weights at the starts. The total number of such descriptions is at most $m^{O(a+1)}$. This holds even if the choice rule depends on the tuple. We do not fix $d_\lambda$.
+
+\topic{What a binary window forces}
+Write $R=L+w$ and $z=(z_{v_l})_l$. The computation of Lemma 1 before imposing the common difference gives
+\[
+ A\lambda\vv-Bd_\lambda\equiv D\lambda(z-x)+E\pmod{B2^w},
+ \qquad |E|\le K_\lambda D .
+\]
+Indeed the terms besides $D\lambda(z-x)$ are the weighted remainders, the prefix constants and the rounding. Divide the resulting distance bound by $3^{k-W}$. Since $U_l\equiv D(z_{v_l}-x_l)\bmod Q$ and $R\le m$, we obtain
+\begin{equation}
+ \dist\big([3^{-(k-W)}\lambda U]_{2^R},2^R\Z\big)
+ \le 2K_\lambda 3^W=O(m2^L).
+ \label{err}
+\end{equation}
+Here the inverse is modular. No estimate of the individual $U_l$ beyond their common range was needed.
+
+\topic{Counting residue vectors}
+Put $y=(U_2-U_1,\ldots,U_9-U_1)$. Subdivide $[0,\beta]$ at the binary endpoints. Suppose $y$ is known modulo $2^l$ for the next interval $[l,r]$. Each active form in (\ref{err}) has $L\le l$ and $R\ge r$. Its scaled residue modulo $2^r$ lies within $O(m2^l)$ of zero and is known modulo $2^l$. Thus there are $O(m)$ choices, also after undoing the odd unit.
+
+For $d_0$ independent active forms there are at most $O(m^8)2^{(8-d_0)(r-l)}$ extensions. Fix the new digits outside a nonsingular $d_0$-column minor. Multiplication by the adjugate then bounds the remaining multiplicity by a constant depending only on its determinant. Deleting coordinate 1 preserves ranks because the coefficient sums vanish. The same argument at 3 uses exact zero residues. Multiplying these estimates gives the two integrals in $\Delta$.
+
+The Chinese remainder theorem and $2^\beta3^c\ge D$ leave only $O(m)^8$ integer vectors per residue vector. For each $y$, set $y_1=0$ and index its other entries by $2,\ldots,9$. H\"older bounds the count by
+$\sum_{u\bmod N}\prod_{l=1}^9 Z(u+y_l)\le M$.
+This proves (\ref{cover}). \hfill$\square$
+
+\newpage
+\section{A test with many short observations}
+Use $\beta=m$ and $c=k-\floor{pm}$. Require the terminal test against slot 1 in all eight other slots. Divide $[0,m]$ at multiples of $\ell=\ceil{(\log m)^2}$ and at $m$. On each interval $[l,r]$ choose any spanning tree. For each of its edges take the latest $s\le l$ with $\ceil{\alpha W}\le l$, using the larger of the two weights at $s$. Such a time exists since $s=0$ works. Set $w=r-L$.
+
+\topic{Corollary 8 \quad Full coverage with the same nine lifts}
+For this rule $\Delta=0$. In fact $l-1\le L\le l$ since the integer height coordinate $\ceil{\alpha W}$ increases by at most two in a step and at $s=l$ it is at least $l$. Each observation uses at most $\ell+1$ bits. The parity data read to derive it have length $r-s$, which can be longer when the path has accumulated excess weight. Theorem 7 gives
+\begin{equation}
+ \log(1+\mathcal L/N)=\log E_n+O(m/\log m).
+ \label{many}
+\end{equation}
+Indeed $a=O(m/\ell)$ and $1+M/N\le E_n\le 2^8(1+M/N)$. Adding any other necessary tests, even all admissible windows, preserves this comparison by inclusion. The open bound is $\mathcal L/N\le2^{0.001m+o(m)}$. Each tuple uses one set of lift indices throughout. There is no common integer equality in the definition of $\mathcal L$.
+
+\topic{A finite check with two intervals}
+At $(m,k,h)=(12,8,10)$ take $[0,6]$ and $[6,12]$, the star at slot 1 in both, and one terminal trit. This is a small check outside the asymptotic weight range. With the least representative per endpoint there are 1105 candidates. For each possible anchor count its permitted partners and take the eighth power, allowing repeats. Summing gives the following unnormalized counts.
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+Conditions & Ordered nines\\
+\midrule
+First interval and trit & $161{,}605{,}354{,}878{,}326{,}921$\\
+Second interval and trit & $132{,}278{,}912{,}763{,}192$\\
+Both intervals and trit & $156{,}492{,}842$\\
+Equal integer values & $13{,}855$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two tests use the same partner for each edge. The loss in (\ref{cover}) can be substantial at small lengths. Proposition 6 covers far fewer independent directions at each position, so its construction does not establish a large count here.
+
+\newpage
+\section{A product that keeps the lift indices fixed}
+Consider a profile $\pi$ prescribing the same cumulative weights $W_i$ for all nine words at cuts
+$0=s_0<\cdots<s_b<s_{b+1}=m$. For this calculation count \emph{all} surviving words of the profile, before merging endpoints. Write $M_\pi$ for their equal-value count on page 17. Set $L_i=\ceil{\alpha W_i}$ and $g_i=L_i-s_i$.
+
+Fix a spanning tree for each block. For a fixed vector $\vv$ define $K_i(\vv)$ by counting nine local parity strings on $[s_i,s_{i+1})$ with the prescribed increase in weight and the prefix inequality starting at $(s_i,W_i)$. Impose these additional tests on the tree.
+\begin{itemize}
+\item For $i<b$ and $L_i<s_{i+1}$ impose (\ref{local}) with $w=s_{i+1}-L_i$ at $s_i$. Otherwise omit this binary test. The block supplies the required input residues by the parity bijection.
+\item For $i=b$ use only the terminal test with $c'=k-W_b$ trits. The suffix constant $S_l$ gives $t_l\equiv2^{-(m-s_b)}S_l\bmod 3^{c'}$, independent of the entering state.
+\end{itemize}
+
+\topic{Corollary 9 \quad The cost of cutting at positive height}
+\begin{equation}
+ M_\pi\ \le\
+ \sum_{\vv\in[-V,V]^9\cap\Z^9}\ \prod_{i=0}^b K_i(\vv)
+ \ \le\ 2^{8\sum_{i=0}^b g_i+O((b+1)\log m)}M_\pi .
+ \label{same}
+\end{equation}
+\textbf{Proof.} For these words, concatenation is unrestricted once the cuts and local tests are fixed. Thus the middle expression is precisely the relaxed count in Theorem 7. Take $\beta=s_b$. The uncovered binary length in block $i<b$ is at most $g_i$. The missing ternary length in bits is $\alpha(c-c')\le g_b+\alpha$. Each gap costs at most eight bits per unit length. \hfill$\square$
+
+If $(b+1)\log m+\sum_i g_i=o(m)$, this product gives the exact exponential rate. At $k=\ceil{pm}$ one may use cuts at minimum weights every $\ceil{(\log m)^2}$ steps. The sum over the nine lifts is \emph{outside} the product. Taking a separate average at each block would change the count.
+
+There are $m^{O(b+1)}$ profiles. By the triangle inequality for the ninth norm of the sum of their hit counts, an upper bound of $N2^{0.001m+o(m)}$ for the middle expression uniformly over profiles would suffice when $(b+1)\log m=o(m)$. A converse for the original representative count need not follow at positive excess weight. At $k=\ceil{pm}$, each endpoint modulo $Q$ has $O(m)$ input words by the constant bound on page 2 and $D<3Q$. Thus at this weight the loss from including all words in the full moment is polynomial, by the endpoint comparison of [2, Theorems 6--7] with multiplicities.
+
+\newpage
+\section{A binary correlation estimate}
+We now give quantitative upper bounds independent of the list construction. Write $G_r=\Z/2^r\Z$. For $1/2<\tau<1$ let $f_r$ be the probability density relative to uniform measure of the input obtained from $r$ independent parities with probability $\tau$ of a one. Thus
+\[
+ f_r(x)=(2\tau)^{W_r(x)}(2-2\tau)^{r-W_r(x)},\qquad
+ C_r(t)=\av_{x\in G_r} f_r(x)f_r(x+t).
+\]
+For an integer $q\ge2$ put
+\[
+ M_r=\av_t C_r(t)^q,\qquad D_r=M_r-M_{r-1},\qquad M_0=1 .
+\]
+The mean of $C_r$ over the two lifts of a low residue equals $C_{r-1}$ by compatibility of the difference laws. Hence $D_r\ge0$.
+
+\topic{What needs to be bounded at one depth}
+For a density $f=f_r$, let $K_i$ be the density of $u_i X-v_i Y+d_i$ with $X,Y$ independent of density $f$ and $u_i,v_i$ odd. Units and translates may differ for each $i=1,\ldots,q$. Put $\overline K_i$ equal to its mean on the two lifts. Suppose
+\begin{equation}
+ \left|\av_t\prod_i K_i(t)-\av_t\prod_i\overline K_i(t)\right|
+ \le B_{q,r} .
+ \label{mixed}
+\end{equation}
+The subtraction is important. We need only the new part of the correlation moment, and the bound must tolerate all the changes of units.
+
+\topic{Lemma 10 \quad Propagation to longer words}
+For every $s\ge0$,
+\begin{equation}
+ D_{s+r}\le M_s B_{q,r},\qquad
+ M_j\ll \rho^j\quad\text{if}\quad \rho>1,\quad
+ (\rho-1)\rho^{r-1}\ge B_{q,r}.
+ \label{renew}
+\end{equation}
+\textbf{Proof.} Conditional on its first $s$ parities and low residue $x$, a longer input has the form
+\[
+ x+2^s3^{-W_s(x)}(X-T^s(x))\pmod{2^{s+r}}
+\]
+with $X$ of density $f_r$. This follows by inverting $T^s$ on the specified residue class. Apply this formula to two independent inputs.
+
+\newpage
+\section{The common frequency constraint}
+Fix their low difference $a\bmod 2^s$. The function $C_{s+r}(a+2^s t)$ is a nonnegative combination of the $K_i$ laws just described, with total weight $C_s(a)$. Indeed each low pair gives a translate from the integer carry and two odd unit multipliers. In the $q$th power expand this mixture in all $q$ factors. Averaging out the last bit first uses exactly the same expansion with $\overline K_i$.
+
+Consequently (\ref{mixed}) bounds the increment at $a$ by $C_s(a)^q B_{q,r}$. Averaging proves the first part of (\ref{renew}). For $j\ge r$ use $M_j\le M_{j-1}+B_{q,r}M_{j-r}$ and induct from the finitely many earlier terms. \hfill$\square$
+
+\topic{Removing the translations}
+With $\e(z)=\exp(2\pi\mathrm i z)$, let $\widehat f(\xi)=\av_x f(x)\e(\xi x/2^r)$. Fourier inversion gives the difference on the left of (\ref{mixed}) before the absolute value as
+\[
+ \sum_{\boldsymbol\xi\in\Omega}
+ \prod_i \e(d_i\xi_i/2^r)\widehat f(u_i\xi_i)
+             \overline{\widehat f(v_i\xi_i)},
+ \qquad
+ \Omega=\left\{\boldsymbol\xi:\sum_i\xi_i=0\text{ in }G_r,\
+                          \text{some }\xi_i\text{ odd}\right\}.
+\]
+Averaging over the last bit kills exactly the odd frequencies. By Cauchy--Schwarz it suffices to bound, for any odd $u_i$,
+\begin{equation}
+ \sum_{\boldsymbol\xi\in\Omega}\prod_i|\widehat f(u_i\xi_i)|^2
+ =\av_t\prod_i C_r(u_i^{-1}t)-\av_t\prod_i\overline C_r(u_i^{-1}t).
+ \label{unit}
+\end{equation}
+This uses the common frequency constraint. Permuting each frequency independently in $\Omega$ could destroy the zero sum.
+
+\topic{Why different multipliers matter}
+In a long word the low inputs can have different weights. Consequently the factors above can have different powers of three. They preserve the power of two dividing a shift but can move it to a different residue with that same valuation. We next bound the loss from allowing those permutations.
+
+\newpage
+\section{Sorting inside each valuation class}
+Put $n_0=2^r$ and take $0\le t<n_0/2$. Define
+\[
+ a(t)=\frac{C_r(t)+C_r(t+n_0/2)}2,\qquad
+ d(t)=\frac{|C_r(t)-C_r(t+n_0/2)|}2 .
+\]
+Partition the low shifts by $\nu_2(t)$, using a final singleton for zero. Within each class sort the two lists separately into the same order. Pair the resulting entries and call them $a^*(t),d^*(t)$.
+
+\topic{Lemma 11 \quad A computable bound for the increment}
+In (\ref{mixed}) we may take
+\begin{equation}
+ B_{q,r}=\frac1{n_0}\sum_{t<n_0/2}
+ \left((a^*+d^*)^q+(a^*-d^*)^q-2(a^*)^q\right)(t).
+ \label{sort}
+\end{equation}
+The same holds with entrywise upper bounds on the unsorted lists.
+
+\textbf{Proof.} In (\ref{unit}) average first over the last bit. Each factor has the two values $a_i\pm d_i$ in some order, where $a_i,d_i$ are the lists evaluated at $u_i^{-1}t\bmod n_0/2$. The constant term is subtracted. Only nonempty even sets of contrasts remain. Replacing their signs by plus gives the upper bound
+\[
+ \sum_{\substack{S\subseteq\{1,\ldots,q\}\\|S|>0,\ |S|\ {\rm even}}}
+ \prod_{i\in S} d_i\prod_{i\notin S}a_i.
+\]
+Each unit permutes each valuation class. For a product of nonnegative lists with given entries, its sum is maximized when all lists are sorted together. To see this write an entry as the integral of the indicators of its superlevel sets. At any thresholds, the intersection of the sets has size at most the smallest set size. Simultaneous sorting attains that size.
+
+Apply this inside each class, term by term, and sum the binomial expansion. Averaging over the low shifts gives (\ref{sort}). The even expansion has nonnegative coefficients, proving the upper-bound variant too. \hfill$\square$
+
+\callout{This is a bound on a difference of moments with a fixed exponent $q$. It does not require independent signs or an approximation of the parity process by random additions.}
+
+\newpage
+\section{Two certificates at binary depth 25}
+The new computation uses integer arithmetic. With $r=25$ and $S=2^{17}$ take $g(x)=\ceil{Sf_r(x)}$. For $n_0=2^r$ let
+\[
+ c(t)=\sum_{x\in G_r} g(x)g(x+t),\qquad
+ 0\le\frac{c(t)}{n_0 S^2}-C_r(t)\le\frac2S+\frac1{S^2}.
+\]
+The error follows by expanding the product and using $\av f_r=1$. Compute $c$ by cyclic convolution modulo $2013265921$ and $3221225473$ using generators 31 and 5 for the required power-of-two roots. Cauchy--Schwarz bounds each coefficient by $c(0)$, verified below the product of the moduli. The exact coefficients therefore follow by integer reconstruction.
+
+\topic{Inputs to the sorting procedure}
+For the means and contrasts use the following integer upper numerators with common denominator $2n_0S^2$, where $c'=c(t+n_0/2)$,
+\[
+ c(t)+c', \qquad |c(t)-c'|+n_0(2S+1).
+\]
+Both rounding errors have the same sign, so one error allowance before dividing by two suffices. Sort as on page 23. The output table gives the sum of the numerator polynomial in (\ref{sort}) for each class. Divide the total by $n_0(2n_0 S^2)^q$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$q$&$\tau$&Upper $B_{q,25}$&$\rho$&Upper $\log\rho$\\
+\midrule
+9&0.6293071&0.01237000&1.00979076&0.014057\\
+16&0.5993&0.03314454&1.02040924&0.029148\\
+\bottomrule
+\end{tabular}
+\end{center}
+The integer check uses the unrounded fractions for $(\rho-1)\rho^{24}\ge B_{q,25}$. Thus (\ref{renew}) gives the displayed rates uniformly at all longer lengths.
+
+\topic{Two different uses of the same estimate}
+At order nine, $M_j$ is the two-column average for the first of the twenty blocks in [1]. At order sixteen it bounds how often a large family of row pairs can have a prescribed shift. This second use applies directly to the price.
+
+\newpage
+\section{The revised ninth moment}
+\topic{Theorem 12 \quad A bound for all ordered tuples}
+In the weight range of page 2 we have
+\begin{align}
+ \log E_n &\le 6.2337J+o(m),\nonumber\\
+ \log E_n &\le 6.1347J+o(m),\qquad
+ \log T_9(h)\le1.25697m+o(m)\quad(k=\ceil{pm}).
+ \label{ninth}
+\end{align}
+\textbf{Proof.} Use [1, Sections 3--8] with one change. The two-column array at length $j$ and tilt $\tau$ is
+\[
+ \av_{x_1,\ldots,x_9,t,t'}\prod_{i=1}^9 f_j(x_i+t) f_j(x_i+t')
+       =\av_{z\in G_j} C_j(z)^9=M_j .
+\]
+Thus the first block may use the bound $\log M_j\le0.014057j+O(1)$ on page 24 in place of the rate from depth 22. Nothing changes in the later blocks, the terminal quotient bound, the H\"older orders or the height coefficients.
+
+For reproducibility, let $b_i,\ell_i,\tau_i,P_i$ be the lengths, orders, tilts and upper rates in [1], using the new $P_0$. Write
+\[
+ g_i=9(1+p\log\tau_i+(1-p)\log(1-\tau_i))-P_i/\ell_i-(1-d).
+\]
+The rational checks give
+\[
+ \sum_{i<15}g_i>1.76731,\quad
+ \tfrac14\sum_{15\le i<19}g_i>0.020934,\quad g_{19}>0.01469 .
+\]
+By [1, equation (10) and page 8], with $x=\alpha k-m$,
+\[
+ \log E_n\le 8J-\sum_i b_i g_i+0.14245x+o(m).
+\]
+The first fifteen blocks have length $J$, the next four split $h-15J$ nearly equally and the last has length $m-h$. Since $h/J>15.23$, $(m-h)/J\ge0.87+o(1)$ and $x/J<0.13$, substitution gives the uniform result. At minimum weight $x=O(1)$ and $h/J\to d/(1-d)$. Apply (\ref{goal}). \hfill$\square$
+
+This remains above the sufficient $T_9(h)$ exponent $d+0.001$ at minimum weight. We now bound a different moment of the shift ranks.
+
+\newpage
+\section{From input differences to shift ranks}
+Let $X$ be the set of distinct first endpoints modulo $Q$ and $P$ their representative inputs. Let $Y$ be the second inputs with weight at least $pj-(\sigma-p)m$ through each $j\le m$. Write
+\[
+ R_s=X\cap(Y-s),\quad r_s=|R_s|,\quad
+ C_B(t)=\#\{(x,x')\in B^2:x-x'\equiv t\bmod Q\}.
+\]
+Here $C_B$ denotes an unnormalized count for a set.
+
+\topic{Lemma 13 \quad Two comparisons}
+For any integer $q\ge2$,
+\begin{align}
+ \sum_s r_s^q&\le
+  \left(\sum_t C_X(t)^q\sum_t C_Y(t)^q\right)^{1/2},\label{corr}\\
+ \sum_t C_X(t)^q&\le
+  \big(O(m)D/Q\big)^{q-1}\sum_t C_P(t)^q .\label{transfer}
+\end{align}
+\textbf{Proof.} For a set $B$ count ordered $q$-tuples with prescribed differences from their first member by $F_B(\delta_2,\ldots,\delta_q)$. Then $\sum_s r_s^q=\sum_\delta F_X(\delta)F_Y(\delta)$. Moreover $\sum_\delta F_B(\delta)^2=\sum_t C_B(t)^q$ since the two tuples differ by one common shift. Apply Cauchy--Schwarz.
+
+For a fixed endpoint difference modulo $Q$, the possible integer differences $\Delta t$ number $O(D/Q)$ since $0\le t\le D+kD/(3Q)$ and $D\ge Q$. Each gives
+\[
+ |\Delta x-Q\Delta t/D|=|\Delta C|/D\le k/3.
+\]
+Thus at most $O(m)D/Q$ input differences modulo $Q$ are possible. Group the pairs jointly by endpoint difference $a$ and input difference $z$, with counts $n_{az}$. The marginals are $C_X(a)$ and $C_P(z)$ by the fixed representatives. Use
+\[
+ \sum_a\left(\sum_z n_{az}\right)^q
+ \le \big(O(m)D/Q\big)^{q-1}\sum_{a,z} n_{az}^q
+ \le \big(O(m)D/Q\big)^{q-1}\sum_z C_P(z)^q .
+\]
+This proves (\ref{transfer}). \hfill$\square$
+
+\newpage
+\section{A uniform price bound}
+\topic{Theorem 14 \quad The sixteenth rank moment and the ATG price}
+For the tensor $\sum_s\sum_{\mathbf z\in R_s^{48}} e_{\mathbf z}\otimes e_{\mathbf z+s}\otimes e_s$ at the unit equilateral placement, one has uniformly
+\begin{equation}
+ \log\sum_s r_s^{16}\le15.58509m+o(m),\qquad
+ \boxed{\ \PP\le45.68947m+o(m).\ }
+ \label{price}
+\end{equation}
+\textbf{Proof.} Take $q=16$, $\tau=0.5993$, $d'=d+\KL(p\Vert\tau)$ and $\lambda=\log(\tau/(1-\tau))$, where $\KL$ denotes relative entropy in bits. With $\delta=\sigma-p$, the product probability of each input in $P$ is $2^{-m(d'-\lambda\delta)}$. For $Y$ it is at least $2^{-m(d'+\lambda\delta)}$ by the final weight requirement. Since $f_m$ is the density, this gives
+\[
+ C_P(t)\le 2^{(2d'-2\lambda\delta-1)m} C_m(t),\qquad
+ C_Y(t)\le 2^{(2d'+2\lambda\delta-1)m} C_m(t).
+\]
+Apply Lemma 13. The weight corrections cancel. The upper rate of the rank moment is at most
+\[
+ 1+q(2d'-1)+0.029148+\tfrac{q-1}2(0.636\alpha-1)<15.58509.
+\]
+
+Group shifts by $z=s\bmod 2^b$, $b=\floor{m/3}$. Let $N_z$ be the size of the row union and $B_z=\sum_{s\equiv z}r_s^{16}$. By [1, Theorem 12], $\max N_z\le2^{0.933592m+o(m)}$. By [3, Theorem 1] and its counting identity, $\sum N_z=|X||Y_b|\le2^{4dm/3+o(m)}$ for the projection $Y_b$ of $Y$. Hence $\log\sum N_z^{96}\le(95\cdot0.933592+4d/3)m+o(m)$.
+
+The family construction of [6, Theorem 9] at order sixteen gives, by the direct-sum rule and H\"older,
+\[
+ 2^{2\PP/3}\le\sum_z (N_z^{96})^{1/5} B_z^{4/5}
+ \le\left(\sum_z N_z^{96}\right)^{1/5}
+     \left(\sum_s r_s^{16}\right)^{4/5}.
+\]
+The upper exponent is below $30.459642$. This proves (\ref{price}). The same exponent bounds $\log\Lambda/m$ asymptotically by the grouping constraints of [7]. \hfill$\square$
+
+\newpage
+\section{A limit of the correlation argument}
+Could better estimates of the binary correlation moments finish the price proof? Consider the precise upper expression obtained by the last H\"older inequality on page 27 at order $q$, followed by (\ref{corr}) alone. Denote by $W_q$ this expression in units of $2^{2\PP/3}$,
+\[
+ W_q=\left(\sum_z N_z^{96}\right)^\theta
+ \left(\sum_t C_X(t)^q\sum_t C_Y(t)^q\right)^{(1-\theta)/2},
+ \qquad \theta=\frac{32-q}{96-q}.
+\]
+Keep $b=\floor{m/3}$ and $2\le q\le32$ integral. Even evaluating the displayed sums exactly leaves a gap.
+
+\topic{Proposition 15 \quad A lower bound on this upper estimate}
+At $k=\ceil{pm}$ one has $\tfrac32\log W_q\ge45.2971m-o(m)$.
+
+\textbf{Proof.} There are $2^{dm-o(m)}$ surviving words at this weight by cyclic rotation and the binomial estimate. The constants are distinct since each determines its input. For fixed $t\bmod D$, $C\bmod D$ is fixed, leaving at most $1+k/3$ constants. At this weight $D<3Q$ and $t<2D$ for large $m$, so reduction of integer endpoints modulo $Q$ loses at most a bounded factor after this selection. Thus $\log|X|\ge dm-o(m)$. The set $Y$ contains all surviving second words. Each surviving prefix extends by ones, giving $\log|Y|\ge dm-o(m)$ and $\log|Y_b|\ge db-o(m)$.
+
+Apply the power mean inequality to $\sum N_z=|X||Y_b|$. For $B=X,Y$ apply it to $\sum_t C_B(t)=|B|^2$, and also retain $C_B(0)=|B|$. Consequently
+\[
+ \frac{\log W_q}{m}\ge
+ \theta\big(\tfrac13+32(4d-1)\big)
+ +(1-\theta)\max\{qd,1+q(2d-1)\}-o(1).
+\]
+On each side of $q=1/(1-d)$ the expression is linear fractional. Checking that point and the two endpoints gives the stated bound. \hfill$\square$
+
+\topic{What remains open}
+The loss above concerns $W_q$ only. A bound on the joint row and column differences before Cauchy--Schwarz might avoid it. The separate nine-lift route still asks for (\ref{open}). Equivalently one can estimate (\ref{many}) without imposing the final integer equality. Equation (\ref{same}) isolates a product to estimate at low cuts, with the same nine lifts in every factor.
+
+\newpage
+\section{Reproduction and references}
+\topic{Reproduction}
+Run these commands at the repository root.
+\begin{itemize}
+\item \texttt{make check} includes exact tests on the small fibers, the two-window count on page 19, the three-block product on page 20 at $(14,9,13)$, floor sums for the edge counts, small mixed correlations, the passage from inputs to endpoints, and rational bounds on the constants.
+\item \texttt{make reproduce-lift-ranks} regenerates both tables, compares them byte for byte, and also checks the convolution program on small arrays. Allow about 2 GiB of working memory.
+\item \texttt{make lift-ranks} plots the cycle counts and builds this PDF.
+\end{itemize}
+
+The file \texttt{data/lift\_cycles.csv} contains the individual edge counts followed by the two counts in the figure. The generator splits the nine lists into two groups and matches sums of opposite sign. The file \texttt{data/shift\_shells.csv} contains the depth, order, rational tilt, valuation class, class size and upper numerator in (\ref{sort}). Class 24 denotes the zero shift of the low group. The two computations at depth 25 use different tilts.
+
+The finite checks verify arithmetic and numerical bounds. The spacing and uniformity arguments use the subspace theorem and do not supply effective thresholds for their asymptotic conclusions. The counting and price estimates leave the proposed uniform ATG bound and the Collatz conjecture open.
+
+\topic{References}
+\small
+[1] \href{https://github.com/johnjanik/ATG_Collatz/blob/97fe23a18fde50199dc31085aacb53ca2c133523/output/pdf/carry-signs.pdf}{\emph{Carry signs and the last quotient}}, especially Theorem 8, page 18 and Theorem 12.
+
+[2] \href{https://github.com/johnjanik/ATG_Collatz/blob/fdab1e131827333e2471a569954d31db61470e83/output/pdf/common-remainder.pdf}{\emph{The common remainder}}, Theorems 6--7.
+
+[3] \href{https://github.com/johnjanik/ATG_Collatz/blob/c4a95d459a9ff6732a8d0a956f54f75d00220b6d/output/pdf/endpoint-collisions.pdf}{\emph{Endpoint collisions and repeated residuals}}, Theorem 1 and Corollary 6.
+
+[4] H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+
+[5] \href{https://github.com/johnjanik/ATG_Collatz/blob/eaf0fd12b4928b0a02a14485a36dbb8e387f1e8f/output/pdf/joint-increments.pdf}{\emph{Joint bounds for the moment increments}}, Section 3.
+
+[6] \href{https://github.com/johnjanik/ATG_Collatz/blob/6b41d4a4951659482a582a0705f293db2a69b2ab/output/pdf/shift-overlap.pdf}{\emph{Shift overlap in the Collatz tensor}}, Theorem 9.
+
+[7] \href{https://github.com/johnjanik/ATG_Collatz/blob/a5e4f13c630cdb4df6024b684a91cd7966e9d3a5/output/pdf/cancellation.pdf}{\emph{Winding geometry and cancellation}}, Theorem 4 and Corollary 6.
+\end{document}

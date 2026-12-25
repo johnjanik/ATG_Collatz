@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Carry signs and the last quotient (PDF)](output/pdf/carry-signs.pdf) · [LaTeX source](note/carry-signs.tex) · [Finite results](data/)
+[Counting the same nine lifts (PDF)](output/pdf/lift-ranks.pdf) · [LaTeX source](note/lift-ranks.tex) · [Finite results](data/)
+
+[Carry signs and the last quotient (PDF)](output/pdf/carry-signs.pdf) · [LaTeX source](note/carry-signs.tex)
 
 [Shared digits in nine Collatz suffix sets (PDF)](output/pdf/shared-digits.pdf) · [LaTeX source](note/shared-digits.tex)
 
@@ -20,7 +22,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.95191m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both new bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.68947m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -38,6 +40,16 @@ $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
 
+### Counting the same nine lifts in equation (19) on page 18
+
+[Counting the same nine lifts](output/pdf/lift-ranks.pdf) takes up the simultaneous hits left by [Carry signs and the last quotient](output/pdf/carry-signs.pdf). Equation (19) there filters tuples. The count below it asks how many of the surviving tuples have exactly the same integer difference $C_l-R_{v_l}$ in all nine slots.
+
+* **One list of observations.** Theorem 2 extends the previous Theorem 8 to any fixed number of windows, including overlaps and changing pairs. With one lift fixed, test the pairs $(1,2)$ through $(8,9)$ and finally $(9,1)$ in disjoint windows. After recording $b$ low bits and $c$ final trits of each relative label, write $J'=J-b-c\log_2 3$. For $w$ bits per edge, Theorem 4 reduces the exponent of the number of possibilities from $8(J'-w)_+$ for the path to $(8J'-9w)_+$ for the cycle. At $w=\lfloor8J'/9\rfloor$ the eight relative lifts have at most $2^{o(m)}$ possibilities.
+* **How many lists occur?** Theorem 5 bounds the contribution of prescribed collections of lists. Equation (13) on page 11 gives the remaining count of distinct lists attained by actual hits, averaged over the common difference and summed over the first hit. Proposition 6 constructs at least $2^{0.2001m}$ different lists satisfying the nine local observations, a terminal congruence, the disagreement cutoff and all the empirical inequalities in the old (19). The lists share one choice of endpoint representatives and use one tuple of lifts throughout each list. The relaxation omits the full integer equality. The example gives no lower bound for actual hits.
+* **Covering the whole trajectory.** Theorem 7 counts errors in the common integer difference. The cost is one bit per missing independent direction per binary position, plus the analogous cost in trits and a logarithmic allowance per test. Corollary 8 on page 19 covers all binary positions by spanning trees that may change between windows. With the remaining trits, the resulting count agrees with the unfiltered ninth moment up to a factor $2^{o(m)}$ after normalization and adding 1. Each observation has $O(\log^2 m)$ output bits. Reading it can require a longer parity window. Equation (18) on page 20 factors the count at prescribed cuts, keeping a single sum over the nine lifts outside the product. Bounding this sum remains open.
+* **Moment estimates.** Lemmas 10–11 bound the increment of a binary shift moment by sorting the averages and absolute differences within each class of shifts of the same 2-adic valuation. Two calculations at depth 25 give $\log_2 E_n\le6.2337J+o(m)$ and $\log_2\sum_s r_s^{16}\le15.58509m+o(m)$. The first brings the minimum-weight exponent of $T_9(h)$ below $1.25697$. The sufficient exponent is about $0.950956$.
+* **Price and limit of the method.** Theorem 14 uses the sixteenth moment with shifts grouped by their low $\lfloor m/3\rfloor$ bits. It gives $\log_2\Lambda\le30.459642m+o(m)$ and $\mathcal P\le45.68947m+o(m)$. Proposition 15 shows that even with exact autocorrelations, the specific upper estimate separating row and column differences at this grouping costs at least $45.2971m-o(m)$ at minimum weight for every integer order from 2 through 32. This limits the estimate only. The price itself could be lower.
+
 ### Retaining the carry signs in Proposition 8
 
 [Carry signs and the last quotient](output/pdf/carry-signs.pdf) pursues Proposition 8 of [Shared digits in nine Collatz suffix sets](output/pdf/shared-digits.pdf). Nine paths share each new input bit. The proof keeps the signs from actual binary addition inside short groups of digits. In the final block, every allowed low entry determines its entire high quotient. These forced high digits must agree around every rectangle of the array.
@@ -46,7 +58,7 @@ would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matchi
 * **The obstruction.** Proposition 4 keeps *all* carry signs and the exact integer quotient in each separate block average. At critical weight the logarithm of the resulting product is at least $0.1899m-o(m)$, against an allowance of $0.001m$. Nine equal beginnings can support many columns at once. This lower bound applies only to the product used for the upper estimate.
 * **What survives across blocks.** Theorem 5 bounds the total length of agreements, after subtracting the starting heights, by $\log_2|v-v'|+o(m)$ for the same two distinct lifts over any fixed number of disjoint windows with equal starting weights. Theorem 7 uses this to count missing paths jointly and takes account of unusual weight profiles of a known path. At density $0.96$ in the shared beginnings, this removes the example with $4.9\%$ shared. At $4\%$ shared, the separate averages can still lose more than $0.0583m$ while passing the common $J$ budget, the disagreement cutoff and the conditional entropy tests on parity windows.
 * **The remaining count.** Theorem 8 applies the exact terminal equality again. Matching $b$ binary lift digits and $c$ ternary endpoint digits costs a further $b+c\log_2 3$ bits in the separation bound when at least $c$ odd steps remain after the windows. The test on page 18 uses all three kinds of digits. The unresolved estimate concerns actual simultaneous hits with the same lift indices throughout.
-* **The uniform price.** Theorem 12 improves the separate upper-address estimate. A new fourth-moment calculation uses depths 20 and 21 in bases two and three. Placing the leftover bits first gives a complete grid of frequencies at the last block. This yields the bounds at the top of this page.
+* **The uniform price.** Theorem 12 improves the separate upper-address estimate. A new fourth-moment calculation uses depths 20 and 21 in bases two and three. Placing the leftover bits first gives a complete grid of frequencies at the last block. This gives $\max_u h_u\le2^{0.933592m+o(m)}$ and the earlier price bound $\mathcal P\le45.95191m+o(m)$.
 
 ### Shared high digits in Theorem 12, equation (19)
 
@@ -170,11 +182,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All ten PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All eleven PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients and conditional counts on disjoint windows. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations and the shift moment bounds. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -187,9 +199,11 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-increments` | Regenerate both rotation tables and the primitive Fourier bounds through ten ternary digits. Run the independent checks. |
 | `make reproduce-shared` | Regenerate the ternary fourth moments through depth 19, the disagreement histograms and the signed and absolute products. Check the fixed fifteen-block schedule and all rate bounds. Allow 3 GiB of working memory. |
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
+| `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
+| `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 28 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 30 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -197,7 +211,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the nine vector figures and compile all ten PDFs. |
+| `make note` | Render the ten vector figures and compile all eleven PDFs. |
+
+### Simultaneous windows and shift moments
+
+* The [cycle table](data/lift_cycles.csv) gives individual edge counts, their product over the first eight edges and the count with all nine steps summing to zero. The [counter](src/lift_cycles.py) splits the edges into two groups and matches opposite sums. These are homogeneous congruence tests with a tolerance. At length 420 the count falls from 4,289,924,925 to 1,555 when the cycle closes.
+* The [shift table](data/shift_shells.csv) records the integer upper numerators of equation (22) by order and valuation. Class 24 denotes the zero low shift. The [generator](src/shift_shells.py) sorts the two lists from the [integer convolution](src/carry_pairs.cpp). The [checker](src/check_lift_ranks.py) verifies the rational bounds, enumerates all nine-vertex partitions and checks the predicted digits on all pairs and windows in 11 actual fibers at $(m,k,h)=(12,8,5)$. It also recomputes the two-window example at $(12,8,10)$ on page 19 and checks the three-block product at $(14,9,13)$ against a direct count.
 
 ### Carry signs and terminal data
 

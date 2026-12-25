@@ -12,14 +12,10 @@ template <typename Plan> std::vector<Word> pairs(const std::vector<Word> &f) {
     Plan::convolve(result, g);
     return result;
 }
-int main() {
-    std::ios::sync_with_stdio(false);
-    int b;
-    if (!(std::cin >> b) || b < 1 || b > 22)
-        return 1;
+template <typename First> int calculate(int b) {
     std::vector<Word> weight(b + 1), f(1 << b);
     for (auto &w : weight)
-        if (!(std::cin >> w) || w >= ntt::Short::modulus)
+        if (!(std::cin >> w) || w >= First::modulus)
             return 1;
     std::uint64_t bound = 0;
     for (int x = 0; x < (1 << b); ++x) {
@@ -31,12 +27,12 @@ int main() {
         }
         f[x] = weight[w];
         bound += std::uint64_t(f[x]) * f[x];
-        if (bound >= std::uint64_t(ntt::Short::modulus) * ntt::Long::modulus)
+        if (bound >= std::uint64_t(First::modulus) * ntt::Long::modulus)
             return 1;
     }
-    auto a = pairs<ntt::Short>(f), c = pairs<ntt::Long>(f);
+    auto a = pairs<First>(f), c = pairs<ntt::Long>(f);
     // Output just one of each pair t,-t.
-    const Word p = ntt::Short::modulus, q = ntt::Long::modulus;
+    const Word p = First::modulus, q = ntt::Long::modulus;
     const Word inv = ntt::Long::power(p, q - 2);
     for (int j = 0; j <= (1 << (b - 1)); ++j) {
         const std::uint64_t delta = (std::uint64_t(c[j]) + q - a[j]) % q;
@@ -45,4 +41,14 @@ int main() {
             return 1;
         std::cout << v << '\n';
     }
+    return 0;
+}
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    int b;
+    if (!(std::cin >> b) || b < 1 || b > 25)
+        return 1;
+    using Wide = ntt::Plan<2013265921, 31>; // 15 * 2^27 + 1
+    return b <= 23 ? calculate<ntt::Short>(b) : calculate<Wide>(b);
 }

@@ -12,8 +12,9 @@ COMMON := output/pdf/common-remainder.pdf
 INCREMENTS := output/pdf/joint-increments.pdf
 SHARED := output/pdf/shared-digits.pdf
 CARRIES := output/pdf/carry-signs.pdf
+LIFT_RANKS := output/pdf/lift-ranks.pdf
 
-.PHONY: carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -27,6 +28,7 @@ check:
 	$(PYTHON) src/check_increments.py
 	$(PYTHON) src/check_shared.py
 	$(PYTHON) src/check_carries.py
+	$(PYTHON) src/check_lift_ranks.py
 
 $(BUILD):
 	mkdir -p $@
@@ -100,6 +102,13 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
 
+reproduce-lift-ranks: $(BUILD)/carry_pairs
+	$(PYTHON) src/lift_cycles.py > $(BUILD)/lift_cycles.csv
+	cmp data/lift_cycles.csv $(BUILD)/lift_cycles.csv
+	$(PYTHON) src/shift_shells.py > $(BUILD)/shift_shells.csv
+	cmp data/shift_shells.csv $(BUILD)/shift_shells.csv
+	$(PYTHON) src/check_lift_ranks.py --binaries
+
 reproduce-carries: $(BUILD)/carry_pairs $(BUILD)/strip_moments $(BUILD)/strip_small
 	$(PYTHON) src/carry_pressure.py > $(BUILD)/carry_pressure.csv
 	cmp data/carry_pressure.csv $(BUILD)/carry_pressure.csv
@@ -145,6 +154,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-increments
 	$(MAKE) reproduce-shared
 	$(MAKE) reproduce-carries
+	$(MAKE) reproduce-lift-ranks
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -153,7 +163,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks
+
+lift-ranks: $(LIFT_RANKS)
+
+$(BUILD)/cycle-plot.pdf: src/plot_lift_ranks.py data/lift_cycles.csv | $(BUILD)
+	$(PYTHON) src/plot_lift_ranks.py
+
+$(LIFT_RANKS): note/lift-ranks.tex $(BUILD)/cycle-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/lift-ranks.pdf $@
 
 carries: $(CARRIES)
 
