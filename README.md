@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Collatz links and high digits (PDF)](output/pdf/link-windows.pdf) · [LaTeX source](note/link-windows.tex) · [Finite results](data/)
+[Scattered Collatz bins (PDF)](output/pdf/scattered-bins.pdf) · [LaTeX source](note/scattered-bins.tex) · [Finite results](data/)
+
+[Collatz links and high digits (PDF)](output/pdf/link-windows.pdf) · [LaTeX source](note/link-windows.tex)
 
 [Prefixes with a common completion set (PDF)](output/pdf/fixed-completions.pdf) · [LaTeX source](note/fixed-completions.tex)
 
@@ -56,12 +58,22 @@ $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
 
+### Scattered high-multiplicity bins and equation (33) on page 30
+
+[Scattered Collatz bins](output/pdf/scattered-bins.pdf) studies the count left in [Collatz links and high digits](output/pdf/link-windows.pdf). In one profile let $\mathcal E$ be any set of full bins with at least $2^s$ genuine hits, $R$ the number of bins and $b=\log_2(R/|\mathcal E|)$. The question is whether $2^{9s}|\mathcal E|\le R\,2^{0.001m+o(m)}$. **The estimate holds under new tests on the differences between the bins. The unrestricted estimate remains open.**
+
+* **Scattered sets.** Replacing a block of $9s$ bits moves a bin along a rounded arithmetic progression. Theorem 1 proves the count if, in each direction, the mean number of neighbors is at most $2^{0.32s+o(m)}$ times the reference count in (5). At minimum weight one final direction and a factor $2^{0.54s+o(m)}$ suffice. This excludes the random comparison from Proposition 16 of the previous note with probability tending to one.
+* **Holding the entire tail fixed.** Through $s=0.00025m$, a possible violation must also have many neighbors within low classes. Theorem 11 changes the prefix while preserving the exact tail and its low label. Proposition 12 constructs a set with many neighbors in the final direction that passes the earlier aggregate tests. The fixed-tail argument proves the requested bound for every genuine subset at the indicated level.
+* **Two prefixes and two tails.** Theorem 13 counts rectangles where all four pairings lie in distinct heavy bins. Under a possible violation in this lower range, Proposition 14 keeps at least half the chosen hits and forces many such rectangles at every retained word, simultaneously at every applicable length. At minimum weight through $s=0.0001253m$, Corollary 15 forces the same nine words in each retained bin to admit at least $2^{0.292s-o(m)}$ common changes of both pieces. The nine may depend on the bin.
+* **The longer comparison.** Theorem 7 follows a pair of labels for up to nine blocks. Theorem 9 shows that any permitted union of translates in the earlier construction beginning at $0.790m$ captures less than a $2^{-0.000058m}$ fraction of the true middle words with uniformly sublinear heights. Without that height restriction the fraction is below $2^{-0.000003m}$ for families of the stated size.
+* **The remaining count.** Equation (31) on page 33 asks for the mass of collections that support all these simultaneous incidences. The proof gives lower bounds on their local multiplicities in a hypothetical violation. An upper bound on how many bins can support them together is missing. The uniform ATG price stays at $45.61582m+o(m)$.
+
 ### High-digit clustering and equation (23) on page 24
 
 [Collatz links and high digits](output/pdf/link-windows.pdf) studies the genuine prefix and tail counts in [Prefixes with a common completion set](output/pdf/fixed-completions.pdf). The original bin $z'$ fixes all but the low $j$ trits of the residue $y$. Write $J=\log_2(3^j)+O(1)$. The proposed ninth-moment estimate **remains open**.
 
 * **A bound in every bin.** Trümper’s [link formula](https://doi.org/10.1155/2014/756917) recovers the starting integer from $y$ up to $O(m)$ integer corrections. Theorem 2 tests about $4J/3$ initial parities along this one sequence. It proves $\max F<2^{0.933509J}$ for all sufficiently large $m$, with no late-height condition. The same proof permits prescribed prefixes and progressions of low labels. Proposition 11 gives a proof of Trümper’s Conjecture 5 in its stated variables, which omit the trailing divisions.
-* **Genuine middle words.** Theorem 7 bounds the mass on a set of shifts by the size of its sum with an explicit list of rounded multiples. In the short-block construction of the previous note, any union of the indicated number of translates captures less than a $2^{-0.000065m}$ fraction of the true middle product. For the modified rule to capture half, the adjacent exchange identity must fail at more than $0.000005m$ distinct positions. The proof does not cover the longer construction with the cut at $0.790m$.
+* **Genuine middle words.** Theorem 7 bounds the mass on a set of shifts by the size of its sum with an explicit list of rounded multiples. In the short-block construction of the previous note, any union of the indicated number of translates captures less than a $2^{-0.000065m}$ fraction of the true middle product. For the modified rule to capture half, the adjacent exchange identity must fail at more than $0.000005m$ distinct positions. The later [Theorem 9 on scattered bins](output/pdf/scattered-bins.pdf) covers the longer construction with the cut at $0.790m$.
 * **Joint digit tests.** Theorem 13 bounds the ninth moment of means for up to $0.054m$ selected trits uniformly and $0.082m$ at minimum weight under the gap condition on page 22. The second-moment test permits gaps as short as the groups of trits tested, up to half the total weight.
 * **Full bin labels.** Theorem 15 bounds equal sums of triples without averaging over digits. For example, when the heavy bins lie in a progression of length at most a fixed multiple of their number, the requested count holds through $s=0.000128m$. Total mass alone reaches $0.000125m$.
 * **The gap.** Proposition 16 gives an abstract table with ninth moment per bin $2^{0.0016m+o(m)}$ that passes the aggregate tests. This table has no assigned Collatz words. Equation (33) on page 30 asks for the count after deleting the controlled sets. It must use the actual simultaneous prefix hits on translates of the true tail set. Independently, Theorem 14 improves the uniform ATG price from $45.61914m+o(m)$ to $45.61582m+o(m)$.
@@ -274,11 +286,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All nineteen PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels and the fourth and sixth moment rates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions and four-corner incidences. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -293,6 +305,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make scattered` | Draw the shared tail labels and compile the note on scattered bins. |
+| `make reproduce-scattered` | Regenerate both incidence and pair tables, compare them byte for byte and run the new checks. |
 | `make links` | Draw the projected residue counts and compile the note on Collatz links and high digits. |
 | `make reproduce-links` | Regenerate all 68 groups, the depth-23 ternary fourth sums and twelve depth-17 sixth sums. Compare all three tables byte for byte and recompute the short binary and ternary checks. The full orbit takes about 13 minutes on two cores here. |
 | `make completions` | Render the projection plot and compile the common completion set PDF. |
@@ -311,7 +325,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 55 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 57 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -319,7 +333,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the eighteen vector figures and compile all nineteen PDFs. |
+| `make note` | Render the nineteen vector figures and compile all twenty PDFs. |
+
+### Scattered Collatz bins
+
+* The [incidence calculation](src/scattered_bins.py) reconstructs each histogram from the exact product of prefixes and tails. The [18 rows](data/scattered_bins.csv) count changes of the prefix or the last seven bits, with the ordered ninth counts restricted to distinct sources.
+* The [pair calculation](src/scattered_pairs.py) checks the exact collision quotient and 127,186 block transitions in [eight examples](data/scattered_pairs.csv). The same label difference is followed through every block.
+* The [checker](src/check_scattered.py) verifies the rational margins, replays the order-nine correlation bound through depth 87 and tests the common moves and four corners. At $(22,14,10)$ the example on page 32 gives 106,440 ordered word rectangles and 88,872 distinct quadruples of bins. The depth is deliberately lowered from 20. The [figure](src/plot_scattered.py) shows all twelve tails shared by three bins.
 
 ### Collatz links and high digits
 

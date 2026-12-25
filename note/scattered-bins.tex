@@ -1,0 +1,885 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Scattered Collatz bins},pdfsubject={Simultaneous prefix and tail replacements}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Scattered Collatz bins}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Genuine prefixes and their translated tails}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\av}{\mathbb E}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\gam}{\gamma}
+\newcommand{\core}{\mathcal C}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Scattered Collatz bins\par}
+{\sffamily\large\color{sea}Genuine prefixes, translated tails and equation (33) of [1]\par}
+\smallskip
+
+\callout{The count holds for every set of heavy bins with sufficiently few pairs along explicit arithmetic progressions. At minimum weight only one progression needs to be tested at each level. A violation would force many compatible replacements of the same words. The unrestricted ninth moment and the ATG target $45m+o(m)$ remain open.}
+
+\section{From an isolated bin to its neighbors}
+A heavy bin contains many words. A property of a genuine word is that replacing any piece by another legal piece of the same length and weight moves the bin by an explicit amount. Keeping the outside fixed leaves only one rounding carry. If the set of heavy bins receives too many hits, many replacements must stay inside that set.
+
+\begin{itemize}
+\item \textbf{A test on the set of bins.} Theorem 1 proves the desired inequality if the mean number of neighbors in each of the prescribed directions is at most $2^{0.32s}$ times a reference count. Here a heavy bin has at least $2^s$ hits. At minimum weight the factor can be $2^{0.54s}$. This eliminates the random table from [1, Proposition 16] with probability tending to one. Theorem 11 gives a second test with the entire tail fixed.
+\item \textbf{Simultaneous compatibility.} Lemma 2 keeps the same hits through all cuts. Theorem 6 forces many common translations of nine distinct hits near the lower end of the open range. At larger levels it gives a choice between common translations and even more neighboring bins.
+\item \textbf{Two prefixes and two tails.} Theorem 13 counts all four pairings in distinct heavy bins. Proposition 14 makes this simultaneous at all the stated lengths through $s=0.00025m$. Near the lower cutoff at minimum weight, Corollary 15 forces exponentially many common rectangles for nine words at every retained bin.
+\item \textbf{The longer comparison.} Theorem 7 follows a pair of labels through up to nine blocks using binary autocorrelations. This excludes concentration of genuine middle words in the longer packing of [2, pp.~20--21], beyond the range of [1, Theorem 9].
+\end{itemize}
+
+The remaining question is (\ref{open}) on page~\pageref{open}. All logarithms are binary. Estimates with $o(m)$ are uniform under the stated assumptions. The uses of the subspace theorem are asymptotic.
+
+\newpage
+\section{The exact family in the question}
+Use $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\sigma=k/m\in[p,0.636]$ and binary entropy $H_2$. For a word $w$ of length $m$, let $W(t)=\sum_{i<t}w_i$ and $e_t=\alpha W(t)-t$. Require $W(m)=k$ and $e_t\ge0$ at every cut. Let $x=e_m$. The link and the bin of a word are
+\begin{equation}
+ C(w)=\sum_{i:w_i=1}2^i3^{k-W(i+1)},\qquad
+ y=[A^{-1}C(w)]_D,\quad z'=\floor{y/G},\quad \nu=[y]_G ,
+ \label{bin}
+\end{equation}
+where $[\,\cdot\,]_M$ is the least residue. The parameters of [1] are
+\begin{align*}
+ h&=\floor{mH_2(\sigma)},\quad A=2^{m+h},\quad D=3^k,\quad
+ V=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\\
+ J&=\floor{\log V},\quad j=\floor{\log_3(2V+1)},\quad
+ G=3^j,\quad R=D/G .
+\end{align*}
+In particular $\log R=h+O(1)$, $\log G=J+O(1)$ and $0.05m<J<0.062083m$ eventually.
+
+\topic{One prefix set and a family of translated tails}
+Let $r=\floor{j/3}$, $L=3^{j+r}$ and $R'=D/L$. Fix the length $B$ of the shortest tail with $j+r$ ones, put $a=m-B$, $f=a-2J$ and fix $W(f)$. Write $P,T$ for the links of the prefix and tail in local coordinates. Then $C=LP+2^aT$. With $\mu=2^{h+B}$, $Y_T=[\mu^{-1}T]_D$, the exact high quotient is
+\begin{equation}
+ c=\floor{[Y_T]_L/G},\qquad
+ z=[A^{-1}P+\floor{Y_T/L}]_{R'},\qquad z'=c+3^rz .
+ \label{fixed}
+\end{equation}
+The legal prefixes form a set $\mathcal P$. The legal tails beginning with one and giving $c$ form $\mathcal T_c$. Every pair from $\mathcal P\times\mathcal T_c$ is allowed. We count words throughout, including all multiplicities of residues. Denote the number at $z'$ by $H(z')=H^f_{B,c}(z)$.
+
+\topic{Why it matters to keep the full quotient}
+By [1, p.~2], the integer residual $C-[Av]_D=u$ with $|v|\le V$ gives $y=[A^{-1}u+v]_D$. Varying $v$ meets only $O(1)$ consecutive bins. A word fixes $v$ uniquely at given $u$ since $2V<D$. Each bin occurs for $O(mG)$ integers $u$ by $C\le kD/3$. Thus a ninth power sum at most $R\,2^{0.001m+o(m)}$ for the full bins would give the sufficient ATG estimate after normalization by a quantity at least $D=RG$.
+
+\newpage
+\section{A sufficient test using pairs of full bins}
+Take any set $\E\subseteq\{z':H(z')\ge2^s\}$, including the sets left after the deletions in [1, Corollary 17]. Use integer $s$ with
+\[
+ 0.001m/8<s<0.933509J,\qquad n=9s .
+\]
+The target in [1, (33)] is
+\begin{equation}
+ 2^{9s}|\E|\le R\,2^{0.001m+o(m)} .
+ \label{goal}
+\end{equation}
+For $\E\ne\varnothing$ let $b=\log(R/|\E|)$. For $0\le i\le m-n$, $0\le u\le k$, form the set of nonzero differences modulo $R$
+\begin{align}
+ \lambda_{i,u}&=[A^{-1}2^i3^{k-u}]_D,\nonumber\\
+ \D_{i,u}&=\left\{
+ \left[\floor{[\lambda_{i,u}l]_D/G}+\eta\right]_R:
+ |l|\le K,\ \eta\in\{0,1\}\right\}\setminus\{0\}.
+ \label{neighbors}
+\end{align}
+Here $l$ is integral. There are at most $4K+2$ differences per direction. Use
+\begin{equation}
+ \Gamma(\E)=
+ \max_{i,u}\frac{\sum_{z'\in\E}|(z'+\D_{i,u})\cap \E|}
+ {|\E|\,(1+K|\E|/R)} .
+ \label{score}
+\end{equation}
+The denominator accounts for the expected scale in a random set and also covers a reference count below one.
+
+\topic{Theorem 1 \quad A uniform estimate for scattered sets}
+With $K=\ceil{m2^{9.145s}}$, if $\Gamma(\E)\le2^{0.32s+o(m)}$ then
+\[
+ b\ge 9.155s-o(m).
+\]
+At minimum weight $k=\ceil{pm}$ use just $(i,u)=(m-n,k)$ and $K=3m2^n$. If this single ratio is at most $2^{0.54s+o(m)}$ then $b\ge9.0095s-o(m)$. Both bounds imply (\ref{goal}).
+
+The theorem holds for any subfamily of the surviving words. It does not require a bound on the worst individual bin's neighborhood. Each direction is averaged over the whole set before taking the maximum.
+
+\newpage
+\section{Keeping the same words at every cut}
+Choose exactly $2^s$ hits in each bin of $\E$, arbitrarily. Call their total $M=2^s|\E|$. For $I=[i,t)$ let $n_I=t-i$, $w_I=W(t)-W(i)$ and define
+\[
+ \loss_I=-w_I\log\sigma-(n_I-w_I)\log(1-\sigma).
+\]
+Group the hits by their outside bits, $w_I$, and the position and cumulative weight at the minimum of $e_l$ for $i\le l\le t$. Within one such class the initial and final heights and that minimum are fixed.
+
+\topic{Lemma 2 \quad Simultaneous lower bounds for the remaining choices}
+There is a subcollection $\core$ of at least $M/2$ of the chosen hits with the following properties.
+\begin{enumerate}
+\item Every occupied bin retains at least $2^s/16$ hits.
+\item For every interval $I$ and every retained hit its class in $\core$ has size at least
+\begin{equation}
+ 2^{\loss_I+s-b}/m^7 .
+ \label{degree}
+\end{equation}
+\item For the table (\ref{fixed}) write $\E_c=\{z:c+3^rz\in\E\}$ and $M_c=2^s|\E_c|$. Each retained prefix in class $c$ has at least $M_c/(16|\mathcal P|)$ retained tails there. Each retained tail has at least $M_c/(16|\mathcal T_c|)$ retained prefixes there.
+\end{enumerate}
+
+\textbf{Proof.} Repeatedly delete any nonempty bin or class below its specified threshold. Each bin, interval class or vertex of a bipartite graph can be deleted at most once. Bin deletions cost at most $M/16$, and the two sides of all the graphs cost at most $M/8$ in total.
+
+Fix $I,w_I$. Each outside string has product probability $2^{-mH_2(\sigma)+\loss_I}$ at parameter $\sigma$. Their number is at most $2^{mH_2(\sigma)-\loss_I}$. Allow $(m+1)^2$ choices for the minimum data. Multiplication by (\ref{degree}) and summation over the $O(m^3)$ choices of $I,w_I$ cost $O(M/m^2)$ since $2^{mH_2(\sigma)}=O(R)$. Thus the procedure leaves at least $M/2$ eventually. \hfill$\square$
+
+\newpage
+\section{What the incidence condition keeps}
+In (\ref{fixed}) the retained graph has edges $(P,T)$ colored by their exact bin. In particular Lemma 2 gives, for each of its edges in class $c$,
+\begin{align*}
+ \#\{P'\in\mathcal P:\ (P',T)\in\core\}
+ &\ge\frac{2^s|\E_c|}{16|\mathcal T_c|},\\
+ \#\{T'\in\mathcal T_c:\ (P,T')\in\core\}
+ &\ge\frac{2^s|\E_c|}{16|\mathcal P|}.
+\end{align*}
+Every new edge counted here must also meet every applicable interval threshold. The proof works with any fixed polynomial number of genuine factorizations by increasing the denominators by a polynomial and splitting the deletion budget. For each factorization first partition the chosen hits by product, using its actual chosen mass in place of $M_c$. These masses sum to $M$ for that factorization.
+
+\topic{A necessary condition on a table of translates}
+For fixed $c$ let $D_c(P)$ count all legal $T\in\mathcal T_c$ for which (\ref{fixed}) lies in $\E_c$. Define $D_c(T)$ with the other factor fixed. If either one of
+\[
+ \sum_P D_c(P)\one_{\{D_c(P)\ge M_c/(16|\mathcal P|)\}},
+ \qquad
+ \sum_T D_c(T)\one_{\{D_c(T)\ge M_c/(16|\mathcal T_c|)\}}
+\]
+is small, the retained mass in this class is at most that smaller quantity. More generally one can iterate these tests together with (\ref{degree}), always counting just the current edges. Denominators involving an empty set are omitted. This supplies a finite necessary condition for a proposed family of heavy bins.
+
+\topic{From individual words to a test on the bins alone}
+Take a retained word and replace just its block on $I$ by another choice in its class. If $X,X'$ are the local links, concatenation gives
+\begin{equation}
+ C'-C=2^i 3^{k-W(t)}(X'-X).
+ \label{change}
+\end{equation}
+Consequently the bin displacement is exactly of the form (\ref{neighbors}) with $u=W(t)$, $l=X'-X$ and carry
+$\eta=\floor{(\nu+[\lambda_{i,u}l]_G)/G}$. This formula holds before excluding a zero displacement. When $t\le a$ the low class and the whole low label $\nu$ stay fixed.
+
+\newpage
+\section{Choosing a block with small link range}
+\topic{Lemma 3 \quad One choice for each word}
+Take $n=9s$ and $t$ minimizing $e_l-xl/m$ on $n\le l\le m$. Set $i=t-n$, $I=[i,t)$ and
+\[
+ r_I=e_t-\min_{i\le l\le t}e_l,\qquad g_I=e_t-e_i.
+\]
+Then
+\begin{equation}
+ g_I\le r_I\le 2xn/m<0.0161n,\qquad
+ 0\le X\le (n/3)2^{n+r_I},\qquad
+ \loss_I>8.475s .
+ \label{range}
+\end{equation}
+At minimum weight take $t=m$. Then $r_I\le x<\alpha$ and $\loss_I\ge 9ds-O(1)$.
+
+\textbf{Proof.} For $l\ge n$ in the block, $e_t-e_l\le x(t-l)/m$. If $l<n$ then $t<2n$ and $e_t\le xt/m$ by comparison with $m$. Survival gives the bound in this case too. We used $x/m=\alpha\sigma-1<0.00805$.
+
+A one at position $l$ in the block contributes
+\[
+ 2^{l-i}3^{W(t)-W(l)-1}=2^{n+e_t-e_l}/3 .
+\]
+Sum these contributions. The information of the block in the product law is
+\[
+ \loss_I=n\bigl(d+\KL_2(p\Vert\sigma)\bigr)
+       -p\,g_I\log\frac{\sigma}{1-\sigma}.
+\]
+Since $d>0.94995552$ and $p\log(\sigma/(1-\sigma))<0.51$, the claimed bounds follow. At minimum weight the last cut has height $x<\alpha$. \hfill$\square$
+
+The choice of $I$ uses the original hit. All the other words supplied by (\ref{degree}) for this $I$ have the same $r_I$ and the same $\loss_I$. They need not have chosen this interval themselves. The upper bound on $|X'-X|$ fits the respective $K$ of Theorem 1 in both cases.
+
+\newpage
+\section{Counting destinations at the same outside bits}
+\topic{Lemma 4 \quad Few replacements reach the same bin}
+For a class obtained in Lemma 3, the number of its block choices reaching any one bin is $O(m)$ for all sufficiently large $m$.
+
+\textbf{Proof.} Put $u=W(t)$, $P_0=3^u$. For two choices $X_1,X_2$ landing in the same bin let $l=X_1-X_2$. Their residues differ by less than $G$, and by (\ref{change}) that difference is divisible by $D/P_0$. Write it as $(D/P_0)v$. Then
+\begin{equation}
+ 2^{m+h-i}v\equiv l\pmod {P_0},\qquad |v|<P_0/R .
+ \label{spacing}
+\end{equation}
+Since $s<0.933509J$, we have $\log K<0.531m$ eventually, whereas $h>0.945m-O(1)$.
+
+Suppose $v\ne0$. Write $U=2^{m+h-i}v$ and $V'=U-l$. Then $P_0\mid V'$, $V'\ne0$ and $V'/U\to1$. Also $l\ne0$ since $P_0$ cannot divide such a $v$. Use the $p$-adic subspace theorem [5] with $U,U-V'$ at infinity and the coordinates at 2 and 3. The product is at most
+\[
+ |v||l|/P_0 < K/R ,
+\]
+exponentially small at heights $2^{O(m)}$. Along any sequence of such exceptions a subsequence would have a fixed rational ratio $V'/U$, necessarily one. This is impossible. Thus $v=0$ eventually.
+
+All the links at this destination now agree modulo $P_0$. Since
+\[
+ n+r_I=\alpha W(t)-i-\min_{i\le l\le t}e_l\le\log P_0 ,
+\]
+the actual range in (\ref{range}) permits only $O(m)$ such integers. The weight is fixed and the link modulo $2^n$ determines the word. Indeed the low bit gives the first parity, after which one subtracts its contribution and divides by two. \hfill$\square$
+
+When $D/P_0\ge G$, the size condition in (\ref{spacing}) gives $v=0$ immediately. The extra argument allows the block to reach the very end of the word.
+
+\newpage
+\section{The pair estimate}
+\topic{Proof of Theorem 1}
+Use $(L_*,W_*)=(8.475,9.145)$ in the general case and $(8.5495,9)$ at minimum weight. Thus $\loss_I\ge L_*s-o(m)$ and $\log K=W_*s+o(m)$. Each retained hit in Lemma 2 has at least
+\begin{equation}
+ D_* = 2^{(1+L_*)s-b-o(m)}
+ \label{destinations}
+\end{equation}
+distinct destinations by Lemmas 3 and 4, including possibly the original bin. Each destination belongs to $\E$. There are at least $|\E|/2$ occupied bins because we started with just $2^s$ hits per bin.
+
+Take one retained hit per occupied bin and use its direction. Among the polynomially many directions, some one direction accounts for at least $2^{-o(m)}|\E|$ distinct starting bins. The same holds with the prescribed single direction at minimum weight. Counting ordered pairs gives
+\begin{equation}
+ 2^{(1+L_*)s-b-o(m)}
+ \le 1+ 2^{o(m)}\,\Gamma(\E)\,(1+2^{W_*s-b+o(m)}).
+ \label{master}
+\end{equation}
+Suppose $\Gamma(\E)\le2^{\theta s+o(m)}$ with $\theta=0.32$ or $0.54$ respectively. Taking logarithms yields
+\[
+ (1+L_*)s-b\le\theta s+\max(0,W_*s-b)+o(m).
+\]
+If $b\le W_*s$, this contradicts $1+L_*-W_*>\theta$ since $s$ is at least a fixed positive fraction of $m$. Otherwise $b\ge (1+L_*-\theta)s-o(m)$, which proves both assertions. \hfill$\square$
+
+\topic{A stronger necessary condition}
+If $b\le9s$, the conclusion about $D_*$ applies at \emph{every} occupied bin of the retained collection and is exponential. For each of its hits and for every other interval satisfying the range bounds of Lemma 3, the same argument works at that interval. A single large pair count is only the easiest consequence to test.
+
+\newpage
+\section{What happens to the scattered comparison}
+\topic{Corollary 5 \quad Random sparse tables}
+Keep each of the $R$ bins independently with probability $\rho$, with $\rho R$ exponentially large. With probability tending to one the set $\E$ satisfies $\Gamma(\E)\le 2^{o(m)}$ at every level in Theorem 1, including the minimum-weight version where applicable.
+
+\textbf{Proof.} For any fixed starting bin and any prescribed set (\ref{neighbors}), the number of destinations kept is binomial with mean at most $(4K+2)\rho$. In particular for $Z$ this count,
+\[
+ \Pp\{Z>m^2(1+K\rho)\}
+ \le \exp\big((\exp(1)-1)(4K+2)\rho-m^2(1+K\rho)\big)
+\]
+by the exponential moment at one. There are only $2^{O(m)}$ choices of starting bin, direction and level. Also $|\E|\ge R\rho/2$ with probability tending to one. These assertions prove the claim by a union bound. \hfill$\square$
+
+In [1, Proposition 16], take $s=\floor{0.0002m}$, $\rho=2^{-s}/m^2$ and give each retained bin $2^s$ hits. With probability tending to one this produces $b=s+o(m)$ and a ninth moment per bin of $2^{0.0016m+o(m)}$. These same realizations pass the aggregate tests in that proposition. Theorem 1 rules out their realization by genuine words, even if one merely requires at least those hits at the prescribed bins and allows additional hits elsewhere.
+
+\topic{Why a global sumset is a different test}
+For this random set, in fact $\E+\E$ is the whole group with high probability. Each candidate sum has $(R-1)/2$ disjoint unordered pairs of distinct summands. The probability all fail is at most $\exp(-\rho^2(R-1)/2)$, small enough for a union bound. Thus the earlier tests requiring a small sumset would miss these bins.
+
+\callout{The new restriction measures the actual differences available from replacing a common piece of a Collatz word. It can detect a failure of compatibility even when the unrestricted pair sums and the tested digit projections are widely spread.}
+
+\newpage
+\section{Moving the same nine hits together}
+Keep $\core$ and a starting bin $z'$ occupied by it. Choose the interval of Lemma 3 for each of its retained hits. Keep a largest group with the same $i,u$ in (\ref{neighbors}). Its size is $H_0\ge2^{s-o(m)}$ by Lemma 2. Replacements must stay in the respective interval classes in $\core$.
+
+For a nonzero local link change $l$ and a different destination $z''\in\E$, let $a(l,z'')$ count these $H_0$ sources that admit this change and reach $z''$. A specified $l$ leaves at most one replacement per word by link uniqueness. Write $U$ for the number of nonempty keys $(l,z'')$. Let $(a)_9$ denote the number of ordered selections of nine distinct objects from $a$.
+
+\topic{Theorem 6 \quad Simultaneous changes}
+Assume $b\le9s$ and use $D_*$ from (\ref{destinations}), decreasing it by a constant factor to exclude the starting bin. Then
+\begin{equation}
+ \frac{\sum_{l,z''}(a(l,z''))_9}{H_0^9}
+ \ \ge\ \frac{(D_*-8U/H_0)_+^9}{U^8},
+ \qquad D_*\le U\le 4K+2 .
+ \label{common}
+\end{equation}
+The left side is the mean number of successful common keys of nine independent uniform draws, scoring zero on repetitions. For $b\le1.30s$ it is at least $2^{0.415s-o(m)}$. At minimum weight and $b\le1.50s$ it is at least $2^{0.4455s-o(m)}$.
+
+In particular, on a violation of (\ref{goal}) the first numerical conclusion applies through $s=0.0001298m$, and the second through $s=0.0001333m$ at minimum weight. Both intervals start just above the total-mass cutoff $0.000125m$.
+
+\topic{The quantities that agree}
+A common key moves all nine residues by the same amount modulo $D$ by (\ref{change}). Their final bin is the same. Each pair's difference of low labels is preserved as an integer because the two differences agree modulo $D$ and have magnitude less than $G<D/2$. The nine outside strings may all be different. None may change during this move.
+
+\newpage
+\section{A count in the other direction}
+\topic{Proof of Theorem 6}
+Each source supplies at least $D_*$ distinct keys. Each $l$ admits at most two bins by the carry rule, proving the bound on $U$. Since $(a)_9\ge(a-8)_+^9$, convexity gives
+\[
+ \sum_{l,z''}(a(l,z''))_9
+ \ \ge\ U\left(\frac{H_0D_*}{U}-8\right)_+^9 .
+\]
+This proves (\ref{common}). When $b\le1.30s$, the exponent of $H_0D_*/U$ is at least $(2+8.475-1.30-9.145)s-o(m)$, positive by a linear margin. The lower exponent in (\ref{common}) is at least
+\[
+ \left(9(1+8.475-1.30)-8(9.145)\right)s-o(m)=0.415s-o(m).
+\]
+For the single final interval at minimum weight use $8.5495,1.50,9$ in the same two calculations. Finally a violation requires $b<9s-0.001m$ along a subsequence, which gives the stated ranges. \hfill$\square$
+
+\topic{An alternative throughout the entire open interval}
+Even for $b$ as large as $9s$, either
+\[
+ U>D_*2^{0.05s}\qquad\text{or}\qquad
+ \frac{\sum(a(l,z''))_9}{H_0^9}\ge 2^{0.075s-o(m)} .
+\]
+In the second case apply (\ref{common}) and $D_*\ge2^{0.475s-o(m)}$. In the first case at least $2^{-o(m)}U$ different bins are reached. Indeed for this group $i,u$ are fixed. At position $t$ the local link of any allowed block is at most $m3^u$ by (\ref{range}) and $n+r_I\le\alpha u$. For two changes producing the same displacement, the remainders in (\ref{neighbors}) differ by at most $2G$ on the circle. The proof of Lemma 4 with $2G$ in place of $G$ gives agreement of the changes modulo $3^u$. Thus at most $O(m)$ keys lead to one destination.
+
+These are lower bounds forced by large incidence. To finish the proof by this route one needs upper bounds on the same incidences across bins.
+
+\newpage
+\section{An exact prefix change with twelve tails}
+Take $(m,k,h)=(22,14,10)$, deliberately lowering the depth from 20 to make collisions visible. Here $J=12$, $j=8$, $r=2$, $G=6561$ and $R=729$. At this small length we use $f=\max(0,a-2J)$. In the group $a=5$, $W(f)=0$, there are three legal prefixes. The first bit is written on the left below. Each row gives one prefix and the bin its combination with \emph{each of the same twelve tails} reaches.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Prefix & $P$ & $c$ & $z$ & $z'=c+9z$\\ \midrule
+$11011$&85&5&51&464\\
+$11101$&73&5&21&194\\
+$11110$&65&5&1&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $P$ changes by $-12$ on the first move, so $z$ changes by $-30$ modulo $81$ in (\ref{fixed}). One tail has its first bit in the units position of the integer 30421. Its low label is 2663 in all three bins.
+\begin{center}
+\includegraphics[width=.99\linewidth]{build/scatter-plot.pdf}
+\end{center}
+{\small\color{slate}The 27 columns are ordered by the actual labels $\nu$. Each bin contains seventeen hits. The twelve common labels in green correspond to exactly the same twelve binary tails, as checked before plotting. The remaining five hits in each row use other labels.}
+
+\newpage
+\section{Checking the incidence counts}
+\texttt{scattered\_bins.csv} contains nine examples, with two choices of block for each. The first choice replaces the entire prefix of length $a$. The second replaces the final seven bits. In each case keep the class of Lemma 2 for that interval, count all hits in bins of size at least the indicated threshold within their $(a,W(f))$ group, and require that the new bin also meets the threshold in that group. Exclude changes within the same bin. The small tests use the full surviving incidence graph above threshold, before any iterative deletion.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$&$k$&$h$& Threshold&Heavy bins&Prefix peak&Tail peak\\\midrule
+12&8&8&2&8&2&2\\
+19&12&18&2&0&0&0\\
+19&12&10&4&80&3&4\\
+19&12&8&9&66&0&8\\
+19&12&6&16&81&0&15\\
+22&14&20&2&6&2&0\\
+22&14&12&4&1892&6&6\\
+22&14&10&9&1103&12&8\\
+22&14&8&32&243&0&26\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns give the maximum number of sources with one common change at a fixed starting and ending bin. A zero can occur even with many heavy bins. At $m=22$, $h=10$ the prefix calculation has 12,676 changes over 2,938 keys including the starting bin and group. The sum of the ordered distinct ninth counts is 489,888,000. For the last seven bits there are 118,780 changes, yet the ordered distinct ninth count is zero.
+
+The checker also compares the histogram from direct division in (\ref{bin}) with the Cartesian convolution (\ref{fixed}). For the smaller cases it counts eligible replacements again by comparing ordered word pairs. The rows with $h=18$ at length 19 and $h=20$ at length 22 use the actual entropy depths. The other rows lower $h$ for tests of the identities. The finite examples give no asymptotic threshold.
+
+\newpage
+\section{Following the same pair through a longer middle}
+The next result addresses a different way that the bin set could be concentrated. For a middle block of length $n$ with $v$ ones let $P=3^v$ and $X$ be its local link. The height at the left end is $e_{\rm in}\ge0$, and at local position $s$ put
+\[
+ E_s=e_{\rm in}+\alpha W_{\rm loc}(s)-s .
+\]
+Assume $E_s\ge0$, $e_{\rm in},E_n=o(m)$ and $n\le9J+o(m)$. Choose a uniform word from any family $\mathcal B$ of $2^{dn+o(m)}$ such middles. Let $L_0$ be a power of three, $\mu_0$ a power of two, with
+\[
+ 1\le L_0\le 2^{4J/3+o(m)},\qquad 2^h\le\mu_0\le2^{O(m)} .
+\]
+Let $\K$ denote the list $k_l=[\floor{\mu_0 l/L_0}]_P$, $0\le l<G$. Put $S(X)=[2^{-n}X]_P$ and let $U$ be an independent uniform entry of the list.
+
+\topic{Theorem 7 \quad A second moment through nine blocks}
+Cut at $0=s_0<s_1<\cdots<s_b=n$, $b\le9$, with $B_i=s_{i+1}-s_i\le J+o(m)$. For a restriction $\mathcal B_0\subseteq\mathcal B$ with $\sum_{i<b}E_{s_i}\le H_*$ set
+\[
+ Q(z)=\Pp\{X\text{ comes from }\mathcal B_0,\ S(X)+U=z\}.
+\]
+This is a subprobability, with the original denominator $|\mathcal B|$. Then
+\begin{align}
+ P\sum_{z\bmod P}Q(z)^2
+ &\le 2^{\gam n+H_*/9+o(m)},\label{smooth}\\
+ \gam&=2\KL_2(p\Vert0.6315)+0.00172186/9
+ <0.00019334 .\nonumber
+\end{align}
+In particular, for any set $Z\subseteq\Z/P\Z$,
+\begin{equation}
+ \Pp\{\mathcal B_0,\ S(X)\in Z\}\le
+ 2^{(\gam n+H_*/9)/2+o(m)}\sqrt{|Z+\K|/P}.
+ \label{mass}
+\end{equation}
+The last statement follows by Cauchy--Schwarz and allows any independent translate of $S(X)$, by conditioning on that translate.
+
+\newpage
+\section{The quotient of a colliding pair}
+\topic{Proof of Theorem 7}
+We adapt the block argument of [4, Lemma 6] to a pair of smoothed middle links. Separate the polynomially many lists of cut weights by the triangle inequality in the second norm. Inside one list take two middle words with links $X,Y$ and two independent indices $l,l'$. A collision in (\ref{smooth}) is equivalent to the integrality of
+\[
+ b_0=\frac{X-Y+2^n(\floor{\mu_0 l/L_0}-\floor{\mu_0 l'/L_0})}{P}.
+\]
+Write $D_0=l-l'$ and $x_1,x_2$ for the initial shortcut input residues modulo $2^n$ of the two words. Since $x_1=[-P^{-1}X]_{2^n}$ and likewise for $Y$, we have
+\begin{equation}
+ x_2-x_1\equiv b_0\bmod 2^n,\qquad
+ b_0=\frac{2^n\mu_0D_0}{P L_0}+O(2^{o(m)}) .
+ \label{quotient}
+\end{equation}
+Indeed $X/P,Y/P\le n2^{e_{\rm in}}/3$ by the link sum and $2^n/P=2^{o(m)}$. There are only $2^{o(m)}$ possible integers $b_0$ per pair of indices.
+
+Fix such an integer and put $x_2=[x_1+b_0]_{2^n}$. At a cut $s=s_i$ with common local cumulative weight $w$, let $X_s,Y_s$ be the links through that cut. The difference of shortcut states, modulo $2^{n-s}$, is
+\[
+ \frac{3^w b_0+Y_s-X_s}{2^s} .
+\]
+The numerator is divisible by $2^s$. Both prefix links divided by $3^w$ are bounded by $n2^{e_{\rm in}}/3$. Hence, modulo $2^{B_i}$, the difference belongs to the list
+\begin{equation}
+ \floor{\frac{2^{n-s}\mu_0D_0}{3^{v-w}L_0}}+j_0,\qquad
+ |j_0|\le 2^{E_s+o(m)} .
+ \label{list}
+\end{equation}
+The exact quotient in the first display enforces the collision. For an upper bound we take all possible $b_0$ in (\ref{quotient}) and the indicated errors. We keep the same $D_0$ in every block.
+
+\newpage
+\section{How many labels give a specified difference?}
+\topic{A spacing bound for (\ref{list})}
+For any fixed residue $z$ modulo $2^{B_i}$ the fraction of ordered pairs $(l,l')$ for which the list contains $z$ is at most
+\begin{equation}
+ 2^{-B_i+E_s+o(m)} .
+ \label{spacing2}
+\end{equation}
+To prove this, fix $l'$ and compare two admissible $l$'s. Write $a$ for their nonzero difference, $B'=B_i$,
+\[
+ M'=3^{v-w}L_0,\qquad U'=2^{n-s-B'}\mu_0 a .
+\]
+For some integer $z_0$,
+\[
+ |U'-M'z_0|\le M'2^{-B'+E_s+o(m)} .
+\]
+It suffices to treat $B'-E_s$ bounded below by a fixed positive multiple of $m$, working along subsequences. Here $\log M'\le(9+4/3)J+o(m)<0.65m$ eventually and $\log\mu_0\ge h$. Thus $z_0\ne0$ and $M'z_0/U'\to1$. If equality holds, $M'\mid a$ and
+\[
+ \log M'=n-s+E_n-E_s+\log L_0\ge B'-E_s.
+\]
+Otherwise, at infinity use $U',U'-M'z_0$ and at 2 and 3 the coordinates on $(U',M'z_0)$. The product is at most
+\[
+ |a|\,|U'-M'z_0|/M'\le |a|2^{-B'+E_s+o(m)} .
+\]
+An exponentially small value would force a fixed rational ratio by [5], which cannot tend to one without equality. Consequently $|a|\ge2^{B'-E_s-o(m)}$ in both cases. Counting such spaced integers in an interval of length $G$ proves (\ref{spacing2}), since $B'\le J+o(m)$.
+
+The exact equality case is relevant for $L_0=1$. In particular no lower bound on $L_0$ comparable to $G$ was required.
+
+\newpage
+\section{The common difference in the moment bound}
+For $t=0.6315$ let $f_B(x)=(2t)^w(2-2t)^{B-w}$ where $w$ counts the first $B$ odd steps from $x$. Define the autocorrelation on $\Z/2^B\Z$ by
+\[
+ c_B(z)=2^{-B}\sum_x f_B(x)f_B(x+z).
+\]
+We use the order-nine certificate in [3, pp.~27--29, equations (45) and (47)], in the form
+\begin{equation}
+ 2^{-B}\sum_z c_B(z)^9\ll 2^{0.00172186 B}.
+ \label{kernel}
+\end{equation}
+The checker replays the rational recurrence through depth 87. This is the ninth moment of a two-input correlation.
+
+\topic{Testing two trajectories in each block}
+Let $C_i(D_0)$ be the maximum of $c_{B_i}$ on (\ref{list}). For uniform $x_1$ and fixed $b_0$ the probability of both prescribed weight profiles is at most
+\[
+ 2^{-2n(1-d-\KL_2(p\Vert t))+o(m)}
+ \prod_{i<b} C_i(D_0).
+\]
+Indeed condition on the first $s_i$ input bits. At a successful history the difference at the cut is fixed modulo $2^{B_i}$ by the two prefixes and $b_0$. The next $B_i$ fresh bits give a uniform first state modulo $2^{B_i}$, since their multiplier $3^w$ is odd. On the required local weights both densities have fixed values. Divide their product mean by those values to bound the success probability. Over the blocks the weights add to $v=pn+o(m)$, giving the displayed cost. The conditional bound is uniform, so it multiplies by successive conditioning.
+
+Multiply by $2^n$ for the first input, $2^{o(m)}$ for the integer choices in (\ref{quotient}) and $P/|\mathcal B|^2$ for normalization. Since $\log P=n+o(m)$, the result is
+\[
+ P\sum_z Q(z)^2\le
+ 2^{2n\KL_2(p\Vert t)+o(m)}\av_{l,l'}\prod_{i<b}C_i(l-l')
+\]
+for the profile under consideration.
+
+\newpage
+\section{What the pair estimate controls}
+Bound the ninth power of each maximum by the sum over the attainable residues. By (\ref{spacing2}) and (\ref{kernel}),
+\[
+ \av_{l,l'} C_i(l-l')^9
+ \le 2^{-B_i+E_{s_i}+o(m)}\sum_z c_{B_i}(z)^9
+ \le 2^{0.00172186 B_i+E_{s_i}+o(m)} .
+\]
+Use H\"older with exponent nine for each of the at most nine factors and pad with ones. Sum the contributions of the profiles in the second norm to obtain (\ref{smooth}). This completes the proof of Theorem 7. \hfill$\square$
+
+\topic{Corollary 8 \quad Eight consecutive groups of high trits}
+At minimum weight let $0\le q\le8j$. Observe the consecutive trits of $y$ at positions $[j,j+q)$, numbering from zero. Cut at the start $f_0$ of the shortest suffix with $j+q$ ones. Keep words with height at most $m^{2/3}$ there and at the starts of the nine nearly equal blocks of that suffix. If $N_c$ counts the retained words of observed value $c$, then
+\begin{equation}
+ \frac1{3^q}\sum_c\left(\frac{3^q N_c}{R}\right)^2
+ \le 2^{0.000088m+o(m)} .
+ \label{consecutive}
+\end{equation}
+For this family the earlier second-moment test [1, Theorem 13] allowed a single run starting at $j$ of length at most $j$.
+
+\textbf{Proof.} Fix $f_0$. The suffix has length $n=\alpha(j+q)+o(m)\le9J+o(m)$, and $P=3^{j+q}$. Earlier bits contribute zero to $y$ modulo $P$, leaving $2^{-h}S(X)$. Use Theorem 7 with $L_0=1$, $\mu_0=2^h$. One may take all legal suffixes of this weight for $\mathcal B$ and impose the leading one and the cut tests in $\mathcal B_0$. The denominator has log size $dn+o(m)$. The upper bound is binomial. For a lower bound take the rotations lying above the chord joining the endpoints, obtained by starting at a minimum of the centered walk. This retains at least a $1/n$ fraction.
+
+\newpage
+\section{From smoothing to the original bins}
+After multiplication by $2^{-h}$, smoothing in Corollary 8 adds a uniform integer in $[0,G)$. Let $p_c$ be the unsmoothed subprobability of the interval $[Gc,G(c+1))$. Its contribution after smoothing occupies at most $2G$ residues, so its squared norm is at least $p_c^2/(2G)$. Contributions from different intervals are nonnegative. Thus
+\[
+ 3^q\sum_c p_c^2\le 2P\sum_z Q(z)^2.
+\]
+There are at most $2^{df_0+o(m)}$ earlier words. Multiplying back by both counts costs $2^{dm+o(m)}=R2^{o(m)}$. Sum the polynomially many choices of $f_0$ in the second norm. Since $H_*=o(m)$ and $9(1-d)\gam<0.000088$, this proves (\ref{consecutive}). \hfill$\square$
+
+\topic{An application with the original tails still present}
+For (\ref{fixed}) one may take any earlier cut $f_0\le a$ with its weight specified. Let $n=a-f_0$, $v=W(a)-W(f_0)$ and $P=3^v$. If $X$ is the middle link on $[f_0,a)$ then, exactly,
+\begin{equation}
+ [\mu z]_P=
+ \left[2^{-n}X+\frac{T-\mu[Y_T]_L}{L}\right]_P .
+ \label{project}
+\end{equation}
+Indeed in $\mu A^{-1}P_{\rm prefix}$ the initial piece contributes a multiple of $P$. For the tail use $\mu Y_T\equiv T\bmod D$ before dividing by $L$. This holds also for $r=0$ when $B$ is redefined accordingly.
+
+Suppose the endpoints of the middle have heights $o(m)$ and $n\le9J+o(m)$. Take $\mathcal B$ to be the full legal middle product and restrict its specified heights in $\mathcal B_0$. With the other pieces independently uniform in the group, the fraction of all hits in this restriction and with $z$ in a prescribed set $\mathcal Z$ is at most
+\[
+ 2^{(\gam n+H_*/9)/2+o(m)}
+ \left(\frac{|[\mu\mathcal Z]_P+\K|}{P}\right)^{1/2}.
+\]
+Use (\ref{mass}) at $L_0=L$ and $\mu_0=\mu$. This extends the test of [1, p.~13] to longer middles at the displayed height cost.
+
+\newpage
+\section{The comparison starting at \texorpdfstring{$0.790m$}{0.790m}}
+\topic{Theorem 9 \quad Escape from the longer packing}
+Use the minimum-weight parameters in [2, pp.~15--21] with $r=0$,
+\[
+ a=\floor{\log R},\quad B=m-a,\quad
+ f_0=\floor{0.790m},\quad g=\floor{0.947m},\quad c_0=a-g .
+\]
+Take $W(f_0)=\ceil{pf_0}$, $W(a)=k-j$, $n=a-f_0$ and $P=3^{W(a)-W(f_0)}$. Write
+\begin{align*}
+ U_*&=\ceil{kD/(3\cdot2^a)},\qquad
+ \chi(S)=[(S-\mu[\mu^{-1}S]_G)/G]_P,\\
+ H&=\{\chi(S):0\le S\le U_*,\ S\text{ integral}\}.
+\end{align*}
+Let $\mathcal A$ be any union of at most $T_0$ translates of $H$, with
+\begin{equation}
+ \log T_0\le\log P-J-(1-d)c_0+o(m).
+ \label{centers}
+\end{equation}
+In any family of $2^{dn+o(m)}$ legal middle words with these endpoints, the fraction whose true $S(X)$ lies in $\mathcal A$ is less than
+\begin{equation}
+ \begin{cases}
+  2^{-0.000058m}&\text{if all heights are uniformly }o(m),\\
+  2^{-0.000003m}&\text{without that restriction}
+ \end{cases}
+ \label{escape}
+\end{equation}
+eventually. Both conclusions also hold for $[\mu z]_P$ under arbitrary independent choice of the tail. The bound is uniform in the positions of the translates.
+
+\topic{Proof}
+We have $J=(1-d)m+O(1)$ and $n=(d-0.790)m+O(1)$. In particular $3J<n<4J$ eventually. Both endpoint heights are bounded. Use four nearly equal blocks, $L_0=G$ and $\mu_0=\mu$. This case is outside the earlier two-block range. The set $H$ can be large, but its sum with the auxiliary list is small.
+
+\newpage
+\section{Paying for the internal heights}
+For $v=[\mu^{-1}S]_G$,
+\[
+ \chi(S)=[\floor{S/G}-\floor{\mu v/G}]_P,\qquad
+ U_*/G=O(m).
+\]
+The difference of two floors in $\K$ takes at most two values per index difference. Consequently $|H+\K|=O(mG)$ and by (\ref{centers})
+\[
+ |\mathcal A+\K|/P\le 2^{-(1-d)c_0+o(m)} .
+\]
+The available rate after the four-block estimate is
+\begin{equation}
+ \Delta=(1-d)(d-0.947)-\gam(d-0.790)>0.000116 .
+ \label{gap}
+\end{equation}
+Under the sublinear height hypothesis use (\ref{mass}) to get $2^{-\Delta m/2+o(m)}$. This proves the first case.
+
+\topic{Removing the interior restriction}
+Put $\delta=0.000325$. For heights at all three internal cuts at most $\delta m$, the rate saved is at least $(\Delta-3\delta/9)/2>0.000004$. Here the numerical comparison uses $\Delta>0.00011698$ before rounding. At an internal cut $s$ above this limit the first $s$ bits have at least $ps+p\delta m-O(1)$ ones, and the last $n-s$ have the complementary deficit. For a given cut weight the product of the two binomial coefficients has log at most
+\[
+ dn-\frac{2p^2\delta^2 m^2}{\ln 2}
+             \left(\frac1s+\frac1{n-s}\right)+o(m).
+\]
+This follows by the entropy tangent at $p$ and $H_2''(u)\le-4/\ln 2$. The linear terms total $O(1)$ by the endpoint weights. Sum over the possible cut weights and the three positions. The exceptional fraction has negative log rate at least $8p^2\delta^2/((d-0.790)\ln 2)>0.000003$. This proves (\ref{escape}). The translate from the actual tail is independent by (\ref{project}) and merely shifts the test set. \hfill$\square$
+
+\newpage
+\section{How many local identities must break?}
+\topic{Corollary 10 \quad The cost of the modified rule in [2]}
+Consider the version of [2, pp.~20--21] starting at $f_0=\floor{0.790m}$. On $[g,a)$ it assigns the $B_*=2^{dc_0+o(m)}$ permitted short words distinct integers in $[0,2^{c_0})$ depending on the piece on $[f_0,g)$. At least half of the permitted first pieces retain all their short words. Every modified middle link $\widetilde X$ then has $S(\widetilde X)\in\mathcal A$ for one set of translates with
+\[
+ T_0=\ceil{\frac{8 B_* P}{2^{c_0}(U_*+1)}} .
+\]
+As $\log(U_*+1)=J+O(\log m)$, this satisfies (\ref{centers}). The retained family has size $2^{dn+o(m)}$ with uniformly sublinear heights.
+
+Let $\mathcal D_0$ be the set of offsets $[2^{-n}(\widetilde X-X)]_P$ on these retained words. Then
+\begin{equation}
+ \log|\mathcal D_0|\ge\Delta m-o(m)>0.000116m
+ \label{offset}
+\end{equation}
+eventually. Indeed the original $S(X)$ all lie in $\mathcal A-\mathcal D_0$. Apply (\ref{mass}) to this enlarged set. Its sum with $\K$ has size at most $|\mathcal D_0|\,|\mathcal A+\K|$. Thus $1\le 2^{-\Delta m/2+o(m)}|\mathcal D_0|^{1/2}$.
+
+\topic{A consequence for adjacent exchanges}
+Extend the rule in any way to all surviving middles with the prescribed weights at $f_0,g,a$. The true change for a local exchange $10\to01$ at position $i$ is $2^i3^u$, with $i$ relative to $f_0$ and $u$ the ones to the right of the pair. At more than $0.000008m$ positions some legal exchange must violate this law modulo $P$ for the modified link.
+
+Indeed split at each failing position between the two bits, and also at $g$. If there are $b$ failing positions, fixing the weights of the at most $b+2$ pieces fixes the offset. Sorting ones to the left within each piece preserves survival and reaches the same word by good exchanges. By the arithmetic--geometric mean inequality this permits at most $(1+n/(b+2))^{b+2}$ offsets. Its log is below $0.000115m$ eventually for $b\le0.000008m$, contradicting (\ref{offset}).
+
+\newpage
+\section{A separate test keeping the whole tail fixed}
+Suppose $0.001m/8<s\le0.00025m$. In this range the same hits must also support many changes \emph{before} the cut $a$. Put $n_p=5s$, $K_p=\ceil{m2^{5.100s}}$. Use only $i+n_p\le a$ and $u\le k-j-r$. Set
+\[
+ \D^p_{i,u}=\left\{[A^{-1}2^i3^{k-u-j}l]_R:
+   |l|\le K_p,\ l\in\Z\right\}\setminus\{0\}.
+\]
+These differences are multiples of $3^r$. Use $\Gamma_p$ as in (\ref{score}) with these directions and $K_p$. Every move keeps both $c$ and $\nu$ fixed.
+
+\topic{Theorem 11 \quad A test within low classes}
+The bound (\ref{goal}) holds if $\Gamma_p(\E)\le2^{0.59s+o(m)}$. More precisely, if $b\le9s-0.001m$, every occupied bin of the same $\core$ as in Lemma 2 has at least
+\begin{equation}
+ 2^{5.695s-b-o(m)}
+ \label{prefixforce}
+\end{equation}
+distinct neighbors in one such direction. For each retained hit this many destinations can be reached while keeping its actual binary tail.
+
+\textbf{Proof.} Assume $b\le9s-0.001m\le5s$. The product probability at $\sigma$ of the chosen $M$ words is $2^{s-b+O(1)}\ge2^{-0.001m-O(1)}$. If $e_a\ge0.039m$ then
+\[
+ W(a)-\sigma a=p(e_a-ax/m)>0.03pm .
+\]
+By Hoeffding's inequality the probability is at most $\exp(-2(0.03pm)^2/a)<2^{-(0.001+\epsilon)m}$ for an absolute $\epsilon>0$. This is impossible. Hence
+\[
+ a=\log R-\alpha r-e_a>0.885m .
+\]
+Here $h>0.945m-O(1)$ and $\alpha r\le J/3+O(1)$. Now $aB<0.102m^2$. If $e_a\ge0.018m$, the two pieces have opposite deviations of size at least $0.0099pm$ from their respective means. By independence the probability is at most
+\[
+ \exp\big(-2(0.0099pm)^2(1/a+1/B)\big)<2^{-(0.001+\epsilon')m}
+\]
+for some $\epsilon'>0$. Thus $e_a<0.018m$, $a>0.906m$ and $e_a<0.020(a-n_p)$.
+
+\newpage
+\section{Two conditions on the same hits}
+Take $t$ minimizing $e_l-0.020 l$ over $n_p\le l\le a$. For $l\in[t-n_p,t]$ with $l\ge n_p$ we have $e_t-e_l\le0.020 n_p$. If $l<n_p$, then $t<2n_p$ and comparison with $a$ gives $e_t\le0.020(t-n_p)$. Thus $r_I\le0.020n_p$ in Lemma 3 for $I=[t-n_p,t)$. In particular
+\[
+ |X'-X|\le K_p,\qquad
+ \loss_I\ge 5s(d-0.51\cdot0.020)>4.695s .
+\]
+Now apply (\ref{degree}). The case $D/P_0\ge G$ in Lemma 4 applies here, with no subspace theorem needed. The bin cannot change low class, and the whole tail stays fixed. This proves (\ref{prefixforce}), since $5.695s-b\ge0.695s$.
+
+As in (\ref{master}), some direction accounts for at least $2^{-o(m)}|\E|$ starting bins. Here $b\le5s$ gives
+\begin{equation}
+ \Gamma_p(\E)\ge 2^{(5.695-5.100)s-o(m)}=2^{0.595s-o(m)} .
+ \label{prefixscore}
+\end{equation}
+This contradicts the stated hypothesis and proves Theorem 11. \hfill$\square$
+
+\topic{Using the two tests together}
+At minimum weight the final $9s$ bits lie inside the tail in this range since $B\ge j+r>9s$. A retained hit must then have many choices in each of two disjoint intervals. For the earlier move it keeps the tail and for the later move it keeps the prefix. Both lists must land among the retained hits.
+
+The two moves commute on the product, but the collection need not be closed under their combination. Performing both gives a legal word whose bin need not be heavy. Counting it as another heavy bin would assume exactly the extra incidence one wants to prove. The next example separates the two tests even on sets that pass the aggregate bounds of [1].
+
+\newpage
+\section{A set clustered in the final direction}
+\topic{Proposition 12 \quad A comparison with many neighbors}
+At minimum weight put $s=\floor{0.00013m}$. There are sets $\mathcal U$ such that $F_*=2^s\one_{\mathcal U}$ passes the aggregate bounds of [1, Proposition 16] and
+\[
+ R^{-1}\sum F_*^9=2^{0.00104m+o(m)},\qquad
+ \Gamma(\mathcal U)\ge2^{s-o(m)}
+\]
+for the final direction of Theorem 1. Nevertheless every subset $\E\subseteq\mathcal U$ consisting of genuine bins of height at least $2^s$ in any one profile satisfies (\ref{goal}).
+
+\topic{Construction}
+Write $n=9s$, $N=2^n$ and $\lambda=[2^{-(h+n)}]_D$. Let
+\[
+ S=\{\floor{[\lambda l]_D/G}:0\le l<N,\ l\in\Z\}.
+\]
+Its $N$ entries are distinct even modulo $3^r$. Indeed two equal low classes give
+\[
+ 2^{h+n}v\equiv l-l'\pmod {G3^r},\qquad |v|<G .
+\]
+For $v\ne0$ the proof of Lemma 4 applies with $G3^r$ as modulus. The product of the forms is at most $N/3^r$, exponentially small since $9s<\alpha r-\epsilon m$ for some $\epsilon>0$. For $v=0$ equality forces $l=l'$ by size. Also $S-S\subseteq\D_{m-n,k}\cup\{0\}$ by the single carry in (\ref{neighbors}).
+
+Choose centers $\mathcal V$ independently in $\Z/R\Z$ with probability $\theta=2^{-s}/(m^2N)$ and set $\mathcal U=\mathcal V+S$. A point is covered with probability $\rho=1-(1-\theta)^N\sim2^{-s}/m^2$. We show below that $|\mathcal U|\sim R\rho$ with high probability. Each covered point has at least $N-1$ other points in its own translate. As $K=3mN$ this proves the assertion about $\Gamma$. It also gives the displayed moment.
+
+\newpage
+\section{Why the earlier movements exclude these sets}
+For any starting bin $z'$ all points of $z'+\D^p_{i,u}$ have the same low class. Each center covers at most one of these points by the distinctness modulo $3^r$. At most $(2K_p+1)N$ centers can meet this list. Thus the number of covered points is bounded by a binomial variable of mean at most $(2K_p+1)N\theta$. As in Corollary 5, with probability tending to one \emph{all} the prefix lists, at every starting bin, contain at most
+\[
+ 2^{4.100s+o(m)}
+\]
+covered points. If $\E\subseteq\mathcal U$ were genuine with $b\le9s-0.001m$, (\ref{prefixforce}) would require at least
+\[
+ 2^{0.001m-3.305s-o(m)}>2^{4.100s+\epsilon m}
+\]
+for some fixed $\epsilon>0$, a contradiction. This excludes every such subset at once, without assuming that its relative pair counts are those of $\mathcal U$.
+
+\topic{Verification of the aggregate comparisons}
+Fix a cell $Q$ prescribing any $q\le k/2$ trits of the bin. Then $|Q|=R/3^q>2^{0.44m}$ eventually. The event that $z'$ is covered uses only the centers in $z'-S$. Join two distinct points of $Q$ if these center lists intersect. The degree is below $N^2$, so greedy coloring splits $Q$ into at most $N^2$ classes with independent events within each class. By Hoeffding, the chance that any class deviates from its mean by more than $\rho|Q|/(mN^2)$ is at most
+\[
+ 2N^2\exp\left(-2\rho^2|Q|/(m^2N^4)\right).
+\]
+This permits a union bound over all $4^k$ prescriptions, including the empty one. Thus every cell count is $(1+O(1/m))\rho |Q|$. This proves the projection comparisons of [1, Proposition 16], including those within low classes.
+
+For the additive bounds, use $\one_{\mathcal U}\le\one_{\mathcal V}*\one_S$. The disjoint pairs at each sum give $\|\one_{\mathcal V}*\one_{\mathcal V}\|_\infty\le(1+o(1))R\theta^2$ simultaneously by binomial concentration. Hence $\|F_* * F_*\|_\infty\le(1+o(1))R/m^4$. Convolving again costs at most $\sum F_*\sim R/m^2$. The peak also passes the ceiling in [1]. \hfill$\square$
+
+\newpage
+\section{Changing both pieces in the same four words}
+Here is a joint test. Use $0.001m/8<s\le0.00025m$ and a common integer block length $s\le q\le\ceil{9.1s}$. A prefix block ends by $a$, a tail block starts at or after $a$. Form two lists of nonzero differences as follows.
+\begin{itemize}
+\item Use $\D^p$ on blocks of length $q$ with $K_p=\ceil{m2^{1.020q}}$.
+\item Use (\ref{neighbors}) on tail blocks of length $q$ with $K_t=\ceil{m2^{1.126q}}$. At minimum weight use just the final block with $K_t=3m2^q$.
+\end{itemize}
+Each list uses one direction $(i,u)$. For one pair of lists let $D(\E)$ count the ordered triples $(z',d_1,d_2)$ with $d_1,d_2$ from the respective lists such that
+\[
+ z',\quad z'+d_1,\quad z'+d_2,\quad z'+d_1+d_2
+\]
+are four distinct bins in $\E$, modulo $R$. Put $(L_2,W_2)=(1.824,2.146)$ in general and $(1.888,2.020)$ at minimum weight.
+
+\topic{Theorem 13 \quad A necessary count of rectangles}
+Assume $b\le9s-0.001m$ and $b\le s+0.44q$. For some pair of directions,
+\begin{equation}
+ \frac{D(\E)}{|\E|}
+ \ge 2^{L_2q+3(s-b)-o(m)} .
+ \label{rect}
+\end{equation}
+One can count only rectangles realized by the four pairings of two genuine prefixes and two genuine tails in $\core$, with the same outside bits on both changes. At $q=\ceil{9.1s}$ the second assumption always follows from the first. The lower bound then exceeds $2^{W_2q-3b}$ by a factor of at least $2^{0.069s}$ eventually, or $2^{1.79s}$ at minimum weight. The comparison is with the scale from retaining the other three bins independently at density $2^{-b}$.
+
+\callout{Thus (\ref{goal}) holds if at this length every pair of lists gives $D(\E)/|\E|\le 2^{W_2q-3b+0.06s+o(m)}$. The test uses four exact bins and is independent of any probability model.}
+
+\newpage
+\section{Choosing two blocks of a retained word}
+\topic{Proof of Theorem 13}
+The prefix argument of Theorem 11 works with $q$ in place of $5s$, since $0.020(a-q)>0.018m$ eventually. It gives a block with $r_I\le0.020q$ and $\loss_I>0.939q$. For the tail,
+\[
+ B=m-\log R+\alpha r+e_a\ge m/15-O(1),\quad
+ x<0.126(B-q)
+\]
+by $h\le dm$ and $J>0.05m$. Minimize $e_l-0.126l$ over $a+q\le l\le m$ to select its end. Just as in Theorem 11, the tail block has $r_I\le0.126q$ and $\loss_I>0.885q$. At minimum weight choose the final block as before, with $\loss_I\ge0.949q$ eventually. These bounds give the stated widths and total information at least $L_2q$.
+
+\topic{Grouping the hits}
+Select both blocks for every word of $\core$, breaking ties by the earliest cut. Fix their positions, endpoint weights, and both minima with their weights, retaining at least $2^{-o(m)}M$ edges by pigeonholing. Let $l_1,l_2$ denote the two values of $\loss_I$. Both directions are now fixed. Partition these edges by all bits outside the two blocks. Within each part use a bipartite graph on the two binary blocks. Each edge is one retained word.
+
+The number of parts is at most $2^{mH_2(\sigma)-l_1-l_2}$ by the product law. Also the two sides of each graph have sizes at most $2^{l_1},2^{l_2}$ by their individual product probabilities. Thus parts with edge count $E$ satisfying
+\begin{equation}
+ E\ge 2^{l_1+l_2+s-b-o(m)}
+ \label{dense}
+\end{equation}
+together retain at least $2^{-o(m)}M$ edges. Indeed take the threshold to be half the total selected count divided by the upper bound on the number of parts.
+
+For these blocks Lemma 4 still bounds the number of choices at any one destination by $O(m)$ with the other bits fixed. The same proof uses $\log K_t<0.003m<h$ and $q+r_I\le \alpha W(t)$ for a block ending at $t$.
+
+\newpage
+\section{The fourth corner must also be heavy}
+In a part satisfying (\ref{dense}), first count ordered pairs of prefix choices with one common tail. Discard pairs giving $d_1=0$. By Cauchy--Schwarz in the tail vertex, at least
+\[
+ N_1\ge E^2/2^{l_2}-O(m)E\ge E^2/2^{l_2+1}
+\]
+remain, since $l_1+s-b$ is positive by a linear margin. The discarded cost uses Lemma 4. For a given prefix pair its difference $d_1$ is independent of which common tail is used. This follows from (\ref{fixed}) and is essential here.
+
+Next take two common tails of that same prefix pair. Their displacement $d_2$ is independent of which prefix is used, again by (\ref{fixed}). For each first tail omit the $O(m)$ second tails with $d_2\in\{0,d_1,-d_1\}$ by Lemma 4. All remaining rectangles have four distinct bins. A second Cauchy--Schwarz over at most $2^{2l_1}$ prefix pairs gives at least
+\[
+ \frac{N_1^2}{2^{2l_1}}-O(m)N_1
+ \gg\frac{E^4}{2^{2l_1+2l_2}}
+ \ge E\,2^{l_1+l_2+3(s-b)-o(m)}
+\]
+ordered rectangles. Indeed $\log(N_1/2^{2l_1})\ge l_2+2(s-b)-o(m)\ge0.005q-o(m)$. This is why the proof requires $b\le s+0.44q$.
+
+Sum the bound over the parts. A given initial bin has at most $2^s$ retained starting words. For one of these words and one triple $(z',d_1,d_2)$ the two replacements have $O(m)$ choices each, and together determine the fourth word. Divide the total count by $2^s O(m^2)$ to get (\ref{rect}).
+
+Finally $b\le5s$ and $0.44\cdot9.1>4$. At $q=\ceil{9.1s}$, the extra exponent compared with the independent scale is
+\[
+ 3s-(W_2-L_2)q-o(m)
+\]
+with coefficient $3-0.322\cdot9.1=0.0698$ in general and $3-0.132\cdot9.1=1.7988$ at minimum weight. \hfill$\square$
+
+\newpage
+\section{All applicable lengths at the same words}
+\topic{Proposition 14 \quad Simultaneous rectangles}
+Under the assumptions of Theorem 13 one can choose the collection $\core$ in Lemma 2, still of size at least $M/2$, with the following additional property. For every word retained and every integer $s\le q\le\ceil{9.1s}$ with $b\le s+0.44q$, the word is the starting corner of at least
+\begin{equation}
+ \tau_q=2^{L_2q+3(s-b)-\sqrt m}
+ \label{rooted}
+\end{equation}
+ordered word rectangles in $\core$ with four distinct bins. In each rectangle all four words have the same pair of selected directions for $q$ and agree on the bits outside these blocks.
+
+\textbf{Proof.} Select the two blocks for each word and length as on page 28, once and for all. During the deletions of Lemma 2 also remove an individual word whenever its current count for some applicable $q$ falls below $\tau_q$. Charge the removal to that length. Count only rectangles satisfying the stated matching conditions, so that any of their four words can serve as the starting corner.
+
+Suppose at least $M/m^3$ words were charged to one length. Apply the counting argument on pages 28--29 to the set of those words, ignoring their deletion order. That argument used only the product probabilities, survival and the size of the selected set. Reducing $M$ by $m^3$ changes only polynomial factors. All losses in the word count are polynomial, since the two block choices and the cut data have polynomially many possibilities and Lemma 4 costs $O(m)$ per destination. Thus the set contains at least
+\[
+ M\,2^{L_2q+3(s-b)-O(\log m)}
+\]
+ordered word rectangles, with matching selections at all four corners.
+
+Charge each such rectangle to its first removed corner. At that time its three other words were still present. Reorienting it to start at that corner loses at most a factor of four since the prefix and tail axes are distinguished. The total is therefore at most $4M\tau_q$, a contradiction for large $m$. The extra deletions over all lengths cost only $O(M/m^2)$. The original budget in Lemma 2 leaves the claimed size. \hfill$\square$
+
+\newpage
+\section{A rectangle shared by nine distinct words}
+\topic{Corollary 15 \quad Simultaneous prefix and tail changes}
+At minimum weight suppose $b\le9s-0.001m$ and $b\le1.02s$ in the range of Theorem 13. Use $q=s$ and the collection of Proposition 14. Every occupied bin admits at least $2^{0.292s-o(m)}$ common rectangle choices for the same nine distinct retained words. For each choice, all nine use the same two local link changes, the same two block positions and the same carry. Each of the four bins contains the corresponding nine words of $\core$. This is necessary on a violation through $s=0.0001253m$ at minimum weight.
+
+\textbf{Proof.} Fix such a bin. It has at least $2^s/16$ retained words. Retain as starting words a largest group selecting the same two directions. By (\ref{rooted}) the group starts at least
+\[
+ 2^{s-o(m)}\,2^{(1.888-0.06)s-\sqrt m}=2^s 2^{1.828s-o(m)}
+\]
+ordered word rectangles. Within this bin use a key consisting of the two integer changes in local link and the rounding carry for the final block. The prefix move needs no carry. There are at most $2^{2.020s+o(m)}$ keys. A word and a key determine the other three words uniquely by link recovery.
+
+Let $a_j$ count starting words in this group admitting key $j$ with all corners retained. As in Theorem 6, the average number of common choices over nine draws from the $2^s$ original words in this bin, setting the score to zero on repeats or draws outside the group, is at least
+\begin{equation}
+ 2^{-9s}\sum_j(a_j)_9
+ \ge 2^{(9\cdot1.828-8\cdot2.020)s-o(m)}
+ =2^{0.292s-o(m)} .
+ \label{shared}
+\end{equation}
+Indeed the mean of the $a_j$ over nonempty keys is exponentially large. For any such common key the moves are reversible by subtracting the specified link changes, so distinct words remain distinct at each corner. The numerical range follows from $(9-1.02)\cdot0.0001253<0.001$. \hfill$\square$
+
+The conclusion gives a lower bound under a hypothetical violation. It does not yet give the upper bound on repeated common choices needed to exclude one.
+
+\newpage
+\section{A rectangle in the finite calculation}
+Use the example from Section 12 with prefixes $11011$ and $11101$, and the binary tails with integer encodings 30421 and 46805. These two tails agree on their first ten bits. Their final seven bits, read with the first in the units place, encode 29 and 45. Both pass the same minimum test. Direct division of $y$ by $G$ gives the pairs $(z',\nu)$
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+ & $30421$ & $46805$ \\ \midrule
+$11011$ & $(464,2663)$ & $(492,535)$\\
+$11101$ & $(194,2663)$ & $(222,535)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both columns have the same prefix displacement $-270$. In both rows the change of tail gives $+28$ and replaces the low label 2663 by 535. In particular the horizontal change has the same rounding carry in both rows. The sum of either diagonal of bin labels is 686.
+
+\topic{Counting all four corners}
+In this one group at $(m,k,h)=(22,14,10)$, use the threshold nine as on page 13. Take all ordered pairs of distinct prefixes and all ordered pairs of tails with the same initial ten bits and the same minimum data on their last seven bits. Retain only choices with four distinct bins above threshold, including equality. The checker finds
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Ordered word rectangles & 106,440\\
+Distinct ordered quadruples of bins & 88,872\\
+Word rectangles giving $(464,194,492,222)$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The count checks equality of the two displacements modulo $D$ before division, equality of the low labels in each column and the exact relation between the bin labels modulo $R$. These are finite tests of the arithmetic in Theorem 13. They use unequal block lengths and lowered depth to make the shared hits visible.
+
+\newpage
+\section{The remaining counting problem}
+Take the profile and the bins left in [1, equation (33), p.~30]. For any nonempty subset $\E$ of those bins write $b=\log(R/|\E|)$ as before. For the remaining problem require
+\[
+ b\le9s-0.001m,\qquad \Gamma(\E)>2^{0.32s}
+\]
+with the final direction and $0.54s$ in the exponent at minimum weight. Choose $2^s$ genuine hits in each bin of $\E$ and take a subcollection $\core$ as in Lemma 2. Use the very same words for the following tests.
+\begin{itemize}
+\item Each occupied bin must have the destinations in (\ref{destinations}). The changes of groups of hits obey (\ref{common}) and the alternative on page 11.
+\item If $s\le0.00025m$, require also $\Gamma_p(\E)>2^{0.59s}$, the fixed-tail destinations (\ref{prefixforce}) and the four-corner counts (\ref{rect}) and (\ref{rooted}) for every applicable length. At minimum weight include (\ref{shared}) at each occupied bin when $b\le1.02s$.
+\end{itemize}
+For these collections the open question is whether
+\begin{equation}
+ \boxed{\qquad 2^{8s}|\core|\le R\,2^{0.001m+o(m)} .\qquad}
+ \label{open}
+\end{equation}
+
+\topic{Why this is equivalent at exponential precision}
+Necessity follows from $|\core|\le 2^s|\E|$. Conversely, if [1, (33)] fails with a positive exponential margin along a sequence, take all the remaining bins on that sequence as $\E$. Lemma 2 retains at least half the selected mass. All listed conditions then follow for large $m$ by the proved estimates. Thus (\ref{open}) would fail with the same exponential margin.
+
+The gap is an upper bound on how many starting bins can support these overlapping rectangles and common changes at once. The common nine in (\ref{shared}) can depend on the bin. Counting all legal combinations gives too much weight to fourth corners that lie outside the retained graph. Counting the available moves separately loses the identity of the words. No bound here settles (\ref{open}) for the remaining sets. The uniform ATG price stays at $45.61582m+o(m)$ by [1, Theorem 14]. The target $45m+o(m)$ remains open.
+
+\newpage
+\section{Checks and references}
+\topic{Reproducing the calculations}
+Run the following commands at the repository root.
+\begin{itemize}
+\item \texttt{make check} includes \texttt{src/check\_scattered.py}. It checks the directed inequalities for all the numerical margins, the depth-87 recurrence on the archived autocorrelation bounds and the example of twelve common tails. It verifies the ordered rectangles from the preceding calculation and independently checks small replacement counts by direct comparison of word pairs.
+\item \texttt{make reproduce-scattered} regenerates both new tables and compares them byte for byte. There are eighteen incidence rows in \texttt{scattered\_bins.csv} and eight smoothed collision counts in \texttt{scattered\_pairs.csv}. The latter reconstructs the shortcut states and the exact quotient for each colliding pair, then checks 127,186 block transitions with the same weight profile. Cases with $L_0=1$ and with $L_0>1$ are included.
+\item \texttt{make scattered} renders the vector figure and compiles the note. None of the finite calculations gives an effective threshold for the subspace theorem.
+\end{itemize}
+
+\topic{References}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},itemsep=7pt,leftmargin=1.8em]
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/f75f55ba8d4a616d4e261564ec47011d12778a4a/output/pdf/link-windows.pdf}{\emph{Collatz links and high digits}}. In particular Proposition 16, Corollary 17 and equation (33) on page 30.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/ca1fe8ce82fcc57c56a9e1dca6d794e5c06aa8f8/output/pdf/fixed-completions.pdf}{\emph{Prefixes with a common completion set}}. Theorem 6 and the longer construction on pages 20--21.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/be42ccc7906752093fc902fc3eb92cd4c9e70c6f/output/pdf/compatible-suffixes.pdf}{\emph{Compatible suffixes}}. Equations (45)--(47) on the binary autocorrelation and the depth-87 certificate.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}. Lemma 6 on testing the same lifts in consecutive blocks.
+\item H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\endgroup
+\end{document}
