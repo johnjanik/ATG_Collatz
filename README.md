@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[The product across all blocks (PDF)](output/pdf/joint-product.pdf) · [LaTeX source](note/joint-product.tex) · [Finite results](data/)
+[Quotient populations (PDF)](output/pdf/quotient-populations.pdf) · [LaTeX source](note/quotient-populations.tex) · [Finite results](data/)
+
+[The product across all blocks (PDF)](output/pdf/joint-product.pdf) · [LaTeX source](note/joint-product.tex)
 
 [Counting the same nine lifts (PDF)](output/pdf/lift-ranks.pdf) · [LaTeX source](note/lift-ranks.tex)
 
@@ -24,7 +26,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.65536m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.64430m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -41,6 +43,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### The exact joint estimate in equation (40) on page 26
+
+[Quotient populations](output/pdf/quotient-populations.pdf) studies [the previous note](output/pdf/joint-product.pdf), Proposition 5 and equation (40). The desired inequality $\sum_{w,v}D_\pi(w,v)^8\le N2^{0.001m+o(m)}$ remains open. Each of the eight partners must pass the entire word with its original lift and finish with quotient zero.
+
+* **One list for all anchors.** Theorem 1 uses a fixed list of $8V+1$ integer differences. If $n(w)$ counts successful starts on that list, the exact moment is between $(2V+1)\sum_w n(w)^8/11^8$ and $(2V+1)\sum_w n(w)^8$. The population recursion updates every difference with the same anchor block. Equal current quotients retain their multiplicities.
+* **An equivalent signed estimate.** Theorem 2 keeps the signs of the changes in the number of possible completions. The remaining condition is equation (40) on **page 25 of the new note**. It weights a signed sum over pairs by the other seven slots at the same history. An exponential failure requires a linear number of biased levels along a single history. Close lift indices and small conditional counts can be omitted.
+* **Earlier quotient parities.** Sections 10–12 use the spacing theorem on prefixes before the last quotient is known. With minimum weights at the cuts, through the tenth cut one may omit pairs agreeing or disagreeing on at least 90% of any observed selection of $J+O(1)$ positions in a bounded number of disjoint windows starting at the cuts. The table on page 12 gives five ranges. This controls repeated patterns of quotient parities. It leaves the signed sum over the other pairs open.
+* **An obstruction to grouping blocks.** Theorem 4 gives a restriction on a twenty-block profile that eventually forces all lifts to coincide. On distinct lifts its exact count is then zero. Even with exact local transitions, every direct Hölder estimate of the specified form using overlapping groups of up to four blocks has normalized exponent at least $0.01237$. This lower bound concerns the estimate.
+* **Upper bounds.** Theorem 5 moves the terminal cut to the first time $W(s)\log_2 3\ge h$. It gives $\log_2(1+M/N)\le5.9176J+o(m)$ uniformly. The earlier $5.7738J+o(m)$ remains stronger at minimum weight. In a separate argument Theorem 7 gives $\log_2\sum_s r_s^{17}\le16.47758m+o(m)$, $\log_2\Lambda\le30.42953m+o(m)$ and $\mathcal P\le45.64430m+o(m)$.
 
 ### The product across all blocks in equation (18) on page 20
 
@@ -194,11 +206,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twelve PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirteen PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 certificates and weighted differences. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes and population histograms. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -213,11 +225,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make reproduce-quotients` | Recompute the exact and pooled histograms and the depth-122 kernel, compare both tables byte for byte and check the certificates. |
+| `make quotients` | Plot the joint and grouped rates and compile the quotient populations PDF. |
 | `make joint-product` | Draw the midpoint comparison and compile the joint product PDF. |
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 33 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 35 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -225,7 +239,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the eleven vector figures and compile all twelve PDFs. |
+| `make note` | Render the twelve vector figures and compile all thirteen PDFs. |
+
+### Quotient populations and the terminal cut
+
+* The [counter](src/quotient_populations.py) produces [two histograms](data/quotient_populations.csv) on each of 22 selected profiles at minimum final weight. At interior cuts the weight is the minimum plus the `extra` column, capped at the final weight. `viable` counts initial differences admitting at least one completion. `peak_exact` and `peak_pooled` count distinct multisets at the busiest cut. For each `size`, the last columns count word–lift anchors and pooled words, respectively. At length 170 the exact histogram contains more than $3\cdot10^{36}$ anchors and the largest fiber has size two. These data cover selected profiles through 190.
+* The [schedules](data/quotient_orders.csv) use the [earlier array bounds](data/height_pressure.csv) and the earlier order-two certificate. Divide the two `e8` columns by $10^8$ and the `e7` column by $10^7$. The [optional search](src/quotient_orders.py) uses NumPy and SciPy. Verification uses rational inequalities and requires neither package.
+* The [depth-122 calculation](src/quotient_kernel.py) uses the [C++ kernel](src/height_kernels.cpp) with 128-bit rank counts. The [103 numerators](data/quotient_kernel.csv) at tilt 0.5997 use denominator $2^r 2^{42\cdot17}$ at depth $r$. The [checks](src/check_quotients.py) verify the renewal, rates, schedules, opening restrictions, exclusions for earlier parities, two quotient histograms by direct enumeration, the carry and sign formulas, the seven terminal cut locations at length 19 and all 63 earlier profile moments.
 
 ### Joint products and height-dependent cuts
 

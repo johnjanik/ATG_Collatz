@@ -14,8 +14,9 @@ SHARED := output/pdf/shared-digits.pdf
 CARRIES := output/pdf/carry-signs.pdf
 LIFT_RANKS := output/pdf/lift-ranks.pdf
 JOINT_PRODUCT := output/pdf/joint-product.pdf
+QUOTIENTS := output/pdf/quotient-populations.pdf
 
-.PHONY: joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -31,6 +32,7 @@ check:
 	$(PYTHON) src/check_carries.py
 	$(PYTHON) src/check_lift_ranks.py
 	$(PYTHON) src/check_height.py
+	$(PYTHON) src/check_quotients.py
 
 $(BUILD):
 	mkdir -p $@
@@ -104,6 +106,13 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
 
+reproduce-quotients: $(BUILD)/height_kernels
+	$(PYTHON) src/quotient_populations.py > $(BUILD)/quotient_populations.csv
+	cmp data/quotient_populations.csv $(BUILD)/quotient_populations.csv
+	$(PYTHON) src/quotient_kernel.py > $(BUILD)/quotient_kernel.csv
+	cmp data/quotient_kernel.csv $(BUILD)/quotient_kernel.csv
+	$(PYTHON) src/check_quotients.py
+
 reproduce-height: $(BUILD)/height_kernels
 	$(PYTHON) src/joint_profiles.py > $(BUILD)/joint_profiles.csv
 	cmp data/joint_profiles.csv $(BUILD)/joint_profiles.csv
@@ -167,6 +176,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-carries
 	$(MAKE) reproduce-lift-ranks
 	$(MAKE) reproduce-height
+	$(MAKE) reproduce-quotients
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -175,7 +185,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients
+
+quotients: $(QUOTIENTS)
+
+$(BUILD)/quotient-plot.pdf: src/plot_quotients.py | $(BUILD)
+	$(PYTHON) src/plot_quotients.py
+
+$(QUOTIENTS): note/quotient-populations.tex $(BUILD)/quotient-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/quotient-populations.pdf $@
 
 joint-product: $(JOINT_PRODUCT)
 

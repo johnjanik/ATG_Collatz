@@ -6,12 +6,14 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string>
 #include <utility>
 #include <vector>
 
 using U = std::uint64_t;
 using Wide = __uint128_t;
 using ntt::Word;
+using Ranks = std::vector<Wide>;
 using List = std::vector<U>;
 using Class = std::array<List, 2>; // mean, absolute half-difference
 using Level = std::vector<std::vector<Class>>;
@@ -25,11 +27,11 @@ U up(Wide a, U den) {
     return U(v);
 }
 
-List bins(U size, U width) {
-    List result{0};
+Ranks bins(Wide size, U width) {
+    Ranks result{0};
     // One entry per rank up to width. Then width bins per doubling.
-    for (U j = 0; j < size;) {
-        U step = 1;
+    for (Wide j = 0; j < size;) {
+        Wide step = 1;
         while (j >= 2 * step * width)
             step *= 2;
         j += step;
@@ -51,7 +53,7 @@ template <class P> std::vector<Word> correlation(const std::vector<Word> &f, Wor
     return c;
 }
 
-std::vector<Class> seed(const std::vector<Word> &f, U energy, Word slope, const List &points,
+std::vector<Class> seed(const std::vector<Word> &f, U energy, Word slope, const Ranks &points,
                         int mod) {
     Word n = f.size();
     auto p = ntt::Short::modulus, q = ntt::Long::modulus;
@@ -85,9 +87,9 @@ std::vector<Class> seed(const std::vector<Word> &f, U energy, Word slope, const 
 
 // Each half is already sorted. Merge with multiplicity, rounding each
 // new bin up to the highest entry it contains.
-List combine(const std::array<List, 2> &z, const List &p, const List &next) {
+List combine(const std::array<List, 2> &z, const Ranks &p, const Ranks &next) {
     size_t a[2] = {0, 0};
-    U count = 0;
+    Wide count = 0;
     List out;
     out.reserve(next.size() - 1);
     while (out.size() + 1 < next.size()) {
@@ -101,7 +103,7 @@ List combine(const std::array<List, 2> &z, const List &p, const List &next) {
     return out;
 }
 
-Level extend(const Level &v, const List &p, const List &next, int mod, U t, U n) {
+Level extend(const Level &v, const Ranks &p, const Ranks &next, int mod, U t, U n) {
     Level out(v.size() - 1, std::vector<Class>(mod));
     int three = 1, prev = 1;
     for (int d = 0; d < int(out.size()); ++d) {
@@ -131,12 +133,19 @@ Level extend(const Level &v, const List &p, const List &next, int mod, U t, U n)
     return out;
 }
 
-void emit(const std::vector<Class> &v, const List &points, int r, int slope) {
+// Rank counts can exceed 64 bits, even with only a few bins per doubling.
+std::string decimal(Wide v) {
+    if (v <= UINT64_MAX)
+        return std::to_string(U(v));
+    return decimal(v / 10) + char('0' + v % 10);
+}
+
+void emit(const std::vector<Class> &v, const Ranks &points, int r, int slope) {
     // Values are constant over the indicated rank ranges within each class.
     for (size_t h = 0; h < v.size(); ++h)
         for (size_t j = 0; j + 1 < points.size(); ++j)
-            std::cout << r << ' ' << slope << ' ' << h << ' ' << points[j + 1] - points[j] << ' '
-                      << v[h][0][j] << ' ' << v[h][1][j] << '\n';
+            std::cout << r << ' ' << slope << ' ' << h << ' ' << decimal(points[j + 1] - points[j])
+                      << ' ' << v[h][0][j] << ' ' << v[h][1][j] << '\n';
 }
 
 int main() {
@@ -144,7 +153,7 @@ int main() {
     int start, stop, bits;
     U width, t, n;
     if (!(std::cin >> start >> stop >> bits >> width >> t >> n) || bits < 1 || bits > 8 ||
-        start <= bits || start > 20 || stop < start || stop > 64 || width < 1 || width > 256 ||
+        start <= bits || start > 20 || stop < start || stop > 124 || width < 1 || width > 256 ||
         (width & (width - 1)) || t >= n || n > 10000000)
         return 1;
     int mod = 1 << bits;
@@ -166,7 +175,7 @@ int main() {
         if (energy >= U(ntt::Short::modulus) * ntt::Long::modulus)
             return 1;
     }
-    List points = bins(size / 2 / mod, width);
+    Ranks points = bins(size / 2 / mod, width);
     Word slope = 1;
     Level v;
     for (int d = 0; d <= stop - start; ++d) {
@@ -176,7 +185,7 @@ int main() {
     emit(v[0], points, start, 0);
     for (int r = start; r < stop; ++r) {
         emit(v[1], points, r, 1);
-        List next = bins(2 * points.back(), width);
+        Ranks next = bins(2 * points.back(), width);
         if (r + 1 < stop)
             v = extend(v, points, next, mod, t, n);
         points = std::move(next);
