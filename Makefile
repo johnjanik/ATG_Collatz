@@ -17,10 +17,11 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -41,6 +42,7 @@ check:
 	$(PYTHON) src/check_balanced.py
 	$(PYTHON) src/check_compatible.py
 	$(PYTHON) src/check_anchor.py
+	$(PYTHON) src/check_completions.py
 
 $(BUILD):
 	mkdir -p $@
@@ -115,6 +117,13 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-completions: $(BUILD)/height_kernels $(BUILD)/carry_pairs
+	$(PYTHON) src/completion_cells.py > $(BUILD)/completion_cells.csv
+	cmp data/completion_cells.csv $(BUILD)/completion_cells.csv
+	$(PYTHON) src/completion_rank.py > $(BUILD)/completion_rank.csv
+	cmp data/completion_rank.csv $(BUILD)/completion_rank.csv
+	$(PYTHON) src/check_completions.py --binaries
 
 reproduce-anchors: $(BUILD)/height_kernels $(BUILD)/history_arrays
 	$(PYTHON) src/anchor_cells.py > $(BUILD)/anchor_cells.csv
@@ -233,6 +242,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-balanced
 	$(MAKE) reproduce-compatible
 	$(MAKE) reproduce-anchors
+	$(MAKE) reproduce-completions
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -241,7 +251,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions
+
+completions: $(COMPLETIONS)
+
+$(BUILD)/completion-plot.pdf: src/plot_completions.py data/completion_cells.csv | $(BUILD)
+	$(PYTHON) src/plot_completions.py
+
+$(COMPLETIONS): note/fixed-completions.tex $(BUILD)/completion-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/fixed-completions.pdf $@
 
 anchors: $(ANCHORS)
 

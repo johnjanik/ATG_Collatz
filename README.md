@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Translations at one anchor (PDF)](output/pdf/anchor-translations.pdf) · [LaTeX source](note/anchor-translations.tex) · [Finite results](data/)
+[Prefixes with a common completion set (PDF)](output/pdf/fixed-completions.pdf) · [LaTeX source](note/fixed-completions.tex) · [Finite results](data/)
+
+[Translations at one anchor (PDF)](output/pdf/anchor-translations.pdf) · [LaTeX source](note/anchor-translations.tex)
 
 [Compatible suffixes (PDF)](output/pdf/compatible-suffixes.pdf) · [LaTeX source](note/compatible-suffixes.tex)
 
@@ -34,7 +36,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.62603m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.61914m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933592m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -51,6 +53,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Many prefixes in one translate and equation (43) on page 27
+
+[Prefixes with a common completion set](output/pdf/fixed-completions.pdf) studies the count in [Translations at one anchor](output/pdf/anchor-translations.pdf). For each group the legal middle words and suffixes give a single set $\mathcal H$. The count $Q_z$ records how many initial words hit $z-\mathcal H$, and $B_s$ counts the shifts with $Q_z\ge 2^s$. The goal is $2^{9s}B_s\le R\,2^{0.001m+o(m)}$.
+
+* **Full bins.** Theorem 5 proves this for $s\ge0.94993J$, improving the earlier cutoff $0.94995J$. It samples 3,000 words in the same bin and bounds the conditional entropy of the common sign reversal at each later bit. Total mass handles $8s\le0.001m$.
+* **Selected ternary digits.** Theorem 1 proves the ninth-moment target for the conditional means on classes specified by a bounded number of digit runs totaling at most $\lfloor j/3\rfloor$ digits. For runs with the gaps in (11), this extends to $0.019m$ digits uniformly and $0.060m$ at minimum weight. Corollary 4 bounds individual bins by $2^{0.93371J+o(m)}$ for the words whose height at one specified late cut is at most the final height.
+* **Why the arithmetic matters.** Theorem 6 changes the local constant on a block shorter than $0.003m$. The modified rule still gives one completion set for every initial word in a product family. It preserves the true suffix arithmetic and the lift interval, yet violates (43) at intermediate levels. Pages 20–21 show that one can pass even the separated projections. These are comparisons with a different middle rule.
+* **The remaining count.** Equation (23) on page 24 asks how many shifts of the true tail set have many prefix hits after enforcing the low digits. The target remains open on the intermediate levels. Theorem 9 independently improves the uniform ATG price bound from $45.62603m+o(m)$ to $45.61914m+o(m)$ by retaining the first weight through the address estimate and using the order-18 rate at depth 236.
 
 ### Simultaneous middle words and equation (52) on page 31
 
@@ -251,11 +262,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All seventeen PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All eighteen PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor and the ternary cell counts. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets and upper-level entropy inequalities. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -270,6 +281,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make completions` | Render the projection plot and compile the common completion set PDF. |
+| `make reproduce-completions` | Recompute 40 finite projections, the binary primitive sum and the 128 valuation numerators through depth 236. Allow about 3 GiB of memory and tens of minutes. |
 | `make anchors` | Plot the bit prediction inequality and compile the note on simultaneous translations. |
 | `make reproduce-anchors` | Recompute the cells, cyclic arrays and depth-208 upper sums. Compare the three tables byte for byte and check short arrays and rank bounds directly. The two large computations can take tens of minutes. |
 | `make compatible` | Plot the mixed-digit route and compile the compatible suffixes PDF. |
@@ -284,7 +297,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 50 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 52 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -292,7 +305,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the sixteen vector figures and compile all seventeen PDFs. |
+| `make note` | Render the seventeen vector figures and compile all eighteen PDFs. |
+
+### Prefixes with a common completion set
+
+* The [exact calculation](src/completion_cells.py) compares [40 projections](data/completion_cells.csv) with full enumeration, checking the high-digit convolution in each class. The example on page 8 lowers the entropy depth to show six digits at a small length.
+* The [linear verifier and optional search](src/completion_dual.py) use [767 fixed multipliers](data/completion_dual.csv). Parameters are in millionths and multipliers in units of $10^{-10}$. Only the search requires SciPy. The certificate checks the upper levels for all fifteen possible numbers of windows.
+* The [rank generator](src/completion_rank.py) continues the [valuation estimates](data/completion_rank.csv) by four stages. The [checker](src/check_completions.py) verifies the overlap with the earlier table, the new tilt, the projection rates, the comparison exponents and the combined price.
 
 ### Translations at one anchor
 
