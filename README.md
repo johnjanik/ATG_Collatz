@@ -1,6 +1,8 @@
 # Arithmetic tensor geometry and Collatz
 
-[Joint bounds for the moment increments (PDF)](output/pdf/joint-increments.pdf) · [LaTeX source](note/joint-increments.tex) · [Finite results](data/)
+[Shared digits in nine Collatz suffix sets (PDF)](output/pdf/shared-digits.pdf) · [LaTeX source](note/shared-digits.tex) · [Finite results](data/)
+
+[Joint bounds for the moment increments (PDF)](output/pdf/joint-increments.pdf) · [LaTeX source](note/joint-increments.tex)
 
 [The common remainder (PDF)](output/pdf/common-remainder.pdf) · [LaTeX source](note/common-remainder.tex)
 
@@ -16,7 +18,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le46.26817m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.941727m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both new bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound is now $\mathcal P\le45.99185m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.934451m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both new bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -33,6 +35,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Shared high digits in Theorem 12, equation (19)
+
+[Shared digits in nine Collatz suffix sets](output/pdf/shared-digits.pdf) follows up on [Joint bounds for the moment increments](output/pdf/joint-increments.pdf). At each step one fresh bit chooses between a column of nine parities and its complement. Both choices have the same number of disagreeing pairs. The signed sum in (19) is called $G$ in the new note.
+
+* **The remaining probability estimate.** Lemma 1 shows that the target for $G$ is equivalent to the same bound on simultaneous hits over the retained tuples. After a change of probability on the common bits, Theorem 3 bounds the part with at least $17.98$ disagreeing pairs per step on average, out of 36, by $2^{-0.00124m+o(m)}$. This estimate applies to the normalized simultaneous hits. Equation (4) gives the remaining tail bound, including equality of all nine integer differences. Theorem 9 further restricts it by requiring enough conditional entropy in every window of $J$ bits starting at $s\le m-2J$.
+* **The full moment.** Theorem 7 gives $\log_2 E_n\le6.515J+o(m)$ and $|G|\le2^{6.515J+o(m)}$, where $J$ is the lift depth below. This controls fifteen consecutive blocks of the common address. At $k=\lceil m/\log_2 3\rceil$ the upper exponent of $T_9(h)$ drops from $1.325836$ to below $1.275996$. The sufficient exponent is about $0.950956$. Proposition 8 proves that optimizing only the orders and tilts in the block estimate leaves at least $0.025m$ in its critical upper bound for $\log_2 E_n$. The target allows $0.001m$.
+* **The uniform price.** Theorem 13 takes a separate route. Every row in a family of shifts sharing their low $\lfloor m/3\rfloor$ bits has an input in one prescribed interval that survives the first $m+\lfloor m/3\rfloor$ steps. Four blocks of the inverse parity address control the mass of every such interval. This gives $\max_u h_u\le2^{0.934451m+o(m)}$, $\log_2\Lambda\le30.661227m+o(m)$ and $\mathcal P\le45.99185m+o(m)$. Corollary 14 also bounds the initial moment increments through $4\lfloor J/3\rfloor$ by $0.000467m+o(m)$.
+
+The price target and the tail estimate remain open. The spacing arguments use the subspace theorem and give no effective starting length. The tables on coarser fibers illustrate the effect of centering before the short-relation test.
 
 ### Joint control of the increments in equation (11)
 
@@ -146,11 +158,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All eight PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All nine PDFs use pdfLaTeX. The vector figures use ReportLab.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations and both five-block formulas on small cases. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products and four-block address intervals on small cases. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -161,7 +173,9 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-common` | Recompute the two remainder moment tables. Compare 15 small trees and 96 synthetic graphs with independent searches. |
 | `make reproduce-common-search` | Recompute all 40 searches including the controls. The two runs at length 118 take the most time. |
 | `make reproduce-increments` | Regenerate both rotation tables and the primitive Fourier bounds through ten ternary digits. Run the independent checks. |
-| `make reproduce` | Regenerate and compare all twenty-two tables, including the full profiles, then run the checks. |
+| `make reproduce-shared` | Regenerate the ternary fourth moments through depth 19, the disagreement histograms and the signed and absolute products. Check the fixed fifteen-block schedule and all rate bounds. Allow 3 GiB of working memory. |
+| `make shared` | Plot the effect of centering and compile the shared digits PDF. |
+| `make reproduce` | Regenerate and compare the 25 computed tables, including the full profiles, then run the checks. The block orders and tilts are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -169,7 +183,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the seven vector figures and compile all eight PDFs. |
+| `make note` | Render the eight vector figures and compile all nine PDFs. |
+
+### Shared digit data
+
+* [Block orders and tilts](data/shared_weights.csv) are the fixed inputs to the certificate for (11). The [checker](src/check_shared.py) uses rational logarithm enclosures for the fifteen gains, the sign of every height coefficient, the disagreement threshold and the price. It also checks small translated arrays, offset errors, the tilted probability law, exact address intervals and conditional type counts.
+* [Primitive fourth moments](data/trit_fourth.csv) list two complex seed roots and an integer numerator for each ternary depth. The [seed generator](src/trit_certificate.py) uses rational bounds on trigonometric series. The [orbit counter](src/trit_fourth.cpp) uses 59 fractional bits and stores half the unit frequencies, reconstructing the rest by conjugation. Divide the numerator by $2^{118}$ and apply the fourth-root error bound on page 15 before using it as an upper estimate.
+* [Disagreement counts](data/shared_digits.csv) are totals over all common differences for ordered distinct lifts. The [generator](src/shared_digits.py) groups the actual hits by their lists of input representatives. An empty histogram has a zero-count row. The [centered table](data/centered.csv) uses the [degree-nine coefficient calculation](src/centered.py) on page 13. Divide the signed and absolute numerators by $2^{n+9(n-i)}$ for their respective averages. Divide the uncentered count by $2^n$. These finite diagnostics omit the mixed-relation filter.
 
 ### Joint increment data
 

@@ -10,8 +10,9 @@ ENDPOINTS := output/pdf/endpoint-collisions.pdf
 NINTH := output/pdf/ninth-moment.pdf
 COMMON := output/pdf/common-remainder.pdf
 INCREMENTS := output/pdf/joint-increments.pdf
+SHARED := output/pdf/shared-digits.pdf
 
-.PHONY: check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -23,6 +24,7 @@ check:
 	$(PYTHON) src/check_sieve.py
 	$(PYTHON) src/check_common.py
 	$(PYTHON) src/check_increments.py
+	$(PYTHON) src/check_shared.py
 
 $(BUILD):
 	mkdir -p $@
@@ -92,6 +94,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 	cmp data/entropy_sieve.csv $(BUILD)/entropy_sieve.csv
 	$(PYTHON) src/check_sieve.py --binaries
 
+reproduce-shared: $(BUILD)/trit_fourth
+	$(PYTHON) src/trit_certificate.py > $(BUILD)/trit_fourth.csv
+	cmp data/trit_fourth.csv $(BUILD)/trit_fourth.csv
+	$(PYTHON) src/shared_digits.py > $(BUILD)/shared_digits.csv
+	cmp data/shared_digits.csv $(BUILD)/shared_digits.csv
+	$(PYTHON) src/centered.py > $(BUILD)/centered.csv
+	cmp data/centered.csv $(BUILD)/centered.csv
+	$(PYTHON) src/check_shared.py
+
 reproduce-increments: | $(BUILD)
 	$(PYTHON) src/primitive_moments.py > $(BUILD)/primitive_moments.csv
 	cmp data/primitive_moments.csv $(BUILD)/primitive_moments.csv
@@ -117,6 +128,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-ninth reproduce-sieve
 	$(MAKE) reproduce-common reproduce-common-search
 	$(MAKE) reproduce-increments
+	$(MAKE) reproduce-shared
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -125,7 +137,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared
+
+shared: $(SHARED)
+
+$(BUILD)/shared-plot.pdf: src/plot_shared.py data/centered.csv | $(BUILD)
+	$(PYTHON) src/plot_shared.py
+
+$(SHARED): note/shared-digits.tex $(BUILD)/shared-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/shared-digits.pdf $@
 
 increments: $(INCREMENTS)
 
