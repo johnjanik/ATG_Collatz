@@ -1,0 +1,818 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Collatz links and high digits},pdfsubject={Counting with genuine middle words}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{6.2pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Collatz links and high digits}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Translations at fixed low digits}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\epsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\kap}{\kappa_*}
+
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Collatz links and high digits\par}
+{\sffamily\large\color{sea}Counting the genuine middle words in equation (23) of [1]\par}
+\smallskip
+
+\callout{Every bin on page 24 of [1] contains fewer than $2^{0.933509 J}$ hits for all sufficiently large $m$. This removes the late-height restriction in [1, Corollary 4]. We also exclude a specific way of concentrating the hits on a small set of shifts. The proposed uniform ATG price $45m+o(m)$ remains open.}
+
+\section{How the link restricts high-digit clustering}
+Tr\"umper's link function [2] gives the integer carried by a word of Collatz operations. There are two useful ways to read it. The first gives an exact starting integer for each lift of a bin. The second says how this integer changes under a local exchange. We use them as follows.
+
+\begin{itemize}
+\item \textbf{Count in a single bin.} A bin sweeps a sequence of rounded rational multiples. Up to a polynomial number of corrections these are the only possible starting residues. A Fourier estimate tests about $4J/3$ initial parities against the same sequence. It also works after prescribing a prefix and an arithmetic progression of labels.
+\item \textbf{Count in a family of bins.} For a genuine middle word there is a second-moment bound after averaging over a specified list of shifts. It controls how much mass a set can receive in terms of the size of its sum with that list. This test distinguishes the construction of [1, Theorem 6] from genuine arithmetic on its original block.
+\item \textbf{Count the exchanges that must change.} The concentration in that example requires exponentially many different offsets from the genuine link. In particular no extension of the rule to the full product can preserve all adjacent exchanges outside $0.000005m$ exceptional positions.
+\end{itemize}
+
+Theorems 13 and 15 test selected high digits and equal sums of three full bins. Proposition 16 shows how scattered peaks can pass both tests in an abstract table. A separate application of the fourth-moment estimate improves the price for the 48-row tensor to $45.61582 m+o(m)$. The outstanding count is (\ref{open}) on page~\pageref{open}. The change to the price by itself does not imply the counting estimate.
+
+\newpage
+\section{The high digits with their low class fixed}
+Let $\log=\log_2$, $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, and $p\le\sigma=k/m\le0.636$. Use $\mathcal W$ for binary words with $W(i)=\sum_{q<i}w_q\ge pi$ at every cut and $W(m)=k$. Write $e_i=\alpha W(i)-i$ for the height. As in [1] set
+\begin{align*}
+ h&=\floor{mH_2(\sigma)},\quad D=3^k,\quad Q=2^m,\quad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3Q)})/2^h},\quad J=\floor{\log V},\quad
+ j=\floor{\log_3(2V+1)},\quad G=3^j,\quad R=D/G .
+\end{align*}
+Thus $\log G=J+O(1)$, $\log R=h+O(1)$ and $0.05m<J<0.062083m$ eventually. For a word write
+\begin{equation}
+ C=\sum_{i:w_i=1}2^i3^{k-W(i+1)},\qquad
+ y=[A^{-1}C]_D,\qquad z'=\floor{y/G},\qquad \nu=[y]_G .
+ \label{bin}
+\end{equation}
+Brackets denote least residues. Let $F(z')$ count all words in this bin.
+
+Put $r=\floor{j/3}$, $L'=3^{j+r}$ and $R'=D/L'$. Group the words by the length $B$ of the shortest suffix with $j+r$ ones. For $a=m-B$ let $P,T$ be the prefix and tail constants, so $C=L'P+2^a T$. Put $\mu=2^{h+B}$ and $Y_T=[\mu^{-1}T]_D$. For $0\le c<3^r$ we have
+\begin{equation}
+ z'=c+3^r z
+ \quad\Longleftrightarrow\quad
+ \floor{[Y_T]_{L'}/G}=c,\qquad
+ z=[A^{-1}P+\floor{Y_T/L'}]_{R'} .
+ \label{fixed}
+\end{equation}
+Indeed $y=[Y_T+L'A^{-1}P]_D$. Write $H_{B,c}(z)$ for the number of pairs in (\ref{fixed}), with all legal prefixes and tails. The weight at $a$ is specified, so these form a product. This agrees with [1, Corollary 10] for large $m$. The target is
+\begin{equation}
+ 2^{9s}\sum_c\#\{z:H_{B,c}(z)\ge 2^s\}
+ \le R\,2^{0.001m+o(m)}
+ \label{target}
+\end{equation}
+uniformly in $B,k$ and integer $s\ge0$. The total mass is at most $2^{h+1}$. A bound for $\sum F^9$ suffices and conversely follows at polynomial cost.
+
+\topic{Why this suffices for the ATG target}
+For integer $u$ count pairs with $C-[Av]_D=u$, $|v|\le V$, writing $Z(u)$ for the count. Then $y=[A^{-1}u+v]_D$, so only $O(1)$ consecutive bins occur and each word determines $v$ uniquely. Each bin occurs for $O(G)$ residues of $u$ modulo $D$. Also $C\le kD/3$ by survival, so each residue admits $O(m)$ integer lifts. Thus
+\[
+ \sum_u Z(u)^9\ll mG\sum_{z'} F(z')^9.
+\]
+Dividing by the least power of two above $(1+k/3)D$ gives the required estimate in [4, p.~2] if (\ref{target}) holds. Restricting to one representative per endpoint only reduces this count.
+
+\newpage
+\section{The link and the integer at a cut}
+In the notation of [2] a generator $ud^x$ is the shortcut parity string $10^{x-1}$. It takes one odd step followed by $x-1$ further halvings. Our words start with a one. For the complete word the number of up operations in [2] is $k$ and the number of halvings is $m$. The link $L$ of [2, (47)] equals $C$ in (\ref{bin}). We use the same sum for arbitrary substrings, allowing leading zeros. We do not require the integer at the right endpoint to be odd.
+
+\topic{Lemma 1 \quad The exact residual}
+For any word in (\ref{bin}) start the shortcut map at the integer
+\[
+ x_0=(Ay-C)/D .
+\]
+Use $x\mapsto x/2$ at even $x$ and $x\mapsto(3x+1)/2$ at odd $x$. Its first $m$ parities are exactly the word. If $S_i$ is the local constant of the suffix beginning at $i$, then at step $i$
+\begin{align}
+ x_i&=\frac{2^{m+h-i}y-S_i}{3^{k-W(i)}}\nonumber\\
+ &=\floor{\frac{2^{m+h-i}y}{3^{k-W(i)}}}
+    -\floor{\frac{S_i}{3^{k-W(i)}}},\qquad x_m=2^h y .
+ \label{residual}
+\end{align}
+The second floor is between zero and $m2^{e_i-\min_{l\ge i} e_l}/3$. In particular the first correction is at most $k/3$ and every $y$ has only $O(m)$ words.
+
+\textbf{Proof.} For words $U,V$ use the link composition of [2, (56)],
+\begin{equation}
+ C(UV)=3^{\wt V} C(U)+2^{|U|}C(V).
+ \label{link}
+\end{equation}
+It follows by partitioning the sum and still holds with empty pieces or leading zeros. The numerator in (\ref{residual}) is divisible by $3^{k-W(i)}$ by (\ref{link}) and the definition of $y$. Modulo two, for $i<m$ it gives $w_i$. The one-bit version of (\ref{link}) now gives exactly the shortcut recurrence. This works for signed inputs as well. Taking floors is exact because the difference is integral.
+
+A one at $l\ge i$ contributes $2^{e_i-e_l}/3$ to the second fraction. At $i=0$ each of the $k$ terms is at most $1/3$. Given $y$ and the initial correction the entire orbit is determined. \hfill$\square$
+
+\newpage
+\section{A uniform bound inside one bin}
+\topic{Theorem 2 \quad Local counts, including prescribed starts}
+Take any progression of $N$ values of $y$ in $[0,D)$ with step $2^a3^u$ where $1\le N\le G$, $a\ge0$ and $0\le u\le j$. Here $a$ is a step exponent independent of the cut on page 2. Put $L=\log N$. Prescribe an initial string of length $t\le L$, including the option $t=0$. The number of words with that prefix and $y$ in the progression satisfies
+\begin{equation}
+ \log\#\ \le \kap(L-t)+p\ell_\lambda e_t+o(m),\qquad
+ \lambda=0.6308,\qquad \ell_\lambda=\log\frac{\lambda}{1-\lambda}.
+ \label{local}
+\end{equation}
+Here $\kap<0.933509$ and $p\ell_\lambda<0.488$. In particular
+\begin{equation}
+ \boxed{\max_{B,c,z} H_{B,c}(z)\le\max_{z'} F(z')<2^{0.933509 J}}
+ \label{ceiling}
+\end{equation}
+eventually. This applies to every subfamily by inclusion. All asymptotic bounds are uniform in the indicated discrete parameters.
+
+\topic{Why the interval length alone does not give this}
+At $t=0$ the earlier argument that the first $J$ bits distinguish the hits up to subexponential ambiguity gives $dJ+o(m)$ bits, with $d=0.9499555\ldots$. Counting more bits this way increases the number of strings. Equation (\ref{residual}) makes the extra tests useful. It restricts the inputs to the particular sequence
+\[
+ \left[\floor{(A y_0+A2^a3^u l)/D}-v\right]_{2^n},
+ \qquad 0\le l<N,\qquad 0\le v\le\floor{k/3}.
+\]
+Even after revealing the prescribed $t$ bits, four further blocks of about $(L-t)/3$ bits each can be tested against that same sequence.
+
+The next three sections give the estimate. We use the subspace theorem [6] as in [3, Lemma 12]. The proof gives no effective starting length. The numerical constants for the fourth moments are checked separately.
+
+\newpage
+\section{Sparse frequencies for the rounded progression}
+Write $\ee(x)=\exp(2\pi\mathrm i x)$. Let $P=3^K$, $2^n$ be the input modulus, $M$ an exponent and $L=\log N$. All exponents are $O(m)$. Assume for fixed $\delta>0$
+\begin{equation}
+ \log P\ge n+\delta m,\qquad M\ge\log P+\delta m .
+ \label{range}
+\end{equation}
+For $0\le\xi<2^n$ restrict $[2^M\xi]_P/P$ to an arbitrary circle arc of length $1/N$. Take a parity block starting at $s$ of length $b\le n-s$ and let $W$ be a cumulative weight at its end, $0\le W\le K$.
+
+\topic{Lemma 3 \quad Spacing of one list}
+Assume $n-L\le b+o(m)$. On the restricted frequencies the list
+\begin{equation}
+ \theta_\xi=[-3^{-W}\xi]_{2^{n-s}}/2^{n-s}
+ \label{phase}
+\end{equation}
+has at most $2^{(b-\alpha W)_++o(m)}$ entries in any arc of length $2^{-b}$, including multiplicities.
+
+\textbf{Proof.} Put $g=(b-\alpha W)_+$. Subdivide the $\xi$ range into $O(2^{g+\eps m})$ intervals of diameter at most $2^{n-g-\eps m}$. Fix $\eps>0$. Two entries belonging to the same interval and same phase arc as above would give
+\begin{align*}
+ 0<|u|&=|\Delta\xi|\le 2^{n-g-\eps m},&
+ u&=3^W a+2^{n-s}v,\quad |a|\le2^{n-s-b},\\
+ 2^M u&=Pz+r_0,& |r_0|&\le P2^{-L}.
+\end{align*}
+By (\ref{range}), $z,r_0$ are nonzero. Let $S(u)=2^{\nu_2(u)}3^{\nu_3(u)}$. For $U=2^M u$ and $Z=Pz$, use the forms $U,U-Z$ at infinity and the coordinates at 2 and 3 in [6]. Their product is at most
+\[
+ \frac{|u|\,|r_0|}{P S(u)} .
+\]
+This cannot be exponentially small. A fixed rational ratio on a subsequence would have to be one since $Z/U\to1$, contrary to $r_0\ne0$. All heights here and below are $2^{O(m)}$.
+
+\newpage
+\section{From spacing to sums of Fourier coefficients}
+It follows that $S(u)\le2^{b-g-\eps m+o(m)}$. Thus $a$ and $v$ are both nonzero, since $n-s\ge b$ and $\alpha W\ge b-g$. Now use
+\[
+ X=2^M3^W a,\qquad Y=2^{M+n-s}v,\qquad Z=Pz.
+\]
+At infinity take $X,X+Y,X+Y-Z$ and at 2 and 3 the coordinates. The product is bounded by
+\[
+ \frac{(2^{M+n-s-b}3^W)(2^{M+n-g-\eps m})(P2^{-L})}
+      {2^{2M+n-s}3^W P}
+ = 2^{n-b-L-g-\eps m}.
+\]
+This is exponentially small. A fixed nonzero integer relation $h_1X+h_2Y+h_3Z=0$ along a subsequence is impossible. If $h_2\ne0$ then $3^W\mid h_2v$, so $3^W\mid h_2u$, contradicting the bound for $S(u)$. Otherwise $h_3\ne0$ and $2^M\mid h_3z$, whereas $0<|z|\ll 2^{M+n}/P$. Thus each interval contains at most one such entry. Let $\eps$ be arbitrarily small. \hfill$\square$
+
+\topic{Lemma 4 \quad Testing a varying shift}
+Let $\pi$ be a subprobability mass on $\Z/2^n\Z$, and
+\[
+ \widehat\pi(\xi)=\sum_x\pi(x)\ee(\xi x/2^n),\qquad
+ g(v)=\frac{2^n}N\sum_{l=0}^{N-1}
+ \pi\!\left(v+\floor{(q_0\pm2^{M+n}l)/P}\right)
+\]
+with arbitrary integer $q_0$. Suppose on every restricted list of Lemma 3 one has $\sum_\xi|\widehat\pi(\xi)|^i\le U_i$ for $i=1$ or $2$. Then
+\begin{equation}
+ \max_v g(v)\ll m^2 U_1,\qquad
+ 2^{-n}\sum_v g(v)^2\ll m^2 U_2
+ \label{fouriertest}
+\end{equation}
+for the respective choices of $i$.
+
+\textbf{Proof.} The multiplier $a(\xi)$ from averaging the $N$ translations has modulus at most one. Fourier inversion and Parseval bound the two left sides by $\sum_\xi|\widehat\pi(\xi)|^i |a(\xi)|$. We spell out the floor correction next.
+
+\newpage
+\section{Keeping the floor and the true parity law}
+Set $q_l=q_0\pm2^{M+n}l$. Write
+\[
+ \ee\!\left(\frac{\xi\floor{q_l/P}}{2^n}\right)
+ =\ee\!\left(\frac{\xi q_l}{2^nP}\right)
+  \ee\!\left(-\frac{\xi[q_l]_P}{2^nP}\right).
+\]
+Expand the last factor as a function on $\Z/P\Z$. Its coefficient at least absolute frequency $j_0$ is $O(1/(1+|j_0|))$ by the geometric sum, with the trivial bound near zero. Each resulting average over $l$ has frequency $\pm2^M(\xi+2^n j_0)/P$. Its modulus is bounded by $\min(1,O(1)/(N\|\cdot\|))$, where $\|\cdot\|$ is distance to an integer. The sum of suprema of this bound over consecutive arcs of length $1/N$ is $O(m)$. Changing $j_0$ translates the arcs. Summing also over $j_0$ proves (\ref{fouriertest}). \hfill$\square$
+
+\topic{The fourth-moment inputs}
+At length $b$ and weight $w$ write
+\[
+ T_{b,w,\lambda}(\theta)=
+ \sum_{\wt U=w}\lambda^w(1-\lambda)^{b-w}\ee(\theta C(U)).
+\]
+We use the following variant of [4, Lemmas 9--10]. The proof and numerical certificates are given in Sections~\ref{fourthsec}--\ref{numsec}. Take $\lambda=0.6308$ or $0.63225$. A list with at most $2^{g+o(m)}$ entries in arcs of length $2^{-b}$ satisfies
+\begin{equation}
+ \sum_\theta |T_{b,w,\lambda}(\theta)|^4
+ \le 2^{g+\beta_\lambda b+o(m)} .
+ \label{fourth}
+\end{equation}
+On the grid of denominator $2^b$ with multiplicities at most $2^{g+o(m)}$ one can replace $\beta_\lambda$ by $c_2=0.000011$.
+
+A word of weight $W_{\rm end}$ gives the input $[-3^{-W_{\rm end}}C]_{2^n}$ by the affine identity. Thus, after fixing the block weights, the input transform factors into these polynomials at precisely (\ref{phase}), by (\ref{link}). A prescribed initial string contributes a phase of modulus one. Any enlargement to independent words of the fixed weights is done in the nonnegative count, before taking transforms.
+
+\newpage
+\section{Counting starts with a prescribed prefix}
+\topic{Proof of Theorem 2}
+Take $b=\floor{(L-t)/3}$ and $n=t+4b$. We may assume $b>0$. When $b=0$, one can pass to a subprogression of possible residues by the same spacing argument below using a point mass at the prescribed prefix. In detail, for $n=t$ two frequencies in one restricted arc have $|u|\le2^t$ in the two-variable argument on page~5. Subdivide by $2^{\eps m}$ first. As $t\le L$ this bounds the list size by $2^{o(m)}$ and Lemma 4 gives the result. This includes $t=0$ by the trivial one-point transform.
+
+For the sequence on page~4 cancel $3^u$ in the step. An integral numerator offset is obtained by replacing $A y_0/3^u$ by its floor, which does not affect the outer floor. In Lemma 4 take $P=3^{k-u}$ and $M=m+h+a-n$. We have $n\le4J/3+O(1)$ and $\log P\ge h+O(1)$, so (\ref{range}) holds. The step exponent may be taken $O(m)$, since for $N\ge2$ the progression lies in $[0,D)$ and $N=1$ is trivial.
+
+Fix the weights in the four blocks of length $b$ after the prefix. Use a point mass on the prescribed string and product mass of parameter $\lambda$ on the four blocks. Survival implies $\alpha W\ge s+b$ at each block end, so $g=0$ in Lemma 3. The last list lies on the complete binary grid. Apply H\"older to the four factors in (\ref{fourth}) to get
+\[
+ U_1\le2^{(3\beta_\lambda+c_2)b/4+o(m)} .
+\]
+The negative log mass of the free blocks is at most $4b d_\lambda+p\ell_\lambda e_t$ with $d_\lambda=d+\KL_2(p\Vert\lambda)$, since their total weight is at least $4pb-pe_t$. Lemmas 1 and 4, summed over polynomially many profiles and corrections, now bound the log count by
+\[
+ L-n+4bd_\lambda+p\ell_\lambda e_t+(3\beta_\lambda+c_2)b/4+o(m).
+\]
+Substitution proves (\ref{local}) with
+\begin{equation}
+ \kap=\big(4d_\lambda-1+(3\beta_\lambda+c_2)/4\big)/3 .
+ \label{kappa}
+\end{equation}
+Taking a full bin, $t=0$ and step one gives (\ref{ceiling}). \hfill$\square$
+
+\newpage
+\section{What one interior window forces}
+\topic{Corollary 5 \quad A test for the same lifts on the genuine middle}
+Fix a bin and a cut $i$ with $W(i)$ prescribed. Put $b=\floor{J/3}$, $n=4b$, and assume $i+n\le m$ and $\alpha(k-W(i))\ge n+\delta m$ for fixed $\delta>0$. Prescribe the four block weights. Write
+\[
+ d_i^-=e_i-\min_{l\ge i} e_l,\qquad
+ g_v=\big(b-\alpha(W(i+vb)-W(i))\big)_+\quad(1\le v\le4).
+\]
+If $d_i^-\le d_0$ on the family, the number of hits there satisfies
+\begin{equation}
+ \log\#\le\kap J+d_0-p\ell_\lambda(e_{i+n}-e_i)
+                  +\tfrac14\sum_{v=1}^4g_v+o(m).
+ \label{interior}
+\end{equation}
+
+\textbf{Proof.} At this cut use $P=3^{k-W(i)}$ and $M=m+h-i-n$ in Lemma 4. The step numerator is $2^{m+h-i}$ and $M-\log P=h-n-e_m+e_i$, a positive linear margin. Each label admits only $O(m)$ original words by Lemma 1. There are $O(m2^{d_0})$ possible corrections in (\ref{residual}). For each correction test the four blocks starting from that integer. The local cumulative weights give precisely the losses $g_v$ by Lemma 3. Their negative log mass is $nd_\lambda-p\ell_\lambda(e_{i+n}-e_i)$. This proves (\ref{interior}). \hfill$\square$
+
+\topic{A useful specialization}
+If $e_i$ is a minimum among all subsequent heights then $d_i^-=0$ and $g_v=0$ for all four blocks. At such a cut a rise of $H$ over the window saves another $p\ell_\lambda H$ bits. For a bin with $2^s$ hits, fixing the cut weights at polynomial cost cannot permit a profile above the ceiling (\ref{interior}). One may choose any bounded number of windows, including overlapping ones, and take the smallest of their ceilings.
+
+Multiplying the individual savings would require a further proof. Each test is imposed on the same label $\nu$, with a new floor and suffix correction. The estimates do not give independence across windows.
+
+\newpage
+\section{A restriction on nine simultaneous labels}
+In (\ref{fixed}) the label $\nu$ is still free in $[0,G)$. One benefit of (\ref{local}) is a test that uses only the remaining $J$ bits, irrespective of the size of the full quotient. Consider a bin of size $H\ge2^s$ and sample nine hits there with replacement. The sampling can also be from any specified subfamily of that size.
+
+\topic{Corollary 6 \quad Prescriptions using the other eight hits}
+After seeing eight of the hits, prescribe for the ninth a progression of $2^L$ labels as in Theorem 2 and a prefix of length $t\le L$ and height $e_t$. The progression itself may depend on those eight hits and the bin. For any fixed $\epsilon>0$ the probability of success is at most $2^{-\epsilon m+o(m)}$ whenever
+\begin{equation}
+ \kap(L-t)+p\ell_\lambda e_t \le s-\epsilon m .
+ \label{nine}
+\end{equation}
+The same deletion works simultaneously in every slot for any $2^{o(m)}$ specified rules. This is a relative bound, so along a sequence of violations deleting these tuples preserves the violating exponential rate.
+
+\textbf{Proof.} The prescribed label gives $y=Gz'+\nu$, leaving the step unchanged. Apply Theorem 2 and divide by $H$, conditional on the observations. Use the union bound. This does not allow a rule to consult the ninth hit before making its prescription. \hfill$\square$
+
+For example, to detect a pair with a common initial parity string and a common final string with $u\le j$ ones, prescribe the initial string of one and require the other's $\nu$ to agree modulo $3^u$. Indeed that final string fixes $C$ modulo $3^u$ and hence fixes $y$ there. The label list has $L=\alpha(j-u)$. One can additionally prescribe agreement modulo $2^v$ on the labels, replacing $L$ by $(\alpha(j-u)-v)_++O(1)$ for a nonempty list.
+
+\callout{At an intermediate level the lifts can be numerous and spread over the whole interval. This test controls clustering along short progressions. We next consider a different failure mechanism in which the \emph{shifts themselves} cluster on a small union of translates.}
+
+\newpage
+\section{A second moment for a genuine middle word}
+\topic{Theorem 7 \quad Testing a set of shifts}
+Keep the cut $a=m-B$ of (\ref{fixed}). Fix a second cut $f<a$ and its weight. Write
+\[
+ n=a-f,\quad v=W(a)-W(f),\quad M_0=3^v,\quad
+ e_f,e_a=o(m),\qquad n\le2J+o(m).
+\]
+Assume the two heights are nonnegative and sublinear, with a nonempty group. Take $\lambda=0.6308$. They give $\log M_0=n+o(m)$. The same result holds with $r=0$ in the definition of $B,L',\mu$ and $R'$. In $\Z/M_0\Z$ let $\mathcal K$ be the list with multiplicity
+\[
+ k_l=\floor{\mu l/L'}\bmod M_0,\qquad 0\le l<G.
+\]
+Let $X$ be the local link of a uniformly sampled legal middle word on $[f,a)$, and let $U$ be independently uniform on this list. Then
+\begin{align}
+ M_0\sum_q\pr(2^{-n} X+U=q)^2
+ &\le2^{\gamma n+o(m)},\label{energy}\\
+ \gamma&=2\KL_2(p\Vert\lambda)+(\beta_\lambda+c_2)/4
+ <0.000236 .\nonumber
+\end{align}
+In particular for any set $Z\subseteq\Z/M_0\Z$,
+\begin{equation}
+ \pr(2^{-n} X\in Z)
+ \le 2^{\gamma n/2+o(m)}
+       \left(\frac{|Z+\mathcal K|}{M_0}\right)^{1/2}.
+ \label{expansion}
+\end{equation}
+The last cardinality ignores multiplicities. Both conclusions also hold for an independent random translate of $2^{-n}X$.
+
+\topic{Proof, first step}
+There are $2^{dn+o(m)}$ legal choices. For the lower bound use all strings above the chord joining the two endpoints, by rotating at a minimum of the centered walk. The upper bound is binomial, since $\alpha v=n+o(m)$, with the case $n=o(m)$ immediate. Give a word the product mass of parameter $\lambda$. To return to the uniform probability costs a factor $2^{n\KL_2(p\Vert\lambda)+o(m)}$.
+
+\newpage
+\section{Changing from high trits to input bits}
+Write $p_X=[2^{-n}X]_{M_0}$. If $p_X+k_l=q$ modulo $M_0$, the middle input must be
+\begin{align}
+ [-M_0^{-1}X]_{2^n}
+ &=\left[\floor{\frac{2^n(q-\floor{\mu l/L'})}{M_0}}
+                  -\floor{\frac{X}{M_0}}\right]_{2^n}\nonumber\\
+ &=\left[\floor{\frac{2^n q}{M_0}}+
+   \floor{\frac{-2^n\mu l}{M_0 L'}}+d'\right]_{2^n}.
+ \label{trans}
+\end{align}
+For the first equality subtract the congruent integers before dividing by $M_0$. For the second, $2^n/M_0=2^{o(m)}$ and $X/M_0\le m2^{e_f}/3$. Thus the integer $d'$ has $2^{o(m)}$ possible values uniformly. The input determines the middle word. This step uses its genuine link, including the carry into the next block.
+
+Apply Lemma 4 with $P=M_0 L'$, $2^M=\mu$ and $N=G$. The margins in (\ref{range}) hold because $\log L'\ge J+O(1)$ and $h>\log(M_0L')+\delta m$ for some fixed $\delta>0$. Split into two blocks of lengths $\floor{n/2}$ and $\ceil{n/2}$. Fix the intermediate weight and enlarge to the two independent blocks. Each length is at least $n-\log G-o(m)$. The cumulative weights satisfy Lemma 3 with loss $o(m)$ by survival and $e_f=o(m)$.
+
+Cauchy--Schwarz and (\ref{fourth}) give $U_2\le2^{(\beta_\lambda+c_2)n/4+o(m)}$ since the second grid is complete up to multiplicities. Summing profiles costs only a polynomial in the second norm. In (\ref{trans}), $q\mapsto\floor{2^n q/M_0}$ has multiplicity $2^{o(m)}$. More explicitly the probability at $q$ is bounded above by
+\[
+ 2^{n\KL_2(p\Vert\lambda)-n+o(m)}
+ \sum_{d'}g\!\left(\floor{2^n q/M_0}+d'\right)
+\]
+with the enlarged product mass in $g$, or summed over the polynomially many profiles. Squaring, summing and applying (\ref{fouriertest}) proves (\ref{energy}). If $2^{-n}X\in Z$ then its sum with $U$ is in $Z+\mathcal K$, giving (\ref{expansion}) by Cauchy--Schwarz. Mixing independent translates contracts the second norm. \hfill$\square$
+
+\newpage
+\section{Which sets of shifts must expand?}
+Fix the two cut weights of Theorem 7 and the low class $c$. Let $H^f_{B,c}$ be the part of $H_{B,c}$ in this group, with the value of $W(f)$ understood. Write $N_f=\sum_z H^f_{B,c}(z)$. Under its uniform word law the earlier word, the middle word, and the tail satisfying $c$ form independent choices. Multiplying (\ref{fixed}) by $\mu$ and reducing modulo $M_0$ gives
+\begin{equation}
+ [\mu z]_{M_0}=\left[2^{-n} X+
+   \frac{T-\mu [Y_T]_{L'}}{L'}\right]_{M_0}.
+ \label{push}
+\end{equation}
+Here the contribution of the word through $f$ vanishes exactly. Thus for any collection $\mathcal Z$ of full shifts in $\Z/R'\Z$,
+\begin{equation}
+ \sum_{z\in\mathcal Z} H^f_{B,c}(z)
+ \le N_f\, 2^{\gamma n/2+o(m)}
+ \left(\frac{|[\mu\mathcal Z]_{M_0}+\mathcal K|}{M_0}\right)^{1/2}.
+ \label{mass}
+\end{equation}
+This is an estimate on the mass of the original hits. The auxiliary average over $\mathcal K$ is used only to prove it.
+
+\topic{Corollary 8 \quad An intermediate-level test}
+For each $B,c$ in such a group let $\mathcal Z$ consist of the shifts at level $s$, meaning $H^f_{B,c}\ge2^s$. Keep only those classes for which
+\begin{equation}
+ \frac{|[\mu\mathcal Z]_{M_0}+\mathcal K|}{M_0}
+ \le 2^{0.002m-16s-\gamma n} .
+ \label{small}
+\end{equation}
+Their sum of $2^{9s}|\mathcal Z|$ satisfies the target (\ref{target}).
+
+\textbf{Proof.} Multiply (\ref{mass}) by $2^{8s}$, substitute (\ref{small}) and sum the masses $N_f$ over the classes. The total is at most $2^{h+1}=O(R)$. The same proof applies to subsets of the level satisfying (\ref{small}). \hfill$\square$
+
+This test is useful for sets with a small sum with the indicated list. A set of small cardinality can still expand to the entire group. At high $s$ the right side of (\ref{small}) can even be smaller than the fraction occupied by one translated list.
+
+\newpage
+\section{Testing the packing in the earlier comparison}
+\topic{Theorem 9 \quad The true middle words escape the chosen translates}
+Use the original parameters in [1, Theorem 6], at $k=\ceil{pm}$. Here $r=0$, $a=\floor{\log R}$, $B=m-a$, $f=\floor{0.879m}$, $g=\floor{0.947m}$ and $c_0=a-g$. The weights at $f,g,a$ are $\ceil{pf},\ceil{pg},k-j$. Take the middle product of the paths on or above the two chords on $[f,g)$ and $[g,a)$, and use their genuine link $X$. Put
+\[
+ U_*=\ceil{kD/(3\cdot2^a)},\qquad
+ \chi(S)=[(S-\mu[\mu^{-1}S]_G)/G]_{M_0},\qquad
+ H_*=\chi(\{0,\ldots,U_*\}).
+\]
+Let $\mathcal A$ be \emph{any} union of at most $T_0$ translates of $H_*$ where
+\begin{equation}
+ \log T_0\le\log M_0-J-(1-d)c_0+o(m).
+ \label{budget}
+\end{equation}
+The fraction of this product with $[2^{-n}X]_{M_0}\in\mathcal A$ is at most
+\begin{equation}
+ 2^{-((1-d)c_0-\gamma n)/2+o(m)}<2^{-0.000065 m}
+ \label{escape}
+\end{equation}
+eventually. The same holds for the true full hits with $[\mu z]_{M_0}\in\mathcal A$, even after any independent choice of the suffix distribution.
+
+\topic{Proof}
+Here $\log R=dm+O(1)$, $J=(1-d)m+O(1)$ and $n=(d-0.879)m+O(1)<2J$. Both endpoint heights are bounded. The two-chord restriction retains $2^{dn+o(m)}$ choices by the rotation argument, so incurs only a subexponential factor in Theorem 7.
+
+For $r=0$, $\mathcal K$ consists of $\floor{\mu l/G}$ modulo $M_0$. We have
+\[
+ \chi(S)=[\floor{S/G}-\floor{\mu[\mu^{-1}S]_G/G}]_{M_0},
+ \qquad U_*/G=O(m) .
+\]
+Differences of two floors in $\mathcal K$ have at most two possible values per index difference. Hence $|H_*+\mathcal K|\le O(m)G$.
+
+\newpage
+\section{How many local exchanges must change?}
+By (\ref{budget}), $|\mathcal A+\mathcal K|/M_0\le 2^{-(1-d)c_0+o(m)}$. Equation (\ref{expansion}) proves (\ref{escape}), including the version with independent tails. \hfill$\square$
+
+The comparison in [1, pp.~15--19] retains at least half the choices on $[f,g)$ and every choice on $[g,a)$ for each retained word. It puts \emph{all} their modified middle images in such a union. Its number of centers is $\ceil{8B_* M_0/(2^{c_0}(U_*+1))}$ with $B_*=2^{dc_0+o(m)}$, satisfying (\ref{budget}). Thus the quantitative conclusion differs even though both rules have a single completion set.
+
+\topic{Corollary 10 \quad A local consequence of the commutator}
+For $D_U=2^{|U|}-3^{\wt U}$ the commutator of [2, (75)] is
+\[
+ C(UV)-C(VU)=D_U C(V)-D_V C(U).
+\]
+Equation (\ref{link}) proves it also for binary substrings. Moving the bit one place later, $10\to01$ at positions $i,i+1$ of the middle, changes $X$ by exactly
+\begin{equation}
+ 2^i3^{v_{\rm right}},\qquad v_{\rm right}=\#\text{ ones strictly after the pair}.
+ \label{edge}
+\end{equation}
+Consider any extension of the modified rule to the entire two-chord product. Even modulo $M_0$, (\ref{edge}) must fail on some legal exchange at each of more than $0.000005m$ different positions, eventually.
+
+\textbf{Proof.} Let $\mathcal D$ be the set of offsets $[2^{-n}(\widetilde X-X)]_{M_0}$ on the product. The true images of at least half the product must lie in $\mathcal A-\mathcal D$. The proof of Theorem 9 applied to the enlarged union gives
+\begin{equation}
+ \log|\mathcal D|\ge (1-d)c_0-\gamma n-o(m)>0.000131 m .
+ \label{offset}
+\end{equation}
+Cut at $g$ and also between adjacent bits at each exceptional position. Fix the weight of every resulting piece. In one piece, move ones left until they are all at the start. Each exchange only raises the path, preserves the two-chord conditions and leaves the other pieces unchanged. The offset stays constant along this connected set, by (\ref{edge}).
+
+\newpage
+\section{Reconstituting an integer link}
+If there are $b$ exceptional positions the number of offsets is therefore at most the product of one plus the piece lengths, over at most $b+2$ pieces. By concavity,
+\[
+ \log|\mathcal D|\le(b+2)\log(1+n/(b+2)).
+\]
+At $b\le0.000005m$ this is below $0.000070m$ eventually, contradicting (\ref{offset}). \hfill$\square$
+
+\textbf{Range of the argument.} The variant on pages 20--21 of [1] takes $f=\floor{0.790m}$. Its length $n$ exceeds $2J$ by a linear amount. The two lists in Theorem 7 no longer have the required spacing bound by this proof. There is no exclusion of that longer packing here.
+
+\topic{Proposition 11 \quad Conjecture 5 of [2] in its stated variables}
+Given a positive odd link $L_0$ and a number $v$ of generators, there is at most one sequence of the first $v-1$ gaps in a T-word with that link. Only finitely many $v$ can occur. The last gap is excluded as in the conjecture.
+
+\textbf{Proof.} With one generator the link must equal 1. For $v>1$, separating the first $ud^{x_1}$ in (\ref{link}) gives
+\[
+ L_0=3^{v-1}+2^{x_1}L_1,\qquad L_1>0\text{ odd}.
+\]
+Thus reject a nonpositive difference, and otherwise set
+\[
+ x_1=\nu_2(L_0-3^{v-1}),\qquad
+ L_1=(L_0-3^{v-1})/2^{x_1}.
+\]
+Check $x_1\ge1$ and continue with $v-1$. The last link must be 1, which is also sufficient by reversing the equations. Finally $3^{v-1}\le L_0$. This proves finiteness as well as uniqueness at fixed $v$. \hfill$\square$
+
+For the three examples in Conjecture 5 of [2], the link 13 has no solution, 5 has the single list $(1)$, and 19 has $(4)$ and $(1,1)$. Without a specified total length the final generator can contain arbitrarily many trailing divisions. At fixed length its gap is determined too. The upper bound on the number of hits still needs to count how many \emph{different} links can pass in a bin. Uniqueness for a given link cannot do that by itself.
+
+\newpage
+\section{Finite high-digit counts}
+The file \texttt{link\_counts.csv} contains 68 groups. The program enumerates every surviving input in the five cases below. For each it checks (\ref{residual}) at every cut, including the actual shortcut iterations starting at the integer $x_0$. It then applies (\ref{push}) in selected groups. For the finite examples we allow smaller values of $h$ to give the bin more than one low trit.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$&$k$&$h$& $j$ & $r$ & Groups & Hits in groups \\ \midrule
+12&8&8&3&1&9&85\\
+19&12&18&1&0&2&346\\
+19&12&14&3&1&12&525\\
+19&12&10&6&2&27&2652\\
+19&12&6&8&2&18&2652\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We set $v=\min(k-j-r,2j)$, $f=\floor{\alpha(k-j-r-v)}$ and keep the indicated weight $k-j-r-v$ at $f$. The word counts in the last column use this selection. Enumerating all pairs of middle links and admitted tails, then multiplying by the number of earlier words, recovers each projected histogram exactly. The second norm after translation obeys the contraction in Theorem 7 in every case.
+\begin{center}
+\includegraphics[width=.98\linewidth]{build/link-plot.pdf}
+\end{center}
+{\small\color{slate}At $(m,k,h,B,c)=(19,12,14,7,2)$, $M_0=729$ and $G=27$. There are 19 middle words and three tails. The 57 hits occupy 57 residues. Adding the shift list to the middle alone occupies 321 residues, and adding it to all hits occupies 565. Each curve ranks its own residues. The example illustrates why smoothing does not give a bound of the same size on the original peaks.}
+
+\newpage
+\section{The fourth-moment constants}\label{fourthsec}
+Here are the estimates used in (\ref{fourth}). Write $\ell_t=\log(t/(1-t))$, $\tau=1295/2048$ and
+\begin{equation}
+ c_3=0.00143982,\qquad
+ \beta_\lambda=p c_3+4\big(\KL_2(p\Vert\tau)-\KL_2(p\Vert\lambda)\big).
+ \label{beta}
+\end{equation}
+For $\lambda=0.6308$ and $0.63225$ the verifier checks $\beta_\lambda>c_2$ and $c_3+4(\ell_\lambda-\ell_\tau)<0$.
+
+\topic{Lemma 12 \quad Sampling at the binary scale}
+Equation (\ref{fourth}) holds with (\ref{beta}).
+
+\textbf{Proof.} Use two laws on residues as in [4, Lemma 9]. At depth $l$, the binary law is the input for independent parities with probability $\lambda$ of one. For the ternary law let $g_1,g_2,\ldots$ be the lengths up to successive ones, including each one, for independent parities of parameter $\tau$. Its residue is
+\[
+ \sum_{i=1}^l 3^{i-1}2^{-(g_1+\cdots+g_i)}\bmod 3^l .
+\]
+For base $q=2,3$, the sum of fourth powers of the absolute Fourier coefficients of the law is $O(2^{c_q l})$, verified below. On the complete binary grid, orthogonality counts equality of two sums of two links modulo $2^b$. Multiply all four by $-3^{-w}$ to get input residues and drop the weight constraints, proving the grid claim.
+
+For a sparse list, follow [4, Lemma 10]. Fix the first position $i$ of the maximum of $i+\alpha(w-W(i))$ and put $w'=w-W(i)$ and $M'=2^i3^{w'}$. Fix $w'$ as well. The polynomial part $T$ has degree at most $b M'/3$ and $M'\ge2^b$. Averaging $|T|^4$ over arcs of length $2^{-b}$ around the sample points and integrating its absolute derivative gives
+\[
+ \sum |T(\theta_\xi)|^4
+ \le 2^{g+o(m)}(2^b+O(bM'))\int_0^1 |T|^4 .
+\]
+For the derivative use Cauchy--Schwarz on $T^2$ and its derivative, then Parseval.
+
+\newpage
+\section{Changing the law on the final part}
+The integral counts equality of two sums of two integer links. By (\ref{link}) this forces separate congruences for the first parts modulo $2^i$ and the last parts modulo $3^{w'}$. We may then drop the maximum condition. For the first parts apply the binary law above. For the last parts multiply by $2^{-(b-i)}$, read backwards and extend with fresh bits after the $w'$th one. Change their parameter to $\tau$ before dropping the weight test.
+
+If $i<b$, put $a_0=w'/(b-i)\ge p$. Including all four changes of measure gives
+\begin{align*}
+ \log\left(M'\int_0^1 |T|^4\right)
+ &\le c_2 i+(b-i)B(a_0)+O(1),\\
+ B(a_0)&=a_0c_3+4a_0\log(\lambda/\tau)
+       +4(1-a_0)\log((1-\lambda)/(1-\tau)).
+\end{align*}
+Its slope is negative and $B(p)=\beta_\lambda$. For $i=b$ only the binary term is needed. Combining the polynomially many choices in the fourth norm proves Lemma 12. \hfill$\square$
+
+\topic{From one primitive sum to all lengths}
+Write $A_l$ for the full Fourier fourth sum and $D_l=A_l-A_{l-1}$ for the sum on unit frequencies, with $A_0=1$. For either law [4, Lemma 9] gives $D_{s+l}\le A_sD_l$. Indeed conditional on the first $s$ symbols or gaps, the high residue is a translate of an independent lower-depth law times a unit. Summing over the lifts of each unit frequency first forces the low signed sum of four residues to vanish. H\"older on the remaining frequencies gives the bound. It follows that $A_{s+l}\le(1+D_l) A_{s+l-1}$.
+
+For the binary law at $\lambda=0.6308$ use the previous depth-20 value in [4]. For $0.63225$, round the input density up to the $2^{-17}$ grid as there. The squared mean of the half-difference of its autocorrelations at opposite shifts is
+\[
+ B_2=\frac{5019129870125116371158438446152027}{2^{129}} .
+\]
+By Parseval on the odd frequencies and Minkowski,
+$\log(1+D_{20})\le\log(1+(B_2^{1/4}+32\cdot2^{-17})^4)<0.000011$.
+
+\newpage
+\section{The ternary calculation at depth 23}\label{ratesec}
+Write $f_l$ for the ternary transform with positive exponential and $f_0=1$. Conditioning on the first bit gives
+\[
+ f_l(2^{i+1})=\tau\ee(2^i/3^l) f_{l-1}(2^i)+(1-\tau)f_l(2^i).
+\]
+The powers of two run through the units, since $\nu_3(4^{3^u}-1)=u+1$. After $3^{l-1}$ steps the values conjugate, so the half orbit suffices. We evaluate the recurrence with integer arithmetic.
+
+\topic{How the segments fit together}
+Through level 17 store the half orbit, starting the recurrence at index $-64$ with zero at each new level. For the six further levels take $L_0=3^{17}$. At level $18+i$ compute $3^i$ segments, with indices $j+tL_0$, $0\le t<3^i$. Split $0\le j<L_0$ into two consecutive halves, running each independently from 384 indices before its beginning. At each $j$ update the deepest level first so every segment uses the preceding level's old value. When the preceding width is $w$, use segment $t\bmod w$ and conjugate if $\floor{t/w}$ is odd. The first level reads the stored half orbit with its conjugate extension.
+
+\topic{Fixed-point error}
+Use $S=2^{59}$. As in [4] enclose $\pi$ by Machin's formula and use a degree-63 Taylor polynomial for seeds with exponents $1,2^{13},2^{26}$, each to complex error $<2/S$. Split each power-table index into three base-$2^{13}$ digits, enough since $3^{23}<2^{39}$. Each component table uses at most 8192 powers. A complex truncation costs $<2/S$. The error increases by less than $5/S$ per step while below $41000/S$, proving this bound by induction. Combining three entries costs at most $124000/S$ in total error.
+
+With preceding modulus bounded by two, each level has at least 64 accurate warmup steps. A bound on the retained error is
+\[
+ 23\left((1-\tau)^{64}+\frac{248004}{\tau S}\right)<2\cdot10^{-11}.
+\]
+Indeed the old error contracts by $1-\tau$, and the preceding-level error enters with coefficient $\tau$. The bound of two for all computed values follows by induction on the levels from the phase error, including during warmup.
+
+\newpage
+\section{Checking the numerical margins}\label{numsec}
+For the computed complex values $\widetilde f$ in the half orbit at depth 23, the last numerator of \texttt{data/link\_ternary.csv} is
+\begin{align*}
+ N_3&=2\sum\left(\floor{S|\widetilde f|^2}+1\right)^2\\
+ &=331809851345108431085018990726954 .
+\end{align*}
+Set $B_3=N_3/S^2$. Since $2\cdot3^{22}<501^4$, Minkowski in the unnormalized fourth norm gives
+\[
+ \log(1+D_{23})\le
+ \log\left(1+\left(B_3^{1/4}+501\cdot 2\cdot10^{-11}\right)^4\right)
+ <0.00143982.
+\]
+This proves the remaining input to Lemma 12. All products of complex coordinates use signed 128-bit intermediates. Before each addition to the fourth sum the code checks that the previous sum is below $2^{124}$ and the rounded square below $2S$. These tests also leave room for combining both halves and doubling.
+
+\topic{What changes in the estimates}
+Here are upper bounds using (\ref{beta}). The last column gives the cost per trit for the next section.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$\lambda$ & $\beta_\lambda$ & $\beta_\lambda/p$\\\midrule
+0.6308 & 0.00093234 & 0.001478\\
+0.63225 & 0.00091093 & 0.001444\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the first parameter (\ref{kappa}) gives $\kap<0.933509$, and (\ref{energy}) gives $\gamma<0.000236$. The margin in (\ref{offset}) has rate
+\[
+ (1-d)(d-0.947)-\gamma(d-0.879)>0.000131 .
+\]
+The rate of the upper estimate from exceptional exchanges is bounded by $\delta\log(1+(d-0.879)/\delta)<0.000070$ at $\delta=0.000005$. The script uses rational enclosures throughout, evaluating expressions before rounding for display.
+
+\newpage
+\section{How many high digits can be tested jointly?}
+Choose a bounded number of disjoint runs of trits of $y$ in $[j,k)$. Group them consecutively from low to high. Group $i$ starts at digit $d_i$, ends just before $b_i$, and prescribes $q_i$ trits. Write $b_0=0$ and $q=\sum q_i$. For assignments $u$ to these trits put
+\[
+ D_u=\frac{3^q}{R}\#\{w\in\mathcal W:\text{ assignment }u\},\qquad
+ \langle F\rangle=3^{-q}\sum_u F(u).
+\]
+The following tests also hold for any subfamily with the same denominator.
+
+\topic{Theorem 13 \quad Second and ninth moments of the means}
+Under the gap condition $d_i-b_{i-1}\ge q_i$ one has
+\begin{equation}
+ \log\langle D_u^2\rangle
+ \le 2m\KL_2(\sigma\Vert\lambda)+c_2m/2+(\beta_\lambda/p)q+o(m)
+ \le 0.000553m+o(m)
+ \label{second}
+\end{equation}
+with $\lambda=0.63225$. This allows $q$ up to half the total weight, subject to the gaps. In particular one can take a single run $[j,2j)$, three times the length of the low class used in (\ref{fixed}).
+
+With $d_i-b_{i-1}\ge3q_i$ one has
+\begin{equation}
+ \log\langle D_u^9\rangle\le
+ 8\left(m\KL_2(\sigma\Vert\lambda)+c_2m/4+(\beta_\lambda/p)q\right)+o(m).
+ \label{proj}
+\end{equation}
+This is below $0.001m$ eventually for $q\le0.054m$ uniformly, or for $q\le0.082m$ at $k=\ceil{pm}$ with $\lambda=0.6308$. The analogous digit budgets in [1] are $0.019m$ and $0.060m$.
+
+\topic{The test on actual heavy shifts}
+If $\mathcal E$ is a set of bins with $F(z')\ge2^s$ and their assignments occupy a fraction $\rho$ of all $3^q$ possibilities in (\ref{second}), then
+\begin{equation}
+ 2^{9s}|\mathcal E|\le R\,2^{8s+0.000553m/2+o(m)}\sqrt{\rho}.
+ \label{projset}
+\end{equation}
+Indeed $2^s|\mathcal E|$ is bounded by the total mass on those assignments. Use Cauchy--Schwarz. This estimate allows arbitrary dependence among all the selected digits.
+
+\newpage
+\section{The calculation for joint assignments}
+\topic{Proof of Theorem 13}
+As in [1, pp.~9--10], fix the boundaries of the shortest suffixes containing $b_i$ ones. Within the intervening piece of weight $b_i-b_{i-1}$ mark the last $2q_i$ ones in two blocks of weight $q_i$ for (\ref{second}), or $4q_i$ in four such blocks for (\ref{proj}). Fix all boundaries and weights at polynomial cost. Enlarge the choices in product mass before taking transforms.
+
+Fix the pieces to the right. Earlier pieces cannot affect the current assignment. For each individual run $[d',d'+r')$ in this group, the Fourier expansion of its indicator as a function of $y$ has terms
+\[
+ a_\xi\,\ee(\xi y/3^{d'+r'})\,\ee(-\xi u'/3^{r'}),\qquad
+ |a_\xi|\le\min(3^{-r'},1/|\xi|)
+\]
+at least absolute frequencies, with the first bound at zero. Use consecutive strips of $3^{r'}$ frequencies, so the sum of the strip maxima is $O(m)3^{-r'}$. In a box of strips the assignments give orthogonal characters as the frequency tuple varies. This last fact lets two blocks suffice for the second norm.
+
+For each marked block the phase list in that box satisfies [1, Lemma 2] at resolution $3^{-q_i}$, as extended on page 10 there. Indeed its number of subsequent ones is at most $b_{i-1}+3q_i$ for four blocks or $b_{i-1}+q_i$ for two, in either case at most $d_i$. Lower pieces change only the phases of the coefficients. For a marked block of length $B$ we have
+\[
+ \sum_{\text{box}}|T_{B,q_i,\lambda}(\theta)|^4
+ \le 2^{c_2 B+(\beta_\lambda/p)q_i+o(m)} .
+\]
+To see this, in the proof of Lemma 12 integrate on arcs of length $3^{-q_i}$ instead, using $M'\ge3^{q_i}$. In the last part $B(a_0)\le\beta_\lambda$ and its length is at most $w'/p\le q_i/p$. The first part costs at most $c_2 B$. This proves the claimed estimate even for $2^B<3^{q_i}$.
+
+\newpage
+\section{Composing the conditional bounds}
+Multiply the mass of the current assignment by $3^{q_i}$ and use the normalized norm over its assignments. For two blocks, Parseval in each box bounds the squared second norm by the sum of the squared products of the transforms, times squared coefficient maxima and the normalization. Cauchy--Schwarz on this sum uses the two fourth bounds just proved. Sum boxes by the triangle inequality, so the coefficient maxima cancel the normalization up to polynomial factors. For four blocks use the sum of absolute products and H\"older directly. If the entire piece has length $B_i$, the resulting costs are
+\[
+ \begin{array}{ll}
+ \text{two blocks, second norm} &
+  2^{c_2 B_i/4+(\beta_\lambda/p)q_i/2+o(m)},\\
+ \text{four blocks, maximum} &
+  2^{c_2 B_i/4+(\beta_\lambda/p)q_i+o(m)} .
+ \end{array}
+\]
+Any unmarked part contributes at most one by its total mass.
+
+For clarity, let $v$ be an assignment on the lower groups. Write the joint density at $(v,u_i)$ as a sum over right pieces giving $v$, with nonnegative weights, of the conditional densities at $u_i$. The weights sum to the lower density at $v$. By the triangle inequality the norm in $u_i$ is at most that lower density times the current cost, uniformly in $v$. Taking the norm in $v$ and repeating proves the product bound. No independence of the assignments was assumed.
+
+Since $\sum B_i\le m$, converting the full mass to the density $D_u$ costs just $2^{m\KL_2(\sigma\Vert\lambda)+O(1)}$. Square the two-block estimate to get (\ref{second}), using $2q\le k$ for the numerical claim. In the four-block case use $\langle D_u\rangle=O(1)$ and the eighth power of the maximum. Convexity in $\sigma$ reduces the uniform evaluations to the endpoints. This proves (\ref{proj}). \hfill$\square$
+
+\callout{Equations (\ref{second}) and (\ref{proj}) take the power after pooling the bins that have the same observed digits. A level set can have tiny total size while meeting nearly every pool. Equation (\ref{projset}) quantifies the range where this distinction matters.}
+
+\newpage
+\section{The separate ATG price estimate}
+\topic{Theorem 14 \quad Unit equilateral placement}
+Let $X_k$ be the distinct first endpoints of surviving words of weight $k$ from inputs $0\le x_0<Q$, reduced modulo $Q$. Let $Y_k$ be continuation inputs modulo $Q$ with $W(i)\ge pi-(\sigma-p)m$ throughout. Put $r_s=|X_k\cap(Y_k-s)|$. For the tensor
+\[
+ \sum_{s\bmod Q}\ \sum_{\mathbf z\in(X_k\cap(Y_k-s))^{48}}
+ e_{\mathbf z}\otimes e_{\mathbf z+s}\otimes e_s
+\]
+at the three sites of [3, Theorem 14], the grouping quantity and price satisfy
+\begin{equation}
+ \log\Lambda\le30.410547m+o(m),\qquad
+ \boxed{\PP\le45.61582m+o(m).}
+ \label{price}
+\end{equation}
+Independently the count $h_u$ of all two-block survivors at a fixed upper address $u$ satisfies $\log\max_u h_u\le\kap m+o(m)$, including weights outside the stated range.
+
+\topic{Proof of the address bounds}
+Let $b=\floor{m/3}$. Test the first $m+b$ parities of $x_0+Qu$. Use [4, Lemma 11] with the new Lemma 12. The initial $m-3b$ parities are fixed in each summand. In any frequency interval of length $2^b$ the first three blocks of length $b$ have sparse lists by [4], and the last has the complete grid. The sum of maxima of the normalized interval transform over the strips is $2^{-b+o(m)}$. At $\lambda=0.6308$ the negative log mass is at most $(m+b)d_\lambda$ by survival. The four factors therefore give
+\[
+ \log h_u\le(m+b)d_\lambda-b+(3\beta_\lambda+c_2)b/4+o(m),
+\]
+as claimed by (\ref{kappa}).
+
+For the tensor, group shifts by $s\bmod 2^b$. As in [1, Theorem 9], $s=Du$ fixes $u\bmod 2^b$. Each row in the union for a group has a distinct representative input passing the test with first weight $k$. Write $N_z$ for the size of that union in group $z$.
+
+\newpage
+\section{Using the same weight in the two estimates}
+Use $\lambda_A=0.63225$ for the first $m$ bits and $\lambda'=0.6157$ on the last $b$ bits. The first weight is exact and the last is at least $pb-\Delta m$ for $\Delta=\sigma-p$. The full negative log mass is at most
+\[
+ m d_{\lambda_A}+b d_{\lambda'}
+ -m(\ell_{\lambda_A}-\ell_{\lambda'})\Delta .
+\]
+In particular a value $\lambda_A>p$ is allowed. The last grid uses $c'_2=0.00000513$ from [1, p.~22]. Thus $\log N_z\le m u(\Delta)+o(m)$ with
+\[
+ u(\Delta)=d_{\lambda_A}+\frac{d_{\lambda'}-1}{3}
+ +\frac{3\beta_{\lambda_A}+c'_2}{12}
+ -(\ell_{\lambda_A}-\ell_{\lambda'})\Delta .
+\]
+Also $\log\sum_z N_z\le4dm/3+o(m)$ by [1, p.~23].
+
+\topic{The rank moment}
+In [3, Lemma 12] keep parameter $\lambda=0.6308$ on the first $2\floor{e_m}$ bits. Replace the two fourth sums in its proof by Lemma 12 here. Their mean exponent becomes
+$\varphi=(\beta_\lambda+c_2)/2<0.00047167$ in place of $0.000639$. This works with exactly the same frequency strips. When $e_m=o(m)$ the original trivial bound suffices.
+
+Keep the conditional high estimate at order 18 from [1, pp.~23--24]. Put $E=0.00452965+36\KL_2(p\Vert0.5975)$ and $E'=36\KL_2(p\Vert\lambda)$. By [5, Theorem 15] with these substitutions, $\log\sum_s r_s^{18}\le m v(\Delta)+o(m)$, where
+\[
+ v(\Delta)=1+18(2d-1)+E+\big(17(1+\varphi)/2-E+E'\big)\alpha\Delta.
+\]
+By [3, Theorem 14] the rate of $\max(\log\Lambda,2\PP/3)$ is bounded by
+\[
+ \frac{14(95u(\Delta)+4d/3)+64v(\Delta)}{78}.
+\]
+Its slope is positive. At $\Delta=0.636-p$ we have $u<0.933229$ and $v<17.392128$. Evaluation before rounding gives (\ref{price}). \hfill$\square$
+
+\newpage
+\section{Additive structure at full resolution}
+Write $*$ for unnormalized convolution on $\Z/R\Z$. This test uses the original bins $z'$ including their low classes, with no digit averaging. For a set $\mathcal E$ let $l\mathcal E$ denote its $l$-fold sumset, allowing repetitions.
+
+\topic{Theorem 15 \quad Counting equal sums of triples}
+For the genuine counts $F$ one has
+\begin{equation}
+ \sum_z (F*F*F)(z)^2\le R^5 2^{0.0000075m+o(m)}.
+ \label{triples}
+\end{equation}
+At $k=\ceil{pm}$ one also has
+\begin{equation}
+ \sum_z(F*F)(z)^2\le R^3 2^{0.00001121m+o(m)}.
+ \label{pairs}
+\end{equation}
+Consequently any nonempty subset $\mathcal E$ of the level $F\ge2^s$ satisfies
+\begin{equation}
+ \log\frac{2^{9s}|\mathcal E|}{R}
+ \le\frac{39s+0.0000075m+\log(|3\mathcal E|/|\mathcal E|)}{5}+o(m).
+ \label{trebling}
+\end{equation}
+This proves the requested estimate on sets with $|3\mathcal E|\le 2^{0.0000005m}|\mathcal E|$ through $s=0.000128m$. At minimum weight the pair version gives it through $s=0.0001299m$ for $|2\mathcal E|\le2^{0.000001m}|\mathcal E|$. These ranges go beyond the mass estimate $s\le0.000125m$.
+
+\textbf{Deriving the set bounds.} For $l=2,3$, the left side of the corresponding moment bound is at least
+\[
+ 2^{2ls}\sum_z(\one_{\mathcal E}^{*l})(z)^2
+ \ \ge\ \frac{2^{2ls}|\mathcal E|^{2l}}{|l\mathcal E|}
+\]
+by Cauchy--Schwarz. Rearranging gives (\ref{trebling}), or its pair version with $23s$, $0.00001121m$, $2\mathcal E$ and denominator three. For instance, if the heavy bins are contained in a progression of length at most a fixed multiple of their number, the triple test applies. It requires no alignment of that progression with the trit positions.
+
+\newpage
+\section{Why the carries cost only a constant factor}
+\topic{Proof of Theorem 15}
+Equality of two sums of $l$ bins modulo $R$ implies that the signed sum of their $2l$ values of $y$ belongs modulo $D$ to $(-lG,lG)$ by (\ref{bin}). There are $O(G)$ possible residues. For any specified one, Fourier inversion bounds the probability of the corresponding signed sum by the full $2l$-th Fourier sum divided by the modulus.
+
+For triples choose $t=u/2048$ nearest to $\sigma$, with $1292\le u\le1303$. Give each full word its product mass at $t$. After multiplication by the common unit $2^h$, the residue $y$ equals $2^{-m}C$ modulo $D$. Read the bits backwards and extend independently. Dropping the length and survival restrictions on the first $k$ gaps enlarges the nonnegative count to six independent ternary laws at $t$. For this law the sixth Fourier sum is $O(2^{c_6 k})$ with $c_6=0.00000997$, as verified below. Each word initially had mass $2^{-m(H_2(\sigma)+\KL_2(\sigma\Vert t))}$. Since $G/D=1/R$, the rate above $R^5$ is at most
+\[
+ \sigma c_6+6\KL_2(\sigma\Vert t)<0.0000075
+\]
+by $|\sigma-t|\le1/4096$ and convexity on each interval.
+
+For pairs at minimum weight each of the $O(G)$ residues fixes the signed sum of links modulo $D$. There are $O(m)$ integer lifts by the size bound in Lemma 1. Reduce each modulo $2^m$, multiply by $-3^{-k}$ and use the binary law with parameter $0.6308$. Now $G/2^m=O(1/R)$ and the rate is at most $c_2+4\KL_2(p\Vert0.6308)<0.00001121$.
+
+\topic{Sixth-moment verification}
+Use the proof on page 19 with six copies and H\"older at order six. The same orbit calculation through level 17 stores through level 12, then uses five levels with 320 warmup steps. With $b=\floor{S|\widetilde f|^2}+1$ the doubled half sum of $b(\floor{b^2/S}+1)$ divided by $S^2$ is below $0.138^6$ at depth 17 for each $u$ in \texttt{link\_sixth.csv}. The error bound on page 20 holds at all twelve parameters. Since $2\cdot3^{16}<22^6$, we get $\log(1+(0.138+22\cdot2\cdot10^{-11})^6)<c_6$. \hfill$\square$
+
+\newpage
+\section{Why the aggregate tests can miss a violation}
+\topic{Proposition 16 \quad A comparison using only bin counts}
+At minimum weight there are nonnegative integer tables on the original $R$ bins satisfying the ceiling (\ref{ceiling}), both projection estimates (\ref{second}) and (\ref{proj}), and both sum estimates (\ref{triples}) and (\ref{pairs}), but violating the full ninth-moment target. Even in every low class $c$, projecting the shifts $z$ onto any divisor $M_0$ of $R'$ with $\log M_0\le 2J+o(m)$ gives an asymptotically uniform distribution, stronger than the conclusion needed in (\ref{mass}).
+
+\textbf{Proof.} Take $s=\floor{0.0002m}$ and independently keep each bin with probability $\theta=2^{-s}/m^2$. Put $F_*=2^s$ in the kept bins and zero elsewhere. Prescribing any $q\le k/2$ trits of $z'$ leaves $R/3^q$ bins. Their expected number kept is at least $2^{0.44m}$ eventually, since $\log R=dm+O(1)$. The multiplicative binomial tail bound with relative error $1/m$ therefore permits a union bound over all the at most $4^k$ choices of positions and values. With probability tending to one every such count is within this error of its mean, including the total. This proves the projection bounds. Since $\log(3^r M_0)\le 7J/3+o(m)$, the same argument covers each class and projected shift by prescribing low trits. Multiplication by $\mu$ just permutes the residues. Adding any independent list preserves the near uniformity.
+
+For each sum $z$ the involution $x\mapsto z-x$ on $\Z/R\Z$ has one fixed point and $(R-1)/2$ disjoint pairs. Each pair has both members kept independently of the other pairs with probability $\theta^2$. The same concentration argument gives
+\[
+ \max_z(F_* * F_*)(z)\le (1+o(1))R/m^4
+\]
+simultaneously, since the one diagonal term costs at most $2^{2s}$. Convolve once more using the total mass to get the triple bound as well. Yet
+\[
+ R^{-1}\sum F_*^9=(1+o(1))\,2^{8s}/m^2=2^{0.0016m+o(m)}.
+\]
+The peak lies strictly below (\ref{ceiling}). \hfill$\square$
+
+This table assigns no words to the bins. It proves a limitation of the aggregate inequalities alone. In particular, nothing here realizes (\ref{fixed}) for a single genuine prefix and tail family.
+
+\newpage
+\section{What remains at full resolution}
+Take $r=\floor{j/3}$ as in (\ref{fixed}), $f=a-2J$, and split the group at the additional weight $W(f)$. Here $a\ge k-j-r>2J$ eventually. Write $H^f_{B,c}$ as on page 13, with the specified weight also when the heights are large. The following smaller problem is equivalent to (\ref{target}) at exponential precision.
+
+\topic{Corollary 17 \quad The remaining count}
+It suffices to take $0.001m/8<s<0.933509J$. Form the sets $\mathcal Z_c=\{z:H^f_{B,c}(z)\ge2^s\}$. If both $e_f,e_a\le m^{2/3}$, discard any class satisfying (\ref{small}). Keep all classes when either height is larger. Consider the remaining bins $z'=c+3^rz$ together. For any projection satisfying the hypotheses of (\ref{second}), one can also discard a subset of these bins if the fraction of assignments it meets is at most
+\[
+ \rho\le2^{0.001447m-16s}.
+\]
+Also discard any subset for which (\ref{trebling}) or the pair version gives the target. One may make polynomially many deletions, with different tests. Write $\mathcal Z_c^*$ for the sets left. The question is whether
+\begin{equation}
+ \boxed{\quad 2^{9s}\sum_c|\mathcal Z_c^*|\ \le\ R\,2^{0.001m+o(m)}\quad}
+ \label{open}
+\end{equation}
+holds uniformly in these profiles. The bins left can spread through all the tested projections. They must still be counted at their exact high quotient.
+
+\textbf{Proof of the reduction.} Necessity follows by inclusion. Total mass handles the lower end and (\ref{ceiling}) removes the upper end. Corollary 8, (\ref{projset}) and Theorem 15 bound the discarded sets. Dyadic summation and the triangle inequality in the ninth norm combine the polynomially many weights and lengths, proving sufficiency. In each stratum $2^s\le H^f_{B,c}<2^{s+1}$ the count of ordered nine-tuples is comparable to the weighted count of bins. One can additionally delete the tuples in Corollary 6 at negligible relative cost. \hfill$\square$
+
+The missing estimate must use correlations of the actual prefix hits with the true tail translates in (\ref{fixed}). Proposition 16 explains why the aggregate estimates allow a scattered exceptional set. The uniform target $45m+o(m)$ and the Collatz conjecture remain open.
+
+\newpage
+\section{Verification and references}
+\topic{How to reproduce the calculation}
+\begin{itemize}
+\item \texttt{make check} runs the repository checks including \texttt{check\_links.py}. This verifies the rational bounds, the seeds for the ternary phases, the small exact transforms and the 68 finite groups. It checks 213,265 word and cut pairs, 16,388 decompositions, 4,097 adjacent exchanges and the gap recovery on all length-15 words starting with one. At $(12,8,8)$ the equal sums of two and three bins number 244,359 and 1,569,221,471. The corresponding counts with just the interval test on page 28 are 899,725 and 8,899,792,453.
+\item \texttt{make reproduce-links} recomputes the three tables and compares them byte for byte. The depth-23 orbit uses two threads. Short segmented orbits through depth 7 are compared with direct convolution for the fourth moment. All twelve sixth moments are compared to exact gap sums through depth 4. The command also reruns the binary calculations at $0.63225$ and $0.6157$.
+\item \texttt{make links} builds the vector figure and the PDF. The estimates are asymptotic. The finite checks give no uniform threshold for the spacings from [6].
+\end{itemize}
+\topic{References}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},itemsep=7pt,leftmargin=1.8em]
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/ca1fe8ce82fcc57c56a9e1dca6d794e5c06aa8f8/output/pdf/fixed-completions.pdf}{\emph{Prefixes with a common completion set}}. In particular equation (23) on page 24, Theorem 6 and the comparison on pages 20--21.
+\item Manfred Tr\"umper, \href{https://doi.org/10.1155/2014/756917}{\emph{The Collatz Problem in the Light of an Infinite Free Semigroup}}, Chinese Journal of Mathematics, 2014, Article ID 756917, 1--21. See (47), (56), (75) and Conjecture 5.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/c4be850ece331b33f7aa0eccb395e4bd1081b7d4/output/pdf/joint-product.pdf}{\emph{The product across all blocks}}. Lemma 12 and Theorem 14.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/97fe23a18fde50199dc31085aacb53ca2c133523/output/pdf/carry-signs.pdf}{\emph{Carry signs and the last quotient}}. Lemmas 9--11 and Theorem 12.
+\item \href{https://github.com/johnjanik/ATG_Collatz/blob/be42ccc7906752093fc902fc3eb92cd4c9e70c6f/output/pdf/compatible-suffixes.pdf}{\emph{Compatible suffixes}}. Theorem 15.
+\item H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik 29 (1977), 267--270.
+\end{enumerate}
+\endgroup
+\end{document}

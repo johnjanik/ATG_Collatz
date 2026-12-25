@@ -17,11 +17,12 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+LINKS := output/pdf/link-windows.pdf
 COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -43,6 +44,7 @@ check:
 	$(PYTHON) src/check_compatible.py
 	$(PYTHON) src/check_anchor.py
 	$(PYTHON) src/check_completions.py
+	$(PYTHON) src/check_links.py
 
 $(BUILD):
 	mkdir -p $@
@@ -53,7 +55,10 @@ $(BUILD)/%: src/%.cpp | $(BUILD)
 $(BUILD)/height_kernels: src/rank_count.hpp
 
 $(BUILD)/rank_prefix $(BUILD)/address_moments $(BUILD)/lifted_ranks $(BUILD)/carry_pairs $(BUILD)/height_kernels: src/ntt.hpp
-$(BUILD)/trit_fourth $(BUILD)/strip_moments: src/fixed_complex.hpp
+$(BUILD)/trit_fourth $(BUILD)/strip_moments $(BUILD)/link_orbit: src/fixed_complex.hpp
+$(BUILD)/link_orbit: CXXFLAGS += -pthread
+$(BUILD)/link_sixth: src/link_orbit.cpp src/fixed_complex.hpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) -pthread -DLINK_SIXTH $< -o $@
 $(BUILD)/overlap_counts: CXXFLAGS += -march=native
 
 reproduce-overlap: $(BUILD)/rank_prefix $(BUILD)/overlap_counts
@@ -117,6 +122,15 @@ reproduce-sieve: $(BUILD)/entropy_sieve
 
 $(BUILD)/strip_small: src/strip_moments.cpp src/fixed_complex.hpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -DSTORED_LEVELS=4 $< -o $@
+
+reproduce-links: $(BUILD)/link_orbit $(BUILD)/link_sixth $(BUILD)/carry_pairs
+	$(PYTHON) src/link_counts.py > $(BUILD)/link_counts.csv
+	cmp data/link_counts.csv $(BUILD)/link_counts.csv
+	$(PYTHON) src/link_ternary.py > $(BUILD)/link_ternary.csv
+	cmp data/link_ternary.csv $(BUILD)/link_ternary.csv
+	$(PYTHON) src/link_ternary.py --sixth > $(BUILD)/link_sixth.csv
+	cmp data/link_sixth.csv $(BUILD)/link_sixth.csv
+	$(PYTHON) src/check_links.py --binaries
 
 reproduce-completions: $(BUILD)/height_kernels $(BUILD)/carry_pairs
 	$(PYTHON) src/completion_cells.py > $(BUILD)/completion_cells.csv
@@ -243,6 +257,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-compatible
 	$(MAKE) reproduce-anchors
 	$(MAKE) reproduce-completions
+	$(MAKE) reproduce-links
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -251,7 +266,18 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links
+
+links: $(LINKS)
+
+$(BUILD)/link-plot.pdf: src/plot_links.py src/link_counts.py | $(BUILD)
+	$(PYTHON) src/plot_links.py
+
+$(LINKS): note/link-windows.tex $(BUILD)/link-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/link-windows.pdf $@
 
 completions: $(COMPLETIONS)
 
