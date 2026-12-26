@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Synchronized intervals (PDF)](output/pdf/renewal-intervals.pdf) · [LaTeX source](note/renewal-intervals.tex) · [Interval counts](data/renewal_intervals.csv)
+
 [Translation entropy (PDF)](output/pdf/translation-entropy.pdf) · [LaTeX source](note/translation-entropy.tex) · [Translation counts](data/translation_stats.csv)
 
 [Reading Equation (14) (PDF)](output/pdf/reading-equation-14.pdf) · [LaTeX source](note/reading-equation-14.tex) · [Translation check](src/check_reading.py)
@@ -67,6 +69,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How many weak translations survive synchronized renewal positions?
+
+[Synchronized intervals](output/pdf/renewal-intervals.pdf) investigates equation (25) on page 19 of [Translation entropy](output/pdf/translation-entropy.pdf). The two anchors agree on every fourth odd position. A copy must translate all nine integer links by a common amount and pass the original selection. This is the minimum-weight window with the bin cap of [Anchor probabilities](output/pdf/anchor-probabilities.pdf).
+
+* **The original pair count.** In each group of size $n\ge 2^{0.1m}$, the weak shifts still account for $(1-2^{-\Omega(m)})n^2$ ordered pairs. Changes confined to at most $0.00828m$ groups of four gaps, scattered anywhere, contribute below the target.
+* **Runs and scattered changes.** After deleting atypical words at a quantified cost to the first moment, Theorem 3 bounds changes in up to $10\lceil\sqrt m\rceil+100$ runs covering $0.197m$ steps, or up to $0.01047m$ scattered groups. Equation (7) covers mixtures. These additional deletions need not preserve the original second moment.
+* **The same arithmetic throughout.** At a fixed lift and refined profile there are at most $2^{0.00416m+o(m)}$ histories of local integer differences. A violation would force $2^{0.0788m}$ selected copies in distinct bins with both ends and the whole history fixed. Independent middle replacements keep the exact bin test. They may fail selection. Theorem 13 gives a further requirement of 20,000 disjoint windows of selected alternatives under the separate higher-bin hypothesis (17).
+* **What remains open.** Equation (18) on page 20 asks how many large selected groups can sustain widespread weak translations. The sufficient rate at equal histories is about $0.10474m$ bits per source. The full uniform ATG bound remains open.
 
 ### How much recurrence can concentrate on the same shifts?
 
@@ -339,11 +350,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-five PDFs use pdfLaTeX. The vector figures use ReportLab.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-six PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The four-bin diagram in Synchronized intervals uses TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation and the translation entropy certificates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals and the terminal product. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -358,6 +369,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make renewal-intervals` | Compile the note on the cumulative count with synchronized anchors. |
+| `make reproduce-renewal-intervals` | Regenerate and compare the 15 interval counts and check the renewal bounds, local tables and exact terminal products. |
 | `make translation` | Compile the note on common shifts, renewal records and the two remaining counts. |
 | `make reproduce-translation` | Regenerate the twelve rows for four reduced-depth scans, compare byte for byte and run the arithmetic checks. |
 | `make reading` | Compile the seven-paper reading guide for equation (14). Run `python3 src/check_reading.py` to reproduce the count in 32 bins. |
@@ -387,7 +400,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 67 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 68 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -395,7 +408,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-two vector figures and compile all twenty-five PDFs. |
+| `make note` | Render the twenty-two vector figures and compile all twenty-six PDFs. |
+
+### Synchronized intervals
+
+* [The scan](src/renewal_intervals.py) uses [four reduced depths](data/renewal_intervals.csv) before selection. In `cut_mask`, bits 1, 2 and 4 select the cuts after 4, 8 and 12 odd steps. Each row counts both orientations. It requires the anchor record to agree, then tests common weights and the full integer differences at those cuts. At length 20 with all cuts, 42,577,920 ordered pairs of nines move on several intervals.
+* [The local routines](src/renewal_core.py) enumerate exact and modular vectors, remove points of minimum degree and compute the terminal interval. [The checker](src/check_renewal_intervals.py) verifies the constants by outward rounding, checks the degree formulas against exhaustive subsets, independently counts the length-19 examples and recovers all 36 links in the four-bin example.
 
 ### Translation entropy
 

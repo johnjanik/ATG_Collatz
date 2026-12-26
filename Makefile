@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+RENEWAL_INTERVALS := output/pdf/renewal-intervals.pdf
 TRANSLATION := output/pdf/translation-entropy.pdf
 READING := output/pdf/reading-equation-14.pdf
 FILTERS := output/pdf/anchor-probabilities.pdf
@@ -28,7 +29,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -57,6 +58,7 @@ check:
 	$(PYTHON) src/check_anchor_filters.py
 	$(PYTHON) src/check_reading.py
 	$(PYTHON) src/check_translation.py
+	$(PYTHON) src/check_renewal_intervals.py
 
 $(BUILD):
 	mkdir -p $@
@@ -307,6 +309,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-recurring
 	$(MAKE) reproduce-filters
 	$(MAKE) reproduce-translation
+	$(MAKE) reproduce-renewal-intervals
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -315,7 +318,20 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals
+
+reproduce-renewal-intervals: | $(BUILD)
+	$(PYTHON) src/renewal_intervals.py > $(BUILD)/renewal_intervals.csv
+	cmp data/renewal_intervals.csv $(BUILD)/renewal_intervals.csv
+	$(PYTHON) src/check_renewal_intervals.py
+
+renewal-intervals: $(RENEWAL_INTERVALS)
+
+$(RENEWAL_INTERVALS): note/renewal-intervals.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/renewal-intervals.pdf $@
 
 reproduce-translation: | $(BUILD)
 	$(PYTHON) src/translation_stats.py > $(BUILD)/translation_stats.csv

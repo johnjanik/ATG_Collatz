@@ -1,0 +1,615 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Synchronized intervals},pdfsubject={Counting weak translations of nine Collatz words}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Synchronized intervals}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Counting weak translations of nine Collatz words}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\paper}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\copylink}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\anc}{\href{https://github.com/johnjanik/ATG_Collatz/blob/48d477c3b305f016d42cdce55f8a3da72755a5ad/output/pdf/anchor-probabilities.pdf}{\emph{Anchor probabilities}}}
+\newcommand{\lift}{\boldsymbol\ell}
+\newcommand{\gap}{\boldsymbol\delta}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\av}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pairlaw}{\mathsf P}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\prev}{\refnote{9eba2e230c942321cd2bf74536005f25ec1a4943}{translation-entropy}{Translation entropy}}
+\newcommand{\sh}{\mathbf q}
+\newcommand{\TT}{\mathbf T}
+\newcommand{\rh}{\boldsymbol\rho}
+\newcommand{\gamm}{\gamma_4}
+\newcommand{\thres}{\theta}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\rate}{\beta}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Synchronized intervals\par}
+{\sffamily\large\color{sea}How much can many weak translations contribute?\par}
+\smallskip
+\callout{Equation (25) on page 19 of \prev\ asks for a cumulative bound after the anchors agree on every fourth odd position. We control changes on short runs and small sets of scattered groups. A violation of the underlying count would require exponentially many selected copies with identical local differences in every interval. The full upper bound remains open.}
+
+\section{What synchronization buys}
+A copy of an ordered nine moves all nine integer links by the same amount. For a specified source we count possible destinations. Synchronizing the anchors divides both into groups of four odd steps with identical endpoints. A group changes if any of its interior positions changes.
+
+\topic{Three results}
+\begin{enumerate}
+\item In the original test, almost every pair in every large group passes the weak translation restrictions. We bound the total carried by changes in at most $0.00828m$ groups, with arbitrary locations. Here $m$ is the number of steps.
+\item After removing atypical words at a quantified cost, the cutoff rises to $0.01047m$. We also handle changes in up to $10\ceil{\sqrt m}+100$ runs covering up to $0.197m$ steps, or mixtures of runs and scattered changes. These are bounds on the sum over all eligible shifts.
+\item We synchronize additional cuts across all nine words. A violation would leave at least $2^{0.0788m}$ selected copies in distinct bins even with both ends fixed and all eight local integer differences fixed in every interval. The middle pieces can be recombined independently while preserving the exact arithmetic.
+\end{enumerate}
+
+\topic{The distinction that matters}
+Recombination need not preserve the selection tests. Unless the ninth moment is already too large at higher bin populations, each survivor would admit many selected replacements in $20{,}000$ disjoint windows (page~\pageref{short}). Pages~\pageref{example}--\pageref{last} give a finite example, the residual inequality and verification details.
+
+\newpage
+\section{The count and its scope}
+All logarithms are binary unless a base is shown. Use the shortcut map $u\mapsto u/2$ for even $u$, $(3u+1)/2$ for odd $u$. The parity word $w$ has length $m$. Write $W(t)=\sum_{i<t}w_i$, with positions starting at zero. Work at
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad k=\ceil{pm},
+ \qquad W(m)=k,\quad e_t=\alpha W(t)-t\ge0 .
+\]
+Put $Q=2^m$, $D=3^k$. The integer link of a word is
+\[
+ C(w)=\sum_{i:w_i=1}2^i3^{k-W(i+1)}\le kD/3,\qquad
+ C(uv)=3^{|v|_1}C(u)+2^{|u|}C(v).
+\]
+Here $|v|_1$ is weight. The bound uses survival. At fixed weight the link determines the word modulo the binary precision $2^m$, since at digit $i$ the earlier contributions are known and the new term contributes $w_i$ modulo two.
+
+\topic{The bin and its low label}
+With brackets denoting the least nonnegative residue, set
+\begin{align*}
+ h&=\floor{mH_2(k/m)},\quad A=2^{m+h},\quad
+ V=\floor{(D+\floor{kD/(3Q)})/2^h},\\
+ J&=\floor{\log V},\quad j=\floor{\log_3(2V+1)},\quad G=3^j,\quad R=D/G,\\
+ y&=[A^{-1} C]_D=Gz+\nu,\qquad 0\le\nu<G.
+\end{align*}
+Thus $\log R=h+O(1)=dm+O(1)$ and $\log G=J+O(1)=(1-d)m+O(1)$.
+
+Use the retained family $\XX$ of [1, pp.~2--5, 16, 19], or a nonempty subfamily. Each of its $N$ members consists of nine ordered, distinct words in one bin $z$. Fix the original and twenty-block profiles of [2, (14)]. Keep the marking, support, adjusted scores, exact quotient and word restrictions of [1--3]. The bin cap is $2^{s_0}$ words, $s_0=\floor{0.00012515m}$. A violation means
+\begin{equation}
+ \log(N/R)\ge(0.001+\eps)m\quad\text{along a sequence with fixed }\eps>0.
+ \label{failure}
+\end{equation}
+The question here concerns the minimum-weight window $0.000125m<s\le s_0$ in [2]. Other weights and the full tensor estimate require separate control.
+
+\newpage
+\section{Almost all pairs use weak translations}\label{all}
+Let $c_a=C(w^{(a)})$ for slots $0\le a\le8$. The lift $\lift=(c_a-c_0)_{a=1}^8$ satisfies $\ell_a\equiv A(\nu_a-\nu_0)\bmod D$. There are at most $2^{8J+O(\log m)}$ lifts by the link range. At a fixed lift any one link determines the nine.
+
+Write $-1=a_0<a_1<\cdots<a_k$ for the anchor's odd positions, with $-1$ a convention. Its record $\gamm$ gives $b_l=a_{4l}-a_{4l-4}$ for each complete group, the length of a final short group if present and the final zero run. Group by $g=(\lift,\gamm)$, write $S_g$ for the anchor links, $n_g=|S_g|$ and $r_g(t)=|S_g\cap(S_g-t)|$.
+
+\topic{Proposition 1. An equivalent second moment}
+In groups with $n=n_g\ge2^{0.1m}$ count ordered pairs in different bins with
+\[
+ 0<|t|,\quad 2^{v_2(t)}3^{v_3(t)}<2^{0.81m},\quad
+ r_g(t)\le n2^{-0.000080m},\quad t\notin B_g,\quad |B_g|\le n2^{0.000070m}.
+\]
+The list is fixed for the whole group. Uniformly in these choices the count satisfies
+\begin{equation}
+ (1-2^{-\Omega(m)})\sum_{n_g\ge2^{0.1m}} n_g^2
+ \le\EE_*\le\sum_{n_g\ge2^{0.1m}} n_g^2 .\label{equiv}
+\end{equation}
+
+Indeed [1, (10)] gives $\sum_t r_g(t)^2\le n^3 2^{-0.000090m}$, also for integer differences. Divide by the popularity threshold, or apply Cauchy--Schwarz to the list. Each loss is at most $n^2 2^{-0.000010m}$. A source has at most $2^{s_0}$ destinations in its bin. For excess divisibility choose a divisor $2^u3^v$ with log in $[0.81m,0.81m+\alpha)$ by multiplying one prime at a time. Each source residue has at most $2^{0.099m}$ destinations by [1, p.~19]. Sum over $O(m^2)$ divisors. These arguments hold for every subset meeting the size and record conditions.
+
+The target [1, (25)] is
+\begin{equation}
+ \EE_*/N\le2^{\thres+o(m)},\quad
+ \thres=h-8J+(0.001-0.45)m=(0.1005997\ldots)m+O(1).
+ \label{old}
+\end{equation}
+Thus excluding a few more popular shifts cannot resolve the count.
+
+\newpage
+\section{How many groups actually change?}\label{balls}
+A complete group of length $b$ has $M(b)=\binom{b-1}{3}$ possible words, ignoring survival. Its last position is prescribed. The final incomplete group contributes at most $O(m^3)$ options, which we always allow. For one specified source in $g$, let $U$ be a set of complete group indices. Inside $U$ allow arbitrary changes. Outside $U$ allow at most $q$ changed groups.
+
+\topic{Lemma 2. Counting all destinations at once}
+For every $\lambda>0$ the number of such destinations is at most
+\begin{equation}
+ m^{O(1)}\prod_{l\in U} M(b_l)\,
+ 2^{\lambda q}\prod_{l\notin U}\left(1+(M(b_l)-1)2^{-\lambda}\right).
+ \label{volume}
+\end{equation}
+For $q=0$ omit the last two factors. To prove this, give each changed group outside $U$ weight $2^{-\lambda}$. Each permitted destination has weight at least $2^{-\lambda q}$. Multiply the local sums, using that a destination anchor determines its other eight words. The restrictions on those partners can only decrease this upper bound.
+
+\topic{Two bounds with the original deletions alone}
+Use $U=\varnothing$, $\lambda=10$. For $4\le b\le16$, direct evaluation gives
+\[
+ \log(1+(M(b)-1)2^{-10})\le0.04412(b-4).
+\]
+For larger $b$ use $\log M(b)\le2b/3$ by [1, p.~15]. The total length in these long groups is at most $0.002m$ by [1, p.~5]. Also $\sum_l(b_l-4)\le m-k$. Thus $q\le0.00828m$ costs at most
+\[
+ \big(10\cdot0.00828+0.04412(1-p)+\tfrac23\,0.002\big)m+O(\log m)
+ < 0.10059m
+\]
+bits for large $m$. Alternatively let $q=0$ and take any union $U$ of at most $r_0=10\ceil{\sqrt m}+100$ runs of indices of combined length $\sum_{l\in U}b_l\le0.1508m$. There are $2^{O(r_0\log m)}$ choices. Use $2b/3$ throughout. In each case multiplying by $N$ bounds the full contribution below (\ref{old}), even if different sources and destinations use different sets.
+
+\newpage
+\section{A budget for extra restrictions}\label{masks}
+We now trim the family further. This is justified for excluding (\ref{failure}). It need not preserve the unweighted second moment of the original family.
+
+\topic{The deletion rule}
+Under independent Bernoulli bits of mean $p$, every weight-$k$ word has probability $2^{-h+O(1)}$. Put $\rate=0.00000121$. A failure of probability at most $2^{-\rate m+o(m)}$ on weight-$k$ words removes at most
+\[
+ 9\cdot 2^{h+8s_0-\rate m+o(m)}=o(R2^{0.001m})
+\]
+tuples by filling the other slots in the bin. The exponent gap is positive because $8\cdot0.00012515-0.001=0.00000120$. We may sum over $2^{o(m)}$ tests. In particular a mask can be any union of at most $r_0$ runs of indices, with endpoints chosen after the word is seen.
+
+\topic{One height budget over many disjoint intervals}
+Require on every mask $I$ of bit positions
+\begin{equation}
+        \alpha W(I)-|I|\le E m,\qquad E=0.00052, \label{mask}
+\end{equation}
+where $W(I)$ is the number of ones there. On failure with total weight $k$, $I$ and its complement need opposite deviations of at least $p E m-O(1)$ from their means. For $0<|I|<m$, independence and Hoeffding's inequality bound this probability by
+\[
+ \exp\!\left[-2(p E m-O(1))^2
+  \left(\frac1{|I|}+\frac1{m-|I|}\right)\right]
+ \le 2^{-0.000001242m+o(m)}.
+\]
+The empty and full sets pass eventually. Summing over masks proves the deletion claim.
+
+\topic{Independent groups before selection}
+Extend the Bernoulli process indefinitely. The lengths of its first $\floor{k/4}$ complete groups are independent with distribution
+\[
+ \pi(b)=M(b)p^4(1-p)^{b-4},\qquad b\ge4 .
+\]
+We use this independence only to bound the words discarded. A selected nine can have arbitrary dependencies between groups and between slots.
+
+\newpage
+\section{A cumulative estimate for mixed changes}\label{mixed}
+For each complete group define
+\[
+ X(b)=\log M(b)-0.510 b,\qquad
+ Y(b)=\log(1+(M(b)-1)2^{-8}).
+\]
+With expectation under $\pi$, the rational checks on page~\pageref{last} give
+\[
+ \av 2^{X/64}<1,\qquad \av 2^{Y/64}<1.001144 .
+\]
+For every mask $U$ of complete groups require
+\begin{equation}
+ \sum_{l\in U}\log M(b_l)\le0.510\sum_{l\in U} b_l+64\rate m,\qquad
+ \sum_{l=1}^{\floor{k/4}}Y(b_l)\le0.01674m. \label{typvol}
+\end{equation}
+Indeed for a fixed mask the first failure has probability at most $2^{-\rate m}$ by Markov's inequality and independence. For the second use
+$64((p/4)\log(1.001144)+\rate)<0.01674$. Apply the deletion rule.
+
+\topic{Theorem 3. Runs with scattered changes allowed}
+For the trimmed family let $\EE(L,q)$ count pairs of (\ref{old}) for which some such $U$ covers at most $L$ steps and at most $q$ groups change outside $U$. With $N$ the current family size,
+\begin{equation}
+ \log\frac{\EE(L,q)}{N}\le
+ \ind_{L>0}(0.510L+64\rate m)+
+ \ind_{q>0}(8q+0.01674m)+o(m) .\label{hybrid}
+\end{equation}
+Use (\ref{volume}) with $\lambda=8$ and (\ref{typvol}), dropping unused factors. Sum over masks and sources. This also bounds the count before any pair exclusions. The convention is $\log 0=-\infty$.
+
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$L/m$ & $q/m$ & Upper rate per source\\
+\midrule
+0.197 & 0 & 0.10054744\\
+0 & 0.01047 & 0.10050\\
+0.12 & 0.0028 & 0.10041744\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three rates lie strictly below $\thres/m$ eventually. For example, in the last row the changed groups may be clustered anywhere in the word, with up to $0.0028m$ additional changed groups scattered arbitrarily. The lengths here include every step in a covered group, including its final odd step.
+
+\newpage
+\section{How much does a synchronized record cost?}\label{price}
+Write $I(U)=-\sum_{l\in U}\log\pi(b_l)$, and let $F$ be the set of all complete indices. For $a=64,256$ put $S_a=\sum_{b\ge4}\pi(b)^{1-1/a}$. Then
+\[
+ S_{256}<1.007605021,\qquad S_{64}<1.030818616 .
+\]
+Require in each slot
+\begin{equation}
+ I(F)\le0.4417m,\qquad
+ I(U)\le64\left(|U|\log S_{64}+\rate m\right)
+ \quad\text{for every mask }U. \label{inf}
+\end{equation}
+For each fixed $U$ one has $\av 2^{I(U)/a}=S_a^{|U|}$ before selection. Use the deletion rule, since $0.4417/256-(p/4)\log S_{256}>0.00000133$. Each retained complete record has product probability at least $2^{-0.4417m}$. The end data cost $O(\log m)$ bits. This lowers the record exponent from $0.45$ in [1] to $0.4417$.
+
+\topic{Keeping a different slot in each interval}
+Consider $r=O(\sqrt m)$ intervals with common cumulative weights at the cuts, using at most $r_0$ intervals. Record, for each interval and slot, the lengths of the complete groups whose preceding and final odd positions both lie in that interval. For definiteness treat the initial $-1$ as outside. Also give the exact positions of all remaining ones in that interval. There are at most seven of them, four in the first group and three at the far end. The common weights specify the indices of the internal groups. Call these local records $\rho_{i,a}$.
+
+For a constant slot the list refines $\gamm$ at cost $O(r\log m)$ extra bits. In fact it recovers all the group boundaries, including those crossing a cut. For a schedule $\sigma$ choosing one slot per interval, its internal indices split into masks $U_a$, one per slot. They are disjoint as sets of ordinal indices. The total information in their lengths is at most
+\[
+ 64\left(\floor{k/4}\log S_{64}+9\rate m\right)<0.4428m
+\]
+eventually. For each schedule the product law on these indices has total mass one, regardless of dependence in the selected words. Hence there are at most $2^{0.4428m+o(m)}$ lists, even summed over the $9^r$ schedules.
+
+\newpage
+\section{Synchronizing cuts across all nine slots}\label{grid}
+A shared record synchronizes only the two anchors. To split a nine into short intervals one needs common weights in all slots. We explain why such a refinement suffices in a search for (\ref{failure}).
+
+\topic{Fine profiles}
+Add the grid of spacing $\ceil{\sqrt m}$ to the twenty cuts and the fixed profile cuts, including $J$ and $a$ and $\max(0,a-2J)$ from [3], where $a$ starts the shortest suffix with $j+\floor{j/3}$ ones. Record the cumulative weights at all cuts. On each closed interval between cuts give the first minimum of $e_t$ and its weight. Include the old profile data. The number of profiles is at most $2^{O(\sqrt m\log m)}$. Redundant cuts are taken just once. All pieces have length at most $\ceil{\sqrt m}$.
+
+\topic{Lemma 4. A violation persists on one fine profile}
+Work first in the capped bins of the given original and twenty-block profile. In bin $z$ let $F_z$ count the different marked words used in a violating family. Then $\sum_z F_z^9\ge N$. Bins with $F_z<2^{0.000125m}$ contribute at most $2^{0.001m}\sum_z F_z\le R2^{0.001m+o(m)}$ since $\binom{m}{k}\le2^{h+1}$. In each remaining bin take a largest fine profile of these words. Form \emph{fresh} ordered nines of distinct words there. The loss from taking the profile and using a falling factorial is $2^{o(m)}$. A single common fine profile accounts for a violating total after a further $2^{o(m)}$ loss.
+
+Reapply the tests to those nines. The two initial score losses are at most
+\[
+ 36R2^{0.00012311m+7s_0+o(m)}+R2^{0.00099908m+o(m)}
+\]
+by [3, Theorem 3]. Both exponents after division by $R$ are below $0.001m$. Apply [3, p.~23] and [2, pp.~14--17] to this violating subfamily in the old profile. Their score bounds are absolute counts or hold on arbitrary subfamilies. For support, count before the specified score deletions as in those proofs. Support measured in the larger corresponding family can only increase. The old scoring experiments keep their original twenty cuts.
+
+Finally apply the word deletions of [1] and pages~\pageref{masks}--\pageref{price}, then the small-lift deletion of [1, p.~5]. All losses preserve a positive margin. The new nines use marked words. An old nine may disagree at the new cuts.
+
+\newpage
+\section{One budget for all integer carries}\label{history}
+Let $0=t_0<\cdots<t_r=m$ be common cuts, $B_i=t_{i+1}-t_i$, $D_i=3^{k-W(t_i)}$. The blocks have common weight. For the local link $P_{i,a}$ in slot $a$ set
+\[
+ \TT_i=(P_{i,a}-P_{i,0})_{a=1}^8,\qquad H=(\TT_i)_{0\le i<r}.
+\]
+If $\sh_i$ is the vector of differences of suffix links at $t_i$, concatenation gives
+\begin{equation}
+ \sh_0=\lift,\qquad \sh_i=D_{i+1}\TT_i+2^{B_i}\sh_{i+1},\qquad \sh_r=0.
+ \label{trans}
+\end{equation}
+The terminal equality is essential. The history $H$ determines the lift.
+
+\topic{Theorem 5. Simultaneous integer histories}
+For fixed lift and fine profile at most $2^{0.00416m+o(m)}$ different histories occur. On the old twenty cuts alone after (\ref{mask}) the bound is $2^{0.00468m+o(m)}$.
+
+For the fine profile put $d_i=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e_t$. This is common across the nine words. The sum of the $d_i$ is the total height increment on the disjoint intervals from each minimum to the right cut. Therefore $\sum_i d_i\le E m$ by (\ref{mask}). At an odd position $u$ the summand of the local link is $2^{B_i+e_{t_{i+1}}-e_u}/3$. Hence
+\[
+ 0\le P_{i,a}\le(B_i/3)2^{B_i+d_i}.
+\]
+Given $\sh_i$, the odd $D_{i+1}$ fixes each entry of $\TT_i$ modulo $2^{B_i}$. There are at most $2^{8d_i+O(\log m)}$ choices of the full vector. Each fixes $\sh_{i+1}$. Multiplication gives the result, since $8E=0.00416$.
+
+\topic{When the old cuts have different local minima}
+On those cuts the nine $d_{i,a}$ may differ since a future minimum can lie beyond the next cut. Fix the local minimum data separately at polynomial cost. Specify all nine integer parts $\floor{P_{i,a}/2^{B_i}}$, then a binary borrow for each difference of the remaining residues. Together with the prescribed modular differences this fixes $\TT_i$. The log cost over all cuts is at most
+\[
+ \sum_{i,a} d_{i,a}+O(\log m)\le9 E m+O(\log m)
+\]
+by (\ref{mask}) in each slot. This proves the second assertion.
+
+\newpage
+\section{Summing over histories}\label{sum}
+In a group $g=(\lift,\gamm)$ write $n_{gH}$ for the sizes after splitting by history. Put $c=0.00416$ for a fine profile, $c=0.00468$ on the twenty cuts alone. For this section use the family after (\ref{mask}). Uniformly in $g$ there are at most $2^{cm+o(m)}$ nonempty parts.
+
+\topic{A direct bound including pairs with different histories}
+Let a part be small if $n_{gH}\le2^{u m}$. The number of pairs in (\ref{old}) with at least one endpoint in a small part is at most
+\begin{equation}
+             2N\,2^{(c+u)m+o(m)} .\label{small}
+\end{equation}
+Fix the other endpoint, sum the sizes of all small parts in its group and allow both orientations. Thus $u=0.0964$ on fine profiles and $u=0.0959$ on old ones both give a strict saving. For all pairs Cauchy--Schwarz gives
+\begin{equation}
+ \EE_*\le\sum_g n_g^2\le 2^{cm+o(m)}\sum_{g,H} n_{gH}^2 .\label{CS}
+\end{equation}
+This pays for cross terms even when two histories in the same group interact strongly.
+
+\topic{A different sufficient estimate at equal histories}
+Use a fine profile and the deletions on pages~\pageref{masks}--\pageref{price}. Define cells $K=(H,(\rho_{i,0})_i)$ with sizes $n_K$. There are at most $2^{8J+0.44586m+o(m)}$ because $H$ already specifies $\lift$. Let $\EE_H$ apply the weak restrictions of page~\pageref{all} inside each cell of size at least $2^{0.1m}$, using its own popularity and list. A sufficient bound for excluding (\ref{failure}) is
+\begin{equation}
+ \boxed{\displaystyle \EE_H/N\le 2^{h-8J+(0.001-0.44586)m+o(m)} .}
+ \label{new}
+\end{equation}
+Indeed in a violation the smaller cells contain $o(N)$ tuples by counting keys. Proposition~1 applies to the others since each fixes the entire anchor record. Cauchy--Schwarz gives $\EE_H\ge(1-o(1))N^2/2^{8J+0.44586m+o(m)}$, a contradiction. The allowed rate is about $0.10474$. This argument restarts from the first moment. It gives no implication from (\ref{new}) to the original second moment.
+
+\newpage
+\section{Large cells in every choice of slots}\label{cells}
+For a schedule $\sigma$, the cell of a tuple is specified by its history and the list $(\rho_{i,\sigma_i})_i$. Knowing the chosen slot's word on interval $i$ and $\TT_i$ determines all eight other pieces by the fixed-weight link rule. The chosen slot may change from interval to interval.
+
+\topic{Theorem 6. Simultaneous multiplicities}
+In a violation one can retain $(1-o(1))N$ of the tuples of the refined family so that the following bounds hold for each remaining tuple, counting copies \emph{inside the remaining family}.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Data in addition to $H$ & Record cost per step & Minimum cell size\\
+\midrule
+Any one fixed slot's records & $0.4417$ & $2^{0.1047m}$\\
+Any schedule's records & $0.4428$ & $2^{0.1036m}$\\
+One fixed slot's records and ends & $0.467566$ & $2^{0.0788m}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ends used in the last row are defined on page~\pageref{ends}. All nine constant choices are allowed independently in the first and third rows.
+
+\topic{Proof by repeated deletion}
+As long as any nonempty cell violates its threshold, remove all its current members. The same key can be charged only once, because the family only shrinks. The number of keys for either of the first two rows is at most $2^{8J+(0.00416+a)m+o(m)}$, where $a$ is the listed record cost. This counts all schedules, by page~\pageref{price}. If $b$ is the size exponent, in both cases
+\[
+ 0.00416+a+b=0.55056<0.550599<9d-8+0.001.
+\]
+So the total deleted is exponentially small relative to $N$ in (\ref{failure}). The third row works by the same argument since $0.00416+0.467566+0.0788=0.550526$.
+
+\callout{The sizes hold simultaneously for the same survivors. Different schedules may use different sets of witnesses. In particular there is no assertion that exponentially many copies agree on all nine records at once.}
+
+\newpage
+\section{Freezing the ends and the terminal quotient}\label{ends}
+Take the initial piece through the first full grid cut $\ceil{\sqrt m}$ and the final piece from the last fine cut $t$ with $k-W(t)\ge j$. Since the next interval has length $O(\sqrt m)$, $k-W(t)=j+O(\sqrt m)$. In particular
+\[
+ m-t=\alpha(k-W(t))+e_t-e_m\le J+E m+o(m).
+\]
+Freeze the two pieces in the chosen slot. Given $H$, this freezes them in every slot.
+
+\topic{Cost of the last piece}
+The first piece costs $o(m)$ bits. In the last piece use (\ref{typvol}) on the run of complete groups lying wholly there. A possible crossing group and the final incomplete one cost $O(\log m)$ bits for their variable odd positions, since the record specifies the endpoints. The extra cost is at most
+\[
+ \left(0.510(1-d+E)+64\rate\right)m+o(m)
+ \le0.025866m+o(m).
+\]
+Together with $0.4417$ this proves the last record bound of Theorem~6.
+
+\topic{Theorem 7. Independent middle replacements}
+Fix a cell from the last row of Theorem~6. In each unfrozen interval choose the full vector of nine pieces from any member of that cell, independently of the choices elsewhere. The resulting nines have the specified weights, survival and integer lift. They satisfy the exact common-bin test, with all nine low labels unchanged. Distinct choices of piece vectors give distinct bins.
+
+Indeed the common interval weights preserve all cut heights, so survival is checked piece by piece. The same $\TT_i$ gives the same history (\ref{trans}) including $\sh_r=0$. Relative to a base member, the change in each link is the same integer
+\begin{equation}
+             \Delta=\sum_{i\ \mathrm{unfrozen}} 2^{t_i}D_{i+1}
+                    (P'_{i,0}-P_{i,0}). \label{change}
+\end{equation}
+Every $D_{i+1}$ in this sum is divisible by $G$. Thus $y_a$ changes by a common multiple of $G$ modulo $D$ and the nine quotients $z$ still agree, including at wraparound. Distinct links within the nine remain distinct.
+
+\newpage
+\section{How widely must the copies differ?}\label{spread}
+To complete Theorem~7, compare two choices in the same bin. Their anchor labels agree because $\nu_0$ is fixed, so $D\mid\Delta$ for their difference. The common first piece gives $2^{\ceil{\sqrt m}}\mid\Delta$. These moduli are coprime and $|\Delta|\le kD/3$, forcing $\Delta=0$ eventually. Injection in each slot now gives identical choices. \hfill$\square$
+
+The independent product of the projections may include tuples outside the cap, marking, regularity or score tests. The lower bound $2^{0.0788m}$ counts actual selected members before this enlargement. It holds in distinct bins by the theorem.
+
+\topic{Corollary 8. Dispersion inside the selected cell}
+Fix any source in such a cell of size $n$. Except for an exponentially small fraction of the $n$ destinations, both of the following are necessary.
+\begin{enumerate}
+ \item More than $0.00773m$ complete groups in the chosen slot change.
+ \item The changed intervals have combined length greater than $0.154m$. Every changed interval changes in all nine slots.
+\end{enumerate}
+For the first assertion use (\ref{volume}) and (\ref{typvol}), giving cost at most $(8\cdot0.00773+0.01674)m+o(m)<0.07862m$. For the second, a group crossing an interval boundary has all its variable positions fixed by the local records. Internal groups of any subset of intervals form a mask. A subset of total length at most $0.154m$ costs at most $(0.510\cdot0.154+64\rate)m+o(m)<0.07862m$ bits, including the $2^r$ possible subsets. A change in one slot changes all the others by $\TT_i$ and link injectivity. In particular there must be more than $0.154m/\ceil{\sqrt m}$ changed intervals for these destinations.
+
+\topic{These copies still generate weak translations}
+Inside the cell, $\sum_t r(t)^2\le n^3 2^{-0.000070m}$ for its own difference counts. Indeed repeat [1, pp.~6--8] with loss parameter $L=0.001m$. A smaller loss forces entropy at most $(0.002+60\cdot0.001+H_2(0.001))m<0.075m$. Hence entropy at least $0.075m$ forces gain at least $0.00072m$. The subset in [1, p.~8] has log size at least $(0.0788-0.000070)m-O(1)$ and $10\cdot0.000070<0.00072$, proving the bound. No $0.81m$ divisibility cutoff is inferred at this smaller size.
+
+\newpage
+\section{A local test using all nine records}\label{core}
+For interval $i$ let $\mathcal W_i$ be the words of its prescribed weight which meet the local profile and survival conditions. For the given $\TT_i$, form the finite table $\mathcal V_i$ of vectors $v$ of nine such words with these exact link differences. Coincidences are allowed locally. The anchor determines all other pieces, so $|\mathcal V_i|\le2^{B_i}$. For a subset $S$ and slot $a$ write
+\[
+ B_a(v,S)=|\{w\in S:\rho_{i,a}(w)=\rho_{i,a}(v)\}|,\qquad
+ D_i^*(v)=\max_{v\in S\subseteq\mathcal V_i}\ \min_{w\in S,\,a} B_a(w,S).
+\]
+This maximum asks for a single set on which every point has many companions in every slot. It can be smaller than $\min_a B_a(v,\mathcal V_i)$.
+
+\topic{How to compute and use the maximum}
+Starting with the whole table, choose a vector $v$ and slot $a$ minimizing the current $B_a(v,S)$. Record the size and remove the vector. Break ties deterministically. The running maximum of the recorded sizes through the removal of $v$ equals $D_i^*(v)$. Each earlier live set contains $v$, proving one inequality. For any candidate set containing $v$, its first removed point has the chosen bucket at least as large in the current table as in the candidate set. This proves the other inequality.
+
+Within the chosen slot and record, list the vectors in reverse removal order. The rank of $v$ is its recorded size, hence at most $D_i^*(v)$. Given $H$, we can encode a tuple by the chosen schedule, the corresponding list of records and the ranks. Send the bit lengths of the ranks at cost $O(r\log m)$.
+
+\topic{Proposition 9. Simultaneous local exclusion}
+Tuples with $\sum_i\log D_i^*(v_i)\le0.1036m$ number at most
+\[
+  2^{8J+(0.00416+0.4428+0.1036)m+o(m)}.
+\]
+This is negligible in (\ref{failure}). The estimate uses the schedule count of page~\pageref{price}. Even a direct implementation with repeated scans uses $2^{O(\sqrt m)}$ operations per specified local history, excluding enumeration of histories. The code uses one chosen slot per interval, with no factor for a choice per bit.
+
+\newpage
+\section{A relative test without a history charge}\label{relative}
+One can pay for the record using the number of one-word options it contains. To avoid the cost of listing $H$, return to the state $\sh_i$ of (\ref{trans}). Take the larger local table $\mathcal V_i'$ requiring only
+\[
+  (P_{i,a}-P_{i,0})_{a=1}^8\equiv D_{i+1}^{-1}\sh_i\pmod{2^{B_i}} .
+\]
+Each anchor again gives at most one vector. For a local record $b$ let $M_i(b)$ count the words of $\mathcal W_i$ having this record. Repeat the preceding maximum and elimination with
+\[
+       B_a(v,S)/M_i(\rho_{i,a}(v))
+       \quad\text{in place of } B_a(v,S).
+\]
+Call the resulting maximum $d_i^*(v)$, in $(0,1]$. The same proof works because the denominators are fixed in advance. If the chosen label is $b_i$ and the reverse rank is $u_i$, then $u_i\le M_i(b_i)d_i^*(v_i)$.
+
+\topic{Proposition 10. A uniform reciprocal bound}
+Over any selected family on this fine profile,
+\begin{equation}
+ \sum_{x\in\XX}\prod_i d_i^*(v_i(x))^{-1}
+            \le 2^{8J+h+o(m)}. \label{relativecost}
+\end{equation}
+Indeed send $\lift$, the schedule and the chosen records. Starting at $\sh_0=\lift$, decode the ranks sequentially. The exact vector decoded in each table determines $\TT_i$ and then the next state by (\ref{trans}). Invalid terminal paths contribute nothing. For fixed messages other than ranks the reciprocal sum is bounded by
+\[
+  \prod_i M_i(b_i)\sum_{1\le u_0,\ldots,u_{r-1}\le 2^m}
+                   \prod_i u_i^{-1}
+  \le 2^{o(m)}\prod_i M_i(b_i).
+\]
+For a fixed schedule the sum of these products of masses over record lists is at most $\binom m k$. Concatenating one choice from each interval gives one weight-$k$ word and determines its local labels. Sum over $9^r$ schedules and all lifts.
+
+Thus tuples with $\sum_i\log d_i^*(v_i)\le-8J+0.001m$ contribute at most $2^{h+0.001m+o(m)}$ to the first moment. One can impose this test and Proposition~9 before the simultaneous deletion of Theorem~6.
+
+\newpage
+\section{Factoring the exact terminal test}\label{product}
+There is an exact formula for the enlarged count before the cap and global selections. Fix one fine profile and take all words passing its local tests in $\mathcal W_i$. Use slot zero's records. For an integer history $H$, compute $\lift$ backwards from $\sh_r=0$. Reject zero or repeated entries of $\lift$, and lifts for which any centered residue
+\[
+ \delta_a=[A^{-1}\ell_a]^{\rm cent}_D\qquad (1\le a\le8)
+\]
+has $|\delta_a|\ge G$. Put $\delta_0=0$. Since $2G<D$ eventually, at a common bin these are exactly the signed low-label differences.
+
+Let $t=t_f$ be the final cut used on page~\pageref{ends}. For $i<f$ put
+\[
+ c_i(b)=|\{v\in\mathcal V_i:\rho_{i,0}(v)=b\}|,\qquad
+ U_{i,l}(H)=\sum_b c_i(b)^l\quad(l=1,2).
+\]
+For the last intervals $i\ge f$, use the same tables jointly. For each list of their records $\mathbf b$ let $Z(\mathbf b)$ count choices of vectors there with
+\begin{equation}
+ -\min_a\delta_a\le
+ \left[A^{-1}\sum_{i\ge f}2^{t_i}D_{i+1}P_{i,0}\right]_G
+ \le G-1-\max_a\delta_a .\label{terminal}
+\end{equation}
+Put $Z_l(H)=\sum_{\mathbf b} Z(\mathbf b)^l$.
+
+\topic{Proposition 11. A first and a second moment}
+For this history let $P_K$ count all such nines with the given list of anchor records, indexed by $K$ as on page~\pageref{sum}. Then
+\begin{equation}
+            \sum_{K:\,H(K)=H} P_K^l
+       = Z_l(H)\prod_{i<f} U_{i,l}(H),\qquad l=1,2 . \label{factor}
+\end{equation}
+All earlier terms vanish modulo $G$. Condition (\ref{terminal}) keeps the low label of every slot in range after adding its signed difference. It is necessary and sufficient for the nine actual quotients to agree. Thus $P_K=Z(\mathbf b)\prod_{i<f}c_i(b_i)$. Summing its powers gives (\ref{factor}). In each local square the two vectors have the same integer differences. The same $H$ occurs in every factor, including $Z_2$.
+
+\newpage
+\section{What can be lost by dropping selection?}\label{expand}
+The product formula gives a quantitative alternative when selected cells fill only a tiny part of their arithmetic possibilities. Use a single constant slot, say zero. Let $F(z)$ now count all surviving words at minimum weight in bin $z$, with no cap. Put $T=R2^{0.001m}$. Then
+\[
+ \sum_K P_K\le\sum_z F(z)^9,\qquad
+ \sum_{F(z)<2^{s_0}} F(z)^9\le T\,2^{0.0000012m+o(m)}.
+\]
+The first bound holds because the arithmetic cells are disjoint, even on removing selection. The second uses the total number of words and $8s_0$.
+
+\topic{Corollary 12. Either higher bins or dense selections}
+In a violation, consider the selected tuples with
+\[
+                   P_K/n_K\ge 2^{0.0000012m}.
+\]
+If they account for $T2^{\eps' m}$ or more for a fixed $\eps'>0$, then the bins with $F(z)\ge2^{s_0}$ alone have ninth moment at least
+\[
+                   T\,2^{(0.0000012+\eps')m-o(m)} .
+\]
+Indeed sum $P_K$ over the indicated cells and subtract the contribution of the other bins. Sorting into dyadic levels yields a violating level at or above the cap. The conclusion uses the full histogram. It supplies no control of those higher levels by itself.
+
+If there is no such higher-level violation, one may therefore restrict to cells in which selection loses at most $0.0000012m$ bits relative to (\ref{factor}). Apply this restriction before the pruning on page~\pageref{cells}, or apply the same dichotomy to the pruned family.
+
+\topic{A test at a fixed history}
+The arithmetic mean number of copies seen by a uniform arithmetic tuple of this history is exactly
+\[
+           \frac{Z_2(H)}{Z_1(H)}\prod_{i<f}\frac{U_{i,2}(H)}{U_{i,1}(H)}
+\]
+when the denominators are positive. In a restricted collection of cells with $P_K/n_K$ bounded, one must still use the corresponding cell weights when comparing means. The full product can be dominated by cells that do not meet the selection.
+
+\newpage
+\section{Many disjoint windows at the same nine}\label{short}
+The preceding alternative has a consequence for \emph{selected} translations. Write $\mu=0.0000012$. Suppose (\ref{failure}) persists but the higher bins obey
+\begin{equation}
+      \sum_{F(z)\ge2^{s_0}}F(z)^9\le T\,2^{\mu m+o(m)}. \label{high}
+\end{equation}
+A failure of (\ref{high}) with positive margin already gives a higher-level violation by dyadic sorting. We have not proved (\ref{high}).
+
+\topic{Theorem 13. Local freedom after selection}
+Under these two assumptions the survivors can be chosen so that, at \emph{each} survivor, there are at least $20{,}000$ disjoint windows of length at most $0.0001m$ each. In each window at least $2^{0.0000014m}$ survivors, including the source, agree with it outside the window in all nine slots. These copies have the same fixed-end data and history, and occupy distinct bins.
+
+Fix the initial family for Theorem~6. For each cell $C$ with frozen ends in slot zero, let $A_i(C)$ be its set of projected piece vectors in unfrozen interval $i$. Write $P_C(I)=\prod_{i\in I}|A_i(C)|$ for any subset of those intervals, and $P_C$ for the full product. Keep these numbers fixed throughout deletion. By Theorem~7 the products give actual arithmetic nines, disjoint across cells since each recombination retains the full key. Thus $\sum_C P_C\le T2^{\mu m+o(m)}$ by (\ref{high}) and page~\pageref{expand}.
+
+For every $C,I$ and assignment outside $I$ delete the current nonempty class if its size is below $P_C(I)2^{-\mu m}$. Interleave with the deletions of Theorem~6. For fixed $C,I$ there are at most $P_C/P_C(I)$ outside assignments, each charged once. The new total loss is at most $2^{r-\mu m}\sum_C P_C\le T2^{o(m)}$, negligible in (\ref{failure}). Every surviving class therefore meets its threshold.
+
+Now $\log P_C\ge0.0788m$ in every surviving cell. Greedily group consecutive intervals until each window first reaches $\log P_C(I)\ge0.0000026m$. Each overshoot is at most $\ceil{\sqrt m}$ by anchor injectivity. This constructs $30{,}000$ disjoint windows eventually since $30{,}000\cdot0.0000026=0.078<0.0788$. At most $10{,}000$ can exceed $0.0001m$ in length. The class threshold yields the claim.
+
+For a window $[u,v)$ each nonzero change is divisible by $2^u3^{k-W(v)}$, of log at least $m-(v-u)-E m\ge0.99938m$. These moves are individually excluded from (\ref{old}). Their simultaneous presence constrains the groups contributing its weak pairs.
+
+\newpage
+\section{A translation acting on two intervals}\label{example}
+We used the four reduced depths of [1]. These are finite arithmetic tests before capping, scoring and asymptotic deletions. For each original profile, two distinct bins and one integer shift between them, let $u$ be the number of links carried across, $a$ the number keeping $\gamm$. The number of ordered nines in both orientations with a synchronized anchor is $2a(u-1)_8$, using falling factorials.
+
+At the indicated anchor cuts require the same cumulative weight for all eighteen words. Then require the same eight integer differences on each interval in both copies. Equivalently the change of the prefix link multiplied by the remaining power of three must be independent of slot at each cut. Subtract consecutive prefix changes to find the active intervals.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}
+\toprule
+$(m,k,h)$ & After odd step & Weights agree & Differences agree & Several active\\
+\midrule
+$(19,12,6)$ & 8 & 28,707,840 & 11,208,960 & 0\\
+$(20,13,7)$ & 4, 8, 12 & 80,546,941,440 & 69,484,343,040 & 42,577,920\\
+$(21,14,8)$ & 12 & 742,516,427,520 & 691,904,586,240 & 32,981,760\\
+$(22,14,10)$ & 4 & 418,521,600 & 418,521,600 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Four genuine bins}
+At $(20,13,7)$ take original profile $(1,0)$, $G=19683$ and cut after bit position 4, hence after five steps. The anchor has record $(5,6,7,1,1)$. Words below are integers with the first parity in the least significant bit.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ bin/.style={fill=mist,rounded corners=2pt,text=ink,align=center,
+               minimum width=3.7cm,minimum height=1.05cm,font=\small\sffamily},
+ change/.style={font=\small,text=sea,fill=white,inner sep=2pt}]
+\node[bin] (a) at (0,0) {\textbf{Bin 0}\\Anchor 445915};
+\node[bin] (b) at (8.2,0) {\textbf{Bin 12}\\Anchor 445911};
+\node[bin] (c) at (0,-2.75) {\textbf{Bin 56}\\Anchor 433627};
+\node[bin] (d) at (8.2,-2.75) {\textbf{Bin 68}\\Anchor 433623};
+\draw[->,sea,thick] (a) -- node[change,align=center]{\sffamily First interval\\$-236196$} (b);
+\draw[->,sea,thick] (c) -- node[change]{$-236196$} (d);
+\draw[->,sea,thick] (a) -- node[change,align=center]{\sffamily Last interval\\$-331776$} (c);
+\draw[->,sea,thick] (b) -- node[change]{$-331776$} (d);
+\node[align=center,text=slate,font=\small] at (4.1,-1.375) {\sffamily Both intervals\\$-567972$};
+\end{tikzpicture}
+\end{center}
+Each arrow gives the common link change. The eight original partners are
+\[
+ 678875,\ 437947,\ 433083,\ 445819,\ 678779,\ 706427,\ 369659,\ 666619.
+\]
+The checker verifies every link. The example uses the global record at one cut. Pinning the exact positions of crossing groups can split the four copies. The first row of the upper table shows why agreement of weights cannot replace the history test.
+
+\newpage
+\section{The remaining sum}\label{residual}
+There are two distinct goals. To prove the original (\ref{old}) directly one needs the large-group moment in (\ref{equiv}) for the original family. The bounds on page~\pageref{balls} give a strict saving there for two classes of pairs. They leave changes that are both numerous and spread out.
+
+\topic{A narrower test for the underlying bin problem}
+For the minimum-weight window start again on a fine profile, perform the deletions on pages~\pageref{masks}--\pageref{price} and the two local tests, then perform the simultaneous deletion of Theorem~6. Call the remaining cells $K=(H,(\rho_{i,0})_i)$ with populations $n_K$, and put $N'=\sum_K n_K$. In a violation this family would still have a positive margin.
+
+Within each cell count pairs passing the weak tests of Proposition~1 at this cell's own size, and failing to fit \emph{any} of the three rows of page~\pageref{mixed}. Let $W_K$ count these pairs. Every nonempty cell has size at least $2^{0.1047m}$. Consequently
+\[
+     W_K=(1-2^{-\Omega(m)})n_K^2
+\]
+uniformly, by Proposition~1 and the per-source volume bounds. Thus a sufficient remaining estimate for $N'>0$ is
+\begin{equation}
+ \boxed{\displaystyle
+        \sum_K W_K\ \le\ N'\,2^{h-8J+(0.001-0.44586)m+o(m)} .}
+ \label{remaining}
+\end{equation}
+Use the argument of (\ref{new}). Summing (\ref{factor}) at $l=2$ over the surviving histories gives an arithmetic upper bound, with possible loss from selection.
+
+\topic{An entropy refinement}
+For a uniform survivor let $\eta=8\log(2G-1)-\mathrm H(\gap)$, with $\gap$ the eight signed low-label differences. Then $\mathrm H(K)\le8J+0.44586m-\eta+o(m)$ by conditioning first on $\gap$. Jensen gives
+\[
+ \log\big(\sum_K W_K/N'\big)\ge\log N'-\mathrm H(K)-o(m).
+\]
+Thus one may add $\eta$ to the exponent in (\ref{remaining}). At effective drop at most $0.0001m$ in this very law, [2, (10)] gives $\eta\ge0.000341m-o(m)$ in a violation. Here the effective drop uses the original twenty blocks as in [2, p.~14].
+
+\callout{The missing estimate concerns how often many local choices survive together at one history and the same terminal interval. An upper bound on a single translation's multiplicity cannot supply it. Large selected cells already force most pairs to use weak translations.}
+
+The $45m+o(m)$ uniform ATG price target remains open. The established upper coefficient $45.61574$ from [2] is unchanged. A failure of this sufficient pair bound would not by itself disprove the price target or produce a Collatz orbit.
+
+\newpage
+\section{Verification and references}\label{last}
+\topic{Rational certificates}
+For each required moment sum the terms $4\le b\le128$ and twice the term at $129$, all rounded upwards. To see why this suffices, put $r=(129/126)(1-p)$. For $b\ge129$ the ratio of consecutive $\pi$ terms is at most $r$. For $S_{64},S_{256}$ raise this to the indicated power. For the two moments on page~\pageref{mixed} use the bound $r(129/126)^{1/64}$. All are below $1/2$. The code bounds $p$ by the rational endpoints in \texttt{check\_shared.py}, uses repeated upward square roots on a dyadic grid with 192 fractional bits, and encloses the fractional power $2^{-0.510 b}$ by integer comparison of hundredth powers.
+
+\topic{Reproduction from the repository root}
+\raggedright
+\begin{itemize}
+ \item \texttt{make renewal-intervals} builds this PDF. The source is \texttt{note/renewal-intervals.tex}.
+ \item Run \texttt{make reproduce-renewal-intervals} for the 15-row scan. It compares \texttt{data/renewal\_intervals.csv} byte for byte and runs the checker in \texttt{src/check\_renewal\_intervals.py}. Mask bits $1,2,4$ select the cuts after $4,8,12$ odd steps.
+ \item The checker independently enumerates sets of eight partners at length 19. At length 20 it checks the four bins on page~\pageref{example}. With just the cut weights and survival, the full local tables at that history have three and two vectors, giving six nines. Both moments in (\ref{factor}) are checked. A separate four-slot test compares (\ref{terminal}) with $6{,}654{,}960$ actual quotient comparisons modulo 81.
+ \item \texttt{src/renewal\_core.py} implements the exact and modular tables and the two elimination rules. Exhaustive subsets in small seven-bit tables verify 52 maximum degrees, with 16 strict improvements over the initial pointwise minima. These examples use the unrefined $\gamm$ on the block and allow coincident slots.
+\end{itemize}
+
+\topic{Earlier notes in this repository}
+\begin{enumerate}[label={[\arabic*]}]
+\item \prev. Equation (25) on page 19, also the energy and residue estimates used in Proposition~1.
+\item \anc. Equation (14) on page 17, the twenty-cut tests and the uniform price bound.
+\item \refnote{9addc395953b0d56b8e56232be4aeaae3cf22f34}{recurring-differences}{Recurring differences}. The capped window, marking, fresh tuples and Theorem~3.
+\end{enumerate}
+\end{document}
