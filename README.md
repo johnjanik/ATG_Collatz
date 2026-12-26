@@ -1,18 +1,3 @@
-## Cite this repository
-
-If you use this software or code in your research, please cite it as follows.
-
-### BibTeX
-
-@software{johnjanik/ATG_Collatz,
-  author       = {Janik, John A.},
-  title        = {{Arithmetic tensor geometry and Collatz}},
-  year         = {2026},
-  version      = {v1.0.0},
-  publisher    = {GitHub},
-  url          = {[https://github.com/johnjanik/ATG_Collatz](https://github.com/johnjanik/ATG_Collatz)}
-}
-
 # Arithmetic tensor geometry and Collatz
 
 [Seven remaining words (PDF)](output/pdf/pair-transfer.pdf) · [LaTeX source](note/pair-transfer.tex) · [Pair counts](data/pair_transfer.csv) · [Moment certificates](data/transfer_moments.csv)
@@ -631,3 +616,19 @@ The search uses signed and unsigned 128-bit arithmetic. In the reported searches
 * [The all-address counter](src/address_moments.cpp) correlates the multiset of first endpoints with the set of permitted second residues for each first weight. It uses exact cyclic convolutions modulo 998244353. Each output count is at most $2^m$, smaller than the modulus. Dynamic programming verifies the totals. Direct enumeration verifies all upper-bit choices through $m=10$ and four choices thereafter.
 
 At $m=34$, the observed two-block count is 21,205,363 against a mean of 21,202,093.81. The mean here is a combinatorial identity. The closeness of one prescribed value to it is finite evidence only.
+
+## Cite this repository
+
+If you use this software or code in your research, please cite it as follows.
+
+### BibTeX
+
+@software{johnjanik/ATG_Collatz,
+  author       = {Janik, John A.},
+  title        = {{Arithmetic tensor geometry and Collatz}},
+  year         = {2026},
+  version      = {v1.0.0},
+  publisher    = {GitHub},
+  url          = {[https://github.com/johnjanik/ATG_Collatz](https://github.com/johnjanik/ATG_Collatz)}
+}
+
