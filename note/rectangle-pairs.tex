@@ -1,0 +1,825 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Six words on a rectangle},pdfsubject={Shared and disjoint triples under two common changes}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Six words on a rectangle}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Shared and disjoint triples under two common changes}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\seven}{\refnote{8221deeb8dd2f76c8cef103bfa36f34c991f35aa}{seven-returns}{Seven words across anchors}}
+\newcommand{\prev}{\refnote{5faf9b0659bef9751c569e69bce4a8748386b6d2}{grid-capacity}{Common choices on complete grids}}
+\newcommand{\bins}{\refnote{29d7a4db95c780f3927e3a18f00bcc76c0454166}{bin-returns}{Pairs across comparable bins}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\ranks}{\refnote{1ac80fb0f4763be668e51f5030fe948bdb915c3a}{lift-ranks}{Counting the same nine lifts}}
+\newcommand{\suff}{\refnote{be42ccc7906752093fc902fc3eb92cd4c9e70c6f}{compatible-suffixes}{Compatible suffixes}}
+\newcommand{\fixed}{\refnote{ca1fe8ce82fcc57c56a9e1dca6d794e5c06aa8f8}{fixed-completions}{Prefixes with a common completion set}}
+\newcommand{\productnote}{\refnote{c4be850ece331b33f7aa0eccb395e4bd1081b7d4}{joint-product}{The product across all blocks}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Bin}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\um}{\mathcal U}
+\newcommand{\proj}{\mathcal W}
+\newcommand{\core}{\Phi_u}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Loss}{\mathcal D}
+\newcommand{\blankpage}{\newpage}
+\begin{document}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Six words on a rectangle\par}
+{\sffamily\large\color{sea}Counting shared and disjoint triples in the Collatz tables\par}
+\smallskip
+\callout{Equation (31) on page 28 of \seven\ asks for an upper bound on a sum of two counts. For the population it was meant to control, we can eliminate the shared term. A smaller count of disjoint pairs remains open.}
+
+\section{Results}
+\topic{What shared triples reveal}
+Fix an anchor and five of the eight other words. On a prescribed rectangle, a triple completes the nine at all four corners. Suppose short lists of frequent words meet the actual triple for \emph{every} choice of the five. Lemma~3 shows that six words and just three list indices recover the nine. This bounds the entire contribution of such incidences.
+
+\topic{What would have to survive}
+Theorem~4 gives a sufficient inequality using only disjoint triples. Equation~(\ref{equivalent}) gives a version equivalent to the remaining population estimate. It permits discarding a different set of words at every six and rectangle. The original unmodified second moment does not follow from this reduction.
+
+In the comparison range of page~\pageref{comparison}, at each corner of a retained grid one choice of six slots works on \emph{all} two-axis faces of that grid through the corner. Even after excluding any $2\floor{2^{0.00001777m}}$ extra words on a face, at least $2^{0.00008327m}$ completing triples must remain. The choice of triples can vary with the face. See Theorem~5.
+
+\topic{What the arithmetic rules out}
+Theorem~8 forces many disjoint triples even after excluding predictions of a new word from the other nine by short integer relations. The same exclusion works at all four corners. Equation~(\ref{hard}) on page~\pageref{open} is the remaining test for this smaller family.
+
+\topic{The uniform price}
+An independent calculation on page~\pageref{price} improves the coefficient in the 48-row ATG bound from $45.612513$ to $45.611168$. The target $45m+o(m)$ remains open. The rectangle argument concerns the minimum first weight.
+
+\newpage
+\section{Words, bins and changes}\label{words}
+All logarithms are binary. Put $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\theta=1-d$. Take $k=\ceil{pm}$ and $h=\floor{mH_2(k/m)}$ in the asymptotic counting problem. A word $x$ gives $m$ parities of the shortcut Collatz map. Require
+\[
+ W_x(t)=\sum_{j<t}x_j,\qquad W_x(m)=k,\qquad e_t=\alpha W_x(t)-t\ge0.
+\]
+Its integer link is $C(x)=\sum_{j:x_j=1}2^j3^{k-W_x(j+1)}$. At fixed weight this recovers the word by subtracting earlier terms and reading the next binary digit. Each summand is at most $3^k/3$.
+
+\topic{Exact terminal quotient}
+Using least nonnegative residues define
+\begin{align*}
+ D&=3^k,\qquad A=2^{m+h},\qquad
+ V=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad R=D/G,\\
+ [A^{-1}C(x)]_D&=G z(x)+\nu(x),\qquad 0\le\nu(x)<G.
+\end{align*}
+Thus $\log R=h+O(1)$ and $\log G=\theta m+O(1)$. A nine consists of distinct words in one bin $z$. Its slot zero is the anchor.
+
+\topic{Pieces}
+Use the common fine profile of [1--4]. Fix cuts $t_i$ giving $O(\sqrt m)$ pieces of lengths $B_i\le\ceil{\sqrt m}$, the cut weights and the first minimum position and weight on each closed piece. Write $v_i$ for its weight and $P_i(x)$ for its local integer link, computed with indices starting at zero. The local list of possible links is $\um_i$. Then
+\[
+ C(x)=\sum_i F_iP_i(x),\qquad F_i=2^{t_i}3^{k-W_x(t_{i+1})}.
+\]
+A common change adds a specified integer to the link of each word on each changed piece. Once the new links are allowed, this map is injective by subtraction.
+
+\newpage
+\section{Keys and the terminal tests}\label{keys}
+A key $K$ fixes the eight vectors of local integer differences from the anchor. It also fixes the anchor record on each piece. From position $-1$ group successive ones in fours. Record the lengths $s$ of the groups whose preceding and new endpoints are both in the piece, and positions of remaining ones. Set $a_i$ to the integer part of the sum of $-\log(\binom{s-1}3p^4(1-p)^{s-4})$ over internal groups and fix this type. By [2, p.~3] there are at most $2^{a_i+O(\log m)}$ such records per piece, by multiplying the group probabilities. With records omitted take $a_i=0$ throughout.
+
+For $j=6,9$ put
+\begin{align*}
+ l_i&=-v_i\log p-(B_i-v_i)\log(1-p),&
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e_t,\\
+ A_i&=B_i+d_i-l_i,& S_{j,i}&=l_i-(j-1)A_i-a_i.
+\end{align*}
+Write $S=\sum_i S_{9,i}$. For $I$ a set of pieces use $S_{j,I}$ for a sum, and likewise for other indexed quantities. We have $l_{\rm all}=h+O(1)$.
+
+\topic{Local lists with the record}
+Let $c_i$ count the local assignments at $K$ and $c_{J,i}$ count those on six slots $J$ containing zero, retaining the same record. A single anchor link determines the assignment. Thus $1\le c_i\le c_{J,i}\le2^{l_i-a_i}$ on realized keys by [2, Lemma 1].
+
+\topic{All rounds of deletion}
+Let $t_f$ be the last cut with $3^{k-W_x(t_f)}\ge G$. Earlier choices form a free product since each changes the nine labels by the same multiple of $G$ modulo $D$. On the tail $i\ge f$ require equal quotients. For every tail mask $I$, repeatedly delete each class agreeing off $I$ with fewer than $2^{S_{9,I}-u}$ choices, to stability. Let $n_K(u)$ include the early product. These are the exact tables of [1, p.~3].
+
+\newpage
+\section{The population and the old target}\label{comparison}
+Take $b_0=0.0000108$, all integral $0\le u\le b_0m$ and the right endpoint. At fixed $q\ge0$ and $v>0.001m$ take keys with
+\[
+ \max_{u:n_K(u)>0}\{\log n_K(u)-S+q(b_0m-U_K-u)/2\}\ge v,
+ \qquad U_K=\sum_{i<f}[S_{9,i}-\log c_i]_+ .
+\]
+Select a maximizing table and group keys by $w\le\log n_K(u)-S<w+1$ and its most frequent original bin range $2^{b-1}< f_z\le 2^b$. Here $f_z$ counts all profile words in bin $z$. Resolve ties deterministically. As in [1, p.~4] retain that range, or use the simultaneous remainder of [3]. Each key then has between $2^{S+w}/(2(m+1))$ and $2^{S+w+1}$ nines.
+
+Let $F$ count keys and $N$ count these retained nines. Set $T=2(v-0.001m)$ and $r=w-T$. The goal is
+\begin{equation}
+ F\le R2^{-S-T+o(m)}
+ \quad\Longleftrightarrow\quad N\le R2^{r+o(m)}. \label{goal}
+\end{equation}
+All quantitative claims about rectangles use [1, (19)],
+\begin{equation}
+\begin{gathered}
+ q=0,\quad v=0.001276m,\quad w=v+O(1),\quad b\le0.00012515m+O(1),\\
+ \sum d_i\le0.00052m,\qquad \sum a_i\le0.4417m .
+\end{gathered}\label{comparisonrange}
+\end{equation}
+Thus $T=0.000552m$ and $r=0.000724m+O(1)$. There is no cap on other bin ranges.
+
+\topic{Equation (31) of [1]}
+For six fixed slots and a face, the earlier sufficient test was
+\begin{equation}
+ E_{\rm meet}+E_{\rm dis}\ \stackrel{?}{\le}\
+ R2^{2r-5b+C-\Delta+o(m)}. \label{original}
+\end{equation}
+These are counts of pairs of distinct completing triples, with and without a common word. We next specify the face and its costs $C,\Delta$.
+
+\newpage
+\section{How many rectangles can six words see?}\label{axes}
+Take $P$ to consist of the early pieces after omitting the initial segment through the first cut $t_*$ with $2^{t_*}>k/3$. This omission costs $o(m)$ steps. The change of bin for changes $u_i$ supported on $P$ is
+\[
+                   \left[A^{-1}\sum_{i\in P}(F_i/G)u_i\right]_R .
+\]
+The low labels are unchanged. Two different substitutions on one word reach different bins. Otherwise the resulting link difference is divisible by $2^{t_*}D$ and has size at most $kD/3$, so it vanishes. Use injectivity from page~\pageref{words}.
+
+Partition $P$ into $n=20{,}000$ disjoint axes. A rectangle through a root uses two axes, with one nonzero vector of changes on each. Its corners use neither, one, or both changes. A full grid uses all axes and their $2^n$ combinations. All vertices of a genuine grid must be retained nines of the same key.
+
+\topic{The old and new costs}
+Stratify keys by the integers $c_i'=\floor{\log c_i}$ and $c'_{J,i}=\floor{\log c_{J,i}}$ for all 56 choices $J$ containing the anchor. This costs $2^{o(m)}$ strata. For the union $I$ of any specified axes write
+\begin{align}
+ C_I&=\sum_{i\in I}c_i',&
+ \Delta_I&=\sum_{i\in I}(l_i-c_i'),&
+ D_{J,I}&=\sum_{i\in I}(c'_{J,i}-c_i').\label{costs}
+\end{align}
+In (\ref{original}) use $C=C_I$ and $\Delta=\Delta_I$ for the two axes.
+
+A fixed ordered six $B$ determines its own six-slot differences and anchor record. Hence at most $2^{C_I+D_{J,I}+O(\sqrt m)}$ choices of the face work even locally. The earlier estimate used $2^{C_I+\Delta_I}$. We will bound $D_{J,P}$ uniformly for all 56 projections, while allowing the projected local lists to be unusually large on individual pieces.
+
+\newpage
+\section{Two entropy estimates on the same law}\label{entropy}
+Take the uniform law on the keys of a nonempty stratum before any further grid deletions. Write
+\[
+ \lambda=h-S-\HH(K).
+\]
+If $\lambda\ge T-o(m)$ its population satisfies (\ref{goal}). We may therefore assume $\lambda<T$ when estimating the remaining strata.
+
+Let $K_i^{(j)}$ consist of $j-1$ local differences from the anchor and its record, where $j=9$ uses all slots and $j=6$ uses one choice $J$. Multiply the differences by $-3^{-v_i}$ modulo $2^{B_i}$ to obtain $Z_i^{(j)}$, the offsets of the local input residues. Put
+\begin{align*}
+ D_i^{(j)}&=(j-1)(B_i+d_i)+a_i-\HH(K_i^{(j)}),\\
+ L_i^{(j)}&=(j-1)d_i+a_i-\HH(K_i^{(j)}\mid Z_i^{(j)}).
+\end{align*}
+These entropy deficits are distinct from the log list difference $D_{J,I}$ on page~\pageref{axes}.
+
+\topic{The two budgets of [4, Lemma 1]}
+For the full keys,
+\begin{equation}
+ \theta\sum_i D_i^{(9)}\le\lambda+o(m),\qquad
+ \sum_i L_i^{(9)}\le\lambda+o(m). \label{ledger}
+\end{equation}
+The first uses [5, Theorem 3] to count extensions of local differences from a cyclic interval of $\floor{\log V}$ steps rounded inward to pieces. Each interval costs at most $\lambda+o(m)$ in deficits. Each piece occurs in a fraction $\theta+O(m^{-1/2})$ of intervals. The second uses the eight signed low differences to specify the eight whole link differences up to $O(\log m)$ bits by the link bound. Having read earlier pieces, division by $2^{t_i}$ determines the residues $Z_i^{(9)}$ before reading the local key.
+
+\topic{Taking six on some pieces}
+A local link has size at most $B_i2^{B_i+d_i}/3$ by the minimum height formula. Hence each omitted difference costs at most $B_i+d_i+O(\log m)$ bits, or $d_i+O(\log m)$ with its residue known. Conditional subadditivity gives
+\begin{equation}
+ D_i^{(6)}\le D_i^{(9)}+O(\log m),\qquad
+ L_i^{(6)}\le L_i^{(9)}+O(\log m). \label{sixdef}
+\end{equation}
+
+\newpage
+\section{A joint estimate for the two list sizes}\label{mixedlemma}
+Use $j_i=6$ on $P$ and $j_i=9$ elsewhere. Write $c_i^{(6)}=c_{J,i}$, $c_i^{(9)}=c_i$ and $\xi_i^{(j)}=\log c_i^{(j)}-S_{j,i}$.
+
+\topic{Lemma 1. A mixed excess bound}
+For every $J$,
+\begin{equation}
+  2\sum_i \E \xi_i^{(j_i)}
+  \le (1/\theta+1)\lambda+0.00065179m+o(m). \label{mixed}
+\end{equation}
+In particular there is only one charge for the entire key.
+
+\textbf{Proof.} Use independent parity bits at bias $t=0.63020$ and the induced input law $\mu_B$ modulo $2^B$. With $z_0=0$ put
+\[
+ C_{B,j}(z)=2^{(j-1)B}\sum_{u\bmod 2^B}\prod_{v=0}^{j-1}\mu_B(u+z_v).
+\]
+Expanding the square and fixing the difference of the two reference inputs gives, for uniform averages,
+\[
+ \E_z C_{B,j}(z)^2=\E_y C_{B,2}(y)^j\ll 2^{0.00062210 B}.
+\]
+For $j=9$ this is [4, p.~7]. The sixth moment follows by monotonicity of normalized norms.
+
+Suppress $i,j$ for the local variables, and set $l_i(t)=-v_i\log t-(B_i-v_i)\log(1-t)$. At fixed $Z$ all lists with different keys are disjoint, since the words specify the record and differences. Draw a uniform entry from the list at the realized local key. Its entropy conditioned on $Z$ gives
+\[
+ \HH(K_i^{(j)}\mid Z)+\E\log c_i^{(j)}
+      \le j l_i(t)-(j-1)B_i+\E\log C_{B_i,j}(Z).
+\]
+Indeed the entries have identical product mass $2^{-jl_i(t)}$ and lie in the indicated offset event. The local draw need not extend to the global table.
+
+\newpage
+\section{Charging the early and late pieces together}
+Relative entropy against uniform offsets, with test $2\log C_{B_i,j}$, yields
+\[
+ D_i^{(j)}-L_i^{(j)}=(j-1)B_i-\HH(Z)
+ \ge 2\E\log C_{B_i,j}(Z)-0.00062210 B_i-O(1).
+\]
+Combining with page~\pageref{mixedlemma} and putting $u_i=l_i(t)-l_i$ gives
+\[
+ 2\E\xi_i^{(j)}
+ \le D_i^{(j)}+L_i^{(j)}+2j u_i+0.00062210 B_i+O(1).
+\]
+Sum with the stated $j_i$, applying (\ref{sixdef}) before (\ref{ledger}). The total bias correction is $18\sum u_i-6\sum_{i\in P}u_i$. Here $\sum u_i=m\KL(p\Vert t)+O(1)$ for binary relative entropy. Also
+\[
+ u_i=B_i\KL(p\Vert t)+(v_i-pB_i)\log\frac{p(1-t)}{t(1-p)} .
+\]
+The logarithm is positive. The early pieces have $\sum_{i\in P}(v_i-pB_i)=p(e_{t_f}-e_{t_*})\ge-o(m)$. Use $18\KL(p\Vert t)+0.00062210<0.00065179$ as checked in [4]. This proves (\ref{mixed}). \hfill$\square$
+
+\topic{Why the tail is present}
+For every key $\sum_i\xi_i^{(9)}\ge w$ because $\prod_i c_i\ge n_K(u)$. At each early piece $S_{6,i}-S_{9,i}=3A_i$. Thus, with only $O(\sqrt m)$ bits for floors,
+\begin{align}
+ D_{J,P}
+ &\le 3A_P+\sum_{i\in P}\xi_i^{(6)}
+             +\sum_{i\notin P}\xi_i^{(9)}-w+O(\sqrt m).\label{combine}
+\end{align}
+The left side is constant on the stratum. Average the right side and apply Lemma~1. Dropping the nine-slot terms off $P$ could drop a positive amount. The proof includes the actual tail cost even when the tail lists shrink substantially in the quotient test.
+
+\newpage
+\section{Balancing the cost on all 56 projections}\label{balanced}
+\topic{Proposition 2. Cost of a six-slot face}
+After setting aside strata satisfying (\ref{goal}), we can choose one partition per remaining stratum such that
+\begin{equation}
+ C_P>0.05672m,\qquad D_{J,P}<0.149705m \quad\text{for every }J. \label{improve}
+\end{equation}
+On each axis $j$ we have
+\[
+ C_j>0.000002836m,\qquad
+ D_{J,j}<\varepsilon m,\qquad \varepsilon=0.149705/20{,}000 .
+\]
+
+\textbf{Proof.} The first lower bound is [1, (22)], from $\sum c_i'\ge S+w-O(\sqrt m)$ and charging the omitted pieces by $l_i$. For the new upper bound put $g=0.00052$ and $c=p\log(p/(1-p))<0.4881$. We have $l_i=dB_i-c(e_{t_{i+1}}-e_{t_i})$. The height $e_{t_f}\le gm$ by summing $d_i$. At the last early cut the tail has $\log_3 G+O(\sqrt m)$ ones, by its definition. Its length is $\theta m+e_{t_f}+o(m)$ by subtracting heights. Consequently
+\[
+ A_P\le \theta d m+(c-\theta)e_{t_f}+gm+o(m)
+       \le [\theta d+(1+0.4881-\theta)g]m+o(m).
+\]
+Insert this expression and (\ref{mixed}) into (\ref{combine}) with $\lambda<T$. In units of $m$, the upper bound before rounding is at most
+\[
+ 3[\theta d+(1+0.4881-\theta)g]
+   +\tfrac12[(1/\theta+1)0.000552+0.00065179]-0.001276+o(1),
+\]
+strictly below $0.149705$ eventually.
+
+Assign the pieces independently and uniformly to the axes. Each of the 57 sums per axis has variance $O(\sum B_i^2)=O(m^{3/2})$. The summands lie between zero and $B_i$. A union bound at deviation $m^{7/8}$ suffices, since $n$ is fixed. The original sum $\Delta_P$ may be balanced as well. \hfill$\square$
+
+\newpage
+\section{Rows and genuine rectangles}\label{rows}
+Fix two axes with union $I$. Write $C=C_I$ and $\delta=\max_J D_{J,I}\le2\varepsilon m$. A row $u=(J,B,f)$ specifies the ordered six $B$ at a root and the two changes $f$. Include the positions $J$. Define $\T_u$ to be the unordered triples of distinct additional words realized in a rooted full grid with this face. One order must work throughout the grid. The full grid can depend on the triple.
+
+Write $d_u=|\T_u|$. Denote by $P_0(\T_u)$ the number of unordered pairs of disjoint triples, and by $P_1,P_2$ those sharing one or two words. Then
+\[
+ \binom{d_u}{2}=P_0+P_1+P_2,\qquad
+ \sum_x\binom{m_x}{2}=P_1+2P_2,
+\]
+where $m_x$ counts the triples using $x$. The overlap pattern is preserved at every corner because all words undergo the same injective translation there.
+
+\topic{Two counting facts}
+The number of rows, summed over the 56 projections, is at most
+\begin{equation}
+                  L=R2^{5b+C+\delta+o(m)} .\label{rowbound}
+\end{equation}
+Choose the anchor in at most $2^{h+O(1)}$ ways and the other five in its bin. Use page~\pageref{axes} for the face. The $o(m)$ in this upper bound can be taken to be $O(\sqrt m)$.
+
+Let $M$ count ordered rooted nines with a face of the specified shape, each counted once even if several full grids witness it. Then
+\begin{equation}
+                M=F2^{S+w+C+o(m)},\qquad
+                \sum_u d_u\le 56 M .\label{mass}
+\end{equation}
+A fixed row and unordered triple have at most six orders in the missing slots. A nine specifies its key. In particular the target for $M$ is $R2^{r+C+o(m)}$. We justify the first estimate next.
+
+\newpage
+\section{Passing from grids to faces}\label{grids}
+Set $C_*=C_P$. By [1, p.~20], before further deletion each key contributes at least
+\begin{equation}
+                    2^{S+w+C_*-O_n(\log m)}\label{gridcount}
+\end{equation}
+rooted grids. Here and below $n$ is fixed independently of $m$. The constants need not allow a practical starting length.
+
+\topic{Proof of the count}
+At a fixed exterior off $P$, before the bin range selection the available choices form a product on the axes. On a product where the retained fraction is $\zeta$, draw two independent entries on each axis. The probability all $2^n$ combinations belong to the retained set is at least $\zeta^{2^n}$. Indeed double one axis at a time, applying Jensen to the conditional success probability squared. Average over the exterior according to the original table and use Jensen again. The mean density is at least $1/(2(m+1))$.
+
+A repetition on some axis costs at most $\sum_j 2^{-C_j}$ in probability, exponentially small. Multiply the remaining probability by $n_K(u)\prod_{i\in P}c_i$ to obtain (\ref{gridcount}). Each root with its face extends in at most $2^{C_*-C+O(\sqrt m)}$ ways off $I$. Conversely a fixed root has at most $2^{C+O(\sqrt m)}$ faces of the chosen shape. These two estimates prove (\ref{mass}).
+
+\topic{Keeping the two changes aligned}
+For a fixed root nine define $X_i$ to be its set of common changes on piece $i$ respecting the record. It contains zero and has size $c_i$. Two nines completing the same ordered six must use changes in the intersection of their $X_i$ at each piece on the face. Passing two tests with separately chosen changes does not give a common rectangle.
+
+Counting the full grids makes it possible to remove incidences later and still obtain information on every orientation. For the population estimate alone it is permissible to count all genuine rectangles even without a full grid.
+
+\newpage
+\section{Recovering the nine from three short lists}\label{decode}
+Assign to each row $u$ a list $W_u$ of at most $s$ words. Lists may be completely unrelated. Call a root with its specified face covered if, for each of the 56 projections, its complementary triple contains a word on the list for that row.
+
+\topic{Lemma 3. Recovery from three lists}
+The number of covered incidences is at most
+\begin{equation}
+                         O(1)\,L s^3 .\label{recovery}
+\end{equation}
+For this lemma the changes are given as part of the row. The same face is used in all projections.
+
+\textbf{Proof.} Label the eight nonanchor slots by $1,\ldots,8$. For each omitted triple of positions $T$ mark a position $i(T)\in T$ whose word belongs to the corresponding list. Given the complementary six, this word can be specified by its list index. The schedule of marks has at most $3^{56}$ choices.
+
+Call a position active if it is ever marked. There are at least six active positions, since no three can all be inactive. On the active positions join $x,y$ if some triple containing both marks one of them. If just $x,y$ are unknown, the other six needed for that witness are known, so one can recover its marked member. A final active position can be recovered with any one of its witnesses.
+
+Every triangle of active positions contains at least two edges, those from its mark. Thus the missing edges form a matching. There is a complete triangle among the active positions, since selecting one endpoint from each missing edge and all unpaired vertices gives at least three vertices.
+
+Use its complement as the initial six. Recover its marked position, then one of the two remaining positions by their edge, then the last position. All lists are evaluated at the original root and changes. Each step costs at most $s$ choices. This proves (\ref{recovery}). \hfill$\square$
+
+The lemma does not require a projection to identify a missing position uniquely. The marked position and the list index are both allowed in the encoding.
+
+\newpage
+\section{Eliminating the shared term}\label{disjoint}
+For a family $\T$ of unordered triples let $\T-W$ consist of the triples avoiding all words in $W$. Define
+\begin{align}
+ D_s(\T)&=\min_{|W|\le s}|\T-W|, &
+ P_s^*(\T)&=\min_{|W|\le s}P_0(\T-W).\label{minimum}
+\end{align}
+In particular $P_0^*=P_0$. Both minima are monotone under adding triples. They permit different minimizing sets. Always
+\begin{equation}
+                 D_{s+3}(\T)\le\sqrt{2P_s^*(\T)}\le|\T|. \label{trim}
+\end{equation}
+Indeed remove a minimizer for $P_s^*$. Each remaining triple has at least $D_{s+3}$ disjoint partners by excluding its three words too. There are at least $D_{s+3}$ choices of first triple.
+
+\topic{Theorem 4. An aggregate upper bound}
+For every integer $s\ge0$,
+\begin{equation}
+ M\ \le\ O(1)L(s+3)^3+
+              6\sum_u\sqrt{2P_s^*(\T_u)} . \label{upper}
+\end{equation}
+Choose lists attaining $D_{s+3}$ in each row. Apply Lemma~3 to the covered incidences. Every other incidence projects at least once to a triple outside its list, which allows at most six orderings. Apply (\ref{trim}). This also proves (\ref{upper}) using larger candidate families on the right.
+
+\topic{Where are the shared triples?}
+Some rows may consist entirely of triples through a single extra word. Their second moments can be large and the disjoint term vanishes. The lists may capture such a row with one entry. An incidence captured for all choices of six is paid for by (\ref{recovery}). Any incidence left over has a different projection which is charged through (\ref{trim}). The proof never compares the shared and disjoint counts in a single arbitrary row.
+
+\newpage
+\section{What suffices for the population}\label{test}
+Take $s=\floor{2^{0.00002775m}}$. In the comparison range the margin is
+\begin{equation}
+ (r-5b-\delta)/m\ \ge\ 0.00009825-2\varepsilon-o(1)
+                       >0.00008327>3(0.00002775).\label{margin}
+\end{equation}
+Thus the first term of (\ref{upper}) is below $R2^{r+C}$ by an exponential factor. Cauchy--Schwarz on the second term gives
+\begin{equation}
+ F\le 2^{-S-w+o(m)}
+   \left(R2^r+2^{-C}\sqrt{L\sum_u P_s^*(\T_u)}\right).
+ \label{finalbound}
+\end{equation}
+Apply this per remaining stratum. The first term also covers the population set aside earlier. It suffices, per remaining stratum and one fixed shape, to show
+\begin{equation}
+ \boxed{\displaystyle\sum_u P_s^*(\T_u)
+    \ \stackrel{?}{\le}\ R2^{2r-5b+C-\delta+o(m)}.}\label{suff}
+\end{equation}
+At the top bin size one may use $0.00080727m+C$ as the exponent after $R$ by (\ref{margin}). Compared with (\ref{original}) this uses 56 projections, only disjoint pairs, optional exclusions and the smaller six-slot loss. It would also suffice to bound the untrimmed disjoint count in all these projections at that rate.
+
+\topic{An equivalent version for actual rectangles}
+For the full family in (\ref{mass}) one may ask directly for
+\begin{equation}
+ \boxed{\displaystyle \sum_u\sqrt{2P_s^*(\T_u)}
+      \ \stackrel{?}{\le}\ R2^{r+C+o(m)} .}\label{equivalent}
+\end{equation}
+This implies (\ref{goal}) by (\ref{upper}). Conversely the sum is at most $56M$ by (\ref{trim}) and (\ref{mass}). This converse uses actual families. The square root is taken before summing, so a few large rows can have much less effect than in (\ref{suff}).
+
+\newpage
+\section{One projection for every rectangle at a root}\label{all}
+It is possible to force the disjoint alternatives on the \emph{same} six positions across many shapes. For this result every face is read from a specified corner of a full grid. A different corner may choose a different six.
+
+\topic{Theorem 5. Surviving grids}
+In the range (\ref{comparisonrange}) discard keys of total size within (\ref{goal}). The rest retain at least half their grids from (\ref{gridcount}). At every corner of each retained grid the following hold, using only triples that also occur on retained grids.
+\begin{enumerate}
+ \item For every set of $j\le13$ axes and every six containing the anchor, the row specifying these $j$ changes at the corner has at least
+ \[
+                    2^{r-5b-j\varepsilon m-m^{4/5}}
+ \]
+ different triples. For $j=13$ this exceeds $2^{0.00000094m}$ eventually.
+ \item There is a single six containing the anchor for which every two-axis face through the corner has
+ \begin{equation}
+  D_{2s_*}(\T_u)\ge V_*,\qquad
+  s_*=\floor{2^{0.00001777m}},\quad
+  V_*=\ceil{2^{0.00008327m}} .
+  \label{simultaneous}
+ \end{equation}
+ For one prescribed two-axis shape replace $2s_*$ by $2s$ with $s$ as on page~\pageref{test}. The choice of six may then depend on that shape.
+\end{enumerate}
+
+Consequently each row in (\ref{simultaneous}) has a matching of more than $2s_*/3$ disjoint triples. For $j\le1+\floor{2s_*/3}$ it has at least $V_*^j/j!$ unordered selections of $j$ mutually disjoint triples. Choose successive triples avoiding all those already used.
+
+These configurations keep all four corner tests for every triple. The two changes come from the original grid. The other axes of the witnessing grids and the extra words themselves may differ from one rectangle to another.
+
+\newpage
+\section{Proof of Theorem 5}\label{prune}
+Delete a whole grid whenever a test fails at any corner, including all its orientations. Empty any key as soon as half its original grids have been lost. Repeat until stable. For upper counts we can choose the failing corner as root at cost at most $2^n$, independent of $m$.
+
+\topic{Rows with too few triples}
+For a fixed set of $j$ axes of union $I$, there are at most $R2^{5b+C_I+j\varepsilon m+O(\sqrt m)}$ rows by Proposition~2. When part 1 fails, remove the grids at this row. There are at most six orders per triple, then $2^{C_*-C_I+O(\sqrt m)}$ ways to finish the grid. Each row is charged once, so summing over the fixed number of shapes costs at most
+\begin{equation}
+                    R2^{r+C_*-m^{4/5}+O_n(\sqrt m)} .\label{thin}
+\end{equation}
+
+\topic{Rows covered except for a small remainder}
+On a rectangle, flag a row the first time $D_{2s_*}<V_*$. Freeze a witnessing list of at most $2s_*$ words. Delete every grid there whose triple avoids that list. These fewer than $V_*$ exceptional triples are charged as in (\ref{thin}), using the strict margin (\ref{margin}). The total is $R2^{r+C_*-\Omega(m)}$. All later triples in this flagged row now meet its frozen list.
+
+If at a root every six has some flagged rectangle through the root, delete this grid too. To count these losses, record for each omitted triple its offending shape and a marked position hitting the corresponding list. These witnesses, including the shapes, have only $O_n(1)$ possibilities per grid. The lists assigned to a given row never change. No round index is needed.
+
+\topic{Why the charges must be separated}
+We have charged the small remainders immediately. The covered grids themselves might still be numerous if charged one row at a time. We count them jointly using Lemma~3.
+
+\newpage
+\section{Recovering the changes as well as the words}\label{union}
+For the schedule just recorded, apply the graph argument of Lemma~3. The three lists needed in the decoding order have three known shapes. Their union uses at most six axes, with piece union $I'$. Choose the initial six and the changes on $I'$ at cost at most
+\[
+                     R2^{5b+C_{I'}+6\varepsilon m+O(\sqrt m)} .
+\]
+They are possible changes on that six since all come from \emph{one} grid. Now each of the three successive rows is known when needed. Use at most $(2s_*)^3$ choices for the words. The nine determines its entire key and there are at most $2^{C_*-C_{I'}+O(\sqrt m)}$ ways to choose the other changes.
+
+Thus the total number lost by this rule, over all rounds, is at most
+\begin{equation}
+              R2^{5b+C_*+6\varepsilon m+O_n(\sqrt m)}(2s_*)^3
+                         \le R2^{r+C_*-\Omega(m)} ,\label{allcost}
+\end{equation}
+since $0.00009825-6\varepsilon>0.00005333>3(0.00001777)$. The union need not be charged for all 56 witnesses. Only the three used to decode contribute to its size.
+
+For each shape separately run the same argument with another set of flags for $2s$ instead of $2s_*$. The three lists then require the same two axes. The first term in (\ref{allcost}) uses $2\varepsilon$ instead of $6\varepsilon$ and (\ref{margin}) pays for the larger lists.
+
+Finally the combined losses apart from emptying keys are at most $R2^{r+C_*+o(m)}$. For an emptied key at least half its original grids were lost to the counted rules. Divide by (\ref{gridcount}) to obtain (\ref{goal}) for those keys. The remaining grids have all asserted properties. \hfill$\square$
+
+\topic{Scope of the common projection}
+The proof works through one root at a time. It does not force the same six to work through unrelated corners, or two competing triples to extend on the same unused axes.
+
+\newpage
+\section{How small can the shared part be made?}\label{ratio}
+On a row satisfying (\ref{simultaneous}) there is also a large subfamily in which the shared pairs themselves are scarce. This uses only the stated lower bound after exclusions.
+
+\topic{Corollary 6. A bound on both kinds of pairs in one row}
+One can remove at most $s_*$ words from this row, leaving $d'\ge V_*$ triples with
+\begin{equation}
+ P_1+P_2\le \frac{3\epsilon_m}{2}(d')^2,\qquad
+ P_0\ge\frac{1-3\epsilon_m}{2}(d')^2,\qquad
+ \epsilon_m=\frac{4m}{s_*}.\label{both}
+\end{equation}
+These inequalities hold for all sufficiently large $m$. Use $s$ in place of $s_*$ when the shape is fixed separately.
+
+\textbf{Proof.} Repeatedly remove a word in more than fraction $\epsilon_m$ of current triples whenever one exists. The starting population is at most $2^{3m}$. After $s_*$ such removals the size would be below $2^{3m}\exp(-4m)<1$, contradicting (\ref{simultaneous}). At stopping each word belongs to at most $\epsilon_m d'$ triples. Each triple then meets at most $3\epsilon_m d'$ triples, including itself. Count ordered pairs and halve. \hfill$\square$
+
+\topic{Why this helps and where it stops}
+The subfamily depends on the row. It does not follow that the sum of the original shared terms is small. Instead, the reconstruction bound on page~\pageref{disjoint} pays for incidences concentrated on short lists. In the robust rows, most pairs after the removals involve twelve distinct root words. Their identities remain distinct at each translated corner.
+
+In particular the possibility of a large matching cannot be treated as an exceptional configuration and dropped. A violating family must exhibit it repeatedly. We next give an arithmetic upper count using only intersections belonging to the two specified keys.
+
+\newpage
+\section{Computing the joint rectangle count}\label{matrix}
+Fix the six-slot differences and the anchor record. Fix also the six words' exterior pieces outside the two axes. For one axis let $X$ be all its local assignments on these six and $Y$ the analogous set on the other axis. Specifying the anchor suffices. Distinct $(x,y)\in X\times Y$ give different bins by page~\pageref{axes}.
+
+A possible completing triple $t$ is an unordered set of three different offset vectors relative to the anchor. Exclude the six existing vectors. At any base placement these offsets determine the three extra words. Two triples have a word in common there exactly when they share an offset. Take the union over allowed orderings when constructing a triple's support, ensuring one order works throughout any counted rectangle.
+
+\topic{One ordering per key}
+With a fixed ordering, impose all of the following on its nine-slot key.
+\begin{enumerate}
+ \item Check every local list, the maximizing level, score, size band and selected bin range. Check the prescribed exterior in its repeated terminal deletion table.
+ \item Let $X_t,Y_t$ be its two restricted lists. They are determined by translating the anchor on all pieces of that axis, testing all teammates and the record.
+ \item On $X_t\times Y_t$ keep the placements in the range and any required retained population. Call this set $M_t$.
+\end{enumerate}
+An empty test gives $M_t=\varnothing$. If only the original bin restriction is used in step 3, $M_t=(X_t\times Y_t)\cap M$ with $M$ the common bin mask. Membership in the exact terminal table is already settled by the fixed exterior. Later removals can introduce additional dependence on the two axes.
+
+\topic{Two keys}
+A pair $t,t'$ is counted on rooted rectangles inside $M_t\cap M_{t'}$. The terminal deletion for $t$ is applied to its own key, and likewise for $t'$. Requiring the intersection itself to pass those tests could discard valid pairs. No common extension off the two axes is assumed.
+
+\newpage
+\section{A bound by two simultaneous intersections}\label{boxes}
+For rows of a zero-one matrix $M'$ indexed by $x$, write $M'(x)$ for the set of its nonzero column indices. The number of rooted rectangles in $M'$ is exactly
+\begin{equation}
+ \mathcal R(M')=\sum_{x\ne x'}(n_{xx'})_2,\qquad
+ n_{xx'}=|M'(x)\cap M'(x')|,\qquad (a)_2=a(a-1).
+ \label{rect}
+\end{equation}
+Choose the two ordered row indices, then the two ordered column indices in their common part. The root is the first of each.
+
+Let $\mathcal E_j$ be the sum of $P_j$ over actual rows. Summing over six-slot histories, records, exteriors and unordered pairs of offset triples with $|t\cap t'|=j$ gives
+\begin{equation}
+ \mathcal E_j\ \le\
+ \sum \mathcal R(M_t\cap M_{t'})
+ \ \le\ \sum
+     (|X_t\cap X_{t'}|)_2(|Y_t\cap Y_{t'}|)_2 ,
+ \qquad j=0,1,2. \label{box}
+\end{equation}
+Here each pair of orders is summed separately for an upper bound. With symmetric restrictions on partner positions, one representative order suffices. With no additional grid requirement and symmetric tests, the first bound is equality. If all common placements are used the second is equality as well.
+
+\topic{Evaluating a product without forming the matrix}
+For an axis $U$, a pair of orders and piece $i\in U$, let $q_i$ count local anchor links in the record that admit \emph{every} offset in the union of the six and the two triples. Then the common axis size is $\prod_{i\in U}q_i$. In particular a common size of one on either axis kills the pair, even when both individual keys have many changes. Using the total number of placements of each key would miss this obstruction.
+
+For the excluded sets of (\ref{suff}), one can count only bases and faces at which both triples avoid their row's excluded words. An upper bound from any chosen exclusions bounds the minimum.
+
+\newpage
+\section{Limits of the counting argument}\label{examples}
+Two examples explain the difference between (\ref{original}), (\ref{suff}) and (\ref{equivalent}). They are abstract finite sets. They have no Collatz link restrictions, renewal records or arithmetic terminal tests.
+
+Use $b=\floor{0.00012515m}$ and $\asymp R2^{-b}$ bins, each with nine separate alphabets of size $q'=2^{b-4}$, one per slot. There are $O(R)$ words overall and $2^{b-1}<9q'\le2^b$. Index bins by a product with two axes of sizes $2^{C_1},2^{C_2}$, absorbing rounding in another factor. Allow simultaneous changes of the two indices preserving all nine symbols, so every root has $2^{C+O(1)}$ rectangles, $C=C_1+C_2$. The loss of choices from six to nine is zero.
+
+\topic{A large shared count below the target population}
+For a designated six, let four symbols vary freely and fix two. Fix a seventh symbol and allow the last two to vary. There are $(q')^6$ nines per bin and $(q')^4$ choices of this six. Each choice has $(q')^2$ triples, all through one word. Thus the number of nines is $R2^{5b+O(1)}$, below the population threshold. Yet the shared pair count is $R2^{7b+C+O(1)}$ for this projection, with $7b>2r-5b$ eventually. This illustrates the cost of demanding a full second moment.
+
+\topic{Disjoint triples alone can violate the count}
+Identify each alphabet with the field of order $q'$ and evaluate every polynomial of degree at most six at nine distinct field points, one per slot, as in [1, p.~17]. Any six values have $q'$ extensions. Two distinct extensions cannot agree at a seventh point, so these triples are disjoint. All their changes are common. Removing $s$ words leaves at least $q'-s$ triples.
+
+Here the number of nines is $R2^{6b+O(1)}$ and the log excess above the target is $0.0000269m+O(1)$. Thus even the simultaneous matching requirements need a further arithmetic estimate.
+
+\newpage
+\section{A finite test with two early changes}\label{finite}
+Take $m=52,k=33$ and reduced address depth $h=13$, so $D=3^{33}$, $G=3^{25}$ and $R=6561$. Use all words with the five indicated piece profiles. The minimum column is the position of the first local height minimum, counting from zero.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Piece&Length&Weight&Minimum&Choices\\\midrule
+First axis&4&3&0&2\\
+Second axis&7&5&0&7\\
+Middle&20&12&20&11,433\\
+Tail row&11&7&0&30\\
+Tail column&10&6&10&30\\\bottomrule
+\end{tabular}
+\end{center}
+The profile minima ensure all $144{,}055{,}800$ words survive. The original bins have between $21{,}540$ and $22{,}374$ words, all in the same dyadic range. The first two pieces are early. Their 14 combinations give different bins at every fixed suffix, checked directly here because the first axis starts before $t_*$.
+
+\topic{Two selected six-slot histories}
+All six words share the same two early links and the same row and column. Sort the middle links in increasing order, indexed from zero. Use these lists in the six slots,
+\[
+ \begin{array}{ll}
+ 1&3881,\ 7507,\ 1874,\ 8763,\ 8335,\ 3228,\\
+ 2&3853,\ 544,\ 3318,\ 4828,\ 8306,\ 2698.
+ \end{array}
+\]
+They were selected for frequent equal quotients. For each list only the zero translation preserves membership of all six middle links in the profile. Thus every further slot of a fixed key has a fixed middle link as well.
+
+The example uses the version without anchor records, explicit finite quotas and one size band at a time. It omits earlier popularity removals and tests a two-axis grid. It cannot determine growth at entropy depth.
+
+\newpage
+\section{Constructing the finite tables}\label{construction}
+Any triple moving through a rectangle must agree with the six on the first axis. Indeed its two possible links are 19 and 23, and both levels are needed. Let $\mathcal Y$ be the second-axis list
+\[
+                  \{211,227,251,259,283,287,319\}.
+\]
+A label for an extra word fixes a second-axis offset $u$, its middle link, and the changes in the two tail links. At a second-axis value $y$ require $y+u\in\mathcal Y$. For the triple $t$ let $Y_t$ be the intersection of these three allowed subsets of $\mathcal Y$. Require $|Y_t|\ge2$.
+
+\topic{Joint terminal deletion}
+For each of the $30\cdot30$ tail cells check all nine quotient values. A simultaneous change of either early piece preserves their equality. At the fixed middle links repeatedly require at least $a$ rows per occupied column, $b'$ columns per occupied row and $ab'$ cells in total. These are the mask requirements for tail thresholds $(1,a,b')$ in multiplicative form at zero allowance. Denote the stable cells by $Z_t$.
+
+Keep only keys with
+\[
+                     M_0\le 2|Y_t||Z_t|<2M_0 .
+\]
+The figures denote $M_0$ by $M$. All three slots have the same eligibility. Each counted key stands for one unordered triple of offsets, with the six positions fixed. The orders of the triple are suppressed consistently.
+
+\topic{Counting by key pairs}
+For two keys set $c=|Y_t\cap Y_{t'}|$ and $z=|Z_t\cap Z_{t'}|$. The numbers of common roots and of rooted rectangles are respectively
+\begin{equation}
+                       2cz,\qquad 2c(c-1)z.\label{finitecount}
+\end{equation}
+For $c=1$ both triples can individually move from the same root, but no common second change is possible. For $c>2$ one root contributes several rectangles. The two triples' terminal tables are already stable before this intersection.
+
+\newpage
+\section{Which pairs fail to share a rectangle?}\label{lossplot}
+The figure counts a pair once per common root and tests existence of a common rectangle there. It shows the fraction lost separately for shared and disjoint pairs. Each row is a fresh band $[M,2M)$, so the samples are not nested.
+
+\begin{center}
+\includegraphics[width=.99\linewidth,page=1]{build/rectangle-plot.pdf}
+\end{center}
+The label \emph{None} means the initial population in that category is zero. A zero percentage with a nonempty population means every such pair admits a common rectangle.
+
+\topic{The first history at $M=240$}
+At quotas $(6,6)$ there are 203 individually eligible extra labels. Testing all pairs and requiring a large enough intersection of the three pair tables leaves 3,235 triples before final joint deletion. Of these, 3,208 meet the lower bound after deletion and 2,881 lie in the band. The 926,214 root incidences give the following pair counts.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Type&At common roots&No common rectangle&Loss\\\midrule
+Shared&70,461,986&7,628,972&$10.8\%$\\
+Disjoint&119,481,420&40,157,238&$33.6\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second history at $M=720$, all 5,380 disjoint root pairs fail and all 13,392 shared pairs admit a common rectangle. This sensitivity is one reason to retain the whole band and both changes.
+
+\newpage
+\section{Counting all choices of the two changes}\label{faceplot}
+Now count a pair once for every rooted rectangle it supports. The same pair of keys can contribute at different roots and with different second changes. This is the convention of (\ref{original}) for the given six-slot projection.
+
+\begin{center}
+\includegraphics[width=.99\linewidth,page=2]{build/rectangle-plot.pdf}
+\end{center}
+
+\topic{The first history at $M=240$}
+The 11,216 occupied rooted rectangles have 1,106,352 incidences with triples. The largest family on one rectangle has 664 triples. Unordered pairs of distinct triples give
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Common extra words&Rooted rectangle count\\\midrule
+Two&11,295,768\\
+One&55,630,296\\
+Zero&82,598,376\\\bottomrule
+\end{tabular}
+\end{center}
+One can also test how many incidences have no frequently used extra word. Here 120,328 have each of their three words used by at most one sixth of the triples on that rectangle. Each such triple is disjoint from at least half the family by a union bound.
+
+\topic{Small differences between disjoint triples}
+For a word from each triple, take the difference of their links or of their remainders. Remove all factors of two and three from its absolute value, keeping zero at zero. Of the $82{,}598{,}376$ disjoint pairs, $1{,}666{,}656$ have at least one such value at most $64$. The counts at $2^{12}$ and $2^{18}$ are $20{,}836{,}820$ and $52{,}777{,}664$. These illustrative cutoffs test a special case of the relations on page~\pageref{separated}.
+
+\newpage
+\section{Arithmetic exclusions inside a nine}\label{inside}
+For an integer $n\ne0$ put
+\[
+       J(n)=\frac{|n|}{2^{\nu_2(n)}3^{\nu_3(n)}},\qquad J(0)=0 .
+\]
+Among integers $|n|\le 2^{O(m)}$ at most $O(m^2L)$ have $J(n)\le L$ for $L\ge1$. Specify the sign, two valuations and remaining factor, or zero. Thus the same count handles a small ordinary difference and a difference that becomes small only after removing powers of two and three.
+
+Take $H=\floor{2^{0.000001m}}$. For a word $x$ at a common root with anchor $x_0$ use either one of the two functions
+\[
+ \pi_\nu(x)=\nu(x)-\nu(x_0),\qquad
+ \pi_C(x)=C(x)-C(x_0).
+\]
+Both functions are unchanged through a common early rectangle. The remainders stay fixed, and all the links translate by the same integer.
+
+\topic{Proposition 7. Relations among the original words}
+Apart from keys of total size within (\ref{goal}), for each of the two functions and every nonzero $a\in\mathbb Z^8$ with $|a_i|\le H$,
+\[
+           J\left(\sum_{i=1}^8 a_i\pi(x_i)\right)
+                 > 2^{(\theta-0.000561)m}.
+\]
+These exclusions can be made before Proposition~2.
+
+\textbf{Proof.} The vector $d'=(\pi_\nu(x_i))_{i=1}^8$ is fixed by the key. Indeed $A d'_i\equiv\pi_C(x_i)\pmod D$ and $|d'_i|<G<D/2$. For the law on any set of keys [4, Lemma 1] gives $\lambda\ge8\log(2G-1)-\HH(d')-o(m)$. This is the second budget of (\ref{ledger}) with the entropy of the actual remainder differences retained, using $L_i^{(9)}\ge-O(\log m)$.
+
+For the uniform law on the exceptional keys specify the function, $a$, the value of the sum and the seven remainder differences outside one nonzero coefficient. For $\pi_\nu$ this gives the eighth by division. In the link case each known remainder difference allows only $O(m)$ lifts by the link bound, and the recovered link difference determines the missing remainder difference. Hence
+\[
+ \HH(d')\le 7\log(2G-1)+(8\cdot0.000001+\theta-0.000561)m+o(m).
+\]
+This forces $\lambda\ge0.000553m-o(m)>T$ eventually. \hfill$\square$
+
+\newpage
+\section{Arithmetic exclusions between two triples}\label{separated}
+With $B$ and a triple $t$ fixed, denote the nine root words by $x_0,\ldots,x_8$. For an extra word $y$ in their bin call it excluded by $t$ if for either $\pi$ from page~\pageref{inside}
+\[
+ J\left(a_9\pi(y)+\sum_{i=1}^8 a_i\pi(x_i)\right)\le 2^{\beta m}
+ \quad\text{for integers } |a_i|\le H,\ a_9\ne0 .
+\]
+Call a pair separated if neither triple uses a word excluded by the other. This forces disjointness, by taking a difference of equal words. It also rules out, for instance, one new difference equaling the sum of two old ones up to an error of the form $2^a3^bu$ with $|u|\le2^{\beta m}$.
+
+\topic{Theorem 8. Disjoint pairs that must persist}
+Consider a row from Theorem~5 with $D_{2l}(\T_u)\ge V_*$. Use $l=s$ and $\beta=0.000010$ for a fixed shape, or $l=s_*$ and $\beta=0.000004$ for the simultaneous choice of six. After any $l$ exclusions one can remove at most $l$ more words, leaving $d'\ge V_*$ triples. Among the $(d')^2$ ordered pairs including repetitions the proportion failing separation is at most
+\[
+ \begin{cases}
+  2^{-0.00000870m}&(l=s),\\
+  2^{-0.00000470m}&(l=s_*),
+ \end{cases}
+\]
+eventually. This test is identical at all four corners.
+
+\textbf{Proof.} Each $t$ excludes at most $h'=2^{(9\cdot0.000001+\beta)m+o(m)}$ words. Specify the function, nine coefficients and sum to solve for $\pi(y)$. The count of possible sums is on page~\pageref{inside}. A link determines a word. Given a remainder and the bin, the link is determined modulo $D$, with only $O(m)$ lifts. This last step uses the exact terminal quotient.
+
+Apply the deletion proof of Corollary~6 to the family after the first exclusions, with $\epsilon_m=4m/l$. Each remaining $t$ excludes at most $h'\epsilon_m d'$ partners in one direction. Summing and including the reverse costs at most $2h'\epsilon_m$ in proportion. The two exponents follow. \hfill$\square$
+
+In particular there are at least $2^{0.00000870m}$ pairwise separated triples in the first case. In the graph of failures a random ordering selects vertices earlier than all their neighbors. Their expected number is at least $(d')^2$ divided by the ordered failure count including the diagonal.
+
+\newpage
+\section{The remaining arithmetic estimate}\label{open}
+Use Proposition~7 before forming the strata. Restrict the rows to the grids left by Theorem~5. For a prescribed two-axis shape take
+\[
+ \mathcal U_*=\{u:D_{2s}(\T_u)\ge V_*\},
+ \qquad s=\floor{2^{0.00002775m}}.
+\]
+At each such row let $p_u$ count unordered pairs separated as on page~\pageref{separated} with $\beta=0.000010$, after excluding any $s$ words. The exclusions can depend on the entire row. One may minimize $p_u$ if desired.
+
+\topic{An equivalent test for the population}
+For these actual families, (\ref{goal}) is equivalent to
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_{u\in\mathcal U_*}\sqrt{2p_u}\ \stackrel{?}{\le}\
+              R\,2^{r+C+o(m)}.} \label{hard}
+\end{equation}
+Indeed, in a row of $\mathcal U_*$, Theorem~8 produces a list of at most $2s$ words leaving $d'$ triples. The pairs it retains were counted in $p_u$, so
+\[
+             d'\le (1-2^{-0.00000870m})^{-1/2}\sqrt{2p_u}.
+\]
+In each other row take a list witnessing $D_{2s}<V_*$. Its remaining triples cost at most $6LV_*$ in total over those rows, below the target by (\ref{margin}).
+
+Apply Lemma~3 with lists of length $2s$. It pays for all incidences meeting the lists on all projections. The others are counted by the two preceding bounds, with at most six orders per triple. Each remaining key kept half its grids, so (\ref{mass}) still applies there. This gives sufficiency. Conversely $\sqrt{2p_u}\le d_u$, so (\ref{goal}) implies (\ref{hard}) by (\ref{mass}).
+
+\topic{The obstruction}
+For the separated pairs both axis intersections in (\ref{box}) must allow common changes and the same exterior must survive two exact terminal tables. Theorem~8 excludes relations predicting one new word from the other nine. Relations involving two or three words from each triple can remain. The frequency of these joint intersections across six-slot histories is uncontrolled. Neither (\ref{hard}) nor the larger original sum (\ref{original}) is established in general.
+
+\newpage
+\section{An independent uniform price estimate}\label{price}
+Return to $p\le\sigma=k/m\le0.636$ and put $Q=2^m$. Use the distinct first endpoints $X$ modulo $Q$ of surviving starts in $[0,Q)$ of weight $k$. Let $Y$ be the continuation inputs modulo $Q$ satisfying $W(t)\ge pt-(\sigma-p)m$ through $m$. For a shift $s$ write $r_s=|X\cap(Y-s)|$.
+
+\topic{Theorem 9. Unit equilateral placement}
+For the 48-row ATG tensor
+\[
+ \sum_{s\bmod Q}\ \sum_{\mathbf x\in(X\cap(Y-s))^{48}}
+          e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s
+\]
+we have, uniformly in the stated range,
+\begin{equation}
+ \log\sum_s r_s^{18}\le17.390743m+o(m),\qquad
+ \boxed{\PP\le45.611168m+o(m).}\label{pricebound}
+\end{equation}
+No estimate on the number of rectangles enters this theorem.
+
+\topic{Which quantity to optimize}
+In [1, pp.~29--31] the order-18 estimate incurs two costs on the high digits. One bounds a correlation moment at bias $t$ and the other converts the biased mass back into counts. We use $t=0.59805$ in place of $0.5975$. The first cost increases, but their sum decreases.
+
+At depth $j$ use the input density $f$ relative to uniform induced by independent parity bits at bias $t$. Write $K_j(z)=\E_x f(x)f(x+z)$ modulo $2^j$. For $0\le z<2^{j-1}$ take the mean $a$ and absolute half-difference $b'$ of $K_j(z),K_j(z+2^{j-1})$. Sort the two lists separately within each class of exact binary valuation of $z$, keeping zero alone. Pair by rank and average
+\[
+       \big((a+b')^{18}+(a-b')^{18}\big)/2-a^{18}
+\]
+over all ranks to obtain $B_j^*$. By [6, Lemmas 10--11] and [7, (45)], if $B_j^*\le(\eta-1)\eta^{j-1}$ at one depth and $\eta>1$, then $\E_z K_l(z)^{18}\ll\eta^l$ for all lengths $l$.
+
+\newpage
+\section{Certificate for the new bias}\label{cert}
+\topic{A bound at depth 19}
+Take $n=2^{19}$, $S'=2^{17}$, $g=\ceil{S'f}$ and $c(z)=\sum_xg(x)g(x+z)$. The error $c(z)-n(S')^2K_{19}(z)$ lies in $[0,n(2S'+1)]$ since $f$ has mean one. For $z'=z+n/2$, upper numerators over $2n(S')^2$ for the two lists are
+\[
+       c(z)+c(z'),\qquad |c(z)-c(z')|+n(2S'+1).
+\]
+The expanded increment has nonnegative coefficients, so sorting the upper values is valid. Sum the 19 integers in \texttt{rectangle\_seed.csv} and divide by $n(2n(S')^2)^{18}$ to obtain $b_{19}<0.184451831$ bounding $B_{19}^*$.
+
+\topic{Thirty-one further depths}
+Use the list bounds of [7, Lemma 13] and [9, p.~23] with seven residue bits. The separate calculation of upper lists starts at depth 20 and uses 64 initial ranks and 64 bins per doubling. At $j=26,33,\ldots,236$ divide the eight numerators in \texttt{rectangle\_rank.csv} by $2^j2^{42\cdot18}$ to obtain $U_{j,i}$ for valuations $i=0,\ldots,6$ and the pooled multiples of 128 at $i=7$. Put $A_0=2(t^2+(1-t)^2)$. Round up to a multiple of $2^{-96}$ at each step,
+\begin{equation}
+ b_j=\sum_{i=0}^6 U_{j,i}+
+            \min\{U_{j,7},(A_0^{18}/2)^7 b_{j-7}\} .
+ \label{prop}
+\end{equation}
+Indeed $K_j(2z)=2(1-t)^2K_{j-1}(z)+2t^2K_{j-1}(3z)$. Each argument preserves the lower valuation class, permuting pairs. Both sorted lists are bounded in initial sums by $A_0$ times the lower lists. This comparison passes to powers by convexity, then to products by summation by parts. Homogeneity gives $A_0^{18}$ and the proportion of ranks halves. Iterate seven times for the second bound on the pooled class.
+
+Using full precision at each comparison gives
+\[
+ b_{124}<0.046087469,\quad b_{236}<0.015555426,\quad
+ b_{236}<(\eta-1)\eta^{235},\qquad \eta=1.00491482148 .
+\]
+In particular $\log\eta<0.007073221$.
+
+\newpage
+\section{From correlations to the price}\label{grouping}
+Write $\kappa_t=\KL(p\Vert t)$, $\ell_t=\log(t/(1-t))$ and $\Delta=\sigma-p$. The comparison from page~\pageref{price} is
+\[
+ \begin{array}{rl}
+ 0.00423579+36\kappa_{0.5975}&>0.12611075,\\
+ E=0.007073221+36\kappa_{0.59805}&<0.1250092531 .
+ \end{array}
+\]
+Use the proof of [7, Theorem 15], with the low-digit bounds of [4, pp.~27--28]. The high bias still satisfies $1/2<t<0.6309297<p$. Thus the weight comparisons in [8, Lemmas 12--13 and Theorem 14] still apply. With $\varphi=0.000459283$ the result is $\log\sum_s r_s^{18}\le mv_{18}+o(m)$ for
+\begin{align*}
+ v_{18}&=1+18(2d-1)+E\\
+ &\qquad+\big(17(1+\varphi)/2-E+36\kappa_{0.6309297}\big)\alpha\Delta .
+\end{align*}
+The saving in $E$ has coefficient $1-\alpha\Delta>0$ throughout the range.
+
+\topic{Grouping the shifts at the same weight}
+Group by the low $\floor{\alpha\floor{k/3}}$ bits. Let $N_z$ be the union size of the rows of group $z$. As in [2, pp.~24--27], put $a=0.632267$, $c=0.615719$, $\beta=0.000891061$, $c_2=0.000002772$ and $\omega=\alpha\sigma/3$. Then $\log\sum_zN_z^{96}\le mU+o(m)$, where
+\begin{align*}
+ u&=d+\kappa_a+\beta/4+\omega(d+\kappa_c-1+c_2/4)-(\ell_a-\ell_c)\Delta,\\
+ U&=\omega+96u-(\beta+4\KL(\sigma\Vert a))/3 .
+\end{align*}
+H\"older's inequality in the grouping estimate of [8, Theorem 14] gives $2\PP/(3m)\le g(\sigma)+o(1)$ with $g=(14U+64v_{18})/78$. The derivative is positive since $v_{18}'>12$, $u'>-0.14$ and $\ell_\sigma-\ell_a<1$. At $\sigma=0.636$ the rational enclosures give
+\[
+ U<89.912373,\qquad v_{18}<17.390743,\qquad g<30.407446.
+\]
+Evaluating $3g/2$ before display rounding gives (\ref{pricebound}). \hfill$\square$
+
+\newpage
+\section{Verification and references}
+\topic{Reproducing the calculations}
+Run \texttt{make rectangle-pairs} to draw the two charts and compile this note. Run \texttt{make reproduce-rectangle-pairs} to regenerate the three tables, compare each file byte for byte and run the checks. The upper lists take most of the time. The repository test suite runs with \texttt{make check}.
+
+\begin{itemize}
+ \item \texttt{src/rectangle\_pairs.py} forms candidate labels by exact integer differences and checks terminal quotas. It uses the intersections of key supports to count pairs. The 14 cases in \texttt{data/rectangle\_pairs.csv} report both root and rooted rectangle counts.
+ \item \texttt{src/check\_rectangle\_pairs.py} builds the same histories by division of whole links. It checks the bin sizes, terminal tables, pair counts, invariance of the differences and the three finite cutoffs on page~\pageref{faceplot}. It also tests recovery from three lists and verifies the numerical margins by rational bounds.
+ \item \texttt{src/rectangle\_rank.py} uses the integer convolution and upper-list routines at the new bias. The checker reads both tables, bounds the rounding errors and verifies the recurrence and final rates. The proof of the list bounds uses the earlier results below.
+\end{itemize}
+
+\topic{Earlier results in this repository}
+\begin{enumerate}[label={[\arabic*]},itemsep=3pt]
+ \item \seven. Equation (31) on page 28 and the price calculation.
+ \item \prev. Common changes, the record and the row moment.
+ \item \bins. Bin injectivity and the simultaneous remainder.
+ \item \transfer. Entropy budgets, correlation moments and low digits.
+ \item \cores. Theorem 3 on projecting local differences.
+ \item \ranks. The renewal inequality for correlations.
+ \item \suff. Valuation classes and the order-18 estimate.
+ \item \productnote. Conditional correlations and the shift grouping bound.
+ \item \fixed. The seven-step numerical recurrence.
+\end{enumerate}
+\end{document}
