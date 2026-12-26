@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Pairs across comparable bins (PDF)](output/pdf/bin-returns.pdf) · [LaTeX source](note/bin-returns.tex) · [Pair counts](data/bin_returns.csv) · [Grid counts](data/return_grids.csv)
+
 [Seven remaining words (PDF)](output/pdf/pair-transfer.pdf) · [LaTeX source](note/pair-transfer.tex) · [Pair counts](data/pair_transfer.csv) · [Moment certificates](data/transfer_moments.csv)
 
 [Counting large histories (PDF)](output/pdf/terminal-cores.pdf) · [LaTeX source](note/terminal-cores.tex) · [Terminal counts](data/terminal_cores.csv)
@@ -58,7 +60,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.61559m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.61290m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -75,6 +77,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How often can a pair history recur across bins?
+
+[Pairs across comparable bins](output/pdf/bin-returns.pdf) takes up equation (24) on page 20 of [Seven remaining words](output/pdf/pair-transfer.pdf). Proposition 10 allows us to work with bins containing more than $2^{b-1}$ and at most $2^b$ words each.
+
+* **An aggregate bound.** For each signed history $H$ let $q_{Hz}$ count ordered pairs in bin $z$ and $P(H)$ count the full local product of pairs. Theorem 3 bounds the cost of repeatedly removing words with few recurring partners. Theorem 4 then bounds the number of keys using $\sum_H\sum_{z\ne z'}q_{Hz}q_{Hz'}/P(H)$ when $S_2+r-8b\ge 1$. Equation (11) on page 9 gives a sufficient upper bound on this sum. For smaller $S_2+r-8b$ one can include equal bins.
+* **A joint constraint.** At $q=0$, $v=0.001276m$, $w=v+O(1)$ and $b\le0.00012515m+O(1)$ under the profile budgets on page 14, each remaining pair history must occur in more than $2^{0.89911m}$ bins. Theorem 8 gives 2,000 disjoint sets of pieces. On any union of $j$ sets, the same nine words can change together in more than $2^{0.000027jm}$ bins with their key fixed. The proof preserves the exact terminal quotient test. Equation (21) on page 17 gives a second sufficient test counting pairs on complete grids of such bins.
+* **The remaining count.** Equation (22) on page 20 is equivalent to the earlier counting problem after these removals. We still need to bound how many keys can share the required destinations. Neither sufficient test has been established in general.
+* **Uniform price.** Separately, Theorem 11 groups shifts using three pieces with nearly equal numbers of odd steps. This improves the uniform price coefficient from $45.61559$ to $45.61290$ over the full weight range.
 
 ### How far does the capped estimate transfer?
 
@@ -405,6 +416,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make bin-returns` | Render the two charts and compile the note on pairs across comparable bins. |
+| `make reproduce-bin-returns` | Regenerate the 48 pair rows and 35 grid rows, compare both tables and verify the counts and constants. |
 | `make pair-transfer` | Render the two charts and compile the note on transferring the capped estimate. |
 | `make reproduce-pair-transfer` | Regenerate the 42 finite counts and 216 moment entries, compare both tables and check the binary fourth sums and all numerical margins. |
 | `make terminal-cores` | Render the terminal survival chart and compatibility table and compile the note on large histories. |
@@ -442,7 +455,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 72 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 74 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -450,7 +463,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-six vector figures and compile all twenty-nine PDFs. |
+| `make note` | Render the twenty-eight vector figures and compile all thirty PDFs. |
+
+### Pairs across comparable bins
+
+* [The pair enumeration](src/bin_returns.py) uses reduced address depths and exact signed histories. [Its 48 rows](data/bin_returns.csv) compare reference caps and repeated removals with and without fixing both words outside selected pieces. At $(m,h,b,C)=(25,6,4,10)$ the test using only full histories removes 91 unordered nines. Using all sets of pieces removes 421 in five passes.
+* [The grid enumeration](src/return_grids.py) counts two-axis arrays at $h=15$ for $28\le m\le35$. In [the 35 rows](data/return_grids.csv), at $m=33$ exactly 2,368 arrays in bins of size 9 to 16 have a common pair and none support nine words. For bins of size 17 to 32, 2,940 arrays support nine words. These counts omit the later deletion tests.
+* [The checker](src/check_bin_returns.py) uses complete words and all choices of base corner. It also checks the asymptotic numerical margins with rational bounds. The finite examples do not test growth at entropy depth.
 
 ### Seven remaining words
 

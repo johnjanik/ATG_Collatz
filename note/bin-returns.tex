@@ -1,0 +1,667 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Pairs across comparable bins},pdfsubject={Recurring completions and the uniform price estimate}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Pairs across comparable bins}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Recurring completions and the uniform price estimate}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\prev}{\refnote{bc79621cde16f5f25afe209b076f32662ac45019}{window-fibers}{Weak shifts on one history}}
+\newcommand{\renewnote}{\refnote{9fa3a8e763c0e65af8f7b24363c3327811d46538}{renewal-intervals}{Synchronized intervals}}
+\newcommand{\linknote}{\refnote{f75f55ba8d4a616d4e261564ec47011d12778a4a}{link-windows}{Collatz links and high digits}}
+\newcommand{\jointnote}{\refnote{c4be850ece331b33f7aa0eccb395e4bd1081b7d4}{joint-product}{The product across all blocks}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\av}{\mathbb E}
+\newcommand{\price}{\mathcal P}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\seven}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\carries}{\refnote{97fe23a18fde50199dc31085aacb53ca2c133523}{carry-signs}{Carry signs and the last quotient}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\res}{\mathcal R}
+\newcommand{\Bn}{\mathcal B}
+\newcommand{\KL}{\mathrm{KL}}
+\begin{document}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Pairs across comparable bins\par}
+{\sffamily\large\color{sea}How often can the same pair history support seven further words?\par}
+\smallskip
+\callout{Equation (24) on page 20 of \seven\ asks for a bound on the number of surviving keys. Proposition 10 allows a single range of bin sizes. We bound this count in terms of an explicit sum over pairs in different bins. The remaining inequality and the price target $45m+o(m)$ are open.}
+
+\section{Results}
+\topic{A count involving just two words at a time}
+Keep the signed link differences in every piece. Give a pair a weight depending on how many other pairs with those differences occur in the chosen bins. We prove a bound that can be applied repeatedly, recomputing the weights after every removal. It also tests substitutions that keep both words fixed outside a prescribed set of pieces.
+
+The bound on page~\pageref{cross} charges the remaining keys to coincidences between \emph{different} bins. A history occurring in just one bin contributes zero to that sum. The test counts actual common quotients.
+
+\topic{The same eight pairs at many scales}
+At the comparison point of [1], in the bin range specified on page~\pageref{numbers}, a violation would require a tree of eight pairs on the same nine words. For every union of $j$ out of 2,000 disjoint sets of pieces, each edge has alternatives in at least $2^{(0.000424j-0.000361)m}$ bins. At least $2^{0.000027jm}$ destinations allow the \emph{whole} nine to move together with its original key. The stronger edge counts can have different destinations.
+
+\topic{Independent uniform price estimate}
+For the 48-row tensor, cutting at nearly equal counts of odd steps increases the number of shift bits we can group. This yields $\price\le45.61290m+o(m)$, improving $45.61559$. Pages~\pageref{price}--\pageref{finalprice} give the argument.
+
+\newpage
+\section{The arithmetic population}\label{setup}
+All logs are binary. Put $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\theta=1-d$ and $\gamma=\theta/d$. Until page~\pageref{price} take $k=\ceil{pm}$ and $h=\floor{mH_2(k/m)}$. A word gives $m$ successive parities of the map $x\mapsto x/2$ on even inputs and $(3x+1)/2$ on odd ones. Write
+\[
+ W(t)=\sum_{u<t}w_u,\quad e_t=\alpha W(t)-t,\qquad
+ C(w)=\sum_{u:w_u=1}2^u3^{k-W(u+1)} .
+\]
+Require $W(m)=k$ and $e_t\ge0$ throughout. Each summand is $3^k2^{-e_u}/3$, giving $C(w)\le k3^k/3$. At fixed weight the link $C$ identifies the word. After subtracting the earlier contributions, bit $u$ of the remainder is $w_u$.
+
+Use the bin coordinates of [1], with brackets for least nonnegative residues,
+\begin{align*}
+ D&=3^k,\quad A=2^{m+h},\qquad V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\\
+ G&=3^{\floor{\log_3(2V+1)}},\quad R=D/G,\quad J=\floor{\log V},\\
+ y(w)&=[A^{-1}C(w)]_D=Gz(w)+\nu(w),\qquad 0\le\nu(w)<G .
+\end{align*}
+Thus $h=dm+O(1)$, $\log R=h+O(1)$ and $J=\theta m+O(1)$. An ordered nine has distinct words in slots $0,\ldots,8$, with the same quotient $z$.
+
+\topic{Using Proposition 10}
+Fix one common fine profile as in [1--3]. Let $f_z$ count its words in bin $z$ before the tests on nines. Work in one range
+\[
+                 \Bn_b=\{z:2^{b-1}<f_z\le 2^b\}.
+\]
+There are $O(m)$ choices of the integer $b$. Only ranges with $2^b\ge9$ matter. We always count pairs within bins and compare their histories across bins. A pair drawn with one word in each of two different bins is never eligible.
+
+\newpage
+\section{Keys, tables and thresholds}\label{band}
+The profile fixes $O(\sqrt m)$ pieces $[t_i,t_{i+1})$ of length $B_i\le\ceil{\sqrt m}$, cut weights, and the first minimum of $e_t$ and its weight on each closed piece. Let $v_i$ be its weight and $P_i(x)$ its local link for a word $x$. Write
+\[
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\quad
+ d_i=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]} e_t .
+\]
+The key $K$ fixes all eight lists $(P_i(x_a)-P_i(x_0))_i$ and the local renewal records of slot zero. The records group ones by fours, fixing the internal lengths and remaining positions as in [1, p.~3]. Their information types $a_i$ are fixed. We can omit the records by setting all $a_i=0$ and recomputing sizes. Put
+\[
+ S_i=9l_i-8(B_i+d_i)-a_i,\quad S=\sum_i S_i,\qquad
+ S_2=\sum_i(2l_i-B_i-d_i).
+\]
+The full local lists have sizes $c_i(K)$. Let $t_f$ be the last cut with $3^{k-W(t_f)}\ge G$. Use integer levels $0\le u\le 0.0000108m$ and include the right endpoint. Require equal quotients. On the tail $i\ge f$, repeatedly delete classes agreeing off a tail mask $I$ if fewer than $2^{\sum_{i\in I}S_i-u}$ tail choices remain. Use all masks until stable. The resulting table, including the free product on $i<f$, has size $n_K(u)$.
+
+\topic{The count to prove}
+For fixed $q\ge0$ and $v>\mu m$, $\mu=0.001$, keep keys with
+\[
+ \max_{u:n_K(u)>0}\{\log n_K(u)-S+q(0.0000108m-U_K-u)/2\}\ge v,
+ \quad U_K=\sum_{i<f}(S_i-\log c_i)_+ .
+\]
+Use a maximizing table and one band $w\le\log n_K(u)-S<w+1$. Retain its largest part by $b$. This costs at most $m+1$ in size. The target of [1, (24)] for the surviving keys per band and range is
+\begin{equation}
+      \#\res_q(v,w,b)\ \stackrel{?}{\le}\ R\,2^{-S-T+o(m)},
+     \qquad T=2(v-\mu m),\quad r=w-T. \label{goal}
+\end{equation}
+A total of $R2^{r+o(m)}$ nines suffices when the retained sizes are at least $2^{S+w-o(m)}$. The subexponential losses are uniform for fixed $q$.
+
+\newpage
+\section{The entropy estimate used here}\label{entropy}
+For a directed edge of slots $e=(i,j)$, let $Y_e=(x_i,x_j)$. Its signed history is $H_e=H(x_i,x_j)$ where $H(x,y)=(P_l(y)-P_l(x))_l$. At a fixed value $H$, put
+\[
+   P(H)=\prod_l p_l(H),\qquad
+   p_l(H)=\#\{(u,v)\text{ in the local lists}:P_l(v)-P_l(u)=H_l\}.
+\]
+Use the full word lists without the record restrictions. The product includes pairs failing the terminal test. There are at most $2^{h-S_2+o(m)}$ histories of pairs in common bins by [2, Theorem 3] with the empty mask.
+
+On a uniform random nine $Y$ in any nonempty subfamily let
+\[
+ x=\HH(Y\mid K)-S,\quad \lambda=h-S-\HH(K),\qquad
+ A_e=\HH(Y\mid Y_e)+\HH(Y_e\mid H_e)-\av\log P(H_e).
+\]
+Equivalently $A_e$ is the mean log of the number of nines with that history divided by its full pair count. By [1, Theorem 5], for any spanning tree $\tree$,
+\begin{equation}
+ (1+56\gamma)\lambda
+ \ge8\gamma(7x-C_7m)-7\gamma\sum_{e\in\tree}A_e-o(m),
+ \qquad C_7=0.00015022. \label{load}
+\end{equation}
+This uses the seventh moment and the two projection estimates of [1]. Only fixed trees are used within each conditional law below.
+
+\topic{The allowance}
+Define $s$ by
+\begin{equation}
+        s=\frac{7w-C_7m-(1+56\gamma)T/(8\gamma)}{49} .\label{allow}
+\end{equation}
+When $x\ge w-o(m)$ and $\sum_{e\in\tree} A_e\le56s+o(m)$, (\ref{load}) gives $\lambda\ge T-o(m)$. If the tables lie within factors $2^{o(m)}$ of $2^{S+w}$, then $\HH(K)=\log\#\{K\}+o(m)$. This proves the desired count for those tables. The estimate also works with the tree sum averaged over all nine stars.
+
+\newpage
+\section{How to count the same pair in different bins}\label{weights}
+Maintain a graph on words. Join two different words if they occur together in a current nine, in any two slots. We can use a larger graph, up to all pairs in the current bins. Count each edge in both orientations. Let $Q_{Hz}$ count the ordered edges with history $H$ in bin $z$ and $Q_H=\sum_z Q_{Hz}$.
+
+For a mask $I$ of pieces, partition the full product at $H$ by fixing both words off $I$. Its classes have size
+\[
+           P_I(H)=\prod_{i\in I}p_i(H).
+\]
+Write $Q_I(x,y)$ for the number of current ordered edges in the class of $(x,y)$. In any fixed menu of masks including the full mask define
+\begin{equation}
+        a(x,y)=\min_I\frac{Q_I(x,y)}{P_I(H(x,y))},
+   \qquad 0<a(x,y)\le\frac{Q_{H(x,y)}}{P(H(x,y))}\le1. \label{frac}
+\end{equation}
+This is symmetric in the words. The full menu has size $2^{O(\sqrt m)}$. Each test uses all the selected bins. For example, a class can have one pair in each of hundreds of bins. Its numerator is then the total over those bins.
+
+\topic{Lemma 1. The cost of repeated updates}
+Use a decreasing sequence of graphs. On any family of removed nines evaluate $a_e=a(Y_e)$ just before each removal. Then
+\begin{equation}
+             A_e\le\HH(Y\mid Y_e)+\av\log a_e+o(m). \label{adaptive}
+\end{equation}
+
+\textbf{Proof.} For each different ordered pair in this family use its last removal time and the fraction there, denoted $a_*(x,y)$. The graph still contains the pair then. For one history and one class of one mask, order the observed pairs by those times, breaking ties arbitrarily. At the $j$th pair of $n$ the current count is at least $n-j+1$. Hence the sum of the reciprocal counts is at most $1+\ln n$.
+
+\newpage
+\section{Why the number of rounds does not matter}\label{charge}
+Multiply the harmonic estimate by $P_I(H)/P(H)$, sum over classes, and then over the menu. For a fixed $H$ the class sizes sum to $P(H)$ for every mask. Bounding the reciprocal of the minimum in (\ref{frac}) by the sum gives
+\[
+       \sum_{(x,y)\text{ observed at } H}
+       \frac{1}{P(H)a_*(x,y)}
+                \le \#\{\text{masks}\}(1+\ln P(H))=2^{o(m)} .
+\]
+Use the entropy bound obtained by normalizing these positive weights. It gives
+\[
+     \HH(Y_e\mid H_e)\le\av\log P(H_e)+\av\log a_*(Y_e)+o(m).
+\]
+Since $a_*(Y_e)\le a_e$, this proves (\ref{adaptive}). The argument remains valid on every subfamily with the original removal times. \hfill$\square$
+
+\topic{Lemma 2. Charging a positive fraction of a key}
+Suppose each of $F$ keys loses at least $2^{S+w-o(m)}$ nines by a specified rule. For the uniform law on those losses, allow a witness from a set of size $2^{o(m)}$ per nine. If on conditioning on the witness one has
+$\sum_{e\in\tree} A_e\le56s+o(m)$ for a witness tree, or on average over trees, then $F\le R2^{-S-T+o(m)}$.
+
+\textbf{Proof.} Before conditioning, the sizes are between $2^{S+w-o(m)}$ and $2^{S+w+1}$. Thus $x\ge w-o(m)$ and $\HH(K)=\log F+o(m)$. Average (\ref{load}) over the witness $W$. Both parameter changes cost at most $\HH(W)=o(m)$ since $\HH(K\mid W)\ge\HH(K)-\HH(W)$ and similarly for $\HH(Y\mid K,W)$. Now use (\ref{allow}). \hfill$\square$
+
+\callout{We never record the round as a witness. There may be exponentially many rounds. Lemma 1 pays for updating the fractions even when a specific pair occurs in many successive rounds.}
+
+\newpage
+\section{A word with few recurring partners}\label{word}
+At word $x$ write $d_x$ for its number of current neighbors and
+\[
+         L(x)=\sum_{y\sim x}a(x,y)^{1/7},\qquad
+         B(x)=(d_x-1)_7\left(\frac{L(x)}{d_x}\right)^7.
+\]
+Here $(n)_k=n(n-1)\cdots(n-k+1)$ counts injections, with value zero for $n<k$. Set $B=0$ for $d_x<8$. If every fraction is one, $B$ is the number of ways of choosing the other seven neighbors after one neighbor is fixed.
+
+\topic{Theorem 3. A test using only the pair graph}
+Remove a word and all its nines when
+\begin{equation}
+                         B(x)\le 2^{7s}. \label{wordtest}
+\end{equation}
+Recompute on the smaller graph. The keys losing at least $2^{S+w-o(m)}$ nines this way obey (\ref{goal}). This can be done alongside other deletions. One can also use the simpler test $L(x)\le2^s$.
+
+\textbf{Proof.} Mark the slot of a removed word as center, breaking ties once. Condition on that slot as in Lemma~2. Use its star. Given the center word $x$, all losses so marked occur at its one removal time. Write $U=(U_1,\ldots,U_8)$ for the other words. By Lemma~1 the mean of the eight $A_e$ is at most the expectation over $x$ of
+\begin{equation}
+ \frac18\sum_{j=1}^8\big\{\HH(U\mid U_j,x)+
+                         \av[\log a(x,U_j)\mid x]\big\}+o(m). \label{cond}
+\end{equation}
+For fixed $x$ this functional is concave in the law of $U$ and invariant under permutations of its eight places. We can upper bound it by averaging the law over all permutations. This is just an entropy calculation on distinct neighbors. It does not change the arithmetic family or its keys.
+
+\newpage
+\section{Keeping the seven choices distinct}\label{star}
+Under the averaged law each $U_j$ has the same distribution $\pi$ on the $d_x$ neighbors. Relative entropy to eight independent draws with law $\pi$ is $8\HH(\pi)-\HH(U\mid x)$. Since all entries of $U$ are distinct, this is at least minus the log probability of distinctness for the independent draws. This probability is bounded by
+\[
+                   8!e_8(\pi)\le (d_x)_8/d_x^8
+\]
+where $e_8$ is the elementary symmetric polynomial. Averaging any two probabilities with fixed sum can only increase it, since the product term has nonnegative coefficient. Equivalently use Maclaurin's inequality.
+
+Thus (\ref{cond}) for this center, apart from the sublinear error, is bounded by
+\begin{align*}
+  7\HH(\pi)+\sum_y\pi(y)\log a(x,y)+\log\frac{(d_x)_8}{d_x^8}
+   &\le 7\log L(x)+\log\frac{(d_x)_8}{d_x^8}\\
+   &=\log B(x).
+\end{align*}
+The inequality is relative entropy to the neighbor weights $a(x,y)^{1/7}/L(x)$. Apply (\ref{wordtest}) and Lemma~2. Since $B(x)\le L(x)^7$, the simpler rule is sufficient as well. \hfill$\square$
+
+\topic{The graph that remains}
+All fractions decrease weakly with deletions. So does the correction $(d_x)_8/d_x^8$. Thus $B(x)$ can only decrease for each surviving word. With the graph of actual pairs, the final remainder is independent of the order when all rules are monotone. Indeed any stable subfamily survives every removal on a larger family, and stopping at stability gives the largest such subfamily.
+
+\topic{A consequence for a single bin}
+In any occupied bin at stability, summing $L(x)>2^s$ and using Cauchy--Schwarz gives
+\begin{equation}
+               \sum_{(x,y)\text{ in bin }z} a(x,y)^{2/7}>2^{2s}. \label{bin}
+\end{equation}
+The sum is over ordered current edges. The number of these edges is at most the square of the number of current words, which cancels in this calculation.
+
+\newpage
+\section{The same histories in different bins}\label{cross}
+For the original range $\Bn_b$, take all its ordered pairs of distinct words in common bins. Write $q_{Hz}$ for this fixed count at a signed history and $q_H=\sum_z q_{Hz}$. Define
+\begin{equation}
+  E_z^\times=\sum_H\frac{q_{Hz}(q_H-q_{Hz})}{P(H)},\qquad
+  E_b^\times=\sum_{z\in\Bn_b} E_z^\times . \label{crosssum}
+\end{equation}
+These can be computed without listing any nines. The direction of the difference matters. A pair in one bin is matched only to pairs in other bins that have the identical signed difference on every piece.
+
+\topic{Theorem 4. Aggregate count}
+Put
+\[
+             \kappa=S_2+r-8b .
+\]
+If $\kappa\ge1$, the number $F$ of keys in the chosen band and range, before any further deletions, satisfies
+\begin{align}
+ F &\le 2^{-S-w+o(m)}
+       \left[R2^r+2^{9b}\#\{z:E_z^\times>2^{7s-5b-1}\}\right]\nonumber\\
+   &\le 2^{-S-w+o(m)}
+       \left[R2^r+2^{14b-7s+1}E_b^\times\right]. \label{aggregate}
+\end{align}
+In particular (\ref{goal}) holds in this range if
+\begin{equation}
+              E_b^\times\le R\,2^{r-14b+7s+o(m)}. \label{test}
+\end{equation}
+For arbitrary $\kappa$ the estimate with the same-bin terms restored and the factor two omitted holds by the same proof.
+
+\topic{Why a single occurrence cannot dominate}
+At any one signed history, specifying the first word of a pair determines the second. A bin therefore supplies at most $2^b$ such pairs. We can afford to discard every history with very few distinct pairs, even if every such pair uses the maximum number of completions. This will remove the diagonal in (\ref{crosssum}).
+
+\newpage
+\section{Proof of the aggregate count}\label{proofcross}
+Use the union of actual pairs in both orientations as the current graph. Alongside Theorem~3, whenever
+\begin{equation}
+                  Q_H\le 2^{S_2+r-7b}, \label{sparse}
+\end{equation}
+remove every nine containing an edge of that history. One history can be charged at most once. The count of all nines so removed is at most
+\[
+      72\cdot2^{h-S_2+o(m)}\,2^{S_2+r-7b}\,2^{7b}
+                        = R\,2^{r+o(m)} .
+\]
+We allow all placements of the ordered pair and all remaining words.
+
+Empty any key that has lost half its starting table. The keys emptied are covered by (\ref{goal}). Indeed at least a quarter of their starting nines were charged to one of the first two rules. Use Theorem~3 or divide the last display by $2^{S+w}/(4(m+1))$. The retained cells still have at least $2^{S+w-o(m)}$ nines each.
+
+At stability $Q_H>2^{b+\kappa}$ on every edge. Each such history occurs in more than $2^\kappa$ bins. For $\kappa\ge1$ and every occupied bin,
+\[
+       Q_H-Q_{Hz}\ge Q_H/2,\qquad
+       \frac{q_H-q_{Hz}}{P(H)}\ge\frac{a(x,y)}2
+\]
+on its current edges. By (\ref{bin}) and the power mean inequality on at most $2^{2b}$ ordered edges,
+\[
+        E_z^\times\ge\tfrac12\sum_{(x,y)\text{ current in }z}a(x,y)
+                  >\tfrac12\,2^{7s-5b}.
+\]
+The bin supplies at most $2^{9b}$ nines. Sum over the bins meeting this condition and divide by the minimum remaining cell size. Markov's inequality gives the second line of (\ref{aggregate}). If we keep the same-bin terms, we may use $q_H/P(H)\ge a(x,y)$ directly. \hfill$\square$
+
+\callout{The sum in (\ref{test}) is a sufficient test. It counts all pairs in the chosen bin range, including pairs never used by any of the surviving keys. The next refinement retains more of their arithmetic structure.}
+
+\newpage
+\section{Removing the diagonal inside a fixed exterior}\label{exterior}
+Write $P$ for the early pieces $i<f$ after excluding enough initial pieces that the first retained cut $t_*$ satisfies $2^{t_*}>k/3$. Use the first such cut, losing $O(\sqrt m+\log m)$ steps. All masks on this page are contained in $P$.
+
+\topic{Lemma 5. Different replacements reach different bins}
+Fix the exterior of a word. Its possible replacements on $I\subseteq P$ have the same low label $\nu$. They reach distinct bins. For pairs sharing the prescribed history, the same bin change applies to both entries. The assertion also holds for all nine words when their key is fixed.
+
+\textbf{Proof.} In the full link the factor multiplying a local link on piece $i$ is
+\[
+          F_i=2^{t_i}3^{k-W(t_{i+1})}.
+\]
+On $P$ this is divisible by $2^{t_*}G$. Thus replacements keep the low label. Two replacements reaching one bin have the same $y$, so their link difference is divisible by $D$ and by $2^{t_*}$. Since the absolute difference is at most $kD/3$, it vanishes. The link identifies the word. All link changes at a fixed history are equal in the slots, proving the last assertions. \hfill$\square$
+
+In particular, the bin change of a replacement with link increments $u_i$ is
+\begin{equation}
+      \left[A^{-1}\sum_{i\in I}(F_i/G)u_i\right]_R . \label{shift}
+\end{equation}
+Here the inverse is modulo $R$. There is no boundary correction from a low digit.
+
+\topic{A computable refinement of (\ref{test})}
+For any such mask, sum over its classes $C$ at each history. Write $q_C$ for the original ordered pairs in $C$ in the chosen bins. All are in different bins by Lemma~5. Thus
+\[
+      \sum_C q_C^2/P_I(H_C)
+        =\sum_C q_C(q_C-1)/P_I(H_C)+\sum_C q_C/P_I(H_C).
+\]
+The same proof as (\ref{aggregate}) with the diagonal retained uses this sum instead of the full-history sum. One can also minimize the fractions separately on each original edge, including the full-history option, before summing over bins.
+
+\newpage
+\section{A simultaneous constraint on each nine}\label{cut}
+Add the following removal to (\ref{sparse}) and (\ref{wordtest}). For the current graph and a nine, remove that nine if there is a spanning tree for which
+\begin{equation}
+       \prod_{e\in\tree} a(Y_e)\le 2^{-56(b-s)} . \label{treecut}
+\end{equation}
+In fact we will use a stronger test. At a directed edge let $M_e(C)$ count current nines using a pair in class $C$ at that edge. Define
+\[
+        L_e(Y)=\min_I M_e(C_I(Y_e))/P_I(H_e).
+\]
+This is well defined for unordered edges by reversing both the slots and the pairs. Since a pair has at most $2^{7b}$ completions, $L_e\le2^{7b}a(Y_e)$. Remove the nine whenever
+\begin{equation}
+                 \min_{\tree}\prod_{e\in\tree} L_e(Y)\le2^{56s}. \label{tree}
+\end{equation}
+This includes (\ref{treecut}). The cost for keys losing a fixed fraction is covered by [1, Theorem 8]. The menu may include every mask because its size is $2^{o(m)}$. The same argument applies after restriction to $\Bn_b$ by [1, Proposition 10].
+
+\topic{Proposition 6. A bipartition with all crossing edges good}
+In a stable family, every nine has a nonempty proper set of slots $U$ such that for \emph{every} pair of slots across $U$ and its complement, and for \emph{every} mask $I$,
+\begin{align}
+       M_e(C_I(Y_e)) &> 2^{7s}P_I(H_e),\nonumber\\
+       Q_I(Y_e) &> 2^{-7(b-s)}P_I(H_e). \label{repeat}
+\end{align}
+Indeed draw an edge whenever $L_e\le2^{7s}$. This graph is disconnected, since a spanning tree in it would trigger (\ref{tree}). Take any component as $U$. The second line follows from the first. The complete crossing graph contains a spanning tree. In particular $b>s$ in any nonempty remainder. \hfill$\square$
+
+The first line controls the number of completions summed over the pair class. A single alternative pair need not achieve the class average.
+
+\newpage
+\section{Forcing the whole nine to move}\label{joint}
+For $I\subseteq P$ let $C_I(K)=\prod_{i\in I}c_i(K)$. Add a deletion within each key. Whenever a nonempty class of current nines agreeing off $I$ contains fewer than
+\begin{equation}
+                         C_I(K)\,2^{-m^{2/3}} \label{jointtest}
+\end{equation}
+entries, remove it. Use every mask in $P$. These are tests on actual nines with the same record and the same history.
+
+\topic{Lemma 7. The additional losses}
+These deletions cost $o(1)$ of the starting table in each key, even with the other rules interleaved.
+
+Indeed in the original maximizing table before choosing the bin range, every such class has exactly $C_I(K)$ entries. Earlier pieces are free and all terminal tests depend only on the tail. Thus for a fixed mask there are at most $n_K(u)/C_I(K)$ possible exteriors. Each exterior can be charged at most once. The loss divided by the starting size in the chosen range is at most
+\[
+                   (m+1)\,2^{O(\sqrt m)-m^{2/3}}=o(1).
+\]
+This holds regardless of the number of updates. \hfill$\square$
+
+\topic{Which population is still at issue?}
+Use the preliminary band and local tests of [1, p.~20]. Apply (\ref{wordtest}), (\ref{sparse}), (\ref{tree}), (\ref{jointtest}) and the word rule of [1] that removes nines at a fixed slot and word of current degree at most $2^r$. This last rule costs at most $9\binom mk2^r$. Empty a key once it loses half its starting table in this range. Continue to stability.
+
+If a key empties, one of the finitely many rules other than (\ref{jointtest}) and emptying itself must account for a fixed fraction of its starting table. By the preceding results and [1], all such keys together meet (\ref{goal}). Conversely, surviving keys were in the original band. Thus it is equivalent to prove (\ref{goal}) on this simultaneous remainder. Each survivor still carries at least $2^{S+w}/(2(m+1))$ nines.
+
+\newpage
+\section{A quantitative comparison range}\label{numbers}
+For the next conclusions specialize to
+\begin{equation}
+ \begin{gathered}
+ q=0,\quad v=0.001276m,\quad w=v+O(1),\quad b\le0.00012515m+O(1),\\
+ \sum_i d_i\le0.00052m,\qquad \sum_i a_i\le0.4417m .
+ \end{gathered}\label{range}
+\end{equation}
+The last two bounds are the profile and type budgets of [3, pp.~5, 7] and [4, p.~20]. We state them explicitly. No bound on the overall size of the unrestricted bins is inferred from this example. Theorems 3 and 4 apply outside this range too.
+
+Here $T=0.000552m$, $r=0.000724m+O(1)$ and
+\[
+ 0.000073632<s/m<0.000073634,\qquad
+ 7(b-s)<0.000361m
+\]
+for large $m$. Since $S_2=(2d-1)m-\sum d_i+O(1)$, each pair still used after (\ref{sparse}) has a history in more than $2^{0.89911m}$ bins. At the upper edge of the $b$ range the sufficient condition (\ref{test}) would follow from $E_b^\times\le R2^{-0.00051268m+o(m)}$. The count of all pairs alone gives only $E_b^\times\le R2^{b+o(m)}$.
+
+\topic{How much freedom is early?}
+The pieces outside $P$ have total length at most $(\theta+0.00052)m+o(m)$. Indeed the last cut defining $f$ leaves at most $\log_3 G+O(\sqrt m)$ ones. Convert to length using $e_{t_f}\le\sum d_i$ and $e_m\ge0$. The excluded initial pieces cost $o(m)$.
+
+Each local pair list and each nine list has size at most $2^{B_i}$, by specifying one word. Since $P(H)\ge Q_H$ and $\prod c_i\ge n_K(u)$, the preceding bounds imply
+\begin{align}
+ \log P_P(H)&\ge S_2+r-7b-(\theta+0.00052)m-o(m)>0.848m,\nonumber\\
+ \log C_P(K)&\ge S+w-(\theta+0.00052)m-o(m)>0.054m .\label{early}
+\end{align}
+The first bound holds for every edge. The second uses $S\ge h-8J-0.44586m-O(1)$.
+
+\newpage
+\section{The same pairs on all unions of pieces}\label{masks}
+\topic{Theorem 8. Simultaneous alternatives in comparable bins}
+Assume (\ref{range}) and take any nine in the simultaneous remainder. There is a partition of $P$ into 2,000 disjoint masks and a tree of eight pairs of this nine with the following properties. For every union $I$ of $j\ge1$ masks,
+\begin{enumerate}
+\item For each of those eight pairs, keeping both exteriors fixed, the same scalar history occurs in more than
+\[
+                       2^{(0.000424j-0.000361)m}
+\]
+different bins in the remainder. The counts of completions in those bins sum to more than $2^{7s}P_I(H_e)$ at the chosen edge.
+\item Keeping the exterior of all nine words and the entire key, the nine occurs in more than $2^{0.000027jm}$ different bins in the remainder. Each such bin realizes all eight edges together.
+\end{enumerate}
+The two bounds include the starting bin. The masks need not be contiguous. In fact the first assertion holds on every crossing edge in Proposition 6.
+
+\topic{Proof}
+For each piece of $P$ take 37 nonnegative numbers, $\log c_i(K)$ and the 36 numbers $\log p_i(H_e)$. They are at most $B_i$. Assign the pieces independently and uniformly to 2,000 classes. Each sum in one class has variance at most $\sum B_i^2=O(m^{3/2})$. By Chebyshev and a union bound over a fixed number of sums there is a partition with every class within $o(m)$ of its share, for example within $m^{7/8}$.
+
+The inequalities in (\ref{early}) have fixed linear margins. Thus each class contributes more than $0.000424m$ to every pair log size and more than $0.000027m$ to the nine log size, also with linear margins. Add over the chosen classes. Use (\ref{repeat}) and (\ref{jointtest}) once on the entire union. Lemma~5 makes the bins distinct for each list. \hfill$\square$
+
+\callout{The loss $0.000361m$ is paid once, even for all 2,000 masks together. The resulting pair count then exceeds $2^{0.847639m}$. No independence of successful replacements is assumed.}
+
+\newpage
+\section{From unions to complete grids of bins}\label{grid}
+Many alternatives on every union need not give freely combinable choices. In this problem, however, a surviving key retains a large fraction of a product. We can use this fraction directly. Let $N=2000$ and fix any integer $L\ge2$ independent of $m$. For the partition on page~\pageref{masks}, put $C_j=C_{I_j}(K)$ and $C=\prod_{j=1}^N C_j$.
+
+\topic{Lemma 9. Counting complete arrays}
+In a product of $N$ finite sets of sizes $C_j$, suppose a subset has density $\delta$. Choose $L$ entries independently with replacement in each coordinate. The probability that all $L^N$ resulting points belong to the subset is at least $\delta^{L^N}$.
+
+For the proof, given the other lists, the probability of success over the first list is the $L$th power of the probability for a single first entry. Jensen bounds the average below by the $L$th power of the average with one entry. Repeat through the coordinates. \hfill$\square$
+
+\topic{Using the actual retained density}
+Fix the key and its partition. Freeze pieces outside $P$. Before restricting bins, every nonempty exterior gives exactly this product. The surviving fraction averaged over the exteriors is at least $1/(2(m+1))$. Additionally one can require the same good crossing cut at every point. Choose one cut per surviving nine by Proposition~6 and keep a most frequent cut in the key, losing a factor at most $2^9$. The cut is tested in the original stable family.
+
+By Lemma~9 and Jensen over exteriors, the number of ordered arrays with all points surviving and with this one cut is at least
+\[
+         \frac{n_K(u)}{C}\, C^L
+                 \big(2^{-10}/(m+1)\big)^{L^N}.
+\]
+The fraction of all arrays with a repeated entry in any coordinate is at most $\binom L2\sum_j C_j^{-1}$, exponentially small by Theorem~8. After dropping them we still have
+\begin{equation}
+             2^{S+w+(L-1)0.054m-o(m)} \label{manygrids}
+\end{equation}
+arrays per key. The loss is asymptotic for fixed $N,L$. It gives no practical starting length.
+
+\newpage
+\section{A second test using only pairs}\label{gridcount}
+Fix an ordered partition $\pi=(I_1,\ldots,I_N)$ of $P$. Consider arrays of distinct bins in $\Bn_b$ of the form
+\[
+   z_{\mathbf i}=z_{\mathbf 1}+\sum_{j=1}^N t_{j,i_j}\pmod R,\qquad
+      1\le i_j\le L,\quad t_{j,1}=0 .
+\]
+For each array $B$, count words $x$ in its base bin $z_{\mathbf 1}$ for which every indicated $t_{j,l}$ is attainable by changing just $I_j$ within the profile. Denote this count by $A_B$. Require the common local conditions, keeping cut weights fixed. Bin coordinates add by (\ref{shift}). For a fixed base word and coordinate the substitution is unique by Lemma~5.
+
+\topic{Theorem 10. Counting bins with recurring pairs on a grid}
+In the range (\ref{range}) a sufficient estimate for (\ref{goal}) at the given $b$ is
+\begin{equation}
+   \boxed{\displaystyle
+       \max_{\pi}\sum_B A_B(A_B-1)
+      \ \le\ R\,2^{r-7b+(L-1)0.054m+o(m)} .} \label{gridtest}
+\end{equation}
+Any one fixed $L\ge2$ suffices. The sum uses ordered arrays of bins with the stated additive form and the exact profile. It counts ordered pairs of base words having all the indicated common substitutions.
+
+\textbf{Proof.} For fixed $K$ the partition in Theorem~8 can be chosen using its local lists alone. There are at most $N^{O(\sqrt m)}$ possible partitions. Every array in (\ref{manygrids}) yields distinct bins by Lemma~5 and has the stated form. Its base nine is an injection of nine words counted by $A_B$. It determines the key. The base nine and the array of bins recover every substitution, hence the whole ordered word array. The count at fixed $\pi$ is thus at most
+\[
+                    \sum_B (A_B)_9\le 2^{7b}\sum_B A_B(A_B-1).
+\]
+Divide by (\ref{manygrids}), sum over partitions, and use $w-r=T$. \hfill$\square$
+
+This bound discards the requirement that the crossing pairs stay popular at every corner. It could be sharpened by imposing those tests before counting the arrays.
+
+\newpage
+\section{Word removals on finite bin ranges}\label{finite}
+Use the four profiles and seven reduced depths of [1, p.~23]. Keep all pairs of different words in bins with $f_z\ge9$ and group the bins by $b$. For a comparison cap $C=9,\ldots,14$, set $2^{7s}=(C-2)_7$. No word is discarded to fit that cap. Remove all words satisfying (\ref{wordtest}) in a pass, then drop bins of size below nine. Recompute the graph and continue to stability. Test the full history alone and the minimum over every mask. Each change in bin size keeps the bin in its original range until it is dropped.
+
+\begin{center}
+\includegraphics[width=.98\linewidth,page=1]{build/return-plots.pdf}
+\end{center}
+
+At $C=11$, $b=4$, the bars count unordered nine-subsets removed with the full menu. Multiply by $9!$ for labelled tuples. The first part consists of the bins of size at most 11 from the start. The fractions on the right include all passes. At $(20,4)$ one additional bin of size 17 lies in $b=5$ and is treated separately.
+
+At $(25,6)$ the 33 bins in $b=4$ contain 3,404 ordered pairs. Of the 1,270 signed histories, 662 occur in multiple bins, covering 2,796 pairs. The weighted cross sum is $805327/675$. With $C=10$, history alone removes 91 nines. The mask test removes 421 in five passes.
+
+This is a test of Theorem~3 by itself. The tuple rule of [1] and the additional tests on page~\pageref{joint} can remove more. These short examples do not establish a rate at entropy depth.
+
+\newpage
+\section{Counting every corner in a small example}\label{rect}
+Use $28\le m\le35$, $k=\ceil{pm}$ and reduced depth $h=15$. Take three consecutive four-step pieces, each of weight three and first minimum at zero. Their little-endian integers are $7$ and $11$, with links $19$ and $23$. Require the final piece of length $m-12$ and weight $k-9$ to reach its first minimum at its end. These are surviving words since the global final height is nonnegative. This coarser profile illustrates the array test with two axes.
+
+Here $G=3^{k-9}$ and $R=3^9$. On the second and third pieces change $7$ to $11$ or back. Equation (\ref{shift}) gives signed steps
+\[
+             \pm[4A^{-1}2^4 3^3]_R,\qquad
+             \pm[4A^{-1}2^8]_R .
+\]
+Keep all four corners in the same original bin size range. Count arrays with at least one base word. The base corner is distinguished and the axes are ordered by their positions.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $b$ & Bins & Arrays & $A_B\ge2$ & $A_B\ge9$\\
+\midrule
+31 &4&784&96&92&0\\
+32 &4&859&168&164&4\\
+33 &4&5,415&2,980&2,368&0\\
+33 &5&14,197&31,496&31,396&2,940\\
+34 &5&17,907&57,276&56,944&6,712\\
+34 &6&659&84&84&84\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=33$ in the smaller range, $\sum_B (A_B)_2=17{,}568$ while no array has nine base words. In the larger range there are $1{,}045{,}544$ ordered pairs and $24{,}951{,}628{,}800$ ordered nines. At $m=34$ all 84 arrays in $b=6$ reach nine. Thus the loss from using pairs varies considerably with the range.
+
+The calculation keeps the exact quotients. It omits the renewal records, popularity tests and terminal deletions. It checks the arithmetic of simultaneous changes and the counting convention, with no inference about the 2,000-axis asymptotics.
+
+\newpage
+\section{What remains to prove}\label{open}
+Let $\res_q^*(v,w,b)$ be the nonempty keys at stability on page~\pageref{joint}, with the full mask menu. Include the initial local tests and largest-range selection on the original tables. For the problem in [1] we still need
+\begin{equation}
+       \boxed{\displaystyle
+        \#\res_q^*(v,w,b)\ \stackrel{?}{\le}\
+                    R\,2^{-S-2(v-0.001m)+o(m)}} . \label{last}
+\end{equation}
+This is an equivalent residual problem, by the charging argument on page~\pageref{joint} and [1, Proposition 10]. The constants of (\ref{range}) are unnecessary for this equivalence.
+
+\topic{Two possible ways to bound this count}
+\begin{itemize}
+\item In the regime $\kappa\ge1$, equation (\ref{test}) asks for a bound on ordered pairs from two distinct bins. The summand divides by $P(H)$ only once. The more selective first line of (\ref{aggregate}) needs only a bound on how many bins have a high value of the sum. When $\kappa<1$, use the version with the diagonal included.
+\item In the comparison range, equation (\ref{gridtest}) tests whether the same pair of words admits many common substitutions with all corners still in the range. The underlying profile and signed differences remain fixed throughout each array. Arbitrary unrelated bin coincidences do not enter this count.
+\end{itemize}
+
+\topic{What the two tests leave out}
+The first counts pairs of edges and places no requirement on completing a collection of changes. The second demands an array, but permits base pairs without enough further words to form a nine. Neither estimate has been proved in the required generality. In particular, large individual return fractions give lower bounds on the number of possible destinations, with no uniform upper bound here on the number of keys sharing them.
+
+\callout{The arithmetic population considered so far has minimum weight. The remainder of this note addresses the original 48-row price for the entire weight range by a separate argument.}
+
+\newpage
+\section{Grouping shifts by the first weight}\label{price}
+Let $Q=2^m$, $p\le\sigma=k/m\le0.636$, $\Delta=\sigma-p$ and $D=3^k$. Let $X$ consist of distinct first endpoints modulo $Q$ from surviving starts in $[0,Q)$ of weight $k$. Let $Y$ consist of the continuation inputs modulo $Q$ with $W(i)\ge pi-\Delta m$ throughout. Use $r_s=|X\cap(Y-s)|$ for $s\bmod Q$. At the unit equilateral placement consider the tensor
+\[
+       \sum_{s\bmod Q}\ \sum_{\mathbf x\in(X\cap(Y-s))^{48}}
+                    e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s .
+\]
+
+\topic{Theorem 11. Uniform price bound}
+Uniformly in this weight range,
+\begin{equation}
+                     \boxed{\price\le45.61290m+o(m).} \label{pricebound}
+\end{equation}
+
+\topic{The change in the proof}
+Set
+\[
+     j=\floor{k/3},\qquad B=\floor{\alpha j},\qquad
+     \omega=\alpha\sigma/3,\qquad l=m+B .
+\]
+Group the shifts by $s\bmod 2^B$. The amount of grouping is $B=\omega m+O(1)$, up from $\floor{m/3}$ in [1]. Divide the first word by placing cuts at the first attainments of $j$ and $2j$ ones. Each of the three pieces has at least $j$ ones. Thus its ternary modulus is at least $2^B$ even when its length is shorter than $B$.
+
+Let $N_z$ be the size of the union of $X\cap(Y-s)$ in one group. Choose a representative $x_0\in[0,Q)$ per endpoint. Choose $u\in[0,2^B)$ with $Du\equiv z\bmod 2^B$. The first $m$ steps of $x_0+Qu$ have the same parities as $x_0$. The next $B$ parities agree with those of a matching continuation, by the affine iteration formula. They have weight at least $pB-\Delta m$. Thus the row union admits a count in one interval of length $Q$.
+
+\newpage
+\section{Sampling the three variable pieces}\label{strip}
+For a block of length $n$ and fixed weight $v$, let $C(w)$ use local indices. At parameter $a=0.632267$, consider the polynomial
+\[
+    G(\xi)=\sum_{|w|_1=v}a^v(1-a)^{n-v}
+                         \exp(2\pi\mathrm i \xi C(w)).
+\]
+We need the fourth sum of its values on phase lists with at most $2^{o(m)}$ points per arc of length $2^{-B}$. Assume $\alpha v\ge B$. The claim, using [5, Lemma 12] and [1, pp.~27--28], is
+\begin{equation}
+           \sum_{\xi\ {\rm in\ list}}|G(\xi)|^4
+                   \le 2^{\beta_a n+o(m)},\qquad \beta_a=0.000891061 .
+                   \label{sparsefour}
+\end{equation}
+
+\topic{Why the length need not equal the resolution}
+Split the sum by the position $i$ of the first maximum of $2^i3^{v-W(i)}$ and the remaining weight $v'=v-W(i)$. Write $M'=2^i3^{v'}$. In each part the degree is at most $nM'/3$. Local averaging on arcs and integration of the absolute derivative as in [5] cost at most
+\[
+          2^{o(m)}(2^B+O(nM'))\int_0^1|G_{\rm part}|^4 .
+\]
+In fact $M'\ge3^v\ge2^B$ by the candidate $i=0$. This is the only comparison with the sampling resolution needed here.
+
+For clarity, equality of two sums of two integer links in the integral forces separate congruences modulo $2^i$ and $3^{v'}$ for the first and last parts. The fourth sums of [5] give, after multiplication by $M'$, a log bound $c_2(a)i+(n-i)\beta_a+o(m)$, since $c_2(a)\le0.000011<\beta_a$. When $i<n$, the terminal density $v'/(n-i)$ is at least $p$ by the candidate $i=n$, so the decreasing affine estimate in [5, p.~19] applies. When $i=n$ use the binary bound alone. Sum over the polynomially many parts by the triangle inequality in the fourth norm.
+
+\newpage
+\section{From phase spacing to a row union}\label{rows}
+Fix the two cut positions, the three weights and the continuation weight. For an upper count, allow all words of those four weights. Apply Fourier inversion on residues modulo $2^l$, using independent parity mass of parameter $a$ in the first $m$ positions and $c=0.615719$ in the last $B$. On each such class the mass of a word is constant. The inverse parity formula factors the transform into four link polynomials. A piece starting at $t$ with cumulative weight $W$ at its end has phases
+\[
+                     [-3^{-W}\xi]_{2^{l-t}}/2^{l-t}.
+\]
+The last list on a strip of $2^B$ successive integer frequencies is the complete binary grid. Its fourth sum is bounded by $2^{c_2(c)B+o(m)}$ with $c_2(c)=0.000002772$ from [1].
+
+\topic{Spacing for the first three factors}
+For each, $3^W\ge 2^B$ and $l-t\ge B$. Suppose two phases in a strip are within $2^{-B-\eps m}$ for fixed $\eps>0$. This gives
+\[
+      3^W y-2^{l-t}z=x,\qquad
+      0<|x|<2^B,\quad |y|\le 2^{l-t-B-\eps m}.
+\]
+Neither $y$ nor $z$ can vanish. As in [6, Lemma 11], use the subspace theorem with $U=3^W y$, $V'=2^{l-t}z$, the forms $U,U-V'$ at infinity and the coordinates at 2 and 3. The product is at most $|xy|/2^{l-t}\le2^{-\eps m}$. Heights are $2^{O(m)}$. A fixed rational ratio on a subsequence would force $x$ to be a nonzero multiple of $3^W2^{l-t}$ up to a fixed denominator, impossible. Subdivision of each arc and arbitrarily small $\eps$ give the asserted $2^{o(m)}$ multiplicity.
+
+Apply (\ref{sparsefour}) and H\"older on each strip. The three lengths add to $m$. The normalized transform of the interval on page~\pageref{price} is bounded by $\min(2^{-B},O(1/|\xi|))$ at least absolute frequencies, with $2^{-B}$ at zero. Its strip maxima sum to $2^{-B+o(m)}$. Thus the log mass in that interval is at most
+\[
+                     -B+(\beta_a m+c_2(c)B)/4+o(m).
+\]
+
+\newpage
+\section{The uniform coefficient}\label{finalprice}
+Write $\kappa_t=\KL_2(p\Vert t)$ and $\ell_t=\log(t/(1-t))$. The negative log mass per $m$ of each word being counted is at most
+$d+\kappa_a+\omega(d+\kappa_c)-(\ell_a-\ell_c)\Delta+o(1)$. Sum over the polynomially many choices on page~\pageref{rows}. The log rates per step of $\max N_z$ and $\sum N_z$ are bounded respectively by
+\begin{align*}
+ u &= d+\kappa_a+\beta_a/4+
+       \omega(d+\kappa_c-1+c_2(c)/4)-(\ell_a-\ell_c)\Delta,\\
+ K &= H_2(\sigma)+\omega H_2(p-\Delta/\omega).
+\end{align*}
+The second uses $\sum N_z=|X|\,|Y\bmod 2^B|$ and the lower bound on the weight of each continuation prefix. The threshold $p-\Delta/\omega$ exceeds $0.615$.
+
+\topic{Combining with the rank estimate}
+Use the affine upper rate $v_{18}$ of [1, p.~28] for $\log\sum_s r_s^{18}$ per step. It is independent of the grouping. Explicitly, for $c'=0.6309297$,
+\begin{align*}
+ E &= 0.00452965+36\kappa_{0.5975},\qquad \varphi=0.000459283,\\
+ v_{18} &= 1+18(2d-1)+E+
+                 \big(17(1+\varphi)/2-E+36\kappa_{c'}\big)\alpha\Delta .
+\end{align*}
+As in [7, Theorem 14], grouping the shifts and applying H\"older gives
+\[
+  2\price/(3m)\le g+o(1),\qquad
+            g=\big(14(95u+K)+64v_{18}\big)/78 .
+\]
+Here $\sum N_z^{96}\le(\max N_z)^{95}\sum N_z$. For the derivative with respect to $\sigma$, $u'>-0.14$, $K'\ge-\ell_\sigma>-1$ and $v_{18}'>12$. Indeed $\omega$ increases and $p-\Delta/\omega$ decreases toward $1/2$. Hence $g$ increases.
+
+At $\sigma=0.636$, $u<0.93309079$, $K<1.268837$, and $v_{18}<17.39212644$. Using the values before display rounding gives $g<30.408597$ and $3g/2<45.61290$. This proves Theorem~11. \hfill$\square$
+
+\newpage
+\section{Where the gain comes from}\label{gain}
+At minimum weight the two widths agree up to bounded rounding errors. Above it, grouping more shifts by their low digits reduces the size of each row union and increases the bound on the sum of union sizes. The maximum occurs to power 95, so the first change dominates in the calculation.
+
+\begin{center}
+\includegraphics[width=.98\linewidth,page=2]{build/return-plots.pdf}
+\end{center}
+
+The graph compares the same rate formula at $\omega=1/3$ and $\omega=\alpha\sigma/3$, keeping the binary parameters fixed. The vertical axis is $1000$ times the reduction in the upper coefficient for $\price/m$. The endpoint reduction is about $0.00269$ in the coefficient itself.
+
+\topic{Scope}
+This proof uses the same 48 rows at a common shift and the same placement as [1]. The gain comes from using the ternary weight of each piece when bounding the resolution of a frequency strip. It does not require any bin count from the first part. In particular, (\ref{last}) concerns minimum weight and would still leave the treatment of other weights to be addressed for the full price target.
+
+\callout{The uniform bound now reads $\price\le45.61290m+o(m)$. The numerical comparison has an asymptotic error from the spacing argument. It gives no explicit threshold for the improvement at finite lengths.}
+
+\newpage
+\section{Checks and earlier results}
+\topic{Reproduction}
+From the repository root run \texttt{make bin-returns} for the figures and PDF. Run \texttt{make reproduce-bin-returns} to regenerate the two tables, compare them byte for byte, and check the rates. The complete checks run with \texttt{make check}.
+
+\begin{itemize}
+\item \texttt{src/bin\_returns.py} uses undirected pairs with a canonical sign, restoring both orders for the reported counts. Its 48 rows in \texttt{data/bin\_returns.csv} enclose seventh roots on a $2^{-40}$ grid. The independent check starts from whole words, counts both orientations, and accumulates the exact supports of changes. It uses integer comparisons on a separate decimal grid to certify each removal.
+\item \texttt{src/return\_grids.py} constructs admissible tails from the right. It combines their quotient histogram with the possible prefixes. The verifier constructs tails in the forward direction and evaluates the four whole links. Both give the 35 rows in \texttt{data/return\_grids.csv}.
+\item \texttt{src/check\_bin\_returns.py} uses rational bounds for all numerical thresholds. The existing verifier for [1] supplies the fourth-sum and rank inputs. These checks cover the arithmetic of the examples and constants. They do not formally verify the asymptotic proofs.
+\end{itemize}
+
+\topic{References in this repository}
+\begin{enumerate}[label={[\arabic*]}]
+\item \seven. Theorems 5 and 8, (24), Proposition 10 and the price estimates.
+\item \cores. Theorem 3 and the arithmetic tables.
+\item \renewnote. Fine profiles, height and record budgets.
+\item \prev. Page 20 and the enlarged sum in (22).
+\item \linknote. Lemma 12 on the fourth sums.
+\item \carries. Lemma 11 on the frequency strip and its spacing proof.
+\item \jointnote. Theorem 14 on grouping shifts.
+\end{enumerate}
+\end{document}

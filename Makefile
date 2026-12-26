@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+BIN_RETURNS := output/pdf/bin-returns.pdf
 PAIR_TRANSFER := output/pdf/pair-transfer.pdf
 TERMINAL_CORES := output/pdf/terminal-cores.pdf
 WINDOW_FIBERS := output/pdf/window-fibers.pdf
@@ -32,7 +33,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -65,6 +66,7 @@ check:
 	$(PYTHON) src/check_window_fibers.py
 	$(PYTHON) src/check_terminal_cores.py
 	$(PYTHON) src/check_pair_transfer.py
+	$(PYTHON) src/check_bin_returns.py
 
 $(BUILD):
 	mkdir -p $@
@@ -319,6 +321,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-window-fibers
 	$(MAKE) reproduce-terminal-cores
 	$(MAKE) reproduce-pair-transfer
+	$(MAKE) reproduce-bin-returns
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -327,7 +330,25 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns
+
+reproduce-bin-returns: | $(BUILD)
+	$(PYTHON) src/bin_returns.py > $(BUILD)/bin_returns.csv
+	cmp data/bin_returns.csv $(BUILD)/bin_returns.csv
+	$(PYTHON) src/return_grids.py > $(BUILD)/return_grids.csv
+	cmp data/return_grids.csv $(BUILD)/return_grids.csv
+	$(PYTHON) src/check_bin_returns.py
+
+$(BUILD)/return-plots.pdf: src/plot_bin_returns.py data/bin_returns.csv | $(BUILD)
+	$(PYTHON) src/plot_bin_returns.py
+
+bin-returns: $(BIN_RETURNS)
+
+$(BIN_RETURNS): note/bin-returns.tex $(BUILD)/return-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/bin-returns.pdf $@
 
 reproduce-pair-transfer: $(BUILD)/height_kernels $(BUILD)/carry_pairs | $(BUILD)
 	$(PYTHON) src/transfer_moments.py > $(BUILD)/transfer_moments.csv
