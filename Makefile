@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+GRID_CAPACITY := output/pdf/grid-capacity.pdf
 BIN_RETURNS := output/pdf/bin-returns.pdf
 PAIR_TRANSFER := output/pdf/pair-transfer.pdf
 TERMINAL_CORES := output/pdf/terminal-cores.pdf
@@ -33,7 +34,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -67,6 +68,7 @@ check:
 	$(PYTHON) src/check_terminal_cores.py
 	$(PYTHON) src/check_pair_transfer.py
 	$(PYTHON) src/check_bin_returns.py
+	$(PYTHON) src/check_grid_capacity.py
 
 $(BUILD):
 	mkdir -p $@
@@ -322,6 +324,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-terminal-cores
 	$(MAKE) reproduce-pair-transfer
 	$(MAKE) reproduce-bin-returns
+	$(MAKE) reproduce-grid-capacity
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -330,7 +333,23 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity
+
+reproduce-grid-capacity: | $(BUILD)
+	$(PYTHON) src/grid_capacity.py > $(BUILD)/grid_capacity.csv
+	cmp data/grid_capacity.csv $(BUILD)/grid_capacity.csv
+	$(PYTHON) src/check_grid_capacity.py
+
+$(BUILD)/grid-plot.pdf: src/plot_grid_capacity.py data/grid_capacity.csv | $(BUILD)
+	$(PYTHON) src/plot_grid_capacity.py
+
+grid-capacity: $(GRID_CAPACITY)
+
+$(GRID_CAPACITY): note/grid-capacity.tex $(BUILD)/grid-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/grid-capacity.pdf $@
 
 reproduce-bin-returns: | $(BUILD)
 	$(PYTHON) src/bin_returns.py > $(BUILD)/bin_returns.csv

@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Common choices on complete grids (PDF)](output/pdf/grid-capacity.pdf) · [LaTeX source](note/grid-capacity.tex) · [Grid bounds and exact counts](data/grid_capacity.csv)
+
 [Pairs across comparable bins (PDF)](output/pdf/bin-returns.pdf) · [LaTeX source](note/bin-returns.tex) · [Pair counts](data/bin_returns.csv) · [Grid counts](data/return_grids.csv)
 
 [Seven remaining words (PDF)](output/pdf/pair-transfer.pdf) · [LaTeX source](note/pair-transfer.tex) · [Pair counts](data/pair_transfer.csv) · [Moment certificates](data/transfer_moments.csv)
@@ -60,7 +62,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.61290m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.612872m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -77,6 +79,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How many keys can share complete grids?
+
+[Common choices on complete grids](output/pdf/grid-capacity.pdf) addresses equation (22) on page 20 of [Pairs across comparable bins](output/pdf/bin-returns.pdf).
+
+* **An obstruction to the earlier test.** In the comparison range on page 6, even one surviving key would force the maximum in the earlier equation (21) above its proposed bound. For side length two the sum would be at least $2^{1.696m-o(m)}$ against a proposed upper rate below $1.005$. The construction uses one large axis and allows different completions of a pair on different slices. It does not contradict the desired count of keys.
+* **Simultaneous changes.** Instead choose 2,000 axes balancing both the choices for the full nine and the cost of changing just the anchor. After charging the discarded keys, every two-dimensional face in a retained grid must carry at least $2^{0.00004009m}$ other words through all four corners, and every three-dimensional face must carry at least $2^{0.00001489m}$. These constants use the stated comparison range. All corners keep the exact quotient test.
+* **An aggregate upper bound.** Theorems 6 and 7 count seven-word completions by revealing one change at a time. The recursion can discard the largest child counts and test the remaining choices. Equation (19) on page 15 bounds the number of keys after repeated removals. Proposition 8 keeps the identities of the same seven words throughout the local tests.
+* **The gap.** Equation (25) on page 23 asks for the sum of the resulting completion counts on pairs that recur sufficiently often. A pair can still support local changes without the resulting key meeting every size and terminal requirement. This sufficient estimate and the full population bound remain open.
+* **Uniform price.** Theorem 9 replaces a first moment of the group sizes by a fourth moment, improving the uniform coefficient from $45.61290$ to $45.612872$ independently of the grid estimate.
 
 ### How often can a pair history recur across bins?
 
@@ -416,6 +428,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make grid-capacity` | Draw the comparison of grid bounds and compile the note on common choices. |
+| `make reproduce-grid-capacity` | Regenerate the 45 grid counts, compare the table and check all cases and numerical margins. |
 | `make bin-returns` | Render the two charts and compile the note on pairs across comparable bins. |
 | `make reproduce-bin-returns` | Regenerate the 48 pair rows and 35 grid rows, compare both tables and verify the counts and constants. |
 | `make pair-transfer` | Render the two charts and compile the note on transferring the capped estimate. |
@@ -455,7 +469,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 74 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 75 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -463,7 +477,14 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-eight vector figures and compile all thirty PDFs. |
+| `make note` | Render the twenty-nine vector figures and compile all thirty-one PDFs. |
+
+### Common choices on complete grids
+
+* [The two-axis test](src/grid_capacity.py) counts ordered nines for four choices of length and reduced depth. [The table](data/grid_capacity.csv) gives the original counts, pair and nine grids, three upper bounds on the number of supported bases, the number of rectangle witnesses and the exact supported count. The first five counts after the requirements are repeated across requirements in the same bin range. The grid counts distinguish the base corner.
+* At $(m,h,b)=(33,15,6)$, requiring two choices on the first axis and three on the second leaves 31,570,560 ordered nines. The recursive bound gives 6,779,052,000. Counting common rectangle witnesses gives 139,345,920. This last shortcut uses the two available first changes in the finite example.
+* [The checker](src/check_grid_capacity.py) computes whole links and uses intersections of sets of individual words. The example checks the local pruning and upper counts at reduced depths. It omits the record, popularity and terminal deletion steps.
+* [The general recursion](src/grid_support.py) takes a finite collection of partner sets on faces and returns maximal viable sets together with a scalar bound. Direct enumeration verifies it on 48 synthetic three-axis cases.
 
 ### Pairs across comparable bins
 
