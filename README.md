@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Counting stable pairs by their projections (PDF)](output/pdf/stable-bands.pdf) · [LaTeX source](note/stable-bands.tex) · [Directed pairs](data/stable_bands.csv) · [Moment bounds](data/band_moments.csv)
+
 [Recurring lists of complete keys (PDF)](output/pdf/key-lists.pdf) · [LaTeX source](note/key-lists.tex) · [Three-key counts](data/key_lists.csv) · [Four-key counts](data/key_grids.csv)
 
 [Joint support of two Collatz keys (PDF)](output/pdf/joint-support.pdf) · [LaTeX source](note/joint-support.tex) · [Overlap counts](data/joint_support.csv)
@@ -74,7 +76,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.609595m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.609594m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -91,6 +93,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How many pairs survive in one loss band?
+
+[Counting stable pairs by their projections](output/pdf/stable-bands.pdf) addresses equation (26) on page 26 of [Recurring lists of complete keys](output/pdf/key-lists.pdf). In the minimum-weight comparison put $M=10^{-6}m$. An active root specifies one ordered nine and both changes. Count it once on a given side even when it has many partners.
+
+* **Band count.** Split one side by the rounded loss $t$ in its fraction of active roots. If $F_t$ keys remain in that class, Proposition 1 gives $D_t=F_t 2^{\ell+L-t+o(m)}$ distinct directed pairs. Theorem 5 bounds $F_t$ by counting literal pairs with each signed difference history. All pairs with loss $t\ge264.45M$ at either endpoint meet the required estimate together in their band.
+* **Conserved forms.** One can specify eight words at rank one and seven at rank two before choosing the two changes. Balancing these projections when choosing the 20,000 axes lowers the worst upper bounds on the excess exponent to $264.45M$, $178.607M$ and $79.536M$ in rank order. For the original axes the last two bounds are $188.2705M$ and $84.3705M$.
+* **Repeated tests.** Theorem 6 on page 16 permits deleting a placement on either side when sufficiently few active placements have the same histories or literal pairs. The test can use a different spanning tree and different moment orders after each deletion. Corollary 8 on page 19 reduces the open estimate to the pairs left after these tests and all the original extension tests run together. Bounding that remaining population uniformly is open.
+* **Uniform price.** Independently, Theorem 9 keeps the excess of ones in the suffix of each Fourier block. This improves the certified uniform upper coefficient from $45.609595$ to $45.609594$. It leaves the target $45$ open.
 
 ### How many key pairs sustain both exceptional factors?
 
@@ -475,7 +486,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-seven PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys and Recurring lists of complete keys use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-eight PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys and Counting stable pairs by their projections use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -494,6 +505,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make stable-bands` | Compile the note on counting stable pairs in each loss band. |
+| `make reproduce-stable-bands` | Rebuild and compare 612 moment entries and 78 directed counts, then check the bounds and deletions. |
 | `make key-lists` | Compile the note on joint losses and recurring lists of complete keys. |
 | `make reproduce-key-lists` | Rebuild the 243 three-key and nine four-key rows, compare both tables byte for byte and check the estimates and deletion rules. |
 | `make joint-support` | Compile the note on aggregate support and simultaneous extensions. |
@@ -547,7 +560,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 88 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 90 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -555,7 +568,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all thirty-seven PDFs. |
+| `make note` | Render the thirty-four vector figures and compile all thirty-eight PDFs. |
+
+### Counting stable pairs by their projections
+
+* [The directed count](src/stable_bands.py) uses the two length-52 histories at reduced quotient depth 13. In the first zero-loss band, 180 of 42,734 ordered pairs pass the first update under the strictest split quota. None survives repeated deletion. The [78 cases](data/stable_bands.csv) test common placements and directed splits. They omit the asymptotic sublist and entropy thresholds.
+* [The moment computation](src/band_moments.py) generates [612 integer numerators](data/band_moments.csv) at orders 7 through 10 on a common set of sorted lists through depth 154. The [checker](src/check_stable_bands.py) verifies the recurrence and numerical margins with rational bounds, compares the directed counts to a separate enumeration by whole links, and tests changing supports on 45,360 marked deletion orders.
 
 ### Recurring lists of complete keys
 
