@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Seven remaining words (PDF)](output/pdf/pair-transfer.pdf) · [LaTeX source](note/pair-transfer.tex) · [Pair counts](data/pair_transfer.csv) · [Moment certificates](data/transfer_moments.csv)
+
 [Counting large histories (PDF)](output/pdf/terminal-cores.pdf) · [LaTeX source](note/terminal-cores.tex) · [Terminal counts](data/terminal_cores.csv)
 
 [Weak shifts on one history (PDF)](output/pdf/window-fibers.pdf) · [LaTeX source](note/window-fibers.tex) · [Exterior counts](data/window_fibers.csv)
@@ -56,7 +58,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.61561m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350330m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.61559m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -73,6 +75,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How far does the capped estimate transfer?
+
+[Seven remaining words](output/pdf/pair-transfer.pdf) studies equation (29) on page 22 of [Counting large histories](output/pdf/terminal-cores.pdf). At minimum weight, $F_q(v)$ counts cells of arithmetic nines whose adjusted log size exceeds the nominal $S$ by at least $v$. Each cell fixes the integer link differences and the renewal records of the anchor. Its table includes the exact terminal quotient and the repeated terminal tests. No bin cap applies.
+
+* **All cells.** Theorem 2 and Corollary 3 combine two entropy bounds on the same integer history with a ninth moment. At $q=0$ this proves (29) through $v=0.00103373m$, extending the earlier $0.00102566m$. Equation (10) gives the bound for fixed $q\ge0$.
+* **The transfer.** For each of the 36 pairs divide the number of current nines at its history by the number of pairs in its local product. Test the product of these averages on a spanning tree. Theorems 5–6 allow different trees and arbitrarily many rounds of removal. Theorem 8 lets individual nines use the degree of the actual pair on some edges. It suffices to remove a fixed positive fraction of a cell this way.
+* **The gap.** At $v=0.001276m$ and $q=0$, the unrestricted saving in the exponent relative to $R\,2^{-S}$ is at least $0.00009056m$ up to sublinear errors. The transferred saving at allowance $0.00012640m$ is $0.00027613m$ for cells covered by the test. The square needs $0.000552m$.
+* **The remaining count.** Equation (24) on page 20 is equivalent to (29). It counts the keys retaining over half their original table after the local, pair and word tests at the allowance required by the square. Proposition 10 lets one work with bins of comparable sizes. In a violation the same keys must recur across many such bins with large pair completion counts.
+* **The independent price estimate.** Pages 27–28 change the binary laws in the shift and rank estimates and give the uniform price coefficient $45.61559$, down from $45.61561$. The target coefficient $45$ remains open.
 
 ### How many large histories pass the repeated terminal tests?
 
@@ -393,7 +405,9 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
-| `make terminal-cores` | Render the terminal survival chart and compatibility table and compile the new note. |
+| `make pair-transfer` | Render the two charts and compile the note on transferring the capped estimate. |
+| `make reproduce-pair-transfer` | Regenerate the 42 finite counts and 216 moment entries, compare both tables and check the binary fourth sums and all numerical margins. |
+| `make terminal-cores` | Render the terminal survival chart and compatibility table and compile the note on large histories. |
 | `make reproduce-terminal-cores` | Regenerate the 25 aggregate rows and independently check the histories, widths, maximum products and numerical margins. |
 | `make window-fibers` | Compile the note on weak shifts and disjoint windows at a fixed history. |
 | `make reproduce-window-fibers` | Regenerate and compare the 15 exterior counts, then check the rates, the mixed digit predictions and the example with nine different prefixes. |
@@ -428,7 +442,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 70 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 72 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -436,7 +450,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-four vector figures and compile all twenty-eight PDFs. |
+| `make note` | Render the twenty-six vector figures and compile all twenty-nine PDFs. |
+
+### Seven remaining words
+
+* [The pair counts](data/pair_transfer.csv) use seven choices of profile and reduced depth, each at six comparison caps. No words are removed to fit the cap. The finite test uses the falling factorial $(C-2)_7$ of the seven available slots at cap $C$. Counts are unordered nine-subsets. Multiply by $9!$ for ordered tuples.
+* [The enumeration](src/pair_transfer.py) uses Kruskal trees on the history averages. The final five columns allow each edge to use its individual pair degree as well. At $(m,h,C)=(25,6,11)$ the first pass removes 2,032 of 9,738 nines. Five passes remove 4,733, with 4,312 in bins above the cap. [The checker](src/check_pair_transfer.py) filters whole surviving words, counts by pair membership and uses Prim trees with incremental deletions.
+* [The moment code](src/transfer_moments.py) uses bias $0.63020$, a depth-20 seed and eight residue bits through depth 111. [Each numerator](data/transfer_moments.csv) has denominator $2^r 2^{42q}$ at depth $r$ and order $q$. The checker verifies both recurrences and all rate comparisons with rational arithmetic.
 
 ### Counting large histories
 

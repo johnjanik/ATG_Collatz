@@ -1,0 +1,803 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Seven remaining words},pdfsubject={Transferring the capped estimate to arithmetic histories}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Seven remaining words}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Transferring the capped estimate to arithmetic histories}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\anc}{\href{https://github.com/johnjanik/ATG_Collatz/blob/48d477c3b305f016d42cdce55f8a3da72755a5ad/output/pdf/anchor-probabilities.pdf}{\emph{Anchor probabilities}}}
+\newcommand{\lift}{\boldsymbol\ell}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\prev}{\refnote{bc79621cde16f5f25afe209b076f32662ac45019}{window-fibers}{Weak shifts on one history}}
+\newcommand{\renewnote}{\refnote{9fa3a8e763c0e65af8f7b24363c3327811d46538}{renewal-intervals}{Synchronized intervals}}
+\newcommand{\linknote}{\refnote{f75f55ba8d4a616d4e261564ec47011d12778a4a}{link-windows}{Collatz links and high digits}}
+\newcommand{\jointnote}{\refnote{c4be850ece331b33f7aa0eccb395e4bd1081b7d4}{joint-product}{The product across all blocks}}
+\newcommand{\TT}{\mathbf T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\dd}{\boldsymbol\delta}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\av}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\price}{\mathcal P}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\comp}{\refnote{be42ccc7906752093fc902fc3eb92cd4c9e70c6f}{compatible-suffixes}{Compatible suffixes}}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\Zz}{\mathbf Z}
+\newcommand{\lp}{\mathcal L}
+\begin{document}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Seven remaining words\par}
+{\sffamily\large\color{sea}When does a bound for capped bins survive removal of the cap?\par}
+\smallskip
+\callout{Equation (29) on page 22 of \cores\ asks how many histories have unusually many arithmetic choices. We transfer the capped estimate to a computable part of this population and improve the estimate on the entire population. The full inequality and the uniform price target remain open.}
+\section{Results}
+\topic{One pair history can occur in many bins}
+Fix the integer link differences of two slots on every fine interval. Count all pairs with those differences. Divide the number of full nines using this history by the pair count. The resulting average number of completions replaces the old worst-case estimate for the seven remaining words.
+
+A tree on the nine slots uses eight such averages. Small products suffice, even when some factors are large. We can repeatedly remove the cells that pass this test and recalculate the averages. The total removed obeys the bound on page~\pageref{transfer}, regardless of the number of rounds. Pages~\pageref{refine}--\pageref{partial} allow each nine to choose between the history average and the completion count of the particular pair. Equation (\ref{remaining}) isolates the remaining keys.
+
+\topic{The full population}
+We also bound all histories by combining a ninth moment of the binary pair correlation with the projection theorem of [1]. At an excess of $0.001276m$ bits above nominal size, the saving in the log count increases from about $0.000064m$ to at least $0.00009056m$ up to sublinear errors. The repeated test gives $0.00027613m$ on the part it covers. Equation (29) requires $0.000552m$ at that excess. See page~\pageref{comparison}.
+
+\topic{Independent price bound}
+A separate calculation for the 48-row tensor gives $\price\le45.61559m+o(m)$ in the current weight range, improving $45.61561$. The target is $45m+o(m)$. The count above concerns minimum weight only.
+
+\newpage
+\section{Words and integer histories}\label{setup}
+All logarithms are binary. Put $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\theta=1-d$, $\gamma=\theta/d$. Until page~\pageref{price}, take $k=\ceil{pm}$ and $h=\floor{mH_2(k/m)}$. A word $w$ gives $m$ successive parities for the map $x\mapsto x/2$ on even inputs and $(3x+1)/2$ on odd inputs. Write
+\[
+ W(t)=\sum_{i<t} w_i,\quad e_t=\alpha W(t)-t,\quad
+ C(w)=\sum_{i:w_i=1}2^i3^{k-W(i+1)} .
+\]
+We use words of weight $k$ with $e_t\ge0$ at every cut. Thus $C(w)\le k3^k/3$ by the summands. Use the bins of [1],
+\begin{align*}
+ D&=3^k,\quad A=2^{m+h},\quad V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad J=\floor{\log V},\qquad R=D/G,\\
+ y(w)&=[A^{-1}C(w)]_D=Gz(w)+\nu(w),\qquad 0\le\nu(w)<G .
+\end{align*}
+Brackets take least nonnegative residues. Here $h=dm+O(1)$, $\log G=J+O(1)=\theta m+O(1)$ and $\log R=h+O(1)$.
+
+\topic{The same nine words}
+An ordered nine has nine distinct words in slots $0,\ldots,8$ in one bin $z$. Work in one common fine profile of [1--2]. It fixes $O(\sqrt m)$ intervals $[t_i,t_{i+1})$ partitioning the word, lengths $B_i\le\ceil{\sqrt m}$, cut weights, and first height minima with their weights on the closed intervals. Write $v_i$ for the piece weight and $P_{ia}$ for the link $C$ in piece $i$ of slot $a$ with local indices.
+
+The history is the list $\TT_i=(P_{ia}-P_{i0})_{a=1}^8$. The scalar history $H_e$ on an oriented edge $e=(a,b)$ is the list $T_{ie}=P_{ib}-P_{ia}$. Histories on any spanning tree determine the whole history. Reversing an edge negates its history and leaves the count for the corresponding reversed pair unchanged.
+
+At fixed weight a local link determines its word. Given earlier parities, subtract their contributions from the link. After division by the corresponding power of two, the parity of the result gives the next bit. This works even if only the link modulo $2^{B_i}$ is known.
+
+\newpage
+\section{Exactly which population?}\label{population}
+A cell $K$ consists of the history and the local records $b_i$ of slot zero from [1, p.~3]. Group the ones by fours from the virtual position $-1$. Record the lengths of groups with both bounding endpoints in the piece and the positions of the other ones. Fix the integer part $a_i$ of the total negative log mass of the internal lengths under $\pi(b)=\binom{b-1}{3}p^4(1-p)^{b-4}$. This is the type. On each piece there are at most $2^{a_i+O(\log m)}$ possible records by summing these product masses. We can also omit the records and set $a_i=0$.
+
+Use $l_i(t)=-v_i\log t-(B_i-v_i)\log(1-t)$ and $l_i=l_i(p)$. Put
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{t_i\le u\le t_{i+1}} e_u,\quad
+ S_i=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i,\\
+ s_i&=2l_i-B_i-d_i,\qquad S_2=\sum_i s_i .
+\end{align*}
+The nominal sizes for a cell and a scalar history are $2^S$ and $2^{S_2}$. The notation $S_2$ here denotes a total for two slots. The sum of the $l_i$ is $h+O(1)$.
+
+\topic{Terminal tests of [1]}
+Let $c_i(K)$ count all local nine-vectors realizing the prescribed data. Take $t_f$ to be the last cut with $3^{k-W(t_f)}\ge G$. Earlier pieces can be chosen freely from these lists. The remaining pieces form the tail. Retain combinations with equal terminal quotients $z$ in every slot. At allowance $u$, repeatedly delete any exterior class on a tail mask $I$ with fewer than $2^{\sum_{i\in I}S_i-u}$ members. An exterior fixes the tail off $I$. Use every mask until stable.
+
+Write $n_K(u)$ for the final number including the earlier choices. These are genuine ordered nines with the given local restrictions. There is no limit on words per bin. All estimates below permit further restrictions of each table.
+
+\topic{Checking the terminal condition}
+The full link differences have components $\ell_a$ as in (\ref{lift}). Reject zero or repeated components and any residue $[A^{-1}\ell_a]_D$ without a centered representative $|\delta_a|<G$. Use $\delta_0=0$. Each earlier term of the full link vanishes modulo $G$, so the tail alone gives $\nu_0$. Keep the tail exactly when
+\[
+            -\min_a\delta_a\le \nu_0\le G-1-\max_a\delta_a .
+\]
+This ensures $\nu_0+\delta_a$ remains in the bin at every slot, with no wraparound. Thus varying any earlier choice preserves the test.
+
+\newpage
+\section{The target and the choice of law}\label{bands}
+Set $b_0=0.0000108$, $\mu=0.001$, and $U_K=\sum_{i<f}\pos{S_i-\log c_i(K)}$. Ignore cells with empty lists. Use the integer levels $0\le u\le b_0m$ and include $b_0m$. For fixed $q\ge0$ the quantities of [1, p.~22] are
+\begin{align*}
+  y_K(q)&=\max_{u:n_K(u)>0}
+     \left(\log n_K(u)-S+\tfrac q2(b_0m-U_K-u)\right),\\
+  F_q(v)&=\#\{K:y_K(q)\ge v\}.
+\end{align*}
+An empty maximum is $-\infty$. The required estimate, uniform in the fixed profile and type, is
+\begin{equation}
+    F_q(v)\ \stackrel{?}{\le}\ R\,2^{-S-2(v-\mu m)+o(m)}
+            \qquad(v>\mu m). \label{goal}
+\end{equation}
+The factor two comes from pairs of copies in the same cell. By [1, Proposition 9] this is equivalent to (22) of [7] on its stated profiles and types. We retain those restrictions for the equivalence. The upper estimates below use only the data specified on pages~\pageref{setup}--\pageref{population}.
+
+\topic{Reduction to one-bit bands}
+For each counted cell use the table at a maximizing level. At $q=0$ use the last level. Write $n_K$ for this size. Group the cells in bands
+\begin{equation}
+                 w\le\log n_K-S<w+1. \label{band}
+\end{equation}
+There are $O(m)$ bands and $w\ge v-qb_0m/2-1$. All bounds also apply when a cell has been restricted before forming bands, with sizes recomputed.
+
+For a subcollection of $F$ cells in a band, take a uniform random tuple $Y$ among all $N=\sum n_K$ entries. Its key $K$ is determined. With $\HH$ denoting entropy, put
+\[
+  \lambda=h-S-\HH(K),\qquad x=\HH(Y\mid K)-S,\qquad
+  \rho=\log N-h=x-\lambda .
+\]
+Thus $w\le x<w+1$. Since the largest cell probability is at most $2/F$, we have $\log F=h-S-\lambda+O(1)$. Our objective is a lower bound on $\lambda$. A saving of $2(v-\mu m)$ bits suffices.
+
+\newpage
+\section{Two facts about the same history}\label{two}
+For a mask $I$ write $L_I=\sum_{i\in I}B_i$ and use subscripts on sums. Let $K_i=(\TT_i,b_i)$. We will also use the scalar version $K_i=T_{ie}$ with no records. Write $r=8$ or $1$ for the number of differences, respectively. In the scalar case set the record costs to zero and replace $S$ by $S_2$ and $\lambda$ by $\lambda_e=h-S_2-\HH(H_e)$.
+
+\topic{Projection onto short intervals}
+If $I$ is a union of boundedly many runs with $L_I\le J$, [1, Theorem 3] bounds the log number of extending keys after prescribing $K_I$ by
+\[
+           r(J-L_I)+r d_{\bar I}+a_{\bar I}+o(m).
+\]
+Indeed the scalar statement there requires only fixed differences on $I$. Use one fixed tree to count the extensions and then specify the remaining records. In particular $\lambda\ge-o(m)$ by the empty mask.
+
+\topic{Reading the full lift}
+In the eight-coordinate case put $\dd=(\nu_a-\nu_0)_{a=1}^8$. Then
+\begin{equation}
+ \lift=\sum_i2^{t_i}3^{k-W(t_{i+1})}\TT_i\equiv A\dd\pmod D,\qquad
+ |\delta_a|<G . \label{lift}
+\end{equation}
+For a pair use the corresponding scalar difference. Given $\dd$, the lift costs $O(\log m)$ further bits because of the survival bound on each $C$. Define
+\[
+             \Zz_i=[-3^{-v_i}\TT_i]_{2^{B_i}} .
+\]
+These are the binary differences of the local input residues. After the earlier data have been read, subtract their contributions in (\ref{lift}) and divide by $2^{t_i}$. Modulo $2^{B_i}$ this gives the next $\TT_i$ times a known odd factor. Thus $\Zz_i$ is known before reading $K_i$.
+
+Both statements continue to hold for the law on scalar histories induced by an arbitrary collection of cells. We will never require independent choices of histories at successive cuts.
+
+\newpage
+\section{A bound on the information lost in the lifts}\label{ledger}
+All local entropies below are marginals of the same key law. Put
+\[
+ D_i=r(B_i+d_i)+a_i-\HH(K_i),\quad
+ L_i'=r d_i+a_i-\HH(K_i\mid\Zz_i),\quad
+ \eta=r\log(2G-1)-\HH(\dd).
+\]
+Use scalar notation when $r=1$. Since $\Zz_i$ is determined by $K_i$,
+\begin{equation}
+     D_i=rB_i-\HH(\Zz_i)+L_i'. \label{local}
+\end{equation}
+The link range is at most $m2^{B_i+d_i}$ by the local minimum formula. At a fixed binary residue each scalar difference has at most $2^{d_i+O(\log m)}$ choices. Thus $L_i'\ge-O(\log m)$.
+
+\topic{Lemma 1. Two budgets}
+Uniformly for these laws,
+\begin{equation}
+     \theta\sum_i D_i\le\lambda+o(m),\qquad
+            \sum_i L_i'\le\lambda-\eta+o(m). \label{budgets}
+\end{equation}
+Indeed $h-S=rJ+r\sum d_i+\sum a_i+O(1)$ with the stated scalar convention. Projection on page~\pageref{two} and $\HH(K_I)\le\sum_{i\in I}\HH(K_i)$ give $\sum_{i\in I}D_i\le\lambda+o(m)$. Use all $m$ cyclic windows of $J$ steps rounded inward to complete fine pieces. Each is at most two runs. Every piece occurs a fraction $\theta+O(m^{-1/2})$ of the time, and $\sum |D_i|=O(m)$. Averaging proves the first bound.
+
+For the second bound, use (\ref{lift}) and the sequential prediction just proved,
+\[
+       \HH(K)\le\HH(\dd)+O(\log m)+\sum_i\HH(K_i\mid\Zz_i).
+\]
+Subtract from the normalization. \hfill$\square$
+
+\callout{The first inequality charges a short projection. The second uses the exact integer lift on the entire word. In particular, adding a separate height loss on each short projection would discard information available from the rest of the history.}
+
+\newpage
+\section{Two binary moments}\label{moments}
+Use $t=0.63020$, $\kappa=\KL_2(p\Vert t)$ and $\Delta_i=l_i(t)-l_i$. Then $\sum\Delta_i=\kappa m+O(1)$. A residue $u$ modulo $2^B$ has mass $\mu_B(u)=t^v(1-t)^{B-v}$ where $v$ counts its odd steps. Local parities are in bijection with input residues. Indeed the first bit where two residues differ is the first step of parity disagreement.
+
+For $a$ inputs use the density of their relative differences under independent sampling, with $z_0=0$,
+\[
+       c_{B,a}(\mathbf z)=2^{(a-1)B}\sum_{u\bmod 2^B}
+                          \prod_{j=0}^{a-1}\mu_B(u+z_j).
+\]
+Write $c_B=c_{B,2}$. Uniform averages on differences have mean density one. The new certificates on pages~\pageref{cert}--\pageref{nums} give
+\begin{align}
+ \av_z c_B(z)^7&\ll 2^{P_7 B},& P_7&=0.00012713,\nonumber\\
+ \av_z c_B(z)^9&\ll 2^{P_9 B},& P_9&=0.00062210 . \label{press}
+\end{align}
+An exact exchange of summation gives
+\begin{equation}
+        \av_{\mathbf z} c_{B,9}(\mathbf z)^2=\av_z c_B(z)^9. \label{transpose}
+\end{equation}
+To see this, write both sides using $f=2^B\mu_B$. In the square use anchors $u,u'$ and condition on $z=u'-u$. The nine first inputs $u+z_j$ are then independent uniform residues, and the second inputs are all translated by $z$. This yields the ninth power on the right.
+
+\topic{Rates including the change of bias}
+In what follows use
+\begin{equation}
+  P_7+14\kappa<C_7=0.00015022,\qquad
+  P_9+18\kappa<C_9=0.00065179. \label{cost}
+\end{equation}
+The earlier seventh-moment rate including the tilt loss was bounded by $0.00021260$. The new margin is useful in removing the cap.
+
+\newpage
+\section{An estimate for every arithmetic cell family}\label{full}
+Let $\xi_i=\log c_i(K)-S_i$. Since the chosen table is contained in the product of local lists, $\sum_i\av \xi_i\ge x$. The inequality holds with the literal terminal test and all deletions in force.
+
+\topic{Theorem 2. Unrestricted bound}
+For any law in a band as on page~\pageref{bands},
+\begin{equation}
+    \boxed{\displaystyle
+     \lambda\ge\frac{\theta}{1+\theta}(2x-C_9m+\eta)-o(m).} \label{all}
+\end{equation}
+
+\topic{Proof}
+For a given $\Zz_i=\mathbf z$ all the $c_i$ options at different local keys are disjoint. Each has reference probability $2^{-9l_i(t)}$. Their union lies in the offset event with mass $2^{-8B_i}c_{B_i,9}(\mathbf z)$. Thus
+\[
+  \HH(K_i\mid\Zz_i)+\av\log c_i
+       \le 9l_i(t)-8B_i+\av\log c_{B_i,9}(\Zz_i).
+\]
+For example, given the key, pick a uniform local option and bound the resulting conditional entropy by the log size of that union. This auxiliary draw only counts the lists. Consequently
+\[
+    \av\log c_{B_i,9}(\Zz_i)\ge\av\xi_i-9\Delta_i-L_i'.
+\]
+Relative entropy against uniform offsets, with test function $2\log c_{B_i,9}$, gives by (\ref{transpose})
+\[
+    8B_i-\HH(\Zz_i)\ge2\av\log c_{B_i,9}(\Zz_i)-P_9B_i-O(1).
+\]
+Use (\ref{local}) to get $D_i+L_i'\ge2\av\xi_i-18\Delta_i-P_9B_i-O(1)$. Sum this over all fine pieces and apply both bounds in (\ref{budgets}). This gives
+$\lambda/\theta+\lambda-\eta\ge2x-C_9m-o(m)$ as asserted. \hfill$\square$
+
+\newpage
+\section{Consequences for the weighted population}\label{fullrate}
+By page~\pageref{bands}, Theorem~2 with $\eta\ge0$ gives the following bound for every fixed $q\ge0$ after summing over bands,
+\begin{equation}
+    F_q(v)\le R\,2^{-S-\frac{\theta}{1+\theta}
+                   (2v-q b_0m-C_9m)+o(m)} . \label{F}
+\end{equation}
+One can always take the smaller of this bound and the normalization. The original projection bound in [1] also remains available.
+
+\topic{Corollary 3. An interval of verified thresholds}
+Equation (\ref{goal}) holds whenever
+\begin{equation}
+      v\le \left((1+\theta)\mu-\tfrac{\theta}{2}(C_9+q b_0)\right)m.
+        \label{cut}
+\end{equation}
+Indeed substitute in (\ref{F}) and compare the two exponents. At $q=0$, the upper endpoint exceeds $0.00103373m$. The previous unrestricted cutoff in [1] was $0.00102566m$.
+
+At $v=0.001276m$ and $q=0$, the new unconditional saving exceeds $0.00009056m$ before sublinear errors. The bound holds even if all of the mass comes from bins exceeding the old cap. It uses neither a bound on the number of words in those bins nor a lower bound on the terminal width.
+
+\topic{What would sharpen the estimate?}
+There are three explicit sources of additional savings in the proof.
+\begin{itemize}
+\item One can use the actual log product $\sum\log c_i$ when terminal deletion has removed a large fraction of the original choices.
+\item Concentration of the signed gaps contributes $\eta$ in (\ref{all}).
+\item Any one short mask on page~\pageref{ledger} can be used instead of the average when the local excess is uneven.
+\end{itemize}
+
+\callout{The factor multiplying $v$ in the saving in (\ref{F}) is $2\theta/(1+\theta)$, well below the required two. Improving the numerical value of $C_9$ alone cannot give the full range of thresholds by this estimate.}
+
+\newpage
+\section{A scalar history and all its possible pairs}\label{scalar}
+For a signed history $H_e$ let $p_{ie}$ count the ordered pairs of local pieces with the prescribed difference $T_{ie}$ and the common profile. Use the full local word lists, omitting the anchor records. Put
+\[
+ P_e(H_e)=\prod_i p_{ie},\qquad \zeta_{ie}=\log p_{ie}-s_i,\qquad
+ t_e=\av\log P_e-S_2.
+\]
+These counts include local recombinations without requiring that the pair finish in one bin. They depend only on the scalar history and the profile. Every pair used by a nine with this history occurs in the product.
+
+\topic{Lemma 4. Counting scalar histories without a cap}
+For any induced law of $H_e$, put $\eta_e=\log(2G-1)-\HH(\delta_e)$, where $\delta_e$ is the signed difference of the two low labels. Then
+\begin{equation}
+   (1/\theta+6)\lambda_e
+                 \ge 7t_e-C_7m+6\eta_e-o(m). \label{scalarbound}
+\end{equation}
+The local inequality, with $D_{ie}$ and $L'_{ie}$ as on page~\pageref{ledger} for a single pair, is
+\begin{equation}
+        D_{ie}+6L'_{ie}
+         \ge7\av\zeta_{ie}-14\Delta_i-P_7 B_i-O(1). \label{single}
+\end{equation}
+
+\textbf{Proof.} Let $Z_{ie}$ be the local input offset. Counting disjoint pairs over the integers above that offset gives
+\[
+ \HH(T_{ie}\mid Z_{ie})+\av\log p_{ie}
+       \le 2l_i(t)-B_i+\av\log c_{B_i}(Z_{ie}).
+\]
+Thus the mean log correlation is at least $\av\zeta_{ie}-2\Delta_i-L'_{ie}$. Apply relative entropy against uniform offsets with test function $7\log c_{B_i}$ and use (\ref{press}). This gives (\ref{single}) by (\ref{local}). Sum and apply (\ref{budgets}) in the scalar case. \hfill$\square$
+
+Here $P_e$ counts every pair in the product, even if only a small fraction occur in the given family. This distinction will supply a denominator for the seven-word completion count.
+
+\newpage
+\section{Replacing the seven-word bound}\label{average}
+Let $\mathcal A$ be a collection of cells with tables of $n_K$ nines. For each edge $e$ and history $H$ of that edge define
+\begin{equation}
+   M_e(H;\mathcal A)=\sum_{K\in\mathcal A:H_e=H}n_K,\qquad
+   \lp_e(H;\mathcal A)=\frac{M_e(H;\mathcal A)}{P_e(H)} . \label{load}
+\end{equation}
+Call $\lp_e$ the average load. It is the number of completions with the other seven slots, averaged over all pairs in the local product. Pairs failing the exact quotient have zero completions. The numerator always counts tuples with the exact terminal condition.
+
+\topic{The entropy identity}
+Take the uniform law on these $N$ nines and set $A_e=\av\log\lp_e(H_e;\mathcal A)$. Only positive loads are sampled. Then
+\begin{align}
+   A_e&=\log N-\HH(H_e)-\av\log P_e
+       =\rho+\lambda_e-t_e . \label{identity}
+\end{align}
+Indeed the probability of $H_e=H$ is $M_e(H;\mathcal A)/N$. Equivalently, if $Y_e$ denotes the actual two words,
+\[
+  A_e=\HH(Y\mid Y_e)-
+          \big(\av\log P_e-\HH(Y_e\mid H_e)\big).
+\]
+The bracket is nonnegative. A high conditional number of completions can be offset by the fact that the family uses few pairs from a large available list.
+
+\topic{Comparison with a bin cap}
+If every bin supplies at most $2^s$ eligible words then every load is at most $2^{7s}$. More generally it suffices on a given edge that
+\[
+   \sum_{(u,v)\,\text{in its product}:\ z(u)=z(v)}
+        \big(F(z(u))-2\big)_7\le 2^{7s}P_e(H)
+\]
+for eligible pairs, where $F$ counts all eligible words in a bin and $(n)_7$ counts injections of seven labelled slots, zero for $n<7$. This last condition uses an upper bound on the numerator. One can always use (\ref{load}) directly on the actual family.
+
+\newpage
+\section{The transfer theorem}\label{transfer}
+For a tree $\tree$ on the nine labelled slots set
+\[
+      \mathcal I_{\tree}=\sum_{e\in\tree}\HH(H_e)
+                              +\sum_i a_i-\HH(K).
+\]
+The tree determines the entire history by addition, and the records cost at most $\sum a_i+o(m)$. Hence $\mathcal I_{\tree}\ge-o(m)$. The normalizations give
+$\lambda=\sum_{e\in\tree}\lambda_e+\mathcal I_{\tree}+O(1)$.
+
+\topic{Theorem 5. An average over a tree suffices}
+For every fixed spanning tree, without any cap, one has
+\begin{align}
+ (1+56\gamma)\lambda
+  &\ge 8\gamma(7x-C_7m)-7\gamma\sum_{e\in\tree} A_e
+      +6\gamma\sum_{e\in\tree}\eta_e+\mathcal I_{\tree}-o(m).
+      \label{loadbudget}
+\end{align}
+In particular, if $\sum_{e\in\tree} A_e\le56s+o(m)$, put
+\begin{equation}
+    B_s(w)=\frac{8\gamma\{7(w-7s)-C_7m\}}{1+56\gamma}.
+      \label{transferfn}
+\end{equation}
+Then the number of these cells in the band (\ref{band}) satisfies
+\begin{equation}
+                 F\le R\,2^{-S-B_s(w)+o(m)}. \label{transfercount}
+\end{equation}
+
+\textbf{Proof.} Substitute $t_e=\rho+\lambda_e-A_e$ from (\ref{identity}) into (\ref{scalarbound}). Since $1/\theta-1=1/\gamma$, this gives
+\[
+        \lambda_e\ge\gamma[7(\rho-A_e)-C_7m+6\eta_e]-o(m).
+\]
+Sum over the chosen tree and insert $\rho=x-\lambda$. This proves (\ref{loadbudget}). Use $x\ge w$ and the one-bit band comparison on page~\pageref{bands} for (\ref{transfercount}). \hfill$\square$
+
+\callout{Only the sum of the eight log loads is required. The loads need not be small separately. The next step permits each cell to choose its own tree using counts recomputed after previous removals.}
+
+\newpage
+\section{Repeating the test across cells}\label{iterate}
+Start with any finite family of cells. Keep their tables fixed. In each round remove any cells satisfying
+\begin{equation}
+         \min_{\tree}\prod_{e\in\tree}\lp_e(H_e;\mathcal A_{\rm now})
+                         \le 2^{56s} . \label{peel}
+\end{equation}
+Update the loads after each round. This is a minimum spanning tree calculation with log loads as edge weights. It uses the same cell and the same nine slots for all eight edges. Continue until there are no qualifying cells. Because loads can only decrease, the remainder is independent of the order. Any subset on which all tree products exceed the threshold using its own loads survives every deletion. The final remainder itself has this property.
+
+\topic{Theorem 6. No factor for the number of rounds}
+The entire removed family in any band $w$ satisfies (\ref{transfercount}), even if the test started before splitting by band.
+
+\textbf{Proof.} Assign a witnessing tree to each removed key. Split by this tree and the band. There are only a constant number of trees and $O(m)$ bands. For a nonempty resulting subfamily $\mathcal B$ use its uniform tuple law. At a fixed edge and history write $M=M_e(H;\mathcal B)$. Number the $M$ entries in their deletion order, breaking ties arbitrarily. At the time entry $j$ was removed the current count was at least $M-j+1$. Hence the average increase on replacing the log loads seen at deletion by those in $\mathcal B$ is at most
+\[
+        \frac1M\sum_{j=1}^M\log\frac{M}{M-j+1}
+             =\log M-\frac{\log M!}{M}\le\log_2(\mathrm e).
+\]
+The denominator $P_e(H)$ cancels. The last inequality follows by integrating $\log x$. Average over histories and sum over the eight edges. The actual $\sum A_e$ in $\mathcal B$ is at most $56s+8\log_2(\mathrm e)$. Theorem~5 applies, and summing over trees completes the proof. \hfill$\square$
+
+This calculation also works if other rules are interleaved, for the subfamily charged to (\ref{peel}). No number of rounds appears in the exponent.
+
+\newpage
+\section{How much of the old estimate transfers?}\label{rates}
+Write $s=\sigma_0 m$ in the transfer theorem. Then
+\[
+  B_s(w)=\frac{a(\sigma_0)m+56\gamma(w-\mu m)}{1+56\gamma},
+  \qquad a(\sigma_0)=8\gamma[7(\mu-7\sigma_0)-C_7].
+\]
+Use the two choices below. All lower bounds in the table are rounded down.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Old cap rate & Larger load allowance\\
+\midrule
+$\sigma_0$ & $0.00012515$ & $0.00012640$\\
+$a(\sigma_0)$ & $0.00030235$ & $0.00027654$\\
+$a(\sigma_0)/(2+56\gamma)$ & $0.00006108$ & $0.00005586$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the larger allowance $7(\mu-7\sigma_0)-C_7>0.00065505$. This is the constant used in [1, Theorem 7]. Thus the removed population obeys the earlier capped estimate with room to spare, even though the procedure kept every bin at its original size. A family already capped at the old rate passes the first test outright.
+
+\topic{Two consequences for the arithmetic count}
+For every threshold $v$, apply Theorem~6 to the tables selected on page~\pageref{bands}. Since $B_s$ is increasing, we can replace $w$ there by $v-qb_0m/2$ up to a constant. At $q=0$ and $\sigma_0=0.00012640$ this yields
+\begin{itemize}
+\item at $v=0.001276m$, at least $0.00027613m$ bits of saving up to $o(m)$ for the removed population,
+\item the required estimate (\ref{goal}) for the removed cells through $v=0.00105586m$, by solving $B_s(v)\ge2(v-\mu m)$.
+\end{itemize}
+With the old allowance, the second conclusion holds through $0.00106108m$. These statements apply to the original arithmetic sizes of removed cells. The operation never thins a cell to fit a word cap.
+
+\newpage
+\section{A test using only local pair lists}\label{localtree}
+We can obtain the transfer on a second class of cells before computing loads. For each piece let
+\[
+    Z_i^*=\max_{\tree}\sum_{e\in\tree}\zeta_{ie},\qquad
+    Z^*=\sum_i Z_i^*,\qquad \beta=\frac{\theta}{1+6\theta}.
+\]
+The tree can change with $i$. This maximum uses all pairs with the assigned local differences, including pairs that fail global selection.
+
+\topic{Theorem 7. Trees that change at the cuts}
+For any subfamily with $Z^*\ge z$ in one band,
+\begin{equation}
+     \#\{K\text{ in this subfamily}\}
+               \le R\,2^{-S-\beta(7z-8C_7m)+o(m)} .\label{treebound}
+\end{equation}
+
+\textbf{Proof.} Fix the maximizing tree on each piece, splitting into $2^{o(m)}$ possible schedules since there are $O(\sqrt m)$ pieces. Recompute the law on each part. The eight offsets on the local tree and $\Zz_i$ determine one another modulo $2^{B_i}$ by path addition. The same statement holds over the integers for its eight differences. Thus
+\begin{align*}
+  8B_i-\HH(\Zz_i)&\ge\sum_{e\in\tree_i}(B_i-\HH(Z_{ie})),\\
+  L_i'&\ge\sum_{e\in\tree_i} L'_{ie}-O(\log m).
+\end{align*}
+The second line uses conditional subadditivity and the local record count. By (\ref{local}) and (\ref{single}),
+\[
+    D_i+6L_i'\ge 7\av Z_i^*-8(14\Delta_i+P_7 B_i)-O(\log m).
+\]
+Sum, apply (\ref{budgets}) for the full cell and drop the nonnegative signed-gap term. This yields $\lambda\ge\beta(7z-8C_7m)-o(m)$. Sum over schedules. \hfill$\square$
+
+It would be incorrect to concatenate edges of the changing trees into eight scalar lifts. The scalar inequalities are used only locally. The two budgets are applied to the genuine vector history.
+
+\newpage
+\section{How much excess is specific to nine words?}\label{higher}
+Put $x_K=\log n_K-S$. The difference $I_K=x_K-Z^*$ has the explicit expression
+\begin{equation}
+    I_K=\log\frac{n_K\,2^{7\sum_i l_i+\sum_i a_i}}
+                    {\prod_i\max_{\tree}\prod_{e\in\tree}p_{ie}}.
+           \label{ratio}
+\end{equation}
+Indeed $8s_i-S_i=7l_i+a_i$. The height allowances cancel. This compares the nine-word count with the prediction obtained by multiplying eight pair fractions at a common word, allowing the best tree on each interval. It need not be positive.
+
+\topic{A second way of recovering the saving}
+At $q=0$ and $v=0.001276m$ consider all counted cells with $I_K\le0.0000798m$. They have $Z^*\ge0.0011962m$, so (\ref{treebound}) gives more than $0.000276m$ bits of saving before sublinear errors, even if all these cells survive (\ref{peel}). For $I_K\le0$ it gives more than $0.0002975m$.
+
+For any threshold $v$ at $q=0$, the contribution of cells with $I_K\le0$ satisfies (\ref{goal}) whenever
+\[
+                v\le\frac{2\mu-8\beta C_7}{2-7\beta}\,m .
+\]
+This includes $v\le0.0011289m$.
+
+\topic{A joint local test}
+The two local inequalities may also be used piece by piece. For each $i$ put
+\[
+ J_i^*=\max\big\{0,\ 2\xi_i-18\Delta_i-P_9 B_i,\
+                      7Z_i^*-8(14\Delta_i+P_7 B_i)\big\}.
+\]
+On any subfamily with $\sum_i J_i^*\ge z$ one has $\lambda\ge\beta z-o(m)$ after fixing maximizing choices. Indeed, each alternative bounds $D_i+6L_i'$ from below in expectation up to logarithmic errors, by pages~\pageref{ledger}, \pageref{full} and \pageref{localtree}. Apply (\ref{budgets}). For a fixed short mask $I$ the same proof gives $\lambda\ge\sum_{i\in I}\av J_i^*/7-o(m)$.
+
+\newpage
+\section{Comparing the rates}\label{comparison}
+At $q=0$, write $F$ for the number of keys above a threshold $v$ in the family under consideration. The vertical axis measures the saving $h-S-\log F$ in bits per million steps. The horizontal axis gives $v$ in the same units. Sublinear errors are suppressed.
+
+\begin{center}
+\includegraphics[page=1,width=.99\linewidth]{build/transfer-plots.pdf}
+\end{center}
+
+The green line is (\ref{F}) for every arithmetic cell. The gray line is the earlier unrestricted estimate of [1, p.~22]. The blue line is (\ref{transfercount}) at the larger load allowance on cells removed by (\ref{peel}). The red line gives the saving needed in (\ref{goal}). The marked values are at $v=0.001276m$.
+
+\topic{Why the transferred result is still insufficient}
+At the marked threshold the earlier capped first-moment argument needed a saving of $276$ bits per million steps. The square in (\ref{goal}) needs $552$. The load test covers the first requirement for the cells removed. Even if every cell were removed at that same allowance, the resulting line would still fall short of the second requirement at this threshold.
+
+\callout{Transferring a first-moment argument and proving an upper bound for the square are different tasks. Page~\pageref{residual} adjusts the removal threshold to the population level required by the square.}
+
+\newpage
+\section{Choosing the test for an individual nine}\label{refine}
+We can also test the two actual words, or a class of such pairs. For every scalar history $H$ partition its $P_e(H)$ ordered pairs by a fixed rule. For example, prescribe either word, the common bin when it exists, or both words. Give unused pairs a class as well. A rule can depend on $H$. Fix a menu of $2^{o(m)}$ rules, including the trivial partition and singletons.
+
+Let $C$ be the class of the pair in a given nine. With $M_e(C)$ the number of currently present nines using pairs in this class at edge $e$, use the load
+\[
+               L_e(C)=M_e(C)/|C| .
+\]
+The singleton load counts the seven-word completions of that particular pair. The trivial load is (\ref{load}). For an individual nine $y$ remove it when
+\begin{equation}
+   \min_{\tree}\prod_{e\in\tree}\min_{\text{rule}} L_e(C_e(y))
+                           \le 2^{56s}. \label{refined}
+\end{equation}
+Every load uses the same current family. Only the numerators change.
+
+\topic{Why this refinement works}
+For any fixed rule and nonempty family of tuples, use its uniform law. On edge $e$ let $C$ be the observed class, including the history. The difference in mean log loads is
+\begin{align*}
+  \av\log L_e(C)-A_e
+    &=\av\log(P_e(H_e)/|C|)-\HH(C\mid H_e)\\
+    &=\av_{H_e}\KL_2\left(\Pr(C\mid H_e)\,\middle\Vert\,
+                                       |C|/P_e(H_e)\right)\ge0 .
+\end{align*}
+The reference distribution gives a class the fraction it occupies in the pair product. No arithmetic pair can occur outside that product.
+
+\callout{A fixed refinement can increase the mean log load. It is the freedom to use different rules on different nines that makes the test stronger. The next proof accounts for that choice and for the changing population.}
+
+\newpage
+\section{A bound for partially removed cells}\label{partial}
+\topic{Theorem 8. Transfer with individual deletions}
+Start in band $w$ and count any cells for which at least one quarter of the original tuples were removed by (\ref{refined}). Then their number is at most
+\[
+                       R\,2^{-S-B_s(w)+o(m)} .
+\]
+Other deletions may be interleaved. Any fixed positive fraction works.
+
+\topic{Proof}
+Retain just the tuples removed by (\ref{refined}) in the cells being counted. On this set take the uniform law. If there are $F$ such cells, each now has between $2^{S+w}/4$ and $2^{S+w+1}$ retained tuples. Consequently
+\[
+             \HH(K)=\log F+O(1),\qquad x\ge w-2.
+\]
+Record a witness $W$ for each tuple, giving its tree and the partition rule on each of its eight edges. The choices number $2^{o(m)}$. The class itself need not be specified, since the pair and rule identify it.
+
+Condition on one witness. For an edge in its tree, apply the factorial calculation on page~\pageref{iterate} at each class of the specified rule. Current counts at deletion dominate the counts of still pending tuples in this conditional family. The denominators are fixed. Thus the sum of the eight mean log class loads, recomputed within the conditional family, is at most $56s+8\log_2(\mathrm e)$. By page~\pageref{refine} the same upper bound holds for $\sum A_e$ in that family.
+
+Apply (\ref{loadbudget}) and average over witnesses. This entropy inequality holds before using any band condition. The averaged left-hand parameter is
+\[
+ h-S-\HH(K\mid W)\le\lambda+\HH(W)=\lambda+o(m).
+\]
+The averaged excess on the right is $\HH(Y\mid K,W)-S\ge x-\HH(W)$. The other terms can be discarded up to $o(m)$ uniformly. It follows that $\lambda\ge B_s(w)-o(m)$, as required. \hfill$\square$
+
+The proof requires a fixed menu, with at most subexponentially many rules. Giving each tuple an arbitrary partition of an exponentially large list for free would invalidate the entropy estimate.
+
+\newpage
+\section{An equivalent residual count}\label{residual}
+Fix $q,v$ and one band $w$ of the maximizing tables in (\ref{band}). Put
+\begin{equation}
+ T=2(v-\mu m),\quad r=w-T,\qquad
+ s=\frac{7w-C_7m-(1+56\gamma)T/(8\gamma)}{49} . \label{adjust}
+\end{equation}
+Then $B_s(w)=T$. A negative $s$ is allowed since the loads can be below one. If $\theta(2w-C_9m)/(1+\theta)\ge T$, drop the entire band. Otherwise discard the cells with $\beta\sum_i J_i^*\ge T$, using page~\pageref{higher}. In what remains, apply any of the following deletions until stable.
+\begin{enumerate}
+\item Remove a nine passing (\ref{refined}) at the allowance (\ref{adjust}).
+\item For a word in a given slot with at most $2^r$ current nines, remove all those nines.
+\item If a cell has lost at least half its initial size, remove its remainder.
+\end{enumerate}
+Let $\RR_q(v,w)$ consist of the final nonempty keys. All tests persist under further deletion. Thus the order gives the same final set of tuples, by the argument on page~\pageref{iterate}.
+
+\topic{Corollary 9. The remaining question}
+Equation (\ref{goal}) is equivalent to
+\begin{equation}
+ \boxed{\displaystyle \#\RR_q(v,w)\ \stackrel{?}{\le}\
+                     R\,2^{-S-T+o(m)}} \label{remaining}
+\end{equation}
+uniformly over the original ranges and the bands.
+
+Indeed any emptied cell after the preliminary tests lost at least one quarter of its entries by rule 1 or at least one quarter by rule 2. The first group is covered by Theorem~8. The total removed by rule 2 is at most $9\binom{m}{k}2^r\le R2^{r+o(m)}$ since each slot and word can be used once. Divide by $2^{S+w}/4$ for the second group. This covers every discarded cell. Sum over $O(m)$ bands. Conversely the remaining keys are a subset of those counted in (\ref{goal}). \hfill$\square$
+
+\newpage
+\section{What must recur in the remaining bins?}\label{obstruction}
+In a nonempty remainder, each cell retains over half its original table. Each word in any occupied slot occurs in more than $2^r$ remaining nines at that slot. All are in its one bin. If $F_z$ is the number of distinct words still used in bin $z$, then
+\[
+             (F_z-1)_8>2^r,\qquad F_z>2^{r/8}.
+\]
+Furthermore, in each remaining nine every spanning tree has product above $2^{56s}$ even on taking the smaller of the individual pair degree and the average over its entire scalar history at each edge.
+
+\topic{A necessary test of pair recurrence}
+Let $Q_e(H)$ count the distinct ordered pairs in the remainder with history $H$ at edge $e$. Suppose the occupied bins have at most $2^b$ words each. This can always be used with the actual maximum. Then
+\[
+    M_e(H)\le 2^{7b} Q_e(H),\qquad
+    \sum_{e\in\tree}\log\frac{P_e(H_e)}{Q_e(H_e)}<56(b-s)
+\]
+for every tree on every remaining nine. The second inequality follows by multiplying the first and using the trivial partition in (\ref{refined}). Also, a word in one slot determines the entire nine at a fixed key since each local link identifies its piece at fixed weight. Each remaining key thus meets more than $2^{S+w-b-1}$ different bins.
+
+\topic{At the earlier comparison point}
+Use $v=w=0.001276m$ up to rounding and $q=0$. For the square, $T=0.000552m$, $r=0.000724m$ and $s\approx0.00007363m$. Thus every occupied bin needs more than $2^{0.0000905m-O(1)}$ words. For the smaller saving $T=0.000276m$ the same procedure gives $s\approx0.00012643m$ and the word test requires more than $2^{0.000125m-O(1)}$ words.
+
+\callout{The unresolved issue is how many different keys can keep these completions simultaneously. The conditions on one surviving key or one large bin alone do not give (\ref{remaining}).}
+
+\newpage
+\section{Requiring one bin size range}\label{slice}
+A single exceptional bin could make the maximum $b$ on page~\pageref{obstruction} very large. We can enforce all the tests using bins of comparable sizes. For each bin let $f_z$ be its number of words in the fixed fine profile, before selecting records or imposing the terminal tests on nines. Write
+\[
+      \mathcal B_b=\{z:2^{b-1}<f_z\le2^b\},\qquad Z_b=|\mathcal B_b|
+\]
+for integers $0\le b\le m$. Use $b=0$ for singletons.
+
+\topic{Proposition 10. A simultaneous restriction}
+In each cell of the band retain the part of its maximizing table in the most frequent class $\mathcal B_b$, breaking ties deterministically. Split the cells by that choice. Run page~\pageref{residual} separately within each part, using the same $w,T,r,s$ and applying rule 3 relative to the retained size. Then (\ref{goal}) is equivalent to (\ref{remaining}) for these remainders separately, uniformly in $b$. One may omit any range satisfying
+\begin{equation}
+               Z_b\,2^{9b}\le R\,2^r . \label{bins}
+\end{equation}
+
+\textbf{Proof.} Each retained size is at least $2^{S+w}/(m+1)$. In Theorem~8 the two starting entropy estimates therefore change by $O(\log m)$, which the proof absorbs. The rule 2 comparison loses only the same polynomial factor. Each preliminary test remains valid on the original keys. Finally at most $Z_b2^{9b}$ ordered nines lie in this entire bin range. Divide by the minimum retained size and sum over $b$. The converse follows by inclusion. \hfill$\square$
+
+\topic{Implication for a violation with a fixed margin}
+On a subsequence, some single range must satisfy
+\[
+ \log Z_b\ge h+r-9b+\Omega(m),\qquad
+ b>s,\qquad b>r/8 .
+\]
+Indeed the cells in that range would retain at least $2^{S+w-O(\log m)}$ entries each. The last two bounds follow from the tree and word tests. The pair recurrence inequalities on page~\pageref{obstruction} must hold using only these bins. Each surviving key must occur in at least $2^{S+w-b-O(\log m)}$ of them.
+
+\newpage
+\section{A test on genuine parity words}\label{experiment}
+To isolate the load test, take every nine of distinct words in one bin within a fixed profile. Omit the records and the other deletions. Use the genuine link formula, survival, minimum weight and the exact bin quotient of page~\pageref{setup}. Lower the address depth $h$ to get enough collisions in short words. These examples test the arithmetic and the procedure. They cannot estimate the asymptotic rate at entropy depth.
+
+\begin{center}
+\begin{tabular}{@{}rrlcl@{}}
+\toprule
+$m$ & Piece length & Weights & Minimum times & $h$\\
+\midrule
+20 & 5 & $4,4,4,1$   & $0,0,0,5$   & $3,4$\\
+21 & 7 & $5,6,3$     & $0,0,7$     & $6,7$\\
+24 & 8 & $6,6,4$     & $0,0,8$     & $9,10$\\
+25 & 5 & $4,4,2,4,2$ & $0,0,5,0,5$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $C=9,\ldots,14$ use the exact finite threshold
+\[
+                 2^{56s}=\big((C-2)_7\big)^8.
+\]
+This is what a cap of $C$ would permit, counting the seven other words without repetition. No cap is imposed. In each pass remove every qualifying nine. Test (\ref{peel}) alone and (\ref{refined}) with its two extreme rules.
+
+\topic{Counting with the labels restored}
+Symmetry lets us count an unordered subset once for all $9!$ labelings. For a fixed directed edge and signed history, an unordered pair with the right difference up to sign gives $7!$ placements in a nine. The sign specifies the orientation since the full difference vector of two distinct words is nonzero. Hence $7!$ times the number of such pair occurrences gives $M_e(H)$, and likewise for a particular pair. Dividing by the appropriate pair count gives the exact loads for the ordered problem.
+
+All comparisons use rational products. The spanning tree can be computed by sorting the loads directly since logarithm preserves their order.
+
+\newpage
+\section{How much repeated removal achieves}\label{examples}
+At $C=11$ both tests end with the same counts. The graph shows (\ref{peel}) alone. Its bars count unordered nines, with the denominator the original count in the profile at that depth.
+
+\begin{center}
+\includegraphics[page=2,width=.99\linewidth]{build/transfer-plots.pdf}
+\end{center}
+
+\topic{A case where later passes matter}
+At $(m,h)=(25,6)$ the 675 words give 9,738 nines, with a largest bin of 15 words. Capping each bin at 11 would give 861 nines. Only 421 are in bins originally of size at most 11. Testing all 36 edges separately accepts none on the first pass. Taking the best star accepts 869. Allowing a tree accepts 2,032, including 1,611 from larger bins. Five passes remove 4,733 in total, including 4,312 from larger bins. There are 5,005 left.
+
+At $(24,9)$ all 1,347 are removed, including 935 above the cap. At $(20,4)$ only 275 of 41,470 are removed. Even the first pass can miss a small bin if its pair histories also occur in larger bins.
+
+\topic{Individual pair tests}
+The individual option strictly increases the final number removed in four of the 42 cases. For example, at $(25,6)$ and $C=9$ it increases the count from 7 to 11. Thus its effect is small in these examples. No claim about the full residual procedure on page~\pageref{residual} follows from these counts.
+
+\newpage
+\section{Verifying the two moment estimates}\label{cert}
+Here $q$ denotes moment order, either 7 or 9. Put $f_r=2^r\mu_r$ at $t=0.63020$. For slope exponent $l$ let
+\[
+ K_{r,l}(y)=\av_x f_r(x) f_r(3^l x+y),\qquad
+ M_r=\av_y K_{r,0}(y)^q.
+\]
+All arguments are taken modulo $2^r$. For $0\le y<2^{r-1}$ let $a,b$ be the mean and absolute half-difference of $K_{r,0}$ at $y,y+2^{r-1}$. Sort the two lists separately in decreasing order within each valuation class $\nu_2(y)$, including zero separately. Let $B_{q,r}^*$ be the mean over all paired ranks of
+\[
+             \Phi_q(a,b)=\tfrac12((a+b)^q+(a-b)^q)-a^q .
+\]
+
+\topic{The increment}
+By [3, Lemma 9] as in [4, p.~13],
+\begin{equation}
+              M_{s+r}-M_{s+r-1}\le M_s B_{q,r}^* . \label{momentrenew}
+\end{equation}
+Condition on the low $s$ bits of input pairs. The high differences are mixtures of translates of differences with odd multipliers. In the Fourier expansion of the increment the frequencies sum to zero with at least one odd. Cauchy--Schwarz on this set removes phases and leaves products of autocorrelations at odd multiples of the shift. These multipliers preserve valuation. Averaging the two lifts cancels odd contrast degrees. Taking absolute values and rearranging each remaining monomial gives the sorted bound. The low mixture masses give $M_s$.
+
+It follows by induction that $M_n\ll\eta^n$ once $B_{q,r}^*\le(\eta-1)\eta^{r-1}$ with $\eta>1$. One can start with the maximum of $M_j/\eta^j$ for $0\le j<r$. The same $\eta$ need not work for both orders.
+
+\topic{Upper lists}
+It suffices to dominate all initial sums of the decreasing lists, by convexity for positive integer powers and summation by parts for mixed products. This comparison persists under merging. Pooling distinct classes before sorting can only increase the bound.
+
+\newpage
+\section{Integer certificates through depth 111}\label{nums}
+Use the slope recursions of [3, Lemma 10 and preceding formulas] and the implementation in [5, Lemma 13], now keeping eight residue bits. At depth 20 round $f_{20}$ upward to a multiple of $2^{-19}$. The cyclic correlations are computed modulo $998244353$ and $3221225473$. The squared norm of the integer weights is below their product. For a contrast numerator use the absolute difference of the two rounded sums plus the error allowance in [3, p.~17]. Cover slopes through 91, keeping 64 initial ranks and 64 bins per doubling with upward rounding on the $2^{-42}$ grid.
+
+At slope zero merge the upper lists within valuations $i=0,\ldots,7$, pooling multiples of 256 as $i=8$. Write $U_{r,i}$ for each contribution divided by the full number of ranks. Each stored numerator in \texttt{transfer\_moments.csv} has denominator $2^r2^{42q}$. Take $b_{23}=\sum_{i=0}^8 U_{23,i}$ and for $r=31,39,\ldots,111$ take
+\[
+ b_r=\sum_{i=0}^7 U_{r,i}+\min\{U_{r,8},(A_0^q/2)^8 b_{r-8}\},
+ \qquad A_0=2(t^2+(1-t)^2).
+\]
+Round each $b_r$ upward on the $2^{-96}$ grid. Indeed
+\[
+ K_{r,0}(2z)=2(1-t)^2 K_{r-1,0}(z)+2t^2K_{r-1,0}(3z).
+\]
+Both terms preserve the lower valuation classes. Sorting and the triangle inequality cost at most $A_0$ on each list, and the fraction of ranks halves. Iterating eight times proves the second option in the minimum. Thus $B_{q,r}^*\le b_r$.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & Upper bound on $b_{111}$ & $\eta$ & Upper bound on $\log\eta$\\
+\midrule
+7 & $0.000088979$ & $1.000088121$ & $0.00012713$\\
+9 & $0.000452245$ & $1.000431295$ & $0.00062210$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Separately, the full rational values satisfy $b_{111}<(\eta-1)\eta^{110}$ in both rows. This comparison uses the unrounded fractions before the decimal display. Equation (\ref{momentrenew}) now proves (\ref{press}).
+
+\newpage
+\section{A separate estimate for the 48-row tensor}\label{price}
+Return to $p\le\sigma=k/m\le0.636$ and write $\Delta=\sigma-p$. As in [6, Theorem 14], let $X$ be the distinct first endpoints modulo $2^m$ of surviving inputs in $[0,2^m)$ at weight $k$. Let $Y$ be the continuation inputs with $W(i)\ge pi-\Delta m$ throughout. Put
+\[
+ r_s=|X\cap(Y-s)|,\quad
+ N_z=\left|\bigcup_{s\equiv z\bmod 2^{\floor{m/3}}} X\cap(Y-s)\right|.
+\]
+The tensor sums $e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s$ over shifts and 48-tuples in $(X\cap(Y-s))^{48}$. The placement is unit equilateral. This estimate uses no assumption on (\ref{remaining}).
+
+\topic{Changing the binary laws}
+Use $\kappa_t=\KL_2(p\Vert t)$, $\ell_t=\log(t/(1-t))$, $\tau=1295/2048$. For the ternary fourth sum retain $c_3=0.001409223$ from [1, p.~26]. For the binary fourth sums of [6, Lemma 12] use the following upper log rates.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Use & Parameter & Depth $l$ & $c_2(t)$\\
+\midrule
+First block & $a=0.632267$ & 20 & $0.000011$\\
+Continuation & $b=0.615719$ & 23 & $0.000002772$\\
+Initial $2\floor{(\alpha\sigma-1)m}$ bits in [3] & $c=0.6309297$ & 23 & $0.000005324$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify each row round the binary input density upward to the $2^{-17}$ grid. Let $D_l'$ be the mean squared half-difference of its autocorrelations at opposite shifts. By Parseval it is the sum of fourth powers on odd frequencies. Minkowski gives
+\[
+ D_l\le\big((D_l')^{1/4}+2^{(l-1)/4}2^{-17}\big)^4
+\]
+for the exact primitive sum. As in [6], $\log(1+D_l)<c_2(t)$ suffices by the fourth-sum recurrence. The checker uses 32 or 54 in place of $2^{(l-1)/4}$ and exact fractions for $D_l'$.
+
+\newpage
+\section{Substitution and uniformity}\label{uniform}
+Use
+\[
+  \beta_t=pc_3+4(\kappa_\tau-\kappa_t),\qquad
+  \varphi=(\beta_c+c_2(c))/2,\qquad E=0.00452965+36\kappa_{0.5975}.
+\]
+For $t=a,c$, both $\beta_t>c_2(t)$ and $c_3+4(\ell_t-\ell_\tau)<0$ hold. Thus [6, Lemma 12] applies with $\beta_a<0.000891061$ and $\varphi<0.000459283$. The $b$ law uses only the complete binary grid.
+
+By [1, p.~27] and [4, p.~18], the log rates per step of $\max_z N_z$, $\sum_z N_z$ and $\sum_s r_s^{18}$ are bounded respectively by
+\begin{align*}
+ u&=d+\kappa_a+(d+\kappa_b-1)/3+(3\beta_a+c_2(b))/12
+                                 -(\ell_a-\ell_b)\Delta,\\
+ K&=H_2(\sigma)+H_2(4p-3\sigma)/3,\\
+ v&=1+18(2d-1)+E+\big(17(1+\varphi)/2-E+36\kappa_c\big)\alpha\Delta .
+\end{align*}
+In the first bound use $a$ for the exact first weight and $b$ for the continuation lower bound. In the last use $c$ on both short intervals in [3, Lemmas 12--13]. Their fourth sums have mean rate $\varphi$. The high law stays at $0.5975<c$ and the rank moment stays at order 18 as in [6, Theorem 14].
+
+The grouping estimate gives $2\price/(3m)\le g+o(1)$ with
+$g=(14(95u+K)+64v)/78$. Since $K'\ge-\ell_{0.636}$ and $64v'>14(95|u'|+\ell_{0.636})$, take $\sigma=0.636$. There $u<0.933222941$, $K<1.266290$ and $v<17.39212644$. Using the unrounded estimates gives $g<30.4103932$ and
+\begin{equation}
+              \boxed{\price\le45.61559m+o(m).}\label{answer}
+\end{equation}
+Using $c$ on all four blocks of the separate upper-address estimate in [6, Theorem 14], the maximum start count $h_u$ across all weights satisfies
+\[
+ \limsup_m \frac{\log\max_u h_u}{m}
+ \le\frac{4(d+\kappa_c)-1+(3\beta_c+c_2(c))/4}{3}<0.93350281 .
+\]
+
+\newpage
+\section{Reproduction and references}
+\topic{From the repository root}
+\begin{itemize}
+\item \texttt{make pair-transfer} renders the two charts and this note.
+\item \texttt{make reproduce-pair-transfer} regenerates both tables, compares the files byte for byte, recomputes the three binary primitive sums and checks the rate comparisons. The depth-111 computation takes several minutes.
+\item \texttt{make check} includes the independent enumeration and rational comparisons using the stored moment inputs.
+\end{itemize}
+
+\topic{What is verified}
+The generator \texttt{src/pair\_transfer.py} builds local lists, takes their product, counts nines by exact quotient and computes minimum trees by Kruskal's algorithm. The checker \texttt{src/check\_pair\_transfer.py} filters whole surviving words, obtains the pair denominators by membership tests, uses Prim's algorithm and subtracts the degrees of deleted entries. The comparisons cover all 42 rows of \texttt{data/pair\_transfer.csv}.
+
+The 216 rows of \texttt{data/transfer\_moments.csv} come from \texttt{src/transfer\_moments.py} using the existing integer kernel code. The numerical inequalities use rational enclosures, including $d\le H_2(0.6309297535714)$ before rounding. The finite checks do not verify the asymptotic arguments or give an effective starting length for the projection theorem.
+
+\topic{Earlier notes in this repository}
+\begin{enumerate}[label={[\arabic*]}]
+\item \cores. Theorem 3, the capped estimate and (29) on page 22.
+\item \renewnote. Fine profiles and the original selection.
+\item \jointnote. Lemmas 9--10 and 12--13.
+\item \anc. Seventh moment and grouping of shifts.
+\item \comp. Lemma 13 on valuation classes.
+\item \linknote. Lemma 12 and Theorem 14.
+\item \prev. The enlarged square in (22) on page 21.
+\end{enumerate}
+
+\callout{The count in (\ref{remaining}) and the price target $45m+o(m)$ remain open. The minimum-weight estimate and the uniform tensor estimate address different ranges of the problem.}
+\end{document}
