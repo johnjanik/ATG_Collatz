@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Counting large histories (PDF)](output/pdf/terminal-cores.pdf) · [LaTeX source](note/terminal-cores.tex) · [Terminal counts](data/terminal_cores.csv)
+
 [Weak shifts on one history (PDF)](output/pdf/window-fibers.pdf) · [LaTeX source](note/window-fibers.tex) · [Exterior counts](data/window_fibers.csv)
 
 [Synchronized intervals (PDF)](output/pdf/renewal-intervals.pdf) · [LaTeX source](note/renewal-intervals.tex) · [Interval counts](data/renewal_intervals.csv)
@@ -54,7 +56,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound is now $\mathcal P\le45.61574m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.933509m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.61561m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350330m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -71,6 +73,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How many large histories pass the repeated terminal tests?
+
+[Counting large histories](output/pdf/terminal-cores.pdf) studies equation (22) on page 21 of [Weak shifts on one history](output/pdf/window-fibers.pdf). A cell fixes the integer differences of the nine words on every piece and the renewal records of the anchor. Write $2^S$ for its nominal size.
+
+* **Repeated tests.** Pages 5–7 give the exact surviving set for any allowance. For terminal intervals at least half a bin wide, a surviving set contains enough choices to force a fully compatible Cartesian product up to sublinear losses in the log size and the threshold. Page 25 shows why the threshold loss matters.
+* **The arithmetic square.** Theorem 3 bounds completions of a projection onto separated intervals using one signed difference through all the gaps. A tree of eight pairs gives extra savings for crowded low labels. At $q=0$, Theorem 6 bounds the contribution to (22) from all cells with at most $2^{S+0.00102566m}$ arithmetic choices after the tests. Page 15 gives a weighted test for general $q$.
+* **The capped count.** Equation (26) on page 20 bounds the number of large cells simultaneously. Cells with at least $2^{S+0.001276m}$ selected tuples number at most $R\,2^{-S-0.000276m+o(m)}$ per profile and type. All smaller cells together meet the capped first-moment target. The proof uses binary offset entropy on overlapping intervals and the seventh moment from [Anchor probabilities](output/pdf/anchor-probabilities.pdf). It also applies to histories alone after recomputing $S$ without the records.
+* **What remains.** Equation (28) on page 21 asks whether the arithmetic populations of the remaining cells can sum to more than $R\,2^{0.001m+o(m)}$. This sufficient test concerns the capped minimum-weight problem. Equation (29) on page 22 gives an equivalent population test for the enlarged square in the earlier (22). That square and the uniform price target are both open.
+* **Independent price bound.** Pages 26–28 retain the full 23-step delay in the ternary fourth-moment recurrence. This improves the price coefficient from $45.61574$ to $45.61561$ for the unit equilateral placement and $1/\log_2 3\le k/m\le0.636$. The upper-address count across all weights also improves.
 
 ### What can 20,000 windows control on one history?
 
@@ -362,11 +374,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-seven PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-eight PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts and the two directions of digit prediction. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests and the new price and population rates. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -381,6 +393,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make terminal-cores` | Render the terminal survival chart and compatibility table and compile the new note. |
+| `make reproduce-terminal-cores` | Regenerate the 25 aggregate rows and independently check the histories, widths, maximum products and numerical margins. |
 | `make window-fibers` | Compile the note on weak shifts and disjoint windows at a fixed history. |
 | `make reproduce-window-fibers` | Regenerate and compare the 15 exterior counts, then check the rates, the mixed digit predictions and the example with nine different prefixes. |
 | `make renewal-intervals` | Compile the note on the cumulative count with synchronized anchors. |
@@ -414,7 +428,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 69 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 70 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -422,7 +436,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-two vector figures and compile all twenty-seven PDFs. |
+| `make note` | Render the twenty-four vector figures and compile all twenty-eight PDFs. |
+
+### Counting large histories
+
+* [The scan](src/terminal_cores.py) extends the 37-step example from page 25 of [Weak shifts on one history](output/pdf/window-fibers.pdf) across all nine-element subsets of 85 surviving prefixes. The 90,576 anchored histories use 204 distinct nonempty terminal tables. The eight partners are in increasing first-link order. Multiply both tuple and pair totals by $8!$ to restore all orders.
+* [The 25 rows](data/terminal_cores.csv) use illustrative thresholds $2^a$ and $2^b$ in blocks two and three. They give history, tuple and ordered-pair counts before deletion, after one pass and at stability. The columns ending in `quarter` and `half` restrict the stable counts to terminal widths at least that fraction of a bin. The last two columns count histories with a compatible product meeting the same thresholds and sum the squared largest product sizes.
+* At four and eight choices, 180 of 7,524 histories survive further passes, carrying 6,246,324 of 10,378,161 ordered pairs. At four and sixteen, each surviving table has 240 entries, yet no four rows have sixteen common columns. [The checker](src/check_terminal_cores.py) uses a separate circular-arc count, single-entry deletions and all subsets of the rows. It also checks all witnesses on a three-bit cube and verifies the rate bounds with rational arithmetic.
 
 ### Weak shifts on one history
 

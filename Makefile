@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+TERMINAL_CORES := output/pdf/terminal-cores.pdf
 WINDOW_FIBERS := output/pdf/window-fibers.pdf
 RENEWAL_INTERVALS := output/pdf/renewal-intervals.pdf
 TRANSLATION := output/pdf/translation-entropy.pdf
@@ -30,7 +31,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -61,6 +62,7 @@ check:
 	$(PYTHON) src/check_translation.py
 	$(PYTHON) src/check_renewal_intervals.py
 	$(PYTHON) src/check_window_fibers.py
+	$(PYTHON) src/check_terminal_cores.py
 
 $(BUILD):
 	mkdir -p $@
@@ -313,6 +315,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-translation
 	$(MAKE) reproduce-renewal-intervals
 	$(MAKE) reproduce-window-fibers
+	$(MAKE) reproduce-terminal-cores
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -321,7 +324,23 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores
+
+reproduce-terminal-cores: | $(BUILD)
+	$(PYTHON) src/terminal_cores.py > $(BUILD)/terminal_cores.csv
+	cmp data/terminal_cores.csv $(BUILD)/terminal_cores.csv
+	$(PYTHON) src/check_terminal_cores.py
+
+$(BUILD)/terminal-plot.pdf: src/plot_terminal_cores.py src/terminal_cores.py data/terminal_cores.csv | $(BUILD)
+	$(PYTHON) src/plot_terminal_cores.py
+
+terminal-cores: $(TERMINAL_CORES)
+
+$(TERMINAL_CORES): note/terminal-cores.tex $(BUILD)/terminal-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/terminal-cores.pdf $@
 
 reproduce-window-fibers: | $(BUILD)
 	$(PYTHON) src/window_fibers.py > $(BUILD)/window_fibers.csv
