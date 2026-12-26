@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Recurring lists of complete keys (PDF)](output/pdf/key-lists.pdf) · [LaTeX source](note/key-lists.tex) · [Three-key counts](data/key_lists.csv) · [Four-key counts](data/key_grids.csv)
+
 [Joint support of two Collatz keys (PDF)](output/pdf/joint-support.pdf) · [LaTeX source](note/joint-support.tex) · [Overlap counts](data/joint_support.csv)
 
 [Frequency of conserved families (PDF)](output/pdf/family-frequency.pdf) · [LaTeX source](note/family-frequency.tex) · [Participation counts](data/family_frequency.csv)
@@ -89,6 +91,14 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How many key pairs sustain both exceptional factors?
+
+[Recurring lists of complete keys](output/pdf/key-lists.pdf) studies equation (26) on page 22 of [Joint support of two Collatz keys](output/pdf/joint-support.pdf) in the minimum-weight comparison. Put $M=10^{-6}m$.
+
+* **Distinct pairs.** Theorem 1 on page 6 counts complete key pairs in bands of terminal loss $x=-\log_2 u$, conditional early loss $y=-\log_2 v$ and early projection loss $\beta\le y$. The last loss measures the union of the actual early choices over all terminal cells. At rank two and the lowest family size, the aggregate meets its target on the union of $x+y\ge48728M$, $y\ge45961M$ and $x+y-0.05271\beta\ge46441M$. The rank-one projection estimate uses the second moment of the number of partners at the same projected first nine.
+* **Simultaneous recurrence.** Theorem 5 on page 17 tests every sublist for common placements, both at fixed early choices and at fixed terminal cells. Theorem 7 on page 23 requires two groups with every cross-pair in the same loss bands. For example, if a nonvanishing share of an exponential excess has conditional early support at least $2^{-1000M}$ relative to the first key, then 65 complete keys and 201 literal suffixes must recur together in more than $2^{0.010389m}$ bins. The keys can be divided into groups of 32 and 33, with all 1,056 cross-pairs present together. Other loss ranges remain possible.
+* **Remaining estimate.** Theorem 8 on page 26 lets the pair and list tests run together to stability. In the new equation (26), $D_*(G')$ counts the distinct surviving pairs in a band of oriented loss $L$. It remains to prove $D_*(G')\le R\,2^{-S+\ell+L-552M+o(m)}$ uniformly. Each surviving pair keeps at least half its original placements and each placement extends using surviving cross-pairs. The largest unconditional exponent gaps remain $269.33M$, $188.2705M$ and $84.3705M$ in rank order. The uniform tensor price coefficient remains $45.609595$.
 
 ### How many recurrent patterns pass both key tables?
 
@@ -465,11 +475,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-six PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history and Joint support of two Collatz keys use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-seven PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys and Recurring lists of complete keys use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, recovery from three lists and the new price and population rates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists and the new price and population rates. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -484,6 +494,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make key-lists` | Compile the note on joint losses and recurring lists of complete keys. |
+| `make reproduce-key-lists` | Rebuild the 243 three-key and nine four-key rows, compare both tables byte for byte and check the estimates and deletion rules. |
 | `make joint-support` | Compile the note on aggregate support and simultaneous extensions. |
 | `make reproduce-joint-support` | Regenerate the 126 overlap counts and check the table, shared signs and rate bounds. |
 | `make family-frequency` | Compile the note on participation in conserved families. |
@@ -535,7 +547,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 86 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 88 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -543,7 +555,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all thirty-six PDFs. |
+| `make note` | Render the thirty-four vector figures and compile all thirty-seven PDFs. |
+
+### Recurring lists of complete keys
+
+* [The calculation](src/key_lists.py) measures the rectangles of each qualifying pair covered by any third key and by the best single third key. In the first half-threshold case at rank zero, 17,816 pairs have an extension everywhere and 16,882 have one fixed extension everywhere. The [243 rows](data/key_lists.csv) use the reduced depth 13, nine history and quota choices, three coefficient heights, three ranks and three thresholds. The columns are defined on pages 28–31. A separate `stable_lists` routine implements the sublist tests at explicit integer quotas.
+* For the [two-by-two splits](data/key_grids.csv), every cross-pair must pass both half tests. Of 22,184 initial pairs in the first case, 17,044 extend somewhere, 6,707 extend everywhere and 6,215 have a single split covering all placements. Requiring an extension at each retained placement and retaining at least half of each pair's original placements leaves 16,960 pairs after repeated deletions. The finite tests omit the asymptotic quotas of Theorem 8.
+* [The independent checker](src/check_key_lists.py) visits triangles and two-by-two splits of compatible whole-link tables. It checks the finite deletion counts using in-place removals, verifies the new projection cutoffs by rational enclosures and compares the sublist deletions with exhaustive subset searches.
 
 ### Joint support of two Collatz keys
 

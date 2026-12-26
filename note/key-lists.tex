@@ -1,0 +1,784 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Recurring lists of complete keys},pdfsubject={Counting common support across Collatz key tables}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Recurring lists of complete keys}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Common support through the terminal test}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\forms}{\refnote{1afbc317e6fa44d6ea68a00c2c5a92dde87db216}{triple-forms}{Conserved forms on Collatz rectangles}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\prior}{\refnote{d392c9e907ab5885c2a6b8b2bc727db44d321b1d}{family-frequency}{Frequency of conserved families}}
+\newcommand{\joint}{\refnote{3e67f7ac77a3aacbf29ec68ec3ea728428f40aff}{joint-support}{Joint support of two Collatz keys}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\Bzero}{B_{\mathrm{pair}}}
+\newcommand{\logp}{\log(1+u)}
+\newcommand{\logm}{\log(1-u)}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\A}{\mathcal A}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Recurring lists of complete keys\par}
+{\sffamily\large\color{sea}Counting common placements of genuine Collatz tables\par}
+\smallskip
+\callout{Equation (26) on page 22 of [1] asks for a weighted count of pairs. We bound this count in new ranges and give a simultaneous test on complete lists of keys. The total over lists that pass every test remains open.}
+\section{How many keys must recur together?}
+Work in the minimum-weight comparison of [1]. A first key fixes the differences between nine words and records how the anchor is chosen on each piece. Other keys replace the last three positions, after a fixed permutation. Every nine has its own terminal table and must occur on the same rectangle.
+
+\topic{An example of the new restriction}
+Let $M=10^{-6}m$. Suppose a pair occurs on average on at least a $2^{-1000M}$ fraction of the first key's early choices at the terminal cells it uses. Fix any rank. If these pairs supply a nonvanishing share of a sum exceeding the target by a factor $2^{\epsilon m}$ for fixed $\epsilon>0$, then for all sufficiently large such $m$ there must be
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Complete keys in one list & 65\\
+Distinct word positions, including the shared six & 201\\
+Different bins with all keys and all literal suffixes fixed & $>2^{0.010389m}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The keys can be split into groups of 32 and 33 so that all 1,056 cross-pairs pass the two overlap tests in the same respective bands. Theorem~7 works for any fixed side sizes of at least two. Theorem~8 on page~\pageref{core} gives a count of the pairs surviving repeated tests. The required upper bound on that count remains open.
+
+\topic{The counting gain}
+Page~\pageref{table} gives bounds on the number of distinct key pairs in joint ranges of the two overlap factors. Pages~\pageref{finite}--\pageref{plot} measure the difference between extending a pair separately at every rectangle and using one third key throughout.
+
+\newpage
+\section{The arithmetic setting}\label{setup}
+Use binary logs, $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $k=\ceil{pm}$ and $h=\floor{m H_2(k/m)}=dm+O(1)$. A word $x$ records the parities of $m$ steps of the shortcut Collatz map. Write $W(t)$ for its weight before $t$ and $e_t=\alpha W(t)-t$. Require $W(m)=k$ and $e_t\ge0$ at every cut. Set
+\begin{align*}
+ C(x)&=\sum_{i:x_i=1}2^i3^{k-W(i+1)},\qquad D=3^k,\qquad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},
+ &\hspace{-3em}G&=3^{\floor{\log_3(2V+1)}},\quad R=D/G .
+\end{align*}
+Use the least nonnegative residue in
+\begin{equation}
+      [A^{-1}C(x)]_D=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G .
+      \label{div}
+\end{equation}
+We have $J=\floor{\log V}=(1-d)m+O(1)$, $\log G=J+O(1)$ and $\log R=h+O(1)$. In one bin $z$ write $g(x)=\nu(x)-\nu(x_0)$, with $x_0$ the anchor. Then $C(x)-C(x_0)\equiv Ag(x)\pmod D$. At fixed bin and remainder a word has $O(m)$ possibilities, since $C(x)\le kD/3$ by survival and its binary digits recover the parities successively.
+
+\topic{One fine profile}
+The common profile prescribes $O(\sqrt m)$ pieces $[t_i,t_{i+1})$, lengths $B_i\le\ceil{\sqrt m}$, weights $v_i$ and first height minima. With $a_i$ the anchor record cost of [1, pp.~2--3], possibly zero, write
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e_t,\quad
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ S_i&=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i .
+\end{align*}
+Use sums on sets of pieces as subscripts. Take $d_*=\sum d_i\le520M$ and $a_*=\sum a_i\le441700M$. Every cut height at a piece boundary is at most $d_*$. We have $\sum l_i=h+O(1)$.
+
+\newpage
+\section{Keeping the two terminal decisions}\label{keys}
+A key $K$ fixes each other slot's differences of local links from the anchor on every piece, and the anchor's records. A record specifies internal four-odd-step lengths and the remaining positions as in [5, p.~3]. There are at most $2^{a_I+o(m)}$ records on $I$. Given the anchor, every specified slot is unique.
+
+Let $P$ end at the last fine cut $t_f$ with $3^{k-W(t_f)}\ge G$ and let $T$ be the remaining pieces. Set $e=e_{t_f}$ and $\Omega_P=d_P-e\ge0$. With $a_0'=-\log(1-p)$, [1, (9)] gives
+\begin{equation}
+ B_T=J+e+o(m),\qquad v_T=pJ+o(m),\qquad
+ l_T=dJ+a_0'e+o(m).
+ \label{tail}
+\end{equation}
+
+\topic{Separate stable tables}
+For each key use the actual tail choices passing (\ref{div}). In centered signed differences from the anchor this requires
+\[
+          -\min g\ \le\ \nu(x_0)\ \le\ G-1-\max g
+\]
+including zero and rejecting impossible differences. Every early contribution vanishes modulo $G$. For every mask $I\subseteq T$, delete classes with fewer than $2^{S_I-10.8M}$ members at fixed exterior. Repeat to stability \emph{within that key}. Write $\ZZ_K$ for the resulting table and $z_K=|\ZZ_K|$. We intersect completed tables without a fresh deletion.
+
+Write $L_i(K)$ for the number of local anchor choices on early piece $i$ and $L_I(K)$ for their product on $I$. At $q=0$ take
+\begin{equation}
+    \log (z_K L_P(K))= S+w+O(1),\qquad w=1276M+O(1).
+    \label{volume}
+\end{equation}
+Use one of the strata in [1, pp.~3--5], including the floors of $\log L_i(K)$. Thus log products on any early mask differ by $o(m)$ among the keys. So do $\log z_K$ and the log capacities below. There are $2^{o(m)}$ strata.
+
+\newpage
+\section{The exact weighted count}\label{goal}
+The two early axes $I_1,I_2$ of [1] give the early choices $\X_K$ of the anchor and two nonzero changes, with
+\[
+ E_K=|\X_K|=L_P(K)(L_{I_1}(K)-1)(L_{I_2}(K)-1).
+\]
+Write $C$ for the log of the last two factors up to $o(m)$. Then
+$V_K=E_K z_K=2^{S+w+C+o(m)}$. Each choice gives the four corners. The actual occurrences must also pass the selected bin range $2^{b-1}< f_z\le2^b$, $b\le125.15M+O(1)$, grid and family tests of [1].
+
+Fix the six positions including the anchor and the conventions for witnessing orders. Their bounded number is implicit. A row specifies these six words and the changes. In the disjoint family partition of [3], take rank $j\in\{0,1,2\}$ and size $[2^\ell,2^{\ell+1})$, where
+\[
+     s=3-j,\qquad \ell_0=(83.27-21.25j)M,\qquad \ell\ge\ell_0 .
+\]
+The three remainders of each completing triple obey $j$ independent conserved forms of height $\le2^M$, with no coordinate vector in their span. The triples are sorted by signed remainder and then link. Fix a witnessing order per triple at its row.
+
+\topic{Ordered pairs}
+Use the final collection $\A_{\rm end}$ from [1, Theorem 9]. For a pair $a=(K,K')$ let $R_a\subseteq\X_K\times\ZZ_K$ be the actual common occurrences in this collection. A root and the two keys determine both triples. At the second key the root uses the same literal anchor and changes. Set
+\begin{equation}
+ p_a=\frac{|R_a|}{\sqrt{V_K V_{K'}}},\qquad
+ N_0=R2^{-S},\qquad \Bzero=N_0\,2^{\ell-552M}.
+ \label{budget}
+\end{equation}
+Equation (26) of [1] asks whether $\sum_a p_a\le\Bzero 2^{o(m)}$. The comparison only concerns these parameters. Even a positive answer here would require further work to reach the uniform tensor bound.
+
+\newpage
+\section{A third quantity distinguishes the two losses}\label{factors}
+Drop empty pairs. For the terminal and early projections define
+\begin{align}
+ u_a&=\frac{|\pr_T R_a|}{\sqrt{z_Kz_{K'}}},&
+ v_a&=\frac{|R_a|}{|\pr_T R_a|\sqrt{E_K E_{K'}}},&
+ w_a'&=\frac{|\pr_{\X}R_a|}{\sqrt{E_K E_{K'}}}.
+ \label{factorsdef}
+\end{align}
+The early projection retains both changes. Thus $p_a=u_a v_a$ exactly, and $v_a\le w_a'\le1$. Use losses
+\[
+   x=-\log u_a,\quad y=-\log v_a,\quad
+   P_a=x+y,\quad \beta=-\log w_a'\le y.
+\]
+We distinguish $P_a$ from the early set $P$. These quantities concern the actual pairs, including the family tests. For projection estimates one may use either endpoint as first key. Normalizing at the first key instead changes all losses by $o(m)$ uniformly by (\ref{volume}).
+
+\topic{What the third quantity measures}
+Suppose early choices split into $2^y$ equal groups, each terminal cell using just one group and all groups used. Then $\beta=0$. If every terminal cell instead uses the same one group, $\beta=y$. Both arrangements have identical $u_a,v_a$ for fixed terminal support and equal capacities. A projection across all cells distinguishes them. They illustrate the definitions without assuming arithmetic realizability.
+
+\topic{Two population inputs}
+In one stratum let $F$ be the total number of retained keys. By [2, Proposition 1] and [5, Theorem 5],
+\begin{equation}
+          F\le N_0\,2^{-282.67M+o(m)}.
+          \label{cap}
+\end{equation}
+At one first key and root there are at most $2^{\ell+1}$ partners up to a bounded factor. The first triple determines its family. Consequently $\sum_{a:\,K\text{ first}}p_a\le2^{\ell+o(m)}$. The same estimate holds at the second endpoint, also after restricting the pairs.
+
+\newpage
+\section{How many pairs can have given losses?}\label{table}
+\topic{Theorem 1. Three simultaneous upper bounds}
+Set aside the keys with $\log z_K>S_T+552M$ as justified below. For any one-bit bands of $x,y,\beta$ let $D_{\rm pair}$ count distinct remaining ordered pairs. Use any representative of each band and set $t_+=0.05271$. Write $L_j^*=L_j+(x+y-L_j)_+/20$, where $(v)_+=\max(v,0)$. Then
+\begin{equation}
+ \boxed{\displaystyle
+ D_{\rm pair}\le N_0\,2^{\ell_0-552M+
+     \min\{L_j^*,\ x+T_j,\ t_+\beta+E_j\}+o(m)}.}
+ \label{bandbound}
+\end{equation}
+The columns below give the three constants divided by $M$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rank & Total $L_j/M$ & Terminal test $T_j/M$ & Early test $E_j/M$\\ \midrule
+0 & 151880 & 145050 & 144367\\
+1 & 100308 & 95504 & 95402\\
+2 & 48728 & 45961 & 46441\\ \bottomrule
+\end{tabular}
+\end{center}
+Multiplying (\ref{bandbound}) by $2^{-x-y+O(1)}$ shows that all pairs satisfying \emph{any} of the following inequalities together cost at most $\Bzero 2^{o(m)}$, where $\Delta=\ell-\ell_0$,
+\begin{equation}
+      x+y+\Delta\ge L_j,\qquad y+\Delta\ge T_j,\qquad
+      x+y-t_+\beta+\Delta\ge E_j .
+      \label{thresholds}
+\end{equation}
+The terms have been rounded outward. The number of bands is polynomial. This also bounds the number of pairs above any two given overlap thresholds by summing (\ref{bandbound}) over the corresponding losses.
+
+\topic{An example at rank two}
+At $\Delta=0$, take $x=2000M$ and $y=45000M$. The total and terminal tests do not apply. The early test suffices if $\beta\le10000M$. Thus early choices spread across different terminal cells give a gain, even with both original fractions fixed. The thresholds are upper bounds on the losses that could remain after removals.
+
+\newpage
+\section{Counting from a common projection}\label{projection}
+Put $\xi_T=\log z_K-S_T$ and $\xi_I=\log L_I(K)-S_I$ on early masks. Values across a stratum agree to $o(m)$.
+
+\topic{Lemma 2. What a suffix specifies}
+For a nonempty table $\xi_T\ge-10.8M$. The number of keys with $\xi_T\ge t$ is at most $N_0\,2^{-t+o(m)}$.
+
+\textbf{Proof.} The first bound uses the full-mask deletion test. Literal suffixes determine the remainders. For a pair, their difference fixes the full integer link difference up to $O(m)$ lifts by (\ref{div}). Subtract the suffix and divide by the known power of three. In the remaining prefix, read the pieces from the right. Each difference is known modulo $3^{v_i}$ and has size $O(m2^{B_i+d_i})$. The total log lift cost is at most
+\[
+ \sum_{i\in P}(B_i+d_i-\alpha v_i)+o(m)=\Omega_P+o(m).
+\]
+Nine suffixes cost at most $9l_T$ bits by their Bernoulli probabilities. There are eight differences and earlier records of cost $a_P+o(m)$. The identity
+\[
+             9l_T+8\Omega_P+a_P=h-S+S_T+o(m)
+\]
+follows from (\ref{tail}). Divide by $2^{S_T+t}$ suffixes per key. \hfill$\square$
+
+Consequently all pairs at either endpoint with $\xi_T>552M$ cost at most $\Bzero 2^{o(m)}$ by page~\pageref{factors}. Below, $-10.8M\le\xi_T\le552M$ and $\xi_P=w-\xi_T+O(1)\ge724M-O(1)$.
+
+\topic{The early analogue}
+For one or two runs $I\subset P$ of total length $J+O(\sqrt m)$, [4, Theorem 3] bounds the log count of complete histories of one difference extending its values on $I$ by $d_{\bar I}+o(m)$. Here $\bar I$ includes the tail. This is the non-effective spacing input. The count uses the same signed remainder across both runs.
+
+\newpage
+\section{The price of several translated triples}\label{signs}
+Fix the $j$ normals, after at most $3jM+o(m)$ bits, and compare $n$ additional triples with the same first triple. On a union of $r'$ runs of total length $B$, weight $v$ and information $l$, let $H$ be the sum of heights at the run starts. The log count of projected words, including the original nine, is at most
+\begin{equation}
+            (9+ns)l - G_{j,n}(B,v,r',H)+o(m).
+            \label{projected}
+\end{equation}
+Allow different global placements of the partners as long as their first nine agree on these runs and each comparison satisfies the forms. Use zero gain at rank zero. Otherwise, for $0<u<1$ put
+\begin{align*}
+ L&=(j+1)(n+1),\qquad f=j+n+1,\qquad q=2^j-1,\\
+ A_{j,n}&=\big((1+qu^2)^{n+1}+q(1-u^2)^{n+1}\big)/(q+1),\\
+ G_{j,n}&=L\{v\logp+(B-v)\logm\}-B\log A_{j,n}\\
+ &\quad{}-f(B-l)-r'jML\logp-nj(r'jM+H).
+\end{align*}
+
+\topic{Proof of the projection cost}
+This is the sign calculation of [1, pp.~7--8 and 18--19] applied on each run. For a conserved form $\Phi$ on the differences between triples, $D\mid\Phi(C)$. At a run starting at $a$ the signed integer carry is
+\[
+           \Phi(C_{\ge a})/3^{k-W(a)} .
+\]
+Its size is $O(m2^{jM+e_a})$ for the chosen forms by survival, using the suffix link in local coordinates. For a plane use a primitive normal with an odd pivot and another nonzero coefficient. On a line use a primitive direction from the cross product. All its coordinates are nonzero, one is odd and their magnitudes are at most $2^{2M+1}$. Compare each other coordinate with the odd one by cross multiplication. These are integer forms in the same span.
+
+\newpage
+\section{Why the shared signs matter}\label{jointsigns}
+The carries for all comparisons cost at most $nj(r'jM+H)+o(m)$. For local input residues $X=-3^{-v_{\rm run}}C_{\rm run}$ modulo the power of two of the run length, the form on inputs is the negative carry modulo that power. After fixing unused coordinates each dependent input therefore has the form
+\[
+         X'_l=X_l+c_l(X'_i-X_i)+b_l
+\]
+in that ring, with $i$ the free active coordinate of a partner. The offset $b_l$ is known. The denominator of $c_l$ is odd and its binary valuation is at most $jM+O(1)$.
+
+At each bit, delay the nonpivot inputs by their respective valuations as in [1]. Draw the $f$ free active parity strings fairly and independently. A fresh input bit differs from its parity bit by a flip known from the lower bits. At an aligned step the signs in the first row and first column of the $(j+1)$ by $(n+1)$ array are independent fair signs. Each other sign is the product of its row and column signs and the top left sign, up to a predictable flip. The signs shared by partners must be drawn only once.
+
+\topic{The conditional bound}
+The conditional mean of the product of $1+uS$ over all $L$ signs is at most $A_{j,n}$. In its expansion every odd power of a free sign averages to zero. The even terms are largest with positive flips. In that case use independent row and column signs and take their products. Conditional on the row signs, averaging one column gives $1+qu^2$ when all rows agree and $1-u^2$ otherwise. This uses $j+1=2$ or 3. The agreement probability is $2^{-j}$.
+
+Iterate the bound. There are at most $jM+O(1)$ unmatched bits per active string per run, charged at $1+u$. For the required weights the product is $((1+u)^v(1-u)^{B-v})^L$. Divide the expectation bound by this value. The free active strings cost $fB$ bits before this test, and the other free strings at most $(9+ns-f)l$. This proves (\ref{projected}). The argument only uses the common projected first nine, so it also counts repetitions of a partner.
+
+\newpage
+\section{A moment on the projected partner count}\label{moment}
+Use either a short early mask $I$ of page~\pageref{projection} or $I=T$. Write
+\[
+ (c_I(K),d'_I)=
+ \begin{cases}
+    (L_I(K),d_{\bar I})& I\subset P,\\
+    (z_K,\Omega_P)& I=T .
+ \end{cases}
+\]
+Let $\pi_I(a)$ count the distinct anchor choices on $I$ in $R_a$, omitting changes. Put $b_I(a)=\log(c_I(K)/\pi_I(a))$. Thus $b_T(a)=x+o(m)$.
+
+\topic{Lemma 3. Projected pairs per stratum}
+For $j>0$, $n\ge1$ fixed, with $G=G_{j,n}$ evaluated on $I$, one has
+\begin{equation}
+ \log\frac{\sum_a 2^{-b_I(a)}}{N_0}
+ \ \le\ 3jM+s l_I+3d'_I-
+           \frac{G+\xi_I+(n-1)282.67M}{n}+o(m).
+ \label{momentbound}
+\end{equation}
+In this display alone $G$ denotes the sign gain. At $j=0$ one can use $3l_I+3d'_I-282.67M+o(m)$ on the right. All estimates concern nonempty sums.
+
+\textbf{Proof.} Assign each pair one witnessing basis, since its relative remainders do not change. Work at one basis. At each first key $K$ and projected anchor choice $a_0$, let $D(K,a_0)$ count distinct mates present there. Then $\sum D=\sum_a\pi_I(a)$ at this basis. Taking the $n$th power at the \emph{same} $K,a_0$ counts ordered lists with repetition.
+
+By (\ref{projected}) and the reconstruction on page~\pageref{projection},
+\[
+ \log\sum_{K,a_0}D(K,a_0)^n
+  \le (9+ns)l_I-G+(8+3n)d'_I+a_{\bar I}+o(m).
+\]
+There is just one anchor record. The projected nine and its extension specify the first key. Each of the additional triples needs at most three further histories. No common placement outside $I$ is asserted by this upper count.
+
+\newpage
+\section{Retaining the whole first key}\label{holder}
+\topic{Completing the proof of Lemma 3}
+For the early masks use $B_I=J+o(m)$ and for the tail use Lemma~2. In both cases
+\[
+           9l_I+8d'_I+a_{\bar I}=\log N_0+S_I+o(m).
+\]
+The number of first-key and anchor choices is at most $F2^{S_I+\xi_I+o(m)}$. Apply H\"older in the form
+\[
+       \sum D\le (F2^{S_I+\xi_I+o(m)})^{1-1/n}
+                      \left(\sum D^n\right)^{1/n}.
+\]
+Divide by $2^{S_I+\xi_I}$ up to a subexponential factor, use (\ref{cap}) and sum over bases. This proves (\ref{momentbound}). At rank zero, fix $K,a_0$ and count the three extra projected strings by their Bernoulli masses. Their extensions cost $3d'_I+o(m)$ more bits. Now sum using (\ref{cap}) directly. \hfill$\square$
+
+\topic{Why use two partners for the plane?}
+At rank one a second partner makes the carry calculation more expensive per independent bit saved. It also allows half the saving $282.67M$ in the original key count to enter the estimate. At the worst terminal parameters, using one comparison with $u=0.2364$ gives a cutoff above $95550M$ by this calculation. The two-partner moment with $u=0.2269$ gives a cutoff below $95504M$. At rank two we use one comparison.
+
+\topic{Testing additional restrictions}
+The first moment on the left of (\ref{momentbound}) counts projected support. Its proof also gives bounds using the actual higher moments. For example, one can require that two different partners agree with a common full placement when counting the second moment only if the same restriction is justified in the lower bound. Pages~\pageref{long}--\pageref{aggregate} give such a lower bound for the actual lists.
+
+\newpage
+\section{How much loss can a short window see?}\label{cover}
+Make the $B_P$ early steps into a circle. Take every length-$J$ arc, rounding inward to complete pieces. Let $\langle\cdot\rangle$ denote this average. The mask has at most two runs and $B_I=J+O(\sqrt m)$. Set
+\[
+                  t=\frac{J}{B_P},\qquad 0.05268<t<0.05271
+\]
+eventually. Each piece appears with frequency $t+O(m^{-1/2})$.
+
+\topic{Lemma 4. A bound on the average projection loss}
+For every actual pair,
+\begin{equation}
+          \langle b_I(a)\rangle\le t\beta+o(m).
+          \label{loss}
+\end{equation}
+To see this, draw a uniform element of the early projection $\pr_{\X}R_a$. Let $Y$ be its anchor pieces, omitting the changes. Since at most $2^{C+o(m)}$ changes are possible given the root,
+\[
+     \HH(Y)\ge\log L_P(K)-\beta-o(m).
+\]
+For any $I$, $\log\pi_I(a)\ge\HH(Y_I)$, which is at least the sum on $I$ of piece entropies conditional on \emph{all} earlier pieces, by the chain rule. Average over arcs to get $\langle\log\pi_I(a)\rangle\ge t\HH(Y)-o(m)$. The upper normalization averages to $t\log L_P(K)+o(m)$. This proves (\ref{loss}). \hfill$\square$
+
+\topic{No independence hypothesis}
+For any collection of pairs, the geometric mean over the arcs of the sums $\sum_a 2^{-b_I(a)}$ is at least $\sum_a 2^{-\langle b_I(a)\rangle}$ by H\"older. Thus Lemma~3 and (\ref{loss}) bound the sum of $2^{-t\beta}$ over precisely the original pairs. Using the average of the log bounds avoids choosing a favorable arc separately for each mate.
+
+\newpage
+\section{The early and terminal cutoffs}\label{numbers}
+\topic{Proof of the two projection terms of Theorem 1}
+In the early average,
+\begin{align*}
+ \langle l_I\rangle&=dJ-(a_0'-d)te+o(m)\le dJ+o(m),\\
+ \langle \xi_I\rangle&=t(w-\xi_T)+o(m)\ge724tM-o(m),\\
+ \langle d'_I\rangle&=d_*-td_P+o(m)\le520M+o(m).
+\end{align*}
+For fixed $u$ the gain is affine in the lengths, weights, run count and sum of initial heights. Average the actual gain before bounding it. The mean weight is $p(J+te)+o(m)$. The weight coefficient in $G_{j,n}$ is positive for the choices below. Use weight $pJ$, at most $1+t$ runs on average, and sum of initial heights at most $520M$ per mask. Indeed a wrap adds only a run starting at zero.
+
+On the tail take $(B,v,r',H)=(J+e,pJ,1,e)$ up to $o(m)$. Use $\xi_T\ge-10.8M$ and $d'_T\le520M-e$. The upper exponent in Lemma~3 is increasing in $e$. Its slope for $j>0$ is
+\[
+ sa_0'-3+j+
+  \frac{\log A_{j,n}-L\logm-f(a_0'-1)}{n}>0.
+\]
+For $j=0$ use $3a_0'-3>0$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rank & $n$ & Early $u$ & Terminal $u$\\ \midrule
+0&1&0&0\\
+1&2&0.2370&0.2269\\
+2&1&0.2369&0.2269\\ \bottomrule
+\end{tabular}
+\end{center}
+Insert these parameters into (\ref{momentbound}) and add $552M-\ell_0$. In units of $M$ the early bounds are below $144366.16$, $95401.50$ and $46440.89$. The corresponding terminal bounds are below $145049.49$, $95502.98$ and $45960.24$. Use (\ref{loss}) for the former and $b_T(a)=x+o(m)$ for the latter. This proves both columns with room for the sublinear terms.
+
+\newpage
+\section{The full loss at the same pair}\label{total}
+For completeness we improve the positive-rank total losses in [1, Theorem 4]. Work at fixed basis and take a uniform random occurrence among $N$ actual rooted pairs in a band. Let $Y$ be the first nine words and the $s$ free words of the other triple. Given these, the other remainders are determined and the remaining lifts cost $O(\log m)$ bits. The changes cost $C+o(m)$. Thus
+\[
+        \HH(Y)\ge h+\rho-o(m),\qquad \rho=\log N-h-C.
+\]
+Let $H$ give the $8+s$ fine difference histories from the anchor on $Y$ and put $\lambda=(8+s)(J+d_*)-\HH(H)$.
+
+\topic{Twenty consecutive intervals}
+Round the cuts $im/20$ to fine boundaries. Each interval $I$ has length at most $J$ eventually. Apply (\ref{projected}) with $n=1$ to these intervals separately. Dropping the omitted coordinates only reduces the projection count. Write $c_j=(0,34080,63738)_j$ in rank order. The sum of gains is at least $c_j M-o(m)$, using $u=0.2476,0.2370$ at the positive ranks. Here $B=m$, $v=pm+O(1)$, the run count is 20 and the sum of initial heights is at most $19\cdot520M$. By [4, Theorem 3],
+\[
+         (8+s)(B_I+d_I)-\HH(H_I)\le\lambda+o(m).
+\]
+Since $H_I$ is determined by $Y_I$, we get
+\begin{align*}
+ \HH(Y)&\le\HH(H)+\sum_I\{\HH(Y_I)-\HH(H_I)\}\\
+ &\le (8+s)(J+d_*)-\lambda+(9+s)h-c_jM\\
+ &\hspace{3em}{}-(8+s)(m+d_*)+20\lambda+o(m).
+\end{align*}
+It follows that $19\lambda\ge \rho+c_jM-o(m)$. The improvement comes from testing the entire active array of signs in (\ref{projected}), including the free strings.
+
+\newpage
+\section{Counting the complete labels}\label{bound}
+Given $H$, the full signed differences of the free slots are determined. Recover the other $j$ signed remainder differences from the forms. Their link lifts cost $O(\log m)$ and the fine histories cost $jd_*+o(m)$ by reading from the right as in Lemma~2. Restore the shared record for $a_*+o(m)$ bits. Within these keys there are at most $2^{S+w+C-x-y+o(m)}$ actual rooted pairs. Since $h-S=8(J+d_*)+a_*+O(1)$, this proves
+\begin{equation}
+    \lambda\le U-\rho+o(m),\qquad U=sJ+3d_*+w-x-y .
+    \label{lambda}
+\end{equation}
+Using the preceding page, $\rho\le(19U-c_jM)/20+o(m)$. Also $\rho\le U-282.67M+o(m)$ by first choosing the initial key using (\ref{cap}), the $s$ free signed differences, the three additional link lifts and their fine histories.
+
+\topic{Conversion to distinct pair counts}
+Assign every pair of keys to one basis valid at some occurrence. Its remainder equations then hold at all its occurrences. Returning to all bases costs $3jM+o(m)$. Divide by $2^{S+w+C-x-y+o(m)}$ to convert occurrences to distinct pairs. The better of the two bounds meets the weighted target when $x+y$ reaches
+\begin{equation}
+  3jM+sJ+3d_*-\ell+
+  \min\left\{269.33M,\ 552M-\frac{724M+\ell-3jM+c_jM}{19}\right\}.
+  \label{full}
+\end{equation}
+At $\ell=\ell_0$ these values in units of $M$ are below $151880,100308,48728$ up to sublinear errors.
+
+\topic{A distinction in the unweighted statement}
+The entropy count bounds $\log D_{\rm pair}$ with a term $(x+y)/20$. For $x+y\le L_j$ this gives exactly the claimed constant in (\ref{bandbound}) by monotonicity, on inserting $L_j$ for $x+y$. For $x+y>L_j$ the weighted bound continues to hold, with a gain of $19/20$ of each additional bit. This is the correction in $L_j^*$ on page~\pageref{table}. Rank zero uses the direct count throughout. \hfill$\square$
+
+\newpage
+\section{From large pairs to lists of complete keys}\label{long}
+Theorem~1 still allows agreements of large relative size. We now exploit having many partners \emph{on the same rectangle}. Let $\DD$ be the remaining pairs after setting aside the keys of Lemma~2 and the ranges in (\ref{thresholds}). One may subdivide $\DD$ further into polynomially many classes. We use ordered pairs throughout.
+
+\topic{Normalize at the first key}
+For each $K$, split its mates into one-bit bands of the following losses, rounding down and using $c$ for the third loss,
+\begin{align*}
+ a&=\floor{\log(z_K/|\pr_T R_{KK'}|)},\\
+ b'&=\floor{\log(E_K|\pr_T R_{KK'}|/|R_{KK'}|)},\\
+ c&=\floor{\log(E_K/|\pr_{\X} R_{KK'}|)},\qquad L=a+b'.
+\end{align*}
+Here $0\le c\le b'$. The class $G'$ is shared across first keys. Its label does not include $K$. At one key in one class $G'$ let $D_K$ be its number of mates. The actual support of a mate has size in $(2^{-L-2},2^{-L}]V_K$. Let $r_K=2^{-\chi_K}$ be the fraction of the first key's ambient roots used by at least one mate of the class. Use nonempty classes only.
+
+\topic{An ordered list $\sigma=(K,K_1,\ldots,K_n)$}
+Take $n\ge2$ fixed and require all the edges from $K$ to lie in this class. At a root $\omega=(X,\tau)\in\X_K\times\ZZ_K$ require every partner to be present with $K$ in $\A_{\rm end}$. Require distinct mutually disjoint triples in the same family, with every pair passing [3, (18)]. Each nine uses its actual two changes, all four corners and its own stable table. A common full grid beyond the rectangle is not required.
+
+Let $R_\sigma$ consist of these roots. The first triple and row specify its family. The other pairs need only satisfy the stated mutual test. For a sublist $\eta$ keep $K$ and any $k\ge1$ partners in their original order. Its set $R_\eta$ uses the same definition without the omitted partners. Thus $R_\sigma\subseteq R_\eta$.
+
+\newpage
+\section{Three tests on every sublist}\label{tests}
+Put $g_0=m^{3/4}$ and $H_0=20ng_0$. Process lists in order of increasing partner count $k$. Start each $\eta$ with its $R_\eta$ restricted to roots surviving every proper nonempty partner sublist. Within this set repeatedly delete roots $(X,\tau)$ failing any of the following, using the current set $U$,
+\begin{align}
+ |U|&\ge V_K\,r_K^{1-k}2^{-kL-H_0},\label{alltest}\\
+ |\{X':(X',\tau)\in U\}|&\ge E_K\,2^{-kb'-H_0},\label{tfix}\\
+ |\{\tau':(X,\tau')\in U\}|&\ge z_K\,2^{-k(L-c)-H_0}.\label{xfix}
+\end{align}
+Call the stable result $R_\eta^+$. Each failing fiber can only shrink, so every valid subset survives and the order is immaterial. Equation (\ref{tfix}) fixes all suffixes via the keys. Equation (\ref{xfix}) fixes the early root and both changes.
+
+\topic{Theorem 5. A simultaneous count}
+Define
+\[
+       W=\sum_{(K,K')}p_{KK'},\qquad
+       W_n=\sum_{\sigma}\frac{|R_\sigma^+|}{V_K}
+\]
+with $W$ over all original pairs of [1, (26)] and $W_n$ over the remaining classes. Then
+\begin{equation}
+ \boxed{\displaystyle
+ 2^{-(n-1)\ell-o(m)} W_n\le W\le
+      2^{-(n-1)\ell+o(m)}W_n+\Bzero 2^{o(m)} .}
+ \label{compare}
+\end{equation}
+Except for $R2^{C+724M+\ell+o(m)}$ rooted occurrences plus a vanishing fraction of the original ones, every remaining occurrence has at least $2^{(n-1)\ell-o(m)}$ passing ordered extensions with its first pair retained.
+
+\topic{Consequence for the number of pairs}
+In a fixed class let $D^+$ count the pairs with even one such extendible occurrence. If $N_n^+$ counts the distinct passing complete lists there, then
+\[
+                    D^+\le 2^{-(n-1)\ell+o(m)}N_n^+ .
+\]
+At a single root a partner key determines its triple, and an ordered list identifies its initial pair. This inequality needs no uniformity of list sizes.
+
+\newpage
+\section{Counting roots with few partners}\label{few}
+\topic{Proof of Theorem 5}
+For an edge class at $K$ use the uniform probability on its entire ambient product $\X_K\times\ZZ_K$. Let $d(\omega)$ count its mates at a root and let $r_K$ be the fraction of roots with $d(\omega)>0$. Then
+\begin{equation}
+  d(\omega)\le 2^{\ell+1},\qquad
+  D_K\le 2^{\ell+L+3}r_K .
+  \label{matecount}
+\end{equation}
+The second inequality follows by averaging the first and using the individual support sizes. Positions or ordering conventions can be split into boundedly many classes.
+
+Let $N=|\A_{\rm end}|$ and $\mathfrak B=R2^{C+724M+\ell}$. Write $Z$ for the number of first triples over the original rows and families in this band, before restriction to $\A_{\rm end}$. By [1, (6), (20) and Theorem 9],
+\begin{equation}
+              2^\ell Z\ll N+\mathfrak B2^{o(m)} .
+              \label{mass}
+\end{equation}
+For each class, $\sum_K V_Kr_K\le O(Z)$ by the witnessing convention. Across all classes one loses only a polynomial. A fixed realized first triple occurs at most once per class at a given row.
+
+\topic{Three degree bounds}
+Drop roots of degree below $2^{\ell-g_0}$. This loses at most $V_Kr_K2^{\ell-g_0}$ pairs per class and first key. Let $D_\tau$ and $D_X$ count mates present somewhere over the indicated coordinate. Then
+\[
+ \E_\tau D_\tau\le D_K2^{-a},\qquad \E_X D_X\le D_K2^{-c}.
+\]
+By (\ref{matecount}) and Markov's inequality, outside a set of root probability $O(r_K2^{-g_0})$,
+\begin{equation}
+     D_\tau\le 2^{\ell+b'+g_0},\qquad D_X\le 2^{\ell+L-c+g_0}.
+     \label{degs}
+\end{equation}
+Even charging full degree on that set loses $O(V_Kr_K2^{\ell-g_0})$. The roots dropped for the proof remain available in the definitions of $R_\eta$.
+
+\newpage
+\section{Why every sublist can be tested}\label{payment}
+At a root still being counted, begin with any present pair. At each step, each previously selected triple forbids at most $2^{-0.19M}|\FF|$ members of its family by [3, p.~13, proof of (19)]. These include shared words. Since $g_0=o(m)$ and $n$ is fixed, each next choice has at least $2^{\ell-g_0-1}$ possibilities for sufficiently large $m$. There are at least
+\[
+                       H_*=2^{(n-1)(\ell-g_0-1)}
+\]
+extensions per pair.
+
+\topic{Paying for a failing $k$-partner sublist}
+Charge a failed extension to a sublist and a rule deleting its root directly. If the loss was inherited, descend to the responsible sublist. For a fixed list a total-size failure empties it once, and each fiber can be emptied only once by its own rule. Thus there is no factor for the number of rounds. In units of $V_K$, the total charge to (\ref{alltest}) is at most
+\[
+       D_K^k r_K^{1-k}\,2^{-kL-H_0}\le r_K\,2^{k(\ell+3)-H_0}.
+\]
+For (\ref{tfix}), at fixed $\tau$ with the degree bound in (\ref{degs}), there are at most $D_\tau^k$ sublists. The expected failure count over such $\tau$, normalized by $E_K$ at each, is at most
+\begin{align*}
+  2^{-kb'-H_0}\,
+  2^{(k-1)(\ell+b'+g_0)}\E_\tau D_\tau
+   &\le r_K\,2^{k\ell+3+(k-1)g_0-H_0}.
+\end{align*}
+In exactly the same calculation use $L-c$ and $D_X$ for (\ref{xfix}). Keeping one factor at its mean is essential for retaining $r_K$.
+
+Each sublist occurrence extends in at most $2^{(n-k)(\ell+1)}$ ways. Sum over fewer than $2^n$ prescribed subsets. Every initial pair occurrence with fewer than $H_*/2$ passing extensions has at least $H_*/2$ failures. Dividing by this last number gives at most $O_n(V_Kr_K2^{\ell-g_0})$ such pairs, with room to spare in $H_0$.
+
+\newpage
+\section{Summing over complete lists}\label{aggregate}
+By (\ref{mass}), the aggregate cost of the preceding losses is
+\[
+       O_n(\mathrm{poly}(m)2^{-g_0})N+\mathfrak B2^{o(m)} .
+\]
+The first term can be absorbed. The earlier removals in Theorem~1 and Lemma~2 already cost $\mathfrak B2^{o(m)}$ in rooted units. Every other pair occurrence extends at least $H_*/2$ ways. Conversely it extends at most $2^{(n-1)(\ell+1)}$ ways. Use $V_K=2^{S+w+C+o(m)}$ and $\mathfrak B=2^{S+w+C+o(m)}\Bzero$ to obtain (\ref{compare}). This proves Theorem~5. \hfill$\square$
+
+\topic{A direct bound from the genuine tables}
+For each complete list let $Z_\sigma$ be the number of common terminal choices after the individual deletions. Let $E_\sigma$ count the common early choices including both changes. To compute it intersect each piece's anchor lists and use the formula for $E_K$ on page~\pageref{goal} with these sizes. If any list is empty take $E_\sigma=0$. Every change is specified by the new anchor, and the same six histories are required throughout. Hence
+\begin{equation}
+       |R_\sigma^+|\le |R_\sigma|\le E_\sigma Z_\sigma.
+       \label{boxes}
+\end{equation}
+A failing upper bound for any sublist in (\ref{alltest})--(\ref{xfix}) rules out the whole list. In particular one may reject a list if $E_\eta/E_K<2^{-kb'-H_0}$ or $Z_\eta/z_K<2^{-k(L-c)-H_0}$.
+
+\topic{An additional way to use Theorem 9 of [1]}
+When $n$ is at least the longer test length in [1, p.~17], one can repeat the two bin tests there on the designated initial segments among the present lists. On a segment of $k$ partners the number of failures is at most $\mathfrak B2^{(k-1)\ell+o(m)}$ by [1, (25)]. Complete the other $n-k$ partners and divide by $H_*/2$ as on page~\pageref{payment}. This costs only $\mathfrak B2^{o(m)}$. Thus one may insist on both the projected tests and the new complete-key tests in (\ref{compare}). For stability, apply the bin exclusions before the sublist deletions, using the projected groups before deletion.
+
+\newpage
+\section{How many bins share the same full keys?}\label{numeric}
+From the comparison constants, (\ref{tail}) and Lemma~2,
+\begin{align*}
+  S+w &\ge 9h-8(m+520M)-441700M+w-O(1)\\
+      &\ge105015.67M-o(m),\\
+  \log z_K&\le (9d-8)J+(9a_0'-8)e+552M+o(m)\\
+      &\le30626.47M+o(m).
+\end{align*}
+It follows that $\log E_K-C\ge74389.20M-o(m)$. A root bin admits at most $2^{125.15M+O(1)}$ anchors. With the suffix fixed, (\ref{div}) gives at most $O(m)$ anchors there. Each anchor has at most $2^{C+o(m)}$ choices of the changes.
+
+\topic{Corollary 6. Simultaneous bin counts}
+For every passing $k$-partner sublist the log numbers of distinct bins with the indicated data are at least
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Held fixed & Lower bound up to $o(m)$\\\midrule
+Every complete key & $104890.52M-kL+(k-1)\chi_K$\\
+Every key and every literal suffix & $74389.20M-kb'$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first line uses (\ref{alltest}) and the second uses (\ref{tfix}). They need not use the same bins. At one fixed early choice, (\ref{xfix}) also requires $z_K2^{-k(L-c)-o(m)}$ literal terminal choices.
+
+For instance, take $n=64$ and $b'\le1000M$. The second line gives more than $2^{10389M}$ bins for all $6+3(65)=201$ words together. This gives the bin count on page 1 by (\ref{mass}) and the exceptional count in Theorem~5. For $k=11$ and $L\le5000M$, the first line gives more than $2^{49890M}$ bins for the twelve complete keys on 42 words, allowing the suffixes to vary. A nonpositive exponent gives no restriction beyond existence.
+
+These two examples are conditional on the indicated losses. Theorem~1 leaves other ranges as well. It does not force an excess into either example.
+
+\newpage
+\section{The outstanding arithmetic estimate}\label{open}
+By Theorem~5, for any one fixed $n\ge2$, the original weighted estimate [1, (26)] is equivalent in this comparison to
+\begin{equation}
+ \boxed{\displaystyle
+    \sum_{\sigma}\frac{|R_\sigma^+|}{V_K}
+       \ \stackrel{?}{\le}\ N_0\,2^{n\ell-552M+o(m)} .}
+       \label{residual}
+\end{equation}
+Here $\sigma$ includes the first key. A sufficient test uses only the arithmetic upper counts in (\ref{boxes}) after the sublist exclusions. That replacement need not be equivalent.
+
+\topic{A direct test on the number of complete lists}
+For each oriented band $G'$ and integer $q'\ge0$, let $N_n(G',q')$ count the distinct lists for which
+\[
+             2^{-q'-1}<|R_\sigma^+|/V_K\le2^{-q'} .
+\]
+By the first edge and the stable test (\ref{alltest}) every counted list satisfies
+\[
+          L\le q'\le nL-(n-1)\chi_K+H_0 .
+\]
+Equation (\ref{residual}) holds if and only if, uniformly over the polynomially many classes,
+\begin{equation}
+          N_n(G',q')\le N_0\,2^{n\ell-552M+q'+o(m)}.
+          \label{number}
+\end{equation}
+Stability is useful here. The upper limit on $q'$ holds on the surviving roots themselves, even after excluding the thin fibers of all sublists.
+
+\topic{Size of the gap}
+Using only the number of extensions per pair in (\ref{compare}) gives the same worst gaps to (\ref{residual}) as in [1, p.~22], namely $269.33M$, $188.2705M$ and $84.3705M$ in rank order. Theorem~1 improves the estimate on ranges of losses. Theorem~5 requires reuse of the same keys on every sublist in a possible excess. Neither bounds the total number of lists with these properties at the rate in (\ref{number}). The uniform price coefficient remains $45.609595$ as in [3, Theorem 10].
+
+\newpage
+\section{Requiring both overlap tests on every cross-pair}\label{cross}
+One can make (\ref{number}) more restrictive at the same exponent. Fix $h_1,h_2\ge2$, put $n=h_1+h_2-1$, and take two ordered lists of keys. At a root require all $h_1+h_2$ triples in the same family to be distinct, mutually disjoint and to pass [3, (18)] pairwise. Every pair from left to right must be in $\A_{\rm end}$ at this root and in the \emph{same} class $G'$ on page~\pageref{long}. Inside a side the two overlap thresholds need not hold.
+
+Use $r_K$ from the left role and $\bar r_Q$ defined in the right role, both computed within the class before the following tests. Write
+\[
+     H_1=100nh_1h_2g_0,\qquad \bar\chi_Q=-\log\bar r_Q.
+\]
+Process every sublist with $\lambda\ge1$ left and $\rho\ge1$ right keys by increasing $k=\lambda+\rho-1$. Inherit the surviving roots of \emph{all} smaller such sublists contained in it. For each central cross-pair $(K,Q)$ impose (\ref{tfix}) and (\ref{xfix}) relative to $K$ with $H_1$ in place of $H_0$. Replace (\ref{alltest}) by
+\begin{equation}
+      |U|\ge V_K\,2^{-kL-H_1}
+           r_K^{1-\rho}\bar r_Q^{1-\lambda}.
+      \label{gridtest}
+\end{equation}
+Repeat until stable. Every root is identified by the same literal anchor and changes in both roles.
+
+\topic{Theorem 7. Two groups of fixed keys}
+Equations (\ref{compare}), (\ref{residual}) and (\ref{number}) continue to hold with these two lists in place of the single list, using the first left key for normalization. In (\ref{compare}) the extension fixes the first left and first right keys. On a surviving full list the size loss satisfies, for every central pair,
+\[
+    q'\le nL-(h_2-1)\chi_K-(h_1-1)\bar\chi_Q+H_1+o(m).
+\]
+In particular Corollary~6's fixed-suffix bound still holds. For $(h_1,h_2)=(32,33)$ the 65 keys in that example can be required to support \emph{all 1,056 cross-pairs} together, with both losses in the same respective bands.
+
+\newpage
+\section{Many extensions of a specified edge}\label{crosscount}
+\topic{Proof of Theorem 7}
+Within one row, family and class use a copy of the family on each side. A directed occurrence is an edge. Set $f=|\FF|$. Call an edge poor if it extends in fewer than
+\[
+           H'=2^{(n-1)\ell-3h_1h_2g_0}
+\]
+ways to the prescribed lists before the sublist tests, with that edge first.
+
+\topic{Count only the poor edges}
+If their density in the $f$ by $f$ table is $\delta$, their graph contains at least
+\begin{equation}
+              f^{h_1+h_2}\delta^{h_1h_2}
+              \label{density}
+\end{equation}
+ordered complete bipartite graphs allowing repetitions. Indeed choose $h_1$ independent left vertices. The expected fraction of their common right neighbors is the mean of the $h_1$th powers of normalized right degrees, at least $\delta^{h_1}$. Take the $h_2$th moment of this common fraction and apply convexity again.
+
+Identifications, shared words and failures of [3, (18)] remove at most
+$O_{h_1,h_2}(f^{h_1+h_2}2^{-0.19M})$ choices by [3, (19)] and its proof. If $\delta\ge2^{-g_0}$, the remaining count exceeds $f^2 H'$ for large $m$. Every first edge in these lists was poor, a contradiction. Thus at most $f^2 2^{-g_0}$ edges are poor per class. Summing over families and classes costs $O(\mathrm{poly}(m)2^{-g_0})2^\ell Z$.
+
+\topic{Degree exceptions in either role}
+Also exclude from the proof any list using a vertex at a root where (\ref{degs}) fails in its role. For the right role the losses $a,b',c$ change by $O(\sqrt m)$ from the left values by the log floors on page~\pageref{keys} and (\ref{volume}). Allow this much additional slack in (\ref{matecount}) and (\ref{degs}) on the right. The Markov argument is unchanged. Summed in either role, the number of exceptional incident edges is $O(\mathrm{poly}(m)2^{-g_0})2^\ell Z$. For counting extensions we will use a larger slack in this last step.
+
+\newpage
+\section{Paying for both sides at once}\label{crossproof}
+In the degree exclusions just described use $g_1=5h_1h_2g_0$ in place of $g_0$. Each exceptional incident edge occurs in $O_{h_1,h_2}(2^{(n-1)\ell})$ lists. Dividing by $H'/2$ therefore still gives a vanishing fraction at the scale $2^\ell Z$.
+
+\topic{A sublist with a specified central pair}
+At a direct deletion on $\lambda+\rho$ vertices, first fix the central edge $(K,Q)$. To upper bound the choices for the other vertices use only the $\rho-1$ neighbors of $K$ and $\lambda-1$ neighbors of $Q$. For the total-size rule, multiply (\ref{gridtest}) by $D_K^{\rho-1}\bar D_Q^{\lambda-1}$, using the right mate count $\bar D_Q$. Both powers of active fractions cancel by (\ref{matecount}). Summing over the $D_K$ choices of $Q$ leaves at most
+\[
+                 V_K r_K\,2^{k\ell-H_1+O_{h_1,h_2}(\sqrt m)}
+\]
+charges. Each fixed sublist pays at most once for this rule.
+
+At a fixed $\tau$, use (\ref{degs}) on the other $k-1$ choices. Count the central edge by $D_\tau(K)$ and average this factor over $\tau$, giving at most $r_K2^{\ell+b'+3}$. Thus the fixed-cell charges over $\tau$ sum to at most
+\[
+ V_K\,2^{-kb'-H_1}
+     2^{(k-1)(\ell+b'+g_1+O(\sqrt m))}\,r_K2^{\ell+b'+3}.
+\]
+The fixed-early rule gives the same bound with $L-c$ for $b'$. Only roots passing the role degree tests are charged here. The number of such roots deleted from a fiber is bounded by the same threshold.
+
+Complete the $n-k$ other positions in at most $2^{(n-k)(\ell+1)}$ ways. Sum over the boundedly many sublists and centers and divide by $H'/2$ as on page~\pageref{payment}. Since $H_1>(n-1)g_1+3h_1h_2g_0+2g_0$, the total error is bounded as on page~\pageref{aggregate}. This proves the comparison and the size bound, hence the equivalences. \hfill$\square$
+
+\newpage
+\section{A count of pairs after repeated deletions}\label{core}
+Theorem~7 extends to a test on the pairs themselves. Run this test separately in each class. Keep the original denominators, losses and thresholds, including $r_K,\bar r_Q$ in (\ref{gridtest}). Update the pair occurrences and the sublist tests of Theorem~7 downwards to stability. In addition apply these rules until nothing changes.
+\begin{enumerate}
+\item Delete a rooted edge with fewer than $H'/2$ surviving ordered extensions at its root, with the edge first.
+\item Delete a whole pair if fewer than half its original roots remain.
+\item In either role delete the key in this class if its remaining incident roots occupy less than $2^{-269.33M}$ of that key's ambient product.
+\end{enumerate}
+A lost edge occurrence removes that root from all lists using the edge across the two sides. List tests apply to the lists, including one-edge lists. A pair occurrence may be kept only if its one-edge list passes at that root. All removals are monotone. The largest stable collection is independent of order.
+
+\topic{Theorem 8. Distinct pairs in the stable collection}
+Let $D_*(G')$ count its distinct ordered pairs in class $G'$. The requested bound [1, (26)] is equivalent to
+\begin{equation}
+ \boxed{\displaystyle D_*(G')\le N_0\,2^{\ell+L-552M+o(m)}
+                 \quad\text{uniformly in }G'.}
+ \label{starcount}
+\end{equation}
+Each remaining edge, at \emph{every} remaining root, extends to at least $H'/2$ different ordered lists using only remaining cross-pairs. At an active left key with remaining root fraction $2^{-\chi^*_K}$ the number of remaining neighbors is
+\begin{equation}
+            2^{\ell+L-\chi^*_K+o(m)},\qquad 0\le\chi^*_K\le269.33M .
+            \label{neighbors}
+\end{equation}
+In either role this forces at least $2^{\ell+\max(0,L-269.33M)-o(m)}$ distinct neighbors. By summing (\ref{neighbors}), it is equivalent to prove
+\[
+          \sum_{K\ {\rm active}}2^{-\chi_K^*}\le N_0\,2^{-552M+o(m)} .
+\]
+
+\newpage
+\section{Counting the losses over all rounds}\label{cascade}
+\topic{Proof of Theorem 8}
+In one row, family and class let $P$ be the set of occurrences removed by rule 1 over \emph{all} rounds. Delete edges one at a time, closing the list tests first. Charge an occurrence failing its one-edge list to rule 1, since no extension then survives. Consider the ordered bipartite lists made entirely of edges of $P$ at this row. If $|P|/f^2\ge2^{-g_0}$, (\ref{density}) and the pairwise exclusions leave at least
+\[
+             \tfrac12 f^{n+1}2^{-h_1h_2 g_0}
+\]
+lists before sublist deletions. Consider the first cross-edge removed from each such list. If the list still passes, charge to the first edge. Up to a fixed permutation factor these charges total at most $f^2 H'$, negligible beside the display. All list tests are invariant under reordering within each side.
+
+Otherwise descend to a direct failing sublist test. It cannot have failed by an earlier cross-edge deletion in that sublist. Since thresholds stay fixed, each list or fiber can still be emptied just once by its own rule. Thus pages~\pageref{crosscount}--\pageref{crossproof} bound all these failures, including degree exceptions, over the entire run. In rows above the density cutoff, dividing the failed-list count by $H'$ more than covers $|P|$ for large $m$. Below it, sum $f^2 2^{-g_0}$. The cost of rule 1 is therefore $o(1)N+\mathfrak B2^{o(m)}$ by (\ref{mass}).
+
+Each role of a key costs at most $V_K 2^{\ell+1-269.33M}$ occurrences under rule 3. Sum by (\ref{cap}) over the polynomially many classes. Rule 2 costs at most the earlier losses on its own pair. Absorb the vanishing term. Every retained pair keeps between $2^{-L-3}V_K$ and $2^{-L}V_K$ roots, which proves (\ref{starcount}).
+
+At any incident root fix a first edge. Vary one other right position in its extensions. The other $n-2$ positions have at most $2^{(n-2)(\ell+1)}$ possibilities, forcing $2^{\ell-o(m)}$ right neighbors there. Use a left position for the other role. Summing degrees over active roots and dividing by the support per pair gives (\ref{neighbors}). \hfill$\square$
+
+\newpage
+\section{A test with actual terminal tables}\label{finite}
+We use the two length-52, weight-33 histories of [1, pp.~23--24] at reduced quotient depth 13. They have the same early choices for the first axis, and each key has a subset $Y$ of seven second-axis levels and a terminal table $Z$. There are no anchor records. Each key separately meets the row, column and total quotas and has $2|Y||Z|$ in the stated band. There is no further deletion on intersections.
+
+For a set $U$ of complete keys put
+\[
+         B_U=\binom{|\bigcap_{i\in U}Y_i|}{2},\qquad
+         T_U=|\bigcap_{i\in U}Z_i|,\qquad A_U=4B_UT_U .
+\]
+Each common rectangle has four rooted orientations. For a pair $i,k$ its two factors are $T_{ik}/\sqrt{T_iT_k}$ and $B_{ik}/\sqrt{B_iB_k}$. Require both to be at least $1/d_0$ with $d_0=1,2,4$.
+
+\topic{Comparing a pair with a third key}
+Use disjoint triples and the finite signed-remainder tests of [2, pp.~17--18] at heights 1, 2 and 3. Reject unbalanced equalities and color each remaining edge by the entire set of matching coefficient vectors. Group colors by the dimension of their span. An extension requires all three edges to have the same color, all three to meet the fraction tests, and $A_{ikt}>0$ on one common rectangle.
+
+For each qualifying pair $i,k$ measure the union of rectangles over all its possible third keys $t$, and also the largest $A_{ikt}$ achieved by \emph{one} key. We separately test whether one extension retains at least half the original area, or at least half in each coordinate. This finite experiment does not impose the asymptotic family partition, error tests or recurrence thresholds. The requirement on all three edge fractions is an experimental choice. Theorem~5 imposes the band on the edges from the first key.
+
+\newpage
+\section{Changing the third key across rectangles}\label{plot}
+Use history 1, quotas $(6,6)$, the size band $[320,640)$ and height one. Both overlap factors on every tested edge must be at least one half. For rank zero the counts below are of unordered pairs.
+\begin{center}
+\begin{tikzpicture}[x=0.00030cm,y=1.03cm,font=\sffamily\small]
+  \foreach \y/\lab/\value/\n in {
+     3/Passing pairs/22184/{22,184},
+     2/Some extension/20634/{20,634},
+     1/Full union/17816/{17,816},
+     0/One key covers all/16882/{16,882}}{
+   \node[anchor=east,text=ink] at (-400,\y){\lab};
+   \ifnum\y<1\fill[sea] (0,\y-.23) rectangle (\value,\y+.23);
+   \else\fill[slate] (0,\y-.23) rectangle (\value,\y+.23);\fi
+   \node[anchor=west,text=ink] at (\value,\y){\n};
+ }
+\end{tikzpicture}
+\end{center}
+
+\topic{A difference of 934 pairs}
+For 17,816 pairs every rectangle has an extension. Of these, 934 require more than one third key to cover all their rectangles. Altogether the first pairs support 8,456,816 rooted rectangles with multiplicity. The union count is 7,303,808. Choosing the best single third key separately per pair gives 7,235,784. Thus even the best such choices miss 68,024 placements covered by the unions.
+
+\topic{Positive ranks}
+At rank one, 102 pairs meet both half tests. None extends to a third key under the stated conditions. At one quarter, 266 pairs qualify and just three extend. These three form one unordered list on 120 rooted rectangles. At rank two one pair meets both quarter tests and none extends. The absence of a list at this depth is not a general exclusion.
+
+\topic{Why report both counts?}
+The weighted test on page~\pageref{open} counts the roots of each fixed list separately. Counting only the rectangles on which some third key exists loses the identities and the multiplicity. Summing the largest extension per pair gives another quantity again.
+
+\newpage
+\section{Four complete keys on the same rectangle}\label{griddata}
+For the rank-zero half test on page~\pageref{plot}, take four disjoint triples and split them into two unordered sides of size two, up to exchanging the sides. All six pairs must pass the same arithmetic color test. Only the four cross-pairs must pass both half tests. Require a common rectangle for the four keys. Each four-key set allows at most three splits.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\\midrule
+Passing splits & 263,225\\
+Both within-side pairs also pass both half tests & 111,435\\
+Exactly one within-side pair passes both & 151,790\\
+Neither within-side pair passes both & 0\\
+Rooted rectangles summed over splits & 49,213,056\\
+\midrule
+Original pairs occurring as cross-pairs & 17,044\\
+Pairs covered everywhere by a union of splits & 6,707\\
+Pairs covered everywhere by one fixed split & 6,215\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus 492 pairs that can be extended everywhere need more than one split. Over the original pairs the union covers 4,749,016 rooted rectangles with multiplicity. Selecting a single best split per pair covers 4,702,932. For the size band $[560,1120)$ there are just eight splits, on 32 different cross-pairs. None of those pairs has full coverage.
+
+\topic{Repeating a finite version of the pair test}
+Require one split per retained rectangle and at least half of each pair's original area. Remove pairs failing this test and recompute with the remaining cross-pairs. As long as the four edges remain, a split witnesses its own entire common area. Thus union and deletion suffice. This omits the sublist quotas, large extension counts and key fraction of Theorem~8.
+
+In the first case 16,960 pairs pass once and all 16,960 survive. The last two counts are 4,729,008 rooted placements across surviving pairs and 258,351 remaining splits. The first and final counts of pairs agree in all nine cases. This observation at reduced depth gives no general bound on repeated deletion.
+
+\newpage
+\section{Reproduction and sources}\label{sources}
+\topic{From the repository root}
+Run \texttt{make reproduce-key-lists} for the data and numerical checks, \texttt{make key-lists} for the PDF and \texttt{make check} for the full suite.
+\begin{itemize}
+\item \texttt{src/key\_lists.py} uses bit sets for rectangles. The table \texttt{data/key\_lists.csv} has 243 rows from nine history and quota choices, three heights, three ranks and three thresholds. Overlapping tests should not be added.
+\item After the seven input columns, the table gives the pair count, the count with any extension, the two full-coverage counts, the two half-coverage counts, then rooted areas for the original pairs, the union and the best single extension. The final columns give unordered lists and their total rooted area. All coverage is relative to the original pair.
+\item Run with \texttt{-{}-grids} for \texttt{data/key\_grids.csv}. The nine rows use the rank-zero half test at height one. See page~\pageref{griddata} for the columns. Include the original pair count first and omit the derived count for one passing diagonal.
+\item \texttt{src/check\_key\_lists.py} uses whole-word quotient comparisons and integer link forms modulo $3^{33}$. It verifies the columns by triangle and four-key enumeration, (\ref{density}) on 512 small graphs, and the rates by rational enclosures. A subset search checks \texttt{stable\_lists} on 2,048 individual tests and 4,096 sublist families. The checks do not formalize the proofs.
+\end{itemize}
+\topic{Earlier results used}
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+\item \joint. The complete two-key count (26), the list calculation in Theorem~9 and the original losses.
+\item \prior. Bounds on first-key participation and the reduced-depth graph.
+\item \forms. Family partition, admissible partners at a fixed triple and uniform price estimate.
+\item \cores. Theorem~3 on extension of a fixed projection of an integer history.
+\item \transfer. Record costs and Theorem~5 on the number of retained keys.
+\end{enumerate}
+\callout{What is missing in (\ref{starcount}) is an upper bound on how many genuine pairs can survive at once. The local requirements alone have not supplied that bound.}
+\end{document}

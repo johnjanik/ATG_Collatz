@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+KEY_LISTS := output/pdf/key-lists.pdf
 JOINT_SUPPORT := output/pdf/joint-support.pdf
 FAMILY_FREQUENCY := output/pdf/family-frequency.pdf
 TRIPLE_FORMS := output/pdf/triple-forms.pdf
@@ -39,7 +40,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -79,6 +80,7 @@ check:
 	$(PYTHON) src/check_triple_forms.py
 	$(PYTHON) src/check_family_frequency.py
 	$(PYTHON) src/check_joint_support.py
+	$(PYTHON) src/check_key_lists.py
 
 $(BUILD):
 	mkdir -p $@
@@ -340,6 +342,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-triple-forms
 	$(MAKE) reproduce-family-frequency
 	$(MAKE) reproduce-joint-support
+	$(MAKE) reproduce-key-lists
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -348,7 +351,22 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists
+
+reproduce-key-lists: | $(BUILD)
+	$(PYTHON) src/key_lists.py > $(BUILD)/key_lists.csv
+	cmp data/key_lists.csv $(BUILD)/key_lists.csv
+	$(PYTHON) src/key_lists.py --grids > $(BUILD)/key_grids.csv
+	cmp data/key_grids.csv $(BUILD)/key_grids.csv
+	$(PYTHON) src/check_key_lists.py
+
+key-lists: $(KEY_LISTS)
+
+$(KEY_LISTS): note/key-lists.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/key-lists.pdf $@
 
 reproduce-joint-support: | $(BUILD)
 	$(PYTHON) src/joint_support.py > $(BUILD)/joint_support.csv
