@@ -106,7 +106,69 @@ List combine(const std::array<List, 2> &z, const Ranks &p, const Ranks &next) {
     return out;
 }
 
-Level extend(const Level &v, const Ranks &p, const Ranks &next, int mod, U t, U n) {
+// Lower bound for 4096 * distance / 2^exponent, rounded down.
+// The caller guarantees 0 <= distance <= 2^exponent.
+U fraction(RankCount distance, int exponent) {
+    if (exponent <= 12)
+        return U(distance.lo << (12 - exponent));
+    int shift = exponent - 12;
+    if (shift >= 128)
+        return U(distance.hi >> (shift - 128));
+    if (shift <= 64)
+        return U(distance.lo >> shift);
+    return U((distance.lo >> shift) | (distance.hi << (128 - shift)));
+}
+
+// Use the excess already paid on earlier ranks when compressing a merge.
+// Within a bin the output is constant and between the first and last values.
+// credit is a lower bound for prefix excess per current rank, scaled by 4096.
+List compress(const std::array<List, 2> &z, const Ranks &p, const Ranks &next,
+              const std::vector<int> &power) {
+    size_t a[2] = {0, 0};
+    RankCount end = 0;
+    List out;
+    out.reserve(next.size() - 1);
+    U value = 0;
+    Wide credit = 0;
+    auto advance = [&]() {
+        int k = a[0] == z[0].size() || (a[1] < z[1].size() && z[0][a[0]] < z[1][a[1]]);
+        size_t j = a[k]++;
+        end += p[j + 1] - p[j];
+        value = z[k][j];
+    };
+    for (size_t i = 0; i + 1 < next.size(); ++i) {
+        if (i && power[i] != power[i - 1])
+            credit >>= 1;
+        if (end == next[i])
+            advance();
+        U top = value;
+        Wide gain = 0;
+        while (end < next[i + 1]) {
+            U old = value, remaining = fraction(next[i + 1] - end, power[i]);
+            advance();
+            gain += Wide(remaining) * (old - value);
+        }
+        U spend = U(std::min<Wide>(top - value, credit >> 12));
+        out.push_back(top - spend);
+        credit -= Wide(spend) << 12;
+        credit += gain;
+    }
+    assert(end == next.back() && a[0] == z[0].size() && a[1] == z[1].size());
+    return out;
+}
+
+Level extend(const Level &v, const Ranks &p, const Ranks &next, int mod, U t, U n,
+             bool use_credit = false) {
+    std::vector<int> power(next.size() - 1);
+    RankCount size = 1;
+    for (size_t i = 0; i < power.size(); ++i) {
+        power[i] = i ? power[i - 1] : 0;
+        if (!(next[i + 1] - next[i] == size)) {
+            ++power[i];
+            size += size;
+        }
+        assert(next[i + 1] - next[i] == size);
+    }
     Level out(v.size() - 1, std::vector<Class>(mod));
     int three = 1, prev = 1;
     for (int d = 0; d < int(out.size()); ++d) {
@@ -128,7 +190,9 @@ Level extend(const Level &v, const Ranks &p, const Ranks &next, int mod, U t, U 
                 }
             }
             for (int k = 0; k < 2; ++k)
-                out[d][h][k] = combine({std::move(z[0][k]), std::move(z[1][k])}, p, next);
+                out[d][h][k] = use_credit
+                    ? compress({std::move(z[0][k]), std::move(z[1][k])}, p, next, power)
+                    : combine({std::move(z[0][k]), std::move(z[1][k])}, p, next);
         }
         prev = three;
         three = three * 3 % (2 * mod);
@@ -172,14 +236,15 @@ void emit(const std::vector<Class> &v, const Ranks &points, int r, int slope) {
 }
 
 int main(int argc, char **argv) {
-    const bool staged = argc == 3 && std::string(argv[1]) == "--staged";
+    const bool credit = argc == 3 && std::string(argv[1]) == "--credit";
+    const bool staged = credit || (argc == 3 && std::string(argv[1]) == "--staged");
     if (argc != 1 && !staged)
         return 1;
     std::ios::sync_with_stdio(false);
     int start, stop, bits;
     U width, t, n;
     if (!(std::cin >> start >> stop >> bits >> width >> t >> n) || bits < 1 || bits > 8 ||
-        start <= bits || start > 20 || stop < start || stop > 240 || width < 1 || width > 256 ||
+        start <= bits || start > 20 || stop < start || stop > (credit ? 250 + bits : 240) || width < 1 || width > 256 ||
         (width & (width - 1)) || t >= n || n > 10000000)
         return 1;
     int mod = 1 << bits;
@@ -216,7 +281,7 @@ int main(int argc, char **argv) {
             if (r >= first && (r - first) % bits == 0)
                 emit(v[0], points, r, 0);
             Ranks next = bins(points.back() + points.back(), width);
-            v = extend(v, points, next, mod, t, n);
+            v = extend(v, points, next, mod, t, n, credit);
             points = std::move(next);
         }
         emit(v[0], points, stop, 0);

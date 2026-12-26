@@ -1,0 +1,809 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Conserved forms on Collatz rectangles},pdfsubject={Arithmetic relations across four corners}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Conserved forms on Collatz rectangles}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Arithmetic relations across four corners}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\rectnote}{\refnote{d42c89929213c73f08a6203f1fb78cf4a2033a87}{rectangle-pairs}{Six words on a rectangle}}
+\newcommand{\prev}{\refnote{5faf9b0659bef9751c569e69bce4a8748386b6d2}{grid-capacity}{Common choices on complete grids}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\ranks}{\refnote{1ac80fb0f4763be668e51f5030fe948bdb915c3a}{lift-ranks}{Counting the same nine lifts}}
+\newcommand{\suff}{\refnote{be42ccc7906752093fc902fc3eb92cd4c9e70c6f}{compatible-suffixes}{Compatible suffixes}}
+\newcommand{\productnote}{\refnote{c4be850ece331b33f7aa0eccb395e4bd1081b7d4}{joint-product}{The product across all blocks}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Conserved forms on Collatz rectangles\par}
+{\sffamily\large\color{sea}When two or three words from each triple enter a relation\par}
+\smallskip
+\callout{Equation (28) on page 28 of \rectnote\ asks for a count of disjoint pairs. We reduce that problem to pairs on which every tested relation preserves exactly the same linear form of the three terminal remainders. The number of such pairs remains open.}
+
+\section{Results}
+\topic{The reduction}
+An actual row specifies six words and two changes that give a rectangle. We split its completing triples into families by fixing at most two weighted sums of their remainders. We keep the coefficient and error cutoffs of [1]. Within each retained family, apart from an exponentially small fraction of ordered pairs, every relation in the test is a conservation law. This includes relations with two words on one side and three on the other.
+
+The cost of exceptional families is controlled across all 56 choices of the six. A second independent equation that fixes a word has fewer coefficient choices. Lemma~4 uses that saving to recover all nine words, even when different projections give different types of information.
+
+\topic{What can still occur}
+Theorem~5 on page~\pageref{main} gives an equivalent population estimate. The surviving families have zero, one or two independent conserved forms. Page~\pageref{witness} gives two genuine disjoint triples on a line, with the same two changes and exact terminal tests. The example uses a reduced address depth. Page~\pageref{diameter} explains the exact agreement of its integer link sums. Corollary~9 obtains exact agreement in large subfamilies at general depths. Pages~\pageref{model}--\pageref{modelend} show why the arithmetic of individual pieces still matters.
+
+\topic{Uniform price}
+Pages~\pageref{price}--\pageref{combine} give $\PP\le45.609595m+o(m)$ for the 48-row tensor. The target $\PP\le45m+o(m)$ remains open. The population argument here is restricted to the minimum-weight comparison in [1].
+
+\newpage
+\section{Words, labels and relative coordinates}\label{words}
+All logs are binary. Write $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\theta=1-d$. For the population problem take $k=\ceil{pm}$, $h=\floor{mH_2(k/m)}$. For each $m$-bit parity word $x$ let $W_x(i)$ count the ones strictly before $i$. Use only words with $W_x(m)=k$ and $\alpha W_x(i)\ge i$ throughout. Write
+\[
+ C(x)=\sum_{i:x_i=1}2^i3^{k-W_x(i+1)},\quad
+ D=3^k,\quad A=2^{m+h}.
+\]
+The link $C(x)$ determines $x$ by reading successive binary digits after subtracting the known terms. It is at most $kD/3$ by the prefix inequalities.
+
+\topic{Exact division}
+With $[\,\cdot\,]_D$ the least residue, set
+\begin{align*}
+ V&=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\qquad
+ G=3^{\floor{\log_3(2V+1)}},\qquad R=D/G,\\
+ [A^{-1}C(x)]_D&=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G .
+\end{align*}
+Then $\log R=h+O(1)$ and $\log G=\theta m+O(1)$. In one bin $z$, with anchor $x_0$, put
+\begin{equation}
+ g(x)=\nu(x)-\nu(x_0),\quad L(x)=C(x)-C(x_0),\quad
+ L(x)\equiv A g(x)\pmod D .\label{lift}
+\end{equation}
+A prescribed $g$ in this bin gives at most $O(m)$ words by the link bound. Prescribing $L$ gives at most one.
+
+\topic{What the corners keep fixed}
+A common change on an early piece adds the same integer to every link. In the residue on the left of the division it adds a common multiple of $G$ modulo $D$. Thus the new bin is common, each $\nu$ stays fixed and both relative coordinates are unchanged. This applies to each change separately and to their sum.
+
+\newpage
+\section{The population in question}\label{setup}
+Use one fine profile and the definitions of [1, pp.~2--4]. The $O(\sqrt m)$ pieces have lengths $B_i\le\ceil{\sqrt m}$, cut positions $t_i$, weights $v_i$ and specified first height minima. Let $P_i$ be the local link. Then
+\[
+ C(x)=\sum_i2^{t_i}3^{k-W_x(t_{i+1})}P_i(x).
+\]
+A key fixes the eight vectors of local link differences from the anchor and its records of the lengths of groups of four ones. It may also be used without records. Write $a_i$ for the record cost of [1], zero if absent. With $e_j=\alpha W_x(j)-j$, put
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{t_i\le j\le t_{i+1}}e_j,\quad
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ S_i&=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i .
+\end{align*}
+Early pieces end at or before the last cut with $3^{k-W_x(t)}\ge G$. On the remaining pieces enforce the exact quotient. For every tail mask $I$ repeatedly remove classes agreeing off $I$ with fewer than $2^{\sum_{i\in I}S_i-u}$ choices, to stability. Include the product of early choices. Use the maximizing table at $q=0$ of [1], with allowance through $u=0.0000108m$.
+
+\topic{Numerical convention}
+For the small exponents write $M=10^{-6}m$. Take the comparison range of [1, (2)], with $v=1276M$ and table size between $2^{S+w}$ and $2^{S+w+1}$, where
+\begin{equation}
+ w=v+O(1),\quad b\le125.15M+O(1),\quad
+ \sum d_i\le520M,\qquad\sum a_i\le441700M.\label{range}
+\end{equation}
+Retain the selected range $2^{b-1}<f_z\le2^b$ of original bin sizes as in [1]. Set $T=552M$, $r=w-T=724M+O(1)$. For $F$ keys and $N$ retained ordered nines the desired estimate is
+\begin{equation}
+       F\le R2^{-S-T+o(m)}\quad\Longleftrightarrow\quad
+       N\le R2^{r+o(m)}.\label{goal}
+\end{equation}
+
+\newpage
+\section{A rectangle fixes more than a bin}\label{inputs}
+Use the strata, 20,000 axes and retained full grids of [1, Proposition 2 and Theorem 5]. The axes partition the early pieces after a short initial segment. A full grid through an ordered nine chooses one nonzero common change on each axis, with all combinations retained for that key. Fix two axes and call their union $I$. Denote by $C$ the sum on $I$ of the floors of the log local choice counts of the nine. The function $C(x)$ continues to denote an integer link.
+
+A root incidence specifies the ordered nine and both changes, counted once if realized in at least one retained full grid. Call its count $P$. For any of the 56 choices of six positions containing the anchor, a row $u$ gives those positions, the ordered six $B$ and the two changes. Let $\T_u$ contain the unordered completing triples of distinct extra words at that root. Some order must work throughout a witnessing grid. Different triples may use different keys and grids.
+
+\topic{The inputs from [1]}
+We may set aside keys satisfying (\ref{goal}). Per remaining stratum,
+\begin{align}
+ P&=F2^{S+w+C+o(m)},\qquad \sum_u|\T_u|\le56P,\label{mass}\\
+ \#\{u\}&\le L_0=R2^{5b+C+\delta+o(m)},\qquad
+ \delta\le 2(149705/20000)M .\label{rows}
+\end{align}
+Indeed each key keeps at least half its full grids. Counting extensions off $I$ gives (\ref{mass}) by [1, pp.~10--11]. For (\ref{rows}), choose the anchor in $O(R)$ ways, then five words in its bin. The six-slot lists allow $2^{C+\delta+o(m)}$ changes, including their anchor record. There are $2^{o(m)}$ strata.
+
+The available margin, in the convention of page~\pageref{setup}, is
+\begin{equation}
+ r-5b-\delta\ge83.2795M-O(1).\label{margin}
+\end{equation}
+Each triple gives at most six orders. Throughout the proof rows are counted across all projections. A bound on a single arbitrary projection would not support the reconstruction step.
+
+\newpage
+\section{The earlier test and the new relations}\label{target}
+Write $\T-W$ for the triples avoiding all words in $W$ and
+$D_l(\T)=\min_{|W|\le l}|\T-W|$. Use
+\begin{equation}
+ s=\floor{2^{27.75M}},\qquad V_*=\ceil{2^{83.27M}},\qquad
+ \UU_*=\{u:D_{2s}(\T_u)\ge V_*\} .\label{robust}
+\end{equation}
+For rows in $\UU_*$ exclude any $s$ words per row. Equation (28) on page 28 of [1] asks whether
+\begin{equation}
+              \sum_{u\in\UU_*}\sqrt{2p_u}\le R2^{r+C+o(m)} .
+              \label{old}
+\end{equation}
+Here $p_u$ counts unordered disjoint pairs of triples after exclusions, subject to the one-word separation of [1, Theorem 8]. The sum in (\ref{old}) is equivalent to (\ref{goal}) for the actual families as explained in [1]. We use that equivalence, so we may also make the preliminary deletion on page~\pageref{internal} and form the grids again.
+
+\topic{Testing all coefficients}
+Order a triple by increasing $(g,L)$, breaking no ties since $L$ is injective. Denote the five nonanchor words of the six by $B'$. For $\pi=g$ or $L$ apply $\pi$ coordinatewise and take every relation
+\begin{equation}
+ c\cdot\pi(B')+a\cdot\pi(t)+b'\cdot\pi(t')=E,\qquad
+ c\in\Z^5,\quad a,b'\in\Z^3,\quad (c,a,b')\ne0 .\label{relation}
+\end{equation}
+All coefficients have magnitude at most $H=\floor{2^M}$. The allowed errors form the set
+\[
+ \ee=\{0\}\cup\{2^i3^j u:i,j\ge0,\ 0<|u|\le2^{10M},\
+                              |2^i3^j u|\le2^{2m},\quad u\in\Z\}.
+\]
+Thus $|\ee|\le2^{10M+o(m)}$. The last size cutoff is automatic for actual sums. We test (\ref{relation}) also as a congruence modulo $D$ with the same errors. This lets us transfer forms between triples on page~\pageref{packing}.
+
+A test in [1] uses only one extra word from one of the two triples. Here all six extra words can participate. The order and every test are invariant at the four corners.
+
+\newpage
+\section{Removing relations within one key}\label{internal}
+For the next step, it is useful to exclude certain congruences as well as equalities. In an ordered nine write $\mathbf g=(g(x_i))_{1\le i\le8}$. Each component is determined by the key using (\ref{lift}) and $2G<D$.
+
+\topic{Lemma 1. Internal congruences}
+The keys for which some nonzero $d'\in\Z^8$ of height at most $3H$ and some $E\in\ee$ satisfy either
+\begin{equation}
+        d'\cdot\mathbf g\equiv E\pmod D
+   \quad\text{or}\quad A d'\cdot\mathbf g\equiv E\pmod D
+   \label{inside}
+\end{equation}
+have total size within (\ref{goal}).
+
+\textbf{Proof.} For a uniform law on any nonempty set of keys, [3, Lemma 1] as used in [1, Proposition 7] gives
+\[
+ \lambda=h-S-\HH(K)\ \ge\
+        8\log(2G-1)-\HH(\mathbf g)-o(m).
+\]
+Here $\HH$ denotes entropy. This is the budget obtained by reading the low difference vector and then the piece differences conditional on their predicted binary residues.
+
+For the exceptional law, specify the type of congruence, $d'$, $E$ and seven coordinates other than one with a nonzero coefficient. The missing coordinate is unique in $(-G,G)$. Two possibilities would give a nonzero multiple of $D$ of size less than $6HG<D$, after cancelling the unit $A$ if necessary. Therefore
+\[
+ \HH(\mathbf g)\le7\log(2G-1)+(8+10)M+o(m).
+\]
+Since $\theta>0.050044$, this forces $\lambda\ge(50044-18)M-o(m)>T$ eventually. Use $\HH(K)=\log F$ for this set and $\log R=h+O(1)$. \hfill$\square$
+
+We remove these keys as well as the exceptions in [1, Proposition 7] before choosing the strata. In particular a relation (\ref{relation}) on the remaining keys has both $a\ne0$ and $b'\ne0$. The factor three in the height bound allows up to three coefficient vectors to be added.
+
+\newpage
+\section{Families with conserved forms}\label{flat}
+Put $y(t)=g(t)\in\Z^3$. In a row we form subfamilies $\FF$ by imposing exact equations
+\begin{equation}
+              n_j\cdot y(t)=v_j,\qquad 1\le j\le k_0 ,
+              \label{levels}
+\end{equation}
+with independent integer normals $n_j$ of height at most $H$. Write $W$ for their rational span. At rank zero take $W=0$. Every linear form in $W$ is constant on the family. All levels use the original six and the same root changes.
+
+\topic{Lemma 2. Predicting a value}
+Fix $t$, the six and an equation (\ref{relation}), including the choice of coordinate and $E$. This specifies at most one integer value of $b'\cdot y(t')$.
+
+For $\pi=g$ solve for this value modulo $D$. For $\pi=L$, use
+\[
+ b'\cdot y(t')\equiv A^{-1}E-c\cdot g(B')-a\cdot y(t)\pmod D .
+\]
+The interval of possible answers has length at most $6HG<D$. Thus, counting both coordinate systems, there are at most
+\begin{equation}
+       2^{(5+3+3+10)M+o(m)}=2^{21M+o(m)} \label{budget}
+\end{equation}
+possible specifications of a normal and a value. The number includes all signs, even when one coefficient is zero.
+
+\topic{When just one normal is already in the span}
+If $b'\in W$ and both triples lie in the family, replace $b'\cdot y(t')$ by $b'\cdot y(t)$. For $L$ make this substitution modulo $D$ via (\ref{lift}). Now (\ref{inside}) forces
+\begin{equation}
+           c=0,\qquad a=-b',\qquad a\cdot(y(t)-y(t'))=0 .
+           \label{conserved}
+\end{equation}
+In both congruences $D\mid E$. In an exact remainder equality $E=0$. An exact link equality can have a nonzero multiple of $D$ on the right. We retain this distinction in the integer calculation. \hfill$\square$
+
+\newpage
+\section{The saving when a word becomes fixed}\label{saving}
+Write $e_1,e_2,e_3$ for the three coordinate vectors. A span containing $e_j$ fixes the remainder of word $j$ in the triple, hence fixes the word up to $O(m)$ possibilities. In a fixed bin, the same statement holds at each corner by translation.
+
+\topic{Lemma 3. One fewer coefficient}
+Suppose one equation with normal $n$ has been fixed, and $n$ is not a coordinate direction. Call an independent second normal $b'$ exceptional if $\operatorname{span}(n,b')$ contains $e_j$ for some $j$. There are $O(H^2)$ such normals of height at most $H$. Thus the number of specifications in (\ref{budget}) for these normals is at most
+\begin{equation}
+                    2^{20M+o(m)} .\label{saved}
+\end{equation}
+
+\textbf{Proof.} Delete coordinate $j$. The projection of $n$ is nonzero. Since $e_j$ belongs to the span, the projection of $b'$ is proportional to that of $n$. One of the two projected entries specifies the other, and the deleted entry is free. Sum over the three choices of $j$. \hfill$\square$
+
+\topic{Exactly what two levels reveal}
+When two independent levels fix a coordinate, their intersection is a line, with direction the cross product of the normals. If two entries of that direction vanish, two words are fixed up to polynomial choices. Otherwise exactly one entry vanishes. One word is then fixed and knowing either of the other two gives the third up to polynomial choices. One can solve the two equations over the rationals and check the integer values.
+
+In contrast, if the span contains no $e_j$, all entries of the direction are nonzero. A line of this kind can contribute many mutually disjoint triples. The example on page~\pageref{witness} has direction $(1,1,1)$.
+
+\callout{The difference between $21M$ and $20M$ enters twice when a nine is reconstructed. At the present face size this determines whether the exceptional families fit inside the available margin.}
+
+\newpage
+\section{Splitting a row by exact levels}\label{algorithm}
+For a row outside $\UU_*$ choose a list of at most $2s$ words leaving fewer than $V_*$ triples. For $u\in\UU_*$ start with any list of at most $s$ excluded words, as in (\ref{old}). Set these lists aside for the recovery step. The family left in a row of $\UU_*$ has at least $V_*$ triples.
+
+\topic{One call of the splitting procedure}
+The input consists of a current family of size $d_0$ and its existing levels. At rank two keep the family and stop. At rank zero or one consider normals of height at most $H$ outside the current span. A level is large if the number of still available triples at that value is at least
+\begin{equation}
+ \begin{cases}
+ d_0\,2^{-20.25M} &\text{at rank one with an exceptional second normal},\\
+ d_0\,2^{-21.25M} &\text{otherwise}.
+ \end{cases}\label{cut}
+\end{equation}
+The denominator $d_0$ never changes during this call.
+\begin{enumerate}
+ \item If the residual size is below $d_0\,2^{-0.05M}$, discard the residual as a small error.
+ \item Otherwise, if no level is large, keep the residual as one final family with its existing levels.
+ \item Otherwise, remove one large level from the residual. If its enlarged span contains a coordinate vector, save the level for reconstruction. In all other cases run the procedure on the removed family with this level adjoined. Continue at step 1 with the residual.
+\end{enumerate}
+Use a fixed rule for ties. The procedure is finite, since extractions are disjoint and the recursion has depth at most two.
+
+\topic{Mass lost in small errors}
+At each of the two ranks where a residual can be discarded, the input sets are disjoint. Over the entire row at most $2\cdot2^{-0.05M}|\T_u|$ triples are discarded this way. A large level saved for reconstruction is accounted for separately. It may use a substantial part of the row.
+
+\newpage
+\section{Counting the lists used in recovery}\label{types}
+There are two types of information that can be saved at a row. Each item is evaluated knowing the six words, their positions and the face. List indices may also specify the permutation between the sorted triple and the three missing positions. This costs a bounded factor.
+
+\topic{Type A. One word}
+The initial lists on page~\pageref{algorithm} are of this type. So are the large first levels whose normal is a coordinate direction. There are at most $2^{21.25M}$ such levels in a row. Each supplies at most $O(m)$ choices for the word. Thus the combined list has size at most
+\[
+                          2^{27.75M+o(m)} .
+\]
+
+\topic{Type B. Two equations}
+There are at most $2^{21.25M}$ first levels that are split further. In each one, at most $2^{20.25M}$ exceptional second levels can be extracted. The list of pairs of levels for this row therefore has size at most
+\[
+                          2^{41.50M+o(m)} .
+\]
+Each such item has exactly the recovery properties on page~\pageref{saving}. Fixing the corresponding actual words after determining their remainders costs only polynomial factors. The two equations can be stored as one list item since the row is known before the index is read.
+
+\topic{Families that still need a pair count}
+Write $\LL(u)$ for the disjoint collection of final families in this row. Their spans have ranks zero, one or two and contain no coordinate vector. There are at most $1+2^{21.25M}+2^{42.50M}$ families. At rank two each has size at least
+\begin{equation}
+                V_*2^{-42.50M}\ \ge\ 2^{40.77M} .\label{lined}
+\end{equation}
+At ranks zero and one a final family has size at least $d_0\,2^{-0.05M}$ in the call that retained it. We next handle all incidences paid for entirely by the two types of lists.
+
+\newpage
+\section{Reconstruction with two types of lists}\label{recovery}
+Call an incidence covered when for each of the 56 projections its omitted triple meets an A list or belongs to a B item at that row.
+
+\topic{Lemma 4. A mixed recovery bound}
+The total number of covered incidences is at most
+\begin{equation}
+        L_0\,2^{\max(3\cdot27.75,\ 2\cdot41.50)M+o(m)}
+                  = L_0\,2^{83.25M+o(m)} .\label{decode}
+\end{equation}
+
+\textbf{Proof.} For each omitted triple of the eight nonanchor positions, record which type is used and mark the positions that are fixed. For A mark one. For B mark both if two are fixed, and otherwise the single fixed position. In the latter case either of the unmarked pair determines the other once the item is known. The whole schedule of types and marks has bounded cost.
+
+Call a position active if marked anywhere. At least six positions are active because every triple has a mark. On these vertices draw an edge $ij$ if some triple containing both marks at least one of them. Each triple of active vertices spans at least two edges, so missing edges form a matching. If there is an inactive position, using it as third vertex shows that every active pair is an edge.
+
+Call an active vertex cheap if it has some A witness. There is a complete triangle with either three cheap vertices or at least two vertices that are not cheap. Indeed, if two noncheap vertices are adjacent, extend their edge to a triangle, possible since the missing edges form a matching. Otherwise there are at most two noncheap vertices. With an inactive vertex the graph is complete and there are at least four cheap vertices. With eight active vertices there are at least six cheap vertices, which contain a triangle by avoiding both ends of any missing edge.
+
+\topic{The purpose of the triangle}
+Its complement, including the anchor, will usually serve as the initial six. When only two positions are unknown, a witness for their edge can be read since its six required words are already known. The next page handles the cost when that witness has type B.
+
+\newpage
+\section{Why three expensive indices are never needed}\label{finish}
+The decoder chooses the schedule first and then the initial six and changes, at cost at most $O(1)L_0$ possibilities by (\ref{rows}). There are two useful ways to begin.
+\begin{itemize}
+ \item If a B item fixes two positions and the third is active, begin with the complement of its triple. Read that item and then any witness for the third position. This costs at most two B indices in the exponent. Use this rule whenever such an item exists.
+ \item Otherwise, if the triangle chosen on page~\pageref{recovery} has a B item, that item fixes one position and couples the other two. Take the complement of the triangle. Read the item and use the edge of the two remaining positions to recover one of them. The coupling gives the last. Again two indices suffice.
+\end{itemize}
+
+It remains to consider a triangle whose own item has type A. Use its complement as the initial six and recover the marked position. For the remaining pair take an edge witness.
+\begin{itemize}
+ \item A B witness fixes at least one of the pair. If it couples two positions, the third position of the witness is known and the pair can be completed. If it fixes two positions, it must fix both unknowns, since otherwise the first rule above would apply. The total is at most one A and one B.
+ \item For an A witness, the triangle cannot have two noncheap vertices. Those would have been exactly the two remaining positions and neither could be marked by this witness. Therefore the triangle has three cheap vertices. Read the A witness and use another A witness for the last position.
+\end{itemize}
+All row lookups use the original two changes. This proves (\ref{decode}). \hfill$\square$
+
+\topic{Checking the margin}
+The two B indices cost $83M$. With $21.25M$ also charged for the exceptional second level they would cost $85M$, exceeding (\ref{margin}). Three A indices cost $83.25M$. A naive charge for two A indices and a B would be $97M$. Choosing the decoding order is essential.
+
+\newpage
+\section{Which pairs have to be counted?}\label{leaf}
+In each final family $\FF\in\LL(u)$ let $W$ be its span and $q_\FF$ the number of unordered disjoint pairs of distinct triples for which \emph{every} test (\ref{relation}) satisfies
+\begin{equation}
+                    c=0,\qquad a=-b'\in W .\label{rule}
+\end{equation}
+A pair with no relation passes. The two triples must still realize the same changes through all four corners with their respective terminal tests.
+
+\topic{Pair estimate within a family}
+If $d'=|\FF|$, then for all sufficiently large $m$
+\begin{equation}
+                 (1-2^{-0.19M})(d')^2\le 2q_\FF\le(d')^2.
+                 \label{dense}
+\end{equation}
+To see this, count ordered pairs, including repetitions. Shared words and repetitions give a relation with a coordinate normal on each side. These normals are outside $W$. By Lemma~2 even one normal in $W$ would imply (\ref{rule}). We can therefore fix the first triple and count failures with $b'\notin W$.
+
+Fix $t$. At rank zero use (\ref{budget}) and the absence of any large level. The proportion of partners reached is at most
+\[
+       2^{21M+o(m)} 2^{-21.25M}d_0/d'
+                     \le 2^{-0.20M+o(m)} .
+\]
+At rank one use the same estimate for ordinary second normals. For exceptional ones, use (\ref{saved}) and $20.25$ in place of $21.25$. The resulting exponent is the same.
+
+At rank two a further independent normal and its value give at most one vector $y(t')$ by linear algebra, hence at most $O(m^3)$ triples. Use (\ref{budget}) and (\ref{lined}). The proportion is at most $2^{-19.77M+o(m)}$. Thus \emph{each} triple has at least $(1-2^{-0.19M})d'$ admissible partners. Summing proves (\ref{dense}).
+
+\callout{Each counted pair passes the earlier one-word test. A relation with only one position on one side would put a coordinate direction in $W$.}
+
+\newpage
+\section{The equivalent count with conserved forms}\label{main}
+\topic{Theorem 5. Reduction at the original cutoffs}
+In the range (\ref{range}), the population bound (\ref{goal}), hence the test (\ref{old}) of [1], is equivalent to the following estimate on the actual families in every remaining stratum, using one prescribed two-axis shape per stratum,
+\begin{equation}
+ \boxed{\displaystyle
+       \sum_{u\in\UU_*}\ \sum_{\FF\in\LL(u)}
+            \sqrt{2q_\FF}\ \stackrel{?}{\le}\ R2^{r+C+o(m)} .}
+ \label{mainbound}
+\end{equation}
+One may choose the initial exclusions and the order of extractions. If the population bound holds then every such choice works.
+
+\textbf{Proof.} The sum on the left is bounded by $\sum_u|\T_u|\le56P$, proving necessity by (\ref{mass}). For the reverse direction, take any root incidence. If covered, use Lemma~4. Otherwise at least one projection does not use an A or B item. In a row outside $\UU_*$ this leaves fewer than $V_*$ triples. In the other rows count the discarded residuals and then the final families. With $Z$ denoting the left side of (\ref{mainbound}), we obtain
+\begin{align}
+ P\le {}& L_0\,2^{83.25M+o(m)}+6L_0V_*
+     +672\,2^{-0.05M}P \nonumber\\
+     &+6(1-2^{-0.19M})^{-1/2} Z .\label{charge}
+\end{align}
+The coefficient $672$ is $6\cdot2\cdot56$. The first two terms lie exponentially below $R2^{r+C}$ by (\ref{margin}). Absorb the third term for large $m$ and use (\ref{mass}). The earlier exclusions were within (\ref{goal}), and summing over the strata costs $2^{o(m)}$. \hfill$\square$
+
+\topic{Why there are two sums}
+There may be exponentially many final families in one row. Putting a single square root around all their pair counts could lose an exponential factor. The theorem does not drop that factor or assert that the discarded pairs are rare among all pairs of the original row.
+
+\newpage
+\section{What a surviving pair looks like}\label{directions}
+For a pair counted by (\ref{rule}), let $w'=y(t')-y(t)$. The differences refer to the two ordered triples at a corner. Both triples are sorted by the same rule on page~\pageref{target}. For every short normal $n$,
+\begin{equation}
+   \|n\|_\infty\le H\quad\Longrightarrow\quad
+          \big(n\cdot w'=0\ \Longleftrightarrow\ n\in W\big).
+   \label{exactspan}
+\end{equation}
+The reverse implication follows from the fixed levels. The forward implication uses (\ref{relation}) with zero error. In particular all three coordinates of $w'$ are nonzero.
+
+\topic{Rank zero}
+There is no tested relation of any kind. This possibility can carry a large count. Proving that pairs with relations are scarce by itself cannot settle (\ref{mainbound}).
+
+\topic{Rank one}
+The three differences satisfy one homogeneous equation up to proportionality. Two or three coefficients are nonzero. A normal with only two nonzero entries preserves a weighted difference or sum of two of the terminal remainders.
+
+\topic{Rank two}
+Let $n_1,n_2$ be the two selected normals. Divide their cross product by the greatest common divisor of its components to get a primitive integer direction $v'$. Then
+\begin{equation}
+           w'=jv',\quad j\in\Z\setminus\{0\},\qquad
+           1\le |v'_i|\le 2H^2 \quad(1\le i\le3).
+           \label{direction}
+\end{equation}
+The primitive direction gives an integer parameter by B\'ezout's identity. None of its components vanish since $W$ contains no coordinate vector.
+
+The same $j$ and $v'$ work at all four corners. For the links, differences in the three positions are congruent to $Ajv'_i$ modulo $D$. Retaining the actual multiples of $D$ can further restrict a counted pair. On page~\pageref{witness} the three integer link differences are equal even before reduction.
+
+\newpage
+\section{A version with one square root per row}\label{slow}
+There is also a useful variant for subexponential coefficients and errors whose factors left after removing powers of two and three are subexponential. Fix $l=l(m)\ge0$ with $l=o(m)$. In (\ref{relation}) allow coefficient height $2^l$ and errors $E=2^i3^ju$ with $|u|\le2^l$, including zero and keeping $|E|\le 2^{2m}$.
+
+\topic{Corollary 6. No family weights for the smaller test}
+In each robust row, after the initial exclusions, count unordered disjoint pairs as follows. All tested equations must have $c=0$, $a=-b'$ and $a\cdot w'=0$. The span of their normals must have rank at most two and contain no coordinate direction. Write $q_u^{\rm slow}$ for this count. Then (\ref{goal}) is equivalent to
+\begin{equation}
+       \sum_{u\in\UU_*}\sqrt{2q_u^{\rm slow}}
+                   \ \stackrel{?}{\le}\ R2^{r+C+o(m)}.
+                   \label{slowbound}
+\end{equation}
+This version changes the tests, including the one-word cutoffs.
+
+\textbf{Proof.} There are at most $2^{12l+O(\log m)}$ specifications for fixed $t$. Let $a_m=\sqrt{m(l+\log m)}$. Run the splitting procedure with all level thresholds $d_0\,2^{-3a_m}$ and small residual cutoff $d_0\,2^{-a_m}$. Now $a_m=o(m)$ and $l+\log m=o(a_m)$. The list cost comparison on page~\pageref{finish} still holds. In a final family with rank below two, the proportion lost is at most $2^{-2a_m+o(a_m)}$ from each orientation. The rank-two estimate uses $V_*2^{-6a_m}$ in place of (\ref{lined}).
+
+There are at most $2^{6a_m+O(1)}$ families per robust row. The pairs satisfying the new version of (\ref{rule}) in these families are disjoint as sets of pairs and counted by $q_u^{\rm slow}$. Apply Cauchy--Schwarz within the row before (\ref{charge}), losing at most $2^{3a_m+O(1)}$. The reverse bound uses $\sqrt{2q_u^{\rm slow}}\le|\T_u|$. \hfill$\square$
+
+For example this covers polynomial coefficient bounds and polynomial bounds on $|u|$, simultaneously with arbitrary powers of two and three that fit the link range.
+
+\newpage
+\section{Testing lines by exact arithmetic}\label{linecount}
+The line case of (\ref{mainbound}) has a direct calculation in one integer parameter. Take a final family of rank two, a reference $y^0$ in it and $v'$ from (\ref{direction}). The solution vectors are among $y^0+jv'$ for integer $j$.
+
+\topic{Keep all four corner tests}
+For each root word $x$ in the bin of the fixed six, try the two common changes of the row on its local integer links. On every affected piece require membership in the prescribed profile and agreement with the actual translated bin on all corners. Exclude the six. Denote the resulting list of words by $E_u$. For each integer $j$ put
+\[
+        A_i(j)=\{x\in E_u:g(x)=y_i^0+jv'_i\},\qquad
+        J_0=\{j:\prod_{i=1}^3|A_i(j)|>0\}.
+\]
+For $j\in J_0$ count the triples from this product in the required order and in $\FF$, retaining the key tests, exact joint terminal deletion and grid membership. Call that number $h_j$. The triples belonging to each key use its own tests. The common exterior of two keys need only belong to each of their tables.
+
+\topic{A deterministic upper bound}
+The link bound gives $|A_i(j)|=O(m)$. Thus
+\begin{equation}
+ 2q_\FF\le\sum_{j\ne j'}h_jh_{j'}\le O(m^6)|J_0|(|J_0|-1).
+ \label{linecountbound}
+\end{equation}
+Indeed even one common remainder in corresponding positions would violate (\ref{rule}). One may further bound $|J_0|$ by the smallest of the three projected counts, or compute the simultaneous intersection with the three affine changes of variable. Since the direction has no zero entry, each map $j\mapsto y_i^0+jv'_i$ is injective.
+
+The number of possible $j$ can still have exponent $b$ from the bin size. This exceeds even the entire margin (\ref{margin}) at the upper end of the comparison range. A useful estimate must exploit how often such intersections occur, or restrict the genuine terminal and grid tests further.
+
+\newpage
+\section{A finite calculation with two actual changes}\label{experiment}
+Use the two histories and the seven choices of quotas and size bands per history in [1, pp.~22--25]. These examples have $m=52$, $k=33$ and reduced depth $h=13$. They use no anchor records. With $G=3^{25}$ and $R=6561$, the terminal quotient is computed by integer division. The pieces, in order, have lengths $(4,7,20,11,10)$, weights $(3,5,12,7,6)$ and first height minima $(0,0,20,0,10)$.
+
+The six words agree on both early pieces and both tail pieces. Number the 11,433 possible middle links in increasing order from zero. Their indices are
+\[
+ \begin{array}{ll}
+ 1&3881,\ 7507,\ 1874,\ 8763,\ 8335,\ 3228,\\
+ 2&3853,\ 544,\ 3318,\ 4828,\ 8306,\ 2698 .
+ \end{array}
+\]
+The middle six admit no common nonzero link change. Each possible extra label specifies a second-axis link offset, middle index and the two tail offsets. The first axis uses both of its values.
+
+\topic{Tables and counts}
+For each triple $t$ take its supported second-axis levels $Y_t$, requiring at least two. On the last two pieces start with all cells passing all nine quotient tests. Repeatedly require $a_0$ rows per column, $b_0$ columns per row and $a_0 b_0$ cells in total. Denote the stable cells by $Z_t$. For band parameter $K_0$ require
+\[
+               K_0\le 2|Y_t||Z_t|<2K_0 .
+\]
+For a pair set $c_0=|Y_t\cap Y_{t'}|$ and $z_0=|Z_t\cap Z_{t'}|$. Its numbers of common roots and rooted rectangles are
+\begin{equation}
+              2c_0 z_0,\qquad 2c_0(c_0-1)z_0 .\label{joint}
+\end{equation}
+Both orientations of the first axis count. Choose one common second level for the root, then a different common level for the opposite side. The terminal cells are intersected after deletion.
+
+\newpage
+\section{Which relations occur in the examples?}\label{data}
+Here we restrict the test to exact equalities
+\[
+              a\cdot y(t)=b'\cdot y(t'),\qquad
+              1\le \|a\|_\infty,\|b'\|_\infty\le H_0 ,
+\]
+with at least two nonzero entries on each side. We test $H_0=1,2,3$. We omit the five other coefficients and the nonzero errors in (\ref{relation}). A pair with any equality using different normals is called unbalanced for this finite test. For pairs with only equal normals we record their rank. Rank one gives a plane, rank two a line and rank three a point.
+
+\begin{center}
+\includegraphics[width=.99\linewidth,page=1]{build/forms-plot.pdf}
+\end{center}
+
+\topic{Reading the first bar}
+At $(a_0,b_0)=(6,6)$ and $K_0=240$ for history 1, the $82{,}598{,}376$ disjoint rooted rectangle pairs include $787{,}392$ with an equality at height one. Of these, $529{,}004$ have an unbalanced equality, $258{,}352$ have only balanced equalities of rank one and 36 have only balanced equalities of rank two. Each pair is counted once per rectangle, regardless of how many equalities it exhibits.
+
+Every equality counted on a common rectangle in the 42 cases also held on integer links, with no nonzero multiple of $D$ needed. Page~\pageref{diameter} proves this for the entire profile with the first axis shared. The finite count precedes the splitting procedure and gives no estimate for the asymptotic fraction in (\ref{dense}).
+
+\newpage
+\section{A line through all four corners}\label{witness}
+Here is the rank-two pair contributing the 36 occurrences on page~\pageref{data}. Each entry lists the second-axis offset, middle index, row offset and column offset in the notation of page~\pageref{experiment}. The order is increasing $g$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Position & Triple $t$ & Triple $t'$\\\midrule
+1 & $(0,9431,0,-240)$ & $(0,5219,0,-96)$\\
+2 & $(-24,6675,0,-144)$ & $(-24,2027,0,0)$\\
+3 & $(0,10211,0,-144)$ & $(0,6628,0,0)$\\\bottomrule
+\end{tabular}
+\end{center}
+The common first-axis levels are $19,23$ and the second-axis levels are $251,283$. Subtracting 24 in position 2 gives $227,259$, both allowed. The stable sizes of the two tail tables are 66 and 97. Their intersection consists of the nine cells
+\[
+         8,\ 38,\ 398,\ 518,\ 578,\ 638,\ 668,\ 788,\ 878
+\]
+using index $30i+j$ from zero. The sizes $264$ and $388$ both lie in $[240,480)$. Formula (\ref{joint}) gives $2\cdot2\cdot1\cdot9=36$.
+
+\topic{Two independent conserved differences}
+The relative remainders are
+\begin{align*}
+ y(t)&=(158665288434,\ 221493788370,\ 388004882490),\\
+ y(t')&=(258087993765,\ 320916493701,\ 487427587821).
+\end{align*}
+At all corners, for $\mathbf1=(1,1,1)$,
+\begin{align*}
+       y(t')-y(t)&=99422705331\,\mathbf1 ,\\
+       L(t')-L(t)&=-1011799790309376\,\mathbf1 .
+\end{align*}
+Thus $(1,-1,0)$ and $(0,1,-1)$ are conserved, with no common extra word. The example demonstrates simultaneous compatibility of two equations on actual Collatz links. It does not assert that these keys pass the asymptotic score requirements.
+
+\newpage
+\section{Why the integer sums agree in this profile}\label{diameter}
+The vanishing of the link discrepancies on page~\pageref{data} follows from a divisibility test. This also explains which information one would need to apply the same argument at greater depths.
+
+\topic{A test using a common divisor}
+At a root let every link difference from the anchor be divisible by $Q_0$ and bounded by $B_0$ in absolute value. If a relation on the relative remainders has zero error, the corresponding linear combination of the link differences is a multiple of both $D$ and $Q_0$ by (\ref{lift}). For coefficient vector $a^*$, it therefore vanishes if
+\[
+               \|a^*\|_1 B_0 < DQ_0/\gcd(D,Q_0).
+\]
+The link differences are unchanged at all four corners. In particular, sharing the first $s_0$ parity bits gives $Q_0=2^{s_0}$. With the general link bound, it suffices that $2^{s_0}>\|a^*\|_1 k/3$. A shared change on an axis does not by itself force such a shared prefix.
+
+\topic{The five pieces at length 52}
+All words on the rectangle have the same first piece because the first axis has just two available links. The seven second links are congruent modulo four, so their contributions differ by multiples of $2^4\cdot4$. The other pieces start at or after bit 11. Thus $Q_0=64$ works.
+
+For pieces two through five the respective minimum and maximum local links are
+\[
+ (211,319),\quad(527345,2960239),\quad(2059,3767),\quad(665,1519).
+\]
+Multiply the four spans by $2^4 3^{25},2^{11}3^{13},2^{31}3^6,2^{42}$ and sum. The diameter of the links with fixed first piece is
+\[
+           B_0=15{,}837{,}768{,}074{,}042{,}432,\qquad 18B_0<64D .
+\]
+This proves exact agreement at height three or below on six entries. It works before the joint tail deletion, for any two triples in the same bin with that first piece. The observed agreement of the two tests therefore supplies no further saving in these 42 cases.
+
+\newpage
+\section{Why a conserved line is a real obstruction}\label{model}
+The following model tests which information is missing. Its labels satisfy the terminal division, the common integer translations and the bin cap. It has no parity-word requirement on its links and no local Collatz tables. It is not a counterexample to (\ref{old}).
+
+\topic{Proposition 7. A comparison model}
+At the upper comparison bin size one can realize $R2^{6b+O(1)}$ ordered nines with all 56 projections on lines of type (\ref{direction}). Distinct completions of the same six are disjoint. They satisfy (\ref{rule}) at the full cutoffs, and both checks hold exactly on the integer links. One can arrange that the eight relative remainders of a random nine have entropy at least $8\log G-O(1)$.
+
+\topic{The two checks on symbols}
+Put $b=\floor{125.15M}$, $q_0=2^{b-4}$. In each selected bin use nine separate copies of the alphabet $\{0,\ldots,q_0-1\}$, giving $2^{b-1}<9q_0\le2^b$ labels. Choose the anchor symbol $z_0$ freely. For the other eight symbols take a largest fiber of
+\begin{equation}
+             \sum_{i=1}^8 z_i,\qquad \sum_{i=1}^8 i z_i .
+             \label{checks}
+\end{equation}
+This fiber has size $\asymp q_0^6$. The two sums have $O(q_0^2)$ joint values and fixing any six entries specifies the other two.
+
+Given six slots including the anchor, any change of the three missing symbols at positions $i<j<k'$ lies on the line with direction
+\[
+                        (k'-j,\ i-k',\ j-i).
+\]
+All components are nonzero. The two check normals restricted to these slots are independent and each has bounded height. We will realize the same directions on remainders, with their order fixed by the slots.
+
+\topic{How many bins}
+Use $\asymp R2^{-b}$ bins. The number of labels is $O(R)$ and the resulting number of nines is $\asymp R2^{6b}$. The excess $6b-r$ is $26.9M+O(1)$.
+
+\newpage
+\section{Giving the symbols actual integer labels}\label{modeldigits}
+Arrange the selected bins into equal grids of size $2^B$, where $B=\floor{110000M}$. Use a positive number of binary digits per axis, summing to $B$ and split evenly up to rounding among 20,000 axes. Take $\asymp R2^{-b-B}$ grids. Within a grid associate the integer $0\le u<2^B$ to its vector of digits. Choose disjoint bin sets of the form
+\[
+                  [\,z_*+A^{-1}u\,]_R .
+\]
+They exist by taking successive blocks before multiplication by $A^{-1}$.
+
+\topic{One choice of offsets per grid}
+Use independent random integers $l_i^*$ in nine disjoint increasing intervals inside $[0,G)$ of lengths $\asymp G$, with gaps and end margins $\gg G$. Independently choose an integer $P_0$ in an interval of length $\asymp G/q_0$ inside $[G/(200q_0),G/(100q_0)]$. Choose the offset intervals with enough room for adding $P_0 z_i$. Put
+\[
+       \nu_i=l_i^*+P_0 z_i,\qquad
+       C_i(u)=[A(Gz_*+\nu_i)]_D+Gu .
+\]
+Each link is below $2D$ and has the specified quotient and remainder. Changing a block of digits in $u$ translates all nine links by the same amount.
+
+\topic{Imposing the two integer sums}
+At $u=0$ take a largest joint level of $\sum_{i=1}^8 C_i(0)$ and $\sum_{i=1}^8 i C_i(0)$ within the symbol fiber. Both sums are fixed modulo $D$ by (\ref{checks}). They are in $[0,8D)$ and $[0,36D)$, so at least $1/288$ of the tuples survive in each grid. Every $u$ preserves this level up to the same two translations. Thus the two checks are exact for links on all 56 projections.
+
+\topic{Avoiding extra relations}
+Before the integer restriction, fix any two distinct completions of the same six. Substitute in (\ref{relation}) modulo $D$. If $c\ne0$ or $a+b'\ne0$, one of the nonanchor offsets has a nonzero coefficient of magnitude at most $2H$. The probability of a specified congruence is $O(1/G)$ by fixing everything else, as in Lemma~1. If $c=0$ and $a=-b'$ is outside the span of the two restricted checks in (\ref{checks}), the coefficient of $P_0$ is nonzero and at most $3Hq_0$ in magnitude. Since $3Hq_0G\ll D$, at most one value in the interval works. This costs probability $O(q_0/G)$.
+
+\newpage
+\section{How much of the comparison survives?}\label{modelend}
+There are at most $56q_0^{12}$ choices of symbols and positions for the two nines sharing a six. They need only be checked once per grid. Multiplying by the number of specifications in (\ref{budget}), the probability of any failure is
+\[
+                  O(q_0^{13}/G)\,2^{21M+o(m)}=o(1).
+\]
+The same argument with $O(q_0^9)$ choices excludes (\ref{inside}) for every nine. Sample independent grids conditional on these two successes.
+
+\topic{Entropy of the eight differences}
+For any one symbol tuple and fixed anchor offset and step, any prescribed difference vector has probability $O(G^{-8})$ before conditioning. Conditioning on the successes changes this bound by a bounded factor after averaging. First sample before the integer restriction. For two independent draws the expected collision probability is at most
+\[
+                    O(G^{-8})+O(2^{b+B}/R)=O(G^{-8}).
+\]
+Indeed different grids have independent offsets, and sampling the same grid accounts for the second term. Keeping the integer levels increases this bound by at most $288^2$, by conditioning both draws. Some realization satisfies the bound up to this factor. Jensen's inequality gives the claimed entropy. \hfill$\square$
+
+One can also remove the nines failing the stronger internal cutoff in [1, Proposition 7]. The expected fraction is at most $2^{(8-561)M+o(m)}$ by the single-tuple calculation with $2^{(\theta-0.000561)m}$ in place of $2^{10M}$. Markov's inequality on this fraction and on the collision probability gives a realization satisfying both bounds up to constant factors. This removes a vanishing fraction and does not increase the collision probability by more than a bounded factor after renormalization.
+
+\topic{Why short rows cannot explain the excess}
+For any fixed projection there are $O(q_0^6)$ choices of the six in one bin. Rows with fewer than $2^{84M}$ completions cover $O(q_0^6 2^{84M})=o(q_0^7)$ nines there. The remaining rows withstand the word exclusions because distinct completions are disjoint. The two checks span all tested relations for every pair. This explains why shared digits and the global congruence alone leave a gap. The model makes no claim about realizability of the keys by local parity links or their deletion scores.
+
+\newpage
+\section{A simultaneous restriction on many triples}\label{packing}
+The estimate on page~\pageref{leaf} controls the number of forbidden partners of each triple. It gives the following additional restriction on a hypothetical excess.
+
+\topic{Corollary 8. Simultaneous pair and three-triple tests}
+In any final family one can select $\floor{2^{0.18M}}$ mutually disjoint triples. Every pair in this selection satisfies (\ref{rule}) with the original $H$. Moreover, for distinct selected triples $t_1,t_2,t_3$, every relation
+\begin{equation}
+        c\cdot\pi(B')+\sum_{i=1}^3 a_i\cdot\pi(t_i)=E,\qquad
+        \pi\in\{g,L\},\quad E\in\ee ,
+        \label{three}
+\end{equation}
+of coefficient height at most $2^{0.75M}$ has
+\[
+                c=0,\qquad a_i\in W,\qquad a_1+a_2+a_3=0 .
+\]
+The same selection works through all four corners.
+
+\textbf{Proof.} Choose triples successively. If $k_1$ have been chosen, their pair tests exclude at most a fraction $k_1 2^{-0.19M}$ of the family, including themselves. Fix two earlier triples and consider a new triple in (\ref{three}). If its normal lies in $W$, transfer that form to the first of the two earlier triples, working modulo $D$ for links. Apply the pair test modulo $D$ from page~\pageref{target} to the resulting relation. Indeed the combined height is at most $2\cdot2^{0.75M}<H$ eventually. If the resulting coefficient vector vanishes the conclusion follows directly from the transferred normal.
+
+For a normal outside $W$ the specification count has exponent at most $(14\cdot0.75+10)M=20.5M$, or $19.75M$ for the exceptional second normals. Apply page~\pageref{leaf} with these costs. At ranks zero and one the fraction reached is at most $2^{-0.45M+o(m)}$ per earlier pair, and at rank two it is smaller by (\ref{lined}). Multiplying by $k_1^2\le 2^{0.36M}$ still gives a vanishing fraction. Thus another triple is available. \hfill$\square$
+
+\newpage
+\section{Fixing the actual integer sums}\label{integer}
+Even without a shared prefix we can force exact integer conservation on a smaller family. Use the fixed levels of page~\pageref{flat}. In a plane take the normal primitive, dividing its level by the same factor.
+
+\topic{Corollary 9. Exact link sums}
+Split each final family of rank $j$ by the $j$ integer values $n_i\cdot L(t)$. Discard parts of size below $2^{-a_* M}|\FF|$. Use the table below, where $\beta_*$ replaces 10 in the error bound $|u|\le2^{10M}$ for the pair tests. The coefficient bound stays $H$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Original family & $a_*$ & $\beta_*$\\\midrule
+Rank zero & 0 & 10\\
+Plane with primitive normal of height $\le2^{0.10M}$ & 0.12 & 10\\
+Other plane & 1.02 & 9\\
+Line & 2.02 & 10\\\bottomrule
+\end{tabular}
+\end{center}
+The discarded proportion is at most $2^{-0.02M+o(m)}$. Within each remaining part every triple has a fraction at least $1-2^{-0.07M}$ of disjoint partners satisfying (\ref{rule}) at the indicated cutoffs. Every integer form in $W$ now has equal sums on \emph{both} coordinates as integers. Thus every tested equality on these pairs has $E=0$.
+
+\textbf{Proof.} Each integer value is fixed modulo $D$ and bounded in magnitude by $kD\|n_i\|_\infty$. This bounds the number of parts by $2^{(a_*-0.02)M+o(m)}$ at positive rank. For a plane, page~\pageref{leaf} bounds the failing fraction in a retained part by
+\[
+ 2^{(11+\beta_*-21.25+0.05+a_*)M+o(m)}
+ +2^{(10+\beta_*-20.25+0.05+a_*)M+o(m)} .
+\]
+Both exponents are at most $-0.08M+o(m)$. For a line use $-19.77+2.02$ and at rank zero use (\ref{dense}). The exact equalities follow by linearity. In a retained line part $L(t')-L(t)=j_Lv'$ with $j_L\in\Z$ and $j_L\equiv Aj\pmod D$ by (\ref{direction}), (\ref{lift}) and primitivity. \hfill$\square$
+
+Each retained part admits $\floor{2^{0.06M}}$ simultaneous triples as in Corollary~8, using the table for both error cutoffs and height $2^{0.65M}$ for (\ref{three}). In a plane an upper bound on both exponents per earlier pair is $(13\cdot0.65+10-20.25+0.05+1.02)M=-0.73M$. At ranks zero and two the losses are smaller. At most $2^{0.12M}$ earlier pairs still exclude a vanishing proportion, and transferring a form in $W$ now preserves the exact sum.
+
+\newpage
+\section{The remaining counting problem}\label{open}
+We can discard small final families even after all the other removals. Let $\LL_j(u)$ consist of the final families of rank $j$ with
+\begin{equation}
+                   |\FF|\ge 2^{(83.27-21.25j)M}.
+                   \label{big}
+\end{equation}
+There are at most $2^{21.25jM}$ families of that rank at a row, by counting ordinary extractions. Thus the total contribution of the smaller ones over all rows is at most $3L_0 2^{83.27M}$. This is exponentially below the target by (\ref{margin}).
+
+\topic{Three counts on actual families}
+By Theorem~5 the remaining question is whether, for $j=0,1,2$,
+\begin{equation}
+ \boxed{\displaystyle
+        \sum_{u\in\UU_*}\ \sum_{\FF\in\LL_j(u)}
+                   \sqrt{2q_\FF}\ \stackrel{?}{\le}\ R2^{r+C+o(m)} .}
+        \label{openproblem}
+\end{equation}
+All triples here satisfy the global key and terminal requirements. The pair definition is on page~\pageref{leaf}. The respective size thresholds in (\ref{big}) have exponents $83.27M$, $62.02M$ and $40.77M$. Each such family must also admit the selection in Corollary~8.
+
+On a dyadic range $D_0\le|\FF|<2D_0$, an equivalent bound is that the number of these families, summed over rows, is at most
+\[
+                       R\,2^{r+C+o(m)}/D_0.
+\]
+This follows from (\ref{dense}) and there are only $O(m)$ size ranges. An estimate per line, plane or row alone would miss this multiplicity.
+
+Alternatively replace each summand by the sum of the square roots over its retained parts from Corollary~9, using their respective pair tests. This gives an equivalent estimate since both versions are within a factor $1+o(1)$ of $|\FF|$ uniformly. For the larger plane normals this variant reduces the error cutoff.
+
+\topic{What the example leaves open}
+The reduction excludes tested relations with $a+b^\prime\ne0$ or with a contribution from the other five words. The remaining issue is how frequently genuine keys realize the large families simultaneously. The finite example permits a line. The comparison model retains exact integer conservation and high remainder entropy yet exceeds the target. Even if the lines were controlled, the counts of planes and of families of rank zero would still require proof.
+
+\newpage
+\section{An independent uniform price estimate}\label{price}
+We return to $p\le\sigma=k/m\le0.636$, $Q=2^m$. Let $X$ be the distinct first endpoints modulo $Q$ of surviving starts in $[0,Q)$ at weight $k$. Take $Y$ to be the continuation inputs modulo $Q$ with $W(i)\ge pi-(\sigma-p)m$ for $i\le m$. Write $r_s=|X\cap(Y-s)|$.
+
+\topic{Theorem 10. The 48-row tensor}
+At the unit equilateral placement for
+\[
+ \sum_{s\bmod Q}\ \sum_{\mathbf x\in (X\cap(Y-s))^{48}}
+       e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s ,
+\]
+the rates satisfy, uniformly,
+\begin{equation}
+      \log\sum_s r_s^{18}\le 17.389464\,m+o(m),\qquad
+      \boxed{\PP\le 45.609595\,m+o(m).} \label{pricebound}
+\end{equation}
+This uses no assumption on (\ref{openproblem}). It improves the numerical correlation estimate of [1] using smaller upper lists and a longer recurrence.
+
+\topic{The quantity to be bounded}
+Use the parity bias $t=0.59805$ from [1]. For the relative density $f$ of the input modulo $2^j$ generated by independent biased parities, set $K_j(z)=\E_x f(x)f(x+z)$ with uniform averaging. For $0\le z<2^{j-1}$ take the mean $a$ and absolute half-difference $b'$ of $K_j(z),K_j(z+2^{j-1})$. Within each exact binary valuation class of $z$, keeping zero alone, sort both lists separately and pair by rank. Write $B_j^*$ for the full average of
+\[
+               \tfrac12\big((a+b')^{18}+(a-b')^{18}\big)-a^{18}.
+\]
+By [4, Lemmas 10--11] and [5, (45)], if $B_j^*\le(\eta-1)\eta^{j-1}$ at one depth with $\eta>1$, then $\E_z K_n(z)^{18}\ll\eta^n$ for all $n$.
+
+\newpage
+\section{Rounding with a running excess}\label{round}
+We only need sorted upper lists whose initial sums dominate those of the true lists. This property passes to positive sums of permuted lists after pairing upper ranks. It also passes to merging, by maximizing over allocations of a given number of ranks. For a mixed monomial, taking a positive integral power preserves the initial-sum comparison by convexity on every prefix. Then use summation by parts against a decreasing list for the other factor. The increment on page~\pageref{price} has nonnegative coefficients after expansion.
+
+\topic{Compressing a sorted merge}
+Use integer heights on the $2^{-42}$ grid. Divide a decreasing list into consecutive bins of widths $w$ that stay the same or double. Carry a nonnegative integer $c$ that bounds from below $4096/w$ times the cumulative excess of output over input up to the start of this bin. Start at zero. When the width doubles, halve $c$, rounding down.
+
+Let $U,V'$ be the first and last values in this bin. Output the constant
+\[
+                  U-s,\qquad s=\min(U-V',\floor{c/4096}).
+\]
+This keeps the output decreasing between bins. At every partial prefix in the bin, the loss relative to the input is at most $ws$, already covered. For each drop of size $d_j$ strictly inside this bin, let $r_j$ be the number of entries in the bin after the drop, starting with the new lower value. Before changing width, update
+\begin{equation}
+              c\ \longleftarrow\ c-4096s+
+                      \sum_j d_j\floor{4096r_j/w} .\label{rounding}
+\end{equation}
+Indeed $\sum_j d_jr_j$ is the exact excess of the constant $U$ over the input. This proves the invariant by induction, including at bin boundaries.
+
+\topic{Integer range}
+There are fewer than $2^{14}$ bins per list here and heights use checked 64-bit unsigned values. Each bin contributes at most $4096U$ to $c$, so a 128-bit accumulator suffices. The largest class has $2^{249}$ ranks. The code computes the scaled fractions by shifts of a two-limb 256-bit count, with no floating-point comparison.
+
+\newpage
+\section{The order-18 certificate}\label{cert}
+Start with the exact rational value $b_{19}$ of [1, p.~30], obtained by summing the 19 entries in \texttt{rectangle\_seed.csv} and dividing by $2^{19+54\cdot18}$. It bounds $B_{19}^*$ and is below $0.184451831$.
+
+\topic{New upper lists}
+For the separate list computation use the depth-20 rounded density of [1] and the two slope recursions of [6]. The lists track means and absolute half-differences of $\E_x f(x)f(3^l x+z)$ by residue $z\bmod128$. Use every slope exponent from zero through 237 at the starting depth. Round heights upward to the $2^{-42}$ grid. Keep individual ranks through 32 and then 32 bins per doubling, using (\ref{rounding}) on every new merge. The previous calculation used 64 bins per doubling and rounded each bin to its maximum.
+
+At $j=26,33,\ldots,257$ merge the zero-slope classes by binary valuation. Divide the eight numerators per depth in \texttt{form\_rank.csv} by $2^{j+42\cdot18}$ to get $U_{j,0},\ldots,U_{j,7}$. The last class pools the multiples of 128. With $A_0=2(t^2+(1-t)^2)$, round the following up to a multiple of $2^{-96}$ at each step,
+\begin{equation}
+ b_j=\sum_{i=0}^6 U_{j,i}+
+       \min\{U_{j,7},(A_0^{18}/2)^7b_{j-7}\}.
+       \label{rec}
+\end{equation}
+Indeed at shift $2z$ the two lower correlations at $z,3z$ have coefficients $2(1-t)^2,2t^2$. Both arguments preserve a valuation class. Bounding initial sums for the means and contrasts gives the factor $A_0^{18}/2$ by homogeneity and halving of the number of ranks. Iterate seven times as in [5, Lemma 13] and [1].
+
+\topic{Rational comparisons}
+We obtain $b_{124}<0.045528969$, $b_{236}<0.013163680$ and $b_{257}<0.011212396$. With the unrounded comparison value of the last bound,
+\[
+ b_{257}<(\eta-1)\eta^{256},\qquad
+ \eta=1.00401738199,\qquad \log\eta<0.0057842461 .
+\]
+
+\newpage
+\section{Returning to the uniform estimate}\label{combine}
+Set $\Delta=\sigma-p$, $\kappa_t=\KL(p\Vert t)$ and $\ell_t=\log(t/(1-t))$, with relative entropy in bits. Only the high-digit correlation cost changes from [1, p.~31]. The new cost including conversion of biased probabilities to counts is
+\[
+              E=0.0057842461+36\kappa_{0.59805}<0.123720279.
+\]
+
+\topic{One shift for all rows}
+By [5, Theorem 15] and the low-digit estimate of [3, pp.~27--28], use $\varphi=0.000459283$ and
+\begin{align*}
+ v_{18}&=1+18(2d-1)+E\\
+ &\quad+\left(17(1+\varphi)/2-E+36\kappa_{0.6309297}\right)\alpha\Delta .
+\end{align*}
+Then $\log\sum_s r_s^{18}\le mv_{18}+o(m)$. In the calculation of [6, Lemmas 12--13 and Theorem 14], the occurrence of $E$ has total coefficient $1-\alpha\Delta>0$, and the comparison of weights still uses $1/2<0.59805<0.6309297<p$.
+
+\topic{Groups of shifts}
+Group by the low $\floor{\alpha\floor{k/3}}$ bits. For the union sizes $N_z$ in those groups, [2, pp.~24--27] gives $\log\sum_z N_z^{96}\le mU+o(m)$. Put $a=0.632267$, $c=0.615719$, $\beta=0.000891061$, $c_2=0.000002772$ and $\omega=\alpha\sigma/3$. Then
+\begin{align*}
+ u&=d+\kappa_a+\beta/4+\omega(d+\kappa_c-1+c_2/4)-(\ell_a-\ell_c)\Delta,\\
+ U&=\omega+96u-(\beta+4\KL(\sigma\Vert a))/3 .
+\end{align*}
+The grouping argument of [6, Theorem 14] at order 18 gives $2\PP/(3m)\le g_0+o(1)$ with $g_0=(14U+64v_{18})/78$. As in [2], $v_{18}'>12$, $u'>-0.14$ and $\ell_\sigma-\ell_a<1$, so $g_0$ is increasing. At $\sigma=0.636$,
+\[
+        U<89.912373,\qquad v_{18}<17.389464,\qquad g_0<30.406397 .
+\]
+Evaluating $3g_0/2$ before display rounding gives $45.609595$ as a strict upper bound on that rate, proving (\ref{pricebound}). \hfill$\square$
+
+\newpage
+\section{Reproduction and references}
+\topic{Commands}
+Use \texttt{make triple-forms} for this note and \texttt{make check} for the repository suite. The command \texttt{make reproduce-triple-forms} rebuilds both tables, compares them byte for byte and runs the extra small-kernel checks. The upper-list calculation took about 19 minutes on one CPU in the original run.
+
+\topic{What is checked}
+\begin{itemize}
+ \item \texttt{src/triple\_forms.py} constructs the two terminal tables of a pair separately. It joins values of signed forms of three remainders and counts the root and rectangle contributions in (\ref{joint}). The result is \texttt{data/triple\_forms.csv}.
+ \item \texttt{src/check\_triple\_forms.py} uses whole-word division, prunes original joint intersections and sorts integer link forms modulo $D$. At $H_0\le3$, $6H_0G<D$ makes this an exact comparison. It verifies all 42 cases and the line on page~\pageref{witness}, the link diameter, the numerical margins and the triangle choice in 195,776 graph cases.
+ \item \texttt{src/form\_rank.py} uses the optional \texttt{--credit} mode of \texttt{src/height\_kernels.cpp}. The checker reads 272 entries from \texttt{data/form\_rank.csv} and tests (\ref{rec}) and the rate comparisons with rational bounds. The extra checks compare the initial sums against direct cyclic correlations on short inputs.
+\end{itemize}
+These are finite checks. The asymptotic argument also uses the projection, entropy and tensor estimates cited below.
+
+\topic{Earlier results in the repository}
+\begin{enumerate}[label={[\arabic*]},itemsep=2pt]
+ \item \rectnote. Equation (28) on page 28, Proposition 2 and Theorems 5, 8 and 9.
+ \item \prev. The fourth moment of grouped row counts.
+ \item \transfer. Lemma 1 and the low-digit estimates.
+ \item \ranks. Lemmas 10--11 on moment increments.
+ \item \suff. Valuation classes and Theorem 15.
+ \item \productnote. Slope recursions, conditional high moments and grouping.
+\end{enumerate}
+\end{document}

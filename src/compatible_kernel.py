@@ -37,9 +37,11 @@ def group_totals(runs, q, stop, bits):
         yield val, total(subset, q, stop - min(val + 1, bits))
 
 
-def rows(option):
+def rows(option, *, credit=False):
     q, t, seed, depth, bits, width, first = option
-    for (r, slope), runs in lists(F(t, 10**5), seed, depth, bits, width, first=first):
+    for (r, slope), runs in lists(
+        F(t, 10**5), seed, depth, bits, width, first=first, credit=credit
+    ):
         assert slope == 0
         for val, num in group_totals(runs, q, r, bits):
             yield [*option, r, val, num]

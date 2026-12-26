@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+TRIPLE_FORMS := output/pdf/triple-forms.pdf
 RECTANGLE_PAIRS := output/pdf/rectangle-pairs.pdf
 SEVEN_RETURNS := output/pdf/seven-returns.pdf
 GRID_CAPACITY := output/pdf/grid-capacity.pdf
@@ -36,7 +37,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -73,6 +74,7 @@ check:
 	$(PYTHON) src/check_grid_capacity.py
 	$(PYTHON) src/check_seven_returns.py
 	$(PYTHON) src/check_rectangle_pairs.py
+	$(PYTHON) src/check_triple_forms.py
 
 $(BUILD):
 	mkdir -p $@
@@ -331,6 +333,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-grid-capacity
 	$(MAKE) reproduce-seven-returns
 	$(MAKE) reproduce-rectangle-pairs
+	$(MAKE) reproduce-triple-forms
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -339,7 +342,25 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms
+
+reproduce-triple-forms: $(BUILD)/height_kernels | $(BUILD)
+	$(PYTHON) src/triple_forms.py > $(BUILD)/triple_forms.csv
+	cmp data/triple_forms.csv $(BUILD)/triple_forms.csv
+	$(PYTHON) src/form_rank.py > $(BUILD)/form_rank.csv
+	cmp data/form_rank.csv $(BUILD)/form_rank.csv
+	$(PYTHON) src/check_triple_forms.py --kernels
+
+$(BUILD)/forms-plot.pdf: src/plot_triple_forms.py data/triple_forms.csv | $(BUILD)
+	$(PYTHON) src/plot_triple_forms.py
+
+triple-forms: $(TRIPLE_FORMS)
+
+$(TRIPLE_FORMS): note/triple-forms.tex $(BUILD)/forms-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/triple-forms.pdf $@
 
 reproduce-rectangle-pairs: $(BUILD)/height_kernels $(BUILD)/carry_pairs | $(BUILD)
 	$(PYTHON) src/rectangle_pairs.py > $(BUILD)/rectangle_pairs.csv
