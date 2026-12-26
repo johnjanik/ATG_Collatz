@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Frequency of conserved families (PDF)](output/pdf/family-frequency.pdf) · [LaTeX source](note/family-frequency.tex) · [Participation counts](data/family_frequency.csv)
+
 [Conserved forms on Collatz rectangles (PDF)](output/pdf/triple-forms.pdf) · [LaTeX source](note/triple-forms.tex) · [Multiword relations](data/triple_forms.csv) · [Order-18 estimates](data/form_rank.csv)
 
 [Six words on a rectangle (PDF)](output/pdf/rectangle-pairs.pdf) · [LaTeX source](note/rectangle-pairs.tex) · [Rectangle counts](data/rectangle_pairs.csv) · [Order-18 estimates](data/rectangle_rank.csv)
@@ -85,6 +87,14 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How often can a key support large families?
+
+[Frequency of conserved families](output/pdf/family-frequency.pdf) studies equation (30) on page 27 of [Conserved forms on Collatz rectangles](output/pdf/triple-forms.pdf). A family has rank zero, one or two according to how many independent linear forms of the three relative remainders it fixes. One triple in a partitioned row has at most one rank. A key can participate through different projections or placements.
+
+* **Distinct keys.** In the minimum-weight comparison, let $M=10^{-6}m$. Corollary 6 bounds the number of keys supporting rank $j$ on a $2^{-o(m)}$ fraction of their retained rooted incidences by $R2^{-S-\sigma_j M+o(m)}$, with $(\sigma_0,\sigma_1,\sigma_2)=(282.67,363.7295,467.6295)$. Requiring all three gives the strongest of these bounds. It leaves $84.3705M$ bits to the population target.
+* **Repeated translations.** Lemma 3 keeps the carries when a conserved sum lifts to a multiple of $3^k$. It tests the required parity weights jointly on twenty intervals. Theorem 4 shows that an exponential excess at rank zero, one or two would require the same twelve integer links up to translation in more than $2^{0.400148m}$, $2^{0.450168m}$ or $2^{0.501872m}$ distinct bins, respectively. The same pairs also have to pass tests on smaller projections. Equation (22) on page 15 asks for the count of those remaining pairs. The uniform price coefficient stays at $45.609595$.
+* **Finite counts.** Before partitioning, a key can have different sets of partners for the three ranks on one rectangle. At reduced depth 13 in the first height-one example on page 18, two of 2,881 keys have partners at all three ranks. Across 42 overlapping tests no three mutually disjoint triples conserve two independent forms under the stated tests, and no four conserve one.
 
 ### Which relations can persist between two disjoint triples?
 
@@ -444,11 +454,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-four PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-five PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, recovery from three lists and the new price and population rates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, recovery from three lists and the new price and population rates. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -463,6 +473,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make family-frequency` | Compile the note on participation in conserved families. |
+| `make reproduce-family-frequency` | Recompute and compare the 126 participation counts, then check the graphs and recurrence bounds independently. |
 | `make triple-forms` | Draw the comparison of multiword relations and compile the note on conserved forms. |
 | `make reproduce-triple-forms` | Rebuild and compare the 42 rectangle cases and the depth-257 estimates, then check the initial sums against short exact calculations. |
 | `make rectangle-pairs` | Draw the two charts and compile the note on six words on a rectangle. |
@@ -510,7 +522,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 84 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 85 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -518,7 +530,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all thirty-four PDFs. |
+| `make note` | Render the thirty-four vector figures and compile all thirty-five PDFs. |
+
+### Frequency of conserved families
+
+* [The participation calculation](src/family_frequency.py) finds cliques of two, three and four mutually disjoint completing triples with identical sets of conserved forms on all pairs. The [126 rows](data/family_frequency.csv) count distinct keys, rooted rectangles, bins and incidences. Simultaneous support requires the same key on the same rectangle at all three ranks.
+* [The checker](src/check_family_frequency.py) reconstructs the tables by whole-word division and counts participation using common neighbors. It checks the rates with rational bounds and tests the joint parity estimate on 800 small cases covering all offsets for five choices of slopes.
 
 ### Conserved forms on Collatz rectangles
 

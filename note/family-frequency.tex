@@ -1,0 +1,567 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Frequency of conserved families},pdfsubject={Simultaneous support across bins}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Frequency of conserved families}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Simultaneous support across bins}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\rectnote}{\refnote{d42c89929213c73f08a6203f1fb78cf4a2033a87}{rectangle-pairs}{Six words on a rectangle}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\forms}{\refnote{1afbc317e6fa44d6ea68a00c2c5a92dde87db216}{triple-forms}{Conserved forms on Collatz rectangles}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\NN}{\mathcal N}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Frequency of conserved families\par}
+{\sffamily\large\color{sea}When the same Collatz words can move through four corners\par}
+\smallskip
+\callout{How often can genuine keys support the large families in [1, (30)]? We bound the part coming from patterns that recur in few bins. An excess would require many translations of the same twelve integer links, with an additional restriction from the prescribed parity weights. The unrestricted frequency remains open.}
+
+\section{Two measures of frequency}
+\topic{Distinct keys in a finite example}
+At length 52 with a reduced quotient depth, fix six positions and a history as on page~\pageref{finite}. Of 2,881 unordered completing keys in one band, 2,876 participate in a rank-zero pair, 946 in a rank-one pair and two in a rank-two pair. Both of the last two have partners of all three ranks on the same rectangle. For families of three mutually disjoint triples the counts fall to 2,860, 61 and zero. The finite test uses exact equalities at height one. It precedes the asymptotic deletions.
+
+\topic{How much recurrence a violation needs}
+At minimum weight, fix one comparison stratum. If one rank exceeds its target with a fixed exponential margin, the following numbers of distinct bins must be exceeded. The exponents are rounded down.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rank & Same six extra links & Same twelve links\\
+& up to translation & up to translation\\\midrule
+0 & $2^{0.699664m}$ & $2^{0.400148m}$\\
+1 & $2^{0.749684m}$ & $2^{0.450168m}$\\
+2 & $2^{0.801388m}$ & $2^{0.501872m}$\\\bottomrule
+\end{tabular}
+\end{center}
+See also the direct bound on distinct keys on page~\pageref{keys}. The two columns apply to the same pairs of completing triples. Theorem~4 also retains their local differences on a specified set of slots. The bin sets can differ between columns. These are necessary multiplicities. No existence of such large families at the original depth is assumed.
+
+\newpage
+\section{Words, bins and the comparison range}\label{setup}
+Logarithms are binary. Take $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\theta=1-d$, $k=\ceil{pm}$, $h=\floor{mH_2(k/m)}$, $M=10^{-6}m$. A parity word $x$ of length $m$ and weight $k$ has $W(i)$ ones strictly before position $i$. Require $e_i=\alpha W(i)-i\ge0$ throughout. As in [1, pp.~2--4], put
+\begin{align*}
+ C(x)&=\sum_{i:x_i=1}2^i3^{k-W(i+1)},\quad D=3^k,\quad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\quad
+ G=3^{\floor{\log_3(2V+1)}},\quad R=D/G,\\
+ [A^{-1}C(x)]_D&=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G .
+\end{align*}
+Here $[\,\cdot\,]_D$ takes the least residue. Write $J=\floor{\log V}$. Then $\log G=J+O(1)=\theta m+O(1)$ and $\log R=h+O(1)$. Within a bin $z$, for a reference word $x_0$ set $g(x)=\nu(x)-\nu(x_0)$ and $L(x)=C(x)-C(x_0)$. We use
+\begin{equation}
+ L(x)\equiv Ag(x)\pmod D,\qquad |g(x)|<G,\qquad 0\le C(x)\le kD/3.
+ \label{link}
+\end{equation}
+The last bound follows termwise by survival. At fixed weight the link determines the word by successive binary digits. Given its bin and remainder a word therefore has $O(m)$ possibilities.
+
+\topic{A single profile}
+Use the common fine cuts $t_i$ and lengths $B_i$ of [1], with fixed weights $v_i$ and first height minima. Write $P_i(x)$ for the local link. With anchor record costs $a_i$ as in [1], zero if omitted, put
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{t_i\le l\le t_{i+1}} e_l,\quad d_*=\sum_i d_i\le520M,\\
+ l_i&=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ S&=\sum_i \left(9l_i-8(B_i+d_i)-a_i\right),\qquad \sum_i a_i\le441700M.
+\end{align*}
+In particular every cut has $e_{t_i}\le d_*$ by telescoping. There are $O(\sqrt m)$ pieces of length at most $\ceil{\sqrt m}$.
+
+\newpage
+\section{What a family counts}\label{families}
+A key specifies the eight lists of differences from the anchor on the fine pieces and its records. Use the actual tables at $q=0$ in [1], including the terminal quotient and repeated deletions. Their size band is $[2^{S+w},2^{S+w+1})$ with $w=1276M+O(1)$. Retain the specified bin range $2^{b-1}<f_z\le2^b$, with $b\le125.15M+O(1)$. Write $r=w-552M=724M+O(1)$.
+
+\topic{Root, row and family}
+Use a stratum and a prescribed two-axis shape from [1]. A rooted incidence gives an ordered nine and two common changes from an allowed full grid. Write $C$ for the log count of the nine's changes up to $o(m)$, distinct from $C(x)$. A row fixes the changes and an ordered six including the anchor, with positions. The remaining triple is sorted by $(g,L)$. Different triples can have different witnessing keys. Both changes translate the links of every participating word by the same amounts, leaving $g,L$ unchanged at all four corners.
+
+Apply the splitting procedure of [1, pp.~9--14]. In a final family $\FF$ of rank $j$, the vectors $y(t)=g(t)$ satisfy $j$ independent equations $n_i\cdot y(t)=v_i^*$ of height at most $H=\floor{2^M}$. Their span contains no coordinate direction. The rank is attached to a family under this procedure. It is not an intrinsic label on a single key.
+
+\topic{Equation (30) on page 27 of [1]}
+Retain the large families $\LL_j(u)$ with $|\FF|\ge 2^{(83.27-21.25j)M}$. In each family, at least $1-2^{-0.19M}$ of the ordered pairs including repetitions are disjoint and pass all the tests of [1, (18)]. Thus by [1, (19)] the target is equivalently
+\begin{equation}
+ Z_j=\sum_u\sum_{\FF\in\LL_j(u)}|\FF|
+       \ \stackrel{?}{\le}\ R\,2^{C+r+o(m)},\qquad j=0,1,2 .
+ \label{target}
+\end{equation}
+For a size band $2^\ell\le|\FF|<2^{\ell+1}$ write $Z_j(\ell)$ for its contribution. The number of such families is between $2^{-\ell-1}Z_j(\ell)$ and $2^{-\ell}Z_j(\ell)$. Start the bands at $\ell=(83.27-21.25j)M$ and increase by one.
+
+\newpage
+\section{Unconditional frequency bounds}\label{direct}
+\topic{Proposition 1. Counting the contributions by rank}
+For the actual strata of page~\pageref{families} the following upper bounds hold.
+\begin{equation}
+ Z_j(\ell)\le R\,2^{C+o(m)}
+ \min\left\{2^{993.33M},\
+  2^{5b+\delta+21.25jM+\min(\ell,(3-j)b)}\right\},
+ \quad \delta=14.9705M .
+ \label{raw}
+\end{equation}
+The worst exponents beyond $\log R+C$ for ranks zero, one and two are at most $993.33M$, $912.2705M$ and $808.3705M$. The target in each case is $724M+O(1)$.
+
+\textbf{Proof.} There are at most $R2^{5b+C+\delta+o(m)}$ rows by [1, (5)]. By [1, p.~27] a row has at most $2^{21.25jM}$ final families of rank $j$. For fixed levels choose $3-j$ free words in the bin. Solve the independent equations for the remaining remainders, each of which allows only polynomially many words. This proves the second bound.
+
+For the first, use the capped transfer inequality in [3, Theorem 5] on the retained band. Each key supplies $2^{S+w+o(m)}$ distinct nines. Each pair has at most $2^{7b}$ completions. For $\gamma=\theta/d$, the saving from $R2^{-S}$ in the number of keys is at least
+\[
+ \frac{8\gamma\{7(w-7b)-0.00015022m\}}{1+56\gamma}
+                     \ge 282.67M-o(m).
+\]
+Indeed the average loads are bounded by the same cap even if the local product contains extra pairs. Multiply by $2^{S+w+C+o(m)}$ per key and allow all 56 projections. Families within a row are disjoint. \hfill$\square$
+
+\topic{Where this already suffices}
+At the upper comparison size, the second estimate yields (\ref{target}) through $\ell\le (83.2795-21.25j)M+O(1)$. At smaller bin sizes the whole rank is covered whenever $(8-j)b+\delta+21.25jM\le r+o(m)$. These conclusions do not assume independence of the ranks or corners.
+
+\newpage
+\section{A test using just pairs of bin words}\label{triangle}
+For a retained bin $z$ construct a graph on its $f_z$ profile words. Join $x,y$ if some nonzero integers $a,c$ with $|a|,|c|\le2H^2$ give
+\begin{equation}
+ \#\{(x',y')\text{ in the bin}:
+ a\nu(x')+c\nu(y')=a\nu(x)+c\nu(y)\}
+               \ge 2^\ell /K_m .
+ \label{graph}
+\end{equation}
+One may use $K_m=(k+2)$, since one remainder has at most $1+\floor{k/3}$ possible links. Denote the number of undirected edges by $E_z(\ell)$.
+
+\topic{Proposition 2. Every large line gives triangles}
+For a rank-two family in the size band on page~\pageref{families}, every triple is a triangle. In particular
+\begin{equation}
+ Z_2(\ell)\le O(1)\,2^{C+\delta+o(m)}
+       \sum_z f_z^6\min\{(2E_z(\ell))^{3/2},\ 2^{42.50M}f_z\} .
+ \label{triangles}
+\end{equation}
+
+\textbf{Proof.} The primitive direction $v$ of the line is the reduced cross product of the two normals. Thus $0<|v_i|\le 2H^2$ for each $i$. The projection to positions $i,l$ fixes the value of $v_l\nu(x_i)-v_i\nu(x_l)$. This pair fixes the third remainder because the direction has no zero entry. Thus (\ref{graph}) holds for all three pairs. For adjacency matrix $B$ the triangle count is $\operatorname{tr}(B^3)/6\le(\operatorname{tr} B^2)^{3/2}/6$ by the eigenvalue formula. Use the other bound of Proposition~1 per row, and the six-slot change count in [2, Proposition 2] at the fixed six. \hfill$\square$
+
+Since $\sum f_z\le O(R)$, it suffices that $E_z(\ell)\le 2^{55.51M}$ for all the bins at the upper comparison size. One can instead use the weighted sum in (\ref{triangles}). The graph allows edges arising from different changes. Intersecting the word lists with the two prescribed changes first gives a sharper test on a row. A single pair repeated often does not itself give a triangle.
+
+\newpage
+\section{From families to simultaneous placements}\label{project}
+Count the ordered disjoint pairs of triples in each family that pass [1, (18)]. Denote their total in a band by $P_j(\ell)$. The estimate on page~\pageref{families} gives
+\begin{equation}
+ (1-2^{-0.19M})2^\ell Z_j(\ell)\le P_j(\ell)
+                 \le 2^{\ell+1} Z_j(\ell).
+ \label{mass}
+\end{equation}
+Each pair uses twelve distinct words. Call the two triples together the six extra words. They share the other six words, both changes and all four corners. Fix the ordered normals of its family, choosing one basis as in [1]. This costs at most $3jM+o(m)$ bits.
+
+\topic{Two projections}
+We keep either the six extra words ($q=6$) or all twelve ($q=12$). Among the $q$ words choose $q-j$ free ones including the first triple. In the plane case omit the word of the second triple at an odd entry of the primitive normal. In the line case keep just one word of the second triple. Its position will be chosen on page~\pageref{moments}. These choices cost a bounded factor.
+
+The omitted remainders are determined by the free ones, since the weighted sums for the two triples agree. This leaves polynomially many lifts by (\ref{link}). A placement means one ordered tuple of the free words, counted just once regardless of extension. The projection retains only placements occurring in the actual pairs.
+
+\topic{Multiplicity of one placement}
+Let $N_q$ be the largest number of placements over fixed normal and position choices. Then
+\begin{equation}
+        P_j(\ell)\le 2^{C+3jM+(12-q)b+o(m)}N_q .
+        \label{mult}
+\end{equation}
+Indeed fill the $12-q$ other words from the bin and restore the bounded number of possible orders. A given ordered nine of the stratum has at most $2^{C+o(m)}$ choices of changes. Count a face once, even if it extends to several full grids. The row and triple determine the family. This also holds on any subcollection of the ordered pairs.
+
+\newpage
+\section{What a global relation imposes locally}\label{carries}
+For a triple pair write $\Delta C_i=C(x_i')-C(x_i)$ and similarly for remainders. For each integer vector $n$ in the rational span of the family normals, $\sum_i n_i\Delta\nu_i=0$. Thus the form $\Phi(C)=\sum_i n_i\Delta C_i$ is divisible by $D$. It need not vanish. We keep the resulting integer carry.
+
+\topic{Twenty intervals}
+Choose 19 fine cuts nearest to successive multiples of $m/20$. Each interval $I=[a,b')$ has length $B=m/20+O(\sqrt m)$ and weight $v_I=W(b')-W(a)$. In particular $B\le J$ eventually since $\theta>0.05$. Use these same cuts for all words.
+
+Split a word's link into $3^{k-W(a)}C_{<a}+2^a C_{\ge a}$ with both links in local coordinates. Since the power of three is odd,
+\begin{equation}
+ Q_a=\frac{\Phi(C_{\ge a})}{3^{k-W(a)}}\in\Z,\qquad
+ |Q_a|\le O(m)\|n\|_\infty 2^{e_a}.
+ \label{carry}
+\end{equation}
+Indeed every suffix term relative to its denominator is at most $2^{e_a}/3$ by survival. For $\|n\|_\infty\le 2^{EM+O(1)}$ the cost of listing these carries over all 20 left endpoints is at most $(20E+19\cdot520)M+o(m)$ bits. The first endpoint has height zero.
+
+\topic{Input residues}
+Let $P_I$ be the interval link. The input $X$ modulo $2^B$ yielding the interval parities satisfies $X\equiv-3^{-v_I}P_I$. This follows by iterating the shortcut map. Splitting the suffix at the right endpoint gives
+\begin{equation}
+       \Phi(P_I)\equiv3^{v_I} Q_a\pmod{2^B},\qquad
+       \Phi(X)\equiv-Q_a\pmod{2^B}.
+       \label{local}
+\end{equation}
+All slots use the same $v_I$. Therefore these are equations on local binary inputs that must hold on every interval, even when the full links have a nonzero discrepancy divisible by $D$.
+
+\newpage
+\section{An odd parity test for the dependent words}\label{moments}
+For counting local choices draw the $q-j$ free words independently, with independent parity bits of probability $p$ for one. In input coordinates each bit is the parity bit at that position up to a flip determined by lower bits. Indeed changing the input by $2^i$ preserves the preceding parities and changes the state at step $i$ by an odd multiple of one. This also proves bijectivity between parity strings and input residues.
+
+\topic{Rank one}
+Divide the normal by the common divisor of its entries. Choose an odd entry $n_l$ and another nonzero entry $n_i$, which exists by the exclusion of coordinate normals. Omit $X_l'$ from the free words. After fixing the inputs at any third position and the carry, (\ref{local}) takes the form
+\[
+       X_l'=X_l+c(X_i'-X_i)+a_0\pmod{2^B}
+\]
+where $c=-n_i/n_l$ and its binary valuation $s_l$ is at most $M$. Odd denominators are inverted modulo $2^B$.
+
+\topic{Rank two}
+Let $v$ now denote the primitive line direction as on page~\pageref{triangle}. Some $v_i$ is odd. Keep $X_i'$ and use, for the two remaining positions $l$, the integer forms
+\[
+      v_i\Delta C_l-v_l\Delta C_i .
+\]
+They give
+\begin{equation}
+ X_l'=X_l+c_l(X_i'-X_i)+a_l\pmod{2^B},
+ \qquad c_l=v_l/v_i,\quad s_l=\nu_2(c_l)\le 2M+1 .
+ \label{two}
+\end{equation}
+Both outputs use the same two inputs $X_i,X_i'$. Here $E=2$ in (\ref{carry}), while the plane used $E=1$.
+
+\topic{The order of exposure}
+First read the lowest $s_l$ bits of each $X_l$. Then at time $t$ read bit $t$ of $X_i,X_i'$ and bit $t+s_l$ of each $X_l$. Use $0\le t<B-\max_l s_l$. Each new output at $t+s_l$ has parity equal to the sum modulo two of these three fresh parities, up to a flip fixed before this step. The delay accounts for all factors of two, even if the two outputs use different delays.
+
+\newpage
+\section{How much the weight test costs}\label{cost}
+Let $\delta_p=2p-1$. Give the parity one sign $+1$ and zero sign $-1$. At an exposed step let $S_l$ be the dependent output signs. For $0<u<1$,
+\begin{equation}
+ \E\left[\prod_l (1+u S_l)\ \middle|\ \text{earlier bits}\right]
+ \le A_j=1+j\delta_p^3 u+(j-1)\delta_p^2 u^2,\quad j=1,2.
+ \label{mgf}
+\end{equation}
+Each output sign is a predictable sign times a product of three independent signs of mean $\delta_p$. With two outputs the common two signs cancel in their product, leaving a conditional mean of magnitude $\delta_p^2$. Treating the two output tests as independent would give an unjustified improvement.
+
+\topic{Lemma 3. A bound for the free words}
+Let $\VV_I$ be the possible tuples of free interval words arising from the placements with the given normals and positions. Then
+\begin{equation}
+       \sum_I\log |\VV_I|\le(q-j)h-c_jM+o(m),\qquad
+       (c_0,c_1,c_2)=(0,33560,61620).
+       \label{costsum}
+\end{equation}
+
+\textbf{Proof.} Each tuple of free interval words has probability $2^{-(q-j)l_I}$ for $l_I=\sum_{i\in I}l_i$. For each fixed carry choice, iterate (\ref{mgf}). Bound the factors at the at most $EM+O(1)$ unpaired positions per output by $1+u$. On success every dependent word has the required weight. The log of the product of its factors on the interval is $v_I\log(1+u)+(B-v_I)\log(1-u)$. Bound the success probability by dividing the expectation by the required product. Sum the probabilities over carry choices \emph{within} each interval.
+
+Put $K(u)=p\log(1+u)+(1-p)\log(1-u)$. Since $\sum l_i=h+O(1)$, the saving in units of $M$ after summing the logs is at least
+\begin{equation}
+ 10^6(jK(u)-\log A_j)-20Ej\log(1+u)-j(20E+19\cdot520)-o(1).
+ \label{gain}
+\end{equation}
+For $(j,E,u)=(1,1,0.24),(2,2,0.23)$ the constants exceed 33567 and 61622. Rank zero uses only the free word masses. \hfill$\square$
+
+\newpage
+\section{Counting histories that recur in few bins}\label{entropy}
+Fix $q,j$ and the normals. Let $Y$ have any law on free placements. Put $s=q-j-1$ and $\rho=\HH(Y)-h$. For a uniform law on $N$ placements this equals $\log N-h$. Choose a fixed free word as reference. Let $T$ record the $s$ integer differences of local links from that reference on every fine piece. No anchor records are used in $T$. Define
+\[
+       \lambda=s(J+d_*)-\HH(T)
+\]
+with $\HH$ the Shannon entropy in bits.
+
+\topic{The part of the earlier projection theorem used here}
+For every one of the 20 intervals $I$ of length $B$, [4, Theorem 3] bounds the number of extending histories after fixing $T_I$ by
+\[
+          2^{s(J-B+d_*-d_I)+o(m)},\qquad d_I=\sum_{i\in I}d_i .
+\]
+Indeed apply the scalar bound to each of the $s$ differences using the signed gap range $(-G,G)$, then multiply upper bounds. Thus
+\begin{equation}
+  D_I=s(B+d_I)-\HH(T_I)\le\lambda+o(m).
+  \label{deficit}
+\end{equation}
+This is a use of the subspace theorem estimate in [4] on a bounded number of runs. It has no asserted effective starting length.
+
+\topic{Using the actual restrictions in every interval}
+Since $Y$ determines $T$ and $Y_I$ determines $T_I$,
+\begin{align*}
+ h+\rho&=\HH(T)+\HH(Y\mid T)\\
+ &\le s(J+d_*)-\lambda+\sum_I\{\HH(Y_I)-\HH(T_I)\}\\
+ &\le s(J+d_*)-\lambda+(s+1)h-c_jM
+               -s(m+d_*)+\sum_I D_I+o(m).
+\end{align*}
+Here $\HH(Y_I)\le\log|\VV_I|$. Substituting $m=h+J+O(1)$ gives
+\begin{equation}
+             \boxed{\lambda\ge(\rho+c_jM)/19-o(m).}
+             \label{entropybound}
+\end{equation}
+No independence between intervals is required. The independent parity law on page~\pageref{moments} was only a counting device for each separate interval.
+
+\newpage
+\section{An upper bound in terms of observed frequency}\label{upper}
+Count bins within the chosen stratum and size band. Say a pattern occurs at a bin if a counted pair there has that pattern. Include the normal and position choices in the pattern. For the $q$ words use either of the following records.
+\begin{itemize}
+\item A \emph{fine history} specifies $T$ on the $q-j$ free slots and the exact integer link differences for all $q$ words relative to the reference.
+\item A \emph{link pattern} specifies just those $q-1$ exact integer differences.
+\end{itemize}
+The additions to $T$ cost $O(\log m)$ bits by (\ref{link}) and the normal equations. A fixed pattern in one bin has at most $2^b$ placements by specifying the reference. The $q$ links then translate by one common integer between any two placements.
+
+\topic{Frequency bound}
+For any collection $\mathcal A$ of the pairs in (\ref{mass}) whose fine histories each occur in at most $2^L$ distinct bins, put
+\[
+ B_q(L)=s(J+d_*)+L+b-h,\qquad s=q-j-1 .
+\]
+Then
+\begin{equation}
+ \boxed{\displaystyle
+ \log \frac{|\mathcal A|}{R2^C}
+ \ \le\ 3jM+(12-q)b+\frac{19B_q(L)-c_jM}{20}+o(m).}
+ \label{freq}
+\end{equation}
+The inequality is for nonempty collections. Indeed the induced set of distinct free placements at fixed normal and position choices has $\rho\le B_q(L)-\lambda+o(m)$ by conditioning on $T$. Use (\ref{entropybound}), solve for $\rho$ and apply (\ref{mult}). For link patterns alone one may also use
+\begin{equation}
+ \log \frac{|\mathcal A|}{R2^C}
+ \ \le\ 3jM+(12-q)b+sJ+L+b-h+o(m).
+ \label{plain}
+\end{equation}
+There are at most $2^{sJ+o(m)}$ choices of free link differences by (\ref{link}).
+
+When the frequency bound holds for all the pairs, divide the resulting count by $(1-2^{-0.19M})2^{2\ell}$ to bound the number of families. For a subset of pairs it bounds their contribution at the corresponding weight. No assumption about the distribution of the frequencies is needed.
+
+\newpage
+\section{Necessary recurrence at the same pairs}\label{necessary}
+\topic{Theorem 4. Simultaneous recurrence}
+In a band of rank $j$, one can set aside $R2^{C+r+\ell+o(m)}$ ordered pairs so that every remaining pair has all four frequencies below as \emph{strict lower bounds}. Entries are exponents in units of $M$. The counts of bins for these tests use the original band before setting pairs aside.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Fine history} & \multicolumn{2}{c}{Link pattern}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Rank & Six extra & All twelve & Six extra & All twelve\\\midrule
+0 & 697067 & 394470 & 699664 & 400148\\
+1 & 749372 & 446776 & 749684 & 450168\\
+2 & 801388 & 498791 & 801388 & 501872\\\bottomrule
+\end{tabular}
+\end{center}
+For rank two the same pair also satisfies three additional four-word requirements on page~\pageref{four}. The assertion allows that there are no remaining pairs.
+
+\textbf{Proof.} Put
+\[
+        x_q=r+\ell-3jM-(12-q)b .
+\]
+In (\ref{freq}) a test at or below the following value of $L$ suffices to set aside the affected pairs,
+\begin{equation}
+        L_q^{\rm fine}=h+x_q-b-s(J+d_*)+(x_q+c_jM)/19 .
+        \label{flimit}
+\end{equation}
+For instance at rank two and $q=6$, $s=3$, $c_j=61620$ and $x_6\ge 7.87M-O(1)$. Thus $L_6^{\rm fine}>801388M$ eventually. The first two columns follow by substituting $h\ge0.94995552m-O(1)$, $J\le0.05004448m+O(1)$ and the bounds on $b,d_*,\ell$.
+
+For the link pattern of the six extra words, use the better of (\ref{flimit}) and the value $h+x_6-b-sJ$ supplied by (\ref{plain}). A link pattern occurring rarely also has every refinement occurring rarely. This gives the third column. We next prove the last column, where using the six-word estimate inside the twelve-word count improves the line case.
+
+\newpage
+\section{All twelve links moving together}\label{joint}
+Keep all twelve positions. At fixed normals and positions sample uniformly from the distinct free placements in the collection with an infrequent twelve-word link pattern. Call this random tuple $Y_{12}$. Drop the original six words to obtain $Y_6$. Put $\rho_q=\HH(Y_q)-h$. Then
+\[
+                   \rho_6\ge\rho_{12}-6b
+\]
+since any retained word determines the bin. The proof of (\ref{entropybound}) used only the entropy of the placement law, so it applies also to this possibly nonuniform $Y_6$.
+
+Let $T_6$ be the resulting fine history. With $s_6=5-j$, put
+\[
+          \lambda_6=s_6(J+d_*)-\HH(T_6).
+\]
+Given $T_6$, the exact twelve-word link pattern costs at most $6J+o(m)$ bits. Restore the extra words' differences with polynomial ambiguity, then specify one signed remainder difference and a lift for each of the original six words. If each such link pattern is present in at most $2^L$ bins, then
+\begin{align*}
+ h+\rho_{12}
+ &\le s_6(J+d_*)-\lambda_6+6J+L+b+o(m),\\
+ \lambda_6&\ge(\rho_{12}-6b+c_j M)/19-o(m).
+\end{align*}
+Thus the contribution meets the allowed count whenever
+\begin{equation}
+ L\le
+ \max\{L_6^{\rm fine},\,h+x_6-b-s_6J\}-6(J-b).
+ \label{twelve}
+\end{equation}
+For the first term substitute $x_{12}=x_6+6b$ in the two inequalities. The second is (\ref{plain}) directly for $q=12$. Apply (\ref{mult}) in either case.
+
+For rank two the right side of (\ref{twelve}) is at least $501872.39M-O(1)$, whereas using the gap count alone gives $500188.82M-O(1)$ with the same input bounds. The gain comes from the two parity tests on the extra words. The assertion fixes the eleven integer differences from one of the twelve words. It does not require the same anchor record at different bins.
+
+\newpage
+\section{Three more tests for a line}\label{four}
+Take any two positions of the triples and their two mates. These four words satisfy one homogeneous equation on remainders with coefficients $a,c$ of magnitudes at most $2H^2$. They are the corresponding coordinates of the primitive direction with one sign reversed. Divide by the common divisor to make at least one odd.
+
+Use these four words as the projection, keeping three free words. The single-output proof of Lemma~3 applies with $E=2$, so the cost exceeds $33530M$ up to sublinear errors by (\ref{gain}). Charge $6M+o(m)$ bits for the two original normals. This fixes the whole line direction. To finish the tuple after restoring the four, choose the original six and the remaining word of the first triple. The remaining word of the second triple is forced up to polynomial lifts because one known difference determines the line parameter.
+
+Thus the multiplicity factor in (\ref{mult}) is $2^{C+6M+7b+o(m)}$. Use (\ref{flimit}) with $s=2$, $c=33530$ and
+\[
+                   x_4=r+\ell-6M-7b\ge -117.28M-O(1).
+\]
+It suffices that
+\begin{equation}
+ L\le h+x_4-b-2(J+d_*)+(x_4+33530M)/19 .
+ \label{fourlimit}
+\end{equation}
+This exceeds $850340M$ eventually. Thus each of the three aligned four-word fine histories must occur in more than $2^{0.850340m}$ bins outside the allowed exceptions. A union bound over these three tests and the four on page~\pageref{necessary} completes the proof of Theorem~4. \hfill$\square$
+
+\topic{What simultaneous means here}
+The original pair is the same in all the tests. Each of the three projected histories may recur with different completions elsewhere. Only the twelve-word test fixes the alignment of both full triples with the original six. Even there the axes at other placements can have different changes. Within a particular rectangle its four corners preserve every tested difference.
+
+\newpage
+\section{How many families remain to be counted?}\label{remaining}
+Call a pair recurrent when it clears all applicable thresholds of Theorem~4 in its original band. Write $P_j^+(\ell)$ for the number of these ordered pairs. All the joint key requirements are retained.
+
+\topic{Corollary 5. The contribution of the recurring patterns}
+For the number $\NN_j(\ell)$ of large families in a band,
+\begin{equation}
+ \frac{P_j^+(\ell)}{2^{2\ell+2}}\le\NN_j(\ell)
+ \le R2^{C+r-\ell+o(m)}
+              +\frac{P_j^+(\ell)}{(1-2^{-0.19M})2^{2\ell}} .
+ \label{population}
+\end{equation}
+This follows directly from (\ref{mass}) and Theorem~4. In particular a collection of families in each of which at least half of the counted pairs fail some frequency threshold is already within the required bound.
+
+A failure with exponential margin also requires many distinct bins. In a band with $Z_j(\ell)\ge R2^{C+r+\epsilon m}$, let $B$ count the bins supporting any of its families. Each bin supports at most $O(1)2^{6b+C+\delta+21.25jM+o(m)}$ families by the row count. Therefore
+\[
+ B\ge R2^{r+\epsilon m-6b-\delta-21.25jM-\ell-o(m)} .
+\]
+This counts occupied bins. Theorem~4 instead lower bounds recurrence of a fixed pattern.
+
+\topic{The unanswered inequality}
+Since there are only $O(m)$ bands, (\ref{target}) is now equivalent to
+\begin{equation}
+ \boxed{\displaystyle
+          P_j^+(\ell)\ \stackrel{?}{\le}\ R2^{C+r+\ell+o(m)}
+               \qquad(j=0,1,2).}
+ \label{open}
+\end{equation}
+Necessity follows from the upper bound in (\ref{mass}). A sharp answer requires counting how many patterns can clear all the thresholds while passing the two individual key tables. The arithmetic comparison model of [1] omits the local parity restrictions used in Lemma~3. Neither that model nor the finite counts below establish (\ref{open}) for genuine keys.
+
+\newpage
+\section{How many distinct keys can participate?}\label{keys}
+A family counts triples at a row. Each triple has up to six orders in its omitted slots, and a fixed ordered nine determines the key. The following bound changes the unit of counting to the key.
+
+\topic{Corollary 6. Keys with a prescribed participation level}
+For a key $K$ count the distinct rooted incidences of $K$ for which \emph{some} projection places the omitted triple in a large family of rank $j$. Denote the count by $A_j(K)$. For any $a\ge0$,
+\begin{equation}
+ \#\{K:A_j(K)\ge 2^{S+w+C-a}\}
+ \le R\,2^{-S-\sigma_j M+a+o(m)},
+ \quad
+ \begin{array}{l}
+  \sigma_0=282.67,\\
+  \sigma_1=363.7295,\\
+  \sigma_2=467.6295 .
+ \end{array}
+ \label{perkey}
+\end{equation}
+Indeed $\sum_K A_j(K)\le 6Z_j$. Sum (\ref{raw}) over the $O(m)$ size bands, divide by the threshold and use $w=1276M+O(1)$. The same proof bounds the number meeting several participation requirements by the minimum of the corresponding bounds.
+
+For example, each retained key under [1, (4)] and its grid retention argument has $2^{S+w+C+o(m)}$ incidences. If an asymptotically nonvanishing fraction of its incidences supports each rank, the strongest bound is $R2^{-S-467.6295M+o(m)}$. This still leaves $84.3705M$ bits to the population target. The same coefficient applies if the three fractions are $2^{-o(m)}$.
+
+\topic{Two meanings of simultaneous support}
+Within one row the disjoint final families from [1] assign any particular triple at most one rank. Corollary~6 allows the same key to participate through different projections or placements. Its bounds also apply if one requires all ranks at a single incidence through different projections. If just one appearance at each rank suffices, the cap from Proposition~1 still bounds the count by $R2^{-S-282.67M+o(m)}$. We have no additional saving in that case.
+
+The finite test on the next two pages asks about the existence of different partner sets through the very same triple and rectangle, before imposing a disjoint partition. It counts each such key once regardless of how frequently it participates.
+
+\newpage
+\section{A finite measure of simultaneous support}\label{finite}
+Use the two genuine Collatz histories of [1, pp.~18--21] at length 52, weight 33 and reduced depth 13. Thus $D=3^{33}$, $A=2^{65}$ and $G=3^{25}$. No anchor record is used. The five pieces have lengths $(4,7,20,11,10)$, weights $(3,5,12,7,6)$ and first minima at $(0,0,20,0,10)$.
+
+The six fixed words share the early and tail pieces. In the increasing list of middle links numbered from zero, the indices of these words are
+\[
+ \begin{array}{ll}
+ 1&3881,\ 7507,\ 1874,\ 8763,\ 8335,\ 3228,\\
+ 2&3853,\ 544,\ 3318,\ 4828,\ 8306,\ 2698 .
+ \end{array}
+\]
+A completing key here is an unordered triple of labels, each giving a second-axis offset, a middle index, a tail row offset and a tail column offset. The first axis has two levels, both used. For a key let $Y$ be its supported second-axis levels. Build its own terminal table from exact quotient agreement for all nine words. Repeatedly require $a$ rows per occupied column, $b'$ columns per occupied row, and $ab'$ cells overall. Write $Z$ for the stable table. Require $|Y|\ge2$ and $K\le2|Y||Z|<2K$.
+
+\topic{Holding all corners fixed}
+An unrooted rectangle fixes two different levels in $Y$ and a cell in $Z$. It gives four rooted rectangles. At a common rectangle use a graph on all present keys. Join disjoint triples $t,t'$ according to the following rules.
+\begin{enumerate}
+ \item Sort each triple by relative remainder. Test $a_1\cdot y(t)=a_2\cdot y(t')$ with both coefficient vectors of height at most $H_0$ and at least two nonzero entries each. Drop the edge if any equality has $a_1\ne a_2$.
+ \item Color the edge by the set of all common normals $a_1=a_2$ giving equality. The empty color has rank zero. Other ranks are the dimensions of the rational spans.
+\end{enumerate}
+The cutoff $H_0$ is 1, 2 or 3. By [1, p.~21] these equalities lift to exact link equalities for this profile. This finite test omits the other five coefficients, nonzero errors and the asymptotic splitting procedure.
+
+\newpage
+\section{Which keys participate?}\label{numbers}
+A key participates at size $s_0$ and rank $j$ if it belongs to an $s_0$-vertex clique of a single color of rank $j$ on one rectangle. Every pair must pass, so all members conserve the same weighted sums there. A key participates simultaneously at all ranks if it has such a clique for each rank on the \emph{same} rectangle. Its partners can differ by rank. A single edge has just one color.
+
+\topic{History 1, quotas $(6,6)$, band $[240,480)$, height one}
+Among 2,881 keys, 11,216 rooted rectangles and 3,177 distinct root bins, the numbers below count each supporting object once per column.
+\begin{center}
+\begin{tabular}{@{}clrrrr@{}}
+\toprule
+Size & Object & Rank 0 & Rank 1 & Rank 2 & All three\\\midrule
+2 & Keys & 2,876 & 946 & 2 & 2\\
+  & Rectangles & 9,480 & 4,716 & 36 & 36\\
+  & Bins & 2,895 & 2,140 & 36 & 36\\\midrule
+3 & Keys & 2,860 & 61 & 0 & 0\\
+  & Rectangles & 7,500 & 216 & 0 & 0\\
+  & Bins & 2,477 & 214 & 0 & 0\\\midrule
+4 & Keys & 2,860 & 0 & 0 & 0\\
+  & Rectangles & 6,052 & 0 & 0 & 0\\
+  & Bins & 2,256 & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+
+The first row gives 99.83\%, 32.84\% and 0.0694\% of keys, respectively. Across the $1{,}106{,}352$ key and rooted rectangle incidences, only 72 pass all three size-two tests together. These measurements have different denominators.
+
+\topic{Changing the history}
+Keeping the quotas, band and cutoff but taking history 2 leaves 223 keys. Of these, 203 participate at rank zero and two participate at rank one at size two. No rank-two pair occurs. At size three, 45 keys still participate at rank zero. At size four none participate at any rank. Each count refers to the specified histories only.
+
+\newpage
+\section{Why more rectangles need not mean more keys}\label{overlap}
+For a pair of keys put $c=|Y\cap Y'|$ and $z_0=|Z\cap Z'|$. It occurs on $2c(c-1)z_0$ rooted rectangles. This is the product of two first-axis orientations, an ordered pair of second-axis levels and the common terminal choices.
+
+\topic{The two rank-two pairs at height one}
+For history 1 and $(a,b')=(6,6)$ the band $[240,480)$ gives the pair on page 20 of [1]. Its two tables have sizes 264 and 388 including the early choices. Here $c=2$ and $z_0=9$, so there are 36 rooted rectangles.
+
+The bands $[320,640)$ and $[440,880)$ give a different pair. Its two keys have size 504 each and use these labels, with the order within each column immaterial.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+First key & Second key\\\midrule
+$(0,288,0,108)$ & $(0,868,0,128)$\\
+$(0,6849,0,108)$ & $(0,8046,0,128)$\\
+$(0,8332,288,108)$ & $(0,9325,288,128)$\\\bottomrule
+\end{tabular}
+\end{center}
+Now $c=7$ and $z_0=12$. This gives 1,008 rooted rectangles in each of those two bands, using 168 distinct root bins. Adding the bands double counts the pair.
+
+\topic{Across the 42 tests}
+There are seven quota and band choices per history, each at three coefficient cutoffs. The table gives the number of tests admitting at least one witness at each size.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Size & Rank 0 & Rank 1 & Rank 2 & All three on one key\\\midrule
+2 & 30 & 27 & 9 & 9\\
+3 & 29 & 9 & 0 & 0\\
+4 & 18 & 0 & 0 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+The nine size-two tests in the last column come from three overlapping bands at three heights. The rows describe exhaustive searches within the experiment. They do not provide independent samples of the asymptotic incidence law.
+
+\newpage
+\section{Checks and sources}
+\topic{Reproduction}
+Run \texttt{make family-frequency} from the repository root to build the note. Run \texttt{make reproduce-family-frequency} to regenerate the table and compare it byte for byte. The 126 rows are in \texttt{data/family\_frequency.csv}. The standard suite \texttt{make check} includes the independent verification.
+\begin{itemize}
+ \item \texttt{src/family\_frequency.py} builds the stable tables, groups rectangles with identical sets of available keys and joins signed remainder sums. For each key it searches its same-color neighbors for a clique of one smaller size. The last four columns impose simultaneous participation before taking unions over rectangles.
+ \item \texttt{src/check\_family\_frequency.py} reconstructs the key tables by whole-word division. It uses integer links modulo $D$ to identify candidate equalities and tests equality of the signed remainder sums. It verifies membership in triangles and four-vertex cliques via common neighbors. Edge counts are checked against \texttt{data/triple\_forms.csv}. The total numbers of keys and rooted rectangles are checked against \texttt{data/rectangle\_pairs.csv}.
+ \item The same checker verifies (\ref{gain}) and the recurrence constants with rational log bounds. At length four and bias $0.63$ it enumerates the actual input laws for five choices of slopes and every additive offset. These small cases test the joint moment inequality with and without unequal binary delays. The proof on pages~\pageref{moments}--\pageref{cost} covers arbitrary interval lengths.
+\end{itemize}
+
+\topic{Earlier results used here}
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+ \item \forms. Family construction, comparison range, equation (30) on page 27 and finite histories.
+ \item \rectnote. Projection costs and the actual rooted grids.
+ \item \transfer. Theorem 5 on average pair loads.
+ \item \cores. Theorem 3 on the number of extensions after fixing an interval of local differences.
+\end{enumerate}
+\callout{The recurrence restrictions concern the minimum-weight comparison only. The independent uniform upper price coefficient $45.609595$ from [1] is unchanged. The target $45$ remains open.}
+\end{document}
