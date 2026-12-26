@@ -1,0 +1,690 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Joint support of two Collatz keys},pdfsubject={Aggregate bounds for recurrent translations}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Joint support of two Collatz keys}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The same two tables across bins}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\rectnote}{\refnote{d42c89929213c73f08a6203f1fb78cf4a2033a87}{rectangle-pairs}{Six words on a rectangle}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\T}{\mathcal T}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\forms}{\refnote{1afbc317e6fa44d6ea68a00c2c5a92dde87db216}{triple-forms}{Conserved forms on Collatz rectangles}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\prior}{\refnote{d392c9e907ab5885c2a6b8b2bc727db44d321b1d}{family-frequency}{Frequency of conserved families}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\AAp}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\touch}{\mathcal D}
+\newcommand{\opp}{K'}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Joint support of two Collatz keys\par}
+{\sffamily\large\color{sea}Counting recurrent translations with both terminal tables in force\par}
+\smallskip
+\callout{The earlier test fixes integer differences across bins. Here we bound the combined contribution of patterns that rarely reuse the same two keys or the same terminal choices. A possible excess must survive all the tests on pages~\pageref{peel}--\pageref{remaining}. Its total size remains open.}
+
+\section{What must repeat together?}
+At the minimum weight, consider the recurrent ordered pairs of [1, (22), p.~15]. Each uses twelve words, obtained by adjoining two disjoint triples to the same six. Each nine must pass its own key table at all four corners of a rectangle.
+
+\topic{A consequence for two conserved forms}
+An exponential excess at rank two requires more than $2^{0.028779m}$ different bins with the \emph{same two complete keys and the same twelve suffixes}. Both terminal choices are fixed after the individual deletions. If we leave the early anchor records unspecified, the required number exceeds $2^{0.470479m}$ with all local link differences still fixed. The earlier twelve-link threshold of $2^{0.501872m}$ allows the suffixes and local differences to change.
+
+\topic{How much of the population is controlled?}
+Let $M=10^{-6}m$. A fraction below means the number of actual pair occurrences divided by the geometric mean of the two separate capacities, as defined on page~\pageref{overlap}. Sum over \emph{all} pairs or terminal cells at or below the indicated fraction. Each sum meets the rate required by [1, (22)].
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rank & Both keys fixed & Both keys and terminal cell fixed\\\midrule
+0 & $2^{-151880M}$ & $2^{-145050M}$\\
+1 & $2^{-100335M}$ & $2^{-95632M}$\\
+2 & $2^{-48839M}$ & $2^{-46173M}$\\\bottomrule
+\end{tabular}
+\end{center}
+The second column of fractions uses the early choices available at a single cell. Theorem~9 on page~\pageref{many} also forces the simultaneous repetition of 42 words at rank two.
+
+\newpage
+\section{Which arithmetic population?}\label{setup}
+Logs are binary. Use the comparison stratum of [1, pp.~2--3]. Write
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad
+ k=\ceil{pm},\quad h=\floor{mH_2(k/m)},\quad M=10^{-6}m .
+\]
+For a parity word $x$ of weight $k$, let $W(t)$ count ones before $t$, and require $e_t=\alpha W(t)-t\ge0$ at every cut including the endpoints. Set
+\begin{align*}
+ C(x)&=\sum_{i:x_i=1}2^i3^{k-W(i+1)},&
+ D&=3^k,\qquad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},&
+ G&=3^{\floor{\log_3(2V+1)}},\qquad R=D/G .
+\end{align*}
+Put $J=\floor{\log V}=(1-d)m+O(1)$. Then $\log G=J+O(1)$ and $\log R=h+O(1)$. With least nonnegative residues, the exact quotient and remainder are
+\begin{equation}
+ [A^{-1}C(x)]_D=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G .
+ \label{division}
+\end{equation}
+The twelve words at a root have a common $z$. With anchor $x_0$ in the six, write $g(x)=\nu(x)-\nu(x_0)$. Then $C(x)-C(x_0)\equiv Ag(x)\pmod D$. Survival gives $0\le C(x)\le kD/3$ termwise. Each remainder and bin allow $O(m)$ words since a link of fixed weight determines all the parities by successive binary digits.
+
+\topic{Profiles}
+The common profile fixes $O(\sqrt m)$ fine pieces of lengths $B_i\le\ceil{\sqrt m}$, weights $v_i$ and first height minima. Let $P_i$ be the local link on $[t_i,t_{i+1})$. Define
+\begin{align*}
+ d_i&= e_{t_{i+1}}-\min_{[t_i,t_{i+1}]} e,\qquad
+ \omega_i=e_{t_i}-\min_{[t_i,t_{i+1}]}e,\\
+ l_i&=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ S_i&=9l_i-8(B_i+d_i)-a_i .
+\end{align*}
+Here $a_i$ is the anchor record cost of [2, p.~3], zero if omitted. Subscripts on collections denote sums. Write $d_*=\sum d_i\le520M$, $a_*=\sum a_i\le441700M$, $S=\sum S_i$. In particular $\sum l_i=h+O(1)$.
+
+\newpage
+\section{A separate terminal decision for each key}\label{tables}
+A key $K$ specifies the eight lists of differences $P_i(x)-P_i(x_0)$ from its anchor and the anchor's records. These records describe the lengths of groups of four odd steps. At a fixed type their number on any set $I$ of pieces is at most $2^{a_I+o(m)}$ by [3, p.~3]. The record of a given anchor is unique.
+
+Let $t_f$ be the last fine cut with $3^{k-W(t_f)}\ge G$. Write $P$ for the pieces before this cut and $T$ for the remaining ones. Let $\mathcal L_i(K)$ be the set of possible anchor pieces admitting all eight translations with the profile and record fixed. Their choices determine every slot in the nine.
+
+\topic{The actual tail table}
+At each tail choice compute (\ref{division}) for all nine. Equivalently, take the centered $g$ values from their signed link differences and require
+\begin{equation}
+         -\min g\le\nu(x_0)\le G-1-\max g,
+         \label{terminal}
+\end{equation}
+including the zero of the anchor. Reject differences with no representative of magnitude below $G$. Every early contribution is a multiple of $G$ in (\ref{division}), so the tail alone fixes $\nu(x_0)$.
+
+For each subset $I$ of $T$, remove exterior classes with fewer than $2^{S_I-10.8M}$ choices when the other tail pieces are fixed. Repeat to stability as in [3, pp.~3--4] at $q=0$. Denote the actual set of remaining anchor tails by $\ZZ_K$ and its size by $z_K$. In particular $z_K\ge2^{S_T-10.8M}$ for a nonempty key. The size band is
+\begin{equation}
+       2^{S+w}\le z_K\prod_{i\in P}|\LL_i(K)|<2^{S+w+1},
+       \qquad w=1276M+O(1).
+       \label{key}
+\end{equation}
+Use the selected bin range $2^{b-1}< f_z\le2^b$ of [2] with $b\le125.15M+O(1)$ and the retained grids of [4]. The number of keys obeys
+\begin{equation}
+       F\le R2^{-S-282.67M+o(m)}
+       \label{cap}
+\end{equation}
+by [1, Proposition 1], using the capped load estimate of [3, Theorem 5]. This counts all the retained keys in a stratum before restricting their incidences to one family size.
+
+\newpage
+\section{The count to be bounded}\label{target}
+Fix the two axes of [1] in a stratum. A rooted incidence specifies an ordered nine and two changes, one nonzero change on each axis, occurring together in a retained grid. Count it once even if it has several grid extensions. Each change translates all links by the same amount. The early changes preserve the low labels, relative links and exact quotient agreement.
+
+A row fixes six positions including the anchor, their words, and both changes. A family consists of completing triples sorted by $(g,C(x)-C(x_0))$. The partition of [2] is disjoint in each row. For rank $j=0,1,2$, put $s=3-j$. Within a family, the vectors of three $g$ values have $j$ independent conserved integer forms with coefficients of magnitude at most $2^M$. Their rational span contains no coordinate vector.
+
+\topic{Size band and pair tests}
+Fix $\ell\ge(83.27-21.25j)M$ and take families with $2^\ell\le|\FF|<2^{\ell+1}$. Let $\BB$ consist of the ordered disjoint pairs in these families passing [2, (18)]. Let $\AAp_0$ be the subset passing every applicable recurrence threshold of [1, Theorem 4] in the original band. In particular the twelve links up to translation must occur in more than $2^{0.400148m},2^{0.450168m},2^{0.501872m}$ bins respectively. The other tests of [1] are retained as well.
+
+Write $C$ for the log number of two-axis changes up to $o(m)$, distinct from $C(x)$. With $r=w-552M=724M+O(1)$ define the budget
+\begin{equation}
+        B_*=R2^{C+r+\ell},\qquad
+        |\AAp_0|=P_j^+(\ell)\ \stackrel{?}{\le}\ B_*2^{o(m)} .
+        \label{goal}
+\end{equation}
+This is [1, (22), p.~15]. We use two prior facts, with $Z=\sum_{\FF}|\FF|$ in this band over the rows,
+\begin{equation}
+ |\BB\setminus\AAp_0|\le B_*2^{o(m)},\qquad
+ (1-2^{-0.19M})2^\ell Z\le|\BB|\le 2^{\ell+1} Z .
+ \label{dense}
+\end{equation}
+They follow from [1, Theorem 4 and (6)]. Give every triple occurrence at a row one witnessing order and hence one key, once and for all. This choice is independent of its partner. The six positions and permutations have boundedly many possibilities.
+
+\newpage
+\section{The two fractions}\label{overlap}
+For a key let $L_i=|\LL_i(K)|$ and $L_X=\prod_{i\in X} L_i$ on a set of early pieces. For the two axes $I_1,I_2$ put
+\[
+ E_K=L_P(L_{I_1}-1)(L_{I_2}-1),\qquad V_K=z_K E_K .
+\]
+This counts early roots and two nontrivial changes per terminal cell before the bin and grid restrictions. The two axes have exponentially many choices in the strata of [4, Proposition 2]. Their combined log size is $C+o(m)$. Thus $V_K=2^{S+w+C+o(m)}$. Define $E_{KK'}$ by replacing the lists by their intersections and put $z_{KK'}=|\ZZ_K\cap\ZZ_{K'}|$. The keys must agree on the six shared histories, orders there and the anchor record. Separate the finite position choices if necessary.
+
+\topic{Actual counts over a subset of the pairs}
+For $\AAp\subseteq\AAp_0$ let $m_{KK'\tau}$ count its ordered occurrences at one common anchor tail $\tau$. Write $m_{KK'}=\sum_\tau m_{KK'\tau}$. Include the position choices in the indices. Fixing the two keys, anchor and changes specifies the pair. Therefore
+\begin{equation}
+  m_{KK'\tau}\le E_{KK'},\qquad
+  m_{KK'}\le E_{KK'} z_{KK'} .
+  \label{envelope}
+\end{equation}
+Use the following two fractions whenever the counts are positive,
+\begin{equation}
+    q_{KK'\tau}=\frac{m_{KK'\tau}}{\sqrt{E_K E_{K'}}},\qquad
+    p_{KK'}=\frac{m_{KK'}}{\sqrt{V_K V_{K'}}}.
+    \label{fractions}
+\end{equation}
+They lie in $(0,1]$. In particular
+\[
+  p_{KK'}\le
+  \frac{E_{KK'}}{\sqrt{E_K E_{K'}}}
+  \frac{z_{KK'}}{\sqrt{z_K z_{K'}}}.
+\]
+The product on the right can be computed directly from the two tables. Apply the deletions to each separately. Deleting again in their intersection could remove valid pairs. The fractions on the left and in (\ref{fractions}) use the actual bin range, grids, family partition and all pair tests.
+
+\newpage
+\section{Reconstruction from an actual suffix}\label{reverse}
+Write $e=e_{t_f}$ and $a_0=-\log(1-p)$. Then $0\le e\le d_P\le520M$, and
+\begin{equation}
+ B_T=J+e+o(m),\qquad v_T=pJ+o(m),\qquad
+ l_T=dJ+a_0e+o(m).
+ \label{tail}
+\end{equation}
+In fact $3^{v_T}$ is at least $G$ and overshoots it by at most one fine piece in the exponent. The length identity follows by subtracting heights. Substitution in the Bernoulli information gives the third identity.
+
+\topic{Lemma 1. Reading the earlier pieces from the right}
+After prescribing both actual suffixes of a pair in one bin, the earlier scalar difference history costs at most
+\begin{equation}
+       \Omega_P+o(m),\qquad
+       \Omega_P=\sum_{i\in P}\omega_i=d_P-e
+       \label{back}
+\end{equation}
+bits. With an entire signed link difference fixed but no suffix prescribed, the whole scalar history costs at most $d_*+o(m)$ bits.
+
+\textbf{Proof.} The suffixes give both remainders by (\ref{division}), hence the signed link difference modulo $D$. Its integer lift has $O(m)$ possibilities. Subtract the known suffix contribution and divide out $3^{v_T}$. In the remaining prefix ending with piece $i$ the difference takes the form
+\[
+      3^{v_i}L_{\rm previous}+2^{t_i}T_i,\qquad
+      T_i=P_i(y)-P_i(x).
+\]
+Modulo $3^{v_i}$ this fixes $T_i$ in one residue class. Each individual local link is at most $m2^{B_i+d_i}$ by the minimum height on its piece. The number of lifts therefore costs at most $B_i+d_i-\alpha v_i+O(\log m)=\omega_i+O(\log m)$. Read from the right until the prefix is exhausted. The height terms telescope. For a full history the analogous charge is $d_*-e_m\le d_*$. \hfill$\square$
+
+For two nines sharing six, a specified twelve-word suffix consequently allows at most $2^{11\Omega_P+a_P+o(m)}$ pairs of keys. There are eleven differences and only one record on each earlier piece. The anchor suffix already gives its own record on $T$.
+
+\newpage
+\section{Counting suffixes with conserved forms}\label{parity}
+Fix the positions and a chosen basis of $j$ normals. There are at most $2^{3jM+o(m)}$ such choices. Put $s=3-j$. The following estimate counts all twelve suffixes jointly, before any pruning.
+
+\topic{Lemma 2. The cost at one cut}
+Let $u=0,0.23,0.22$ according as $j=0,1,2$. Write
+\begin{align*}
+ A_j&=1+j(2p-1)^3u+(j-1)(2p-1)^2u^2,\\
+ K_u&=p\log(1+u)+(1-p)\log(1-u),\\
+ g_j&=J(jK_u-\log A_j)-j^2 M(1+\log(1+u)),\\
+ \beta_j&=\log A_j-j\log(1-u)+j,\qquad
+ G_j(e)=g_j-\beta_j e .
+\end{align*}
+At that basis the number of possible twelve-word tails is at most
+\begin{equation}
+                2^{(9+s)l_T-G_j(e)+o(m)} .
+                \label{suffixcount}
+\end{equation}
+On the initial interval ending at the last fine cut at or before $J$, the corresponding count is at most $2^{(9+s)dJ-g_j+o(m)}$.
+
+\topic{The carry is an integer}
+Write $\Phi(C)=\sum_{i=1}^3 n_i(C(x_i')-C(x_i))$ for an integer normal in the rational span. Equal weighted sums of remainders imply $D\mid\Phi(C)$. For any cut $a$ at the common weight, write a full link as $3^{k-W(a)}C_{<a}+2^a C_{\ge a}$. It follows that
+\[
+     Q_a=\Phi(C_{\ge a})/3^{k-W(a)}\in\Z,\qquad
+     |Q_a|\ll m\|n\|_\infty 2^{e_a}.
+\]
+Each suffix summand divided by its denominator is at most $2^{e_a}/3$. For a block starting at $a$, of length $B$ and weight $v$, the input yielding its parities is $X=-3^{-v}P_{\rm block}\bmod 2^B$. Splitting the suffix once more at the block end gives $\Phi(X)=-Q_a\bmod 2^B$. We allow all these carries, including nonzero multiples in the original link equation.
+
+\newpage
+\section{Why the dependent tests are joint}\label{proofparity}
+\topic{Proof of Lemma 2}
+For a plane choose an odd pivot of a primitive normal and another nonzero coordinate $i$. In a line take its primitive direction $v'$ from the cross product. Every component is nonzero, some $v'_i$ is odd and $\|v'\|_\infty\le2^{2M+1}$. Use the two forms $v'_i\Delta C_l-v'_l\Delta C_i$ for $l\ne i$. The carries for all $j$ equations cost at most $j(jM+e_a)+o(m)$ bits.
+
+In each case the omitted inputs have the form
+\[
+         X_l'=X_l+c_l(X_i'-X_i)+b_l\pmod{2^B}.
+\]
+The denominator of $c_l$ is odd, the binary valuation $s_l=\nu_2(c_l)$ is at most $jM+O(1)$ and $b_l$ is known given the carries and the unused free inputs. Use independent Bernoulli parity strings at bias $p$ on the $9+s$ free slots. The input bits are their parity bits up to flips depending only on lower bits, by iteration of the shortcut map.
+
+Reveal the low $s_l$ bits of each $X_l$ first. At step $t$ read bits $t$ of $X_i,X_i'$ and bits $t+s_l$ of $X_l$. As in [1, pp.~8--9], each new dependent parity sign $S_l$ is a predictable sign times the product of three fresh signs of mean $2p-1$, assigning $+1$ to odd. Two dependent products share two signs. Thus
+\[
+       \E\left[\prod_l(1+uS_l)\ \middle|\ \text{earlier reveals}\right]\le A_j .
+\]
+Iterate up to the common stopping time $B-\max s_l$. Use $1+u$ per unpaired bit. For each dependent parity string of the required weight the product is $(1+u)^v(1-u)^{B-v}$. Every free tuple of the required weights has mass $2^{-(9+s)l_{\rm block}}$. The carries and the free inputs determine every omitted string, so the bound counts full tuples even if several carries work.
+
+For the tail use (\ref{tail}). The resulting log saving is at least $G_j(e)-o(m)$. For the prefix, $e_a=0$, $B=J+o(m)$ and $v\ge pB$. The free information is at most $dJ+o(m)$ and the required product only increases. For rank zero the free string count alone suffices. \hfill$\square$
+
+\newpage
+\section{Charging all pairs at a common terminal cell}\label{charge}
+For a key $K$ and a tail $\tau\in\ZZ_K$, let the possible mates be keys $K'$ sharing the six, admitting $\tau$ and satisfying the prescribed rank equations for some basis. It suffices to count those realized by at least one of the pairs in the band. Define
+\[
+    W_j=\sum_{K,K'} z_{KK'}\frac{E_K+E_{K'}}2 .
+\]
+Here the sum is over key pairs realized in the band, with boundedly many order and position choices. All common cells may be used for such a pair, because its relative remainders are determined by its keys. The argument also works with just the cells realized.
+
+\topic{Theorem 3. An aggregate estimate}
+Uniformly in the comparison stratum,
+\begin{equation}
+ \begin{split}
+ \log \frac{W_j}{R2^{C+w}}
+ &\le 3jM+s l_T+3\Omega_P\\
+ &\quad+\min\{-282.67M,\ 10.8M-G_j(e)\}+o(m)
+ \end{split}
+ \label{weighted}
+\end{equation}
+when $W_j>0$. Consequently the entire contribution from cells where $q_{KK'\tau}\le 2^{-x}$ is at most $2^{-x}W_j$, also when applied to an arbitrary subset of the original pairs.
+
+\textbf{Proof at rank zero.} Fix $K$ and $\tau$. All three new suffixes cost at most $3l_T$ bits by their Bernoulli masses. Each of the three new earlier histories costs at most $\Omega_P+o(m)$ more by Lemma~1. The records are already given. This bounds the number of $K'$ per terminal choice by $2^{3l_T+3\Omega_P+o(m)}$. Sum with weight $E_K$ over the $z_K$ choices and then over $K$. The resulting factor is $\sum_K V_K\le R2^{C+w-282.67M+o(m)}$ by (\ref{cap}). Interchange the keys for the second weight.
+
+At positive rank, prescribing a remainder alone may leave many choices of suffix. We count all compatible suffixes in one estimate on the next page. That estimate gives the smaller entry of the minimum for both positive ranks. The implication for $q$ follows from the arithmetic and geometric mean inequality.
+\newpage
+\section{Using both terminal tables in the sum}\label{both}
+\topic{Proof of Theorem 3 at positive rank}
+First count the complete tuples of twelve tails. Lemma~2, including the choice of normals, gives the log bound
+\[
+                  3jM+(9+s)l_T-G_j(e)+o(m).
+\]
+The two nines use the same literal anchor tail in each tuple. The earlier key reconstruction on page~\pageref{reverse} costs at most $11\Omega_P+a_P+o(m)$ further bits. This step fixes both keys with a common anchor record. They each have to admit the specified anchor tail after all their deletions.
+
+By (\ref{key}) and $z_K\ge2^{S_T-10.8M}$,
+\[
+              \log E_K \le C+S_P+w+10.8M+o(m).
+\]
+The same bound holds for $K'$. The price of the first nine cancels exactly to first order,
+\begin{align*}
+ 9l_T+8\Omega_P+a_P+S_P
+ &=9h-8(m-B_T+e)+o(m)\\
+ &=h+o(m).
+\end{align*}
+Adding all terms gives (\ref{weighted}) with the second entry. At $e=520M$, $G_1(e)>1447M-o(m)$ and $G_2(e)>2643M-o(m)$. Both gains are decreasing in $e$. This proves the asserted minimum. \hfill$\square$
+
+\topic{The resulting loss cutoffs}
+For $x$ at least
+\begin{equation}
+ 3jM+s l_T+3\Omega_P-\ell+
+      \min\{269.33M,\ 562.8M-G_j(e)\},
+ \label{early}
+\end{equation}
+the contribution with $q\le2^{-x}$ is at most $B_*2^{o(m)}$. Each additional bit in $x$ buys one bit in this estimate. The expression is largest at $d_P=e=520M$ and the lowest $\ell$ in its rank. Indeed $s a_0-3+\beta_j>0$ at positive rank, and $3a_0-3>0$ at rank zero. In units of $M$, the resulting upper bounds are $145050$, $95632$ and $46173$.
+
+\newpage
+\section{Total overlap across the two keys}\label{joint}
+Small common terminal sets can make $p_{KK'}$ small even when $q_{KK'\tau}$ is large. We now charge these pairs together, allowing a different number of common cells for every pair. Use $c_j=0,33560,61620$ for $j=0,1,2$ as in [1, Lemma 3].
+
+\topic{Theorem 4. Two bounds for full overlap}
+For any collection of actual pairs with $p_{KK'}\le2^{-y}$, let $N$ be its size. For $N>0$ put
+\[
+     \rho=\log N-h-C-3jM,\qquad
+     U=sJ+3d_*+w-y .
+\]
+Then
+\begin{equation}
+        \rho\le\min\{U-282.67M,\ (19U-c_jM)/20\}+o(m).
+        \label{jointbound}
+\end{equation}
+Here the fractions may be measured on this collection itself. The individual key tables stay fixed when we pass to a subcollection.
+
+\textbf{First estimate.} For fixed $K$ specify the normals, then the $s$ free signed remainder differences of the other triple at cost $sJ+O(1)$. They fix the remaining remainders by the independent equations. All three link lifts cost $O(\log m)$ more bits by survival. The three extra histories cost at most $3d_*+o(m)$ by Lemma~1. Use (\ref{cap}) and
+\[
+       m_{KK'}\le2^{S+w+C-y+o(m)}.
+\]
+Multiplication gives the first estimate.
+
+\topic{The entropy estimate from [1]}
+Keep the largest group with fixed normals and placement of the free slots. Its size $N_0$ satisfies $\log N_0\ge\log N-3jM-o(m)$. Sample a rooted pair uniformly in that group. Let $Y$ record the original nine and the $s$ free extra words. Let $H$ record only their $8+s$ fine histories from the anchor. Put
+\[
+     \lambda=(8+s)(J+d_*)-\HH(H).
+\]
+The induced law need not be uniform on its different placements. The argument in [1, pp.~9--10] applies to this law.
+
+\newpage
+\section{Entropy with the correct multiplicities}\label{entropy}
+\topic{Proof of the second estimate}
+Given $Y$, recover the other remainders and choose their polynomially many lifts. There are at most $2^{C+o(m)}$ choices of the face. The row and first triple fix its family. Thus $\HH(Y)\ge h+\rho-o(m)$. Equation (15) in [1] gives
+\begin{equation}
+                     19\lambda\ge \rho+c_jM-o(m).
+                     \label{lift}
+\end{equation}
+For clarity, its inputs are twenty consecutive intervals of lengths $m/20+O(\sqrt m)\le J$ on the common profile. With $n=8+s$, the extension theorem [5, Theorem 3] gives $n(B_I+d_I)-\HH(H_I)\le\lambda+o(m)$ on each interval. Lemma 3 of [1] gives $\sum_I\HH(Y_I)\le(n+1)h-c_jM+o(m)$ by counting simultaneous parity tests. Substitute in
+\[
+ \HH(Y)\le\HH(H)+\sum_I\{\HH(Y_I)-\HH(H_I)\}
+\]
+to get (\ref{lift}). No independence between the intervals is used.
+
+For the other direction, fixing $H$ determines the $s$ free signed gaps and the original eight, by assembling their integer lifts. The $j$ missing gaps are fixed by the forms. Allow $jd_*+o(m)$ bits for their histories using Lemma~1 and $a_*+o(m)$ bits for the one record. These choices specify the two complete keys. Thus
+\[
+ \HH(H)\ge\log N_0-jd_*-a_*-(S+w+C-y)-o(m).
+\]
+Here we used the cap on the number of \emph{rooted pairs} for these keys. The factor for the face was used in bounding $\HH(Y)$, and is already present in this cap. Since $h-S=8(J+d_*)+a_*+O(1)$, we get $\lambda\le U-\rho+o(m)$. Applying (\ref{lift}) proves (\ref{jointbound}). \hfill$\square$
+
+\topic{Consequence}
+For $p\le2^{-y}$ the desired budget follows when
+\begin{equation}
+ y\ge 3jM+sJ+3d_*-\ell+
+ \min\left\{269.33M,\ 552M-\frac{r+\ell-3jM+c_jM}{19}\right\}.
+ \label{full}
+\end{equation}
+For the three ranks the right side is below $151880M$, $100335M$ and $48839M$, respectively, for sufficiently large $m$.
+
+\newpage
+\section{Repeated bins with the same suffixes}\label{suffix}
+We next count pairs by how often their data recur in distinct bins. In all the following groups the two actual key tests are applied before grouping. Forgetting a record in a group label never adds a placement.
+
+\topic{Theorem 5. Fixing the suffix and every local difference}
+Choose any subset $U$ of the early pieces. Group the pairs by their positions, normals, eleven fine link difference histories from the anchor, the twelve literal suffixes and the anchor records on $U$. Include the ordering convention in the label. For groups meeting at most $2^L$ root bins the \emph{sum} of their rooted pair counts is at most
+\begin{equation}
+  2^{C+L+3jM+(9+s)l_T-G_j(e)+11\Omega_P+a_U+o(m)} .
+  \label{groups}
+\end{equation}
+Indeed Lemma~2 counts the suffixes and Lemma~1 counts the earlier differences. The only extra record cost is $a_U$. At one bin the anchor remainder is already fixed by its suffix. Its $O(m)$ possible lifts fix every other word through the histories. The actual records are now known and a rooted nine has at most $2^{C+o(m)}$ changes. This proves (\ref{groups}).
+
+\topic{Numerical thresholds}
+Let $u_j=371309,421020,470479$ in increasing rank order. For
+\begin{equation}
+                  L\le u_j M-a_U
+                  \label{same}
+\end{equation}
+the bound in (\ref{groups}) meets (\ref{goal}). Substitute (\ref{tail}) and $\Omega_P=d_P-e$. The worst case uses $d_P=e=520M$ since $(9+s)a_0-11+\beta_j>0$. There are only $2^{O(\sqrt m)}$ choices of $U$, so we can test all subsets at once. Negative cutoffs impose no test.
+
+At rank two take $U=P$. The anchor record on $T$ is determined by the suffix. Thus the two keys are fully fixed and $u_2M-a_P\ge28779M$. The same argument at rank one permits records costing $400000M$ while still forcing more than $2^{0.021020m}$ bins. At rank zero it permits $350000M$ and more than $2^{0.021309m}$ bins. The latter examples apply to any subsets within those budgets.
+
+\newpage
+\section{Repeated bins with the same prefixes}\label{prefix}
+There is a complementary test at the first fine cut selected in Lemma~2. Here we fix all twelve literal prefixes and the eleven \emph{full integer} differences. We can additionally require any or all fine differences.
+
+\topic{Lemma 6. A short prefix fixes very few lifts}
+Take $B=J+O(\sqrt m)$ at the last fine cut at or before $J$. Given the two prefixes of two words in a common bin, their full link difference has at most $2^{o(m)}$ possibilities. At a given bin even one such prefix is shared by at most $2^{o(m)}$ words.
+
+\textbf{Proof.} Use the spacing lemma of [5, Lemma 4, pp.~9--10] for the signed gap in $(-G,G)$ with step one. The only gap of missing pieces is $[B,m)$. Its quotient costs $O(\log m)$ bits because $e_m=O(1)$ and the minimum height is nonnegative. At each quotient the log count of signed gaps is at most $(\log(2G)-B)_++o(m)=o(m)$. Each fixes the link difference up to polynomially many lifts. For a fixed prefix in a fixed bin compare every word with one representative. The resulting difference fixes the word itself. \hfill$\square$
+
+\topic{Corollary 7. The initial interval}
+The sum over groups with prescribed prefixes, positions, normals and full integer differences meeting at most $2^L$ bins is at most
+\begin{equation}
+          2^{C+L+3jM+(9+s)dJ-g_j+o(m)} .
+          \label{front}
+\end{equation}
+Indeed count the prefixes by Lemma~2, then use Lemma~6 eleven times for the lifts and once for the anchor in its bin. All face choices cost at most $C+o(m)$ bits. This proves (\ref{front}) with no assumption on the distribution across the different bins.
+
+Let $v_j=380282,429964,479378$ in rank order. The budget holds for $L\le v_jM$. If we also fix the eleven fine histories and anchor records on any mask $U$, we may use
+\[
+                 L\le v_jM-11d_*-a_U
+\]
+by Lemma~1. At rank two, even keeping every record, this forces more than $2^{0.031958m}$ bins outside the allowed exceptions. This test and the suffix test need not find the same bins.
+
+\newpage
+\section{What must hold on the same pairs?}\label{peel}
+The preceding estimates are valid on arbitrary subcollections. We now require them after repeated removals. The distinction matters when a high count at one test depends on partners lost in another test.
+
+\topic{Deletion rules}
+Start with $\AAp_0$ and keep the original reference lists and individual stable tables. Use the following rules in any order, updating counts after removals. Each threshold is inclusive.
+\begin{enumerate}
+ \item For a key pair remove all its current occurrences when $p_{KK'}$ is at most the first fraction on page 1 for its rank. For a key pair and a terminal choice remove its occurrences when $q_{KK'\tau}$ is at most the second fraction.
+ \item Apply the bin cutoffs of Theorem~5 for every early record mask. Apply both versions of Corollary~7, using any mask for the second. Remove the current occurrences of a group if its number of bins is at most the specified cutoff in ordinary units.
+ \item Regard each triple in its row and family as a vertex, separately for the first and second positions of the ordered pair. If its current number of partners in that role is at most $2^{\ell-4}$, remove all remaining pairs using that vertex in that role.
+\end{enumerate}
+Run until no rule applies and write $\AAp_\infty$ for the result. Each test is monotone under removal since its denominator or threshold stays fixed. The largest surviving collection is independent of order. Any collection on which all counts pass survives every removal, by induction.
+
+\topic{Theorem 8. Aggregate cost of the iteration}
+Uniformly in the comparison band,
+\begin{equation}
+ \boxed{\displaystyle
+      |\AAp_\infty|\le P_j^+(\ell)
+      \le \tfrac43|\AAp_\infty|+B_*2^{o(m)} .}
+ \label{peelresult}
+\end{equation}
+In particular, every surviving first triple has more than $2^{\ell-4}$ partners at its actual row, each coming from a key pair and a common terminal choice still meeting the frequency tests. At a literal first nine and fixed positions, a partner key determines its triple. Thus the count concerns distinct partner keys with the prescribed order convention.
+
+\newpage
+\section{Why there is no charge per round}\label{proofpeel}
+\topic{Proof of Theorem 8}
+Assign each removed pair to the first rule used to remove it. For one kind of test with fixed group labels, collect all pairs charged to it over the entire run. A given group can be emptied at most once by that rule. Its assigned pairs therefore satisfy the small count that triggered the removal, even when viewed together in the collection of all its charges.
+
+For the full-key fraction this lets us apply Theorem~4 once to the collection of all these charges. For a fixed terminal cell use Theorem~3 in the same way. For the bin tests, all pairs assigned to one group come from the bins it occupied at the time of removal. Use Theorem~5 or Corollary~7 and sum over the $2^{o(m)}$ choices of masks. These rules together charge at most $B_*2^{o(m)}$ pairs.
+
+There are at most $2Z$ vertices with the roles distinguished. The last rule charges each such vertex at most $2^{\ell-4}$ pairs in total. By (\ref{dense}) its full cost is at most
+\[
+      2^{\ell-3}Z\le \frac{|\BB|}{8(1-2^{-0.19M})}
+                     \le |\BB|/4
+\]
+eventually. Use (\ref{dense}) for the difference between $\BB$ and $\AAp_0$ and rearrange. \hfill$\square$
+
+\topic{More consequences at the original key scale}
+The size bound gives $S+w>105015.67M-o(m)$ even with every record cost. A surviving key pair at rank one therefore has more than $2^{C+4680M}$ actual rooted pairs, and at rank two more than $2^{C+56176M}$, for sufficiently large $m$. A bin has at most $2^b$ anchors, each permitting at most $2^{C+o(m)}$ changes. The respective bin counts for these \emph{same complete keys} exceed $2^{4555M}$ and $2^{56051M}$. Here the common suffix choices may vary.
+
+At rank zero, using the version without records gives $S+w>546715.67M-o(m)$. It would force more than $2^{394710M}$ bins for one key pair. With the full record allowance the total fraction test alone can be vacuous at this rank. The suffix and prefix tests with partial records still apply.
+
+\newpage
+\section{Several partners on one rectangle}\label{many}
+We can require much more than repetitions of a pair. Use the same row, the same family and a list $t_0,\ldots,t_n$ of mutually disjoint triples. Require that every ordered pair $(t_0,t_i)$, $1\le i\le n$, is still present. We can insist that the partners pass [2, (18)] with one another too. Each triple has its own nine-word table at this row. A list is ordered throughout.
+
+\topic{Theorem 9. Simultaneous extensions}
+There is a further reduction $\AAp_{\rm end}\subseteq\AAp_\infty$ for which (\ref{peelresult}) holds with $\AAp_{\rm end}$ in place of $\AAp_\infty$. Every pair $(t_0,t_1)$ left has more than $2^{(n_*-1)(\ell-5)-1}$ extensions to such lists, with $n_*=4,8,17$ respectively. Each of these extensions passes both lines of its rank in the following table. The last two columns give strict lower bounds on the log numbers of bins, in units of $M$.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Rank & Partners $n$ & Omitted base words & Words kept & Suffix & Prefix\\\midrule
+0 &3&0&18&81748&95208\\
+0 &4&1&20&\textemdash&86\\
+1 &5&0&24&39579&56952\\
+1 &8&6&27&41395&60507\\
+2 &11&0&42&2862&30813\\
+2 &17&6&54&5967&40423\\\bottomrule
+\end{tabular}
+\end{center}
+For the shorter lists take the first $n+1$ triples, including $t_0,t_1$. In the 20-word projection drop one prescribed nonanchor base position. All six original words remain in the actual rows. Omitted words can vary between occurrences of the projected group.
+
+\topic{Which data recur?}
+In the suffix column fix the literal suffixes and \emph{every fine difference} on the retained words, measured from one of them. In the prefix column fix the prefixes of Corollary~7 and all full integer differences. Keep the normals and positions in both. Early anchor records can vary. All counts use rows admitted by the final collection, with potentially different bin sets for the different tests. The dash means that no suffix test is made.
+
+\newpage
+\section{The joint sign calculation}\label{signs}
+For $j=1,2$ use the same pivot and nonzero coordinates for every partner as on page~\pageref{proofparity}. For a plane fix the unused coordinate in each triple first, whether or not its coefficient vanishes. Each partner comparison uses $j$ integer carries. Their combined cost is at most $nj(jM+e_a)+o(m)$ for a block starting at $a$.
+
+\topic{A rectangular array of parity signs}
+Use $j+1$ active positions in each of the $n+1$ triples. Put
+\[
+       L=(j+1)(n+1),\qquad F_0=j+n+1 .
+\]
+There are $F_0$ free active strings. Draw their parity bits independently and fairly for this calculation. Use the delay of page~\pageref{proofparity} in each active position, the same for every partner. At one simultaneous step the first row and first column of signs are independent fair signs. Each other sign is the product of its row sign, its column sign and the upper left sign, times a flip known before the step. This follows from the input equation there, using the same original inputs for every partner.
+
+For $0<u<1$, the conditional expectation of the product of $1+uS$ over these $L$ signs is at most
+\begin{equation}
+ A_{j,n}(u)=
+ \frac{(1+(2^j-1)u^2)^{n+1}+(2^j-1)(1-u^2)^{n+1}}{2^j}.
+ \label{manymoment}
+\end{equation}
+To see this, expand the product. A monomial with any odd free exponent averages to zero. Every remaining term is largest with all flips positive. In that case the signs have the law $S_{ib}=R_i C_b$ for independent uniform row and column signs. The redundant simultaneous sign change of all $R_i,C_b$ gives exactly the uniform first-row and first-column law.
+
+Average over a column sign with the row signs fixed. The column factor is $1+u^2R_0R_1$ at rank one and $1+u^2(R_0R_1+R_0R_2+R_1R_2)$ at rank two. With probability $2^{-j}$ the row signs all agree. Otherwise the factor is $1-u^2$. Average the $(n+1)$st power to obtain (\ref{manymoment}).
+
+\newpage
+\section{Simultaneous suffix and prefix costs}\label{manycost}
+Write $b_0'$ for the number of omitted base words in Theorem~9 and put
+\[
+   Q=9+3n-b_0',\qquad f=9+sn-b_0',\qquad \theta=1-d .
+\]
+Thus $Q$ is the number retained and $f$ the number free. At positive rank let $A'=A_{j,n}(u)$ and define
+\begin{align*}
+ g(u)&=J\{L K_u-\log A'-F_0\theta\}
+              -jML\log(1+u)-nj^2M,\\
+ \beta(u)&=\log A'-L\log(1-u)-F_0(a_0-1)+nj .
+\end{align*}
+Use $g=\beta=0$ at rank zero. At fixed normals the logs of the numbers of full projected suffixes and prefixes are bounded, respectively, by
+\begin{equation}
+          f l_T-g(u)+\beta(u)e+o(m),\qquad
+          f dJ-g(u)+o(m).
+          \label{manycosteq}
+\end{equation}
+
+\textbf{Proof.} For $j>0$ a block of length $B$ and weight $v$ has at most $2^{F_0 B}$ free active inputs. The choice of the other $f-F_0$ strings costs at most $(f-F_0)l_{\rm block}$ bits. Iterate (\ref{manymoment}) conditional on those strings and the chosen carries. For each position there are at most $jM+O(1)$ unmatched bits. On success the full product is $((1+u)^v(1-u)^{B-v})^L$. Hence the log count is at most
+\begin{align*}
+ &(f-F_0)l_{\rm block}+F_0B+B\log A'+jML\log(1+u)\\
+ &\qquad{}+nj(jM+e_a)-L\{v\log(1+u)+(B-v)\log(1-u)\}+o(m).
+\end{align*}
+Substitute (\ref{tail}) for the suffix, or $B=J+o(m)$, $e_a=0$, $v\ge pB$ for the prefix. Rank zero uses the Bernoulli masses directly. \hfill$\square$
+
+\topic{Parameters for reproducing the table}
+For $(j,n)=(1,5),(1,8),(2,11),(2,17)$ use $u=0.207,0.194,0.156,0.140$ on suffixes and $0.215,0.202,0.160,0.144$ on prefixes, respectively. The use of fair free signs accounts for the $F_0\theta$ term.
+
+\newpage
+\section{Bounding the number of infrequent lists}\label{listcost}
+Fix one line of Theorem~9. Let $x$ be the log frequency cutoff. For the suffix grouping the combined log count of all lists in groups meeting at most $2^x$ bins is at most
+\begin{equation}
+ \begin{split}
+   C+x+3jM+b_0'b+ f l_T-g(u)+\beta(u)e
+                      +(Q-1)\Omega_P+o(m).
+ \end{split}
+ \label{multitail}
+\end{equation}
+Choose the normals once, then all the suffixes by (\ref{manycosteq}). Use $Q-1$ applications of Lemma~1 to recover the earlier histories. In a bin the reference word has a prescribed remainder and polynomially many possibilities. Thus every projected word is recovered up to the same overall polynomial. Fill the omitted base positions for $b_0'b$ bits and use the original nine for the face cost. The actual orders have boundedly many possibilities. The family at the row is fixed by its first triple.
+
+For the prefix grouping, (\ref{manycosteq}) and Lemma~6 give the analogous log count
+\begin{equation}
+              C+x+3jM+b_0'b+f dJ-g(u)+o(m).
+              \label{multifront}
+\end{equation}
+This argument can use a projected reference among the triples even when all the base words are omitted. The projected words are still in one bin. Arithmetic conservation between triples does not require knowing the anchor, since the two sides have the same coefficients.
+
+\topic{Comparison to the budget}
+At the displayed cutoffs each count is at most
+\begin{equation}
+                    B_*\,2^{(n-1)\ell+o(m)} .
+                    \label{multibudget}
+\end{equation}
+Use $b\le125.15M+O(1)$ and $\ell\ge(83.27-21.25j)M$. For the suffix lines the maximum uses $d_P=e=520M$ because $f a_0+\beta(u)>Q-1$. For example at $j=2,n=11$ we have $Q=42$, $f=20$, $L=36$, $F_0=14$. After division by $M$, the allowed $x$ exceeds $2862.53$ for the suffix and $30813.95$ for the prefix, up to sublinear errors. This uses the shared signs in (\ref{manymoment}) throughout.
+
+\newpage
+\section{Keeping the same additional triples}\label{multiplepeel}
+\topic{Proof of Theorem 9}
+Run the rules of Theorem~8 again, together with the following rule. Before testing a pair $(t_0,t_1)$, enforce the degree condition of page~\pageref{peel}. For that pair form all lists with $n_*$ partners using the current collection. Each new partner must pass [2, (18)] with every triple already chosen. Each triple excludes at most $2^{-0.19M}|\FF|$ members by [2, p.~13, proof of (19)]. Thus at least $2^{\ell-5}$ choices are available per step for large $m$, since $n_*$ is fixed. There are at least
+\[
+                     H_*=2^{(n_*-1)(\ell-5)}
+\]
+such lists. For the shorter tests, count bins among all lists of that shorter length satisfying the same conditions in the current collection.
+
+Drop the pair if at most $H_*/2$ lists of maximum length pass every required frequency test. At least $H_*/2$ lists then fail. Charge these failures to a test on the full list or its prescribed initial segment. A failed group of length $n+1$ has at most the stated number of bins from the time of its first failure onward, because the collection only decreases. Its charged shorter lists over the entire process therefore use at most these bins.
+
+By (\ref{multibudget}) the distinct failed lists with $n$ partners number at most $B_*2^{(n-1)\ell+o(m)}$. Each extends in at most $2^{(n_*-n)(\ell+1)}$ ways. An ordered full list has a unique initial pair at its row and is charged at most once. Dividing the resulting bound by $H_*/2$ and summing over the bounded number of tests gives $B_*2^{o(m)}$ removed pairs. The accounting on page~\pageref{proofpeel} applies across both stages. Each vertex is removed at most once, so the degree rule still costs at most $|\BB|/4$ in total. This proves the theorem. \hfill$\square$
+
+\topic{Meaning of the 42-word condition}
+At rank two the six base words and twelve triples make 42 distinct words. They use twelve genuine nine-word tables at each counted rectangle. The suffix test fixes all their terminal words together with their relative fine histories. The anchor records outside the suffix can change. In the 54-word test the list contains eighteen triples and the six base words are omitted from the group label.
+\newpage
+\section{The count that remains}\label{remaining}
+At a pair of keys let $X_{KK'}$ be the set of common terminal cells with positive final count. Let
+\[
+       D_{KK'}= \sum_{\tau\in X_{KK'}} m_{KK'\tau}(\AAp_{\rm end}).
+\]
+To state the remaining estimate as a weighted sum, put
+\[
+ u_{KK'}=\frac{|X_{KK'}|}{\sqrt{z_K z_{K'}}},\qquad
+ v_{KK'}=\frac{1}{|X_{KK'}|}\sum_{\tau\in X_{KK'}}
+                          q_{KK'\tau}(\AAp_{\rm end}),
+\]
+using zero for an empty set. Each factor is at most one. The first measures how many terminal choices remain common and the second averages their actual early support. Then $D_{KK'}=\sqrt{V_K V_{K'}}u_{KK'}v_{KK'}$.
+
+\topic{The unresolved weighted sum}
+By Theorem~9 and $V_K=2^{S+w+C+o(m)}$, the original estimate (\ref{goal}) is equivalent to
+\begin{equation}
+ \boxed{\displaystyle
+   \sum_{K,K'}u_{KK'}v_{KK'}
+      \ \stackrel{?}{\le}\ R\,2^{-S-552M+\ell+o(m)} .}
+ \label{open}
+\end{equation}
+Sum over the ordered key pairs including the bounded position choices. The formula uses the same two keys in both factors. One sufficient upper test replaces $u$ by $z_{KK'}/\sqrt{z_Kz_{K'}}$ and $v$ by $E_{KK'}/\sqrt{E_KE_{K'}}$ on the surviving support. This may overcount.
+
+\topic{How far is the unconditional estimate?}
+From [1, Proposition 1] and (\ref{dense}), the current unconditional upper exponents beyond $\log R-S+\ell$ in (\ref{open}) are $-282.67M$, $-363.7295M$ and $-467.6295M$, up to $o(m)$. At the largest bin size the gaps to $-552M$ remain $269.33M$, $188.2705M$ and $84.3705M$. Theorems~3--9 cover the contributions outside the simultaneous tests. They do not bound the remaining sum at the requested rate.
+
+If every surviving key had at most $2^{\ell-269.33M+o(m)}$ total neighbor weight $\sum_{K'}u_{KK'}v_{KK'}$, then (\ref{cap}) would finish the estimate. It suffices to have this bound on the average over the original retained keys. At small $\ell$ this can demand an exponentially small average even with many partners.
+
+\newpage
+\section{Checking the two factors on genuine keys}\label{finite}
+Use the two six-word histories of [1, pp.~17--19] at length 52, weight 33 and reduced depth 13. They use no records. The two early pieces have two and seven choices. The common six force the middle links once their relative differences are fixed. Each completing key has a set $Y$ of permitted levels on the second axis and a set $\ZZ$ of last-two-piece cells after its own repeated row, column and total-size deletions. Require $|Y|\ge2$ and $2|Y||\ZZ|\in[K_0,2K_0)$.
+
+\topic{Exact counts at a pair}
+For $a=|Y|$, $a'=|Y'|$, $c=|Y\cap Y'|$ and $z=|\ZZ\cap\ZZ'|$ use
+\[
+   E=2a(a-1),\qquad E'=2a'(a'-1),\qquad E_{12}=2c(c-1).
+\]
+In this experiment all common rooted rectangles count, so $m=E_{12}z$ in the notation of (\ref{envelope}) for the pair. Each of the $z$ choices gives $2c$ distinct root bins. For a pair, the two fractions are
+\[
+       q=\frac{E_{12}}{\sqrt{EE'}},\qquad
+       p_{\rm pair}=q\frac{z}{\sqrt{|\ZZ||\ZZ'|}} .
+\]
+The two key capacities count all rooted rectangles individually. The table reports unordered pairs. Reversing them doubles the aggregate counts.
+
+The triples must be disjoint. At heights one to three, test equalities between forms of the relative remainders with at least two nonzero coefficients per triple. Reject the pair if the two coefficient vectors differ in any equality. Color the remaining pair by the rank of the common normals. These are the finite tests of [2]. They omit nonzero errors, the other five coefficients and the asymptotic family splitting and frequency requirements.
+
+\topic{Three different units}
+A single pair can supply many terminal cells. Each cell can support several roots, and a root can have several choices of the second level. The number of pairs, the count of pair and cell combinations, and the weighted number of rooted rectangles are all reported separately. Overlapping bands should not be added.
+
+\newpage
+\section{When early support overstates joint support}\label{data}
+Use history 1, row and column quotas $(6,6)$, height one and $K_0=320$. Here are all the disjoint pairs passing the finite form test and sharing a rectangle. The last two columns count rooted rectangles of pairs reaching the respective fraction.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Rank & Pairs & Joint cells & Rectangles & $q\ge1/2$ & $p_{\rm pair}\ge1/2$\\\midrule
+0 & 173,041 & 4,865,104 & 26,586,792 & 19,867,228 & 8,456,816\\
+1 & 611 & 18,479 & 109,036 & 88,528 & 36,924\\
+2 & 1 & 12 & 1,008 & 1,008 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+\topic{Share of rectangles reaching one half}
+\begin{center}
+\begin{tikzpicture}[x=0.104cm,y=1cm,font=\sffamily\small]
+ \foreach \x in {0,25,50,75,100}{
+    \draw[slate!20] (\x,0.1)--(\x,3.15);
+    \node[below,text=slate] at (\x,0.08){\x\%};
+ }
+ \foreach \y/\lab/\ea/\ff in {2.8/0/74.7/31.8,1.75/1/81.2/33.9,0.7/2/100/0}{
+   \node[left,text=ink] at (-1,\y-0.16){Rank \lab};
+   \fill[slate] (0,\y-.10) rectangle (\ea,\y+.13);
+   \fill[sea] (0,\y-.43) rectangle (\ff,\y-.20);
+   \node[right,text=slate] at (\ea,\y){\ea\%};
+   \node[right,text=sea] at (\ff,\y-.33){\ff\%};
+ }
+ \fill[slate] (0,-.82) rectangle (3,-.65);
+ \node[right,text=slate] at (4,-.74){Early choices};
+ \fill[sea] (45,-.82) rectangle (48,-.65);
+ \node[right,text=sea] at (49,-.74){Early and terminal choices};
+\end{tikzpicture}
+\end{center}
+\topic{Two different rank-two pairs}
+The pair in this band has $a=a'=c=7$. Both terminal sets have size 36 and their intersection has size 12. Thus $q=1$ and $p_{\rm pair}=1/3$. Each fixed terminal choice gives 14 bins and 84 rectangles. The same pair is in the overlapping band with $K_0=440$.
+
+At $K_0=240$ the two rank-two keys are different. They have $a=a'=c=2$ and share nine cells out of 66 and 97. Again $q=1$, yet $p_{\rm pair}=9/\sqrt{66\cdot97}\approx0.1125$. These cells supply 36 rectangles. The half cutoff illustrates the two factors at finite depth. It has no asymptotic interpretation here.
+
+\newpage
+\section{Verification and sources}
+\topic{Reproduction}
+Run \texttt{make reproduce-joint-support} to regenerate and compare the table from the repository root. Compile the note with \texttt{make joint-support}. Run \texttt{make check} for the full suite.
+\begin{itemize}
+ \item \texttt{src/joint\_support.py} builds the stable lists, joins signed form values and counts overlaps using bit sets. The 126 rows of \texttt{data/joint\_support.csv} cover two histories, seven quota and band choices, three heights and three ranks.
+ \item The two capacity columns give the sums of $z(E+E')/2$ and $(|\ZZ|E+|\ZZ'|E')/2$ respectively. The fraction tests use integer squares. The eight-bin test is per fixed terminal cell. The full-level test requires $c=7$.
+ \item \texttt{src/check\_joint\_support.py} instead uses whole-word quotient comparisons, link congruences and explicit sets of ordered changes. It verifies every column, the form counts against [2], the intersection identity on all subsets of seven levels and the numerical rate bounds with rational enclosures of logarithms. It checks (\ref{manymoment}) for all flip patterns through three partners. The checker does not formalize the asymptotic proofs.
+\end{itemize}
+
+\topic{Earlier results used here}
+\begin{enumerate}[label={[\arabic*]},itemsep=4pt]
+ \item \prior. Recurrence thresholds, joint parity exposure, entropy inequality (15) and the target on page 15.
+ \item \forms. Key parameters, conserved families and admissible pairs at a row.
+ \item \transfer. Exact terminal deletion and the count of retained keys.
+ \item \rectnote. Early axes, rooted changes and the two-key intersection formula.
+ \item \cores. Projection theorem and the arithmetic spacing lemma for signed gaps.
+\end{enumerate}
+\callout{The bounds concern the specified minimum-weight comparison. The spacing argument uses a non-effective asymptotic estimate. The uniform price coefficient $45.609595$ from [2] is unchanged. The target $45$ remains open.}
+\end{document}
