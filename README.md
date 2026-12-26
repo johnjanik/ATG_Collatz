@@ -1,3 +1,18 @@
+## Cite this repository
+
+If you use this software or code in your research, please cite it as follows.
+
+### BibTeX
+
+@software{johnjanik/ATG_Collatz,
+  author       = {Janik, John A.},
+  title        = {{Arithmetic tensor geometry and Collatz}},
+  year         = {2026},
+  version      = {v1.0.0},
+  publisher    = {GitHub},
+  url          = {[https://github.com/johnjanik/ATG_Collatz](https://github.com/johnjanik/ATG_Collatz)}
+}
+
 # Arithmetic tensor geometry and Collatz
 
 [Seven remaining words (PDF)](output/pdf/pair-transfer.pdf) · [LaTeX source](note/pair-transfer.tex) · [Pair counts](data/pair_transfer.csv) · [Moment certificates](data/transfer_moments.csv)
