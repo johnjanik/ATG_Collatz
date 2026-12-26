@@ -1,0 +1,793 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Seven words across anchors},pdfsubject={Translated sets and the uniform price estimate}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Seven words across anchors}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Translated sets and the uniform price estimate}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\prev}{\refnote{5faf9b0659bef9751c569e69bce4a8748386b6d2}{grid-capacity}{Common choices on complete grids}}
+\newcommand{\bins}{\refnote{29d7a4db95c780f3927e3a18f00bcc76c0454166}{bin-returns}{Pairs across comparable bins}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\ranks}{\refnote{1ac80fb0f4763be668e51f5030fe948bdb915c3a}{lift-ranks}{Counting the same nine lifts}}
+\newcommand{\suff}{\refnote{be42ccc7906752093fc902fc3eb92cd4c9e70c6f}{compatible-suffixes}{Compatible suffixes}}
+\newcommand{\fixed}{\refnote{ca1fe8ce82fcc57c56a9e1dca6d794e5c06aa8f8}{fixed-completions}{Prefixes with a common completion set}}
+\newcommand{\productnote}{\refnote{c4be850ece331b33f7aa0eccb395e4bd1081b7d4}{joint-product}{The product across all blocks}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Bin}{\mathcal B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\um}{\mathcal U}
+\newcommand{\proj}{\mathcal W}
+\newcommand{\core}{\Phi_u}
+\begin{document}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Seven words across anchors\par}
+{\sffamily\large\color{sea}Counting Collatz completions with a common terminal quotient\par}
+\smallskip
+\callout{Equation (25) on page 23 of \prev\ remains open. We can impose the global key tests before counting repeats. Two different mechanisms for a large count survive. Both are visible in a finite Collatz example.}
+
+\section{Results}
+\topic{What can repeat?}
+A set of seven actual words determines its bin. A copy in another bin preserves six signed histories. Theorem~1 gives the exact list of placements available to two additional words together. It keeps the anchor record, all integer differences and every round of terminal deletion. Equation (\ref{manyplaces}) bounds distinct anchors. Page~\pageref{free} gives a condition under which imposing the mate slot can leave all those anchors available.
+
+Theorems~2 and~3 bound the number of keys for which these placements recur too sparsely. At the comparison point on page~\pageref{compare}, each surviving seven-slot history must occur in more than $2^{0.6469171m}$ bins. There are simultaneous requirements for each of the 36 choices of seven slots and each subset of the pieces.
+
+\topic{Why six slots enter}
+At the upper comparison bin size, even one completion per seven could leave an excess of $0.0000269m$ bits. Fixing six exposes the alternative. Many completions must either share a seventh word or include many disjoint triples. Theorem~5 forces this also on common translations through four corners of a rectangle. Equations (\ref{energy}) and (\ref{last}) separate the two counts.
+
+\topic{A uniform estimate independent of that question}
+A refined order-18 calculation improves the upper coefficient of the 48-row price from $45.612872$ to $45.612513$. The target $45m+o(m)$ remains open.
+
+\newpage
+\section{Words and the bins they occupy}\label{setup}
+All logs are binary. Write $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, $\theta=1-d$ and $\gamma=\theta/d$. Until page~\pageref{price} consider minimum weight $k=\ceil{pm}$ and set $h=\floor{mH_2(k/m)}$. A parity word $x$ of the shortcut Collatz map has length $m$. Use
+\[
+ W_x(t)=\sum_{i<t}x_i,\qquad e_t=\alpha W_x(t)-t,\qquad
+ C(x)=\sum_{i:x_i=1}2^i3^{k-W_x(i+1)}.
+\]
+Require $W_x(m)=k$ and $e_t\ge0$ throughout. The summand at $i$ is $3^k2^{-e_i}/3$, so $C(x)\le k3^k/3$. At fixed weight each successive parity is recovered from the next binary digit of the link $C$ after subtracting previous terms.
+
+\topic{The quotient and the low label}
+With least nonnegative residues put
+\begin{align*}
+ D&=3^k,\qquad A=2^{m+h},\qquad
+ V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad R=D/G,\\
+ [A^{-1}C(x)]_D&=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G.
+\end{align*}
+Thus $\log R=h+O(1)$ and $\log G=\theta m+O(1)$. An ordered nine $Y$ has nine distinct words in one bin $z$. Slot 0 is its anchor.
+
+\topic{Literal sets and translations}
+In a fixed projection keep the order of the slots. A set of seven contributes at most $7!$ orders. We count each order once in the proof, even when there are many ways to translate it. If a literal seven $W$ lies in bin $z$ of size $f_z$, the number of possible ordered pairs of extra words is at most $(f_z-7)(f_z-8)$ for $f_z\ge 8$, and zero for $f_z=7$. Each extra word must pass additional tests below.
+
+\newpage
+\section{The key and its arithmetic table}\label{keys}
+Use the fine profile of [1--4]. It fixes $O(\sqrt m)$ pieces $[t_i,t_{i+1})$ of length $B_i\le\ceil{\sqrt m}$, the cut weights and the location and weight of the first height minimum on each closed piece. Denote a local link by $P_i(x)$, its list by $\um_i$, the piece weight by $v_i$ and its multiplier by $F_i=2^{t_i}3^{k-W_x(t_{i+1})}$. Thus $C(x)=\sum_i F_iP_i(x)$. Set
+\begin{align*}
+ l_i&=-v_i\log p-(B_i-v_i)\log(1-p),&
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]} e_t .
+\end{align*}
+In particular $\sum_i l_i=h+O(1)$. Subscripts on sums indicate subsets of pieces.
+
+\topic{Records}
+A key $K$ fixes the eight vectors of integer link differences from the anchor on every piece and the anchor records of [1, p.~3]. Group ones by fours from position $-1$. In a piece record each group length $b'$ for which the preceding endpoint and the new endpoint are inside it. Fix positions of the other ones. Fix the type $a_i$, the floor of the sum of the negative logs of $\binom{b'-1}3p^4(1-p)^{b'-4}$ over internal lengths. There are at most $2^{\sum a_i+o(m)}$ records by their product probabilities. Without records put $a_i=0$ and allow every local anchor.
+
+\topic{Exact tests}
+Let $c_i(K)$ be the number of local choices for all nine. Put
+\[
+ S_i=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i .
+\]
+Take the last cut $t_f$ with $3^{k-W_x(t_f)}\ge G$. Earlier choices are free. For a fixed key changing an earlier piece adds a common multiple of $G$ to the labels modulo $D$. On the tail $i\ge f$ retain equal quotients. For every tail mask $I$ delete any class agreeing off $I$ with fewer than $2^{S_I-u}$ choices. Repeat to stability. Write $n_K(u)$ for the resulting size including all earlier choices.
+
+\newpage
+\section{The precise counting problem}\label{problem}
+Allow integer $0\le u\le b_0m$ and the endpoint $b_0m$, where $b_0=0.0000108$. Fix $q\ge0$ and $v>0.001m$. Take a maximizing level of
+\[
+  \max_{u:n_K(u)>0}\{\log n_K(u)-S+
+  q(b_0m-U_K-u)/2\}\ \ge v,\quad
+  U_K=\sum_{i<f}\pos{S_i-\log c_i(K)} .
+\]
+Group by the band $w\le\log n_K(u)-S<w+1$ and by the most frequent bin range $\Bin_b=\{z:2^{b-1}<f_z\le2^b\}$ there. Count $f_z$ on the original profile. Break ties deterministically. Set
+\[
+             T=2(v-0.001m),\qquad r=w-T.
+\]
+Write $F$ for a count of keys and $N$ for their total number of retained nines. Use either the original maximizing tables in the selected range or the simultaneous remainder of [2, p.~13]. Each counted key then supports between $2^{S+w}/(2(m+1))$ and $2^{S+w+1}$ nines. Consequently
+\begin{equation}
+ F\le R\,2^{-S-T+o(m)}
+ \quad\Longleftrightarrow\quad N\le R\,2^{r+o(m)}. \label{target}
+\end{equation}
+
+\topic{Equation (25) and the wider local count}
+In [1, (25)] the sum of $\widehat U_{xy}$ over the final popular ordered pairs counts local seven-word extensions. A surviving seven in that calculation need not produce a key of the selected size. Our count uses genuine tables. On page~\pageref{bridge} we explain how to insert these tests in [1]. A bound on the restricted sum need not hold for the original sum.
+
+All arguments can fix one further stratum of the $\floor{\log c_i(K)}$, or a choice among $2^{o(m)}$ possibilities. Sums over such strata preserve the exponential bounds.
+
+\newpage
+\section{A common list of placements}\label{placement}
+Take seven slots $J$. Choose one of them as reference. Their history $H_J$ consists of the other six vectors of local differences from this reference. Write $h_{i,j}$ for these offsets, including zero for the reference, and set
+\begin{equation}
+  \mathcal V_i=\bigcap_{j\in J}(\um_i-h_{i,j}),\qquad
+  P_{J,I}=\prod_{i\in I}|\mathcal V_i|,\qquad P_J=\prod_i|\mathcal V_i| .
+  \label{pool}
+\end{equation}
+A point $t\in\prod_i\mathcal V_i$ gives the reference links. The seven local links are $t_i+h_{i,j}$. No two distinct placements give the same literal ordered seven. We use histories realized by distinct words. Here $P_J$ ignores both records and the bin test.
+
+\topic{Extra slots}
+An extra word at any one placement specifies a vector $a=(a_i')_i$ of differences from the reference. It can be read at another placement exactly when $t_i+a_i'\in\um_i$ for all $i$. Its pieces and hence the whole word are then forced. Reject repeated offset vectors. If the extra slot is the anchor, also specify its record, and test it there piece by piece. If the anchor is among the seven, put the record test on that slot once. At a given literal seven and a given anchor the record is unique.
+
+\topic{A single low coordinate}
+For a vector $a$ let $\delta(a)$ be the centered representative of $A^{-1}\sum_i F_i a_i'$ modulo $D$. We work for $2G<D$, valid eventually. Reject $|\delta(a)|\ge G$. Use the same definition for the original offsets. Write
+\[
+             s(t)=\left[A^{-1}\sum_{i\ge f}F_i t_i\right]_G .
+\]
+If $\ell$ and $h'$ are the least and greatest of the signed labels present, including zero, exact agreement of the quotients is equivalent to
+\begin{equation}
+                       -\ell\le s(t)\le G-1-h'.\label{interval}
+\end{equation}
+Indeed any actual difference within a bin is the centered one. Conversely the interval keeps every new label inside the reference bin without wrapping.
+
+\newpage
+\section{Intersect first, then test again}\label{exact}
+For each proposed extra slot $a$, let $D_a$ be the placements satisfying all local tests for the seven and this slot, and (\ref{interval}) for them. A column includes its record test as on page~\pageref{placement}. In particular an extra label between the two old extremes adds no terminal inequality.
+
+For a set of placements $D'$ write $\core(D')$ for repeated deletion by the tail thresholds of page~\pageref{keys}, fixing \emph{all} exterior coordinates in a mask test. For a product of early choices times a tail set this acts on the tail separately at each earlier choice. Use the original \emph{nine-slot} thresholds throughout.
+
+\topic{Theorem 1. Exact extension list}
+For two distinct extra offsets $a,c$, the surviving placements at allowance $u$ are exactly
+\begin{equation}
+       L_{ac}=\core(D_a\cap D_c)
+              =\core\big(\core(D_a)\cap\core(D_c)\big).
+       \label{intersection}
+\end{equation}
+Its cardinality is $n_K(u)$ for the proposed key. In particular the number of such keys admitting a given seven at $t$ and at least $M$ copies is the number of ordered labels with $t\in L_{ac}$ and $|L_{ac}|\ge M$. The original score, maximizing level and band can be tested using these lists at all levels and the local intersections for $c_i(K)$. Compute the maximizing level before imposing the chosen bin range.
+
+\textbf{Proof.} A full key determines the relative offsets, and conversely these and the record recover the full key by subtraction. Local membership is an intersection. Both endpoints of (\ref{interval}) for the union are obtained by intersecting the two intervals. This proves the raw assertion, including the low-coordinate test. A set meeting all mask thresholds survives deletion in any superset. The final set is itself such a witness. This gives monotonicity, idempotence and the second equality in (\ref{intersection}). \hfill$\square$
+
+No lower size bound alone certifies an intersection. The final application of $\core$ can delete a large part of it, even when each separate column is stable.
+
+\newpage
+\section{Bounds before enumerating the pairs}\label{degree}
+Here the seven exclude both anchor and mate. Take one level $u$. For a fixed literal $W$ at placement $t$, keep only labels whose individual columns $C_a=\core(D_a)$ contain $t$ and have size at least $M=\ceil{2^{S+w}}$. At any $t'$ count the remaining anchor labels $A(t')$ and mate labels $B(t')$ whose individual columns contain $t'$. Put
+\[
+              e(t')=A(t')B(t')-J(t'),
+\]
+where $J(t')$ counts pairs there with the same offset vector. All labels have already passed the test at $t$. For a list $z$ of nonnegative integers sorted in decreasing order and an integer $g\ge1$ define
+\[
+  \mathcal D_g(z)=\min_{0\le i<g}
+               \left\lfloor\frac{\sum_{j>i}z_j}{g-i}\right\rfloor
+\]
+with indexing from one and padding by zeros. If each object uses at least $g$ resources of capacities $z_j$, discarding the first $i$ leaves it using at least $g-i$ resources [1, (12)].
+
+\topic{Counting repeated anchors}
+Let $d(W)$ count actual ordered extensions with this seven. Then
+\begin{equation}
+ d(W)\le\min\left\{e(t),\ \mathcal D_M\big((e(t'))_{t'}\big),\
+    \min_{I\subseteq\mathrm{tail}}
+    \mathcal D_{\ceil{2^{S_I-u}}}\big((e(t'))_{t'_{\bar I}=t_{\bar I}}\big)\right\}.
+ \label{degreecap}
+\end{equation}
+Every completion uses at least $M$ placements and meets the mask requirements at $t$ by (\ref{intersection}). For an individual anchor restrict $A$ to that label. Count anchors with positive bound and sum their mate bounds for another estimate. One may also impose the floor $2^{S+w}/(2(m+1))$ for the number of placements in the specified bin range, rounding up.
+
+These are upper counts on candidate columns. Exact counts use (\ref{intersection}) and any remaining restrictions. At most one label represents a given anchor word at $W$, even if several records are under consideration.
+
+\newpage
+\section{Bounding the number of distinct anchors}\label{common}
+Fix $W$ at $t$ as on page~\pageref{degree}. Let $n_0(W)$ count the different anchors among its $d(W)$ ordered pairs. Use all placements of this history passing the bin test on the seven, before selecting a range. For any nonempty subset $U$ of them put
+\[
+  X_i=\{t_i':t'\in U\},\qquad
+  R_i(U)=\bigcap_{x\in X_i}(\um_i-x),\qquad
+  H_U=G-\max_U s+\min_U s .
+\]
+A common offset must lie in $\prod_i R_i(U)$ and have signed label in $[-\min_U s,G-1-\max_U s]$. Conversely these conditions suffice for local membership and equal quotients everywhere on $U$. Write $r_U$ for the number of such vectors after excluding the original seven.
+
+\topic{Two arithmetic restrictions}
+For any mask $I$ with a bounded number of runs, put $L_I=\sum_{i\in I} B_i$. Then
+\begin{equation}
+ r_U+7\le
+ \min\left\{\min_{t'\in U} f_{z(t')},\
+   \left(\prod_{i\in I}|R_i(U)|\right)
+     2^{[\log H_U-L_I]_++\sum_{i\notin I}d_i+o(m)}\right\}.
+ \label{commonprice}
+\end{equation}
+At each placement all vectors specify distinct words. For the other bound prescribe differences on $I$ and apply [4, Theorem 3] on the interval of $H_U$ integers. Also $|R_i(U)|\le|\um_i|-|X_i|+1$ since $X_i+R_i(U)\subseteq\um_i$ and integer sumsets have at least the sum of the two sizes minus one.
+
+\topic{Requiring the same anchor at many placements}
+For $1\le j\le M$ take all $j$-element $U$ containing $t$. Then, coordinatewise,
+\begin{equation}
+ \binom{M-1}{j-1}\big(n_0(W),d(W)\big)
+ \ \le\ \sum_{U\ni t,\ |U|=j}\big(r_U,r_U(r_U-1)\big).
+ \label{manyplaces}
+\end{equation}
+Indeed choose one witnessing mate per anchor for the first count and use all ordered pairs for the second. Each witness has at least $M$ common placements including $t$. Its offset at $t$ fixes the actual word and any anchor record there. One may count only ordered pairs passing their respective individual tests throughout $U$, and only anchors of such pairs in the first coordinate. For a tail mask use the exterior through $t$ and its rounded threshold in place of $M$.
+
+\newpage
+\section{Inserting the global test in (25)}\label{bridge}
+For one fixed ordering, let $\mathcal H$ range over seven-slot histories, and $\proj(\mathcal H)$ over their literal placements in $\Bin_b$. The counts $d(W)$ can use the full family on page~\pageref{problem}. For $M_b=\ceil{2^{S+w}/(2(m+1))}$ we have
+\begin{align}
+ N&=\sum_{\mathcal H}\sum_{W\in\proj(\mathcal H)} d(W),\label{rows}\\
+ F&\le \sum_{\mathcal H}\mathcal D_{M_b}
+                  \big((d(W))_{W\in\proj(\mathcal H)}\big).\label{cols}
+\end{align}
+A fixed key uses at least $M_b$ rows and at most one incidence per row, since any one word and the key recover the other eight. This proves (\ref{cols}) without a factor for the number of possible keys at a row. It allows upper counts in place of the degrees. For a seven including the anchor one can separate by its actual record or put the record test on the original seven.
+
+\topic{Keeping the previous popular pairs}
+Let $W^\dagger$ be the sum in [1, (25)] after dropping each local extension that is absent from the actual arithmetic family. Use the original final popular pairs and the original local tests. Allow each of the eight partner slots to move to position one by a fixed swap, keeping the others in the resulting order. Take the union of these tests for membership. Then
+\begin{equation}
+ F\le 2^{-S-w+o(m)}(R2^r+W^\dagger),\qquad
+ W^\dagger\le \min\left\{8N,\ \sum_{\widehat{\mathcal L}_\infty}\widehat U_{xy}\right\}.
+ \label{bridgebound}
+\end{equation}
+Indeed all final grids in the proof of [1, Theorem 7] use genuine bases. Each has a popular pair and passes Proposition 8 there. Choose a popular slot for it. All previous charges remain valid. This argument requires the axis hypotheses of that theorem. Equations (\ref{rows})--(\ref{cols}) hold without them.
+
+The rest of the counting argument works directly with $N$. This avoids assigning any extra multiplicity to bases with several popular pairs.
+
+\newpage
+\section{Entropy of a seven-slot projection}\label{entropy}
+Let $Y$ be uniform on any nonempty collection of $N$ actual nines of one profile and type. Let $H_J$ now be the random seven-slot history without the anchor record. Use (\ref{pool}) even when $J$ contains the anchor. Write
+\begin{align*}
+ \rho&=\log N-h,& \lambda&=h-S-\HH(K),\\
+ S_7&=\sum_i(7l_i-6(B_i+d_i)),&
+ \lambda_J&=h-S_7-\HH(H_J),\\
+ t_J&=\E\log P_J-S_7,&
+ L_J&=\log N-\HH(H_J)-\E\log P_J .
+\end{align*}
+Thus $L_J=\rho+\lambda_J-t_J$. It is the mean log of the number of nines with a given history divided by its entire local seven-word product. Denote the vector of six signed low-label differences by $\delta_J$. Set $\eta_J=6\log(2G-1)-\HH(\delta_J)\ge0$.
+
+\topic{Theorem 2. A simultaneous entropy bound}
+For $C_7=0.00015022$,
+\begin{align}
+ \lambda_J &\ge\gamma(2\rho-2L_J-C_7m+\eta_J)-o(m),\label{single}\\
+ \lambda&\ge\max_J\lambda_J-o(m),&
+ \lambda&\ge\tfrac43\operatorname{avg}_J\lambda_J-o(m).
+ \label{average}
+\end{align}
+The average runs over all 36 subsets. The same law is used throughout.
+
+\textbf{Proof of (\ref{average}).} Given $H_J$, add two scalar histories from its reference to the remaining slots. Each costs at most $\theta m+\sum_i d_i+o(m)$ bits by [4, Theorem 3]. Add the record. This proves the first comparison. For the second, fix a center and use the eight directed differences from it. Average the entropies of all six-coordinate projections. Each coordinate appears a fraction $6/8$ of the time. In the chain rule conditioning only on previous included coordinates increases entropy, so the average is at least $6/8$ of the full entropy. Add the record cost only to the full history. Average over centers. Changing the reference within $J$ is invertible. \hfill$\square$
+
+\newpage
+\section{Why the seventh moment applies}\label{moment}
+We give the proof of (\ref{single}). On piece $i$, let $T_i$ be the vector of six integer differences and $Z_i=[-3^{-v_i}T_i]_{2^{B_i}}$. These are offsets of input residues by the inverse parity formula. Write
+\[
+ D_i=6(B_i+d_i)-\HH(T_i),\qquad
+ B_i'=6d_i-\HH(T_i\mid Z_i).
+\]
+The two budgets of [3, pp.~5--6] in six coordinates are
+\begin{equation}
+       \theta\sum_i D_i\le\lambda_J+o(m),\qquad
+       \sum_i B_i'\le\lambda_J-\eta_J+o(m).
+       \label{budgets}
+\end{equation}
+For the first use [4, Theorem 3] on each difference on cyclic intervals of $\floor{\log V}$ steps rounded inward to pieces. The complementary cost is at most six times the remaining length allowance plus six times the exterior height allowance, up to $o(m)$. Thus each interval has sum of $D_i$ at most $\lambda_J+o(m)$. Every piece is included a fraction $\theta+O(m^{-1/2})$ of the time. The sum of absolute terms is $O(m)$.
+
+For the second budget the six full integer links of differences are specified by $A\delta_J\bmod D$ and $O(\log m)$ bits by the link bound. After subtracting previous pieces, dividing by $2^{t_i}$ gives the next $T_i$ modulo $2^{B_i}$ up to a known odd unit. Use conditional entropy for the extra information at each piece. This yields the second comparison.
+
+\topic{The transpose identity}
+Use the binary input law $\mu_B$ induced by independent parity bits of bias $t=0.63020$. For $z_0=0$ put
+\[
+ C_{B,k'}(z)=2^{(k'-1)B}\sum_{u\bmod 2^B}\prod_{j=0}^{k'-1}\mu_B(u+z_j).
+\]
+With uniform averages, expanding the square and conditioning on the difference of its two input anchors gives
+\begin{equation}
+ \E_z C_{B,7}(z)^2=\E_a C_{B,2}(a)^7\ll 2^{0.00012713 B} .\label{transpose}
+\end{equation}
+The inequality is the certified pair moment of [3, pp.~7, 25--26].
+
+\newpage
+\section{From the local lists to the full history}\label{entropyend}
+Set $l_i(t)=-v_i\log t-(B_i-v_i)\log(1-t)$ and $\Delta_i=l_i(t)-l_i$. At one value of $Z_i$ the local seven-slot lists for the different $T_i$ are disjoint. Every entry has mass $2^{-7l_i(t)}$ under independent biased words. The union has mass at most $2^{-6B_i} C_{B_i,7}(Z_i)$. Drawing uniformly from the list at $T_i$ gives
+\[
+ \HH(T_i\mid Z_i)+\E\log|\mathcal V_i|
+ \le 7l_i(t)-6B_i+\E\log C_{B_i,7}(Z_i).
+\]
+The auxiliary local draw need not be a possible complete word. The law of $T_i$ still comes from the original nines.
+
+Relative entropy against uniform offsets, testing with $2\log C_{B_i,7}$ in (\ref{transpose}), gives
+\[
+ 6B_i-\HH(Z_i)\ge
+ 2\E\log C_{B_i,7}(Z_i)-0.00012713B_i-O(1).
+\]
+The left side is $D_i-B_i'$. Combining the two inequalities and summing,
+\[
+ \sum_i(D_i+B_i')\ge2t_J-C_7m-o(m)
+\]
+since $0.00012713+14\KL(p\Vert t)<C_7$. By (\ref{budgets}),
+\[
+ (1/\theta+1)\lambda_J\ge 2t_J-C_7m+\eta_J-o(m).
+\]
+Insert $t_J=\rho+\lambda_J-L_J$ and use $1/\theta-1=1/\gamma$. This proves (\ref{single}). \hfill$\square$
+
+\topic{Difference from a bound on one pair}
+For the seven-slot projection, only two words are still free. A large degree of one seven can be compensated by sparse occurrence of its translations. The next test keeps both effects in the same inequality. It uses the same seventh moment as [3], here through the square of a seven-input density.
+
+\newpage
+\section{Recurrence with an arbitrary exterior}\label{mask}
+Let the collection of actual nines decrease over time. For fixed $J$ and mask $I$ of any pieces let $B$ fix $H_J$ and the seven words outside $I$. There are $P_{J,I}$ potential placements in $B$. Use current counts
+\begin{align*}
+ M(B)&=\#\{\text{nines projecting into }B\},\\
+ Q(B)&=\#\{\text{distinct seven placements used in }B\},\\
+ d(W)&=\#\{\text{nines projecting to the literal }W\}.
+\end{align*}
+At a current nine $Y$ with projection $W=Y_J$ define
+\begin{equation}
+ Z_J(Y)=\min_I\left\{\frac{M(B)}{P_{J,I}},\
+                  d(W)\frac{Q(B)}{P_{J,I}}\right\}.
+ \label{adaptive}
+\end{equation}
+Use the class through the current nine. The empty mask includes $d(W)$ itself. The second quantity permits the actual number of anchors and mates to enter even when other placements at that history have much larger degrees.
+
+\topic{Lemma. A charge valid across all rounds}
+For any subfamily of removed nines, take the uniform law on that subfamily and evaluate $Z_J$ just before removal. Then
+\begin{equation}
+                         L_J\le\E\log Z_J+o(m).\label{harmonic}
+\end{equation}
+For a fixed history and class, summing $1/M(B)$ over observed removals gives at most $1+\ln N_0$ for initial population $N_0$. For the second term sum $1/d(W)$ at each $W$ the same way. Bound $1/Q(B)$ there by its value at the last observed removal of $W$. Ordering these last times gives another harmonic sum. Ties can be broken arbitrarily since the initial count in a batch dominates the remaining count.
+
+Multiply by $P_{J,I}$ and sum over classes. For each mask the full products partition $P_J$. Summing over $2^{O(\sqrt m)}$ masks bounds $\sum_{Y:H_J=H}1/Z_J(Y)$ by $P_J(H)2^{o(m)}$. Conditional entropy against these normalized weights proves (\ref{harmonic}).
+
+\newpage
+\section{A population bound for the discarded keys}\label{remove}
+Put
+\begin{equation}
+ a_1=r-C_7m/2-T/(2\gamma),\qquad
+ a_2=r-C_7m/2-3T/(8\gamma).
+ \label{threshold}
+\end{equation}
+At any stage remove a nine for either of the following reasons,
+\begin{equation}
+ \min_J\log Z_J(Y)\le a_1
+ \quad\text{or}\quad
+ \operatorname{avg}_J\log Z_J(Y)\le a_2 .\label{tests}
+\end{equation}
+We can also drop every nine on a particular $H_J$ whenever the current number of nines with that history is at most $2^{S_7+r}$.
+
+\topic{Theorem 3. Total cost of these tests}
+Keys losing a fixed positive fraction of their starting tables to these rules collectively satisfy (\ref{target}). We may therefore empty any key losing half its starting table in the range and continue. These tests are valid in the presence of other monotone deletions.
+
+\textbf{Proof.} By [4, Theorem 3] the number of possible histories for fixed $J$ is at most $2^{h-S_7+o(m)}$. Charge each dropped history once. Its rule costs at most $R2^{r+o(m)}$ nines in total.
+
+For each other rule use a family of keys losing a fixed fraction by that rule. In the first test fix a witnessing $J$ accounting for a fixed fraction in each key, then group by that choice. Sample their charged nines uniformly. For $F'$ such keys,
+\[
+ \HH(K)=\log F'+O(\log m),\qquad \rho=w-\lambda+O(\log m).
+\]
+By (\ref{single}), (\ref{average}) and (\ref{harmonic}), dropping $\eta_J$ gives
+\[
+             \lambda\ge c\gamma(2w-2\lambda-2a_i-C_7m)-o(m),
+\]
+where $(c,i)$ is $(1,1)$ or $(4/3,2)$. Both give $\lambda\ge T-o(m)$. Thus $\log F'\le h-S-T+o(m)$. Sum over the bounded number of choices. No conditioning on rounds is needed. \hfill$\square$
+
+\newpage
+\section{What all seven-slot histories must do}\label{compare}
+For explicit rates we use the comparison range of [1, p.~6],
+\begin{equation}
+ \begin{gathered}
+ q=0,\quad v=0.001276m,\quad w=v+O(1),\quad b\le0.00012515m+O(1),\\
+ \sum_i d_i\le0.00052m,\qquad \sum_i a_i\le0.4417m .
+ \end{gathered}\label{range}
+\end{equation}
+Here $T=0.000552m$ and $r=0.000724m+O(1)$. In the remainder of Theorem~3 the following statements hold for sufficiently large $m$.
+
+\topic{All 36 projections of the same nine}
+Each $H_J$ occurs on more than $2^{S_7+r}$ nines. A fixed literal seven has at most $2^{2b}$ completions, and at one history each bin has at most $2^b$ placements by specifying one word. Hence the number of bins for that history is at least
+\begin{equation}
+                    2^{S_7+r-3b}>2^{0.6469171m}.\label{binsmany}
+\end{equation}
+This uses $S_7=(7d-6)m-6\sum_i d_i+O(1)$.
+
+\topic{All masks, including the terminal pieces}
+For a current nine put $\beta_J=\min_I Q(B)/P_{J,I}$. The two tests and $d(W)\le2^{2b}$ imply
+\begin{align}
+ \log Z_J&>-0.00459021m,&
+ \operatorname{avg}_J\log Z_J&>-0.00328044m,\nonumber\\
+ \log\beta_J&>-0.00484051m,&
+ \operatorname{avg}_J\log\beta_J&>-0.00353074m.\label{allmasks}
+\end{align}
+The average is taken \emph{after} each projection chooses its own worst mask. More precisely one may replace $2b$ in the deductions by the individual $\log d(W)$ in (\ref{adaptive}). For example if an actual seven extends uniquely, its fraction must exceed $2^{-0.00459021m}$ on every mask.
+
+These rates use the upper bin size only in the comparisons explicitly involving $b$. They do not cap the other bin ranges.
+
+\newpage
+\section{Simultaneous changes of the seven}\label{alternatives}
+Write $P$ for the pieces before $f$ after omitting the initial segment through the first cut $t_*$ with $2^{t_*}>k/3$. The omission has length $o(m)$. The pieces outside $P$ have total length at most $(\theta+0.00052)m+o(m)$ by [2, p.~14]. Indeed the tail has at most $\log_3 G+O(\sqrt m)$ ones and the height at the cut is bounded by $\sum d_i$.
+
+\topic{Corollary 4. Many bins with the same seven exteriors}
+For each surviving nine, $P$ admits a partition into 100 masks so that on \emph{each} mask all 36 seven-slot projections have alternatives in more than $2^{0.0011242m}$ bins each. One projection has more than $2^{0.0024339m}$ bins on every mask. The claimed numbers include the original placement. A projection retains its six differences and its seven exterior words. At each alternative it has an actual completing pair, which can change.
+
+\textbf{Proof.} The log product on $P$ for each $J$ exceeds
+\[
+ S_7+r-2b-(\theta+0.00052)m-o(m)>0.5964778m .
+\]
+Use the placement count before dividing by $2^b$ in (\ref{binsmany}) and bound each exterior piece by its number of binary strings. Balance the 36 sums $\log P_{J,P}$ across 100 masks. Assign each piece independently and uniformly. Each summand lies in $[0,B_i]$ so each sum has variance $O(m^{3/2})$. A union bound at deviation $m^{7/8}$ proves existence. Use (\ref{allmasks}), with the same maximizing $\beta_J$ on every mask.
+
+The alternatives counted in $Q(B)$ lie in distinct bins here. A change adds a multiple of $2^{t_*}G$ to the reference link. Agreement of bins leaves the low label unchanged, hence the difference is divisible by $2^{t_*}D$. Its absolute size is at most $kD/3$, forcing equality and therefore identical placements. \hfill$\square$
+
+The 36 lists need not have common destinations. We next count simultaneous extensions on specified common changes.
+
+\newpage
+\section{Why small literal degrees can be insufficient}\label{example}
+There are at most $R2^{6b+O(1)}$ ordered literal sevens in the range. Choose the first word from at most $\binom{m}{k}\le 2^{h+1}$, then the others in its bin. Consequently $d(W)\le 2^{r-6b+o(m)}$ everywhere suffices. At $b=0.00012515m+O(1)$ the exponent $6b$ already exceeds $r$ by $0.0000269m+O(1)$.
+
+\topic{An abstract example attaining the counting loss}
+Use $\asymp R2^{-b}$ bins with disjoint alphabets. In each bin place nine disjoint copies of a field of size $Q'=2^{b-4}$ for large integer $b$. This gives $2^{b-1}<9Q'\le2^b$. Fix nine different field elements. Evaluate every polynomial of degree at most six on them, using copy $i$ for position $i$. Each bin supplies $(Q')^7$ distinct ordered nines. Every seven entries, even given as a set, determine the polynomial and the missing entries. The total number of words is $O(R)$ and the number of nines is $R2^{6b-O(1)}$.
+
+This is a counting example only. It has no Collatz links or terminal tables. It rules out a deduction from the bin sizes, total words and upper bounds on literal repeats alone.
+
+\topic{What fixing six gains}
+There are at most $R2^{5b+O(1)}$ choices of a six. At the comparison point
+\[
+                 r-5b\ge 0.00009825m-O(1).
+\]
+For a fixed six the other three words form a family of triples. Two different triples either share a seventh word or are disjoint. Both can support a large family. The next argument makes the same distinction on common integer translations, with the key fixed separately for each completion.
+
+\newpage
+\section{Choosing axes for six fixed words}\label{axes}
+Continue with (\ref{range}) and a stratum fixing $c_i'=\floor{\log c_i(K)}$. Use the surviving nines of Theorem~3. Each remaining key still has at least $2^{S+w-O(\log m)}$ nines. We choose the axes once per stratum.
+
+\topic{Available choices and their cost}
+For $I\subseteq P$ set
+\[
+ C_I^*=\sum_{i\in I}c_i',\qquad
+ \Delta_I^*=\sum_{i\in I}(l_i-c_i').
+\]
+Each $c_i'\le l_i$ by specifying one word. As in [1, p.~6],
+\begin{equation}
+ C_P^*>0.05672m,\qquad
+ \Delta_P^*<0.84494m .\label{choices}
+\end{equation}
+Indeed $\sum_i c_i'\ge S+w-O(\sqrt m)$. The excluded portion costs at most
+$[d(\theta+g)+0.4881g]m+o(m)$ with $g=0.00052$, since $l_i=d B_i-p\log(p/(1-p))(e_{t_{i+1}}-e_{t_i})$. Also $S\ge [d-8(\theta+g)-0.4417]m-O(1)$. For the second bound use the total on all pieces, at most $8(\theta+g)m+0.4417m-w+o(m)$. This pays for any anchor record, even if the anchor is outside the six.
+
+Balance these two nonnegative sums over $n=20{,}000$ disjoint axes as on page~\pageref{alternatives}. For a set $J'$ of axis indices write $C_{J'},\Delta_{J'}$ for the sums on the union, and $C_*=C_P^*$. For every axis,
+\begin{equation}
+           C_j>0.000002836m,\qquad
+           \Delta_j<0.000042247m .\label{per}
+\end{equation}
+
+\topic{Rooted grids}
+For each rooted nine choose one replacement on each axis. Combinations give $2^n$ corners. Require a genuine change on each axis and every corner among the surviving nines of the same key. Given the root, the integer link changes are common to all nine words. A face uses just the replacements on $J'$. The empty face is the root.
+
+\newpage
+\section{How many triples travel together?}\label{triples}
+Fix an ordered projection $B$ onto any six of the nine slots. At a prescribed face $f$ with these six at the root let $\mathcal T(B,f)$ consist of the \emph{unordered} triples of additional words at the root occurring in a retained full grid through $f$. Require some ordering in the three slots that works throughout that grid. Different triples can have different keys. The changes on $f$ must be identical. Put $d(B,f)=|\mathcal T(B,f)|$.
+
+\topic{Theorem 5. A joint restriction on every surviving face}
+Apart from keys satisfying the desired total bound (\ref{target}), each key has $2^{S+w+C_*-o(m)}$ or more rooted grids on which, at every corner, for every six, and for every face on up to two axes,
+\begin{equation}
+        d(B,f)\ \ge\ 2^{r-5b-\Delta_{J'}-m^{4/5}} .
+        \label{face}
+\end{equation}
+All triples counted can themselves be required to use grids obeying these tests. At any retained base one may require $2^{C_{J'}-o(m)}$ different such faces on each prescribed $J'$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Common change & Required distinct triples\\
+\midrule
+No change & $\ge 2^{0.00009825m-o(m)}$\\
+One axis, both endpoints & $>2^{0.00005600m}$\\
+Two axes, all four corners & $>2^{0.00001375m}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rates have strict margins by (\ref{choices})--(\ref{per}). All conclusions are asymptotic, with no effective starting length for this number of axes.
+
+\topic{What is held fixed}
+These are actual global completions with the terminal tests and the selected size band. The number of orderings of a triple is at most six. For example, if the original six are slots 3 through 8, each triple supplies an anchor and two partners. A lower bound on triples by itself does not give the same lower bound on distinct slot-zero anchors.
+
+\newpage
+\section{Proof of Theorem 5}\label{gridproof}
+Before applying (\ref{face}), every remaining key gives at least
+\begin{equation}
+                      2^{S+w+C_*-O_n(\log m)}
+                      \label{many}
+\end{equation}
+rooted grids. To see this, fix an exterior off $P$. Prior to restriction its early choices form the full product of the local lists. At density $\delta$ in the retained set, two independent uniform choices on every axis give all corners in the set with probability at least $\delta^{2^n}$. Condition on all lists except one and apply Jensen to the square of the one-choice probability, then repeat. Jensen across exteriors uses average density at least $2^{-O(\log m)}$. Repetitions cost at most $\sum_j2^{-C_j}$. Multiply by $n_K(u)\prod_{i\in P}c_i(K)$ to get (\ref{many}).
+
+\topic{Deleting thin faces}
+There are at most $R2^{5b+O(1)}$ roots $B$. One of their words determines the changes on $J'$ from its replaced pieces. Thus at most $2^{C_{J'}+\Delta_{J'}}$ faces are possible per $B$. At a failure of (\ref{face}) use at most six orderings per triple. The other axes then have at most $2^{C_*-C_{J'}+O(\sqrt m)}$ choices since the full root determines its key. Charge each $(B,f)$ once at its first removal. Include reversed orientations by a factor $2^n$. Summing over corners, six-slot projections, face shapes and all rounds costs at most
+\[
+                  R2^{r+C_*-m^{4/5}+O_n(\sqrt m)} .
+\]
+A grid seen from another corner uses the reversed changes and the same key.
+
+\topic{Ensuring many choices at each root}
+Interleave the local deletion of [1, p.~11]. At every orientation, for any nine and partial assignment require at least $\ceil{2^{C_j-m^{4/5}}}$ next choices on each unused axis. At its first failure count all other axes freely, and sum over partial assignments. For that nine and a fixed shape and next axis the loss is at most $2^{C_*-m^{4/5}+O(\sqrt m)}$. Over a key this is negligible in (\ref{many}). As soon as a key loses half its grids, empty it and continue. The charge above pays for all such keys within (\ref{target}). Revealing $J'$ in order proves the face count. \hfill$\square$
+
+\newpage
+\section{Two ways to sustain the triple count}\label{matching}
+At a fixed $(B,f)$ let $m_a$ count triples through extra word $a$ and let $\nu_*$ be the maximum number of disjoint triples. A maximal disjoint family meets every triple, so
+\begin{equation}
+ d(B,f)\le3\nu_*\max_a m_a. \label{matchingbound}
+\end{equation}
+On each retained edge, the maximum degree or the matching size must therefore exceed $2^{0.000028m}$ eventually. On a rectangle the corresponding lower rate is $0.000006875$. These use the strict margins before rounding in Theorem~5.
+
+\topic{Reading the two alternatives}
+In the first case $B$ and $a$ form a literal seven with many different completing pairs that travel around the same face. Fix the position of $a$ at a cost of at most three. If slot zero is outside that seven, at least the square root of the pair count occurs in distinct anchors or in distinct mates. One cannot arbitrarily demand the anchor alternative. If slot zero belongs to the seven, two partner slots vary.
+
+In the second case a large family of disjoint triples can travel together. If slot zero is outside the six then their anchors are all different. At every other vertex they stay disjoint, because adding the same vector of integer changes is injective. No pair of these triples supplies a repeated seventh word.
+
+\topic{An exact split}
+Write $m_{ab}$ for the number of triples through both $a,b$. Let $P_1,P_2,P_0$ count unordered pairs of distinct triples with intersection sizes $1,2,0$ respectively. Then
+\begin{align}
+ P_2&=\sum_{a<b}\binom{m_{ab}}2,&
+ P_1&=\sum_a\binom{m_a}2-2P_2, \nonumber\\
+ P_0&=\binom{d(B,f)}2-P_1-P_2 .\label{split}
+\end{align}
+Any fixed ordering of the words suffices. The two overlap terms measure recurrence through the seven-word projections. The last counts configurations on twelve distinct words in one bin.
+
+\newpage
+\section{An aggregate estimate on the six words}\label{energysec}
+Fix one choice of the six positions and one $J'$ of size at most two. Use the original rooted grids before the deletions of Theorem~5. For each $(B,f)$ use their triples, or any larger family of candidates. Let
+\begin{equation}
+ E_{\rm meet}=\sum_{B,f}(P_1+P_2),\qquad
+ E_{\rm dis}=\sum_{B,f}P_0,\qquad
+ L=R2^{5b+C_{J'}+\Delta_{J'}+O(1)} .
+ \label{energy}
+\end{equation}
+Here $L$ denotes an upper bound for the number of rows using the first two counts on page~\pageref{gridproof}. A row here means a six and its specified face.
+
+\topic{Theorem 6. A bound on the simultaneous population}
+For the family entering the grid argument, including the previous costs of Theorem~3, the key count is at most
+\begin{equation}
+ 2^{-S-w+o(m)}\left[
+ R2^r+2^{-C_{J'}}\left(L+\sqrt{2L(E_{\rm meet}+E_{\rm dis})}\right)
+ \right].
+ \label{joint}
+\end{equation}
+
+\textbf{Proof.} Write $D_*=\sum_{B,f} d(B,f)$. By (\ref{split}) and Cauchy--Schwarz,
+\[
+ D_*^2\le L\big(D_*+2E_{\rm meet}+2E_{\rm dis}\big).
+\]
+Solving this quadratic bounds $D_*$ by the parenthesis in (\ref{joint}). For each row and triple there are at most six slot assignments, and then at most $2^{C_*-C_{J'}+O(\sqrt m)}$ choices off the face. Divide by (\ref{many}). This proves (\ref{joint}). \hfill$\square$
+
+The same proof can use the grids left by Theorem~5, paying for its discarded keys. One can take the best choice of positions and axes for a stratum. No maximum over unbalanced partitions is required. In particular, the empty face gives a bound using actual nines with no changes at all.
+
+\newpage
+\section{Computing an upper bound from eight slots}\label{graphsec}
+We describe a larger count in (\ref{energy}) with no need to run the full terminal test on each nine. Fix a row and an assignment of the three additional positions. At its six-word history use the placements on page~\pageref{placement} with five differences. Build a graph with one part per additional slot. Its vertices are the possible extra labels. If an anchor is missing from a particular test, ignore its record until it is present. If fixed, check the actual type. Retain the same thresholds for nine words.
+
+\topic{A triangle test}
+Join labels $a,c$ in different parts with distinct offsets if
+\[
+             L_{ac}=\core(D_a\cap D_c)
+\]
+contains the root and the required face, and has size at least $M=\ceil{2^{S+w}}$. If the maximizing level varies, work at one fixed level per stratum or take a union over levels. Each edge uses only eight words. For a triangle with labels $a,c,j$ require additionally
+\begin{equation}
+ |L_{ac}\cap L_{aj}\cap L_{cj}|\ge M .\label{triangle}
+\end{equation}
+One may also impose the range count on the intersection. Take the union of the resulting triples, forgetting order.
+
+\textbf{Justification.} Every genuine completed table lies inside each pair table by monotonicity. Thus these graph triangles contain all triples in (\ref{energy}). Repeating the terminal test on the intersection in (\ref{triangle}) gives the exact nine-slot table, by the same argument as Theorem~1. Further band, type and recurrence tests can only reduce the list. One must not demand that the three pair tables use independently chosen faces.
+
+\topic{An economical bound on the shared part}
+For fixed $B,f,a$ use $B$ and $a$ as the seven on page~\pageref{degree}, allowing the necessary orderings. The resulting upper bounds on $m_a$ suffice in $\sum_a\binom{m_a}{2}$ to bound $P_1+P_2$. For the disjoint count, the second triangle must avoid all three extra words of the first in the base bin. A large number of seven-word projections with small individual degrees can still contribute here.
+
+\newpage
+\section{A finite experiment with different suffixes}\label{lab}
+We use the $m=37,k=24,h=4$ family of [4, p.~23], extending it to allow the extra words to have different pieces throughout the suffix. This is a reduced address depth. Here $D=3^{24}$, $G=3^{22}$ and $R=9$. The finite model uses the following restrictions.
+
+\begin{enumerate}
+ \item Start with the 85 surviving 12-step prefixes of weight eight, numbered from zero in increasing order of integer link.
+ \item Append two pieces of lengths 12 and 13, each of weight eight. Require the first four and last bits to be ones in each, and the first local height minimum at positions zero and twelve respectively. There are 16 and 30 choices. All $40{,}800$ whole words survive.
+ \item For each of the seven-slot histories below, the listed prefixes use a common pair of suffix pieces. There are at most $16\cdot30$ placements. For each of these lists, and for the six-slot lists used below, the only common first-link translation within the 85 prefixes is zero. This is checked by intersection. Thus every extended history fixes the first pieces exactly.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+History & Prefix indices of the fixed seven\\
+\midrule
+1 & $7,16,25,34,38,49,68$\\
+2 & $2,13,15,21,39,43,54$\\
+3 & $16,25,34,38,49,68,75$\\
+4 & $7,16,25,34,38,68,78$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lists were deliberately chosen for repeated placements. All admissible extra words are used. Any one extension fixes its first prefix and the differences of the other two links. Its anchor record is constant over the placements, because the first piece is fixed and the ending pieces fix the crossing ones and each fourth one. We sum over types. The test uses all bins and replaces the asymptotic thresholds by explicit quotas.
+
+\newpage
+\section{When does an extra pair work?}\label{results}
+Index placements by the row and column of the shared suffix. For quotas $a,b'$ require at least $a$ rows per used column, $b'$ columns per used row and $ab'$ cells in total. This is every mask for log thresholds $(0,\log a,\log b')$ and zero allowance, since the first piece is fixed. Require at least $M$ stable cells. Each pair is ordered, with anchor first.
+
+\begin{center}
+\includegraphics[width=.99\linewidth,page=1]{build/seven-plot.pdf}
+\end{center}
+An incidence is one extra pair at one placement. The three counts apply the size test to each separate stable column, then to their intersection, and finally after repeating the deletion on that intersection.
+
+\topic{History 1 with $a=b'=4$ and $M=32$}
+There are 325 placements of the seven across all nine bins. Of 758 single-slot labels passing the test, there are $758\cdot757=573{,}806$ ordered pairs to consider. Just 24,232 intersections are large enough. The joint test leaves 13,860 keys and 626,730 incidences. The maximum number of distinct anchors at a single literal seven is 232. Its maximum ordered degree over the placements is 4,870.
+
+Of these keys, 8,598 have both extra signed labels between the original extremes. For them the two extra slots cannot shorten the terminal interval. There are $32{,}371{,}644$ ordered changes between different placements of a single completed key, summed over keys. These include changes within a bin.
+
+\newpage
+\section{When an extra mate costs nothing}\label{free}
+Suppose an offset $c$ distinct from the original seven satisfies
+\[
+ c_i'\in\bigcap_{x\in\mathcal V_i}(\um_i-x)\quad\text{on every piece},
+ \qquad \ell\le\delta(c)\le h'
+\]
+with the extrema of the seven alone. This test is independent of the proposed anchor. Give $c$ the mate slot, which has no record constraint.
+
+\topic{Exact preservation of a table}
+For each anchor label $a$ with a different offset from $c$, evaluate its eight words using the nine-slot thresholds, type and score. Adding $c$ preserves every $c_i$, every $n_K(u)$ and the actual placements at every allowance. Indeed every local reference option already admits $c$. Its signed label imposes no extra terminal inequality in (\ref{interval}), so $D_a\cap D_c=D_a$. Apply Theorem~1. The bin at each placement is also unchanged. Hence the maximizing level, band and bin range agree, using the same tie rule based on these data. Later removals involving other keys can still depend on $c$.
+
+\topic{Consequences for the finite counts}
+In our examples a mate can take the reference suffix with zero change in both links. The admissible new prefix indices between the extrema are
+\[
+ \{78\},\quad \{65\},\quad\{7,78\},\quad\varnothing
+\]
+for histories 1 through 4, respectively. The prefix of the reference is fixed and the two suffix offsets are zero, so the local condition holds on the full product. These lists are checked from whole words.
+
+Let $A_t$ count individually qualifying extra words at $t$ for the quotas on page~\pageref{results}, and let $B_t$ count those actually used as anchors. In the first three histories, if $A_t\ge2$, then $B_t=A_t$. Every other eligible word can use the indicated mate. That mate can itself act as anchor by reversing a pair, since both roles have identical tests in this example. For $A_t\le1$ there is no pair.
+
+Thus $\sum_t B_t(B_t-1)=\sum_t A_t(A_t-1)$ for all 54 tests of these three histories. These count ordered repeats at a literal seven, ignoring how many mates work. For history 4 equality holds in only four of 18 tests. At quotas $(4,4,32)$ the two counts are $14{,}345{,}382$ and $14{,}365{,}624$. This explains how the anchor count can stay large even where the number of pairs falls sharply.
+
+\newpage
+\section{A test of disjoint triples}\label{sixlab}
+Use the first six positions of histories 1 and 2. Allow three arbitrary extra words. All three have the same eligibility rules in this finite family. We count unordered triples, with six possible orders per triple. At history 1 and quotas $(4,4,32)$ there are 759 single labels and 7,688 unordered eligible pairs. They give 43,406 triangles. Of these, 38,620 have a large enough common intersection and 38,459 survive joint deletion. These triples account for 1,614,109 incidences.
+
+\begin{center}
+\includegraphics[width=.99\linewidth,page=2]{build/seven-plot.pdf}
+\end{center}
+The following counts use quotas $(4,4,32)$ and unordered pairs of distinct triples at one placement, summed over placements.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Extra words shared & Pairs of triples\\
+\midrule
+Two & $45{,}748{,}359$\\
+One & $788{,}294{,}042$\\
+None & $4{,}598{,}160{,}412$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The disjoint term is larger than the two shared terms together. Changing the quotas can reverse this comparison. These finite counts demonstrate both sources of the second moment. They do not measure their asymptotic exponents at entropy depth.
+
+\newpage
+\section{The remaining estimate}\label{open}
+Within (\ref{range}), one sufficient estimate for the population of global keys is
+\begin{equation}
+ \boxed{\displaystyle E_{\rm meet}+E_{\rm dis}\ \stackrel{?}{\le}\
+           R\,2^{\,2r-5b+C_{J'}-\Delta_{J'}+o(m)} .} \label{last}
+\end{equation}
+It suffices to use a single choice of the six slots and one face shape per stratum, including the empty one. Indeed $5b+\Delta_{J'}\le r$ for $|J'|\le2$ in this comparison at large $m$. Substitute (\ref{last}) into (\ref{joint}). For the empty face at the top bin size this asks for at most $R2^{0.00082225m+o(m)}$ pairs of triples.
+
+\topic{A version retaining the observed degrees}
+A few unusually large degrees could violate (\ref{last}) even if the population bound holds. For the actual rows after Theorem~5, on each dyadic range $U\le d(B,f)<2U$ it suffices to have
+\begin{equation}
+ \sum_{B,f\ {\rm in\ range}}(P_1+P_2+P_0)
+       \ \stackrel{?}{\le}\ U R\,2^{r+C_{J'}+o(m)} .
+ \label{layered}
+\end{equation}
+Indeed $d$ is exponentially large on the retained rows, and $\binom d2$ is between $Ud/4$ and $Ud$ there. Sum over $O(m)$ ranges. Conversely if the key count holds, the sum of $d$ over actual rows is at most $R2^{r+C_{J'}+o(m)}$, by choosing a nine and its face changes. This proves (\ref{layered}) for those rows. This converse need not hold for the larger graph test.
+
+\topic{What still needs proof}
+A bound for repeated sevens controls the shared part through (\ref{split}). One must also bound two disjoint triples completing the \emph{same} six on the same face. The two keys need not admit the same changes outside it. Each has its own terminal table. Neither (\ref{last}) nor (\ref{layered}) is established in general. These estimates concern global keys at minimum weight. The original [1, (25)] can also count locally valid extensions outside these keys.
+
+\newpage
+\section{An independent uniform price bound}\label{price}
+Return to the whole range $p\le\sigma=k/m\le0.636$. Let $X$ be the distinct first endpoints modulo $Q=2^m$ from surviving starts in $[0,Q)$ of weight $k$. Write $Y$ here for continuation inputs satisfying $W(t)\ge pt-(\sigma-p)m$ through $m$. For $s\bmod Q$ let $r_s=|X\cap(Y-s)|$.
+
+\topic{Theorem 7. Unit equilateral placement}
+For the 48-row tensor of [1, p.~24],
+\[
+ \sum_{s\bmod Q}\ \sum_{\mathbf x\in(X\cap(Y-s))^{48}}
+          e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s,
+\]
+the uniform upper rates satisfy
+\begin{equation}
+ \log\sum_s r_s^{18}\le17.391835m+o(m),\qquad
+ \boxed{\PP\le45.612513m+o(m).}\label{pricebound}
+\end{equation}
+We change the early stages of the correlation estimate. The group estimate remains the fourth-moment argument of [1, pp.~24--27].
+
+\topic{The binary correlation}
+At depth $j$ take the input density $f$ relative to uniform for independent parity bits with probability $t=0.5975$ of one. Let $C(z)=\E_x f(x)f(x+z)$ on residues modulo $2^j$. For $0\le z<2^{j-1}$ take the mean $a$ and absolute half-difference $b'$ of $C(z)$ and $C(z+2^{j-1})$. Sort both lists separately within every class of exact 2-adic valuation of $z$, with zero on its own. Average over all ranks the quantity
+\[
+       \big((a+b')^{18}+(a-b')^{18}\big)/2-a^{18}
+\]
+to get $B_j^*$. By [5, Lemmas 10--11], $B_j^*\le(\eta-1)\eta^{j-1}$ with $\eta>1$ implies the order-18 correlation moment at length $s$ is $O(\eta^s)$, for all $s$. We improve the input at $j=236$ by keeping valuation classes separated earlier.
+
+\newpage
+\section{Keeping the valuations from depth 19}\label{cert}
+\topic{Starting value}
+At $j=19$ round $2^{17}f$ upward to integers $g$ and form the exact cyclic sums $c(z)=\sum_x g(x)g(x+z)$. Use $S'=2^{17}$ and $n=2^{19}$. With $z'=z+n/2$ take upper numerators
+\[
+ c(z)+c(z'),\qquad |c(z)-c(z')|+n(2S'+1)
+\]
+over $2n(S')^2$. The unscaled convolution error lies between zero and $n(2S'+1)$ by the mean-one property. Sorting these numerators gives an upper bound since all powers of the mean and contrast in the expanded increment have nonnegative coefficients. Summing the 19 integers in \texttt{seven\_seed.csv} and dividing by $n(2n(S')^2)^{18}$ gives $B_{19}^*<0.157778623$.
+
+\topic{Propagation}
+Use $A_0=2(t^2+(1-t)^2)$. At depths $j=26,33,\ldots,236$ let $U_{j,i}$ denote the upper contributions of valuations $i=0,\ldots,6$, followed by the pooled tail $i=7$. The recurrence of [6, Lemma 13] with seven steps gives
+\begin{equation}
+ b_j=\sum_{i=0}^6 U_{j,i}
+    +\min\{U_{j,7},(A_0^{18}/2)^7 b_{j-7}\}
+       \quad\text{rounded upwards to }2^{-96} .\label{prop}
+\end{equation}
+Here $b_{19}$ uses the full rational starting value. Indeed at an even shift the correlation is a sum of two lower correlations at $z/2$ and $3z/2$ with coefficients $2(1-t)^2$ and $2t^2$. These arguments permute the same valuation class. The sorted partial sums are at most $A_0$ times the lower ones for both lists. The fraction of ranks halves. Homogeneity and the positive monomials give the factor in (\ref{prop}) per step.
+
+The table \texttt{seven\_rank.csv} covers depths 26 to 124. Later stages use \texttt{completion\_rank.csv} of [7]. Each numerator has denominator $2^j 2^{42\cdot18}$. The independent list calculation starts at depth 20, with seven residue bits, 64 ranks and 64 bins per doubling, as in [7, p.~23].
+
+\newpage
+\section{Putting the estimates together}\label{combine}
+The rational comparisons in the checker give
+\[
+ b_{124}<0.019107205,\qquad b_{236}<0.005861985,\qquad
+ b_{236}<(\eta-1)\eta^{235},\quad\eta=1.002940335 .
+\]
+The third comparison uses the full precision. Thus $\log\eta<0.00423579$, replacing $0.00452965$. The old bound at depth 124 was $0.026951345$.
+
+\topic{Rank and row estimates}
+With $\Delta=\sigma-p$, $\kappa_t=\KL(p\Vert t)$ and $\ell_t=\log(t/(1-t))$, put
+\begin{align*}
+ E&=0.00423579+36\kappa_{0.5975},& \varphi&=0.000459283,\\
+ v_{18}&=1+18(2d-1)+E\\
+ &\quad+\big(17(1+\varphi)/2-E+36\kappa_{0.6309297}\big)\alpha\Delta .
+\end{align*}
+By the order-18 bound of [6, Theorem 15] with low-bit estimates as in [3, pp.~27--28], $\log\sum r_s^{18}\le mv_{18}+o(m)$. Only the high correlation estimate changes. Group the shifts by their low $\floor{\alpha\floor{k/3}}$ bits. Use $a=0.632267$, $c=0.615719$, $\beta=0.000891061$, $c_2=0.000002772$ and $\omega=\alpha\sigma/3$. By [1], the group row-union sizes have 96th moment at most $2^{mU+o(m)}$ where
+\begin{align*}
+ u&=d+\kappa_a+\beta/4+\omega(d+\kappa_c-1+c_2/4)-(\ell_a-\ell_c)\Delta,\\
+ U&=\omega+96u-(\beta+4\KL(\sigma\Vert a))/3 .
+\end{align*}
+
+\topic{Combining at the same weight}
+By [8, Theorem 14] with order 18, $2\PP/(3m)\le(14U+64v_{18})/78+o(1)$. The right-hand rate increases in $\sigma$ since $v_{18}'>12$, $u'>-0.14$ and $(\KL(\sigma\Vert a))'<1$ as in [1]. At $\sigma=0.636$,
+\[
+ U<89.912373,\quad v_{18}<17.391835,\quad
+ (14U+64v_{18})/78<30.408342 .
+\]
+This proves (\ref{pricebound}) uniformly. \hfill$\square$
+
+\newpage
+\section{Verification and references}
+\topic{Reproducing the checks}
+Run \texttt{make seven-returns} for this note and \texttt{make reproduce-seven-returns} to regenerate the four new tables, compare them byte for byte and run the checks. The order-18 list computation takes several minutes. The later depths come from the existing \texttt{make reproduce-completions} target.
+
+\begin{itemize}
+ \item \texttt{src/seven\_returns.py} forms the intervals from signed differences, intersects masks of allowed link changes, groups identical columns and repeats deletion. The 72 rows count orders of the two extra slots, fixing the order of the seven.
+ \item \texttt{src/six\_returns.py} counts pairwise triangles, common placements and the final joint tables. Its 16 rows use unordered triples. Each meeting count uses unordered pairs of distinct triples.
+ \item \texttt{src/check\_seven\_returns.py} enumerates the whole parity words and computes the exact quotient by division for each. It rebuilds the raw columns from bin membership and checks the joint counts by starting over with raw intersections, using simultaneous deletion on sets of placements. It also verifies the numerical margins and rank recurrence with rational bounds.
+ \item \texttt{src/seven\_rank.py} uses the existing integer convolution and upper-list implementations. The repository suite runs with \texttt{make check}. The tests verify finite calculations. The asymptotic estimates rely on the entropy, spacing and tensor results cited here.
+\end{itemize}
+
+\topic{Earlier results in this repository}
+\begin{enumerate}[label={[\arabic*]},itemsep=2pt]
+ \item \prev. Equation (25), grid counting and the row moment.
+ \item \bins. The simultaneous remainder and bin injectivity.
+ \item \transfer. Entropy budgets, moment certificates and low-bit estimates.
+ \item \cores. Exact terminal deletion and Theorem 3 on projections.
+ \item \ranks. The renewal inequality for the binary moment.
+ \item \suff. Valuation classes and the rank estimate.
+ \item \fixed. Depths 131 through 236.
+ \item \productnote. The shift grouping inequality.
+\end{enumerate}
+\end{document}

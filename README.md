@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Seven words across anchors (PDF)](output/pdf/seven-returns.pdf) · [LaTeX source](note/seven-returns.tex) · [Seven-word counts](data/seven_returns.csv) · [Six-word counts](data/six_returns.csv)
+
 [Common choices on complete grids (PDF)](output/pdf/grid-capacity.pdf) · [LaTeX source](note/grid-capacity.tex) · [Grid bounds and exact counts](data/grid_capacity.csv)
 
 [Pairs across comparable bins (PDF)](output/pdf/bin-returns.pdf) · [LaTeX source](note/bin-returns.tex) · [Pair counts](data/bin_returns.csv) · [Grid counts](data/return_grids.csv)
@@ -62,7 +64,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.612872m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.612513m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -79,6 +81,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How often can a seven-word set recur across anchors?
+
+[Seven words across anchors](output/pdf/seven-returns.pdf) takes up equation (25) on page 23 of [Common choices on complete grids](output/pdf/grid-capacity.pdf).
+
+* **Exact joint test.** Seven literal words determine their bin. A translated copy keeps six vectors of signed differences. Theorem 1 gives all placements for a proposed anchor and mate by intersecting their individual lists and repeating the terminal deletions. Equations (5)–(7) bound both the number of anchors and the number of ordered extensions using common placements. Equation (10) shows where this test enters the earlier argument. The original sum in (25) allows additional local completions.
+* **When a mate is always available.** If a mate fits every local list of the seven and its signed label lies between their extremes, adding it to any distinct anchor preserves all the tables, the score and the size band. Page 26 gives the proof and a finite example. In 54 tests of the first three histories the joint tests left the number of ordered repeats of distinct anchors unchanged even when they removed many pairs.
+* **Simultaneous recurrence.** Theorems 2 and 3 bound the keys discarded when a seven-slot history occurs too rarely. In the comparison range on page 15, each of the 36 projections of every remaining nine must occur in more than $2^{0.6469171m}$ bins. On each of 100 disjoint sets of early pieces, each projection can move to more than $2^{0.0011242m}$ bins with its exterior fixed. The completing pair may change.
+* **What remains.** At the upper comparison bin size, even one extension per literal seven leaves a gap of $0.0000269m$ bits in the size estimate. Theorem 5 instead fixes six slots. On every retained rectangle they must have more than $2^{0.00001375m}$ different completing triples that move through all four corners. Two such triples can share a seventh word or be disjoint. Equation (31) on page 28 gives a sufficient bound on the sum of both counts, and (32) gives a version by degree that is equivalent for the retained population. Both remain open.
+* **Uniform price.** Independently, Theorem 7 separates valuation classes earlier in the order-18 rank estimate. This lowers the uniform coefficient from $45.612872$ to $45.612513$ over the full weight range.
 
 ### How many keys can share complete grids?
 
@@ -409,11 +421,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-eight PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-two PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests and the new price and population rates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples and the new price and population rates. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -428,6 +440,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make seven-returns` | Draw the two charts and compile the note on seven words across anchors. |
+| `make reproduce-seven-returns` | Rebuild both extension tables, the depth-19 seed and the 120 valuation entries. Compare all four files byte for byte and check the counts and rate certificates. |
 | `make grid-capacity` | Draw the comparison of grid bounds and compile the note on common choices. |
 | `make reproduce-grid-capacity` | Regenerate the 45 grid counts, compare the table and check all cases and numerical margins. |
 | `make bin-returns` | Render the two charts and compile the note on pairs across comparable bins. |
@@ -469,7 +483,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 75 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 79 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -477,7 +491,14 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-nine vector figures and compile all thirty-one PDFs. |
+| `make note` | Render the thirty-one vector figures and compile all thirty-two PDFs. |
+
+### Seven words across anchors
+
+* [The seven-word calculation](src/seven_returns.py) generates [72 rows](data/seven_returns.csv) at length 37, weight 24 and reduced address depth 4. For the first history, requiring four placements per used row and column and at least 32 placements in total leaves 24,232 ordered pairs after the intersection size test. Repeating the joint deletions leaves 13,860 keys. At one placement a single seven has 232 different anchors.
+* [The six-word calculation](src/six_returns.py) gives [16 rows](data/six_returns.csv) for two histories. With the same quotas on the first history, 84.6% of pairs of distinct triples at a common placement are disjoint. The examples use selected histories and explicit quotas. They do not test the asymptotic population bound.
+* [The checker](src/check_seven_returns.py) forms all 40,800 words, divides whole links into bins, reconstructs the placements and checks joint deletion directly. [The charts](src/plot_seven_returns.py) use the two archived tables.
+* [The order-18 calculation](src/seven_rank.py) builds the [depth-19 seed](data/seven_seed.csv) and [upper estimates through depth 124](data/seven_rank.csv). The checker propagates the estimates through [the earlier table ending at depth 236](data/completion_rank.csv) and verifies the price bound by rational comparisons.
 
 ### Common choices on complete grids
 
