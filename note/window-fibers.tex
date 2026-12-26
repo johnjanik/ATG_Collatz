@@ -1,0 +1,741 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Weak shifts on one history},pdfsubject={Exterior counts and simultaneous choices in disjoint windows}}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+\setlength{\parskip}{5.6pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Weak shifts on one history}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Exterior counts and simultaneous choices in disjoint windows}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\anc}{\href{https://github.com/johnjanik/ATG_Collatz/blob/48d477c3b305f016d42cdce55f8a3da72755a5ad/output/pdf/anchor-probabilities.pdf}{\emph{Anchor probabilities}}}
+\newcommand{\lift}{\boldsymbol\ell}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\prev}{\refnote{9eba2e230c942321cd2bf74536005f25ec1a4943}{translation-entropy}{Translation entropy}}
+\newcommand{\TT}{\mathbf T}
+\newcommand{\source}{\refnote{9fa3a8e763c0e65af8f7b24363c3327811d46538}{renewal-intervals}{Synchronized intervals}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Bits}{\mathsf B}
+\newcommand{\Trits}{\mathsf T}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\loss}{\lambda}
+\newcommand{\base}{T_0}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Weak shifts on one history\par}
+{\sffamily\large\color{sea}What can two selected copies change in 20,000 windows?\par}
+\smallskip
+\callout{We investigate equation (18) on page 20 of \source. Theorem 13 there gives many local replacements under an additional hypothesis on high bins. Here we use the bin cap directly. We obtain joint replacements for weak pairs, a smaller divisibility cutoff and a test for cumulative concentration. The full second moment remains open.}
+
+\section{Results at a glance}
+Two ordered nines with the same eight link differences are separated by one shift $t$. Keep the differences fixed in every fine interval as well. A short move by itself has very high divisibility. Our approach starts with a weak pair and asks how it can vary while remaining weak.
+
+\topic{What a violation of the capped count would force}
+After deletions justified for that first moment, the following statements hold without the higher-bin hypothesis [1, (17)].
+\begin{itemize}
+\item Almost every weak pair changes intervals covering more than $98.2\%$ of the steps. One may require $2^{v_2(t)}3^{v_3(t)}<2^{0.018m}$. The earlier cutoff was $2^{0.81m}$.
+\item Almost every weak pair has exponentially many replacements in each of at least $20{,}000$ disjoint short windows, with its exterior fixed. The same two endpoints exhibit branching in both the binary and ternary digits of $t$. A simultaneous replacement may change their common renewal record.
+\item Releasing any $20{,}000$ windows of the short grid together gives at least $2^{0.0802m}$ weak shifts with the source and record fixed. In $4{,}500$ disjoint, slightly longer windows one can keep the source, the entire shared record and the destination outside the chosen window fixed. Each window gives at least $2^{0.0000014m}$ distinct weak shifts.
+\end{itemize}
+
+\topic{What remains}
+With the higher-bin hypothesis we can keep the source and record fixed in $20{,}000$ short windows and preserve the weak tests. Pages~\pageref{direct}--\pageref{open} identify which pairs can be counted at the target rate and why a bound on the number of large cells is still needed. The established uniform ATG price bound remains $45.61574m+o(m)$.
+
+\newpage
+\section{Words, low labels and the target}\label{setup}
+All logarithms are binary unless stated otherwise. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad k=\ceil{pm},
+ \qquad Q=2^m,\quad D=3^k .
+\]
+A word $w$ records the parities at successive steps of the shortcut Collatz map, $u/2$ on even inputs and $(3u+1)/2$ on odd inputs. Write $W(v)=\sum_{i<v}w_i$ and $e_v=\alpha W(v)-v$. Use $W(m)=k$ and $e_v\ge0$. The integer link is
+\[
+ C(w)=\sum_{u:w_u=1}2^u3^{k-W(u+1)}\le kD/3.
+\]
+At fixed weight its residue modulo $2^m$ determines the word. At digit $u$ all earlier contributions are known and the new one is $w_u$ modulo two.
+
+\topic{Bin conventions of [1--3]}
+Write $[\,\cdot\,]_q$ for the least nonnegative residue. Define
+\begin{align*}
+ h&=\floor{mH_2(k/m)},\quad A=2^{m+h},\quad
+ V=\floor{(D+\floor{kD/(3Q)})/2^h},\\
+ J&=\floor{\log V},\quad j=\floor{\log_3(2V+1)},\quad G=3^j,\quad R=D/G,\\
+ y(w)&=[A^{-1}C(w)]_D=Gz(w)+\nu(w),\qquad 0\le\nu<G.
+\end{align*}
+Thus $\log R=h+O(1)=dm+O(1)$ and $\log G=J+O(1)=(1-d)m+O(1)$.
+
+Each tuple has nine distinct ordered words in one bin. Use the cap $2^{s_0}$ per bin, $s_0=\floor{0.00012515m}$. Write
+\begin{equation}
+ \base=R2^{0.001m},\qquad
+ \mu=8(0.00012515)-0.001=0.0000012 . \label{budget}
+\end{equation}
+We call $N\ge\base 2^{\eps m}$ along a sequence with some fixed $\eps>0$ a violation, where $N$ counts selected tuples. We work only in the minimum-weight window $0.000125m<s\le s_0$ of [3]. By [1, Lemma 4] one may start with a violating fine profile, preserving the marking, scores, support, exact quotient and word tests there.
+
+\newpage
+\section{What equation (18) counts}\label{prior}
+The common cuts $0=t_0<\cdots<t_r=m$ have common weights, $r=O(\sqrt m)$ and $B_i=t_{i+1}-t_i\le\ceil{\sqrt m}$. Fix the local minimum heights as in [1, p.~8]. Put $v_i=W(t_{i+1})-W(t_i)$ and
+\begin{align*}
+ g_i&=\alpha v_i-B_i,\quad d_i=e_{t_{i+1}}-\min_{t_i\le u\le t_{i+1}}e_u,\quad
+ \omega_i=d_i-g_i\ge0,\\
+ F_i&=2^{t_i}3^{k-W(t_{i+1})},\quad
+ C_a=C(w^{(a)})=\sum_i F_i P_{i,a}.
+\end{align*}
+Here $P_{i,a}$ is the integer link of piece $i$ in slot $a$. A history $H$ gives all $\TT_i=(P_{i,a}-P_{i,0})_{a=1}^8$, hence the lift $\lift=(C_a-C_0)_{a=1}^8$. At fixed $H$ the anchor piece determines the entire local vector. A cell $K$ fixes $H$ and the anchor's local renewal records defined on page~\pageref{records}.
+
+For copies $x,y$ in $K$ put $t=C_0(y)-C_0(x)$. All slots change by $t$. Write $n_K$ for the population and $r_K(t)$ for the number of ordered pairs at this shift. In [1, (18)] every occupied cell has $n_K\ge2^{0.1047m}$. The pairs counted by $W_K$ are in different bins, with
+\[
+ 2^{v_2(t)}3^{v_3(t)}<2^{0.81m},\qquad r_K(t)\le n_K2^{-0.000080m}.
+\]
+Omit a prescribed list of at most $n_K2^{0.000070m}$ shifts for the cell and the three localized classes of [1, p.~6]. By [1, pp.~3, 6, 20],
+\begin{equation}
+ W_K=(1-2^{-\Omega(m)})n_K^2,\qquad
+ \sum_K W_K\ \stackrel{?}{\le}\ N2^{\theta+o(m)},\qquad
+ \theta=h-8J+(0.001-0.44586)m . \label{target}
+\end{equation}
+Here $N=\sum_K n_K$ and $\theta/m\to0.10473974\ldots$. The small fraction lost is uniform. The same statements about the lost fraction hold after further deletions provided cell sizes remain above the threshold and the tests use the new populations.
+
+\callout{We will justify additional deletions of at most $\base 2^{o(m)}$ tuples. They preserve a violation. They need not preserve the second moment of the family before deletion.}
+
+\newpage
+\section{Data that can be fixed in advance}\label{records}
+A mask $I$ is any subset of the fine intervals. Use subscripts $I$ for sums of block quantities. For example $L_I=\sum_{i\in I}B_i$, $d_I=\sum_{i\in I}d_i$. Put
+\begin{equation}
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p)=d B_i-cg_i,\qquad
+ c=p\log(p/(1-p))<0.4881 .\label{cost}
+\end{equation}
+Under independent Bernoulli bits of parameter $p$ a local word of the specified weight has mass $2^{-l_i}$. Also $\sum_i l_i=h+O(1)$. Every local link lies in $[0,(B_i/3)2^{B_i+d_i}]$, by writing its summand at odd position $u$ as $2^{B_i+e_{t_{i+1}}-e_u}/3$.
+
+\topic{Renewal records}
+Group successive odd positions by fours, starting after a virtual odd position at $-1$. A group's length $b$ runs from the preceding endpoint, excluded, through the new one. Its unconditioned probability is $\pi(b)=\binom{b-1}3 p^4(1-p)^{b-4}$. In each anchor interval record the lengths of complete groups with preceding and final endpoints both inside, and the positions of the other ones, at most seven. The index set of internal groups is fixed by the cut weights. This list of local records determines every fourth odd position and the last odd position.
+
+Let $I_i$ denote the sum of $-\log\pi(b)$ on the internal groups of interval $i$. Fix $\floor{I_i}$ for every $i$, writing $a_i$ for these integers. There are $2^{o(m)}$ possible vectors, called types below. For a fixed type the number of lists on $I$ is at most $2^{a_I+o(m)}$. Indeed the internal probabilities multiply to at least $2^{-a_I-r}$ and sum to at most one over the different length lists. The extra positions cost $O(r\log m)$ bits. We can work with all types simultaneously.
+
+By the retained masks of [1, (8)] the record cost satisfies
+\begin{equation}
+ a_I\le \kappa(L_I+g_I)+64\beta m,\qquad
+ \kappa=0.44206,\qquad \beta=0.00000121 .\label{rec}
+\end{equation}
+There are at most $\sum_{i\in I}v_i/4=p(L_I+g_I)/4$ internal groups. Use $16p\log(1.030818616)<\kappa$. No independence of the selected copies is used.
+
+\newpage
+\section{The exterior of a selected word}\label{ext}
+For a word $w$ write $u=w_{\bar I}$ for its pieces outside $I$. Keep a fixed table $\mathcal B$ of the capped words in this fine profile, before further deletions. For every mask count all its completions in this table,
+\[
+                    M_I(u)=|\{w\in\mathcal B:w_{\bar I}=u\}|.
+\]
+These completions are individual words. They can be in other bins. They need not pass any tuple tests.
+
+\topic{Lemma 1. Many completions at every exterior}
+For all remaining words in all slots one may impose
+\begin{equation}
+                   M_I(w_{\bar I})\ge 2^{l_I-\mu m}
+             \qquad\text{for every mask }I. \label{many}
+\end{equation}
+Indeed there are at most $2^{h-l_I+O(1)}$ exteriors by (\ref{cost}). The number of words failing at one mask is at most $2^{h-\mu m+O(1)}$. Fill the other eight slots in at most $2^{8s_0}$ ways. Sum over $9\cdot2^r$ choices. The total loss is at most $\base 2^{o(m)}$ by (\ref{budget}). The table used for (\ref{many}) stays fixed subsequently.
+
+\topic{A bound sensitive to the length of the mask}
+We may also impose
+\begin{equation}
+                d_I\le 0.00104\sqrt{m L_I}\qquad\text{for all } I. \label{rise}
+\end{equation}
+For any union $U$ of at most $r$ disjoint bit intervals of length $q>0$ in total, the probability that its height increment exceeds $0.00104\sqrt{m q}$ is at most
+\[
+ \exp(-2p^2\cdot0.00104^2 m)\le2^{-0.000001242m}.
+\]
+This is the upper Bernoulli tail by Hoeffding. Sum over $2^{O(r\log m)}$ unions, then count words by their weight-$k$ probability $2^{-h+O(1)}$ and apply the cap as above. For (\ref{rise}) take the union from the minimum in each selected interval to its right endpoint. The length is at most $L_I$. We retain the earlier global bound $\sum_i d_i\le0.00052m$ from [1] as well.
+
+\topic{Centering the same test for long masks}
+Let $x=L_I/m$, $a=9c+\kappa-1\in(0,3.835)$ and let $U\subset I$ be the suffix union just used. For every possible $I,U$ take weights $z_u=9\mathbf1_U(u)+a\mathbf1_I(u)$, with mean $\bar z$. The same Hoeffding proof with weights $z_u-\bar z$ permits
+\[
+  9d_I+a g_I\le 0.00104m\sqrt{81/4+a(9+a)(1-x)}+O(1).
+\]
+Indeed $\sum_u(z_u-\bar z)(\alpha w_u-1)=9d_I+a g_I-\bar z e_m$ at the chosen minima, and $e_m=O(1)$. For $q=|U|/m$, the mean square of the centered weights is
+\[
+ (81+18a)q+a^2x-(9q+ax)^2\le81/4+a(9+a)(1-x)
+\]
+by completing the square. The squared ranges in Hoeffding sum to $\alpha^2$ times the sum of these squares. Zero variance is immediate. Impose this test before pruning.
+
+\newpage
+\section{An encoding that keeps the exact bin}\label{decode}
+Fix $I$ and the anchor exterior $u_0$. For a partner in a genuine selected tuple let $u$ be its exterior and let $T_i=P_{i,\rm partner}-P_{i,0}$ on $I$. Denote by $C^{\out}(u)$ the sum of the link contributions on $\bar I$. These use the prescribed weights, even where the pieces on $I$ are missing.
+
+\topic{Lemma 2. One partner at a fixed anchor exterior}
+The number of possible keys $(u,(T_i)_{i\in I})$ is at most
+\begin{equation}
+              2^{s_0+L_I+d_I-l_I+\mu m+o(m)} .\label{partner}
+\end{equation}
+Take any of the $M_I(u)$ completions $w^*$, with pieces of links $P_i^*$. Encode the key and the completion by the word $w^*$ and the formal integers
+\[
+ U_i=P_i^*-T_i,\qquad B=C^{\out}(u_0)+\sum_{i\in I}F_i U_i .
+\]
+The decoder reads $u$ from $w^*$ and subtracts $U_i$ from $P_i^*$. The formal integers need not be links of admissible pieces. They have at most $2^{L_I+d_I+o(m)}$ possible vectors by the local link range on page~\pageref{records}.
+
+\topic{Why the cap applies even at the terminal end}
+Let $\ell$ be the partner's full difference from its anchor in the witnessing tuple. The exterior contributions and $T_i$ give the exact identity
+\[
+ C(w^*)-B=C^{\out}(u)-C^{\out}(u_0)+\sum_{i\in I} F_iT_i=\ell .
+\]
+In the witnessing bin, $\ell\equiv A\delta\bmod D$ with $\delta$ the difference of two low labels, hence $|\delta|<G$. Once the formal vector is given, the bin of $w^*$ is either the bin of $[A^{-1}B]_D$ or one of its two cyclic neighbors. This allows at most $3\cdot 2^{s_0}$ words. Divide by (\ref{many}) to prove (\ref{partner}). \hfill$\square$
+
+\callout{The unknown anchor inside the mask has disappeared. The decoder uses the same partner difference in every selected interval. The correction by one neighboring bin accounts for the actual carry, even when the mask includes the last odd steps.}
+
+\newpage
+\section{Simultaneous choices on every subset}\label{degree}
+Write
+\begin{equation}
+  \sigma_i=9l_i-8(B_i+d_i),\qquad S_i=\sigma_i-a_i,\qquad
+  b_0=9\mu=0.0000108 .
+  \label{scores}
+\end{equation}
+Use $\sigma_I,S_I$ for sums. An exterior $e$ of a tuple records all nine words off $I$. A row consists of the tuples with fixed $H$, $e$ and type. Denote its size by $D_e$ within these data. Splitting a row further by the common anchor record list on $I$ gives sizes $D_{e,b}$. The records outside $I$ are already known from the exterior.
+
+\topic{Theorem 3. A lower bound for every nonempty row}
+In the search for a violation one can arrange, simultaneously for all masks,
+\begin{equation}
+ D_e\ge2^{\sigma_I-b_0m},\qquad
+ D_{e,b}\ge2^{S_I-b_0m}\quad\text{whenever nonzero}. \label{degreeeq}
+\end{equation}
+All copies are selected in the remaining family. The second bound fixes the entire cell $K$. Neither estimate assumes [1, (17)].
+
+Indeed $H$ is determined off $I$ by $e$. By Lemma~2 and the anchor exterior count, the number of rows, even allowing a type, is at most
+\begin{align*}
+ 2^{h-l_I+8(s_0+L_I+d_I-l_I+\mu m)+o(m)}
+     &=\base\,2^{-\sigma_I+b_0m+o(m)} .
+\end{align*}
+At fixed type the split costs at most another $2^{a_I+o(m)}$. Delete a whole current row or split row whenever its nonzero size falls below its threshold. Each key is charged at most once. Summing over all masks and types costs at most $\base 2^{o(m)}$. Interleave with the simultaneous deletions of [1, Theorem 6]. Their keys are also fixed and charged once. The two earlier local tests of [1, pp.~14--15] can be applied before starting. \hfill$\square$
+
+For the remainder use this refined family, of size $N$, and recalculate the weak tests there. A positive exponential margin would persist. The fixed constant $b_0$ comes from eight completion losses and one conversion from the cap budget to $\base$. It is paid once for a whole mask.
+
+\newpage
+\section{Predicting arbitrary digits of one shift}\label{predict}
+Let $I$ have total length $x m$. Define
+\[
+        R_i^*=S_i-\omega_i,\qquad
+        f(x)=0.1075x-0.01335\sqrt x-0.00007744 .
+\]
+For every allowed mask,
+\begin{equation}
+ R_I^*\ge m f(x),\qquad
+ 2\sigma_I-a_I\ge m(0.657x-0.0263\sqrt x-0.00007744). \label{lower}
+\end{equation}
+For the first bound, use (\ref{cost}) and (\ref{rec}) to obtain
+\[
+ R_I^*\ge (9d-8-\kappa)L_I-9d_I-(9c+\kappa-1)g_I-64\beta m.
+\]
+Since $g_I\le d_I$ and $9c>1$, (\ref{rise}) gives the claim. For the second use $2(9d-8)-\kappa$ and $(16+18c+\kappa)d_I$ for the main rate and the loss.
+
+\topic{Theorem 4. A list bound in each cell}
+Fix a source $x_0$ in $K$ and take a destination uniformly in $K$. Let $t$ be its integer shift. For each interval use the binary or ternary digit
+\begin{align*}
+ \Bits_i(t)&=\left[\floor{t/2^{t_i}}\right]_{2^{B_i}},\\
+ \Trits_i(t)&=\left[\floor{t/3^{k-W(t_{i+1})}}\right]_{3^{v_i}}.
+\end{align*}
+These definitions include negative shifts. Prescribe digits on $I$, binary on earlier intervals and ternary on later intervals, with either part possibly empty. Given the destination outside $I$, any list of $L$ such digit vectors has conditional probability at most
+\begin{equation}
+            L\,2^{-R_I^*+b_0m+o(m)}. \label{list}
+\end{equation}
+Indeed recover the binary pieces from left to right. Known earlier contributions include all incoming carries. The remaining multiplier on the current difference is odd, so the piece is unique. Recover ternary pieces from right to left. Here $2^{t_i}$ is a unit modulo $3^{v_i}$. The local link range allows $2^{\omega_i+O(\log m)}$ lifts since $\log 3^{v_i}=B_i+g_i$. The history recovers the other eight pieces. Divide by the second bound of (\ref{degreeeq}).
+
+\newpage
+\section{A smaller divisibility cutoff}\label{crt}
+The function $f$ is increasing for $x\ge0.018$, and $f(0.018)>0.000066$. Thus a list of up to $2^{0.000055m}$ predictions on any such mask succeeds with probability $2^{-\Omega(m)}$. This includes lists depending on the source and on the destination outside the mask. A union bound over masks still gives exponential decay.
+
+\topic{Corollary 5. Changes throughout the word}
+Except for an exponentially small fraction of destinations at each source, the fine intervals that change have total length greater than $0.982m$. Indeed if the unchanged intervals cover at least $0.018m$, specify their destination anchor pieces directly. By (\ref{degreeeq}) the conditional probability is at most $2^{-S_I+b_0m}$. At fixed history a changed interval changes in all nine slots. This measures lengths of changed intervals. A changed interval need differ at only a few positions.
+
+\topic{Corollary 6. Powers of two and three together}
+Even one prescribed residue class per source for each modulus $2^u3^v$ with
+\[
+               0.018m\le u+\alpha v<0.018m+\alpha
+\]
+has exponentially small total probability. In fact we can use lists of $2^{0.000055m}$ residues per source and modulus.
+
+Take the longest initial run of full intervals fitting in $u$ bits and the longest final run with at most $v$ ones. The first length is $u-O(\sqrt m)$. The latter run starts at a cut $w$ with $k-W(w)=v-O(\sqrt m)$, so its length is
+\[
+             m-w=\alpha v+e_w-e_m-O(\sqrt m).
+\]
+The lengths therefore sum to at least $0.018m-o(m)$, and the runs are disjoint by $0\le e_w\le0.00052m$. Each residue supplies the prescribed digits of both runs. Apply (\ref{list}) and sum over the polynomially many moduli.
+
+If $t\ne0$ has $2^{v_2(t)}3^{v_3(t)}\ge 2^{0.018m}$, multiply one prime at a time to reach a divisor in the indicated range. The zero-residue list catches it. Thus in every refined cell the $0.81m$ cutoff in (\ref{target}) can be lowered to $0.018m$ while still retaining $(1-2^{-\Omega(m)})n_K^2$ weak pairs. The prior count before the first-moment deletions is a separate question.
+
+\newpage
+\section{Changing one endpoint or both}\label{pairs}
+From now on keep only the weak pairs with the improved cutoff. All subsequent moves will stay inside this set. Put $\loss=0.00000005$. We next prune pairs, keeping the tuple table of Theorem~3 fixed. All pair statements below use the refined table unless explicitly indicated.
+
+\topic{Theorem 7. Simultaneous pair counts}
+Within each history we can retain a family $\PP$ of weak pairs of size
+\[
+       (1-2^{-\Omega(m)})\sum_{K:\,H(K)=H} n_K^2
+\]
+with the following properties at every pair $(x,y)$ and every mask $I$.
+\begin{enumerate}
+\item Keep $x,K$ and the exterior of $y$ fixed. There are at least
+\[
+                 2^{S_I-(b_0+\loss)m}
+\]
+pairs in $\PP$ with these data. All give distinct shifts.
+\item Keep the two exteriors, $H$ and the common type fixed. The shared record inside $I$ may vary, subject to agreement between the new endpoints. There are at least
+\begin{equation}
+  D_eD_f\,2^{-a_I-\loss m}
+       \ \ge\ 2^{2\sigma_I-a_I-(2b_0+\loss)m} \label{joint}
+\end{equation}
+pairs in $\PP$ with these data, where $e,f$ are the source and destination exteriors. These are counts of pairs. Several may use one shift.
+\end{enumerate}
+
+\topic{Proof for the first operation}
+For fixed $K,x,I$ the destination exteriors partition $K$ into classes of size at least $2^{S_I-b_0m}$ before testing pairs, by Theorem~3. There are at most $n_K2^{-S_I+b_0m}$ classes. Deleting each class of pairs once below its stated threshold would cost at most $n_K2^{-\loss m}$ for this source. With the source fixed the new shift identifies the anchor and all other slots.
+
+\topic{Why the second operation is useful}
+The two endpoints may draw their local choices from quite different sets. Equality of the shared record costs only once when the two endpoints move together. The next page proves this without treating the acceptance of the endpoints as independent.
+
+\newpage
+\section{One common record for the new endpoints}\label{couple}
+Fix $I,H$, type and the record list outside $I$. Make a matrix with exterior rows $e$ and local record columns $b$, of entries $D_{e,b}$. A column specifies a whole cell $K$. Write $D_e=\sum_b D_{e,b}$ and $n_b=\sum_e D_{e,b}$. Before weak exclusions, the number of pairs with exteriors $(e,f)$ is the scalar product of their rows. Thus
+\begin{equation}
+ \sum_{e,f}\sum_b D_{e,b}D_{f,b}=\sum_b n_b^2,\qquad
+ \left(\sum_e D_e\right)^2\le 2^{a_I+o(m)}\sum_b n_b^2 . \label{matrix}
+\end{equation}
+The inequality is Cauchy--Schwarz with the record count on page~\pageref{records}. It is important here to have fixed the type. It can be an atypical vector of record costs.
+
+\topic{Completing the proof of Theorem 7}
+For each exterior pair charge the threshold in (\ref{joint}) at most once. The total cost for the matrix is at most
+\[
+          2^{-a_I-\loss m}\left(\sum_e D_e\right)^2
+           \le 2^{-\loss m+o(m)}\sum_b n_b^2 .
+\]
+At fixed mask these matrices partition the cells of a history. The weak filters were imposed before any pair deletions. Iteratively remove a nonempty class failing either required lower bound at any mask, until no such class remains. The thresholds use the fixed tuple table, so the charges remain valid. Sum over $2^r$ masks. Together with page~\pageref{crt} this proves the theorem separately at every history. \hfill$\square$
+
+\topic{A limitation of the scalar product}
+For example, rows $(3,0),(0,3)$ have equal degree three and zero overlap. The proof gives no uniform lower bound on an arbitrary row pair. It controls the fraction of the pair count lost when all insufficient overlaps are removed, including those that become insufficient after earlier removals.
+
+\callout{All the surviving moves lead back into $\PP$. A sequence of allowed moves can be followed using actual selected pairs. Arbitrary independent choices from the different windows need not be jointly accepted.}
+
+\newpage
+\section{Reading the digits of the same weak shift}\label{chain}
+Fix a source $x$ and its cell $K$. Consider any predictions for the successive binary blocks of $t$, starting at the low end. At step $i$ give a probability distribution depending on $x,K$ and the preceding digits. Let $b_i^\to(x,y)$ be minus the log probability assigned to the digit actually seen. Define $b_i^\leftarrow$ in the same way for ternary blocks read from right to left, again starting with the low trits. Use $+\infty$ for a zero probability.
+
+\topic{Theorem 8. A single deficit budget for all windows}
+Define
+\begin{equation}
+ \Delta^\to=\sum_i\pos{S_i-b_i^\to},\qquad
+ \Delta^\leftarrow=\sum_i\pos{R_i^*-b_i^\leftarrow},\qquad
+ \Delta=\max(\Delta^\to,\Delta^\leftarrow). \label{deficit}
+\end{equation}
+For every $u\ge0$ and every source the number of destinations in $K$ with $\Delta>b_0m+u$ is at most
+\begin{equation}
+                           n_K\,2^{-u+o(m)}. \label{chainbound}
+\end{equation}
+In particular we may use as predictions the actual digit laws of a uniform destination in the surviving row $\PP_x=\{y:(x,y)\in\PP\}$. At unreachable prefixes define the laws arbitrarily.
+
+\textbf{Proof.} Fix a mask $I$ and the destination exterior. For the binary predictions, sum $\prod_{i\in I}2^{-b_i^\to}$ over all allowed destinations. This sum is at most one. Indeed, in order, the exterior pieces give deterministic digits once all earlier choices are specified. Inside $I$ different local anchor pieces produce distinct digits. The outgoing probabilities therefore sum to at most one at each node, including when choices are missing. In reverse ternary order the same sum is at most $2^{\omega_I+o(m)}$ by the multiplicity bound on page~\pageref{predict}.
+
+In the binary case at most $2^{S_I-b_0m-u}$ destinations in one exterior can have $\sum_{i\in I} b_i^\to<S_I-b_0m-u$. In the ternary case replacing $S_I$ by $R_I^*$ cancels the multiplicity. Sum over at most $n_K 2^{-S_I+b_0m}$ exteriors. The sum of positive parts is the maximum over masks. Sum over the two directions and all masks to finish. \hfill$\square$
+
+\newpage
+\section{One grid for all three tests}\label{grid}
+Freeze the prefix through $\ceil{\sqrt m}$ and the tail from the last cut $t_f$ with $k-W(t_f)\ge j$ as in [1, p.~12]. Between them put $23{,}700$ consecutive disjoint windows of length $0.00004m+o(m)$. Round the boundaries to fine cuts. This is possible since their combined length is $0.948m+o(m)$, the first end has length $o(m)$ and the last has length at most $(1-d+0.00052)m+o(m)$. The constants in this section are asymptotic.
+
+\topic{Lemma 9. Simultaneously useful windows}
+For each type, more than $20{,}400$ of these windows $I$ meet both
+\begin{equation}
+ R_I^*\ge0.0000027m,\qquad 2\sigma_I-a_I\ge0.0000231m . \label{useful}
+\end{equation}
+Suppose $3{,}300$ fail. Partition them into disjoint unions $U,V$ according to a failing test, counting each once. The proof of (\ref{lower}) before applying (\ref{rise}) yields
+\begin{align*}
+ R_U^*+(2\sigma_V-a_V)/2
+ \ \ge\ &0.1075 L_U+0.3285 L_V\\
+ &-(8+9c+\kappa)(d_U+d_V)-96\beta m .
+\end{align*}
+Apply (\ref{rise}) to $U\cup V$ just once. Per unit $m$, each failure costs at least
+\[
+ \min\{0.1075\cdot0.00004-0.0000027,\
+          (0.657\cdot0.00004-0.0000231)/2\}
+ =0.00000159
+\]
+up to rounding by $o(1)$. Yet
+\[
+ 3300\cdot0.00000159 >
+ 0.01335\sqrt{3300\cdot0.00004}+96\beta .
+\]
+This contradicts the bound on the total loss.
+
+\topic{How a joint replacement uses the second test}
+For each $(x,y)\in\PP$ and each useful window the pair can be replaced in at least $2^{0.0000014m}$ ways within $\PP$ by (\ref{joint}), since
+\[
+                0.0000231-18\mu-\loss>0.0000014 .
+\]
+Outside the window the two endpoints are individually fixed. Inside, both have the original history and a single common record. This need not be the original record.
+
+\newpage
+\section{Twenty thousand simultaneous windows}\label{twenty}
+\topic{Theorem 10. Branching in both directions}
+At each history, except for an exponentially small fraction of its weak pairs, there are at least $20{,}000$ disjoint windows of length $0.00004m+o(m)$ satisfying the following three conditions for that very pair.
+\begin{enumerate}
+ \item There are at least $2^{0.0000014m}$ joint replacements as on page~\pageref{grid}.
+ \item With the original source, cell and all lower binary digits fixed, the next window of the shift has at least $2^{0.0000014m}$ possible digit strings among weak destinations.
+ \item With the original source, cell and all lower ternary digits fixed, the corresponding window of trits has at least $2^{0.0000014m}$ possible strings among weak destinations.
+\end{enumerate}
+The last two conclusions are sequential. Choices in one direction can use different continuations from choices in the other direction.
+
+\topic{Proof}
+Use the true conditional probabilities of $\PP_x$ on page~\pageref{chain} with $u=\loss m$. Summing over the sources of a history discards at most $2^{-\loss m+o(m)}\sum_K n_K^2$ pairs there. For a remaining pair, in either reading direction the observed window has conditional information at least $0.00000145m$ on all but at most ten useful windows. Indeed each failure contributes at least $(0.0000027-0.00000145)m$ to the corresponding sum of positive parts, and ten such losses exceed $(b_0+\loss)m$.
+
+A rare outcome alone does not prove a large support. Conditional on the previous digits, if the support has fewer than $2^{0.0000014m}$ strings, the total mass of outcomes of information at least $0.00000145m$ is at most $2^{-0.00000005m}$. Sum over windows, both directions and the source rows with their actual sizes. After this further exponentially small loss at least $20{,}400-20>20{,}000$ windows remain. \hfill$\square$
+
+\callout{The digit strings belong to actual weak translations of the same source at the same history and record. The statement does not multiply the branch counts from the two directions. Both readings describe one integer.}
+
+\newpage
+\section{Moving just the destination}\label{single}
+The joint replacement count can allow the source to move. The following version fixes the source even when the destination is unchanged on \emph{both} sides of the window.
+
+\topic{Corollary 11. A fixed record in 4,500 windows}
+Use $5{,}900$ disjoint windows of width $0.00016m+o(m)$ in the same middle region. For every pair of $\PP$, in at least $4{,}500$ of these windows there are $2^{0.0000014m}$ or more distinct weak shifts in $\PP$ keeping the source fixed and changing the destination only within the window. All stay in its original cell $K$.
+
+Indeed $1{,}400$ windows with $S_I<(b_0+\loss+0.0000014)m$ would give a union of length $0.224m+o(m)$ in contradiction to
+\[
+ f(0.224)>1400(0.0000108+0.00000005+0.0000014).
+\]
+Use the first operation in Theorem~7. Each different destination has a different anchor link, and hence a different shift. As in [1, Theorem 7], their low labels are fixed because changes precede the frozen tail. Their bins are distinct because the frozen prefix forces any difference in the same bin to be divisible by $2^{\ceil{\sqrt m}}D$, beyond the link range. \hfill$\square$
+
+\topic{What can be multiplied}
+For a given type the useful windows here are prescribed in advance by $S_I$. Use a fixed source and any starting pair in $\PP$. Choose the indicated windows in a fixed order and apply the first operation of Theorem~7 once per window. Each choice stays in $\PP$ and preserves the choices already made. The final destination determines the path since later steps cannot overwrite earlier windows. Thus one obtains at least
+\[
+                 2^{4500\cdot0.0000014m}=2^{0.0063m}
+\]
+distinct weak shifts in the same cell even after the rest of the destination is frozen. An individual adjustment to $t$ has high divisibility. The shifts being counted are the new \emph{total} shifts, with all weak tests still enforced.
+
+This is a lower bound on the freedom required of surviving pairs. The dependence of later choices on earlier ones is allowed throughout.
+
+\newpage
+\section{Using the original higher-bin hypothesis}\label{conditional}
+Let $F(z)$ be the full number of surviving words of weight $k$ in bin $z$, before the cap. Only on this page assume [1, (17)],
+\begin{equation}
+         \sum_{F(z)\ge2^{s_0}} F(z)^9\le \base 2^{\mu m+o(m)}. \label{high}
+\end{equation}
+The same bound on the other bins follows from their size and the total number of words. This hypothesis is open. A failure with exponential margin would already be a violation at or above the cap after dyadic sorting.
+
+\topic{Theorem 12. Fixed-source weak moves in the short windows}
+Under (\ref{high}) the $20{,}000$ windows in Theorem~10 can be chosen to satisfy the first operation of Theorem~7 with at least $2^{0.0000014m}$ distinct weak shifts in each. Thus one may freeze both exteriors, the complete source, the history and the shared record in these moves.
+
+\textbf{Proof.} In each fixed-end cell $C$ of [1, Theorem 7], use the exact local vectors with the given differences, local profile, survival and anchor record. Let $c_i$ be their counts in the middle and $P_C(I)=\prod_{i\in I} c_i$ for a mask there. Write $P_C$ for the whole middle product. By [1, pp.~12--13], arbitrary recombinations keep the integer history and the common bin condition. The resulting sets are disjoint across the fixed keys. Hence $\sum_C P_C\le\sum_z F(z)^9$.
+
+Interleave the tuple deletions with one more rule. For each $C,I$ and exterior delete the class if nonempty and smaller than $P_C(I)2^{-\mu m}$. There are at most $P_C/P_C(I)$ exteriors, so the total charge is at most $2^{r-\mu m}\sum_C P_C\le\base 2^{o(m)}$. For pairs, enforce $P_C(I)2^{-(\mu+\loss)m}$ in the first operation, using the destination's fixed-end cell. The same charging proof as on page~\pageref{pairs} applies, summing over destination cells.
+
+By (\ref{degreeeq}), $\log P_C(I)\ge S_I-b_0m$ on every middle mask. Hence $\sum_{i\ \rm middle}\pos{S_i-\log c_i}\le b_0m$. Among the useful windows in (\ref{useful}), at most $216$ can have $\log P_C(I)<0.00000265m$, since $216\cdot0.00000005=b_0$. The remaining count after the digit tests exceeds $20{,}400-216-20>20{,}000$. \hfill$\square$
+
+\topic{Using exactly the windows of [1, Theorem 13]}
+The original greedy construction gives each of its $20{,}000$ short windows a projected product of at least $2^{0.0000026m}$. Our $c_i$ include those projections. For their union $I$, the pair threshold just proved therefore gives at least
+\[
+        2^{(20000\cdot0.0000026-\mu-\loss)m}=2^{0.05199875m}
+\]
+distinct weak shifts with the same source and the same destination exterior. This argument applies to those windows even when their widths differ. The next page uses a fixed grid and removes the higher-bin assumption.
+
+\newpage
+\section{What happens when windows are combined}\label{combine}
+Return to the argument without (\ref{high}). The distinction between moving one window and permitting a union of windows is substantial.
+
+\topic{Theorem 13. A whole mask pays the loss once}
+For each surviving pair of Theorem~7 take any $20{,}000$ disjoint windows from the short grid of page~\pageref{grid}. Fix the entire source and the destination outside their union. At least $2^{0.0802m}$ distinct weak shifts are still possible in the same refined cell, for sufficiently large $m$.
+
+Indeed for a mask of length $xm$ use the centered estimate on page~\pageref{ext} in the first calculation of page~\pageref{predict}. This gives
+\begin{align*}
+  S_I-(b_0+\loss)m\ \ge\ R_I^*-(b_0+\loss)m &\ge m\,g(x)-O(1),\\
+  g(x)&=0.1075x-0.00007744-b_0-\loss\\
+  &\quad-0.00104\sqrt{81/4+3.835\cdot12.835(1-x)} .
+\end{align*}
+Here $x=0.8+o(1)$ and $g(0.8)>0.0802$. Apply the first operation of Theorem~7 once to the union. Releasing all $23{,}700$ windows gives at least $2^{0.0968m}$ weak shifts since $g(0.948)>0.0968$. All these shifts give distinct destination bins by page~\pageref{single}. No independent acceptance of the individual windows is required.
+
+\topic{How probable is one prescribed choice?}
+For a uniform destination in $K$ and a fixed source, the probability of matching a prescribed pattern of binary digits on this union is at most $2^{-0.0802m}$ by (\ref{list}). This remains true for predictions made after seeing the exterior. It also holds for a ternary pattern or an ordered mixture as on page~\pageref{predict}. Summing over masks gives the same bound up to $2^{o(m)}$ for a match on at least one such union.
+
+\topic{A consequence for the choice of windows}
+For the joint operation, take $20{,}000$ useful windows in the order of one's choice. Their usefulness depends only on the fixed profile and type. Following paths of replacements now produces at least $2^{0.028m}$ distinct ordered pairs with the two exteriors fixed outside the union. The endpoints continue to have the same history. This product counts paths ending in distinct pairs, because each step writes only its own window. Different paths can give the same shift, since only the difference of the two link changes affects it.
+
+\callout{An upper bound on the number of pairs sharing a pattern of digits is a concentration bound. The union estimate illustrates the remaining issue. A single cell can spread its mass over exponentially many patterns.}
+
+\newpage
+\section{A direct bound before any new deletion}\label{direct}
+Return to the original cells of [1, (18)]. Fix the source $x$ in $K$. For a mask $I$ and a destination $y$, write $e=y_{\bar I}$ and
+\[
+         D_I(e)=\#\{y'\in K:y'_{\bar I}=e\}.
+\]
+The following count uses the selected sizes even if most arithmetic choices fail selection.
+
+\topic{Reading one integer from both ends}
+Given $x,K,I,e$, peel the remaining intervals of $I$ from either end in any order. At the left end predict the next binary digit block of the shift. At the right end predict the next ternary block. Each distribution can use all previously revealed pieces. Write $b_i$ for the observed negative log probability. Let $J_3$ index the steps read in base three. Choose a probability law $\pi(e)$ on exteriors, conditional on $x,K,I$ but fixed before seeing $e$. Charge the pair
+\[
+             L=-\log\pi(e)+\sum_{i\in I} b_i+\omega_{J_3}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=0.72cm,font=\sffamily\footnotesize]
+\foreach \x in {0,2,5,7,9}{
+  \fill[slate!11] (\x,0) rectangle ++(.94,1);
+  \node[text=slate] at (\x+.47,.5) {fixed};
+}
+\foreach \x/\n in {1/1,3/3,4/5,6/4,8/2}{
+  \fill[sea!13] (\x,0) rectangle ++(.94,1);
+  \node[text=sea,font=\sffamily\bfseries\small] at (\x+.47,.5) {\n};
+}
+\draw[->,thick,sea] (.15,1.45) -- (4.7,1.45) node[midway,above] {low bits first};
+\draw[->,thick,ink] (9.8,1.45) -- (5.25,1.45) node[midway,above] {low trits first};
+\node[text=slate] at (4.97,-.52) {Numbers give one possible order of revealing the missing pieces.};
+\end{tikzpicture}
+\end{center}
+Use $+\infty$ for a zero probability. Two choices are $\pi(e)=D_I(e)/n_K$ and the exterior distribution of any larger product family.
+
+\textbf{Claim.} For each source, at most $2^{v+o(m)}$ destinations have $L\le v$ for some mask and one of $2^{o(m)}$ prescribed rules. At either end all contributions to the lower digits in that base are known. Each binary outcome gives at most one next vector, each ternary outcome at most $2^{\omega_i+O(\log m)}$ by page~\pageref{predict}. Thus the sum of the branch probabilities times the correction $2^{-\omega_i}$ on ternary steps is at most $2^{O(\log m)}$ per step. Iterating and summing over exteriors with weights $\pi(e)$ gives $\sum_{y\in K}2^{-L}\le2^{o(m)}$. There are $2^{O(r)}$ masks and end orders. This proves the claim.
+
+\callout{With $v=\theta$, all such weak pairs together contribute at most $N2^{\theta+o(m)}$ to the original sum. For the selected law this covers every pair for which some mask satisfies
+\[
+     \log D_I(e)-\sum_{i\in I} b_i-\omega_{J_3}\ \ge\ \log n_K-\theta .
+\]
+The empty mask already covers every cell of size at most $2^\theta$.}
+
+One can also pay $\sum_{i\notin I}\log M_i$ for the exterior using the uniform product of local lists of sizes $M_i$. The exact terminal list on page~\pageref{open} can be used as one block, with ternary cost $e_{t_f}+O(\log m)$ by survival.
+
+\newpage
+\section{A part of the cumulative sum at the target}\label{mass}
+Apply (\ref{chainbound}) with the source and cell known to the predictor, and allow $2^{o(m)}$ prescribed prediction rules. Put
+\[
+       u_K=\pos{\log n_K-\theta},\qquad
+       \Delta_{\max}=\max_{\rm rules}\Delta .
+\]
+Here $\theta$ is the full exponent in (\ref{target}), including its factor of $m$.
+
+\topic{Corollary 14. Uniform count of predictable pairs}
+In the refined family the weak pairs with
+\begin{equation}
+                    \Delta_{\max}>b_0m+u_K \label{predictable}
+\end{equation}
+already satisfy the proposed cumulative upper bound. Indeed each source has at most $n_K 2^{-u_K+o(m)}\le2^{\theta+o(m)}$ such destinations. Summing over sources proves the assertion. All pairs in cells of size at most $2^\theta$ can also be paid for outright.
+
+The dependence on $u_K$ is needed here. Discarding an exponentially small fraction of an exceptionally large cell need not put that loss below the desired absolute count. For a fixed rule, (\ref{chainbound}) also gives the tail bound
+\[
+ \frac1N\sum_K
+       \#\{(x,y)\text{ weak in }K:\Delta>b_0m+u\}
+ \ \le\ \frac{2^{-u+o(m)}}N\sum_K n_K^2 .
+\]
+
+\topic{A separate necessary condition on local options}
+Let $c_i(K)$ count all local vectors at the specified integer differences, local tests and anchor record, including in the final intervals. The history fixes the remaining coordinates once the anchor piece is given. A fixed exterior permits at most $\prod_{i\in I}c_i(K)$ choices. In particular
+\begin{equation}
+       \sum_i\pos{S_i-\log c_i(K)}\le b_0m. \label{holes}
+\end{equation}
+Choose precisely the deficient intervals as the mask in (\ref{degreeeq}). The count of local options requires at most $2^{O(\sqrt m)}$ operations per given cell, by enumerating anchor pieces and testing the other eight. This does not account for the number of cells. The mask test rules out a deficit that might be hidden by excessive choices in unrelated intervals.
+
+\newpage
+\section{How much local gain must accumulate?}\label{normalize}
+For a cell write $S(K)=\sum_i S_i$. The nominal populations $2^{S(K)}$ have a useful global normalization,
+\begin{equation}
+ S(K)=h-8J-8\sum_i d_i-\sum_i a_i+O(1),\qquad
+                  \sum_K 2^{S(K)}\le R2^{o(m)} . \label{norm}
+\end{equation}
+Indeed there are at most $2^{8J+O(\log m)}$ lifts because their residues are determined by eight signed low-label differences and $C\le kD/3$. Given a lift, the vector $\TT_i$ is fixed modulo $2^{B_i}$ by the incoming quotient in [1, (9)]. The range of $P_{i,a}$ gives at most $2^{8d_i+O(\log m)}$ choices, each determining the next quotient. The records cost $\sum_i a_i+o(m)$ bits at each type. This proves (\ref{norm}) by summing over types. Also $S(K)\ge h-8J-0.44586m-O(1)$ by [1, pp.~5, 7].
+
+\topic{An upper test adapted to each cell}
+By Cauchy--Schwarz and (\ref{norm}),
+\[
+  \sum_K W_K\,2^{-S(K)}\ge
+                 (1-o(1))\,\frac{N^2}{R2^{o(m)}} .
+\]
+Consequently it suffices to show that the left side is at most $R2^{0.002m+o(m)}$. This permits larger populations when the record or the history costs fewer bits. It is a sufficient test for the capped count and does not imply the original unweighted inequality for every family.
+
+\topic{A necessary excess in a violation}
+One can discard cells as soon as $n_K\le 2^{S(K)+0.001m}$ in the tuple pruning of Theorem~3. The total cost is at most $\base 2^{o(m)}$ by (\ref{norm}). With $c_i$ as on page~\pageref{mass}, every remaining cell satisfies
+\begin{equation}
+ \sum_i(\log c_i-S_i)>0.001m,\qquad
+ \sum_i\pos{S_i-\log c_i}\le0.0000108m. \label{excess}
+\end{equation}
+\topic{A stronger test on each terminal choice}
+Fix $K$ and $T=\{i:i\ge f\}$ from page~\pageref{grid}. For a set $B$ of tail choices with these records passing the quotient on page~\pageref{open}, let $B_I(w)$ count its members agreeing with $w$ off $I\subseteq T$. Include the empty mask. Put
+\[
+ U=\sum_{i<f}\pos{S_i-\log c_i},\quad
+ \mathcal D(v)=\min_{B\ni v}\ \max_{w\in B,\,I\subseteq T}\{S_I-\log B_I(w)\}.
+\]
+Every selected tuple with tail $v$ satisfies $U+\mathcal D(v)\le b_0m$. Take $B$ to be the tails of selected tuples in $K$. For each $w\in B$ and mask $I$, combine $I$ with the deficient earlier intervals in (\ref{degreeeq}) at a tuple with tail $w$. The joint count is at most $B_I(w)$ times the earlier list sizes on those intervals. This proves the claim. Since $B_I(w)\le\prod_{i\in I}c_i$, it also implies the second test of (\ref{excess}).
+
+To decide $\mathcal D(v)\le u$, delete every nonempty class below $2^{S_I-u}$ at any mask and repeat. A witnessing $B$ can never lose a member. Conversely the final set witnesses the bound for every member left. See page~\pageref{cascade}.
+
+\newpage
+\section{The remaining sum over histories}\label{open}
+For each history $H$ of the fixed fine profile compute its full lift. Reject zero or repeated entries and centered residues $\delta_a=[A^{-1}\ell_a]_D^{\rm cent}$ of magnitude at least $G$. Put $\delta_0=0$. Allow all local choices, dropping the cap and global selection.
+
+For a local anchor record $b$ let $c_i(b)$ count its vectors. For a tail record list $\mathbf b$, take the set $\mathcal Z(\mathbf b)$ of tail choices $v$ satisfying
+\[
+ -\min_a\delta_a\le
+ \left[A^{-1}\sum_{i\ge f}F_iP_{i,0}\right]_G\le G-1-\max_a\delta_a .
+\]
+This is the exact quotient test [1, (15)]. Earlier terms vanish modulo $G$. Thus $P_K=|\mathcal Z(\mathbf b)|\prod_{i<f}c_i(b_i)$ is the arithmetic population. Compute $\mathcal D$ on this set by the deletion rule on page~\pageref{normalize}.
+
+\topic{Weighting deficient intervals and terminal choices}
+At a fixed type take $q\ge0$ constant. Use only records of this type. Define
+\begin{align*}
+ A_i(H)&=\sum_b c_i(b)^2 \min(1,c_i(b)2^{-S_i})^q \qquad(i<f),\\
+ Z_q^*(H)&=\sum_{\mathbf b}
+     \left(\sum_{v\in\mathcal Z(\mathbf b):\,\mathcal D(v)\le b_0m}2^{-q \mathcal D(v)/2}\right)^2 .
+\end{align*}
+Omit empty local lists. A sufficient estimate, uniform on profiles and types, is
+\begin{equation}
+ \boxed{\displaystyle
+  \sum_H 2^{-S(K)} Z_q^*(H)\prod_{i<f}A_i(H)
+       \ \le\ R\,2^{(0.002-q b_0)m+o(m)} .} \label{residual}
+\end{equation}
+Here $S(K)$ is constant at fixed profile and type. Expand at a cell $K$. Each ordered pair with tails $v,v'$ contributes, apart from $2^{-S(K)}$, the factor
+\[
+          2^{-q[U+(\mathcal D(v)+\mathcal D(v'))/2]} .
+\]
+Every selected pair passes both tail cutoffs and this factor is at least $2^{-q b_0m}$ by page~\pageref{normalize}. Thus (\ref{residual}) would give the weighted upper test there after summing over types. Both endpoints retain the same history and record at every cut.
+
+\callout{Equation (\ref{residual}) is open. How many histories with excess local choices also admit enough compatible tails? The window bounds control the distribution of shifts within the surviving cells. They leave this global count unresolved.}
+
+\newpage
+\section{Why many windows can coexist with many shifts}\label{control}
+We give a control example with genuine integer links. It isolates the role of the common bin. It fails that test and is not a counterexample to the proposed estimate.
+
+Let $k=4n$, $m=\floor{4n\alpha}$ so $k=\ceil{pm}$. For the nine slots choose the following ten-bit prefixes, in least-significant-bit-first convention,
+\[
+       987,\ 955,\ 891,\ 763,\ 983,\ 951,\ 887,\ 759,\ 975 .
+\]
+Each survives, has weight eight and ends in a one. Put $u_i=\floor{4i\alpha}-2$ for $2\le i\le n$. Thus $u_2=10$, $u_n=m-2$. In each interval $[u_{i-1},u_i)$ of length $b=6$ or $7$ take one of two patterns with one positions
+\[
+                 \{0,1,2,b-1\}\quad\text{or}\quad \{0,1,3,b-1\}.
+\]
+Use the same choice in all nine slots. Finish with two zeros. Each interval starts with height at least two and ends with height at least two. The only late minimum before the last one has height at least $2+1-\alpha>0$, and the two trailing zeros preserve survival.
+
+\topic{Exact shift counts}
+There are $l=n-2$ independent choices and $2^l$ copies. All share the anchor's four-gap record and the same differences of local links. One can group consecutive intervals into larger blocks and pin a first quartet per block for the refined local records at a loss of $o(m)$ free choices on an $O(\sqrt m)$ grid aligned with the quartets. One swap changes a local link by $12$. A shift has the form
+\begin{equation}
+         t=\sum_{i=3}^n 12\cdot 2^{u_{i-1}}3^{4(n-i)}\epsilon_i,
+           \qquad \epsilon_i\in\{-1,0,1\}. \label{example}
+\end{equation}
+The representation is unique. In a difference of two representations the first unequal coefficient has magnitude one or two and the next power of two starts at least six bits later. Hence $r(t)=2^{l-|\{i:\epsilon_i\ne0\}|}$. In particular the total pair count per source has exponential rate $p/4>0.1577$, well above $0.10474$.
+
+\newpage
+\section{The decisive test in the example}\label{terminal}
+For independent uniform copies the changed groups are independent fair indicators. The first and last differing groups determine the exact valuations
+\[
+     v_2(t)=2+u_{i_{\rm first}-1},\qquad v_3(t)=1+4(n-i_{\rm last}).
+\]
+Except for exponentially few pairs both ends change within their first $0.005m$ steps, measured from the respective end. Thus the smooth divisor has log below $0.018m$ eventually. A positive proportion of all groups change with exponentially high probability, making the multiplicity per shift exponentially smaller than $2^l$. More precisely
+\[
+        \frac{\sum_t r(t)^2}{(2^l)^3}=(3/4)^l .
+\]
+This follows by summing the squared multiplicities $1,4,1$ at each choice. Consequently Cauchy--Schwarz permits the short-list deletion of page~\pageref{prior} with exponentially small loss.
+
+A window of width $0.00004m+o(m)$ contains $(0.00004p/4)m+o(m)$ such choices, more than $0.0000014m$. Independent changes there can coexist with diffuse total shifts. These are arithmetic facts about the example, before the bin filter.
+
+\topic{Where the model fails}
+The only within-tuple differences come from the prefixes. The prefix links modulo $3^8$ are respectively
+\[
+       4484,\ 3620,\ 3044,\ 2660,\ 3512,\ 2648,\ 2072,\ 1688,\ 2864 .
+\]
+All are distinct. The full differences are divisible by $3^{k-8}$, hence by $G$ for large $m$. All nine low labels therefore agree. If the bin also agreed, the full differences would be multiples of $D$, contradicting the prefix residues. The exact terminal interval on page~\pageref{open} admits no completion.
+
+\callout{This is a test of an argument using only independent replacements, common integer differences and dispersion of shifts. It does not assert that the example passes the profile deletions, selection tests or common-bin condition of the actual problem.}
+
+\newpage
+\section{A finite test with actual common bins}\label{finite}
+Use $(m,k,h)=(20,13,7)$ at reduced depth, with $G=19683$ and $R=81$. Keep all surviving words with cumulative weights $(4,8,11,13)$ at cuts $(5,10,15,20)$. Retain the eleven smallest word integers in each bin or all if fewer. This gives $881$ words. The test verifies Lemma~2 directly before the record restrictions. It uses all nonempty masks on the four blocks.
+
+\topic{The data in the scan}
+We distinguish the anchor and leave the eight partners unordered. Multiply tuple and ordered copy-pair counts by $8!$ to restore their ordering. Every mask has $37{,}170$ roots in these units. An exterior key gives the nine exteriors and the local differences on the mask. For one partner, an image is the formal vector together with a completion, as on page~\pageref{decode}. A neighbor means its actual bin differs from the predicted bin. A wrap crosses between bins $0$ and $80$.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Blocks released & Keys & Copy pairs & Images & Neighbors & Wraps\\
+\midrule
+First & 37,170 & 0 & 19,637 & 0 & 0\\
+Second & 37,170 & 0 & 34,914 & 8,320 & 64\\
+Last & 37,152 & 36 & 38,782 & 12,539 & 101\\
+First and last & 37,152 & 36 & 94,452 & 30,900 & 228\\
+All four & 37,152 & 36 & 3,053,546 & 1,155,856 & 9,181\\
+\bottomrule
+\end{tabular}
+\end{center}
+Copy pairs here exclude the diagonal. They need not satisfy the asymptotic weak filters. The largest observed number of images per anchor exterior and formal vector is $24$, below $3\cdot11=33$ and above $11$. Omitting the neighbor correction would give an incorrect bound in this test.
+
+\topic{An independent count}
+The checker enumerates the words as concatenations of five-bit pieces. For each set of partners it records their full integer histories. Given these and the exterior of the anchor, all partner exteriors are forced. Counting repetitions of that alternative key gives the same key counts and pair totals for all fifteen masks.
+
+\newpage
+\section{When one deletion forces another}\label{cascade}
+Take $(m,k,h)=(37,24,4)$ at reduced depth. Then $G=3^{22}$ and $R=9$. Use blocks of lengths $12,12,13$, each of weight eight. Fix these first pieces in the nine slots, encoding the first parity as the lowest bit,
+\[
+        2779,\ 1723,\ 2683,\ 2743,\ 2295,\ 2287,\ 2463,\ 863,\ 1343 .
+\]
+The first piece has its minimum at the start in every slot. Its eight differences allow only this vector among surviving first pieces.
+
+In each later block use one piece common to all nine slots. Pin its first four bits and last bit to one. Require the local height minimum at position $0$ in the second block and $12$ in the third, counting from the start of each block. This fixes the local records. There are $16$ and $30$ choices, respectively. All $480$ nines survive. Just $31$ have a common bin. The terminal interval on page~\pageref{open} is $[23331322782,24407490806]$.
+
+\topic{Peeling the actual terminal table}
+Require two options at each single varying block when the other is fixed. This tests $\mathcal D(v)\le0$ with sample scores $(0,1,1)$. The two-block threshold of four is always met in the nonempty rounds. Rows and columns are ordered by increasing piece integer, starting at one.
+
+\begin{center}
+\begin{tikzpicture}[x=.42cm,y=-.42cm,font=\sffamily\scriptsize]
+\draw[slate!23,thin,step=.42cm] (0,0) grid (30,16);
+\foreach \x in {1,5,10,15,20,25,30} \node[text=slate] at (\x-.5,-.65) {\x};
+\foreach \y in {1,4,8,12,16} \node[text=slate] at (-.72,\y-.5) {\y};
+\def\goneA{1/9,3/26,4/18,8/24,9/28,10/6,11/5,12/3,13/13,15/12,15/23,16/1}
+\def\goneB{7/18,10/1,12/11,13/27}
+\def\goneC{7/27}
+\def\kept{2/5,2/8,3/11,3/14,3/25,5/5,5/8,6/11,6/14,6/25,8/4,8/21,14/4,14/21}
+\foreach \y/\x in \kept \fill[sea] (\x-.9,\y-.9) rectangle ++(.8,.8);
+\newcommand{\lostcell}[1]{%
+    \fill[orange!30] (\x-.98,\y-.98) rectangle ++(.96,.96);
+    \node[font=\sffamily\scriptsize\bfseries,text=ink] at (\x-.5,\y-.5) {#1};}
+\foreach \y/\x in \goneA {\lostcell{1}}
+\foreach \y/\x in \goneB {\lostcell{2}}
+\foreach \y/\x in \goneC {\lostcell{3}}
+\end{tikzpicture}
+
+{\sffamily\small\textcolor{sea}{\textbf{Solid squares remain.}}\quad Numbers give the deletion round.}
+\end{center}
+Removing all failing entries simultaneously gives $31\to19\to15\to14$. For example $(7,27)$ passes twice. It loses its last alternative in row seven when $(7,18)$ disappears. The scores here test the algorithm only.
+
+\newpage
+\section{Verification and references}\label{last}
+\topic{Numerical certificates}
+The checker uses rational endpoints $0.6309297535714<p<0.6309297535715$ and $0.94995552<d<0.94995554$, verified in the repository by \texttt{check\_shared.py}. It uses the upward renewal moment of [1] and encloses logarithms by rational series. Positive square-root comparisons are checked by squaring with a positive left side. The inequalities are strict, so the mask, type and grid rounding costs of order $o(m)$ are harmless.
+
+\topic{Reproduction}
+\begingroup\raggedright
+\begin{itemize}
+\item Run \texttt{make window-fibers} for this PDF. The source is \texttt{note/window-fibers.tex}.
+\item Run \texttt{make reproduce-window-fibers} to regenerate the fifteen rows in \texttt{data/window\_fibers.csv}, compare byte for byte and run the checks. In the mask column the values $1,2,4,8$ select the four blocks in order. The generator is \texttt{src/window\_fibers.py}.
+\item The routine \texttt{src/check\_window\_fibers.py} checks the numerical margins, the independent counts and diagram on pages~\pageref{finite}--\pageref{cascade}, the exterior matrix and the masked probability argument on a dependent example. It verifies $162$ mixed readings with both signs of the shift on the $881$ individual words. It also checks all $128$ anchors and $2{,}187$ shifts at $n=9$ in (\ref{example}).
+\end{itemize}
+\endgroup
+
+\topic{Earlier notes}
+\begin{enumerate}[label={[\arabic*]}]
+\item \source. Fine profiles and pruning, the terminal quotient formula, Theorem~13 on page 18 and equation (18) on page 20.
+\item \prev. Renewal records, integer shifts, energy and the original conditional divisibility estimate.
+\item \anc. The score tests on twenty cuts, the capped count in equation (14) and the upper price coefficient.
+\item \refnote{9addc395953b0d56b8e56232be4aeaae3cf22f34}{recurring-differences}{Recurring differences}. Marked words and the equivalence for the narrow population window.
+\end{enumerate}
+
+\callout{The minimum-weight window is one sufficient step in the reduction. Neither the full weak-pair estimate nor the uniform $45m+o(m)$ price target has been proved. The results do not settle convergence of individual Collatz orbits.}
+\end{document}

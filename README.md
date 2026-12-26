@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Weak shifts on one history (PDF)](output/pdf/window-fibers.pdf) · [LaTeX source](note/window-fibers.tex) · [Exterior counts](data/window_fibers.csv)
+
 [Synchronized intervals (PDF)](output/pdf/renewal-intervals.pdf) · [LaTeX source](note/renewal-intervals.tex) · [Interval counts](data/renewal_intervals.csv)
 
 [Translation entropy (PDF)](output/pdf/translation-entropy.pdf) · [LaTeX source](note/translation-entropy.tex) · [Translation counts](data/translation_stats.csv)
@@ -69,6 +71,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### What can 20,000 windows control on one history?
+
+[Weak shifts on one history](output/pdf/window-fibers.pdf) takes up equation (18) on page 20 of [Synchronized intervals](output/pdf/renewal-intervals.pdf). A single integer shift translates all nine links, and the same eight local differences must hold in every interval. The question concerns the capped count at minimum weight.
+
+* **The original count.** Page 18 bounds the contribution of pairs whose shift can be predicted within the target of about $0.10474m$ bits, including the cost of specifying the destination outside the chosen intervals. A predictor can alternate between low binary digits from the left and low ternary digits from the right. It pays for the possible extra lifts at each ternary step.
+* **A necessary condition for a violation.** Pages 5–9 use completions of one partner to count the possible exteriors of a nine. The formal anchor predicts one of three neighboring bins, including wraparound. After deletions that preserve a violation of the tuple count, almost every pair in each remaining cell changes intervals covering more than 98.2% of the steps. The smooth divisor cutoff falls from $2^{0.81m}$ to $2^{0.018m}$. The deletions can change the original second moment.
+* **Simultaneous alternatives.** Without hypothesis (17) of the earlier note, almost every remaining weak pair has at least 20,000 short windows with joint replacements on the same history. Both endpoints can move, and their common renewal record can change. Fixing the source and record still permits at least $2^{0.0000014m}$ weak shifts per window in 4,500 longer windows. Under (17) this last conclusion holds in 20,000 short windows. Releasing all the windows constructed in the earlier Theorem 13 together gives at least $2^{0.05199875m}$ distinct weak shifts under that hypothesis.
+* **Releasing the windows together.** Even without (17), fixing the source, the record and the destination outside any 20,000 of the 23,700 short windows leaves at least $2^{0.0802m}$ distinct weak shifts for every pair retained by Theorem 7. Releasing the entire grid gives at least $2^{0.0968m}$. A prescribed pattern of binary shift digits on the smaller union has probability at most $2^{-0.0802m}$ for a uniform destination in the refined cell.
+* **The remaining count.** Equation (22) on page 21 gives a sufficient weighted sum over histories and exact terminal choices. Each tail is tested on every subset of its intervals with the rest of the tail held fixed. The test repeats after each deletion. Large cells could still spread their mass over many weak shifts. Pages 22–23 give an example with genuine links and many shifts that fails the common-bin test. Equation (18) and the uniform price target remain open.
 
 ### How many weak translations survive synchronized renewal positions?
 
@@ -350,11 +362,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-six PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The four-bin diagram in Synchronized intervals uses TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All twenty-seven PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals and Weak shifts on one history use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals and the terminal product. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts and the two directions of digit prediction. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -369,6 +381,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make window-fibers` | Compile the note on weak shifts and disjoint windows at a fixed history. |
+| `make reproduce-window-fibers` | Regenerate and compare the 15 exterior counts, then check the rates, the mixed digit predictions and the example with nine different prefixes. |
 | `make renewal-intervals` | Compile the note on the cumulative count with synchronized anchors. |
 | `make reproduce-renewal-intervals` | Regenerate and compare the 15 interval counts and check the renewal bounds, local tables and exact terminal products. |
 | `make translation` | Compile the note on common shifts, renewal records and the two remaining counts. |
@@ -400,7 +414,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 68 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 69 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -408,7 +422,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the twenty-two vector figures and compile all twenty-six PDFs. |
+| `make note` | Render the twenty-two vector figures and compile all twenty-seven PDFs. |
+
+### Weak shifts on one history
+
+* [The scan](src/window_fibers.py) enumerates [all 15 nonempty masks](data/window_fibers.csv) at reduced depth $(m,k,h)=(20,13,7)$. Bits 1, 2, 4 and 8 release successive five-step blocks. The scan uses 881 capped words. It distinguishes the anchor and leaves the eight partners unordered. With all four blocks released, 9,181 of 3,053,546 decoder images cross the boundary between bins 0 and 80.
+* [The checker](src/check_window_fibers.py) independently reconstructs the histories from five-bit words and verifies the exterior counts, the rate margins, the joint replacement identity and the two directions of digit prediction. It also checks all 2,187 shifts of the example at $n=9$ and every entry of the terminal diagram on page 25. At $(37,24,4)$, 31 of 480 nines have a common bin. The illustrative requirement of two choices in each varying block leaves 19, then 15, then 14.
 
 ### Synchronized intervals
 
