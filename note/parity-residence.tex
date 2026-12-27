@@ -1,0 +1,698 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Parity and divisor proximity},pdfsubject={Parity feedback and terminal residue probabilities at rank two}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Parity and divisor proximity}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Independent partners and their terminal residues}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\stable}{\refnote{4f2796d9da2dcac4f43c7a6d9317f3b27e8e4d20}{stable-bands}{Counting stable pairs by their projections}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\divs}{\refnote{8c3562bef135100e238328b5af7f928f17e53ef5}{divisor-lists}{Common divisors across progressions}}
+\newcommand{\stride}{\refnote{8c3562bef135100e238328b5af7f928f17e53ef5}{stride}{Varying steps on Collatz lines}}
+\newcommand{\recurrence}{\refnote{fc79d85f30e8cb7015172a719150487284b33dd4}{recurrence}{Simultaneous recurrence at rank two}}
+\newcommand{\pop}{\mathcal E}
+\newcommand{\mi}{\mathsf I}
+\newcommand{\prob}{\mathsf P}
+\newcommand{\vct}{\boldsymbol v}
+\newcommand{\pcal}{\mathcal P}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Parity and divisor proximity\par}
+{\sffamily\large\color{sea}How much of a partner can the last odd steps predict?\par}
+\smallskip
+\callout{Equation (22) on page 24 of [1] asks for a lower bound on a probability at rank two. We obtain three lower bounds from terminal parity words. A new upper estimate also reduces the probability needed for a contradiction. The unrestricted lower bound and the uniform ATG bound remain open.}
+
+\section{The change in the threshold}
+Write $M=10^{-6}m$. At a first key, pick two partners independently and compare the common divisors $g,g'$ of their three matched gaps. Count equality and differences of size at most $2^{410M}$ after removing factors of two and three.
+
+\topic{What would suffice?}
+The old test asks for a probability of at least $2^{-0.825M-o(m)}$ in any population exceeding its budget exponentially. After a further deletion within budget it would suffice to have
+\[
+             \prob_{410}\ \ge\ 2^{-12.583M-o(m)} .
+\]
+Thus a smaller probability would settle this band. Theorem~1 and Corollary~4 use the last odd positions and the information about the partner revealed by the anchor. Theorem~11 keeps the cancellations between ternary carries and parity signs.
+
+\topic{Why the upper estimate improves}
+Two parity words at a fixed input offset sometimes reveal the current bit through the \emph{next} disagreement. The deciding state is the parity of the difference of the running odd counts. We use the time in this state twice, to bound how many words a window can distinguish and how many word pairs are possible at an offset.
+
+\topic{Where the proof stops}
+A population can evade the lower tests by varying its terminal residues. Page~\pageref{end} gives the count still needed and a sufficient test using all powers of two and three. The finite check on pages~\pageref{finite}--\pageref{example} explains why choosing two partners on a common face can give too large a probability.
+
+\newpage
+\section{Which probability is being bounded?}\label{law}
+Work in one of the directed rank-two classes on pages 2--5 of [1], with any nonempty subset $\pop$ of its pairs. Retain the original witnessing placements. All logs are binary. Each pair $Z$ has first key $K$ and a partner. Put $T_K=\#\{Z\in\pop: Z\text{ starts at }K\}$. Draw $Z$ uniformly on $\pop$, then draw $Z'$ uniformly from the $T_K$ pairs with that first key. Repetitions are allowed.
+
+At a witness, the private remainder triples of the two endpoints have difference
+\begin{equation}
+     (w_1,w_2,w_3)=g(Z)\vct,\quad g(Z)=\gcd(|w_1|,|w_2|,|w_3|)>0 .
+     \label{dir}
+\end{equation}
+Here $\vct$ is primitive, with signs included, $0<|v_i|\le 2^{2M+1}$. This follows by taking the cross product of the two short normals [2, p.~4]. Fix the slot order. The three signed gaps are determined by the key pair, independently of its root. Zero gaps have already been removed.
+
+For $a\ne0$ let $a^\circ$ be the positive part left in $|a|$ after removing all factors two and three. Use $0^\circ=0$. Define
+\begin{equation}
+ \prob_f(\pop)=\Pr((g(Z)-g(Z'))^\circ\le 2^{fM}),\qquad
+ \mathcal C_f(\pop)=|\pop|\prob_f(\pop).
+ \label{prob}
+\end{equation}
+This is the normalization in [1]. The weight of a key in the probability is $T_K/|\pop|$. Sampling a uniform placement would generally change the finite law.
+
+\topic{The budget}
+In the notation reviewed on page~\pageref{cost}, put $\Bcal=N_0 2^{\ell+L-552M}$. The goal is $|\pop|\le\Bcal 2^{o(m)}$. Call a sequence excessive if $|\pop|\ge\Bcal 2^{\eta M}$ for some fixed $\eta>0$ along a subsequence. All bounds are for the same fixed class and apply on subsequences. Populations, windows and choices of distributions can depend on $m$.
+
+\newpage
+\section{What the last odd positions determine}\label{tail}
+Use $p=1/\log 3$, $d=H_2(p)$, $\alpha=\log 3$, $k=\ceil{pm}$, $h=\floor{m H_2(k/m)}$, $D=3^k$ and $A=2^{m+h}$. Write $W_X(i)$ for the number of ones strictly before bit $i$ of the parity word $X$. The shortcut map sends even $x$ to $x/2$ and odd $x$ to $(3x+1)/2$. Each word has $k$ ones and survives, so $e_i=\alpha W_X(i)-i\ge0$. Let $a_j(X)$ be the time of the $j$th one counted from the right, starting at $j=0$ and with time zero at the left.
+\begin{align*}
+ C(X)&=\sum_{j=0}^{k-1}2^{a_j(X)}3^j,\quad
+ V=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\quad 0\le\nu(X)<G .
+\end{align*}
+Here $[\,\cdot\,]_D$ denotes least residue. The bin $z$ is common to all words in the placement. We have $\log G=(1-d)m+O(1)$.
+
+\topic{A residue sufficient for proximity}
+Take $s=\ceil{\log_3(G/2^{fM})}$ at the scales below, and $R_s=[g]_{3^s}$. Since $g<G$, equality of $R_s$ implies the test in (\ref{prob}). Choose a coordinate $i$ with $3\nmid v_i$ and write $B=(i,v_i)$, including the sign. Choose the least such $i$ unless otherwise specified. For the matched words $X,Y$ in this coordinate,
+\begin{equation}
+ R_s=\left[(Av_i)^{-1}\sum_{j<s}
+        \big(2^{a_j(Y)}-2^{a_j(X)}\big)3^j\right]_{3^s}.
+ \label{odd}
+\end{equation}
+Indeed subtract the two exact bin identities and reduce modulo $3^s$. The primitive vector supplies a unit. The inverse is taken in that ring.
+
+The left hand side is independent of the chosen root. This is important when using one root to describe a partner and a different root to describe another one.
+
+\newpage
+\section{A lower bound without a shared anchor}\label{template}
+For any realization of $K$, let $p_r$ be the conditional probabilities of $R_s$. The exact law of page~\pageref{law} gives
+\begin{equation}
+ \prob_f\ge \E_K\sum_r p_r^2 \ge 2^{-\HH(R_s\mid K)} .
+ \label{lower}
+\end{equation}
+Use $\sum p_r^2=\E[p_{R_s}\mid K]$ and Jensen on the negative logarithm, then average over $K$. No agreement of the two anchors enters this calculation.
+
+\topic{Theorem 1. Changes from a predicted sequence}
+Use a fixed terminal block of $n$ positions containing the last $s$ ones, and choose any sequence of $s$ integers for each $K,B$. It predicts the parenthesized differences in (\ref{odd}). For each pair pick any witnessing root, for instance one minimizing the number of errors. Let $D_0$ be that number and $u=\E D_0$. Then
+\begin{equation}
+ -\log\prob_f\le
+ \HH(B\mid K)+sH_2(u/s)+2nH_2(u/n)+O(\log m).
+ \label{edit}
+\end{equation}
+The bound includes the predictor identically zero. In that case an error means that an odd position moved in the matching from the right.
+
+\textbf{Proof.} Give the decoder $B$ and $D_0$. Specify the subset of erroneous ranks. In each word specify the subset of positions occupied by those ranks. Reading the two subsets in decreasing order pairs the positions correctly. All other differences are known by prediction. At $D_0=j$ this costs at most
+\[
+       \log\binom{s}{j}+2\log\binom{n}{j}
+\]
+bits of conditional entropy. Apply the binomial bound and concavity, then (\ref{lower}). \hfill$\square$
+
+The predictor may be fitted to a collection before computing its entropy. It must be the same at every occurrence of $K,B$. An unrestricted new predictor at each root would not give (\ref{edit}).
+
+\newpage
+\section{The information revealed by the anchor}\label{conditional}
+The terminal pieces start at the last fine cut with $3^{k-W(i)}\ge G$. Let $U$ be the anchor there and on all later pieces, sampled by any rule supported on the actual roots of $Z$. The first key and $U$ recover the first nine there. Indeed the key contains all local integer link differences. At prescribed weight a local link determines the word, by solving successively for its binary digits. Take $Y$ to be the matched partner word on the last whole pieces containing the final $s$ ones. This can be a shorter block than $U$. Use $n$ for its length.
+
+In the first key the slot of $X$ is known once $B$ is given, with any bounded ordering convention added to $B$. Formula (\ref{odd}) now gives $R_s$ from $(K,B,U,Y)$. The entropy chain rule with mutual information $\mi$ gives
+\begin{equation}
+ -\log\prob_f\le
+ \underbrace{\HH(B\mid K)+\mi(R_s;U\mid K,B)}_{J_0}
+                 +\HH(Y\mid K,B,U).
+ \label{posterior}
+\end{equation}
+This is a lower bound for the independent-partner probability. The information term is essential.
+
+\topic{How much can the information term cost?}
+One may bound $\mi(R_s;U\mid K,B)$ by $\mi(Z;U\mid K,B)$. For example, let each $Z$ sample uniformly over its projected terminal cells. Let $z_K$ count all allowed cells for the first key, and $z_Z$ the distinct cells used by $Z$ in this sampling rule. Then
+\begin{equation}
+ \mi(Z;U\mid K,B)\le\E\log(z_K/z_Z).
+ \label{rootloss}
+\end{equation}
+This uses $B$ determined by $Z$. When restricted witnesses are used, $z_Z$ must refer to those witnesses. The unrestricted direction cost is at most $2M+O(1)$ by (\ref{dir}).
+
+\topic{Conditional copies}
+Given $(K,B,U)$, draw two independent samples of $Y$ from the conditional distribution just constructed. A terminal cell with more likely partners can receive more weight. We use these copies only to bound the final entropy in (\ref{posterior}).
+
+\newpage
+\section{Two states for running odd counts}\label{state}
+Consider any binary string $X$ of length $n$ with a fixed total number of ones, conditional on a label $F$. Two samples $X,X'$ are independent given $F$. Use
+\[
+ D_i=X_i\mathbin{\mathrm{xor}}X'_i,\qquad
+ E_i=[W_{X'}(i)-W_X(i)]_2,\qquad E_{i+1}=E_i\mathbin{\mathrm{xor}}D_i .
+\]
+The state starts and ends at zero. Define the distance $r=\sum_{i<n}D_i$ and the time $w=\sum_{i<n}E_{i+1}$ spent in the odd state. Exactly $r/2$ transitions go from zero to one and $r/2$ return. In contrast $w$ depends on the spacing of the disagreements.
+
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.61cm,font=\sffamily\small]
+\foreach \y/\name in {3/$X$,2/$X'$,1/$D_i$,0/$E_{i+1}$}{
+\node[anchor=east,text=ink] at (-.58,\y) {\name};}
+\foreach \i in {1,2,3,6}{\fill[sea!18,rounded corners=2pt] (\i-.46,-.44) rectangle (\i+.46,.44);}
+\foreach \i/\a/\b/\dd/\e in {0/1/1/0/0,1/0/1/1/1,2/1/1/0/1,3/0/0/0/1,4/1/0/1/0,5/0/0/0/0,6/0/1/1/1,7/1/0/1/0,8/1/1/0/0}{
+\node at (\i,3) {\a}; \node at (\i,2) {\b}; \node at (\i,1) {\dd};\node at (\i,0) {\e};}
+\draw[slate!50] (-.45,1.5)--(8.45,1.5);
+\node[anchor=west,text=sea] at (9,1) {Four disagreements};
+\node[anchor=west,text=sea] at (9,0) {Four steps in state one};
+\end{tikzpicture}
+\end{center}
+
+\topic{Lemma 2. Entropy in a window}
+Let $c,\kappa,b_0$ satisfy the scalar inequality on page~\pageref{curve}. For a consecutive interval $I$, write $A_I$ for the number of transitions from zero to one in $I$ and $w_I^-=\sum_{i\in I}E_i$. Then
+\begin{equation}
+ \HH(X_I\mid F)\le 1+|I|b_0+c\,\E A_I+\kappa\,\E w_I^- .
+ \label{windowentropy}
+\end{equation}
+For the entire string omit the one bit and use $r/2,w$ in place of $A_I,w_I^-$. This also holds for totals determined by $F$. The one bit gives the initial running parity of $X$ at an interior cut.
+
+\newpage
+\section{Entropy of one transition}\label{curve}
+For $v\ge0$ let
+\[
+     F_0(v)=\max_{0\le x\le1/2}\{H_2(x)-2v x(1-x)\}.
+\]
+The required scalar inequality is
+\begin{equation}
+ qF_0(cq)+(1-q)F_0(c(1-q))\le b_0+2\kappa q(1-q)
+                 \qquad(0\le q\le1).
+ \label{envelope}
+\end{equation}
+The coefficients are nonnegative. Page~\pageref{cert} gives a rational verification, including the full continuum of $q$.
+
+\topic{Proof of Lemma 2}
+At a fixed label value and time let $q_s$ be the probability that $W_X(i)$ has parity $s$, and let $a_s$ be the probability of a one given this parity. Terms of zero mass can be dropped. Given the starting parity, previous bits in the interval determine the current parity. Dropping the other previously read information bounds the entropy cost at this time by
+\[
+ \sum_{s=0}^1 q_s H_2(a_s)
+ \le c\sum_{s=0}^1 2q_s^2 a_s(1-a_s)+\sum_{s=0}^1 q_s F_0(cq_s).
+\]
+By conditional independence the first sum after $c$ is the probability that the two running parities agree and the next two bits disagree. This is the probability of entry into state one. The second sum is at most $b_0+\kappa\Pr(E_i=1\mid F)$ by (\ref{envelope}). Average over the label and sum over positions. \hfill$\square$
+
+\topic{Why remember the state?}
+An estimate using just marginal bit entropies would count each disagreement without regard to its role. A return from state one must be preceded by an entry. Formula (\ref{windowentropy}) charges for entries and for the time available before returns. The fixed-offset argument on page~\pageref{feedback} limits this second quantity.
+
+\newpage
+\section{Quantitative lower bounds for the original test}\label{numbers}
+\topic{Theorem 3. A bound from the terminal parity distribution}
+Use $F=(K,B,U)$ and the conditional terminal samples of page~\pageref{conditional}. Let $\bar r,\bar w$ be their mean distance and mean time in state one. The common profile fixes the number of ones in this terminal block. Lemma~2 and (\ref{posterior}) give
+\begin{equation}
+ \boxed{\displaystyle
+ \prob_f\ge 2^{-J_0-n b_0-c\bar r/2-\kappa\bar w}.}
+ \label{terminaltest}
+\end{equation}
+The distribution over roots may be chosen to give the best bound. Both $J_0$ and the two means must use that distribution.
+
+\topic{Corollary 4. Two sufficient ranges at $f=410$}
+Choose the last fine cut with at least $s$ ones left. The suffix is contained in the terminal pieces because $3^s\le G$. Its weight is $s+O(\sqrt m)$, and its length is $\alpha s+e_{\rm cut}-e_m+O(\sqrt m)$. Under $e_{\rm cut}\le520M+o(m)$ we have $n\le50155M$ and $s\le31500M$ eventually.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$c$ & $\kappa$ & $10^9 b_0$ & $J_0/M$ & $\bar r/M$ & $\bar w/M$ & $-\log\prob_{410}/M$\\\midrule
+10&.501&1378&.1&.1&.3&$<0.820$\\
+7&.501&88107&3&1&3&$<12.423$\\\bottomrule
+\end{tabular}
+\end{center}
+Read the three input columns as upper bounds. The first row proves [1, (22)] under its stated conditions. The second suffices with the new upper estimate after deletion. In the second row, even the full $2M+O(1)$ direction cost leaves nearly $M$ for the information term.
+
+\topic{An alternative without conditional copies}
+By (\ref{edit}), $u\le0.01M$ and $\HH(B\mid K)\le0.1M$ give an exponent below $0.805M$ eventually. Even $u\le0.18M$ and unrestricted $B$ give an exponent below $12.426M$ eventually. Here $u$ counts errors in the predicted differences of powers of two in (\ref{odd}), before multiplying by the powers of three.
+
+\newpage
+\section{What a fixed input offset reveals}\label{feedback}
+Turn now to the upper estimate. Compare two parity words whose inputs differ by a known $z$ modulo $2^m$. Read the first input in order from low bits to high bits. The current parity bit of its orbit is the fresh input bit up to a known flip. Indeed adding $2^i$ leaves the first $i$ parities unchanged and adds $3^{W_X(i)}$ to the current value. This increment is odd. The same holds at the translated input. Consequently $D_i$ and $E_{i+1}$ are known before reading the current bit.
+
+\topic{Lemma 5. The next disagreement}
+For $i+1<m$, the two possible choices of the current parity flip $D_{i+1}$ if and only if $E_{i+1}=1$. Neither choice needs the next input bit to decide $D_{i+1}$.
+
+\textbf{Proof.} Write the two orbit values as $x_i,y_i$, using integer lifts whose original difference is $z$. Before this step
+\[
+ y_i=3^d x_i+b,\qquad d=W_{X'}(i)-W_X(i),\qquad b\in\mathbb Z[1/3].
+\]
+The lower parities and $z$ determine $d,b$. Initially they are $0,z$. Reduction modulo two gives $D_i=[b]_2$. For choices $e=X_i$ and $e'=X_i'$ the new slope is $3^{d'}$ and the new constant is
+\begin{equation}
+      d'=d+e'-e,\qquad b'=(3^{e'}b+e'-3^{d'}e)/2 .
+ \label{iterate}
+\end{equation}
+On agreement the two constants differ up to sign by $b+(1-3^d)/2$, which is odd exactly when $d$ is odd. On disagreement the difference up to sign is $b+(1+3^{d-1})/2$, odd exactly when $d$ is even. Both statements use $3^d=(-1)^d\bmod4$, also for negative $d$. In the two cases the criterion is exactly that $d'$ is odd. Since $D_{i+1}=[b']_2$, the claim follows. \hfill$\square$
+
+The current bit can therefore be charged for whether the next comparison stays in state one or returns to zero. This is specific to the parity dynamics.
+
+\newpage
+\section{A probability assignment for the whole pair}\label{tilt}
+At a given offset, assign the current bit of $X$ probability $p$ of a one on agreement, and $1/2$ on disagreement. At every node with $E_{i+1}=1$ and $i+1<m$, multiply the two probabilities by $u^{D_{i+1}}$ for their respective next comparisons and normalize, where $0<u<1$. Lemma~5 makes this an assignment based entirely on already available data and the two trials.
+
+Put
+\begin{align}
+ k_0&=-\tfrac12\log(4p(1-p)),\qquad b_u=-\log(p+(1-p)u),\nonumber\\
+ a_u&= k_0+\tfrac12\{\log(2u/(1+u))-b_u\}.
+ \label{coeff}
+\end{align}
+\topic{Lemma 6. Cost of prescribed distance and time}
+At each offset the number of ordered weight-$k$ pairs with specified $r,w$ is at most
+\begin{equation}
+                     2^{h-a_u r-b_u w+O(1)} .
+ \label{count}
+\end{equation}
+
+\textbf{Proof.} Among the $r$ disagreements exactly half have $X_i=1$. The untilted probability of such a path is $p^k(1-p)^{m-k}2^{k_0 r}=2^{-h+k_0 r+O(1)}$. Exactly $r/2$ of the $w$ tilted decisions are the transitions from state zero to state one. These decisions use a fair bit and the normalizer is $(1+u)/2$. The other $w-r/2$ normalizers are at most $p+(1-p)u$ since one branch has mass at least $1-p$ and predicts a disagreement.
+
+There are exactly $r/2$ tilted predictions with $D_{i+1}=1$. They are the returns to state zero. The final state is zero, so no tilted decision is lost at the end. Thus the probability multiplier is at least
+\[
+       \left(\frac{2u}{1+u}\right)^{r/2}
+                  (p+(1-p)u)^{-(w-r/2)} .
+\]
+Each first word determines the second at the offset. Use total path mass at most one. \hfill$\square$
+
+\newpage
+\section{Why many short windows see the same word}\label{windows}
+Fix one profile of $O(\sqrt m)$ pieces of lengths at most $\ceil{\sqrt m}$ with common weights and first minima, as in [1]. Use $E=520$ for the height bound $e_i\le EM+o(m)$ at cuts and $E=0$ for sublinear heights. Work in a bin at a fixed positive step $q$ with $q^\circ\le 2^{2M+1}$. Partition the words by residue of $\nu$ modulo $q$ and by intervals of length at most $2^{fM+o(m)}$ on the quotient. Each word belongs to one block, including its bin label.
+
+Take $N=949950$ and $a$ such that $N>a(f+2+E)$. Divide the first $NM$ bits into $a$ consecutive windows, rounding to whole pieces. At each window start $t$,
+\[
+ \log(3^{k-W(t)})=m-t+e_m-e_t
+ \ge m-NM+NM/a-EM-o(m)>\log G ,
+\]
+since $d>0.949950$. Each difference $w'$ of distinct remainders in a block has $\log (w')^\circ\le(f+2)M+o(m)$.
+
+\topic{The spacing input from [1, Lemma 3]}
+The parity word on any one window identifies the remainder within its block. To recall the argument, if two words agree there, put $D_t=3^{k-W(t)}$, $X=2^{m+h-t}w'$ and $Y=2^{|I|}D_t j$ for an integer $j$. The suffix identity from the bin gives $|X-Y|\le m2^{e_t}D_t$ by survival. Also $X\ne Y$ since $0<|w'|<G<D_t$. We have $Y/X\to1$. The product for the forms $X,X-Y$ at infinity and $X,Y$ at two and three is at most
+\[
+                        m2^{e_t-|I|}(w')^\circ\le 2^{-\epsilon m}
+\]
+for some fixed $\epsilon>0$. The norm is $2^{O(m)}$. The subspace theorem [5] puts these points on finitely many rational lines. The limiting slope forces equality on any infinite sequence, a contradiction.
+
+At a given remainder the whole link has $O(m)$ lifts since $0\le C\le kD/3$. The link determines the input modulo $2^m$ by $[-C/D]_{2^m}$. Thus each window leaves only polynomial ambiguity.
+
+\newpage
+\section{How many words belong to crowded blocks?}\label{crowd}
+In the fixed partition, take any union of blocks of at least $2^{tM}$ words. Sample $X$ uniformly from this union, and $X'$ independently from its block $F$, with the conditional uniform law. We use the \emph{same} two samples in all $a$ windows.
+
+By spacing, $\HH(X_I\mid F)\ge tM-o(m)$ in each window. Add Lemma~2 over the disjoint windows. The number of entries is at most $r/2$ and the total time charged is at most $w$, even when a spell in state one crosses a window boundary. Thus
+\begin{equation}
+      (at-Nb_0)M\le (c/2)\E r+\kappa\E w+o(m).
+ \label{floor}
+\end{equation}
+This sums individual entropy bounds. The window observations are not assumed independent.
+
+\topic{An upper bound using the fixed offset}
+There are at most $2^{fM+o(m)}$ possible differences of remainders across all blocks of this partition. The common bin cancels, and for each difference there are polynomially many whole link differences, hence input offsets. Condition on the offset and $r,w$, use Lemma~6, and take $\lambda>0$ with
+\begin{equation}
+              \lambda c/2\le a_u,\qquad \lambda\kappa\le b_u .
+ \label{mult}
+\end{equation}
+The elementary entropy inequalities give
+\begin{align*}
+ \HH(X)+tM &\le\HH(X,X')\\
+   &\le h+fM-a_u\E r-b_u\E w+o(m)\\
+   &\le h+\{f-\lambda(at-Nb_0)\}M+o(m).
+\end{align*}
+The first line uses that $X$ determines its block. Thus we have a count of all words in crowded blocks, with no charge for choosing their locations.
+
+\callout{The forecast and the entropy bound concern the same disagreement process. Charging a different pair in each window would not give (\ref{floor}) with the global $r,w$ used by the forecast.}
+
+\newpage
+\section{All translates and the class budget}\label{cost}
+\topic{Proposition 7. An exceptional set of literal words}
+There is a set $\mathcal X$ with
+\begin{equation}
+ |\mathcal X|\le 2^{h-\mathcal D M+o(m)},\qquad
+       \mathcal D=t-f-2+\lambda(at-Nb_0),
+ \label{exception}
+\end{equation}
+such that in every bin every progression with $q^\circ\le 2^{2M+1}$ and at most $\ceil{2^{fM}}+1$ terms contains at most $2^{tM+o(m)}$ words outside $\mathcal X$.
+
+Indeed for $W=\ceil{2^{fM}}+1$ use two partitions of the quotient into consecutive blocks of $2W$ terms with origins $0,W$. Every interval of $W$ terms lies in a block of one of them. Include all crowded blocks. For $q\le G$ the powers of two and three allow only polynomially many choices, so there are at most $2^{2M+o(m)}$ steps. Larger steps reach at most one remainder per bin. Apply the count on page~\pageref{crowd}. \hfill$\square$
+
+\topic{Units in the rank-two comparison}
+We recall the accounting from [1, pp.~3--4, 10] and [4]. If $S$ is the profile sum in [1, p.~3], $N_0=(D/G)2^{-S}$. Each directed pair has $U_*=2^{S+1276M+C-L}$ placements up to factors $2^{o(m)}$. Here $L$ is its loss band, $C$ the change cost, and families have size in $[2^\ell,2^{\ell+1})$. The placement budget is
+\[
+ \Bcal U_* = N_0 2^{\ell+L-552M} U_*
+              =2^{h+C+\ell+724M+O(1)} .
+\]
+In a bin there are at most $2^{125.15M+O(1)}$ available profile words. Given the six shared words, the two changes cost at most $C+14.9705M+o(m)$ bits. These data and bounded slot choices specify a row with at most $2^{42.5M}$ families. The first private triple determines its family there. All counts keep the original terminal tests, or enlarge a set only for an upper bound.
+
+\newpage
+\section{Counting the partners of each key}\label{transfer}
+A base consists of a row, a family and the first triple. A progression of at most $2^{fM}+1$ terms for $g$ with step $2^a3^b$ gives at most two progressions for the first private remainder of the partner. Use both signs of the primitive direction of the line. Its first coordinate has magnitude at most $2^{2M+1}$. Given one word at that coordinate the other two remainders are determined, hence there are polynomially many possible triples.
+
+\topic{Counting ordinary and exceptional occurrences}
+Put
+\[
+ a_*=724-5(125.15)-14.9705-42.5=40.7795,\qquad
+ \sigma=125.15-a_*=84.3705.
+\]
+Start from the anchor and its five companions, then choose the changes, family and first triple. The number of bases is at most $\Bcal U_* 2^{-a_*M+o(m)}$. On the other hand, start from a word of $\mathcal X$ in the first private position of the partner. It specifies the bin. Give all six shared words, the changes, family and first triple. This gives at most $\Bcal U_*2^{(\sigma-\mathcal D)M+o(m)}$ exceptional placements.
+
+Consequently, if each first key selects up to $2^{s' M}$ progressions, the sum over first keys of the number of partners captured in their union is at most
+\begin{equation}
+ \Bcal\left(2^{(\sigma-\mathcal D)M}+2^{(s'+t-a_*)M}\right)2^{o(m)} .
+ \label{trade}
+\end{equation}
+All roots of a captured pair qualify, so division by $U_*2^{o(m)}$ is valid. Treat the reversed roles by the same calculation.
+
+\topic{Why this also counts the full proximity event}
+For any proposed center $g_0\in[0,G)$, the integers $g$ with $(g-g_0)^\circ\le2^{fM}$ lie in polynomially many such progressions. Use the two possible signs and the two valuations of a nonzero difference, plus equality. This holds uniformly in the center. At each key the mean number of partners near an independently drawn center is bounded by the maximum over centers. Thus (\ref{trade}) with $s'=0$ and a polynomial factor bounds $\mathcal C_f$ itself.
+
+\newpage
+\section{How much proximity can a large class afford?}\label{upper}
+\topic{Theorem 8. List and probability bounds}
+For each applicable row of the table on page~\pageref{rates} the following estimates hold.
+\begin{enumerate}
+\item Each first key can choose $2^{\beta M}$ progressions of $2^{fM}$ terms with steps $2^a3^b$. The total number of distinct covered pairs is at most $\Bcal 2^{o(m)}$.
+\item For every subcollection $\pop$,
+\begin{equation}
+             |\pop|\prob_f(\pop)\le\Bcal 2^{-\delta M+o(m)} .
+ \label{before}
+\end{equation}
+\item After deleting at most $\Bcal 2^{o(m)}$ pairs, every subcollection of the remainder satisfies
+\begin{equation}
+             |\pop|\prob_f(\pop)\le\Bcal 2^{-\beta M+o(m)} .
+ \label{after}
+\end{equation}
+The deletions can be made simultaneously at both ends and for all rows.
+\end{enumerate}
+
+\textbf{Proof.} At $t=a_*-\beta$ the certificate gives $\mathcal D>\sigma$. Apply (\ref{trade}) with $s'=\beta$. For (\ref{before}) use $t=a_*-\delta$, for which $\mathcal D>\sigma+\delta$, and count proximity as on page~\pageref{transfer}.
+
+For (\ref{after}) use $t=a_*-\beta$ again. Delete pairs with at least half their placements exceptional for this test. Their number is at most $\Bcal 2^{(\sigma-\mathcal D)M+o(m)}$. Each surviving pair still has at least half its placements ordinary for this test. Count just those placements for the polynomial list of a maximizing center. This removes the first term of (\ref{trade}) and gives (\ref{after}). Take a finite union of deletions, keeping the ordinary witnesses separately for each estimate. \hfill$\square$
+
+\callout{At $f=410$ the unrestricted estimate has $\delta=11.975$. With deletion $\beta=12.583$. Therefore either sufficient range of Corollary~4 rules out exponential excess in the corresponding remainder. A lower bound for the old probability on the entire class would also work directly in (\ref{before}).}
+
+\newpage
+\section{The certified exponents}\label{rates}
+The first group of columns permits heights up to $520M+o(m)$. The second group requires sublinear heights. The two quantities on each line are the list exponent $\beta$ and the saving $\delta$ in (\ref{before}). They are sufficient values, without any optimality claim.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$E=520$}&\multicolumn{2}{c}{$E=0$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$f$&$\beta$&$\delta$&$\beta$&$\delta$\\\midrule
+10&37.015&35.754&40.691&40.657\\
+40&35.696&34.416&40.386&40.270\\
+100&32.832&31.628&39.433&39.180\\
+150&30.166&28.977&38.301&37.937\\
+200&27.278&26.171&36.885&36.440\\
+250&24.133&23.092&35.177&34.651\\
+300&20.775&19.861&33.212&32.644\\
+350&17.189&16.392&30.973&30.359\\
+375&15.308&14.594&29.758&29.142\\
+400&13.371&12.732&28.484&27.856\\
+410&12.583&11.975&27.951&27.320\\
+415&12.169&11.578&27.686&27.054\\
+417&12.013&11.429&27.577&26.944\\
+450&9.322&8.855&25.728&25.107\\
+500&5.058&4.798&22.742&22.135\\
+525&2.853&2.703&21.149&20.558\\
+550&0.586&0.555&19.490&18.921\\
+555&0.130&0.123&19.156&18.593\\
+\midrule
+600&---&---&16.011&15.515\\
+648&---&---&12.459&12.044\\
+650&---&---&12.296&11.885\\
+658&---&---&11.692&11.297\\
+700&---&---&8.355&8.062\\
+750&---&---&4.195&4.039\\
+790&---&---&0.692&0.665\\
+795&---&---&0.229&0.220\\
+\bottomrule
+\end{tabular}
+\end{center}
+For comparison, at $E=520$, $f=410$, [1, p.~16] gives $\beta=0.825$ and $\delta=0.772$. At $f=555$ the new test still saves $0.123M$ in the unrestricted collision sum. It applies to sparse sets of indices on a line.
+
+\newpage
+\section{How the constants are certified}\label{cert}
+For $E=520$ and $f=410$ use
+\begin{align*}
+ a&=1019,\quad c=4.375,\quad \kappa=0.510,\quad b_0=0.003395377,\\
+ u&=0.982474,\qquad \lambda=0.018356210 .
+\end{align*}
+In (\ref{exception}), $t=28.1965$ gives $\mathcal D>84.4045$ and $t=28.8045$ gives $\mathcal D>96.3852$. The required values are $84.3705$ and $96.3455$. The rational checks include the strict inequality $949950>1019(520+410+2)$.
+
+\topic{Certifying the one-dimensional maximum}
+As a function of $y=2x(1-x)$ for $0\le x\le 1/2$, the entropy $H_2(x)$ is concave. Its derivative $\log((1-x)/x)/(2(1-2x))$ decreases, by monotonicity of $\operatorname{arctanh}(t)/t$ for $t=1-2x$. At any rational interior $x$ let $m_0$ denote that derivative. Its tangent bounds
+\[
+ F_0(v)\le H_2(x)-vy+
+               \max\{(v-m_0)y,(m_0-v)(1/2-y)\}.
+\]
+The numerical search merely selects the tangent. Rational logarithm bounds certify its value.
+
+\topic{Checking every probability}
+The function $F_0$ is convex as a supremum of affine functions of $v$. At $q=i/64$, $0\le i\le64$, use the tangent bounds for $F_0(cq)$. Linear interpolation of these upper bounds majorizes $F_0(cq)$ between the nodes. Do the same at $1-q$. Substituting both interpolants in (\ref{envelope}) leaves a quadratic slack on each interval. Check both endpoints and any interior minimum. Symmetry leaves 32 intervals per choice of constants.
+
+Ten such choices, including both used in Corollary~4, give 320 interval checks. All 44 rate rows pass (\ref{mult}) and the two deficit checks with more than $0.024$ to spare in each deficit. All logarithms used in these comparisons have rational enclosures.
+
+\newpage
+\section{What the distribution must do at every key}\label{peel}
+For a key $K$ let $M_{K,f}$ be the largest number of its partners in a single proximity neighborhood of an integer in $[0,G)$. In the remainder of Theorem~8, the proof on page~\pageref{upper} gives the stronger bound
+\begin{equation}
+                \sum_K M_{K,f}\le\Bcal 2^{-\beta M+o(m)} .
+ \label{max}
+\end{equation}
+Repeat the following operation in either role at any applicable scale. Whenever $T_K>0$ and $M_{K,f}\ge2^{-\beta M}T_K$ for the current collection, delete all pairs at that key.
+
+\topic{Corollary 9. Simultaneous restrictions after deletion}
+The cost of the operation over all rounds is at most $\Bcal 2^{o(m)}$. Each surviving key at $f=410$, $E=520$, satisfies the following restrictions in its role.
+\begin{enumerate}
+\item Every residue of $g$ modulo $3^s$ has mass below $2^{-12.583M}$. In particular the conditional probability in (\ref{prob}) is below that number.
+\item For \emph{every} admissible choice of direction coordinate and sampling of terminal witnesses,
+\[
+       J_0(K)+n b_0+c\bar r_K/2+\kappa\bar w_K>12.583M
+\]
+for each certified entropy inequality. The terms are computed in the law at just that key.
+\item For any one predicted sequence for each $B$, the fraction of partners with \emph{some} root having at most $0.18M$ errors in (\ref{odd}) is at most
+\[
+                         2^{-0.157M+o(m)} .
+\]
+\end{enumerate}
+
+\textbf{Proof.} Each key is emptied at most once per role. For the cost, charge up to $2^{\beta M}$ times its initial maximum to (\ref{max}). Every occupied residue fits one neighborhood by choosing a center in it. Now use (\ref{terminaltest}) conditionally. For the last claim, the subset count on page~\pageref{template} gives at most $2^{10.426M+o(m)}$ residues per $B$, summing also over error counts. There are at most $2^{2M+o(m)}$ choices of $B$. Multiply by the first bound. \hfill$\square$
+
+\newpage
+\section{The other ways to be close}\label{grids}
+A single ternary residue test is sufficient for a lower bound. There are other contributions. We can capture the entire probability, up to polynomial factors, by using one member of an explicit family of partitions.
+
+Put $W=\floor{2^{fM}}+1$. For $q=2^a3^b\le G$ with $a,b\ge0$ form the label
+\[
+        J_q(g)=\left([g]_q,\ \floor{g/(qW)}\right),\qquad
+        Q_q=\Pr(J_q(g(Z))=J_q(g(Z'))) .
+\]
+This probability uses the two independent partner draws of page~\pageref{law}. At $q=3^s$ the second coordinate is zero for the whole range. Thus the lower bound (\ref{lower}) is the Shannon entropy estimate for this specific $Q_q$.
+
+\topic{Proposition 10. A finite comparison with all scales of divisibility}
+\begin{equation}
+             \max_q Q_q\le\prob_f\le 3\sum_q Q_q.
+ \label{gridtest}
+\end{equation}
+For the first inequality, two integers in one cell differ by $qj$ with $|j|<W$. For the second, equal integers are covered by $q=1$. For a nonzero difference in the event, take $q$ to be its full factor supported on two and three. The labels have the same residue, and the quotient intervals are equal or adjacent. Within one residue at a key, write $p_i$ for the unconditional cell masses at that key. The probability contribution from adjacency is at most
+\[
+                    2\sum_i p_i p_{i+1}\le 2\sum_i p_i^2 .
+\]
+Sum over residues, keys and steps. \hfill$\square$
+
+\topic{Which quantity must be large?}
+There are $O(m^2)$ steps. Thus replacing $\prob_f$ by $\max_q Q_q$ in a lower bound with $o(m)$ in the exponent is exact at that precision. The same is true if one maximizes separately at each key before averaging. A proof that the ternary labels spread out would leave open the other labels, including the unshifted intervals at $q=1$.
+
+\newpage
+\section{Retaining the sign of every ternary carry}\label{trit}
+The estimate (\ref{edit}) charges a changed difference even if the change cancels an incoming carry. We can retain such cancellations exactly. For one pair $Z$, put $r_j=[Ag(Z)]_{3^j}$ and $d_j=(r_{j+1}-r_j)/3^j$. Here $r_0=0$ and $d_j\in\{0,1,2\}$. These symbols are local to this calculation.
+
+At any one of its witnesses use the three matched word pairs $X_i,Y_i$. For $0\le j<s$ put
+\[
+  \Delta_{ij}=2^{a_j(Y_i)}-2^{a_j(X_i)},\qquad
+  h_{ij}=\frac{\sum_{l<j}\Delta_{il}3^l-v_i r_j}{3^j}.
+\]
+By (\ref{odd}) before division by $v_i$, the carries $h_{ij}$ are integers for all three positions. They start at zero. Comparing consecutive cuts gives
+\begin{equation}
+     3h_{i,j+1}=h_{ij}+\Delta_{ij}-v_i d_j .
+     \label{rec}
+\end{equation}
+When $v_i$ is a unit modulo three, define in $\mathbb F_3$
+\[
+      C_{ij}=v_i^{-1} h_{ij},\qquad
+      O_{ij}=v_i^{-1}\big((-1)^{a_j(Y_i)}-(-1)^{a_j(X_i)}\big).
+\]
+Thus $C_{ij}+O_{ij}=d_j\bmod 3$. Every unit position must give the same digit. At a nonunit position the unnormalized carry and the signed difference must cancel modulo three.
+
+\topic{What may vary between witnesses}
+The separate summands can depend on the root, whereas their sum is fixed by the key pair. The signs in $O_{ij}$ are parities of the \emph{times} of the odd steps. The much larger powers of two in (\ref{rec}) must be retained to generate the next carry. Using only the signs in the integer recursion would lose that information.
+
+For two independent partners one can therefore compare the two digit sums using separate roots and even different choices of unit position. A cancellation at one level does not reset the integer carries to zero.
+
+\newpage
+\section{The cumulative loss of equal residues}\label{product}
+Start with the probability law of page~\pageref{law}. For each $j$ let $\pi_j=\Pr(r_j=r_j')$. For the following probabilities condition on $r_j=r_j'$. This changes the weights of the keys and partners at every level. At either partner choose any unit coordinate and write $x=C_{ij}-C'_{i'j}$, $y=O_{ij}-O'_{i'j}$ in $\mathbb F_3$. Call the probabilities of the four events below $a_j,b_j,c_j,e_j$ respectively.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Term&Event&Next digit\\\midrule
+$a_j$ & $x\ne0,\ y=0$ & different\\
+$b_j$ & $x=0,\ y\ne0$ & different\\
+$c_j$ & $x,y\ne0,\ x=-y$ & equal\\
+$e_j$ & $x,y\ne0,\ x=y$ & different\\\bottomrule
+\end{tabular}
+\end{center}
+The remaining case $x=y=0$ also gives equality. Write $\epsilon_j=a_j+b_j+e_j$.
+
+\topic{Theorem 11. A lower bound including all cancellations}
+For the independent-partner law,
+\begin{equation}
+ \boxed{\displaystyle
+  \prob_f\ge\pi_s=\prod_{j<s}(1-\epsilon_j)
+    \ge 2^{-\frac32(\log 3)\sum_{j<s}\epsilon_j}.}
+ \label{partial}
+\end{equation}
+Indeed the allowed event at stage $j+1$ is nested inside the event at stage $j$. The ratio $\pi_{j+1}/\pi_j$ is $1-\epsilon_j$ by (\ref{rec}). At fixed $K$ and fixed common prefix the two draws are independent with the same next-digit law. Its collision probability is at least $1/3$. The same holds after averaging, so $0\le\epsilon_j\le2/3$. Bound $-\log(1-x)$ above by its secant on $[0,2/3]$. Finally $A$ is a unit, so $\pi_s$ is the residue probability in (\ref{lower}). \hfill$\square$
+
+At $f=410$, $\sum\epsilon_j\le0.347M+o(m)$ suffices for [1, (22)]. Even $5.292M+o(m)$ suffices after the deletion in Theorem~8. These are sufficient upper limits on the sum. No estimate that small is known here for the unrestricted arithmetic population.
+
+
+\newpage
+\section{A finite check with genuine parities}\label{finite}
+Use the graph in [1, pp.~21--23] at $m=52$, $k=33$ and reduced depth $h=4$. Its modulus for remainders is $G=3^{31}$. Six shared words and triples of private words are built from actual 20-bit middle pieces. A face specifies a rectangle of early choices and a common terminal cell after the row and column deletions. Retain directed pairs passing the signed tests with a nonempty intersection of face sets.
+
+There are 38 first keys, 1,014 directed pairs and 866,378 pair-face incidences. The three matched gaps coincide with sign, and $3^{16}$ divides each. For $16\le s\le31$ the tested probability is
+\[
+               \Pr((g-g')^\circ<3^{31-s}).
+\]
+The strict finite threshold means containment in $3^{31-s}$ terms. Equality of residues modulo $3^s$ suffices. At $s=31$ this test counts exactly $g=g'$.
+
+\topic{Two ways to use the common faces}
+At a key let $p_Z=1/T_K$. Write $q_Z(a)$ for the uniform law on the common faces of pair $Z$, and $R_Z=[g(Z)]_{3^s}$. The following sum is a lower bound for the residue probability,
+\begin{equation}
+      \sum_{Z,Z':R_Z=R_{Z'}}p_Z p_{Z'}\sum_a\min(q_Z(a),q_{Z'}(a)).
+ \label{overlap}
+\end{equation}
+The inner overlap is at most one. Disjoint witnesses contribute zero here but may be counted in the true residue probability.
+
+Now draw a face with probability $p(a)=\sum_Zp_Zq_Z(a)$ and both partners independently from their posterior at that face. This gives residue probability
+\[
+      \sum_{a:p(a)>0}\frac{1}{p(a)}
+                 \sum_r\left(\sum_{Z:R_Z=r}p_Zq_Z(a)\right)^2 .
+\]
+By convexity this is an \emph{upper} bound on the independent residue probability. It can exceed even the independent proximity probability that includes other steps.
+
+\newpage
+\section{The effect of forcing a common face}\label{chart}
+Each horizontal coordinate is the number $s$ of ternary digits tested. The green curve is the requested sampling law at the finite thresholds. The orange curve uses one face for both draws and tests equal residues only. Each key has weight $T_K/1014$ throughout.
+
+\begin{center}
+\includegraphics[width=\linewidth]{build/terminal-proximity.pdf}
+\end{center}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & Overlap & Equal residue & Proximity & One face & Disjoint hits\\\midrule
+16&.43114&1.00000&1.00000&1.00000&2588\\
+18&.16355&.31484&.92609&.41601&352\\
+20&.05630&.08397&.49602&.17386&28\\
+22&.04698&.05204&.17371&.15110&18\\
+23&.03788&.03855&.12494&.12471&6\\
+24&.03776&.03817&.06435&.12442&4\\
+26&.03776&.03817&.04613&.12442&4\\
+31&.03776&.03817&.03817&.12442&4\\\bottomrule
+\end{tabular}
+\end{center}
+The first four columns after $s$ are probabilities rounded for display. The last column counts ordered pairs of partners with equal residue and no common face, summed over keys without weighting. At the finest test, forcing a common face increases the probability at 37 of the 38 keys.
+
+The experiment checks (\ref{odd}), the choice of weights and the direction of the comparison. Its small depth does not give any asymptotic frequency estimate. The independent verification also checks the bit transition of Lemma~5 at all offsets through nine input bits.
+
+\newpage
+\section{Where cancellations occur in the finite graph}\label{example}
+Here $\pi_{16}=1$ since $3^{16}$ divides every $g$. We use the first matched position and its own sign $v_1=\pm1$ for each partner. The final 13 ones and the three ones in the fixed ending agree, so the integer carry at rank 16 is zero. Only the following nine private odd positions can contribute new signed terms. The remaining outer bits are shared.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$j$&Entering&Carry only&Sign only&Cancel&Reinforce&$\epsilon_j$\\\midrule
+16&28310&0&7546&0&0&.27116\\
+17&20764&2608&7670&1492&1534&.56802\\
+18&8952&1624&2374&1296&560&.50445\\
+19&4394&912&658&822&476&.46179\\
+20&2348&380&264&400&248&.36924\\
+21&1456&0&18&392&8&.01750\\
+22&1430&340&18&22&26&.25914\\
+23&1046&12&0&14&0&.01004\\
+24--30&1034&0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The five count columns are raw ordered counts. The final column uses weight $1/(1014T_K)$ before conditioning on entry. It cannot in general be computed from the raw counts alone. The last line applies at each listed rank.
+
+\topic{A large cancellation at rank 21}
+Of 400 entering comparisons where both contributions differed, 392 cancelled. Only eight reinforced. Counting every difference of either summand as a failure would miss this feature. At rank 22 there are 340 failures from the carry alone, despite only 18 failures from the sign alone.
+
+The sum of the conditional failure probabilities is approximately $2.46133$. The exact chain gives $-\log\pi_{31}\simeq4.71152$ bits. The computation concerns the independent law throughout. Each comparison is stopped at its first unequal digit. No comparison that has already failed can re-enter at a later digit.
+
+\callout{The cancellations are real at the experimental depth. The table does not bound their frequency in the much larger range of terminal positions in the asymptotic problem.}
+
+
+\newpage
+\section{The remaining arithmetic question}\label{end}
+Start from $E_{\rm spread}$ of [1, p.~24]. Apply Theorem~8 and Corollary~9 at both endpoints, retaining the original root sets for the pairs that remain. Call the result $E_*$. These deletions together cost at most $\Bcal 2^{o(m)}$. Thus the unresolved estimate for this rank-two band is
+\begin{equation}
+             \boxed{\displaystyle |E_*|\ \stackrel{?}{\le}\
+                           N_0\,2^{\ell+L-552M+o(m)} .}
+ \label{remaining}
+\end{equation}
+For any excessive $E_*$ it would be enough to show, with the labels of Proposition~10,
+\begin{equation}
+ \boxed{\displaystyle
+ \max_{\substack{q=2^a3^b\le G\\a,b\ge0}}\,
+ \sum_{K:T_K>0}
+ \frac{\sum_j\#\{Z\in E_*:K(Z)=K,\ J_q(g(Z))=j\}^2}
+      {|E_*|T_K}
+       \ \ge\ 2^{-12.583M-o(m)} }
+ \label{next}
+\end{equation}
+where $W=\floor{2^{410M}}+1$. Indeed the left side is $\max_q Q_q$, whereas (\ref{after}) makes $\prob_{410}$ at most $2^{-(12.583+\eta)M+o(m)}$ on such a sequence. Apply (\ref{gridtest}). The same reasoning works at any certified length with its own exponent.
+
+\topic{What is missing from the lower bound?}
+The last odd positions enter (\ref{odd}) with their actual powers of two. The edit bound pays separately for every changed rank. The entropy bound pays for access to a projected anchor and for the conditional variation of the partner word. Theorem~11 keeps the cancellations, but we cannot yet bound $\sum_{j<s}\epsilon_j$ by $5.292M+o(m)$. In particular, one cannot make the mutual information term disappear by requiring the same face for two draws.
+
+A remaining approach is to count coincidences of the sums in (\ref{odd}) allowing their nonzero summands to differ, or to control the other cells in (\ref{next}). The artificial digit comparison of [1] does not have the parity transition used here. It supplies no counterexample for genuine words. Ranks zero and one also remain open. We have no proof of the uniform ATG price target $45m+o(m)$.
+
+\newpage
+\section{Reproduction and sources}\label{refs}
+From the repository root, \texttt{make parity-residence} compiles the note and renders the figure. The command \texttt{make reproduce-parity-residence} regenerates the three tables, compares them byte for byte and checks the bounds. The checker is also part of \texttt{make check}.
+
+\topic{Numerical calculations}
+\texttt{src/parity\_residence.py} searches over the slope, tilt and entropy intercept. The columns of \texttt{data/parity\_residence.csv} give $E,f,a$, then $8c,10^3\kappa,10^9 b_0,10^6 u,10^9\lambda,10^3\beta,10^3\delta$. The two additional entropy bounds on page~\pageref{numbers} are verified directly. The spacing input is asymptotic, with no effective starting length provided.
+
+\topic{Finite checks}
+\texttt{src/terminal\_proximity.py} uses the face masks of [1] to generate the 608 rows of \texttt{data/terminal\_proximity.csv}. The first six columns give first-key prefix, ternary depth, degree, ordered proximity hits, ordered residue hits and disjoint residue hits. The last two give (\ref{overlap}) and the one-face probability in parts per million. The figure uses \texttt{src/plot\_terminal\_proximity.py}.
+
+\texttt{src/ternary\_increments.py} computes \texttt{data/ternary\_increments.csv}. The file gives each digit, five raw counts, their masses before conditioning and the failure probability after conditioning. Probabilities use parts per billion.
+
+\texttt{src/check\_parity\_residence.py} checks the numerical certificates with rational bounds. It reconstructs the terminal sets using whole-word quotients and explicit faces, and verifies the carries by direct partial sums. It also compares the two possible lifts at 1,048,576 decisions and checks the total lower leaf mass at each nine-bit offset for $p=0.63$, $u=0.982474$. That last test is a check of the finite probability assignment, independent of the limiting value of $p$.
+
+\topic{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=4pt]
+\item \divs. Equation (22), the rank-two count and the reduced-depth graph.
+\item \stride. Arithmetic of the private line and separation of remainders.
+\item \recurrence. Predicting agreement at a fixed binary offset.
+\item \stable. Key capacities and change costs in the comparison.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\end{document}

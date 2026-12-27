@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Parity and divisor proximity (PDF)](output/pdf/parity-residence.pdf) · [LaTeX source](note/parity-residence.tex) · [Certified rates](data/parity_residence.csv) · [Terminal counts](data/terminal_proximity.csv) · [Carry increments](data/ternary_increments.csv)
+
 [Common divisors across progressions (PDF)](output/pdf/divisor-lists.pdf) · [LaTeX source](note/divisor-lists.tex) · [List and collision bounds](data/divisor_rates.csv) · [Divisor counts](data/divisor_lists.csv)
 
 [Varying steps on Collatz lines (PDF)](output/pdf/stride.pdf) · [LaTeX source](note/stride.tex) · [Progression counts](data/stride.csv)
@@ -103,6 +105,14 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Does genuine parity force nearby common divisors?
+
+[Parity and divisor proximity](output/pdf/parity-residence.pdf) pursues [equation (22) on page 24](output/pdf/divisor-lists.pdf#page=24) at rank two. Write $M=10^{-6}m$. At a key drawn with weight proportional to its number of partners, draw two partners independently. Let $P_f$ be the probability that their divisors agree or differ by at most $2^{fM}$ after removing factors of two and three from the absolute difference.
+
+* **Lower bounds.** [Theorem 1](output/pdf/parity-residence.pdf#page=4) uses a prediction of the changes in powers of two at the last odd positions. [Theorem 3 and Corollary 4](output/pdf/parity-residence.pdf#page=8) give a second test using the conditional terminal parities. They include the information about the partner revealed by the choice of anchor. Both give sufficient conditions for $P_{410}\ge 2^{-0.825M-o(m)}$.
+* **A stronger upper bound.** At a known input offset, the next disagreement reveals the current parity bit whenever the running odd counts differ by an odd number. [Lemma 5](output/pdf/parity-residence.pdf#page=9) proves this for the shortcut map. [Theorem 8](output/pdf/parity-residence.pdf#page=15) uses it to cover $2^{12.583M}$ progressions of length $2^{410M}$ at every key. At this length the weighted collision sum is at most $\mathcal B 2^{-11.975M+o(m)}$, improving to $\mathcal B 2^{-12.583M+o(m)}$ after the stated deletions. [Corollary 9](output/pdf/parity-residence.pdf#page=18) gives restrictions on every remaining key.
+* **Signed carries.** [Theorem 11](output/pdf/parity-residence.pdf#page=21) keeps the incoming ternary carry and the parities of the odd-step positions. Condition on agreement through the preceding digits. A sum of conditional digit failure probabilities at most $0.347M+o(m)$ would imply the original lower bound. Even $5.292M+o(m)$ would suffice after the new deletions. The required sum is unproved. [Equations (25)–(26) on page 25](output/pdf/parity-residence.pdf#page=25) give the remaining population estimate and a sufficient test over all steps. The uniform ATG bound remains open.
 
 ### How many progressions can capture the common divisors?
 
@@ -540,11 +550,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-three PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines and Common divisors across progressions use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-four PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions and Parity and divisor proximity use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps, the seven window bounds, common divisor lists, weighted collisions and the sparse comparison. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps, the seven window bounds, common divisor lists, weighted collisions, the sparse comparison, the two-state parity prediction, terminal residue probabilities and ternary carry increments. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -559,6 +569,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make parity-residence` | Render the probability comparison and compile the parity note. |
+| `make reproduce-parity-residence` | Regenerate and compare all three tables and run the rational and whole-word checks. |
 | `make divisor-lists` | Compile the note on common divisors across progressions. |
 | `make reproduce-divisor-lists` | Regenerate both divisor tables, compare them byte for byte and verify the arithmetic and rate bounds. |
 | `make stride` | Compile the note on varying steps at rank two. |
@@ -624,7 +636,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 98 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 101 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -632,7 +644,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all forty-three PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all forty-four PDFs. |
+
+### Parity and divisor proximity
+
+* [The parameter search](src/parity_residence.py) computes [44 rows](data/parity_residence.csv). [The checker](src/check_parity_residence.py) certifies the continuous inequalities on 320 intervals and all 88 rate bounds with rational enclosures. It verifies the one-step feedback by 1,048,576 comparisons of genuine lifts.
+* [Terminal projection](src/terminal_proximity.py) gives [608 rows](data/terminal_proximity.csv) on the length-52 graph at reduced depth 4. [The figure](src/plot_terminal_proximity.py) compares independent partners with conditioning on a common face. [The signed calculation](src/ternary_increments.py) tracks [15 digit increments](data/ternary_increments.csv). At digit 21, 392 of 400 raw comparisons in which both terms differed cancelled. The finite test establishes no asymptotic frequency.
 
 ### Common divisors across progressions
 
