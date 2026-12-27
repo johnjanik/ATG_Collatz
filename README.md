@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Collisions and mixed projections (PDF)](output/pdf/collision-energy.pdf) · [LaTeX source](note/collision-energy.tex) · [Matching arrays](data/collision_arrays.csv) · [Moment bounds](data/collision_moments.csv)
+
 [Signed differences across both triples (PDF)](output/pdf/cross-histories.pdf) · [LaTeX source](note/cross-histories.tex) · [Matching counts](data/cross_histories.csv) · [Moment bounds](data/cross_moments.csv)
 
 [Counting stable pairs by their projections (PDF)](output/pdf/stable-bands.pdf) · [LaTeX source](note/stable-bands.tex) · [Directed pairs](data/stable_bands.csv) · [Moment bounds](data/band_moments.csv)
@@ -95,6 +97,14 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How often can a matching recur after the joint tests?
+
+[Collisions and mixed projections](output/pdf/collision-energy.pdf) studies equations (25) and (26) on pages 20–21 of [Signed differences across both triples](output/pdf/cross-histories.pdf). It proves additional cases of the population bound in the minimum-weight comparison. The unrestricted count and the uniform ATG bound remain open.
+
+* **Collision energy.** Theorem 1 gives a second moment estimate for the matching in remainder order and a stronger direct count. Write $M=10^{-6}m$, $L=x+y$ for the directed loss, $\beta$ for the early projection loss and $\Delta$ for the excess log family size. At rank two, either $L+\Delta-0.05271\beta\ge44569M$ or $y+\Delta\ge45301M$ suffices. The previous thresholds were $46441M$ and $45961M$. Page 5 gives all three ranks.
+* **Varying one history at a time.** Theorem 5 counts placements by projecting nine words chosen from both endpoints. At rank two, Corollary 6 shows that an exponential excess would leave a nonempty set at a fixed basis, record and three signed matching differences. Holding the other seven histories fixed, each shared history must allow more than $2^{1830M+L}$ choices and each first private history more than $2^{267M+L}$. The restrictions hold simultaneously on that set.
+* **Six witnesses.** At reduced depth 13 a length-82 example has 216 directed pairs. Every matching repeats at every pair, even though the nine differences taken together distinguish every pair. The joint off-diagonal energy is 5,400. At entropy depth, Lemma 7 excludes a change of signed gap localized to a single short interval. The weighted count still needed is on page 30.
 
 ### How often can both endpoints have large completion counts?
 
@@ -496,11 +506,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-nine PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections and Signed differences across both triples use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples and Collisions and mixed projections use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals and the new price and population rates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies and mixed projections. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -515,6 +525,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make collision-energy` | Compile the note on collision energy and mixed projections. |
+| `make reproduce-collision-energy` | Regenerate 672 moment entries and 216 matching arrays, compare both tables and check the estimates. |
 | `make cross-histories` | Compile the note on simultaneous completion counts and matching multiplicities. |
 | `make reproduce-cross-histories` | Regenerate and compare 919 moment entries and 468 matching counts, then verify the estimates. |
 | `make stable-bands` | Compile the note on counting stable pairs in each loss band. |
@@ -572,7 +584,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 92 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 94 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -580,7 +592,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all thirty-nine PDFs. |
+| `make note` | Render the thirty-four vector figures and compile all forty PDFs. |
+
+### Collisions and mixed projections
+
+* [The binary calculation](src/collision_moments.py) uses the common tilt 0.63088 and orders 2, 3, 4 and 6 up to depth 162. [The checker](src/check_collision_energy.py) uses the [integer sums](data/collision_moments.csv) to bound the growth rates, verifies all twelve loss cutoffs and tests the mixed projection and affine predictor estimates.
+* [The example](src/collision_arrays.py) uses local integer link differences on a selected graph of 24 keys. The checker independently enumerates middle anchors, divides whole links to verify all terminal cells and reconstructs the [216 rows](data/collision_arrays.csv). It checks the 972 splits, single and joint energies, and both convolution sums for every total. The finite quotas omit the asymptotic stability and entropy tests.
 
 ### Signed differences across both triples
 

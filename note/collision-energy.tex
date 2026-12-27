@@ -1,0 +1,819 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Collisions and mixed projections},pdfsubject={Bounds on the remaining population of Collatz key pairs}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Collisions and mixed projections}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Counting pairs in the minimum-weight comparison}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\transfer}{\refnote{bc0750459a740cbac802955b1f8d7daa834706b9}{pair-transfer}{Seven remaining words}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\forms}{\refnote{1afbc317e6fa44d6ea68a00c2c5a92dde87db216}{triple-forms}{Conserved forms on Collatz rectangles}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\bands}{\refnote{f6f2cbe4e715a6fb1543da356a629762c0004cce}{key-lists}{Recurring lists of complete keys}}
+\newcommand{\grids}{\refnote{5faf9b0659bef9751c569e69bce4a8748386b6d2}{grid-capacity}{Common choices on complete grids}}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\stable}{\refnote{4f2796d9da2dcac4f43c7a6d9317f3b27e8e4d20}{stable-bands}{Counting stable pairs by their projections}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\sig}{\mathcal S}
+\newcommand{\HT}{H_{\mathcal T}}
+\newcommand{\ex}{\varepsilon}
+\newcommand{\previous}{\refnote{b73e49535316e19fc7029b354bfe00a4be3ace8a}{cross-histories}{Signed differences across both triples}}
+\newcommand{\prior}{\refnote{d392c9e907ab5885c2a6b8b2bc727db44d321b1d}{family-frequency}{Frequency of conserved families}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\db}{\boldsymbol d}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Collisions and mixed projections\par}
+{\sffamily\large\color{sea}Counting the Collatz key pairs left by the joint tests\par}
+\smallskip
+\callout{We prove the estimate in [1, (26), p.~21] in additional loss bands. In every band we bound pairs for which a projection mixing the two triples has too few extensions. The general estimate remains open.}
+
+\section{What a large population would require}
+Two nines share six words. For each of the other three words in the first nine, record its signed difference from the corresponding word in the second. Equation (25) of [1] bounds the population using repetitions of these differences. We give a second moment bound on page~\pageref{energybound}.
+
+There is another constraint on these repetitions. Write $M=10^{-6}m$ and let $L$ be the loss of the band. At positive rank a violation by a fixed exponential factor would leave a nonempty collection with \emph{both} properties below. Fix one basis of conserved forms, one anchor record and the fine differences on the free matching edges.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Rank one & Rank two\\\midrule
+First private triples per shared history & $>2^{49551M+L}$ & $>2^{99571M+L}$\\
+Shared histories per first private triple & $>2^{3320M}$ & $>2^{14350M}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every occupied row and column of the same incidence table must pass these tests. At rank two, fixing four of the five shared differences still leaves more than $2^{2870M}$ choices for the fifth. With all three matching differences fixed, each private history must still have more than $2^{267M+L}$ choices with the other seven entries fixed (Corollary~6).
+
+\topic{A finite warning}
+At reduced quotient depth, 216 genuine pairs repeat under every matching although no two have the same full array of differences. Page~\pageref{example} describes the construction. The example does not test the asymptotic bound.
+
+\newpage
+\section{The arithmetic data}\label{setup}
+Use the minimum-weight comparison of [1--3] and binary logarithms. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad\theta=1-d,\quad
+ k=\ceil{pm},\quad h=\floor{mH_2(k/m)}.
+\]
+A word $x$ gives the parities of $m$ shortcut steps, $n/2$ on even inputs and $(3n+1)/2$ on odd inputs. Write $W(t)$ for the number of ones before $t$. We require $W(m)=k$ and $e_t=\alpha W(t)-t\ge0$. Define
+\begin{align*}
+ D&=3^k,\qquad A=2^{m+h},\qquad C(x)=\sum_{i:x_i=1}2^i3^{k-W(i+1)},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\quad
+ J=\floor{\log V},\quad G=3^{\floor{\log_3(2V+1)}},\quad R=D/G .
+\end{align*}
+The exact bin $z$ and remainder $\nu$ are given by least residues
+\begin{equation}
+ [A^{-1}C(x)]_D=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G .
+ \label{division}
+\end{equation}
+Then $J=\theta m+O(1)$, $\log G=J+O(1)$ and $\log R=h+O(1)$. At fixed bin and remainder there are $O(m)$ words. Indeed $0\le C(x)\le kD/3$ and successive parities recover $x$ from its link and weight.
+
+\topic{A fixed fine profile}
+Take $O(\sqrt m)$ pieces $[t_i,t_{i+1})$ of lengths $B_i\le\ceil{\sqrt m}$ with prescribed weights $v_i$ and first height minima. With the record costs $a_i$ of [2, p.~3], possibly zero, put
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e_t,\qquad
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ A_i&=B_i+d_i-l_i,\qquad S_i=l_i-8A_i-a_i .
+\end{align*}
+Use subscripts for sums over pieces, $d_*\le520M$, $a_*\le441700M$, $S=\sum_i S_i$, $h_0=J+d_*$. Thus $h-S=8h_0+a_*+O(1)$.
+
+\newpage
+\section{Which pairs are being counted?}\label{pairs}
+A key gives the eight vectors of local integer link differences from an anchor and its record $\rho$. The record uses at most $a_I+o(m)$ bits on any piece set $I$ and is determined there by the anchor. At a specified anchor a key determines all its words. We use the following data of [1, pp.~2--5] and [3, p.~4].
+
+\begin{itemize}
+\item Let $\PP$ end at the last fine cut $t_f$ with $3^{k-W(t_f)}\ge G$, with $T$ the remaining tail. Early contributions vanish modulo $G$. In the tail table for each key $K$, impose (\ref{division}) for the same bin on all nine words. For every $I\subseteq T$ delete fibers at fixed exterior with fewer than $2^{S_I-10.8M}$ choices. Iterate separately to stability, giving $\ZZ_K$ of size $z_K$. Only then intersect.
+\item Write $c_i(K)$ for the early piece counts of possible anchors. In a stratum, $\log z_K+\sum_{i\in\PP}\log c_i(K)=S+w+o(m)$, $w=1276M+O(1)$. The floors of the early logs are fixed. Two common nonzero changes on the prescribed axes cost $C+o(m)$ bits. The early root choices $\XX_K$ include both changes, and $E_K=|\XX_K|$. Thus $V_K=E_K z_K=2^{S+w+C+o(m)}$. Selected bins have at most $2^b$ available words, $b\le125.15M+O(1)$.
+\item A placement includes both keys at one anchor and both changes, satisfying the four corners, grid, bin and family restrictions. The six common words include the anchor. The two private triples are disjoint and belong to the same family of size $[2^\ell,2^{\ell+1})$. At one endpoint and root there are at most $2^{\ell+O(1)}$ mates. Fix shared slots and the bounded choices of orders.
+\end{itemize}
+For rank $j=0,1,2$ put $\ell_0=(83.27-21.25j)M$, $\Delta=\ell-\ell_0\ge0$. The rank counts independent conserved forms in the family.
+
+\newpage
+\section{The target and the collision test}\label{target}
+Let $Z=(K,K')$ be a directed pair. Use its actual pre-list placements $\RR_Z\subseteq\XX_K\times\ZZ_K$ from [3, p.~4]. Take floors in
+\[
+ x=\log\frac{z_K}{|\pr_T\RR_Z|},\quad
+ y=\log\frac{E_K|\pr_T\RR_Z|}{|\RR_Z|},\quad
+ \beta=\log\frac{E_K}{|\pr_{\XX}\RR_Z|},\quad L=x+y .
+\]
+In a fixed class $G'$ let $\Gamma=\Gamma_{\rm new}(G')$ of [1, (26)]. This is the set after the joint scores and earlier tests. Each pair still has at least half its initial placements, hence $2^{S+w+C-L+o(m)}$ placements. The question is
+\begin{equation}
+ |\Gamma|\ \stackrel{?}{\le}\ \Bcal\,2^{o(m)},\qquad
+ \Bcal=N_0\,2^{\ell+L-552M},\qquad N_0=R2^{-S}.
+ \label{targeteq}
+\end{equation}
+Equivalently the placement budget is $2^{h+C+\ell+724M+o(m)}$.
+
+\topic{Six ways of pairing the private words}
+Write $U$ for the five histories from the anchor to the other shared words, $P,Q$ for the two private triples of histories, sorted by signed remainder and then whole link difference. At a permutation $\pi$ put
+\[
+ d_i^\pi=Q_{\pi(i)}-P_i,\qquad \sig_\pi=(U,\db^\pi),\qquad
+ m_\pi(\xi)=|\{Z\in\Gamma:\sig_\pi(Z)=\xi\}|.
+\]
+Use $m_\pi(Z)$ for the multiplicity at $Z$. For $r_\pi=(j+\#\mathrm{cycles}(\pi)-3)_+$ and $b_\pi=a_*+\ell+L-552M+r_\pi(J-2M)$, [1, (25)] gives
+\begin{equation}
+ |\Gamma|\le\Bcal\,2^{o(m)}+
+ \frac{\sum_{Z\in\Gamma}\prod_{\pi\in\Pi}(m_\pi(Z)-1)}
+ {\prod_{\pi\in\Pi}(2^{b_\pi}-1)} .
+ \label{oldenergy}
+\end{equation}
+Here $\Pi$ is nonempty and each indicated $b_\pi>0$. Each factor may use its own witness. The next estimate takes $\Pi=\{\id\}$.
+
+\newpage
+\section{New loss bands}\label{results}
+Set aside pairs with $\log z_K-S_T>552M$ at either end. These already meet (\ref{targeteq}) by [2, Lemma 2] and the degree bound on page~\pageref{pairs}. Indeed the key count is at most $N_0 2^{-552M+o(m)}$ and each key has at most $2^{\ell+L+o(m)}$ mates. Use the remaining population for the following energy estimate.
+
+\topic{Theorem 1. A collision bound and a direct count}
+Write $m(\xi)=m_{\id}(\xi)$ and
+\[
+ F(E,T')=\min\{EM+0.05271\beta,\ T'M+x\}-L-\Delta .
+\]
+In each rank use the corresponding row of the table.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Second moment}&\multicolumn{2}{c}{Direct count}\\
+ Rank & $E_2$ & $T_2$ & $E_1$ & $T_1$\\\midrule
+ 0&144641&145345&144360&145044\\
+ 1&94634&95422&94390&95083\\
+ 2&44628&45662&44569&45301\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{align}
+ \sum_\xi m(\xi)^2&\le\Bcal\,2^{b_{\id}+2F(E_2,T_2)+o(m)},\label{second}\\
+ |\Gamma|&\le\Bcal\,2^{F(E_1,T_1)+o(m)}.\label{direct}
+\end{align}
+The diagonal is included in (\ref{second}). The number of signatures is at most $\Bcal 2^{-b_{\id}+o(m)}$ by [1, Lemma 1]. Cauchy--Schwarz therefore gives the population bound when $F(E_2,T_2)\le0$, even at a nonpositive threshold. Equation (\ref{direct}) extends that range.
+
+\topic{How to read the table}
+At rank two and $\Delta=0$, either $L-0.05271\beta\ge44569M$ or $y\ge45301M$ suffices. The corresponding thresholds in [2, Theorem 1] were $46441M$ and $45961M$. For instance $x=1000M$, $y=44000M$, $\beta=0$ is newly covered. Small values of both losses still pose a problem.
+
+\newpage
+\section{Projecting an entire collision}\label{project}
+For an edge let $H_i$ denote its fine differences and $g$ its signed remainder difference. The common quotient gives
+\begin{equation}
+ \sum_i2^{t_i}3^{k-W(t_{i+1})}H_i\equiv Ag\pmod D,\qquad |g|<G .
+ \label{lift}
+\end{equation}
+There is at most one such gap per history since $2G<D$ eventually. At fixed gap the whole integer lift has $O(m)$ choices. Read from the left modulo successive $2^{B_i}$. Since $|H_i|=O(m2^{B_i+d_i})$, at most $2^{d_*+o(m)}$ histories remain. Put $N=2^{h_0}$. The full scalar range has size at most $N2^{o(m)}$.
+
+\topic{Two projections}
+Take $I=T$ or take an arc of length $J$ in the early pieces arranged cyclically, rounding inward to whole pieces. Put $e=e_{t_f}\le d_{\PP}$. Use
+\[
+ (c_I(K),D_I)=
+ \begin{cases}
+ (\prod_{i\in I}c_i(K),\,d_*-d_I)& I\subseteq\PP,\\
+ (z_K,\,d_{\PP}-e)& I=T.
+ \end{cases}
+\]
+One fixed local history on $I$ has at most $2^{D_I+o(m)}$ complete scalar extensions. For the early arcs this is [4, Theorem 3] on at most two runs. For the tail the local differences determine $g$ modulo $G$, leaving at most two signed choices. Read the earlier pieces in reverse modulo $3^{v_i}$ as in [2, Lemma 2]. The log cost is $\sum_{i\in\PP}(B_i+d_i-\alpha v_i)+o(m)=d_{\PP}-e+o(m)$.
+
+In both cases, writing $B=B_I$ and $l=l_I$,
+\begin{equation}
+ B+d_I+D_I=h_0+o(m),\qquad l+D_I=h_0-A_I+o(m).
+ \label{mask}
+\end{equation}
+Indeed $B_T=J+e+o(m)$ and $v_T=pJ+o(m)$ at the last early cut. The early extension estimate uses the $p$-adic subspace theorem and is not effective in $m$.
+
+\newpage
+\section{Use the same pairs on every arc}\label{average}
+Define $\xi_I=\log c_I(K)-S_I$. It varies by $o(m)$ in the stratum. Let $\pi_I(Z)$ be the number of distinct projected anchors on $I$ among $\RR_Z$, forgetting the changes. Define
+\begin{align}
+ b_I(Z)&=\log(c_I(K)/\pi_I(Z)),&
+ W_I(\xi)&=\sum_{\sig_{\id}(Z)=\xi}2^{-b_I(Z)}. \label{W}
+\end{align}
+These are projections of the original roots of each surviving pair. This avoids recomputing the losses after later deletions. The same bounds work on any subset of the pairs.
+
+\topic{Recovering the unweighted moments}
+For the tail, $b_T=x+O(1)$. Average over the early arcs using brackets, with $t=J/B_{\PP}$. Then [2, Lemma 4] gives
+\[
+ \langle b_I(Z)\rangle\le t\beta+o(m),\qquad 0.05268<t<0.05271 .
+\]
+Indeed a uniform early projection retaining both changes has entropy $\log E_K-\beta+O(1)$. Removing the changes costs at most $C+o(m)$. The entropy of its anchor on an arc is at least the sum there of the piece entropies conditional on all earlier pieces. Each piece occurs with frequency $t+O(m^{-1/2})$. Subtract the resulting lower bound from the average log capacity.
+
+For $q=1,2$ we have
+\begin{equation}
+ \log\sum_\xi m(\xi)^q
+ \le qt\beta+\left\langle\log\sum_\xi W_I(\xi)^q\right\rangle+o(m).
+ \label{holder}
+\end{equation}
+Expand the power into ordered $q$-tuples of pairs of the same signature. Each tuple's geometric mean weight is at least $2^{-qt\beta-o(m)}$. Apply H\"older over the arcs to the sum over these very tuples. For the tail replace the average by its single value and $t\beta$ by $x$.
+
+\callout{Two colliding pairs need not have a common literal anchor. Each has its own projection, and the signature remains fixed when we compare them.}
+
+\newpage
+\section{Separating the six and the three pairs}\label{separate}
+On $I$ count local words in the prescribed pieces, relaxing the record and quotient tests for an upper bound. Given an ordered list $\mathbf H$ of $n$ scalar histories, let $F_n(\mathbf H)$ be the number of choices of a word and its $n$ translates at those integer differences on $I$, divided by $2^{l-nA_I}$. Use
+\[
+                 c(U)=F_5(U),\qquad f(H)=F_1(H).
+\]
+The translates are uniquely specified by the first word when they exist.
+
+\topic{A projected signature bound}
+For $\xi=(U,\db)$ at the identity matching,
+\begin{equation}
+ W_I(\xi)\le
+ 2^{a_*+3h_0-3A_I-\xi_I+o(m)}
+               c(U) f(d_1)f(d_2)f(d_3).
+ \label{point}
+\end{equation}
+Here $d_1,d_2,d_3$ refer to matching histories, as distinct from the profile costs $d_i$ indexed by pieces.
+
+\textbf{Proof.} Count pairs together with a projected anchor. Choose the common six on $I$ and then each of the three literal pairs on $I$. This specifies $P$ there by subtraction from the common anchor. Extending these three histories costs at most $3D_I+o(m)$ bits. This determines all of $Q$, since the three full signed differences are fixed. The anchor on $I$ supplies its record there. Restore the remaining record at cost $a_{\bar I}+o(m)$. The slot assignments have bounded cost.
+
+Subtract $\log c_I(K)$ for the normalization in (\ref{W}). The constant exponent becomes
+\begin{align*}
+ (l-5A_I)+3(l-A_I)+3D_I+a_{\bar I}-(S_I+\xi_I)
+   &=a_*+3(l+D_I)-\xi_I .
+\end{align*}
+Now use (\ref{mask}). \hfill$\square$
+
+The upper count can include combinations that never extend to a single placement. One may restrict each of the four lists separately to actual projections in the fiber. Below we bound their moments by the unrestricted lists.
+
+\newpage
+\section{A binary moment for a list of translates}\label{binary}
+For $\tau=0.63088$ put $l_I(\tau)=-v_I\log\tau-(B-v_I)\log(1-\tau)$ and
+\[
+ C_q(I)=B\log\eta_q+2q(l_I(\tau)-l),\qquad q=2,3,4,6 .
+\]
+The rates $\eta_q$ are certified on page~\pageref{rates}. Sums below are over complete scalar histories satisfying the extension bounds, with repetition allowed between coordinates.
+
+\topic{Lemma 2. Local list moments}
+\begin{align}
+ \sum_{\mathbf H} F_n(\mathbf H)&\le N^n 2^{o(m)},\nonumber\\
+ \sum_H f(H)^q&\le N\,2^{(q-1)d_I+C_q(I)+o(m)},\label{mom}\\
+ \sum_{\mathbf H} F_n(\mathbf H)^2
+ &\le N^n 2^{n d_I+C_{n+1}(I)+o(m)}\qquad(n+1=2,3,4,6).\nonumber
+\end{align}
+\textbf{Proof.} The first sum counts at most $2^{(n+1)l}$ literal lists before normalization and extensions of cost $nD_I+o(m)$. Use (\ref{mask}).
+
+On a piece of length $b'$ the shortcut input is $-3^{-v_i}$ times the link modulo $2^{b'}$. Thus each integer difference gives an input offset. Merge the nonnegative local counts over all integers giving each offset before taking a power. This only increases the sum of powers, and the lists being merged are disjoint.
+
+Write $f_{b'}(x)$ for $2^{b'}$ times the probability of the input under independent parity bits of bias $\tau$. With uniform averages on the binary group put
+\[
+ C_{b',r}(\mathbf z)=\E_x f_{b'}(x)\prod_{j=1}^{r-1} f_{b'}(x+z_j).
+\]
+Each merged literal list has size at most
+$2^{(n+1)l_i(\tau)-nB_i} C_{B_i,n+1}(\mathbf z)$ by its Bernoulli mass. This step uses bijectivity between input residues and parity strings.
+
+\newpage
+\section{The cost of a conserved equation}\label{divisor}
+To finish Lemma~2, put $c_b=C_{b,2}$. Exchanging the two base points in a square with the offsets gives
+\[
+ \E_{\mathbf z} C_{b,n+1}(\mathbf z)^2=\E_y c_b(y)^{n+1}.
+\]
+Indeed, conditional on the difference $y$ of the base points, the first point and its $n$ translates are independent uniform inputs. Use $\E c_b^q\ll\eta_q^b$. Multiply across the pieces and pay $nD_I+o(m)$ for complete labels, once per label. For the square this gives $n(B+D_I)+2nd_I+C_{n+1}(I)$ in the log, up to $o(m)$. Use (\ref{mask}). For $f^q$ the corresponding expression is $B+D_I+qd_I+C_q(I)$. \hfill$\square$
+
+\topic{Lemma 3. Bounds in each coordinate}
+Let $z_i=g_{Q_i}-g_{P_i}$ be the gaps of the identity matching. The chosen normals have height at most $H=\floor{2^M}$ and annihilate $z$. Their span contains no coordinate direction. Use the union of the allowed gap constraints.
+\begin{itemize}
+\item At rank one split by two nonzero coordinates of a normal, say the first two. At fixed third history the bipartite graph on the first two histories has maximum degree on \emph{both} sides at most $2^{d_*+2M+o(m)}$.
+\item At rank two each one history has at most $2^{2d_*+4M+o(m)}$ possible ordered pairs of other histories.
+\end{itemize}
+\textbf{Proof.} At rank one fix $z_1,z_3$. Choose $n_1,n_3$ and use $n_2z_2=-n_1z_1-n_3z_3$. A zero right side forces $z_2=0$. Otherwise it has $2^{o(m)}$ signed divisors by the elementary divisor bound for numbers of size $2^{O(m)}$. Interchange 1 and 2 for the other degree.
+
+At rank two $z$ is an integer multiple of a primitive vector of height at most $2H^2$, with no zero component. One zero forces all zero. Otherwise one component divides the corresponding fixed gap, and the other two cost $4M+o(m)$. Restore the fine lifts of the unknown gaps. \hfill$\square$
+
+\newpage
+\section{Bounding the collision energy}\label{energybound}
+For $q=1,2$ set
+\begin{align*}
+ \Phi_{j,1}&=j d_I+(0,C_2,C_3)_j,\\
+ \Phi_{j,2}&=(8+j)d_I+C_6+(3C_2,C_4+C_2,C_6)_j ,
+\end{align*}
+where the $C_q$ are evaluated on $I$. We claim
+\begin{align}
+ \log\sum_\xi W_I(\xi)^q
+ &\le 8h_0-jJ+2jM+\Phi_{j,q}\nonumber\\
+ &\qquad{}+q(a_*+3h_0-3A_I-\xi_I)+o(m). \label{block}
+\end{align}
+For the shared part of (\ref{point}) use Lemma~2 on $c$ or $c^2$. At rank zero the private part costs at most $(\sum f^q)^3$. At rank one, Cauchy--Schwarz on the edges of Lemma~3 at fixed third label gives the bound
+\[
+        2^{d_*+2M+o(m)}\left(\sum f^{2q}\right)\left(\sum f^q\right).
+\]
+At rank two use H\"older with three equal exponents on the allowed triples. The bound is $2^{2d_*+4M+o(m)}\sum f^{3q}$. Substitution of (\ref{mom}) gives (\ref{block}). This argument controls the union over short normals. Counting each basis first would overcharge the high multiplicities.
+
+\topic{Conversion to the requested scale}
+Define
+\begin{align}
+ K_{j,q}(I)&=(3-j)J+3d_*+2jM+552M-\ell_0\nonumber\\
+ &\qquad{}-3A_I-\xi_I+\Phi_{j,q}/q . \label{KI}
+\end{align}
+Subtract $\log\Bcal+(q-1)b_{\id}$ from the log unweighted moment. By (\ref{holder}) and (\ref{block}), the result is at most
+\[
+ q\big(\min\{t\beta+\langle K_{j,q}(I)\rangle,\ x+K_{j,q}(T)\}
+               -L-\Delta\big)+o(m).
+\]
+This is the claimed second moment estimate before rounding. At rank two we also use $q=1$ for the direct count.
+
+\newpage
+\section{Keeping a complete first key}\label{degree}
+For the two lower ranks improve the direct count using the number $F$ of available first keys. By [1, Proposition 6 and its proof],
+\[
+             F\le N_0\,2^{-u_0+o(m)},\qquad u_0=288.997M .
+\]
+At rank zero, given a key and a projected anchor, choose three new local words and extend their histories. This costs $3(l+D_I)+o(m)$. Sum over the keys after averaging over projected anchors. Thus replace $-\xi_I+\Phi_{0,1}$ in (\ref{KI}) by $-u_0$.
+
+\topic{Rank one and five partners}
+Fix the two active positions of Lemma~3. Let $D(K,a)$ count distinct second keys represented at projected anchor $a$ of $K$. Take $n=5$ partners at the same $K,a$, with repetitions allowed. The normals may differ. We obtain
+\begin{align}
+ \log\sum_{K,a} D(K,a)^n
+ &\le\log N_0+S_I+C_6(I) \nonumber\\
+ &\quad{}+n(3h_0-J+2M-3A_I+d_I)+o(m). \label{five}
+\end{align}
+Indeed choose the six shared words, the first passive word and its $n$ partners locally, then extend the $n$ passive shifts. This costs $(7+n)l+nD_I$. On the active positions use the product of the $n$ degree graphs at the chosen passive histories. The two lists $F_n$ on its sides count the two first active words and their partners. Cauchy--Schwarz and (\ref{mom}) cost
+\[
+ 2(l-nA_I)+n(d_*+2M)+n(h_0+d_I)+C_6(I)+o(m)
+\]
+in the log, restoring the list normalizations. Extend the first key for $8D_I+a_{\bar I}+o(m)$ more bits. All other histories now follow by addition. Use $9l+8D_I+a_{\bar I}=\log N_0+S_I+o(m)$ to obtain (\ref{five}).
+
+Apply H\"older with at most $F2^{S_I+\xi_I+o(m)}$ choices of $K,a$, then divide the first moment by $2^{S_I+\xi_I}$. In (\ref{KI}) replace $-\xi_I+\Phi_{1,1}$ by
+\begin{equation}
+                 d_I+\big(C_6(I)-\xi_I-4u_0\big)/5 .
+                 \label{degreeformula}
+\end{equation}
+
+\newpage
+\section{Binary growth rates}\label{rates}
+Here are the constants in $\E c_n^q\ll\eta_q^n$ for the input correlation on page~\pageref{binary}. The last column bounds $10^6(\log\eta_q+2q\KL(p\Vert\tau))$, where $\KL$ is relative entropy in bits.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$q$ & Upper bound on $b_{162}$ & $\eta_q$ & Rate\\\midrule
+2&0.000000881&1.000000880681&1.31\\
+3&0.000003387&1.000003384619&4.94\\
+4&0.000009120&1.000009106600&13.21\\
+6&0.000050878&1.000050465868&72.91\\\bottomrule
+\end{tabular}
+\end{center}
+We use the increment theorem and upper lists of [1, pp.~25--26] with a common bias. At depth $r$, sort the means $u$ and absolute half-differences $v$ of the two lifts of $c_r$ separately in descending order within each valuation. The mean of
+\[
+              ((u+v)^q+(u-v)^q)/2-u^q
+\]
+on the paired ranks is an admissible increment coefficient. If bounded by $b_r$, the increment from $s+r-1$ to $s+r$ in the moment is at most $b_r\E c_s^q$. The test $b_r<(\eta_q-1)\eta_q^{r-1}$ implies the asserted rate by induction.
+
+\topic{Reproducing the bounds}
+Use the upward rounded depth-20 seed of [1] with $\tau=0.63088$, six residue bits, 32 bins per doubling and the cumulative rounding there on the $2^{-42}$ grid. Keep the first 64 ranks separate. For $r=24,30,\ldots,162$, divide the archived integer at valuation $i$ by $2^{r+42q}$ to get $U_{r,i}$. Pool $i\ge6$. For $a=2(\tau^2+(1-\tau)^2)$ use
+\[
+ b_r=\sum_{i<6}U_{r,i}+\min\{U_{r,6},(a^q/2)^6 b_{r-6}\},
+\]
+omitting the second option at $24$. Round up to the $2^{-96}$ grid at each step. The checker uses these rationals before rounding for display.
+
+\newpage
+\section{Evaluating the two projections}\label{evaluate}
+Put $a_0=-\log(1-p)$, $k_\tau=\KL(p\Vert\tau)$ and $r_\tau=\log(p(1-\tau)/(\tau(1-p)))$. For any mask,
+\begin{align*}
+ A_I&=\theta B+d_I+(v_I-pB)\log(p/(1-p)),\\
+ l_I(\tau)-l&=Bk_\tau+(v_I-pB)r_\tau .
+\end{align*}
+In the early average, up to $o(m)$,
+\[
+ B=J,\qquad v_I=p(J+te),\qquad d_I=td_{\PP},\qquad
+ \xi_I=t(w-\xi_T)\ge724tM .
+\]
+All exponents used are affine in these data. The coefficient of excess ones is negative even with the binary rate correction, since $24r_\tau<3\log(p/(1-p))$. Set the excess to zero for an upper bound. Use $0\le td_{\PP}\le0.05271\cdot520M$ and $t\ge0.05268$ in the lower bound for $\xi_I$.
+
+For the terminal projection,
+\begin{align*}
+ B&=J+e,\qquad v_T=pJ,\qquad A_T=\theta J+(1-a_0)e+d_T,\\
+ \xi_T&\ge-10.8M,\qquad l_T(\tau)-l_T\le (J+e)k_\tau ,
+\end{align*}
+up to $o(m)$. The lower bound on $\xi_T$ follows from the whole-tail deletion. Test the three vertices of $e,d_T\ge0$, $e+d_T\le520M$.
+
+\topic{Finishing Theorem 1}
+In all cases use $3d_*\le1560M$. Evaluate (\ref{KI}) with $q=2$ and the direct versions on pages~\pageref{energybound}--\pageref{degree}. The rational bounds $0.94995552<d<0.94995554$ and the rates on page~\pageref{rates} suffice for all twelve outward roundings. This proves (\ref{second}) and (\ref{direct}). \hfill$\square$
+
+\callout{For a pair with $L$ close to zero, the projection bounds can exceed the budget by a large exponential factor. We next give a test with no lower bound on $L$. It uses some of the words from each endpoint in the same projection.}
+
+\newpage
+\section{When nine words predict another}\label{gain}
+Project a collection of actual placements to nine ordered words $Y$ in the same bin, always including the original anchor. These nine may mix words of the two keys. Their eight histories and the original anchor record define a new key $K_Y$ whether or not it was ever selected. We impose no lower bound on its table. Write $H_Y$ for its histories alone and $\HH$ for entropy.
+
+\topic{Proposition 4. A projection with a local restriction}
+Split into twenty intervals $I$ by rounding $im/20$ to fine boundaries. Suppose the possible literal projections $\mathcal V_I$ obey
+\begin{equation}
+       \sum_I\log|\mathcal V_I|\le 9h-cM+o(m).
+       \label{restriction}
+\end{equation}
+For any distribution on the projection with $\HH(Y)\ge h+r$, define $\lambda=8h_0-\HH(H_Y)$. Then
+\begin{equation}
+             19\lambda\ge r+cM-o(m). \label{lambda}
+\end{equation}
+
+\textbf{Proof.} Each interval has length $B_I\le J$ eventually since $\theta>0.05$. At fixed $H_{Y,I}$ the extension cost in [4, Theorem 3] is at most $8(J-B_I+d_*-d_I)+o(m)$. Therefore $\HH(H_{Y,I})\ge8(B_I+d_I)-\lambda-o(m)$. Conditional subadditivity gives
+\begin{align*}
+ \HH(Y)&\le\HH(H_Y)+\sum_I(\HH(Y_I)-\HH(H_{Y,I}))\\
+       &\le8h_0-\lambda+9h-cM-8(m+d_*)+20\lambda+o(m).
+\end{align*}
+Use $J=m-h+O(1)$. This is the projection argument of [5, pp.~10--11] with nine freely specified words. \hfill$\square$
+
+If $K_Y$ takes at most $2^{S+v}$ different literal nines per key in this population, then $\HH(Y)\le\HH(H_Y)+a_*+S+v+o(m)$. Thus
+\begin{equation}
+                   20r\le19v-cM+o(m).
+                   \label{smalltable}
+\end{equation}
+We will also bound the number of original endpoint keys giving one $K_Y$, without assuming a bound on the size of its table.
+
+\newpage
+\section{The cost of predicting one or two outputs}\label{sign}
+For positive rank fix the conserved normals. At rank one choose two nonzero coefficients, including an odd pivot after taking a primitive normal. Omit the second triple's pivot word. At rank two the primitive line direction has three nonzero coefficients of size at most $2^{2M+1}$. Keep an odd coordinate of the second triple and omit its two others. Cross multiply with the odd coordinate to obtain two equations.
+
+Include in $Y$ every private word except these $j$ outputs and fill to nine with shared words. The rank-one input with the third coefficient may be fixed first. We check (\ref{restriction}) with
+\[
+                       c_1=34080,\qquad c_2=63738 .
+\]
+The proof is the one-partner calculation of [2, pp.~8--9, 14]. Dropping shared words only drops unrestricted inputs. In each interval starting at $a$, every required form $\Phi$ on the words has $D\mid\Phi(C)$. The carry $\Phi(C_{\ge a})/3^{k-W(a)}$ with suffix links in local coordinates is integral and $O(m2^{jM+e_a})$ by survival. Its negative is the form on the interval inputs modulo $2^{B_I}$. All carries cost $j(20j+19\cdot520)M+o(m)$ bits.
+
+\topic{The aligned signs}
+After the carry, a dependent input has the form $X_l+c_l(X'_i-X_i)+b_l$ with $0\le\nu_2(c_l)\le jM+O(1)$. Expose the bits of $X_l$ delayed by $\nu_2(c_l)$ relative to the fresh bits of $X_i,X'_i$. For fair free parities, each output sign is a predictable flip of a product of three fresh signs. The product of $1+uS$ over the $a'=2(j+1)$ active signs has conditional mean at most $1+(2^j-1)u^4$ by expansion. The $f'=j+2$ free strings cost their fair lengths. The other $9-f'$ strings cost their $l_I$.
+
+With $K(u)=p\log(1+u)+(1-p)\log(1-u)$, the saving in units of $M$ is at least
+\[
+ 10^6[a'K(u)-\log(1+(2^j-1)u^4)-f'\theta]
+ -20ja'\log(1+u)-j(20j+19\cdot520)
+\]
+up to $o(1)$, charging unmatched signs at $1+u$. Use $u=0.2476,0.237$ respectively.
+
+\newpage
+\section{An exclusion at every loss}\label{predictor}
+Consider a literal endpoint nine $Y$ admitting a profile word $y'$ in the same bin and integers satisfying
+\begin{equation}
+      b'\nu(y')=\sum_{i=0}^8 a'_i\nu(Y_i),\quad
+      b'=\sum_i a'_i\ne0,\qquad 2\le n=\#\{i:a'_i\ne0\}.
+      \label{predict}
+\end{equation}
+All coefficients, including $b'$, have magnitude at most $2^{100M}$. We show that the number of such nines in the stratum is at most $2^{h+658M+o(m)}$. An additional word suffices, with no required grid through it.
+
+\topic{An even output coefficient}
+First fix the coefficients at height $2^{aM}$, for $a=1$ or $100$. The zero total in (\ref{predict}) gives the same carry congruence as on page~\pageref{sign}. Put $s=\nu_2(b')$ and $t_i=\nu_2(a'_i)$ on the active inputs. To read bit $r$ of the output, use bit $r+s-t_i$ of each active input. Use the range
+\[
+ \max(0,\max_i t_i-s)\le r<B_I-s .
+\]
+Read the preceding input bits first. The lower output bits are determined by them on valid inputs. After dividing by $2^s$ the remaining multiplier is odd. Thus the fresh output parity is the sum of the $n$ fresh parities modulo two, up to a known flip. One may ignore invalid low digits by defining the output using the shifted integer even there. At most $aM+O(1)$ output bits per interval are untested, including unknown high bits.
+
+Draw free parities with bias $p$. The conditional mean of $1+uS_{\rm out}$ is at most $1+u(2p-1)^n$. Iteration and the weight of the output give (\ref{restriction}) with any $c$ strictly below
+\[
+ 10^6[K(u)-\log(1+u(2p-1)^n)]-19\cdot520-20a(1+\log(1+u)).
+\]
+For $a=100$ use $c=15085$ at $n=2,u=0.2$ and $30972$ at $n\ge3,u=0.24$. In (\ref{smalltable}) take $v=w+o(m)$ and restore at most $200M$ or $900M$ coefficient bits, respectively. Both bounds give the claimed exponent.
+
+\newpage
+\section{Which mixed nines can occur frequently?}\label{mix}
+The preceding exclusion costs at most $2^{h+658M+C+\ell+o(m)}$ placements, since an endpoint gives at most $2^{C+o(m)}$ changes and each root at most $2^{\ell+O(1)}$ mates. In particular the pairs with this defect at a $2^{-o(m)}$ fraction of their placements number at most $\Bcal 2^{-66M+o(m)}$. Either endpoint can be used. This also applies if a witness of a repeated matching supplies the predicted remainder at this anchor.
+
+\topic{A different use of the dependent outputs}
+At positive rank none of the nine free words on page~\pageref{sign} need form a selected key together. Fix a basis, a pivot convention and $s=3-j$. Select
+\begin{itemize}
+\item the anchor, $5-s$ of the other shared words and all three first private words,
+\item the $s$ free words of the second private triple.
+\end{itemize}
+Thus $Y$ has nine slots. There are $s$ omitted shared words. At given $Y$ the omitted $j$ private remainders follow from the equations and have $O(m)^j$ lifts. Restore the $s$ omitted shared words using at most $sb$ bits. The first nine now specify their lists of changes. Consequently, for fixed conventions and basis, each $Y$ comes from at most
+\begin{equation}
+                2^{sb+C+o(m)}\ \text{rooted pairs}.
+                \label{preimage}
+\end{equation}
+Every twelve-word placement and its changes specifies the two original keys. There is no extra factor for the number of grids.
+
+\topic{Three counts for one mixed key}
+For a collection of such placements at given $K_Y$ let $n$ count distinct $Y$, $F_{\rm left}$ count distinct first keys and $F_{\rm pair}$ count distinct directed pairs. The mixed key includes the original record. The number of placements at $K_Y$ is bounded above, up to a subexponential factor, by
+\begin{equation}
+ \min\{ n\,2^{sb+C},\ F_{\rm left}\,2^{S+w+C},\
+                F_{\rm pair}\,2^{S+w+C-L}\}. \label{three}
+\end{equation}
+For the middle bound fix a first key and its root. The mixed key supplies the free second words at this anchor. Only polynomially many dependent words remain.
+
+\newpage
+\section{An upper bound for sparse projections}\label{charge}
+For fixed basis and conventions let $\mathcal A$ be any nonempty collection of placements and write $r=\log|\mathcal A|-h-C-sb$. By (\ref{preimage}) its uniform law gives $\HH(Y)\ge h+r$. Suppose the number of placements over each mixed key is at most $2^{S+C+sb+v+o(m)}$. Since the record costs $a_*+o(m)$,
+\[
+ h+C+sb+r\le 8h_0-\lambda+a_*+S+C+sb+v+o(m).
+\]
+Apply Proposition~4 with $c=c_j$. Thus $20r\le19v-c_j M+o(m)$, now using the mass above a key.
+
+\topic{Restoring the normals}
+There are at most $2^{3jM+o(m)}$ choices. Define
+\begin{align}
+ R_j&=724M+\ell-sb-3jM,\nonumber\\
+ V_j&=(20R_j+c_j M)/19,\qquad
+ D_j=V_j+sb-w-\ell . \label{branch}
+\end{align}
+Consequently the placements satisfying any one of the following bounds at their own mixed key together cost at most $2^{h+C+\ell+724M+o(m)}$,
+\begin{equation}
+ n\le2^{S+V_j},\qquad
+ F_{\rm left}\le2^{D_j+\ell},\qquad F_{\rm pair}\le2^{D_j+\ell+L}.
+ \label{delete}
+\end{equation}
+In each case (\ref{three}) gives $v\le V_j$. A deficit of $u$ bits in any test saves $19u/20$ bits in this placement budget.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rank & $V_j/M$ exceeds & $D_j/M$ exceeds & $(D_j+\ell)/M$ exceeds\\\midrule
+1&2354&1266&1328\\
+2&4021&2829&2870\\\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds use $\ell=\ell_0$, $b=125.15M$ up to rounding. For $D_j$ the net coefficient of $sb$ is $-1/19$. This explains why the upper bound on the bin size gives a lower bound on the necessary number of keys.
+
+\newpage
+\section{The same pairs must pass every projection}\label{core}
+\topic{Theorem 5. Two directions of recurrence}
+At rank one or two, up to $\Bcal 2^{o(m)}$ pairs, the population can be reduced to a collection in which the following hold simultaneously.
+\begin{enumerate}
+ \item Every mixed key represented on page~\pageref{mix} exceeds all three cutoffs in (\ref{delete}) for every choice of the $s$ omitted shared positions.
+ \item Fix the assigned basis, order conventions, original record and the $s$ full matching differences $\db_{\rm free}$ in the free positions. In the resulting table with rows $U$ and columns $P$, each occupied row has more than $2^{49551M+L}$ distinct columns at rank one and $2^{99571M+L}$ at rank two. Each occupied column has more than $2^{3320M}$ or $2^{14350M}$ distinct rows, respectively.
+\end{enumerate}
+The table may have several directed pairs per entry. We count each occupied entry once in the second assertion.
+
+\topic{Proof. Simultaneous deletion}
+Fix a basis and pivots once per pair. The label $K_Y$ is determined by that pair for each mixed projection. Attach all the pair's surviving roots in [1, (26)] until the pair is removed. If (\ref{delete}) holds, discard \emph{all} pairs of that mixed key in that basis and projection. For each test and choice of omitted positions a mixed key is charged only on its first removal. The union of the charged placements satisfies the same per-key bound as at removal, so page~\pageref{charge} applies to the union. Divide by the original retained root count per pair.
+
+For the second assertion, interleave deletion of rows with too few columns, as specified on the next page. Their cost is bounded by the same first-removal principle. The collections are finite and all counts decrease. These are counting operations on the set of pairs. No hypothesis about surviving extensions after these extra operations is needed.
+
+\callout{The bound therefore applies even if the original stability tests correlate all the projections. An exponential violation leaves a nonempty table after the extra deletions.}
+
+\newpage
+\section{Rows and columns in one table}\label{rows}
+The number of possible row labels, including the fixed data of the table, is at most
+\[
+                2^{3jM+a_*+(8-j)h_0+o(m)} .
+\]
+Indeed there are five shared and $s$ free scalar histories. At one row and one $P$ the dependent matching gaps are determined by the normals, so the remaining histories cost $jd_*+o(m)$. Delete a row if its distinct $P$ count is at most
+\[
+                  2^{\ell+L-552M+jJ-3jM} .
+\]
+Multiplication gives at most $\Bcal 2^{o(m)}$ pairs across all row deletions. The exponent exceeds $49551M+L$ or $99571M+L$ by $J=\theta m+O(1)$. This row test fixes the record and basis but allows dependent histories with the prescribed gaps to vary.
+
+\topic{Why the opposite degree is forced}
+Fix a column $P$ in this table. The free second histories are fixed by $P$ and $\db_{\rm free}$. Therefore specifying the $5-s$ retained entries of $U$ specifies $K_Y$. Conversely all the pairs at that mixed key in this basis and convention lie in this same column. Distinct first keys there give distinct omitted $U$ tuples, since $P$ and the record are fixed. Every nonempty fiber thus has more than $2^{D_j+\ell}$ choices of the omitted entries.
+
+Let $U$ be uniform on the distinct rows of the column. For each $s$-set $I\subseteq\{1,\ldots,5\}$,
+\[
+ D_j+\ell<\HH(U_I\mid U_{\bar I})
+ \le\sum_{i\in I}\HH(U_i\mid U_1,\ldots,U_{i-1}) .
+\]
+Average over $I$. It follows that $\HH(U)>5(D_j+\ell)/s$, proving the column bounds and Theorem~5. \hfill$\square$
+
+Every nonempty table therefore has more than $2^{52871M+L}$ occupied entries at rank one or $2^{113921M+L}$ at rank two. The result concerns the same directed population. It does not assert that two arbitrary rows of a table have a common column.
+
+\newpage
+\section{Changing just one history at rank two}\label{strong}
+\topic{Corollary 6. Keep all three matching differences}
+At rank two one may impose the following further conditions on the same remainder, at a total additional cost at most $\Bcal 2^{o(m)}$. Fix the basis, positions, original record and \emph{all three} identity matching histories $\db$. The pair is now specified by the eight entries of $(U,P)$. At every occupied entry the following numbers of choices are required with all the other coordinates fixed.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Coordinates allowed to change & Required choices\\\midrule
+All three entries of $P$ & $>2^{99571M+L}$\\
+Any one entry of $U$ & $>2^{1830M+L}$\\
+Any one entry of $P$ & $>2^{267M+L}$\\\bottomrule
+\end{tabular}
+\end{center}
+The last row keeps the five shared histories and two first private histories fixed. The corresponding second private history changes by exactly the same vector.
+
+\topic{Proof. First two rows}
+Use the row deletion on page~\pageref{rows}, moving the cost $2d_*$ of the two dependent histories into the row label. This leaves its threshold unchanged. For a single missing shared word, use the mixed key on page~\pageref{mix}. Split it further by the two dependent fine matching histories. Given the key the free shift is known, so these extra labels cost at most $2d_*+o(m)$. Thus in (\ref{three}) the pair cutoff can be reduced by $2d_*$ in the exponent in each refined class. Indeed the sum over the extra labels then satisfies the original upper bound per mixed key. This gives $D_2+\ell+L-2d_*>1830M+L$ eventually.
+
+\topic{Preparing the last row}
+To vary $P_r$ keep the other two private positions $i,l$. Use the primitive line direction and its two components at $i,l$, dividing them by their common divisor. Both are nonzero. Relabel $i,l$ so the component at $i$ is odd. As the mixed nine take \emph{all six shared words}, the first private words at $i,l$ and the second private word at $i$.
+
+\newpage
+\section{Why a single private word must vary}\label{strongproof}
+The last mixed nine predicts the second word at $l$ up to polynomially many choices by the conserved ratio. After reading the first word at $r$ for at most $b$ bits, the second at $r$ is determined to the same accuracy, using the full direction. Thus (\ref{preimage}) holds with $s=1$. Only the relation on $i,l$ is used for the local gain.
+
+The rank-one calculation on page~\pageref{sign} applies with coefficient height $2^{2M+1}$. This costs at most $20(1+4\log(1+0.2476))M+o(m)$ more in carries and unmatched bits than at height $2^M$. Hence $c=34030$ is valid. Keep the original basis charge $6M$. Formula (\ref{branch}) for the mass bound with this $c$ now gives a log pair cutoff per mixed key of
+\[
+         (20R_2+34030M)/19+b-w+L .
+\]
+As before, the two missing matching histories together cost at most $2d_*+o(m)$, since the first and second words at $i$ give the shift there. After this refinement the only undetermined entry of $(U,P)$ is $P_r$. The log cutoff is at least
+\[
+ \left(\frac{20\cdot633.62+34030}{19}+125.15-1276-1040\right)M
+       +L-o(m)>267M+L.
+\]
+Here the net coefficient of $b$ is $-1/19$. Apply the deletion to each of the three choices of $r$ together with all preceding deletions, always using the attached original surviving roots of each remaining pair. A refined label can be emptied only once for its test. This proves Corollary~6. \hfill$\square$
+
+\topic{Literal supports must grow too}
+Count the union of the anchors \emph{with their changes} for one fiber of the last row. At each such root the missing first private word has at most $2^b$ possibilities. Given that word the key pair follows, since all matching histories are fixed. Each pair contributes $2^{S+w+C-L+o(m)}$ roots. Thus the union has size at least $2^{S+w+C+141M}$ eventually. For a missing shared word the same argument gives $2^{S+w+C+1704M}$. A large list of alternative histories at just one literal root could not meet these bounds.
+
+
+\newpage
+\section{When a matching repeats in the same bin}\label{local}
+There is a rank-zero application even without a conserved equation. At a central placement take a private word $x$ on one side and $y$ on the other. Suppose another ordered pair of profile words $x',y'$ in this very bin satisfies
+\begin{equation}
+       \nu(y')-\nu(x')=\nu(y)-\nu(x)\ne0,\qquad \nu(x')\ne\nu(x).
+       \label{localgap}
+\end{equation}
+This includes a matching witness at the same literal anchor that moves the matched remainders. Choose one witness per qualifying placement.
+
+\topic{Four distinct remainders}
+Include $x,y,x'$ and the anchor. Count any coincident slots only once, filling to nine with central words. The fourth remainder is determined. At most four central words remain to be chosen from the bin. Use $s'=4$ in (\ref{preimage}). The four-term equation permits the rank-one sign calculation on page~\pageref{sign} with coefficients of magnitude one, so $c=34080$ suffices.
+
+\topic{Three distinct remainders}
+Here $\nu(x')=\nu(y)$ or $\nu(y')=\nu(x)$. The third remainder is twice one original remainder minus the other. Keep any nine central words including the anchor, $x,y$. Use $s'=3$ and page~\pageref{predictor} with $a=1$, $n=2$, $u=0.2$ to get $c=17580$.
+
+Use (\ref{branch}) with $s'$ instead of $s$, the indicated $c$ and no basis charge. At rank zero the lower bounds for $V/M$ are $2116$ and $1379$, respectively. In either case all placements with at most $2^{S+V}$ distinct nines per mixed key in this projection meet the placement budget, by (\ref{smalltable}) and the preimage bound. In particular this covers projections that are themselves in the original size band. For a pair conclusion require the covered placements to be a $2^{-o(m)}$ fraction of each counted pair's support.
+
+Two witnesses in different bins need not give (\ref{localgap}). Even at a common anchor, changing only the fine lift at a fixed remainder is outside this test.
+
+\newpage
+\section{How far a changed remainder must spread}\label{spacing}
+\topic{Lemma 7. Agreement on a few runs}
+Take two scalar histories in (\ref{lift}) with different signed gaps. If they agree on a union of a bounded number of runs of whole pieces of total length $B_0$, then
+\begin{equation}
+                  B_0\le J+d_*+o(m)<0.050565m \label{spread}
+\end{equation}
+eventually. This also applies to comparison with the zero history.
+
+\textbf{Proof.} Adapt [4, Lemma 4] without fixing the run quotients. Set $X=A(g-g')$, and let $V_s$ be the contribution of the difference of the two histories from each complementary run $[a,b')$ to the left of (\ref{lift}). Then $Y=X-\sum_s V_s$ is divisible by $D$. On a run of length $B'_s$ the difference of its local links is $O(m2^{B'_s+d'_s})$, where $d'_s=e_{b'}-\min_{[a,b']}e_t$ is at most the sum of the piece costs $d_i$ there. The outside factors $2^a3^{k-W(b')}$ give
+\[
+ |V_s|\ll mD,\quad |V_s||V_s|_2|V_s|_3\ll m2^{B'_s+d'_s},\quad
+ |X||X|_2\le2G,\quad |Y|_3\le D^{-1}.
+\]
+Suppose (\ref{spread}) fails by a fixed linear margin infinitely often. Pass to a fixed run count and a rational subspace of least dimension containing infinitely many vectors $(X,(V_s)_s)$. Take a dual basis $X,(V_s)_{s\in B'}$ there. Replacing $X$ by $Y$ still gives a basis. Otherwise $X=O(mD)$ along the subsequence, contrary to $|X|\ge2^{m+h}$.
+
+Use the first basis at infinity and 2 and the second at 3. The product of the absolute values is at most $2^{J-B_0+d_*+o(m)}$. The norm in fixed lattice coordinates is at most $2^{O(m)}$. The subspace theorem [7] gives finitely many proper rational subspaces, contradicting minimality. In dimension one use the product formula. \hfill$\square$
+
+This rules out a switch confined to a few short intervals when its gap changes. It gives no Hamming distance estimate for scattered changes.
+
+\newpage
+\section{All six matchings at one center}\label{array}
+Index both private triples by $\mathbb Z/3$. At fixed $U$ and total $T'=\sum Q_i-\sum P_i$ in the group of integer histories, form
+\begin{equation}
+      A_{r,c}=Q_{2(c+r)}-P_{2(c-r)},\qquad r,c\in\mathbb Z/3 .
+      \label{arrayeq}
+\end{equation}
+This rearranges the nine differences, with $r=j-i$ and $c=i+j$ for $Q_j-P_i$. Here is the array, writing $ij$ for that entry.
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=.83cm,font=\sffamily\small]
+\foreach \r in {0,1,2}{
+  \node[anchor=east, text=sea] at (-.65,-\r) {$r=\r$};
+  \node[text=ink] at (\r,.82) {$c=\r$};
+  \foreach \c in {0,1,2}{
+   \pgfmathtruncatemacro{\i}{mod(2*(\c-\r+3),3)}
+   \pgfmathtruncatemacro{\j}{mod(2*(\c+\r),3)}
+   \node[draw=sea,fill=mist,text=ink,minimum width=1.04cm,minimum height=.70cm] at (\c,-\r) {\i\j};
+  }
+  \node[text=sea] at (2.94,-\r) {$T'$};
+  \node[text=ink] at (\r,-2.78) {$T'$};
+}
+\node[anchor=west,align=left,text=slate] at (3.95,-1) {Rows give cyclic matchings.\\[5pt]Columns give transpositions.\\[5pt]Each line has the same sum.};
+\end{tikzpicture}
+\end{center}
+Up to fixed reordering of the entries these six lines give the six signatures at $U$. Conversely every array with all margins equal arises this way. For a single coordinate the four equal-margin constraints leave dimension five over the rationals (choose the margin and a two by two corner). The difference map has the same dimension since its kernel is common translation. Integer reconstruction follows by setting $P_0=0$, reading $Q_j$ and then $P_i$ from the differences with $Q_0$.
+
+Write $w(A)$ for the actual number of directed pairs with this array and $U$. A first private history and the record recover the pair up to order, so $w(A)\le2^{h_0+a_*+o(m)}$. The map tests membership in the two genuine key tables and the joint population through this weight. Equal margins alone cannot establish $w(A)>0$.
+
+\newpage
+\section{A computable joint upper bound}\label{six}
+At given $U,T'$ let $a_r(v)$ and $b_c(v)$ be nonnegative line functions on ordered triples of histories. Set them to zero off occupied lines. For example take the line multiplicity minus one on the support, using the permutation for that line. The sum
+\[
+          \sum_A w(A)\prod_r a_r(A_{r,*})\prod_c b_c(A_{*,c})
+\]
+then gives this block's exact contribution to the numerator of (\ref{oldenergy}) for all six matchings. The sum of a line already fixes $T'$.
+
+\topic{Two convolutions}
+Put $\mathbf t=(T',T',T')$. With pointwise squares and ordinary convolution on triples of histories, the preceding expression is at most
+\begin{equation}
+ \max_A w(A)
+ \sqrt{(a_0^2*a_1^2*a_2^2)(\mathbf t)\,
+       (b_0^2*b_1^2*b_2^2)(\mathbf t)} .
+ \label{conv}
+\end{equation}
+Apply Cauchy--Schwarz between rows and columns after removing the maximum. In the first square sum the rows are arbitrary supported lines subject to their vector sum being $\mathbf t$. This enforces all the column sums. The other square sum is the analogous count for columns. Either sum can be restricted further if the full array support is available.
+
+\topic{A bounded test for the population}
+For $k_\pi=\floor{2^{b_\pi}}$ use $\min(1,(m_\pi-1)/k_\pi)$ on occupied lines with $k_\pi\ge1$ and use one when $k_\pi=0$. Every pair with $m_\pi>k_\pi$ for every matching has weight one. By [1, Theorem 2] the exceptional pairs cost at most $\Bcal 2^{o(m)}$. Thus the sum of these bounded products at the actual centers suffices, even when some $b_\pi$ are negative. It is never larger than the corresponding product without truncation.
+
+\callout{A repeated row and a repeated column may have different witnesses. A bound on repetitions of the entire array misses that contribution. The next example measures the difference in actual Collatz words.}
+
+\newpage
+\section{A reduced-depth construction}\label{example}
+Use $m=82$, $k=52$, $h=13$, $A=2^{95}$, $D=3^{52}$, $G=3^{44}$. Here $h$ and $G$ are experimental choices. In particular we do not use entropy depth. The triples of piece length, weight and first minimum are
+\[
+ (4,3,0),\ (7,5,0),\ (21,13,21),\ (29,18,29),\ (11,7,0),\ (10,6,10).
+\]
+Each local word below is an integer with its first parity in the low bit. The shared words differ on pieces three and four only. The first pair is the anchor.
+\begin{center}
+\begin{tabular}{@{}rr@{\hspace{2.4em}}rr@{}}
+\toprule
+Piece 3 & Piece 4 & Piece 3 & Piece 4\\\midrule
+569207&91118845&433279&138132859\\
+452443&97711933&588475&50026623\\
+642399&177108471&452443&54173563\\\bottomrule
+\end{tabular}
+\end{center}
+A private triple takes one row of the following table for piece four. For piece three choose $569207$ or $452443$ in each position using a bit mask of weight one or two, low bit first.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bundle & First & Second & Third\\\midrule
+0&139394875&59998059&30980063\\
+1&80173823&181851743&118726395\\
+2&36306655&148795227&154658207\\
+3&23326079&189522811&178960311\\\bottomrule
+\end{tabular}
+\end{center}
+Use the same literal choices on the other four pieces for every word in a placement. Form the directed subgraph on these 24 keys by taking different bundles and masks of equal weight. There are $24\cdot9=216$ pairs. The bit change shifts every private label by the same positive amount, about $0.00176627G$, without changing the order within a triple.
+
+\topic{Restrictions in this example}
+Use no records and require six surviving cells per occupied row and column on the final two pieces. Test the height-one, zero-error remainder relations and two-by-two extensions. This selected graph omits the asymptotic profile limits, full family procedure, stronger relation tests and entropy deletions.
+
+\newpage
+\section{Checking the witness arithmetic}\label{finitecheck}
+The shared differences force a unique anchor on pieces three and four. The checker enumerates anchors with the specified final minima and decodes the five translated links bit by bit. For every allowed terminal pair of pieces five and six, evaluate (\ref{division}) from the whole links. All the private labels lie between the extreme shared labels before the common shift. Exactly 783 of 900 cells work for the six and all of these work for all 24 keys. Every occupied row and column meets quota six.
+
+The two early pieces allow two and seven choices, respectively. The early links add multiples of $G$ in the label, preserving quotient agreement. Thus the supports coincide, with $14\cdot783=10962$ anchors in 5357 bins and $10962\cdot1\cdot6=65772$ rooted choices of anchor and changes. For each pair the eleven signed gaps from the anchor have distinct subset sums. This tests all height-one relations with zero error. Each directed edge has 18 two-by-two splits through it, from the two assignments of the remaining bundles and three masks per assignment on each side. The 972 splits work at every root.
+
+\topic{What the matching counts show}
+The total $T'$ distinguishes the twelve ordered bundle pairs. At any matching, aligned masks give six witnesses including the center. For a nonzero mask difference exactly one coordinate agrees, and its bit can be chosen either way. Thus each center has two multiplicities of six and four of two. The full array occurs once, since a common nonzero translation of all six bits would require constant masks.
+\[
+ E_{\{\pi\}}=504\quad\text{for every }\pi,\qquad
+ E_{\mathfrak S_3}=216\cdot5^2=5400 .
+\]
+Whole-link differences give the same results as the fine vectors. Each total has energy 450, whereas (\ref{conv}) gives 16087 with the untruncated line functions. In particular, dropping the common-center restriction can lose substantially even when the array weight is one.
+
+The mask switch changes just one piece. Lemma~7 rules out this localized mechanism for different gaps along an entropy-depth sequence with a long unchanged interval. It does not rule out changes spread through the whole word.
+
+\newpage
+\section{The remaining weighted population}\label{open}
+Start with the original $\Gamma_{\rm new}(G')$ in [1, (26)]. Set aside the high terminal tables and the covered bands on page~\pageref{results}. One can also set aside pairs with at least half their roots covered by page~\pageref{predictor}, or by the sparse same-bin test on page~\pageref{local} at rank zero. At positive rank apply Theorem~5 and at rank two also Corollary~6. Call the result $\Gamma^\circ$. The union of the set-aside populations meets (\ref{targeteq}). All choices of witness and basis are fixed before counting.
+
+Use multiplicities within $\Gamma^\circ$ and set $k_\pi=\floor{2^{b_\pi}}$. Define
+\[
+ u_\pi(Z)=
+ \begin{cases}
+ 1,& k_\pi=0,\\
+ \min\{1,(m_\pi(Z)-1)/k_\pi\},& k_\pi\ge1.
+ \end{cases}
+\]
+By page~\pageref{six}, the remaining question is equivalently
+\begin{equation}
+ \boxed{\displaystyle
+  \sum_{Z\in\Gamma^\circ}\prod_{\pi\in\mathfrak S_3}u_\pi(Z)
+       \ \stackrel{?}{\le}\ N_0\,2^{\ell+L-552M+o(m)}
+                  \quad\text{uniformly in }G'.}
+ \label{final}
+\end{equation}
+The reverse direction uses that the weights are at most one. If every threshold rounds to zero this is just the population count. The reduction gives no saving from those factors.
+
+\topic{Where the estimates stop}
+At positive rank each table on page~\pageref{rows} must be large in both directions. For instance at rank two its $>2^{99571M+L}$ first triples in a row include $>2^{98011M+L}$ distinct signed gap triples, by the lift bound on page~\pageref{project}. Each of these different triples is distinguishable on any one interval longer than $0.050565m$ by Lemma~7. These lower bounds give no upper bound on how many such tables the arithmetic supports. At rank zero, different witnesses may recur in different bins throughout. Neither the local affine test nor the finite example settles that case. The uniform ATG price bound remains open.
+
+\newpage
+\section{Verification and references}\label{references}
+Run the following commands from the repository root.
+\begin{itemize}
+\item \texttt{make collision-energy} builds this note.
+\item \texttt{make reproduce-collision-energy} regenerates both tables and compares them byte for byte with the archive. The binary kernel is the one used in [1].
+\item \texttt{python3 src/check\_collision\_energy.py} verifies the rational inequalities, enumerates the possible middle anchors, checks the exact quotient on the terminal cells and reconstructs all six matching counts from whole links.
+\end{itemize}
+
+\topic{Reading the tables}
+\texttt{data/collision\_moments.csv} has 672 integer entries, one for each order, depth and valuation group on page~\pageref{rates}. The checker verifies the recurrence on those entries. Regeneration exercises the underlying upper-list computation.
+
+\texttt{data/collision\_arrays.csv} has 216 rows, one per directed pair of bundle and mask choices. It gives surviving terminal cells, anchors, rooted supports, bins, extensions, full-array multiplicity, line multiplicities in lexicographic order and the product of the six off-diagonal counts. The independent checker also tests the equal-margin reconstruction and both convolution sums.
+
+\topic{Sources}
+The first six entries link to the exact versions used in this note.
+\begin{enumerate}[label={[\arabic*]}]
+ \item \previous. Equations (25)--(26), the role count and the binary recurrence.
+ \item \bands. Theorem 1, Lemmas 2--4 and the aligned sign calculation.
+ \item \stable. Directed bands, axis capacities and the original supports.
+ \item \cores. Theorem 3 and Lemma 4 on fixing portions of a history.
+ \item \prior. Carries and the twenty-interval projection argument.
+ \item \forms. Family partition, conservation and the exclusion of coordinate directions.
+ \item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\end{document}
