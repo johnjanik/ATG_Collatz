@@ -1,0 +1,731 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Cancellations and carry failures},pdfsubject={Cumulative disagreement in the Collatz key count}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Cancellations and carry failures}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rank two and the exact quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\prob}{\mathsf P}
+\newcommand{\trit}{\mathbb F_3}
+\newcommand{\pop}{\mathcal E}
+\newcommand{\old}[2]{\refnote{064bfd8ce251657b7d2b9ae328906c7e4f6d0353}{#1}{#2}}
+\newcommand{\ev}{\mathcal A}
+\newcommand{\Bf}{\mathsf B}
+\newcommand{\Lf}{\mathsf L}
+\newcommand{\Nf}{\mathsf N}
+\newcommand{\Qf}{\mathsf Q}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont\color{ink}Cancellations and carry failures\par}
+{\sffamily\large\color{sea}Counting the choices that separate the two events\par}
+
+\callout{We investigate [1, equation (26), p.~24]. Even if many signs cancel and many carries fail elsewhere, the entire history can be inexpensive to describe. We bound the mass of such histories under the original independent partner law. The uniform ATG bound remains open.}
+
+\section{Two ways a history can branch}
+Fix a reference partner of a key. Compare another partner with it, reading from the last odd position. At the first place where two alternatives for that other partner have different odd times, exactly one of the following happens when both comparisons avoid simultaneous sign and digit disagreement.
+\begin{itemize}
+\item The times differ by an even integer. The two alternatives give the same sign and digit there. Their different powers of two can affect later carries.
+\item The times differ by an odd integer. One comparison cancels and the other fails from the carry. Comparing the alternatives directly gives a change of \emph{both} sign and digit at that rank.
+\end{itemize}
+
+\topic{A bound for the whole population}
+Theorems~2 and 3 count these choices under the genuine placement weights. Write $M=10^{-6}m$. At the counting budget, histories requiring at most $M$ corrections of the first kind and $.5M$ parity corrections have probability at most $2^{-1.039M+o(m)}$. No limit on the number of cancellations or carry-only failures is imposed. Theorem~6 relates switches to the original population. Pages~\pageref{product}--\pageref{combined} use the two incoming carries to test even shifts, including differences hidden for several ranks.
+
+\topic{What happens in genuine words}
+At the true entropy depth, all 16 examples found through length 34 with both phenomena and no simultaneous disagreement have the same two integer link differences. On the separate reduced-depth key graph both kinds of branching occur. The two experiments test different hypotheses.
+
+\newpage
+\section{Which histories are being compared?}\label{setup}
+All logarithms are binary. Use $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$, with $H_2$ binary entropy, and set
+\[
+ k=\ceil{pm},\qquad h=\floor{mH_2(k/m)},\quad D=3^k,\quad A=2^{m+h}.
+\]
+A word $X$ of length $m$ records the successive parities under the shortcut map, which sends $x$ to $x/2$ for even $x$ and to $(3x+1)/2$ for odd $x$. The number of ones strictly before time $t$ is $W_X(t)$. Require $W_X(m)=k$ and $e_t=\alpha W_X(t)-t\ge0$. Count the one positions $a_j(X)$ from the right, with both positions and ranks starting at zero. Define
+\begin{align*}
+ C(X)&=\sum_{j<k}2^{a_j(X)}3^j,\qquad
+ V=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\\
+ r&=\floor{\log_3(2V+1)},\quad G=3^r,\qquad \log G=(1-d)m+O(1).
+\end{align*}
+The exact bin and remainder are the quotient and residue in
+\begin{equation}
+           [A^{-1}C(X)]_D=Gz(X)+\nu(X),\qquad 0\le\nu(X)<G .
+ \label{bin}
+\end{equation}
+All modular representatives in brackets are least residues. Survival gives $0\le C(X)\le kD/3$. Given $z,\nu$ this leaves $O(m)$ possible links. Each determines the input $[-C(X)/D]_{2^m}$ and hence the word.
+
+\topic{The rank-two class}
+Retain the class of [1, pp.~2--4, 24], including its key tests, multiplicities and original roots. A key contains the eight piecewise integer link differences from an anchor and the prescribed record. A placement realizes two keys with six shared words, including their anchor, and two private triples from one line family. All twelve words use the same bin. A fixed profile gives the weights and first minima on $O(\sqrt m)$ pieces of length at most $\ceil{\sqrt m}$. The cut heights are at most $520M+o(m)$, hence this bound holds throughout.
+
+\newpage
+\section{One reference for every rank}\label{law}
+Let $\pop$ have $n$ directed pairs and $T_K$ partners at first key $K$. Choose $K$ with probability $T_K/n$. Draw two partners independently at $K$, uniformly with replacement. Draw a uniform original placement of each independently. Write $\omega$ for the first draw including the placement and $R$ for the second, the reference. Keep both for the whole expansion. They can have disjoint witness sets.
+
+For each draw use the three signed private gaps $w_i=\nu(Y_i)-\nu(P_i)$, where $P_i$ belongs to the first key and $Y_i$ to the partner. Set $g=\gcd_i |w_i|$ and $v_i=w_i/g$. The nonzero gaps are invariant over placements, and $|v_i|\le 2^{2M+1}$ by [3, pp.~3--4]. Use the least $i$ with $3\nmid v_i$ and abbreviate $(P_i,Y_i,v_i)$ to $(P,Y,v)$. We have $0<g<G$ and $C(Y)-C(P)\equiv Avg\bmod D$.
+
+Let $d_j$ be trit $j$ of $[Ag]_D$ from the low end, and define
+\begin{align}
+ F_j&=(2^{a_j(Y)}-2^{a_j(P)})/v,\qquad
+ H_j=\left(\sum_{l<j}3^lF_l-[Ag]_{3^j}\right)/3^j,\nonumber\\
+ O_j&=[F_j]_3,\qquad C_j=[H_j]_3,\qquad d_j=C_j+O_j\quad\text{in }\trit .
+ \label{digit}
+\end{align}
+The rationals have denominators prime to three. In particular $H_0=0$ and $3H_{j+1}=H_j+F_j-d_j$. This uses [2, Lemma~1]. The sign term $O_j$ depends on the two odd times only through their parities.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Compared with $R$&Same digit&Different digit\\\midrule
+Same sign term&Quiet $\Qf$&Carry only $\Bf$\\
+Different sign term&Cancellation $\Lf$&Simultaneous disagreement $\Nf$\\\bottomrule
+\end{tabular}
+\end{center}
+Write $B_c,L_c,N_c$ for the three nonquiet counts. Then $J=L_c+N_c$ and the original cumulative loss is $\E(B_c+N_c)$. A \emph{separated comparison} below has $B_c,L_c>0$ and $N_c=0$. Most estimates also allow $\Nf$ ranks.
+
+\newpage
+\section{What can be given to a decoder?}\label{budget}
+Use family size $[2^\ell,2^{\ell+1})$, directed loss $L$ and the log cost $C_*$ of the two early changes given the first nine. For piece lengths $m_i$, weights $k_i$, end heights above the piece minima $d_i^*$ and record costs $a_i^*$ put
+\begin{align*}
+ l_i&=-k_i\log p-(m_i-k_i)\log(1-p),\\
+ S_0&=\sum_i(9l_i-8(m_i+d_i^*)-a_i^*),\qquad N_0=(D/G)2^{-S_0},\\
+ \Bcal&=N_0 2^{\ell+L-552M},\qquad U_*=2^{S_0+1276M+C_*-L}.
+\end{align*}
+There are $U_*2^{o(m)}$ placements per directed pair, uniformly. Write $\eta=M^{-1}\log(n/\Bcal)$. Then $\Bcal U_*=2^{h+C_*+\ell+724M+O(1)}$.
+
+\topic{Base and word counts from [1, p.~4]}
+Let $B$ be the base of $\omega$. It records the shared six, slots, changes, family, first triple and sign of the primitive direction. Thus it fixes $K,P,v$ and the bin. We use
+\begin{align}
+ \#B&\le \Bcal U_*2^{-a_*M+o(m)},\quad a_*=40.7795,\nonumber\\
+ \#\{\omega:Y=y\}&\le\Bcal U_*2^{-h+\sigma M+o(m)},\quad
+             \sigma=84.3705 . \label{budgeteq}
+\end{align}
+Indeed the anchor costs $h+O(1)$ bits, its five companions cost at most $5(125.15M)+O(1)$, the changes $C_*+14.9705M+o(m)$, the family $42.5M$ and first triple $\ell+O(1)$. For fixed $y$ pay for six companions in its bin instead. At fixed base one partner remainder determines all three since every component of the line direction is nonzero. Equation (\ref{bin}) gives polynomial ambiguity for each.
+
+\topic{An exact terminal stopping rule}
+The first $r$ trits determine $g$ since $A$ is invertible modulo $G$ and $g<G$. Thus at fixed $B$ they leave only polynomially many placements. All later failures count in the loss, but the choice among possible partners has already been made.
+
+\newpage
+\section{Decoding a cancellation or a failure}\label{decision}
+At a fixed $(B,R)$, suppose the earlier odd times $a_l(Y)$, $l<j$, are already known, reading from the right. For $a_{-1}(Y)=m$ write
+\[
+     z_j=a_{j-1}(Y)-a_j(Y)-1=2q_j+b_j,\qquad b_j\in\{0,1\}.
+\]
+Thus $z_j$ is a zero count and $q_j=\floor{z_j/2}$ is its half rounded down. The earlier times determine $H_j$ by (\ref{digit}). The two choices of $b_j$ give different signs of $(-1)^{a_j(Y)}$ and therefore different values of both $O_j$ and $d_j$. They do not need $q_j$ yet.
+
+Use primes for the reference. In a comparison avoiding $\Nf$, the possible sign terms at $j$ are restricted to
+\begin{equation}
+          O_j\in\{O'_j,\ d'_j-C_j\}\ \cap\
+            v^{-1}\big(\{1,-1\}-(-1)^{a_j(P)}\big)
+                   \quad\text{in }\trit . \label{test}
+\end{equation}
+If $C_j=C'_j$, the first set has just one element. Any admissible outcome is quiet. Otherwise the first choice is carry only and the second is cancellation. The intersection can leave just one, even when the carries differ.
+
+\topic{Lemma 1. The first different odd time}
+Take two alternatives at this base with the same reference. Suppose the earlier times agree and both alternatives avoid $\Nf$ at the present rank.
+\begin{itemize}
+\item If the current times differ evenly, the signs and digits agree. The values of $q_j$ differ, and the next exact carries differ by $(2^{a_j(Y)}-2^{a_j(\widetilde Y)})/(3v)$.
+\item If the times differ oddly, the two signs and the two digits differ. One alternative has $\Bf$ and the other $\Lf$ against $R$. Between the two alternatives the comparison has $\Nf$.
+\end{itemize}
+Both assertions follow directly from (\ref{test}) and the carry recursion. In the second case the two alternatives are themselves partners at the same first key with the specified genuine placements. No further joint test between their second keys is asserted.
+
+\newpage
+\section{Charging only decisions that need correction}\label{code}
+A parity predictor may use the base, reference and earlier decoded times. On a rank with a single choice in (\ref{test}) use that choice when excluding $\Nf$. If both choices are available it can use the more frequent one among eligible continuations. A second predictor of $q_j$ may also use the current parity $b_j$. These functions can be fitted separately at every $(B,R)$ before testing a draw. Their values must be common to all continuations with the specified data.
+
+Let $s$ count wrong parity predictions on $[0,r)$ and let $t$ count wrong predictions of $q_j$ on $[0,r-1)$. We can omit the final half because the last trit requires just the parity. With $m-a_{r-1}(Y)=\alpha r+e_{a_{r-1}(Y)}-e_m$ we have, for sufficiently large $m$,
+\begin{equation}
+         r\le31576M,\qquad
+         \sum_{j<r}q_j\le \tfrac12(m-a_{r-1}(Y)-r)\le9500M .
+ \label{size}
+\end{equation}
+The first follows from $d>.94995552$ and $p<.630929754$. The same bounds give the second using $e_t\le520M+o(m)$.
+
+\topic{A finite code at a given base and reference}
+Give $s,t$ and the two error sets. A wrong binary prediction must be flipped. For $q_j$ give the $t$ true values in order. These are nonnegative with sum at most $\floor{9500M}$. The number of records at the stated counts is at most
+\begin{equation}
+        \binom{r}{s}\binom{r}{t}
+        \binom{\floor{9500M}+t}{t}. \label{codeeq}
+\end{equation}
+At each rank, knowing the corrected parity lets the decoder compute the digit. Except at the last rank the corrected half then determines the next exact carry. The stopping rule on page~\pageref{budget} finishes the decoding.
+
+\callout{Long strings of both $\Lf$ and $\Bf$ can be forced. Their lengths are absent from (\ref{codeeq}). The cost is in correcting the parity choices and the unobserved integer halves that affect later carries.}
+
+\newpage
+\section{A bound under the original partner law}\label{mass}
+Set $R_0=31576$, $Q_0=9500$ and use the continuous extension at zero in
+\begin{align}
+ f(x,y)={}&R_0 H_2(x/R_0)+(Q_0+x)H_2(x/(Q_0+x))\nonumber\\
+           &+R_0 H_2(y/R_0). \label{rate}
+\end{align}
+The arguments are respectively the half and parity corrections in units of $M$.
+
+\topic{Theorem 2. Two forms of the probability estimate}
+For $0\le x,y\le R_0/2$ and any predictors on page~\pageref{code},
+\begin{equation}
+ \boxed{\displaystyle
+  \Pr(t\le xM,\ s\le yM)\le 2^{(f(x,y)-a_*-\eta)M+o(m)} .}
+ \label{tail}
+\end{equation}
+More generally let $\ev$ be any event on the two original draws, possibly using all $k$ ranks. The same bound holds for $\Pr(\ev)$ if the two limits apply to the \emph{conditional means} given $\ev$. The predictors in this version may be fitted to $\ev$.
+
+\textbf{Proof for fixed limits.} At fixed $B,R$ the accepted placements are bounded by (\ref{codeeq}) summed over the limits, times a polynomial. The binomial entropy bound and monotonicity give $2^{f(x,y)M+o(m)}$ choices. For each original first placement the probability of the ordered comparison with a particular reference is
+\[
+       \Pr(\omega,R)\le \frac{2^{o(m)}}{nU_*}\Pr(R\mid K).
+\]
+Sum over $R$ for each $B$ and then over $B$ using (\ref{budgeteq}). This gives (\ref{tail}) with no charge for naming $R$. It is essential that the conditional reference probabilities sum to one at the key of the base.
+
+\topic{Why the reference can be independent}
+The decoder may inspect every sign and digit of $R$. It never uses the reference to supply a missing placement of the first draw. Even if $R$ has no realization at $B$, the comparison and the count are unchanged.
+
+\newpage
+\section{Averages, numerical cutoffs and lists}\label{rates}
+\topic{Proof for conditional means}
+Write $P_{\ev}=\Pr(\ev)>0$ and let $\HH_{\ev}$ refer to the conditional law. The likelihood ratio relative to the original joint law is $1/P_{\ev}$ on the event. Since $K$ is a function of $B$, dropping the nonnegative divergence of the conditional reference law given $B$ yields
+\begin{equation}
+ \HH_{\ev}(\omega\mid B,R)
+ \ge \log(nU_*)-\log\#B+\log P_{\ev}-o(m)
+ \ge (a_*+\eta)M+\log P_{\ev}-o(m). \label{debt}
+\end{equation}
+Indeed expand the conditional joint entropy as
+$\E_{\ev}[-\log\Pr(\omega)-\log\Pr(R\mid K)]+\log P_{\ev}$ and subtract $\HH_{\ev}(B)+\HH_{\ev}(R\mid B)$. For the upper bound give $s,t$ first, at cost $O(\log m)$. Take mean log counts in (\ref{codeeq}) and use concavity of the three entropy terms, including the perspective $(Q_0+x)H_2(x/(Q_0+x))$. This proves the second assertion. \hfill$\square$
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Half corrections $x$&Parity corrections $y$&$\delta$ in $P_{\ev}\le2^{-(\delta+\eta)M+o(m)}$\\\midrule
+0&2.72&.127\\
+.25&2&1.239\\
+.5&1.5&.550\\
+1&.5&1.039\\
+1.25&.1&.806\\
+1.35&0&.036\\\bottomrule
+\end{tabular}
+\end{center}
+All entries use rational upper bounds on $f$. Multiplication by $k$ still gives $o(m)$ for the contribution to the expected number of failures when $\eta\ge-o(1)$.
+
+\topic{A list version}
+If $q$ vectors instead belong to a prescribed list of at most $2^{zM}$ at each $B,R$, replace the first two terms of (\ref{rate}) by $z$. The parity predictor can then inspect that vector. For example, if all failures at a key are carry-only, the second case of Lemma~1 is impossible among its partners. A given vector allows at most polynomially many choices there.
+
+\newpage
+\section{Which alternatives need to recur?}\label{tree}
+The conditional-mean estimate has a description in terms of counts of actual continuations. It makes the cost of switches between $\Bf$ and $\Lf$ explicit.
+
+Use the law conditioned on $\ev$ and fix $B,R$. For each $j<r$ partition the possible first placements by their exact earlier odd times in $Y$. At a node $v$ use \emph{absolute masses within this conditional law}, so the masses of the nodes at each level sum to one. Placements have their original inverse-multiplicity weights, renormalized given $B,R,\ev$.
+
+\topic{Switches of outcome at one prefix}
+Let $u_v,w_v$ be the masses continuing with $\Bf,\Lf$, respectively. Define
+\begin{equation}
+     \Theta=\E_{\ev,B,R}\sum_v
+                 \frac{2u_vw_v}{u_v+w_v}, \label{switch}
+\end{equation}
+where the expectation averages the already normalized calculations over $(B,R)$ under $\ev$, and a zero denominator gives zero. This is a count of paired continuations, normalized at their common prefix. Where both types occur they have opposite parity choices. Comparing them directly produces $\Nf$ at this rank. A quiet continuation cannot coexist at the same node with either type because its carry would equal that of $R$.
+
+\topic{Different times at the same parity}
+At each node before the last rank split by the current parity as well. Let $a_{v,b,q}$ be the masses at each integer half, and $a_{v,b}=\sum_q a_{v,b,q}$. Define
+\begin{equation}
+      \Omega=\E_{\ev,B,R}\sum_{v,b}
+            \left(a_{v,b}-\frac{\sum_q a_{v,b,q}^2}{a_{v,b}}\right).
+ \label{half}
+\end{equation}
+An empty group contributes zero. These paired continuations agree in all previous odd times and in current parity, but differ in current time by a nonzero even amount. The normalizations in (\ref{switch}) and (\ref{half}) matter. Two unrestricted samples can have very little chance of reaching a deep prefix together.
+
+\newpage
+\section{A bound using three histories}\label{three}
+\topic{Theorem 3. Reference, two alternatives and a forced third comparison}
+In Theorem~2 one may use
+\begin{equation}
+              xM\ge\Omega,\qquad
+              yM\ge\Theta+\E_{\ev} N_{[0,r)} ,
+ \label{threeeq}
+\end{equation}
+where $N_{[0,r)}$ counts $\Nf$ on the indicated interval only. The conclusion bounds the original probability of $\ev$, including when the two draws there never share a root.
+
+\textbf{Proof.} At a node predict the majority parity among continuations outside $\Nf$. On those continuations, by (\ref{test}), the error mass is either zero or $\min(u_v,w_v)$. This is bounded by $2u_vw_v/(u_v+w_v)$. Charge all $\Nf$ continuations as possible errors. At fixed parity, predict the most frequent half. Its error mass is
+\[
+ a_{v,b}-\max_q a_{v,b,q}\le
+ a_{v,b}-\frac{\sum_q a_{v,b,q}^2}{a_{v,b}}.
+\]
+Sum and apply the conditional-mean estimate. \hfill$\square$
+
+\topic{Consequences for the histories in question}
+Suppose $n\ge\Bcal 2^{-o(m)}$ and $\Pr(\ev)\ge2^{-o(m)}$. Take $\ev$ to require arbitrarily many cancellations and carry-only failures, and suppose $N_{[0,r)}\le.1M$ on it. For all sufficiently large lengths on this sequence,
+\begin{equation}
+                \boxed{\quad\Omega>M\quad\text{or}\quad\Theta>.4M.\quad}
+ \label{dichotomy}
+\end{equation}
+Otherwise the fourth row on page~\pageref{rates} contradicts the mass hypothesis. For separated comparisons the second cutoff improves to $.5M$. If the whole star at each relevant key avoids $\Nf$, the mixed third comparison is impossible. Then $\Theta=0$ and $\Omega>1.35M$ by the last row.
+
+The last conclusion needs the whole-star hypothesis. Requiring the two comparisons against $R$ to be separated leaves the third comparison unrestricted. The data on page~\pageref{keys} include precisely this configuration.
+
+\newpage
+\section{When timing constrains repeated offsets}\label{wait}
+The previous count reads from the right. We now read from the left to obtain a different restriction on the \emph{same ordinary draws}. Work first with two equal-weight words $X,Y$ at a fixed input difference modulo $2^m$. Call an odd rank displaced if its times in these words differ.
+
+At each time, before reading the next input bit, the exclusive-or of the two current parities is known. Adding $2^t$ to either input preserves the previous bits and adds the odd number $3^{W(t)}$ to the value at time $t$. Consequently there are two branches. When the counts differ the bit of the word with fewer ones, called the lagging word, can be chosen and determines both bits.
+
+\topic{A weight that tracks the minimum count}
+Put $q=1-p$. Give a branch weight $p$ when the minimum of the two running counts increases, $q$ otherwise. When counts are equal, agreeing bits have total weight $p+q=1$. On a disagreement at equal counts the two possible starts have total weight $2q<1$. Multiply each such branch by $1/(2q)$ for normalization. At unequal counts the minimum increases precisely on a one of the lagging word. Thus its next bit under the assigned weights has probability $p$ of being one. The unmodified product at any equal-weight leaf is $p^k q^{m-k}=2^{-h+O(1)}$.
+
+\topic{Predicting the parity of a displaced time}
+Match ones in order. When the counts differ, the next unmatched one of the leader has a known time. Before reading the next lagging bit predict whether the eventual time difference for this rank is even or odd. While that rank waits, every zero leaves the same word lagging. If one on the next step would make the prediction correct, the total weight for a correct prediction is at most
+\[
+         p(1+q^2+q^4+\cdots)=1/(1+q).
+\]
+For the opposite starting parity the infinite sum is $q/(1+q)$. A finite horizon can only remove successful completions. The next prediction starts after this one is resolved. This handles overlapping periods of displacement without charging one bit twice.
+
+\newpage
+\section{A bound on repeated timing patterns}\label{timing}
+\topic{Theorem 4. Errors in displaced ranks}
+Let $I$ count starts, $T$ predictions, and $E$ errors. Predict at most once per displaced rank, at the beginning of its wait, using just the offset, a fixed rule and the bits already read. One can skip a rank at that point. For $0\le\epsilon<1$ put
+\begin{equation}
+ S_\epsilon=-I\log(2q)+T\log\frac{1+q}{1+q\epsilon}
+                      + E\log\epsilon . \label{score}
+\end{equation}
+At zero take the last term to be zero if $E=0$ and $-\infty$ otherwise. At fixed offset, over all ordered weight-$k$ pairs,
+\begin{equation}
+                   \sum_{X,Y} 2^{S_\epsilon}\le 2^{h+O(1)}. \label{offset}
+\end{equation}
+
+\textbf{Proof.} Normalize starts as on page~\pageref{wait}. At a forecast, counting the wrong completions with factor $\epsilon$, the sum of weights through the next lagging one is at most $(1+q\epsilon)/(1+q)$ by the two geometric sums. Multiplication by its reciprocal restores an upper bound of one. With unequal counts a path ending before this one cannot qualify. Backward induction on the remaining time, grouping branches through each forecast in this way, gives total modified weight at most one. Divide by $p^k q^{m-k}$. \hfill$\square$
+
+\topic{Applying the theorem to an original draw}
+Use $(P,Y)$ within a draw. A label $\lambda$ specifies $w=vg$ and the rule. The signed link difference $\Delta C\equiv Aw\bmod D$ has $O(m)$ choices, giving offsets $[-\Delta C/D]_{2^m}$. Each $Y$ fixes $P$ at one offset. By (\ref{budgeteq}) its mass is at most $2^{-h+(\sigma-\eta)M+o(m)}$. Summing (\ref{offset}) over the offsets for one label gives
+\begin{equation}
+ \E\big[2^{S_\epsilon}\one_{\lambda=l}\big]\le 2^{(\sigma-\eta)M+o(m)} .
+ \label{label}
+\end{equation}
+The label itself can depend on both draws. Any information used by the rule beyond the offset and the past bits must be supplied by the label.
+
+\newpage
+\section{Testing the original comparison}\label{ordinary}
+For at most $2^{cM+o(m)}$ labels \emph{globally} on each side, average the two scores, denoted by a bar. By (\ref{label}), Cauchy--Schwarz and Markov,
+\begin{equation}
+   \Pr(\overline S_\epsilon\ge sM)\le 2^{(c+\sigma-\eta-s)M+o(m)} . \label{scoretail}
+\end{equation}
+The bound also holds for one side. On an event $\ev$ Jensen applied to (\ref{label}) separately for each label gives
+$\E_{\ev} S_\epsilon+\log P_{\ev}\le\HH_{\ev}(\lambda)+(\sigma-\eta)M+o(m)$.
+Thus a frequent pattern can cost less than the entire label range.
+
+\topic{Two rules that can see cancellations}
+The index from the right is $k-1-i$ when $i$ ones have been matched. Predict at every displaced rank within each draw.
+\begin{enumerate}
+\item Give just $w$, so $c=50044.48$ suffices. Predict odd. Success occurs exactly at a nonzero sign term. Let $B_*$ count $\Bf$ with common nonzero sign term. At each $\Lf$ at least one side has nonzero sign term. Thus $\overline T-\overline E\ge B_*+L_c/2$.
+\item Give $(v,g,g')$ on the first side and $(v',g',g)$ on the other, so $c=100090.96$ suffices. Predict odd when $d_j=d'_j$ and even otherwise. At $\Lf$ at least one side succeeds. At $\Bf$ with common zero sign each displaced side succeeds. Thus $\overline T-\overline E\ge L_c/2+\overline B_{0,\rm mov}$, counting those displaced zero-sign failures on each side.
+\end{enumerate}
+
+For $\eta\ge-o(1)$ the following cutoffs give exponential decay, even omitting the positive start term. The first two rows require cheaper global label sets.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$c$&$\overline T/M$ if $\overline E=0$&
+$(\overline T-4\overline E/.42029)/M$\\\midrule
+200&628&677\\
+1000&2393&2581\\
+50044.48&110614&119273\\
+100090.96&221045&238349\\\bottomrule
+\end{tabular}
+\end{center}
+Use $\epsilon=0,1/16$ respectively. The gains per prediction exceed $.45319,.42029$ bits, and a start gains more than $.43803$ bits.
+
+\newpage
+\section{How much cancellation must vary?}\label{variance}
+A long list of cancellations fixed by the reference and the base cannot alone explain a large family. We make this quantitative by combining (\ref{debt}) with [1, Theorem~1]. Here the predictors use the base and reference alone.
+
+\topic{Theorem 5. Dispersion within a selection}
+Condition the original law on $\ev$, put $z=M^{-1}\log(1/P_{\ev})$ and take $F=(B,R)$. Draw two new partner words $X,Y$ independently with the conditional first-placement law given $F,\ev$. Let $V_O$ be their expected number of differing sign terms. Then
+\begin{equation}
+ V_O\ge \left(20.96+\tfrac{893}{495}(\eta-z)\right)M-o(m). \label{vary}
+\end{equation}
+
+\textbf{Proof.} The base fixes $P,v$ and the bin. Thus $V_O$ is the expected Hamming distance of the signs of the two lists of odd times. Write $tM=\HH(X\mid F)$ and $D_0 M=h-\HH(X)$ in this experiment. By (\ref{debt}) and polynomial ambiguity, $t\ge a_*+\eta-z-o(1)$. The point mass bound on page~\pageref{timing} increases by at most $1/P_{\ev}$, so $D_0\le \sigma-\eta+z+o(1)$. The estimate of [1] for any label fixing a bin is
+\[
+  2.75 V_O\ge\left(19(.15)t+\tfrac{19}{18}(t-D_0)-12.56\right)M-o(m).
+\]
+Substitution proves (\ref{vary}). The result inherits the ineffective starting length of that estimate. \hfill$\square$
+
+\topic{A direct test for predictable cancellations}
+Predict the sign vector by any template depending on $B,R$. If its mean number of errors on $\ev$ is at most $xM$, the triangle inequality gives $V_O\le2xM$. Consequently
+\begin{equation}
+       P_{\ev}\le 2^{-[(20.96-2x)495/893+\eta]M+o(m)} . \label{template}
+\end{equation}
+On separated comparisons it suffices to predict the locations and signed outcomes of cancellations. All other signs agree with $R$.
+
+\newpage
+\section{What can hide the variation?}\label{alternative}
+At each $F$ and rank write $l,b,u$ for the probabilities of $\Lf,\Bf,\Qf$ in the selected first draw. First suppose $\ev$ excludes $\Nf$ throughout. Compare the two resampled alternatives of Theorem~5 directly.
+
+\topic{An exact split against a reference}
+If at least one alternative agrees with the reference sign, there is just one other possible sign by the two choices at this base. Two $\Lf$ continuations then have the same sign. When $l=1$, there can instead be two distinct cancelling signs. Let $V_{LL}$ count their expected disagreements. We obtain
+\begin{align}
+ V_O&=V_{LL}+2\E_F\sum_j l_j u_j+2\E_F\sum_j l_j b_j,\nonumber\\
+ \E N_c(X,Y)&=2\E_F\sum_j l_j b_j. \label{exactsplit}
+\end{align}
+Indeed two cancellations have equal digits, two noncancellations have equal signs, and a cancellation paired with a quiet continuation has equal digits. A cancellation paired with a carry-only continuation always differs in both. This uses no agreement of earlier times.
+
+\topic{A restriction on any nonnegligible selection}
+At budget and $z=o(1)$ at least $41.92M-o(m)$ ranks on average over $F$ must have variable sign among eligible alternatives, since each binary disagreement probability is at most $1/2$. If the last term in (\ref{exactsplit}) is small, the other two terms must account for the difference from $20.96M-o(m)$. This is a restriction even for an arbitrarily long cancellation pattern.
+
+If $\ev$ permits simultaneous disagreements, define $V_{LL}$ as before on pairs of cancellations. The first identity holds up to an additive error between zero and $2\E_{\ev} N_c$. The same is true of the second. Indeed the possible omitted pairs have at least one $\Nf$ against $R$. Both right sides count disjoint events without that outcome.
+
+\callout{The last term in (\ref{exactsplit}) uses independent continuations at the base. The quantity $\Theta$ uses continuations at the same earlier odd times. Rare prefixes have different weights in these two tests.}
+
+\newpage
+\section{Timing between resampled alternatives}\label{aux}
+The exact quotient gives a test for a different part of (\ref{exactsplit}). Use the conditional experiment on page~\pageref{variance}. For words $X,Y$ let $g_X,g_Y$ be their gaps and set
+\[
+        n_1=g_X-g_Y,\qquad
+        Z=[A n_1]_D,\qquad \lambda=(v,n_1).
+\]
+This label fixes the signed remainder difference $vn_1$ of $X,Y$. At each displaced rank whose trit of $Z$ is one, predict even. The index and the trit are known before the wait starts.
+
+\topic{Why every error is a simultaneous disagreement}
+If the two digits are equal, the difference trit is zero or two, according to the incoming borrow. This includes subtraction modulo $3^k$. A one therefore forces the two digits to differ. An odd time difference forces the two signs to differ because $P,v$ are common. In particular $E\le N_c(X,Y)$. For a separated selection only the last term of (\ref{exactsplit}) can pay for these errors.
+
+\topic{A mean bound with the original probability}
+For the resampled law write $\HH,\E$ without subscripts. The label has at most $2^{50046.48M+o(m)}$ possible values. At fixed label the input offset has polynomial ambiguity. By (\ref{offset}) and the entropy bound for weighted counting,
+\[
+  \HH(X,Y)\le \HH(\lambda)+h-\E S_\epsilon+o(m).
+\]
+Indeed, conditional on the label, take cross entropy against weights proportional to $2^{S_\epsilon}$ on the possible pairs. At $\epsilon=0$ use this only if there are no errors almost surely. Conditional independence gives
+$\HH(X,Y)\ge\HH(X)+\HH(Y\mid F)=h+(t-D_0)M$.
+Thus
+\begin{equation}
+        \E S_\epsilon\le \HH(\lambda)+(\sigma-a_*-2\eta+2z)M+o(m).
+ \label{middle}
+\end{equation}
+For instance, at budget a selection with no such errors and mean $T\ge110528M$ is exponentially small by $.45319(110528)>50046.48+\sigma-a_*$. The condition concerns the resampled alternatives. Separation against $R$ alone does not imply it.
+
+\newpage
+\section{Returning to independent partners}\label{transfer}
+The third comparison in Lemma~1 uses one base. The following estimate charges it against the actual number of simultaneous disagreements in the original population. It does not require two independent placements to share their base.
+
+\topic{Theorem 6. A bound for recurring switches}
+Let $\mu=\E N_{[0,r)}$ under the original law. For any selection $\ev$ in Theorem~3,
+\begin{equation}
+                   \boxed{\quad P_{\ev}\Theta\le\sqrt{r\mu/2}.\quad} \label{return}
+\end{equation}
+To prove this, fix $K,R$ under the original law. Write $b_j,l_j$ for the probabilities, over a fresh first draw, of $\ev$ together with $\Bf,\Lf$ respectively at $j$. They include the probability of selection. Group by base and earlier times. The function $f_0(u,w)=2uw/(u+w)$ extended by zero is homogeneous, concave and hence superadditive. Indeed $f_0=(u+w)/2-(u-w)^2/(2(u+w))$. Combining the groups in (\ref{switch}) therefore gives
+\[
+ P_{\ev}\Theta\le\E_{K,R}\sum_{j<r}f_0(b_j,l_j)
+                 \le\E_{K,R}\sum_{j<r}\sqrt{b_j l_j}.
+\]
+Take two fresh partners independently at $K$. With probability $2b_jl_j$ one qualifies as a cancellation and the other as carry only, against this same $R$. Their signs and digits must both differ, even across different bases. After ignoring the reference these partners have exactly the original law. Thus $2\E_{K,R}\sum_{j<r}b_jl_j\le\mu$. Cauchy--Schwarz proves (\ref{return}). \hfill$\square$
+
+\topic{An upper bound for the selected population}
+If $\Omega\le M$ and $N_{[0,r)}\le \rho M$ on $\ev$, with $\rho<.5$, then
+\begin{equation}
+ P_{\ev}\le\max\left\{2^{-(1.039+\eta)M+o(m)},
+              \frac{\sqrt{r\mu/2}}{(.5-\rho)M}\right\}. \label{upper}
+\end{equation}
+Indeed if $\Theta\le(.5-\rho)M$ apply Theorem~3. Otherwise apply (\ref{return}). For separated comparisons take $\rho=0$. In particular if $\mu=o(m)$, this whole range of half corrections contributes $o(m)$ at budget.
+
+\newpage
+\section{Testing uncertainty on both sides}\label{corners}
+The alternative $\Omega>M$ concerns even differences of odd times. We now test their effect on later carries of the \emph{original} independent partners. The first step is a finite inequality that uses the three possible carry residues.
+
+\topic{Lemma 7. Two distributions of sign and digit}
+Draw $(O,d)$ and $(O',d')$ independently from any two distributions on $\trit^2$. Write $b,l,n$ for the probabilities of $\Bf,\Lf,\Nf$. Put $C=d-O$, $C'=d'-O'$ in $\trit$ and
+\[
+       D_1=1-\sum_c\Pr(C=c)^2,\qquad D_2=1-\sum_c\Pr(C'=c)^2.
+\]
+These measure variation in each carry separately. Then
+\begin{equation}
+        D_1D_2\,b l\le 2n(b+l),\qquad
+        D_1D_2\min(b,l)\le4n . \label{four}
+\end{equation}
+Here $n$ denotes a probability only within this local calculation. The second inequality follows from the first since $bl/(b+l)\ge\min(b,l)/2$ when $b+l>0$. Page~\pageref{certificate} gives a finite proof.
+
+\topic{Why two varying carries matter}
+Take two possible cells on each side, with distinct carries within each side. If none of the four comparisons has $\Nf$, all four cells have a common sign or a common digit. Indeed, two cells in the same row force the other side into that row. The same holds for a column. Otherwise two cells in different rows and columns force the other side onto the opposite diagonal of their rectangle. Since the two nonzero differences in $\trit$ agree up to sign, one diagonal has constant $d-O$. This contradicts the carry condition.
+
+\callout{If $D_1D_2>0$ and $n=0$, a single rank can allow cancellation or carry only, but cannot allow both. Inequality (\ref{four}) measures the exception when a little simultaneous disagreement is allowed. The distributions can change at every rank.}
+
+\newpage
+\section{A finite certificate and an analytic check}\label{certificate}
+\topic{Proof of Lemma 7 by counting indices}
+Sample four cells independently from the first distribution and four from the second. Condition on the two multisets. Index each from 1 to 4, including repeated entries separately. For each ordered choice $i\ne k,\ j\ne t$, compare cell $i$ on the left with $j$ on the right, then $k$ on the left with $t$ on the right. There are $144$ choices. Compute two counts.
+\begin{itemize}
+\item $U$ counts outcomes $\Bf,\Lf$ in order, requiring also different carries on the two unused indices of each side.
+\item $V$ counts $\Nf$ followed by either $\Bf$ or $\Lf$, with no condition on unused indices.
+\end{itemize}
+
+The complete finite check gives $U\le2V$ in all $\binom{12}{4}^2=245025$ cases, with 432 positive equalities. The following loop specifies the certificate in \texttt{trit\_tables()} of the checker.
+\begin{center}
+\begin{minipage}{.95\linewidth}\small\ttfamily
+for each pair of sorted 4-tuples from the 9 cells\\
+\phantom{xx}form B,L,N lists of index pairs by sign and digit\\
+\phantom{xx}U = count disjoint pairs in B x L with both unused\\
+\phantom{xxxxxx}carry pairs unequal within their own sides\\
+\phantom{xx}V = count disjoint pairs in N x (B union L)\\
+\phantom{xx}assert U <= 2*V
+\end{minipage}
+\end{center}
+Disjoint means distinct left indices and distinct right indices. By exchangeability $\E U/144=blD_1D_2$ and $\E V/144=n(b+l)$. This proves (\ref{four}). \hfill$\square$
+
+\topic{A proof with constant six using no computation}
+For two samples per side, the probability of distinct carries within both sides and no cross $\Nf$ is at least $D_1D_2-4n$. By page~\pageref{corners} they share a row or column. A fresh independent pair of type $\Lf$ in the row case, or $\Bf$ in the column case, forces some $\Nf$ between old and new samples. There are four such comparisons. Thus $(D_1D_2-4n)\min(b,l)\le4n$. Use $\min(b,l)\le1/2$.
+
+\newpage
+\section{A product bound on one pair of histories}\label{product}
+At each rank to be tested, disclose information from each partner separately after fixing the key. Use a fixed sequence of disclosures, keeping everything previously read. Require that past tested outcomes be known before the next test. The draws are conditionally independent at every such stage since the disclosed data impose separate restrictions. Use the original law before selecting any comparisons.
+
+At the present rank compute $\beta_j,\ell_j,\xi_j$ (the local $b,l,n$) and $W_j=D_{1,j}D_{2,j}$ from the two conditional distributions in Lemma~7. Predict the more probable of $\Bf,\Lf$ (choose $\Lf$ at a tie). Let $E_j=1$ if the other one occurs and zero otherwise. Neither $\Qf$ nor $\Nf$ counts as a prediction error.
+
+\topic{Theorem 8. Repeated errors with few simultaneous disagreements}
+For $0\le\epsilon<1$ and $N$ simultaneous disagreements on the tested ranks,
+\begin{equation}
+     \boxed{\displaystyle
+      \E\left[\epsilon^N\prod_{j:E_j=1}
+            \big(1+(1-\epsilon)W_j/4\big)\right]\le1 .}
+ \label{wealth}
+\end{equation}
+Interpret $0^0=1$. Conditional on all disclosures before a test the mean new factor is
+\[
+    1-(1-\epsilon)\xi_j+(1-\epsilon)(W_j/4)\min(\beta_j,\ell_j)\le1
+\]
+by (\ref{four}). Iterate conditional expectations. This uses the actual past, even on histories where earlier changes cancelled. \hfill$\square$
+
+\topic{Numerical meaning}
+Suppose $D_{1,j},D_{2,j}\ge1/2$ at $s$ or more prediction errors. With $N=0$ the probability is at most $(16/17)^s$. With $N\le u$ it is at most $2^u(32/33)^s$ by using $\epsilon=1/2$. Both are unconditional bounds on the joint event. The ranks can be scattered. More generally, for $N=0$,
+\begin{equation}
+  \Pr\left(N=0,\quad\sum_{j:E_j=1} W_j\ge x\right)\le(4/5)^x,
+ \label{weighted}
+\end{equation}
+since $\log(1+w/4)\ge w\log(5/4)$ on $[0,1]$.
+
+\newpage
+\section{How even shifts enter the product}\label{delayed}
+At each base disclose $b_0$ first. Before testing $j\ge1$ suppose the earlier times through $j-2$ and $b_{j-1}$ are known. Reveal $q_{j-1},b_j$ to do the test. The earlier digit $d_{j-1}$ was already known, while $C_j$ is an invertible affine function of $q_{j-1}\bmod 3$. Indeed the power of two at the previous position is a known power times $4^{-q_{j-1}}$, and $4^{-q}\equiv1-3q\bmod9$. Divide the carry recursion by three as in (\ref{digit}). The slope is nonzero since $v$ is a unit.
+
+Thus $D_{1,j},D_{2,j}$ in (\ref{wealth}) are exactly the two conditional probabilities that independent completions on the respective sides use different residues of the previous half. The test uses both genuine placement distributions, with the exact bin condition already imposed.
+
+\topic{Differences hidden for several digits}
+Fix $a\ge0$, let $j=i+a+1<k$ and know the times before $i$. On each side disclose $b_i$, $q_i\bmod 3^a$ and the intervening zero counts $z_{i+1},\ldots,z_{i+a}$. With these fixed, varying $q_i$ by $\Delta$ shifts all those odd times, including time at $i$, by $-2\Delta$. The change of the partial sum of the signed terms through $j-1$ is
+\[
+       \frac{3^i(4^{-\Delta}-1)}{v}
+                     \sum_{s=0}^a 3^s2^{a_{i+s}(Y)} .
+\]
+The sum is a unit at three. For $\Delta\ne0$ the valuation of $4^{-\Delta}-1$ is $1+\operatorname{ord}_3\Delta$, by cubing successively and using the geometric sum for a power prime to three. So all earlier digits are unchanged. The carry at $j$ differs modulo three exactly when the next trit of $q_i$ differs.
+
+Now disclose $q_i,b_j$ and test $j$. Continue with $i$ replaced by $j$. This proves (\ref{wealth}) on each of the $a+1$ progressions of tested ranks. For $N_c=0$ on the whole history, (\ref{weighted}) for a total weight $x$ across the progressions holds with exponent $x/(a+1)$ by H\"older's inequality applied to their factors. Their tests need no independence.
+
+\newpage
+\section{Combining the tests with the quotient}\label{combined}
+Fix an integer $h_0\ge0$ and $\delta>0$. At each $1\le j<r$ consider every delay $0\le a\le\min(h_0,j-1)$ on page~\pageref{delayed}. Use $W_j^{(a)}$ for its weight, always computed under the original law. It is known from $B,R$ and the first word's earlier odd times.
+
+For a selection $\ev$ count a rank in $\Lambda$ if both $\Bf$ and $\Lf$ occur among selected continuations at the node on page~\pageref{tree} and \emph{all} those weights are below $\delta$. Write $T_*=(h_0+1)(h_0+2)/2$.
+
+\topic{Corollary 9. A bound independent of the global mixed count}
+If $N_c=0$ on $\ev$, $\Omega\le M$ and $\E_{\ev}\Lambda\le\lambda M$ with $0\le\lambda<1$, then
+\begin{equation}
+ \boxed{\displaystyle P_{\ev}\le\max\left\{
+       2^{-(1.039+\eta)M+o(m)},\
+       (4/5)^{\delta(1-\lambda)M/(2T_*)}
+                   \right\}.} \label{combine}
+\end{equation}
+
+\textbf{Proof.} Use the mode for each half as in Theorem~3. Predict the unique eligible parity whenever possible, including rank zero. On nodes counted in $\Lambda$ use the majority parity. This costs at most $\lambda M/2$ mean errors. Elsewhere with two choices, choose a test of weight at least $\delta$, breaking ties by smallest eligible delay. By Lemma~1 its forecast of $\Bf$ or $\Lf$ specifies the parity. A wrong parity is an error of that test.
+
+For each fixed delay and progression let $S$ be its sum of error weights. By (\ref{wealth}) at zero, $\E[\one_{\ev}(5/4)^S]\le1$. Jensen gives $\E_{\ev} S\le\log(1/P_{\ev})/\log(5/4)$. Sum over the $T_*$ progressions and divide by $\delta$ to bound the remaining mean errors. If the total mean is at most $.5M$ apply Theorem~2. Otherwise rearrangement gives the second bound. \hfill$\square$
+
+In particular, for delays $0,1,2$, threshold $1/4$ and $\lambda=1/2$, the second term is $(4/5)^{M/96}$. No scarcity of $\Nf$ outside the selection is assumed. The argument pays for all tests even though the decoder chooses locally.
+
+\topic{Allowing some simultaneous disagreements}
+Use only ranks below $r$. If $\E_{\ev}N_{[0,r)}=\rho M$, charge each such outcome as a possible error, predicting among the other outcomes as before. With $\epsilon=1/2$, Jensen in (\ref{wealth}) gives $\E_{\ev} S\le (z+\rho)M/\log(9/8)$ on each progression, where $z=\log(1/P_{\ev})/M$. Thus outside the first bound in (\ref{combine}),
+\[
+         \rho+\lambda/2+\frac{T_*(z+\rho)}{\delta\log(9/8)}>.5 .
+\]
+In particular $z,\rho=o(1)$ at budget force $\E_{\ev}\Lambda\ge M-o(m)$ when $\Omega\le M$.
+\newpage
+\section{A census at the entropy depth}\label{census}
+We used two finite tests. The first keeps the true depth and imposes just the scalar arithmetic. Enumerate all surviving words of the minimum weight, grouped by the exact quotient in (\ref{bin}). In a bin take a distinguished $P$ and two other words $X,Y$ with
+\[
+     0<|\nu(Y)-\nu(P)|<|\nu(X)-\nu(P)|.
+\]
+Compare the two histories with this common $P$, using the absolute gap as $g$ and its sign as $v$ on each side. There is no common fine profile, private triple or key table requirement in this test.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&Words&Occupied bins&Comparisons&Separated\\\midrule
+27&663,535&653,075&176&0\\
+29&1,900,470&1,859,679&1,405&0\\
+31&5,936,673&5,918,469&93&0\\
+32&13,472,296&13,281,155&3,207&0\\
+33&13,472,296&13,415,265&666&0\\
+34&39,993,895&39,340,788&17,252&16\\\bottomrule
+\end{tabular}
+\end{center}
+The census runs from 8 to 34 inclusive. All 16 separated comparisons are in different bins at $m=34$, where $(k,h,r)=(22,31,3)$. They all have remainders $(1,23,2)$ in the order $(P,X,Y)$.
+
+\topic{A comparison with four cancellations}
+Encode the parity at time $i$ by bit $i$ of an integer. In bin $261693967$ take
+\[
+          (P,X,Y)=(3718594479,\ 1893530111,\ 6696783871).
+\]
+Here are the low trits first and the complete sequence of outcomes.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+$[2^{65}\cdot22]_{3^{22}}$&\texttt{2020011212112021020202}\\
+$[2^{65}\cdot 1]_{3^{22}}$&\texttt{2120021211211101112210}\\
+Outcome&\texttt{QBLLLBQLQBBQBBBQBBBQBB}
+\end{tabular}
+\end{center}
+The twelve failures are all carry only. The four changes of sign term all cancel, including three consecutive changes immediately after the first failure.
+
+\newpage
+\section{What recurs in the sixteen bins?}\label{recurs}
+In the full $m=34$ census there are 895 comparisons with signed gaps $(22,1)$. All 895 have the same \emph{integer} link differences,
+\begin{equation}
+       C(X)-C(P)=-39233344336,\qquad
+       C(Y)-C(P)=-24605922640 . \label{links}
+\end{equation}
+Thus both input offsets, all the digits and the set of twelve ranks with differing digits are fixed. The sign histories still vary.
+
+\begin{center}
+\begin{tikzpicture}[x=1.9cm,y=.0098cm]
+\foreach \y in {0,100,200,300}{
+\draw[slate!25] (-.5,\y)--(6.52,\y);
+\node[anchor=east,text=slate,font=\sffamily\footnotesize] at (-.55,\y) {\y};}
+\foreach \x/\y in {0/16,1/76,2/283,3/278,4/180,5/56,6/6}{
+\ifnum\x=0 \def\barcolor{sea}\else \def\barcolor{ink!76}\fi
+\fill[\barcolor] (\x-.30,0) rectangle (\x+.30,\y);
+\node[above,text=\barcolor,font=\sffamily\bfseries\small] at (\x,\y) {\y};
+\node[below,text=slate,font=\sffamily\small] at (\x,0) {\x};}
+\node[text=ink,font=\sffamily\small] at (3,-90) {Ranks with simultaneous disagreement per comparison};
+\end{tikzpicture}
+
+{\small\color{slate}Numbers of scalar comparisons with the two fixed differences in (\ref{links}).}
+\end{center}
+
+\topic{How can the carry vary when the signs agree?}
+Among the sixteen with $N_c=0$, five have two cancellations, ten have three and one has four. At 132 of the $16\cdot12=192$ carry-only failures, the odd times of $X$ and $Y$ are literally identical. At the remaining 60 they differ by a nonzero even integer. In the former group the two new integer contributions coincide exactly. Every such failure is inherited from earlier ranks.
+
+\callout{These examples rule out the scalar assertion that a common exact quotient and fixed integer offsets force a simultaneous disagreement. They give no estimate for the number of genuine key pairs at the entropy depth.}
+
+\newpage
+\section{The genuine key tables at reduced depth}\label{keys}
+The second test keeps both terminal tables and the signed compatibility check of [3, pp.~22--24]. It uses $m=52,k=33$ with reduced depth $h=4$ and the exact quotient at that depth. There are 38 first keys, 1,014 directed pairs and 28,310 ordered comparisons including the diagonal. Each comparison at $K$ has mass $1/(1014T_K)$, with one uniform allowed face per directed pair.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L_c$&Separated&Common face&Same orientation&Half vector repeats\\\midrule
+1&420&420&392&33\\
+2&274&272&258&16\\
+3&122&120&114&12\\
+4&116&116&110&21\\
+5&58&58&48&6\\
+6&2&2&0&0\\\midrule
+Total&992&988&922&88\\\bottomrule
+\end{tabular}
+\end{center}
+The middle columns ask whether the two partners can use a common face and whether their directions agree, separately. Neither condition is imposed. The last column asks if at some eligible face of the first partner there is a different first partner of the same orientation and with the same nine halves, also separated against this reference.
+
+\topic{The weighted answers}
+The probability of separation is $3.50953\%$. Given separation, the mean counts are $8.45755$ carry-only failures and $2.12494$ cancellations. Of the failures, $7.32787$ on average have common sign term zero.
+
+Condition on separation, first face, first orientation, key and reference. Use the nine varying odd ranks $16,\ldots,24$ and preceding time 25. Predict each parity by its weighted majority given all earlier times, then the half by its mode given the parity as well. Break ties toward the smaller value. The mean errors per comparison are $.10768$ and $.10157$ respectively, counting all nine halves. The conditional probability of a repeated half vector at the \emph{drawn} face is $.07180$. The corresponding $\Theta,\Omega$ are $.13734,.12849$. The two resampled alternatives of (\ref{exactsplit}) average $.41125$ simultaneous disagreements. The asymptotic cutoffs do not apply at this depth.
+
+\newpage
+\section{Two separated comparisons sharing a face}\label{example}
+The following example uses the middle-word encoding of [3]. A number $u$ specifies the thirteen varying bits starting at time 11. In the three private words append respectively $14,38,7$ above these bits in the middle piece. Use the first unit coordinate. The key, reference and alternatives have codes
+\[
+             u=1663,\quad R=7579,\quad X=6635,\quad Y=6589 .
+\]
+The face $(1,0,2)$ in the zero-based ordering of the verification code is available to all three pairs with first key $u$. The two alternatives have the same orientation. Their zero counts between successive odd times, read from the right, are
+\begin{align*}
+ z(X)&=(1,0,2,0,0,0,1,1,0),\\
+ z(Y)&=(1,0,2,0,1,0,0,0,1).
+\end{align*}
+Both half vectors are $(0,0,1,0,0,0,0,0,0)$. At the first different time, rank 20, the two gaps have opposite parity. Here are all outcomes from rank 16 through 32. The earlier sixteen ranks are quiet.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Comparison&Outcomes\\\midrule
+$X$ against $R$&\texttt{QQQL\textcolor{sea}{\textbf{L}}LBBBBBQQQBBQ}\\
+$Y$ against $R$&\texttt{QQQL\textcolor{sea}{\textbf{B}}BBLBBQQBQQBQ}\\
+$X$ against $Y$&\texttt{QQQQ\textcolor{sea}{\textbf{N}}NQNBQBQBQBQQ}\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Why a third comparison matters}
+The two comparisons with the reference have no simultaneous disagreements. Between the alternatives there are three. Only the first is forced by the first different time. A hypothesis excluding simultaneous disagreements just against the reference permits both branches, even on one face and with the entire vector of halves fixed.
+
+The checker also finds alternatives whose first differing times differ evenly.
+
+\topic{The two-sided forecast}
+Keep faces hidden and disclose each direction and the successive gaps as on page~\pageref{delayed}. The varying gaps and digits do not depend on the face here. Of 992 separated comparisons, 968 have some $W_j>0$ on ranks 17--24 and 520 make an error there with positive weight. For ranks 16--24 together the left side of (\ref{wealth}) at zero is $.094197$ under the original law. Rank 16 has zero carry variation and can still give $\Nf$.
+
+\newpage
+\section{The remaining estimate}\label{open}
+The sufficient cumulative bound of [1, (26)] on an excessive sequence is
+\begin{equation}
+       \E\big[(B_c+N_c)\one_{J>20M}\big]
+                  \ \stackrel{?}{\le}\ 91.30M+o(m). \label{remain}
+\end{equation}
+The small-$J$ contribution has already been bounded in [1]. Consider here any selection $\ev$ inside $J>20M$ with $N_{[0,r)}\le .1M$. If its contribution is not $o(m)$, then on a subsequence $P_{\ev}$ is bounded below by a positive constant since $B_c+N_c\le k$. Along that subsequence the following are necessary.
+\begin{itemize}
+\item Any prediction of the sign vector from base and reference alone makes at least $10.48M-o(m)$ mean errors. For complete separation this counts mistakes in predicting signed cancellations.
+\item Even after revealing the previous times, either $\Omega>M$ or $\Theta>.4M$ by (\ref{dichotomy}). In the latter case the original population has
+\[
+      \mu \ \ge\ 2(P_{\ev}\Theta)^2/r
+            \ >\ 10^{-5}P_{\ev}^2 M
+\]
+by (\ref{return}). For complete separation the last constant can be increased to $.0000158$.
+\item If $\E_{\ev}N_{[0,r)}=o(m)$ and $\Omega\le M$, Corollary~9 requires
+\begin{equation}
+     \E_{\ev}\Lambda\ \ge\ M-o(m) \label{left}
+\end{equation}
+for every fixed delay limit $h_0\ge0$ and $\delta>0$ as on page~\pageref{combined}. At these ranks both outcomes recur at the same earlier times. At each tested delay at least one side has carry disagreement probability below $\sqrt\delta$. The side may change with the delay.
+\end{itemize}
+
+\topic{What would improve the bound}
+One needs to control either many distinct next powers of four at fixed parity in (\ref{half}), or the concentration in (\ref{left}) when both outcomes recur. In the first case the two sides can vary at different ranks. In the second, restricting to a common past can make a rare continuation important. A proof must account for the weights of those pasts. The tests here also leave open comparisons with many simultaneous disagreements.
+
+\callout{The results remove predictable histories and quantify a necessary recurrence for the others. They give no general upper bound on $\Omega$ or $\mu$. Equation (\ref{remain}), the rank-two population bound and the full uniform ATG price target $45m+o(m)$ remain open.}
+
+\newpage
+\section{Verification and references}\label{check}
+From the repository root, run \texttt{make reproduce-separated} for the tables and checks, then \texttt{make separated} for the PDF. The ordinary \texttt{make check} runs the independent checks against the stored tables.
+
+\topic{What is checked}
+\begin{itemize}
+\item \texttt{src/separated\_census.cpp} reads bits forward with the affine recurrence, then in a separate run chooses odd times backwards with the direct link sum. The two runs agree on \texttt{data/separated\_census.csv} and \texttt{data/separated\_offsets.csv}. The first two survival bits are always one. Packing the remaining bits and the quotient into one integer saves memory.
+\item \texttt{src/separated.py} computes \texttt{data/separated\_keys.csv}. The last ten columns are unconditional probabilities or contributions to means multiplied by $10^9$ and rounded. The face probabilities use the inverse number of allowed faces of the first directed pair.
+\item \texttt{src/check\_separated.py} uses rational bounds for the constants. At length seven it tests 20,774 combinations of offset, weight, forecast vector and error penalty on 3,432 equal-weight pairs, with $p=63/100$. It verifies the 895 triples directly, rebuilds the graph with literal face sets, and checks the two branch types and the weighted predictions. The finite certificate on page~\pageref{certificate} and 3,872 delayed differences at five depths are checked separately. These finite tests supplement the proofs.
+\end{itemize}
+
+\topic{Earlier notes in this repository}
+\begin{enumerate}[label={[\arabic*]}]
+\item \old{odd-queues}{Odd ranks and carry-only failures}. Pages 2--5 give the law, counts and sign dispersion estimate. Pages 15--16 and 24 give the preceding reduction.
+\item \old{carry-windows}{Signed carry windows}. Integer carries, signed comparisons and terminal arithmetic.
+\item \old{divisor-lists}{Common divisors across progressions}. Line families, placement counts and the length-52 key tables.
+\end{enumerate}
+The links use the repository revision immediately preceding this note.
+\end{document}
