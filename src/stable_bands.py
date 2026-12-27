@@ -68,7 +68,7 @@ def splits(edges, raw):
                         yield a, b, c, d, max(sizes[a], sizes[b], sizes[c], sizes[d])
 
 
-def stable(edges, groups, volumes, r, denom):
+def stable_masks(edges, groups, volumes, r, denom):
     """Parallel updates of all masks. One bit represents four orientations."""
     masks = list(edges.values())
     costs = [u.bit_count() for u in masks]
@@ -107,7 +107,7 @@ def stable(edges, groups, volumes, r, denom):
         if first is None:
             first = n
         if nxt == masks:
-            return (
+            return nxt, (
                 first,
                 n,
                 len(left),
@@ -116,6 +116,10 @@ def stable(edges, groups, volumes, r, denom):
                 len(valid),
             )
         groups, masks = valid, nxt
+
+
+def stable(edges, groups, volumes, r, denom):
+    return stable_masks(edges, groups, volumes, r, denom)[1]
 
 
 def rows():

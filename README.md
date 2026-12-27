@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Signed differences across both triples (PDF)](output/pdf/cross-histories.pdf) · [LaTeX source](note/cross-histories.tex) · [Matching counts](data/cross_histories.csv) · [Moment bounds](data/cross_moments.csv)
+
 [Counting stable pairs by their projections (PDF)](output/pdf/stable-bands.pdf) · [LaTeX source](note/stable-bands.tex) · [Directed pairs](data/stable_bands.csv) · [Moment bounds](data/band_moments.csv)
 
 [Recurring lists of complete keys (PDF)](output/pdf/key-lists.pdf) · [LaTeX source](note/key-lists.tex) · [Three-key counts](data/key_lists.csv) · [Four-key counts](data/key_grids.csv)
@@ -76,7 +78,7 @@
 
 [Original research note (PDF)](output/pdf/atg-collatz.pdf) · [LaTeX source](note/atg-collatz.tex)
 
-**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.609594m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
+**Research status.** The uniform ATG price bound for the 48-row tensor at the unit equilateral placement with $1/\log_2 3\le k/m\le0.636$ is now $\mathcal P\le45.609590m+o(m)$. The target $45m+o(m)$ remains open. Counting starts directly gives $\max_u h_u\le2^{0.93350281m+o(m)}$ for two successive blocks, improving on the exponent $0.946$ sought in Proposition 5 of the original note. This holds for every upper address, including $u=1$. Both bounds are asymptotic. The earlier strict price bound holds through $m=419$ and the separate exclusion of nine mutually separated endpoints holds through $m=122$. Divergence and nontrivial positive cycles remain open.
 
 ## Does the trefoil determine the site geometry?
 
@@ -93,6 +95,14 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How often can both endpoints have large completion counts?
+
+[Signed differences across both triples](output/pdf/cross-histories.pdf) addresses equation (24) on page 19 of [Counting stable pairs by their projections](output/pdf/stable-bands.pdf). In the minimum-weight comparison, the two nines share six words. Match their remaining triples in any of six ways and record the three signed differences, piece by piece, together with the five shared differences. Write $M=10^{-6}m$ and let $L$ be the directed loss.
+
+* **Simultaneous tests.** Theorem 3 counts the pairs detected by a single forest on the twelve positions. Each free history can be tested conditionally on earlier ones. This includes edges between the two private triples. Shared edges enter the count only once. Theorem 2 counts the pairs with few repetitions under any matching.
+* **A necessary condition for exponential excess.** At rank two almost every pair in such a band would need its matching in remainder order to recur across more than $2^{99573M+L}$ distinct first triples of histories and more than $2^{0.646066m}$ quotient bins. At rank one the thresholds are $2^{49552M+L}$ and $2^{0.596044m}$. Page 9 shows why counting displacement vectors using the conserved equations alone cannot improve their exponents. The open population estimate after the joint tests is equation (26) on page 21.
+* **Unconditional bounds.** Proposition 6 covers pairs with active-root loss at least $263.003M$ at either endpoint. With the refined choice of axes the remaining upper bounds on the excess exponent are $263.003M$, $178.606M$ and $79.534M$ in rank order. Independently, Theorem 7 improves the uniform price coefficient to $45.609590$. The target $45$ remains open.
 
 ### How many pairs survive in one loss band?
 
@@ -486,11 +496,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-eight PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys and Counting stable pairs by their projections use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All thirty-nine PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections and Signed differences across both triples use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists and the new price and population rates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals and the new price and population rates. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -505,6 +515,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make cross-histories` | Compile the note on simultaneous completion counts and matching multiplicities. |
+| `make reproduce-cross-histories` | Regenerate and compare 919 moment entries and 468 matching counts, then verify the estimates. |
 | `make stable-bands` | Compile the note on counting stable pairs in each loss band. |
 | `make reproduce-stable-bands` | Rebuild and compare 612 moment entries and 78 directed counts, then check the bounds and deletions. |
 | `make key-lists` | Compile the note on joint losses and recurring lists of complete keys. |
@@ -560,7 +572,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 90 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 92 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -568,7 +580,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all thirty-eight PDFs. |
+| `make note` | Render the thirty-four vector figures and compile all thirty-nine PDFs. |
+
+### Signed differences across both triples
+
+* [The matching counts](src/cross_histories.py) compare all six permutations after repeated deletions in the [78 directed settings](data/stable_bands.csv) at length 52 and reduced depth 13. In one example 31,010 pairs survive and 358 repeat their signature in remainder order. In each of the 15 nonempty settings, every pair has a unique signature in at least one matching. These are [finite diagnostics](data/cross_histories.csv). They omit the asymptotic entropy and sublist tests.
+* [The moment computation](src/cross_moments.py) uses depth 202 for orders 7 through 10 and depth 96 for order 2. The [checker](src/check_cross_histories.py) uses the [integer upper sums](data/cross_moments.csv) to verify the rates by rational bounds. It also reconstructs the finite counts from whole links, checks the fibers for all 36 pairs of matchings and tests the normal calculations.
 
 ### Counting stable pairs by their projections
 

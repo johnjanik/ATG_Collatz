@@ -87,7 +87,7 @@ def tables(keys):
     size.cache_clear()
 
 
-def verify(edges, masks, m, quads, size, demand, den):
+def verify(edges, masks, m, quads, size, demand, den, *, placements=None):
     # Count missing support by unions and pairwise intersections of split
     # masks. When a split fails its own quota it is gone permanently.
     area = [size(x) for x in m]
@@ -121,6 +121,10 @@ def verify(edges, masks, m, quads, size, demand, den):
             first = sum(t > 0 for t in trial)
         if trial == current:
             live = [e for e, t in zip(edges, trial) if t]
+            if placements is not None:
+                placements.update(
+                    (e, 4 * size(t)) for e, t in zip(edges, trial, strict=True) if t
+                )
             return (
                 len(edges),
                 4 * sum(area),
