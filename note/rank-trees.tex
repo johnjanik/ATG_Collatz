@@ -1,0 +1,806 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Trees of common ranks},pdfsubject={Simultaneous recurrence of six weighted Collatz products}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Trees of common ranks}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rank two and the terminal quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\trit}{\mathbb F_3}
+\newcommand{\old}[2]{\refnote{b5f3c15b31cea818143441051b8e5dbb144693d9}{#1}{#2}}
+\newcommand{\ev}{\mathcal A}
+\newcommand{\pv}{\star}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ut}{\mathcal U}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Sct}{\mathcal S}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\EE}{\mathcal V}
+\newcommand{\Div}{D_2}
+\begin{document}
+\newcommand{\bits}{\mathsf b}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\capI}{\mathsf p}
+\newcommand{\col}{\chi}
+\newcommand{\tup}{\tau}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+{\sffamily\bfseries\fontsize{25}{28}\selectfont\color{ink}Trees of common ranks\par}
+{\sffamily\large\color{sea}Simultaneous recurrence of the six weighted products\par}
+
+\callout{Can different ranks in equation (35) of [1, p.~33] keep using unrelated witnesses? A linear contribution forces whole binary trees of choices. Every branch of a tree must use the same ranks and the same incoming carries against a common set of actual references.}
+
+\section{What the count now forces}
+Put $M=10^{-6}m$. The original weights matter throughout, even when one key has many more placements than another. We obtain three restrictions.
+\begin{enumerate}
+\item \textbf{An exact criterion.} The six-product sum is sublinear exactly when deleting a vanishing probability of full comparisons leaves only trees of sublinear depth. Theorem~15 gives a second criterion that prevents reusing weight across schedules.
+\item \textbf{A simultaneous count.} Under the positive-probability selection of [1, p.~13], some positive mass must support more than $2^{.98M}$ rank sets of size $\floor{.50M}$ each. For each set there are more than $2^{15.42M}$ disjoint trees and $2^{15.92M}$ common references at one pair of bases. Different alternatives must differ in more than $M$ positions on \emph{each} of the 54 blocks of Corollary~7 there.
+\item \textbf{An arithmetic exclusion.} On every sufficiently long observation the integer link differences at the splits must span many independent directions. This gives an upper bound on the part of the sum that admits low-dimensional differences, even chosen after seeing the comparison.
+\end{enumerate}
+
+The count at full depth with unrestricted differences is still open. Page~\pageref{open} specifies what would suffice and how this relates to the uniform ATG bound.
+
+\newpage
+\section{The two actual draws}\label{setup}
+Use binary logarithms, $\alpha=\log 3$, $k=\ceil{m/\alpha}$, $h=\floor{m\ent(k/m)}$ with $\ent$ binary entropy, $D=3^k$, $A=2^{m+h}$. Set
+\[
+ V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\quad
+ r=\floor{\log_3(2V+1)},\qquad G=3^r,\quad J_G=\log G .
+\]
+A parity word $X$ records $m$ shortcut steps, $(3x+1)/2$ on odd integers and $x/2$ on even ones. Write $W_X(t)$ for the weight before $t$, with $W_X(m)=k$ and $e_t=\alpha W_X(t)-t\ge0$. In decreasing order its ones have times $a_l(X)$ starting at rank zero. Define
+\[
+ C(X)=\sum_{l<k}3^l2^{a_l(X)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\quad 0\le\nu<G .
+\]
+Use least residues. A bin fixes the exact quotient $z$. Fixing also $\nu$ leaves $O(m)$ possible words by $C(X)\le kD/3$ and the input residue $[-C(X)/D]_{2^m}$.
+
+Keep the rank-two class, common profile, original keys, changes, families, surviving tables and placements of [2, pp.~2--3]. Among $n$ directed pairs choose $K$ with probability $T_K/n$ for $T_K$ partners. Independently twice given $K$, draw a uniform partner and then a uniform placement of that pair. Write $\omega,R$ for the results and $\prob_0$ for this law.
+
+The first base $B$ fixes $K$, the six shared words, anchor, first private triple $P$, direction $v$, slot conventions, changes, family and bin. The partner triple $Y$ satisfies
+\begin{equation}
+ \nu(Y_i)-\nu(P_i)=v_i g,\qquad C(Y_i)-C(P_i)\equiv A v_i g\pmod D,
+ \quad 0<g<G .\label{terminal}
+\end{equation}
+All $v_i$ are nonzero and $v$ is primitive. At fixed $B$ any one $Y_i$ determines $g$ and hence $\omega$ up to polynomial ambiguity [2, p.~3]. The reference has its own base $B'$ and its own triple.
+
+\newpage
+\section{The six products and an actual hit}\label{marks}
+Let $\pv$ be the first slot with $3\nmid v_\pv$ and let $d_j$ be trit $j$ of $[Ag]_D$, from the low end. At $j<r$ a detailed node $u$ gives $B$ and all pivot times $a_l(Y_\pv)$ for $l<j$. In $\trit$ write
+\[
+ s=\frac{(-1)^{a_j(P_\pv)}}{v_\pv},\qquad
+ O=\frac{2^{a_j(Y_\pv)}-2^{a_j(P_\pv)}}{v_\pv}\in\{0,s\},\qquad c=d_j-O .
+\]
+Here $c$ is known at $u$ by (\ref{terminal}) since the past gives $[Ag]_{3^j}$ and the next contribution is $O$ [1, p.~3]. The two possible cells are $(0,c)$ and $(s,c+s)$. Against either cell of
+\[
+                     E(s,c)=\{(0,c+s),(s,c)\}
+\]
+one choice agrees only in $O$ and the other only in $d_j$.
+
+Set $a=\max(0,j-L+1)$. Let $x$ give $B$ and pivot times before rank $a$, and let $y$ give reference cells $(O',d')$ before $a$. Put $t(u)=\min_b\prob_0(O=b\mid u)$ over $b=0,s$ and define
+\[
+ m_c(x)=\E_0[t(u)\ind_{c(u)=c}\mid x],\quad m(x)=\sum_c m_c(x),\qquad
+ q_{s,c}(y)=\prob_0((O'_j,d'_j)\in E(s,c)\mid K,y).
+\]
+For $0\le\epsilon<1/3$ the two gates are
+\[
+ F_c(x):\ m_c(x)\ge(1-\epsilon)m(x)>0,\qquad
+ Q_{s,c}(y):\ q_{s,c}(y)\ge 1-\epsilon .
+\]
+The zero case omitted from $F_c$ has zero weight. Equation (35) of [1] asks for vanishing after division by $m$ of
+\begin{equation}
+ \Sct=\sum_{j<r}\E_K\sum_{s,c}
+ \underbrace{\E_0[m_c(x)\ind_{s(x)=s}\ind_{F_c(x)}\mid K]}_{A_{K,j,s,c}}
+ \underbrace{\prob_0(Q_{s,c}(y)\mid K)}_{B_{K,j,s,c}} .\label{six}
+\end{equation}
+
+\newpage
+\section{Working with fixed marks}\label{freeze}
+Mark $u$ against $R$ when $F_c(x),Q_{s,c}(y)$ both hold at the actual $s,c$ of $u$ and $(O'_j,d'_j)\in E(s,c)$. Denote the mark by $\Mark_j$. It is known \emph{before} the next pivot time given $u,R$. Freeze it under all subsequent restrictions. One may turn off all marks outside a prescribed set of ranks and restrict every sum accordingly.
+
+\topic{Lemma 1. Cost of requiring the actual hit}
+With $h_*(x)=\ent(\min(x,1/2))$ set
+\[
+ S_*=\E_0\sum_{j<r}\Mark_j t(u),\qquad
+ H_*=\E_0\sum_{j<r}\Mark_j\ent(t(u)).
+\]
+Then, for $r>0$,
+\begin{equation}
+ (1-\epsilon)\Sct\le S_*\le\Sct,\qquad
+ 2S_*\le H_*\le r h_*(S_*/r).\label{hit}
+\end{equation}
+Indeed, conditioned on $K,x,y$, the two draws remain independent. In each product the actual hit inserts $q_{s,c}(y)$ on $Q_{s,c}$. The entropy bounds follow from $\ent(t)\ge 2t$ on $[0,1/2]$ and concavity.
+
+\topic{Connection to the two charges}
+In [1] $\Tot$ adds the information revealed by the auxiliary pasts to the entropy still eligible after revealing them. By Theorem~1 there it is at most the pivot entropy on the eligible nodes. Their coarse test requires
+\[
+             \sum_c (m_c(x)/m(x))\,q_{s,c}(y)\ge1-\epsilon .
+\]
+The three $E(s,c)$ at fixed $s$ are disjoint. Both vectors must have an entry at least $1-\epsilon$ in the same coordinate, since distinct maxima would give at most $2\epsilon$. Eligibility already requires the actual hit for the node's carry. This hit identifies the coordinate uniquely, so the node is marked. In particular $\Tot(L,\epsilon)\le H_*$. Conversely [1, Theorems~2--3] prove equivalence of vanishing in the iterated threshold limit. A lower bound for $\Sct$ at one fixed positive threshold alone does not suffice.
+
+\newpage
+\section{A subset of ranks on each actual path}\label{fold}
+Fix $B,R$. We allow any distribution on the first continuations, for example after restricting to an event or a class within this base. At level $j$ reveal one actual pivot time. Its parity encodes the digit at this node. Several children can have the same digit. The detailed past distinguishes those children. Use the full masses, with zero-mass children discarded.
+
+\topic{Backward assignment}
+At the end give each leaf the empty set. Return toward the root. At an unmarked node leave every child's assignment alone. At a marked node let $T$ run over the assigned sets of later ranks. For each $T$, collect the masses $a_T,b_T$ from the two digits, summing over all times with that digit. Give the leaves of the smaller group the set $T\cup\{j\}$ and those of the other group $T$. Break ties by giving the odd time the extra rank. Call the final random subset $S$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[ink] at (1,1.3) {even time};
+\node[ink] at (3.35,1.3) {odd time};
+\node[ink] at (7.3,1.3) {keep $T$};
+\node[ink] at (10,1.3) {add $j$};
+\foreach \y/\a/\b/\c/\d in {.6/7/2/7/2,-.2/1/5/5/1}{
+\foreach \x/\z in {1/\a,3.35/\b,7.3/\c,10/\d}{
+\node[draw=sea!60,fill=mist,text=ink,minimum width=1.65cm,minimum height=.6cm,rounded corners=2pt] at (\x,\y) {\z};}
+\draw[->,thick,sea] (4.5,\y)--(6.1,\y);}
+\node[left,slate] at (-.08,.6) {$T_1$};
+\node[left,slate] at (-.08,-.2) {$T_2$};
+\end{tikzpicture}
+\end{center}
+The total minority mass here is $7$. Only $3$ units add $j$ because their later sets must match. This prevents combining choices that have incompatible futures.
+
+\topic{Lemma 2. Entropy and size}
+In this law write $h_j$ for the conditional digit entropy and $t_j$ for the conditional minority probability at the detailed node. Then
+\begin{equation}
+      \E\sum_j \Mark_j h_j\ \le\ \HH(S),\qquad
+      \E|S|\ \le\ \E\sum_j\Mark_j t_j .\label{code}
+\end{equation}
+Each conditional quantity uses the current law. The tests defining $\Mark_j$ always use the original law.
+
+\newpage
+\section{Why the assignment retains the entropy}\label{balance}
+At a marked node the new label is a permutation of the pair (digit, later label) on its support. Its entropy is the digit entropy plus the mean entropy of the later label given the digit. The latter is at least its mean entropy given the exact time. At an unmarked node use just this last inequality, conditioning on the time. Induction gives the first inequality of (\ref{code}). The second follows from
+\[
+                 \sum_T\min(a_T,b_T)\le\min\Big(\sum_T a_T,\sum_T b_T\Big).
+\]
+In particular, if $D_0=\E_0|S|$ using only $B,R$ as initial information, then $D_0\le S_*$ and $H_*\le r h_*(D_0/r)$ by subadditivity. \hfill$\square$
+
+\topic{A schedule is one fixed set of ranks}
+A full tree on $I\subseteq[0,r)$ chooses one child at every skipped level. At every level $j\in I$, each reached node must be marked and the tree chooses one actual time for each digit. After rank $r-1$ choose one placement per path. Thus a tree has $2^{|I|}$ distinct leaves. Choices of time can depend on all earlier branches.
+
+\topic{Theorem 3. Balanced mass and deletion}
+For leaf weights of total one, let $\capI_I$ be the largest mass one can keep, allowing a fraction of each weight, with the following constraints. At scheduled levels keep only marked nodes, and at each such node give equal total mass to each digit. Then
+\begin{equation}
+        2^{|I|}\Pr(S\supseteq I)\le \capI_I .\label{balancebound}
+\end{equation}
+Every positive leaf with $S\supseteq I$ occurs in a full tree on $I$. In the original law the following are equivalent along any sequence of tests with $\epsilon<1/3$.
+\begin{enumerate}
+\item $\Sct=o(m)$.
+\item After removing a set of full comparisons of probability $o(1)$, the greatest depth $|I|$ of a full tree in any surviving $(B,R)$ is $o(m)$.
+\end{enumerate}
+
+\newpage
+\section{Computing the mass and the number of trees}\label{dp}
+\textbf{Proof of Theorem 3.} Begin with the available mass at a leaf. At a skipped level sum the child capacities. At a scheduled level an unmarked node returns zero. A marked node returns
+\begin{equation}
+            2\min\left\{\sum_{\text{even time}}\capI_{\rm child},
+                        \sum_{\text{odd time}}\capI_{\rm child}\right\} .\label{dpformula}
+\end{equation}
+Here each child uses the remaining schedule and unnormalized weights. This is exact since any balanced submeasure can be scaled down. The empty schedule returns the full available mass.
+
+For (\ref{balancebound}) sum $\min(a_T,b_T)$ over later labels containing the remaining schedule. This sum is bounded by the mass on \emph{each} digit that carries the remaining schedule. Induct using (\ref{dpformula}). For the support assertion, a leaf adding $j$ has a companion of the opposite digit with the same later label. Induct on both children. At skipped levels keep its own child. This also works on any subset of a leaf's label.
+
+\topic{Disjoint trees}
+For the maximum number $N_I$ of leaf-disjoint full trees replace leaf weights by one and omit the factor two in (\ref{dpformula}). Indeed the two lists of disjoint subtrees can be paired up to the shorter length. At a skipped node one concatenates the lists. By induction one can require a specified feasible leaf to occur in a maximum packing. At a split include its subtree in the pairing. If every leaf weight is at most $w$, the two recursions give
+\begin{equation}
+                  \capI_I\le 2^{|I|}w N_I .\label{packing}
+\end{equation}
+There is equality for constant leaf weight $w$. For a singleton schedule, without restrictions or extra disclosures, averaging $\capI_{\{j\}}$ over $B,R$ gives exactly twice the rank-$j$ contribution to $S_*$.
+
+\callout{A tree requires the same later ranks on both sides of each split. Merely following a long path with an alternative at every step can give depth one.}
+
+\newpage
+\section{An exact deletion test}\label{deletion}
+To prove necessity choose an original minor digit at each marked node, breaking ties consistently. Only nodes with two positive branches can split. The expected count of minor outcomes at marked nodes is $S_*$. Delete the comparisons with count greater than $d$. This costs at most $S_* /(d+1)$. A surviving tree has a path taking the original minor digit at every scheduled split, so its depth is at most $d$. Use $d=\ceil{\sqrt{m S_*}}$.
+
+Conversely let the deletion probability be $\gamma$. At fixed $B,R$ first disclose the deletion indicator. Its entropy cost is at most one bit. In the surviving class apply (\ref{code}) and the support assertion. If the depth bound there is $d$, then
+\begin{equation}
+ 2(1-\epsilon)\Sct\le H_*\le
+  1+\log\sum_{i=0}^{\min(d,r)}\binom ri+\gamma r .\label{delete}
+\end{equation}
+The right side is $o(m)$ for $d=o(m),\gamma=o(1)$, proving the equivalence. \hfill$\square$
+
+\topic{Why extra disclosures cost just once}
+In general work in a selected law, giving $B,R$ at the start. For an additional variable $Z$, the decrease in mean marked digit entropy is the sum over marked nodes of the conditional mutual information of the digit and $Z$, weighted by node mass. The marks are fixed given that node and $R$. Drop the marks to increase the bound and replace each digit by the actual pivot time $a_j$. The result is
+\[
+ \sum_{j<r} I(a_j;Z\mid B,R,a_{<j})
+       \le \HH(Z\mid B,R).
+\]
+This proves the disclosure step used above. It allows a single partition to handle many observations even when they all carry information about the same $g$.
+
+\topic{Thresholds}
+For the iterated limit in [1, (35)] apply the deletion equivalence along every sequence $\epsilon_m\downarrow0$, allowing a choice of population at each length. This is equivalent by monotonicity of (\ref{six}) and a diagonal subsequence argument. The marks must always be computed before deletion.
+
+\newpage
+\section{Two tables for an entire schedule}\label{tables}
+Allow a deterministic color $\col$ on first placements within each base and likewise $\col'$ on references. They may be constant. Condition on
+\[
+                     \tup=(K,B,\col,B',\col').
+\]
+The original draws are still independent under this conditioning. For a schedule $I$ and a string $\mathbf c\in\trit^I$, compute two numbers in the original conditional laws.
+\begin{enumerate}
+\item $a_{I,\mathbf c}(\tup)$ is the maximum balanced first mass with gates $F_{c_j}(x)$ and actual carries $c_j$ at all scheduled nodes. Use the recursion on page~\pageref{dp} with these first tests alone.
+\item $b_{I,\mathbf c}(\tup)$ is the mass of references passing $Q_{s_j,c_j}(y)$ and hitting $E(s_j,c_j)$ at every $j\in I$. All $s_j$ are fixed by $B$.
+\end{enumerate}
+Though computed in classes, the gates still use the probabilities on page~\pageref{marks}. For brevity suppress $\tup$ in the subscripts below. Put
+\begin{equation}
+              P_I(\tup)=\sum_{\mathbf c}a_{I,\mathbf c}b_{I,\mathbf c},
+       \qquad Z_t(\tup)=\sum_{|I|=t} P_I(\tup).\label{product}
+\end{equation}
+
+\topic{Lemma 4. No factor for the number of carry strings}
+Both vectors have sum at most one. For the first, their supports in the space of leaves are disjoint by the actual carries. For the second, each actual hit determines $c_j$ at fixed $s_j$. In particular $P_I$ is exactly the mean, over references at $\tup$, of the balanced first mass with the actual marks. Also
+\begin{equation}
+ \sum_{\mathbf c:\,\min(a_{I,\mathbf c},b_{I,\mathbf c})<\lambda}
+            a_{I,\mathbf c}b_{I,\mathbf c}\le 2\lambda .\label{nocharge}
+\end{equation}
+Indeed, on either exceptional part pull out the small factor and sum the other one. The estimate holds even if exponentially many carry strings are present.
+
+\newpage
+\section{From selected paths back to original weights}\label{domination}
+Let $\ev$ be an arbitrary event of original probability $P>0$, possibly depending jointly on both draws. Write $H_\ev$ for the sum of marked conditional digit entropies under selection, given $B,R$ and the earlier times. Form $S$ under selection, now also conditioning on $\col$. The reference is still fully given. Write
+\[
+                W_d(\tup)=\prob_0(\ev,\ |S|\ge d\mid\tup).
+\]
+It is immaterial how the code is defined outside $\ev$.
+
+\topic{Theorem 5. A weighted bound across ranks}
+For $1\le t\le d\le r$ put $V_d=\sum_{i<d}\binom ri$. Then
+\begin{align}
+ W_d(\tup)&\le \min\left(1,\frac{Z_t(\tup)}{2^t\binom dt}\right),\label{weighted}\\
+ P H_\ev&\le P\big(\HH_\ev(\col\mid B,R)+1+\log V_d\big)
+                    +r\,\E_0 W_d(\tup).\label{entropyupper}
+\end{align}
+In particular with no selection the right side bounds $2(1-\epsilon)\Sct$. The estimates also hold conditional on a first key, using its own selection probability.
+
+\textbf{Proof.} At fixed $\tup,R$, the selected first law multiplied by the conditional selection probability is bounded leaf by leaf by the original conditional law. Its balanced mass at a fixed $I$ is therefore bounded by the corresponding original capacity after the same multiplication on the selected side. With $\mathbf c_I(\omega)$ the first actual carries, (\ref{balancebound}) yields
+\begin{equation}
+ 2^{|I|}\prob_0(\ev,\ S\supseteq I,\ \mathbf c_I(\omega)=\mathbf c\mid\tup)
+                  \le a_{I,\mathbf c} b_{I,\mathbf c} .\label{weightedleaf}
+\end{equation}
+Indeed a compatible reference identifies a unique string and the other references contribute zero to this event. Independence is used only before selection. Sum over $\mathbf c,I$ and count the $t$-subsets of $S$ to obtain (\ref{weighted}). For (\ref{entropyupper}) disclose $\col$ as on page~\pageref{deletion}, apply (\ref{code}) and split the entropy of $S$ at size $d$. The larger class costs at most $r$ bits. \hfill$\square$
+
+\newpage
+\section{A count at a fixed pair of bases}\label{rich}
+Use $R_0=31576$, so $r\le R_0 M$ eventually at the true depth [2, p.~4]. Choose constants $0<\theta\le x<R_0/2$ with $d=\floor{xM}, t=\floor{\theta M}$ and $d\le r$. Define
+\begin{align}
+ \bits(a,b)&=a\ent(b/a),\quad
+ H=\theta+\bits(x,\theta),\quad
+ e=\bits(R_0,\theta)-H,\nonumber\\
+                  e_d&=\bits(R_0,x)-x .\label{exponents}
+\end{align}
+The choices below have $e,e_d>0$. Fix a slack $\xi>0$. Call a schedule $I$ of size $t$ supported at $\tup$ if for some \emph{one} string $\mathbf c$
+\[
+                  \min(a_{I,\mathbf c},b_{I,\mathbf c})
+                                  \ge 2^{-(e+\xi)M}.
+\]
+Let $\mathcal R$ be the event that $\tup$ supports at least $2^{(H-\xi)M}$ different schedules of size $t$.
+
+\topic{Corollary 6. A bound for the original sum}
+If $\log\#\{\text{colors per base}\}\le C_0 M+o(m)$ uniformly, then
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{2(1-\epsilon)\Sct}{M}
+   \le C_0+\bits(R_0,x)+R_0\,\prob_0(\mathcal R)+o(1).}\label{upper}
+\end{equation}
+More generally the left side may be replaced by $P H_\ev/M$ and the first two terms on the right multiplied by $P$.
+
+\textbf{Proof.} Outside $\mathcal R$, use $P_I\le1$ for supported schedules and (\ref{nocharge}) for the others. Thus
+\[
+ Z_t\le 2^{(H-\xi)M}+2\binom rt 2^{-(e+\xi)M}.
+\]
+The denominator in (\ref{weighted}) is $2^{HM+o(m)}$ by Stirling's formula. Therefore $W_d\le 2^{-\xi M+o(m)}$ there. Use (\ref{entropyupper}) with $\log V_d\le\bits(R_0,x)M+o(m)$. \hfill$\square$
+
+\newpage
+\section{One long schedule through the sampled pair}\label{anchor}
+There is a second conclusion concerning the actual comparisons. Call $\mathcal D$ the event that a comparison belongs to the following configuration.
+\begin{itemize}
+\item For some $J$ of size $d$ and string $\mathbf c$, both original conditional masses $a_{J,\mathbf c},b_{J,\mathbf c}$ are at least $2^{-(e_d+\xi)M}$.
+\item The actual first leaf belongs to a full tree for this first test, and the actual reference passes every corresponding reference test.
+\end{itemize}
+This event uses the tables, with no reference to a selected law.
+
+\topic{Theorem 7. Witnesses on the same comparison}
+Both forms of (\ref{upper}) hold with $\prob_0(\mathcal R)$ replaced by
+\begin{equation}
+                          \prob_0(\mathcal R\cap\mathcal D).\label{intersection}
+\end{equation}
+Moreover on $\mathcal D$ every one of the $\binom dt$ subsets of $J$ can use the same first leaves and the same references. At skipped splits simply partition the original tree into smaller trees.
+
+\textbf{Proof.} For a fixed $J$, apply (\ref{weightedleaf}) and sum over strings with either mass below the displayed threshold. The conditional probability on $\ev$ counted in the original measure for this bad event with $J\subseteq S$ is at most $2^{1-d-(e_d+\xi)M}$. Even after a union over $\binom rd$ sets the bound is $2^{-\xi M+o(m)}$. Every other selected comparison with $|S|\ge d$ has a suitable $J$, in fact every $d$-subset of its label works. The support assertion of Theorem~3 supplies a tree containing its own leaf. The reference is compatible with all those leaves by the common carry string. Intersect with the estimate outside $\mathcal R$ on page~\pageref{rich}. \hfill$\square$
+
+\callout{The $2^{(H-\xi)M}$ schedules use one pair of base classes. Their witnesses may vary. The single longer schedule through the draw gives a second family that keeps the very same witnesses across all its subsets. The two conclusions hold together.}
+
+\newpage
+\section{The genuine full-depth hypotheses}\label{population}
+For the quantitative application assume the directed population of [1, pp.~10, 25]. Recall the counting inputs of [2, p.~3] for the family band $[2^\ell,2^{\ell+1})$, profile sum $S_0$, loss $L_0$ and change cost $C_*$:
+\begin{align*}
+ \Bcal&=(D/G)2^{-S_0+\ell+L_0-552M},\quad
+ U_*=2^{S_0+1276M+C_*-L_0},\\
+ \eta&=M^{-1}\log(n/\Bcal)\ge-o(1),\qquad \max_y\prob_0(Y_i=y)\le 2^{-h+84.3705M+o(m)},\\
+ \#B&\le \Bcal U_*2^{-40.7795M+o(m)},\qquad
+ \max_\omega\prob_0(\omega)\le (nU_*)^{-1}2^{o(m)} .
+\end{align*}
+The bound on placement atoms uses the original $U_*2^{o(m)}$ placements per pair. The common profile has $O(\sqrt m)$ pieces of length at most $\ceil{\sqrt m}$ with prescribed weights and first minima. Use the total height allowance
+\begin{equation}
+ d_*=\sum_l d_l\le520M+o(m),\qquad
+ d_l=e_{t_{l+1}}-\min_{[t_l,t_{l+1}]}e_t\label{allow}
+\end{equation}
+at successive piece boundaries $t_l$.
+
+\topic{When is there a compulsory contribution?}
+In the selection of [1, p.~13], $P\ge p>0$. The selected mean number of ranks below $r$ disagreeing in both $O,d$ is $\rho M=o(m)$. The selected pivot variation $\Omega_{\{\pv\}}$ is at most $M$. This sums the mean $1-\sum_q\pi(q)^2$ for the halves $\floor{(a_{j-1}-a_j-1)/2}$, $0\le j<r-1$, $a_{-1}=m$, conditional on $B,R$, previous pivot times and current parity. Use $L=o(m)$ and $\epsilon\downarrow0$ with $(L/m+\rho)/\epsilon\to0$.
+
+By [2, pp.~12--15, Theorem~10] the selected pivot digit entropy is at least $28.2795M-o(m)$, with only $o(m)$ outside the eligible nodes. Page~\pageref{freeze} therefore gives $H_\ev\ge28.2795M-o(m)$. With only $j<r-\floor{10M/\alpha}$ it gives $24.600M-o(m)$ by the late cap of [1, Theorem~4].
+
+\newpage
+\section{One partition for all distant observations}\label{color}
+Theorem~6 of [1] bounds the entropy left after observing distant pieces. Corollary~7 uses 54 simultaneous tests of equality in a coupling. Here we use the list bound in the proof of that theorem to enforce a distance condition between \emph{all} continuations in one class.
+
+Fix a bounded number of runs. In the first $949400M$ positions take all masks $U$ of whole pieces with at most that many runs and
+\[
+             |U|=J_G+(520-F)M+O(\sqrt m)
+\]
+for a fixed rounding convention. A run means a contiguous interval. The earlier list argument [1, p.~29] says that except with exponentially small probability, for every such mask and slot $i$, at most $2^{u_F M}$ surviving words of this profile agree with $Y_i$ on $U$ in its bin. We use
+\[
+ \begin{array}{c|ccc}
+  F&10&520&600\\ \hline
+  u_F&.076&20.235&25.961\\
+  \text{disjoint intervals per slot}&18&18&19
+ \end{array}
+\]
+Indeed $J_G/M<50044.48+o(1)$. The list threshold must strictly exceed
+\[
+ \frac{F+84.3705+949400\lambda b_0}{1+\lambda\floor{898800/F}},
+\]
+using the rows $(520,10),(520,500),(0,600)$ of [3] respectively. The argument bounds the number of exceptional words first and then uses the marginal on page~\pageref{population}. With the first row fixed this also gives $u_F\to0$ for $F\downarrow0$. Alternatively when only injectivity is needed one can take length $J_G+(520+\zeta)M$, $\zeta>0$, by [1, (30), p.~27].
+
+\topic{Lemma 8. Simultaneous separation}
+For $0\le b<(50565-F)/2$ there is a coloring within each base with exponent
+\begin{equation}
+           C_0=u_F+\bits(50565-F,b) .\label{colorcost}
+\end{equation}
+Outside one exceptional color, distinct placements of the same color have distinct $g$ and Hamming distance greater than $bM$ in \emph{every} mask of \emph{every} private slot.
+
+\newpage
+\section{The price and the size of a color class}\label{atoms}
+\textbf{Proof.} Give all exceptions in the list bound a special color. At each fixed $B$ connect two other placements if $g$ agrees or if one of the specified distances is at most $bM$. The number of binary strings in such a ball is at most $2^{\bits(50565-F,b) M+o(m)}$. For each possible new string, if any good neighbor realizes it, that string's list has at most $2^{u_F M}$ words. Each fixes the rest of the placement up to polynomial ambiguity. The same holds for a fixed $g$. There are only polynomially many masks, since the run count is bounded. Greedy coloring with one more color than the maximum degree proves (\ref{colorcost}). \hfill$\square$
+
+Use the same construction on the reference side. Since $R$ is already given for the rank code, its color costs no entropy in (\ref{entropyupper}). The new first information costs at most $C_0M+o(m)$ once for all observations.
+
+\topic{Lemma 9. Conditional atom bound}
+For any $0<\beta<40.7795-C_0$, except on exponentially small original probability of $\tup$, neither color is exceptional and both conditional laws at $\tup$ have maximum atom at most $2^{-\beta M}$.
+
+\textbf{Proof.} At a nonexceptional first class violating this bound its entire probability is below $2^{\beta M}$ times the maximum original atom. Summing over the bases and colors gives at most
+\[
+    \frac{\Bcal U_*}{nU_*}
+           2^{(\beta+C_0-40.7795)M+o(m)} .
+\]
+Use the same estimate for references. The draws are independent conditional on $K$ and the first class fixes $K$, so conditioning further on the other class changes neither bound. \hfill$\square$
+
+\topic{Consequences for a supported schedule}
+Put $\lambda=2^{-(e+\xi)M}$. By (\ref{packing}) there are at least $\lambda 2^{\beta M-t}$ disjoint full trees and $\lambda 2^{\beta M}$ distinct references, all at this same $\tup$. Every leaf of every tree passes the tests against every reference on the specified ranks. For $\mathcal D$ use $d,e_d$ in place of $t,e$. These are counts of actual partners at the respective fixed bases, since the $g$ values are distinct and the keys record the piecewise differences from the fixed anchor.
+
+\newpage
+\section{Quantitative requirements on the population}\label{rates}
+\topic{Theorem 10. Two families of simultaneous witnesses}
+Under the selection on page~\pageref{population}, each row below forces original probability bounded away from zero of both $\mathcal R$ and $\mathcal D$ on the same comparison, with the conditional atom bounds. The row marked early imposes the earlier cutoff there. Use $\xi=.001$ and $\beta=40.7795-\widehat C-.001$ with $\widehat C$ the displayed upper bound for $C_0$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+&$F$&$b$&$x$&$\theta$&$\widehat C$&$\bits(R_0,x)$ below\\
+\midrule
+A&10&1&.64&.50&17.145&10.902\\
+B (early)&10&1&.40&.30&17.145&7.085\\
+C&10&0&1.81&1&.076&28.116\\
+D&10&.25&1.47&1&4.844&23.276\\
+E&520&.10&.32&.25&22.273&5.771\\
+F&600&.05&.06&.05&27.030&1.227\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are lower exponents for the number of schedules at $\tup$ and the disjoint trees and common references per schedule, together with an upper bound on $e$. A lower exponent $a$ means more than $2^{aM}$ eventually.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&Schedules&$e$ below&Trees&References\\
+\midrule
+A&.98&7.710&15.42&15.92\\
+B (early)&.62&4.814&18.51&18.81\\
+C&2.79&13.594&26.10&27.10\\
+D&2.32&14.061&20.87&21.87\\
+E&.49&4.105&14.14&14.39\\
+F&.088&.947&12.75&12.80\\
+\bottomrule
+\end{tabular}
+\end{center}
+The witnesses may depend on the row. We will force every row at once. Row F uses the 57 disjoint blocks from [1, Theorem~6], with more than $.05M$ changed bits per block between any two distinct first leaves, likewise between any two distinct references.
+
+\newpage
+\section{How far apart must the splits be?}\label{spread}
+Use $\ell_m=\ceil{\log(m+1)}$. For a rank set $J$ define its spread
+\begin{equation}
+ w(J)=\left|\bigcup_{j\in J}\big([j,j+\ell_m)\cap[0,r)\big)\right|
+      =\sum_{j\in J}\min(\ell_m,j^+-j),\label{spreaddef}
+\end{equation}
+where $j^+$ is the next rank in $J$ or $r$ at the end. Lengths here count trit positions. We can demand a lower bound on this union even for sparse schedules.
+
+\topic{Lemma 11. Preserving the spread}
+Every $J$ has a subset of $o(m)$ ranks with the same union, uniformly in $J$. The number of $J$ with $w(J)\le zM$ is at most $2^{zM+o(m)}$ for fixed $z\ge0$.
+
+\textbf{Proof.} Partition the ranks into consecutive groups of length $\ell_m$, allowing a short last group. In each occupied group retain the first and last starts. Their intervals cover every intervening interval in the group. The resulting subset has at most $2\ceil{r/\ell_m}$ members. Listing it as a subset costs $o(m)$ bits by the binomial estimate. All actual starts are in the disclosed union, costing at most another $zM$ bits. \hfill$\square$
+
+\topic{A stronger intersection}
+In $\mathcal R$ count only schedules with $w(I)\ge zM$ and in $\mathcal D$ require $w(J)\ge zM$. Denote this intersection by $\mathcal E_z$. Both versions of (\ref{upper}) remain true with $\mathcal E_z$ and
+\begin{equation}
+                \max\{\bits(R_0,x),z\}\quad\text{in place of }\bits(R_0,x).
+ \label{spreadprice}
+\end{equation}
+Indeed code labels of size below $d$ or spread below $zM$ have this combined log count times $M$, up to $o(m)$. In all other labels take a $d$-subset containing the small covering subset of Lemma~11. At least $\binom{d-o(m)}{t-o(m)}=2^{\bits(x,\theta)M-o(m)}$ of its $t$-subsets contain that same cover. Apply (\ref{weightedleaf}) as on pages~\pageref{rich}--\pageref{anchor}, summing just over these spread conditions. The exponential savings survive.
+
+\newpage
+\section{Six tests on one comparison}\label{score}
+\textbf{Proof of Theorem 10, with a common event.} In each row take $z$ equal to the last entry of the first table on page~\pageref{rates}. Demand $\mathcal E_z$ and the two conditional atom bounds. The schedule exponent before rounding is $H-\xi$. The tree and reference exponents are $\beta-e-\xi-\theta$ and $\beta-e-\xi$ by page~\pageref{atoms}. These strictly exceed the entries in the second table. For the longer schedule through the actual draw use $\beta-e_d-\xi-x$ for the tree exponent. This exceeds $12.50$ in every row, since
+\[
+              40.7795-.002-\widehat C-\bits(R_0,x)
+                       \ge 40.7775-28.257>12.50 .
+\]
+
+For a subevent $E\subseteq\ev$ of probability bounded below, let $\Omega_E$ denote its own pivot variation. The half-entropy inequality [2, eqs.~(12), (14) and Theorem~10] gives, for all ranks,
+\begin{equation}
+         H_E \ge 39.4395 M-11.16\,\Omega_E-o(m).\label{half}
+\end{equation}
+Indeed $40.7795-1.34=39.4395$ and the entropy outside the eligible nodes is still $o(m)$ since $\rho_E\le \rho P/\prob_0(E)$. The eligibility marks still come from the original law. In the early row subtract a further $3.679M$ for the final ranks [1, Theorem~4].
+
+Use the selected law on $\ev$ to predict each half with distribution $\pi$. At the observed half $q$ record the quadratic (Brier) score and sum over the stages of page~\pageref{population}:
+\[
+                    V_{\ev}=\sum_{\rm halves}
+                    \left(1-2\pi(q)+\sum_y\pi(y)^2\right).
+\]
+Then $\E_\ev V_\ev=\Omega_{\{\pv\}}\le M$ and $\Omega_E\le \E_E V_\ev$. In fact subtracting the mean score of the correct conditional forecast on $E$ leaves a sum of mean squared distances between forecasts, as in [2, p.~10]. This comparison does not require the event $E$ to be known at the forecast time.
+
+\newpage
+\section{How much of the selection must pass?}\label{fraction}
+If failure of a row has nonvanishing selected probability, apply (\ref{spreadprice}) to that event as selection. In (\ref{entropyupper}) only an exponentially small original mass can then have both a large and sufficiently spread code. The exceptional atom classes in Lemma~9 also have exponentially small mass. Thus, including the late allowance $l=3.679$ in row B and $l=0$ otherwise,
+\[
+ 39.4395 M-11.16\,\Omega_E
+                  \le (\widehat C+z+l)M+o(m)\le 28.257M+o(m).
+\]
+This argument also applies to any positive-mass subevent of failure. Formally, if the intersection probability term in (\ref{upper}) is used on a subevent, restrict the large-label count to the event itself as in (\ref{weightedleaf}). The charge is at most $R_0\prob_0(E\cap\mathcal E_z)+o(1)$.
+
+For any fixed $q_0<(39.4395-28.257)/11.16$, failure on $V_\ev\le q_0 M$ consequently has probability $o(1)$. Otherwise pass to a subsequence of positive mass and use $\Omega_E\le q_0 M$. Take a union over the six rows and use Markov's inequality for $V_\ev$. Letting $q_0$ increase to the indicated bound proves
+\begin{equation}
+ \boxed{\displaystyle
+ \liminf_m\prob_0(\text{all six rows pass}\mid\ev)
+       \ \ge\ 1-\frac{11.16}{39.4395-28.257}>.002 .}\label{common}
+\end{equation}
+For row A alone replace $28.257$ by $28.047$, giving more than $.0204$. \hfill$\square$
+
+\topic{What the long schedule supplies in row A}
+The sampled comparison has a tree through its leaf on $\floor{.64M}$ ranks. A packing containing it has more than $2^{12.73M}$ trees and $2^{13.37M}$ common references by page~\pageref{atoms}. More than $2^{.485M}$ subsets of size $\floor{.50M}$ preserve the spread $10.902M$ and all these witnesses by Lemma~11. The larger family in the second table can use other witnesses at that same pair of base classes.
+
+\newpage
+\section{What the split does to the actual integer}\label{splits}
+Take any two leaves sharing the detailed pivot past at $j$ and taking different digits there. Write $g^+,g^-$ for their shifts in the same base. Equation (\ref{terminal}) gives
+\begin{equation}
+ \ord_3(g^+-g^-)=j,\qquad
+ \ord_3\big(\nu(Y_i^+)-\nu(Y_i^-)\big)=j+\ord_3(v_i).\label{valuation}
+\end{equation}
+Indeed the earlier times give identical lower trits and the next trits differ. The power of two $A$ is a unit at three. This is valid even for two leaves chosen from a much larger family.
+
+In each full tree one can choose an arbitrary split at each scheduled $j$ and an arbitrary leaf on each side of that split. One can even use different trees. The following argument applies to all such choices. Against any one compatible reference, each split offers both a cancellation and a carry-only failure. As one follows the tree, all $2^{|I|}$ strings of these two outcomes occur.
+
+\topic{A simultaneous test of the three slots}
+Fix a common base. Use a nonzero integer row $a=(a_1,a_2,a_3)$ with $a\cdot v\ne0$ and $\log\|a\|_1=o(\sqrt m)$, for example any signed sum satisfying this restriction. At rank $j$ the remainder difference in this projection is
+\[
+                  w_j=(a\cdot v)(g^+_j-g^-_j).
+\]
+Its order is $j+\ord_3(a\cdot v)$. For $U$ a mask of whole pieces define a matrix of integer link differences, in \emph{local} piece units, by
+\begin{equation}
+    L_{lj}=\sum_i a_i\big(C_l(Y_{i,j}^+)-C_l(Y_{i,j}^-)\big),
+                     \qquad l\in U,\quad j\in J .\label{matrix}
+\end{equation}
+Here $C_l$ numbers times and odd ranks internally to piece $l$. The column set $J$ can be any set of distinct split ranks. In the single pivot projection one may also take the pairs at different bases and keys of this profile, since the order is always exactly $j$. Each pair must still use a common base internally.
+
+\newpage
+\section{Separation for sums of many internal gaps}\label{separate}
+Take any mask $U$ of boundedly many runs in the initial $949400M$ positions. For its complementary intervals $[u_s,v_s)$ in the entire word put
+\[
+       d_{\rm gap}(U)=\sum_s\big(e_{v_s}-\min_{[u_s,v_s]}e_t\big)\le d_* .
+\]
+The minima and cut heights are fixed by the profile. The inequality follows by adding the piece allowances from the piece containing each minimum to the end of its interval.
+
+\topic{Lemma 12. Subexponential coefficients}
+Take an integer combination of within-bin word differences of this profile, with sum of absolute coefficients $2^{o(m)}$. Suppose its local links vanish on each piece of $U$. If the same combination of remainder differences is $w\ne0$ and $3^j\mid w$, $j\le r$, then
+\begin{equation}
+              \log|w|\ge |U|-d_{\rm gap}(U)+\alpha j-o(m).\label{spacing}
+\end{equation}
+Uniformity here and below is for a fixed run bound and fixed sublinear upper bound on the log coefficient sum. The starting length is ineffective.
+
+\textbf{Proof.} We extend [1, (30)] from two gaps to many terms. The number of complementary intervals stays bounded. In whole-word units write the contribution of interval $s$ as
+\[
+ V_s=2^{u_s}3^{k-W(v_s)}D_s,\qquad
+             X=Aw,\qquad Y=X-\sum_s V_s\equiv0\pmod D ,
+\]
+where $W(v_s)$ is its prescribed cut weight and $D_s$ is the combination of the internal links of the interval. Each pair cancels its own exact quotient. The integer $w$ has size at most $G2^{o(m)}$. The link formula gives
+\[
+ |V_s|\le D\,2^{o(m)},\qquad
+ |D_s|\le 2^{v_s-u_s+e_{v_s}-\min_{[u_s,v_s]}e_t+o(m)}.
+\]
+Indeed a one at time $t$ in this interval contributes $2^{t-u_s}3^{W(v_s)-W(t)-1}$ locally. Both the polynomial term count and all coefficient growth are absorbed in $o(m)$.
+
+\newpage
+\section{Keeping the last interval in the basis}\label{basis}
+The last gap $q$ ends at $m$. The power of three remaining at its start has binary logarithm
+\[
+          m-u_q+e_m-e_{u_q}\ge(10^6-949400-520)M-o(m).
+\]
+This exceeds $J_G$ by a fixed linear margin. All earlier terms $V_s$ and $D$ contain that power. Since $A$ is a unit at three and $0<|w|\le G2^{o(m)}$, one has $V_q\ne0$ and $3^j\mid D_q$.
+
+Suppose (\ref{spacing}) fails by a fixed linear margin along a sequence. Fix the number of gaps on a subsequence. Choose a rational subspace of least dimension containing infinitely many corresponding vectors $(X,(V_s)_s)$ and work on that subsequence. Choose a basis $V_s$, $s\in H$, of the restricted gap forms including $V_q$. Adjoining $X$ completes a basis of forms since $|X|\ge A$ dominates every $|V_s|$ exponentially. Replacing $X$ by $Y$ gives a basis too.
+
+Use the former basis at infinity and two and the latter at three, in fixed lattice coordinates of the subspace. With $|p|_p=p^{-1}$ the product in the $p$-adic subspace theorem [4] is at most
+\begin{align*}
+ \frac{|w|}{D}\prod_{s\in H}|V_s|\,|V_s|_2\,|V_s|_3
+ &\le \frac{|w|}{D}\,3^{-j}
+       2^{\sum_{s\in H}(v_s-u_s)+d_{\rm gap}(U)+o(m)}\\
+ &\le |w|\,2^{-|U|+d_{\rm gap}(U)-\alpha j+o(m)} .
+\end{align*}
+Here $|X|\,|X|_2\le |w|$ and $|Y|_3\le1/D$. The endpoint factors cancel in the gap products. The last gap supplies $3^{-j}$.
+
+The product would be exponentially small in $m$ and the norm is at most $2^{O(m)}$. The subspace theorem confines the points to finitely many proper subspaces, contrary to minimality. This proves (\ref{spacing}). \hfill$\square$
+
+\callout{Only the number of runs enters the dimension in this argument. The number of split pairs can grow linearly, and the pairs can come from different bins.}
+
+\newpage
+\section{A lower bound for the rank of the differences}\label{rank}
+For a matrix (\ref{matrix}) let $B_l=t_{l+1}-t_l$. Among all choices of rows spanning its row space over $\mathbb Q$ define
+\[
+               Q_U(L)=\min_{H}\sum_{l\in H}(B_l+d_l).
+\]
+The cost is zero for the zero matrix. Use any fixed $\zeta>0$ and masks satisfying, for nonempty $J$,
+\begin{equation}
+            |U|\ge J_G+d_{\rm gap}(U)-\alpha\min J+\zeta M .
+ \label{length}
+\end{equation}
+In particular length $J_G+(520+2\zeta)M$ suffices uniformly, up to rounding. For late splits the mask can be much shorter. For an initial interval $d_{\rm gap}(U)\le e_m=O(1)$.
+
+\topic{Theorem 13. Arithmetic rank bound}
+With the choices on page~\pageref{splits}, uniformly for every choice of split pairs,
+\begin{equation}
+ \boxed{\displaystyle
+       \alpha w(J)\le Q_U(L)+o(m)
+                         \le \alpha\ceil{\sqrt m}\,\operatorname{rank}_{\mathbb Q}L+o(m).}
+ \label{rankprice}
+\end{equation}
+
+\textbf{Proof.} Put $n_j=\min(\ell_m,j^+-j)$. Form all sums of columns with coefficients $0\le h_j<3^{n_j}$. Each coefficient is polynomial in $m$. Two different choices would give a nonzero difference of remainder sums. Indeed at the first differing $j$ its term has order strictly below $j^++\ord_3(a\cdot v)$ and later terms have at least that order. For pivot pairs across bases take the common offset zero.
+
+The resulting integer has size at most $G2^{o(m)}$ and is divisible by $3^{\min J}$. If all observed link sums agreed, (\ref{spacing}) and (\ref{length}) would contradict this size. Thus the $3^{w(J)}$ column sums are distinct. The same is true after restricting to spanning rows. On row $l$ there are at most $2^{B_l+d_l+O(\log m)}$ possible values for polynomially bounded $a$, by the local link estimate.
+
+\newpage
+\section{Limits on concentrated differences}\label{concentrated}
+In general add $\log\|a\|_1$ to the log count on each spanning row. Over $O(\sqrt m)$ rows this and the logarithmic errors total $o(m)$. Multiplying the row counts gives the first inequality in (\ref{rankprice}). For the second use a row basis and $d_l\le(\alpha-1)B_l$, since each height increment is at most $\alpha-1$. \hfill$\square$
+
+\topic{Consequences of the integer estimate}
+\begin{enumerate}
+\item Each schedule in row A with the prescribed spread gives, on \emph{every} mask satisfying (\ref{length}),
+\[
+ \operatorname{rank}_{\mathbb Q}L
+       \ge (10.902\cdot10^{-6}-o(1))\sqrt m .
+\]
+The conclusion holds at once for each private slot, and for each allowed linear combination whose coefficient row does not annihilate $v$. The split at each rank can be chosen separately.
+\item If the differences of all the chosen pairs are supported on a common set of pieces of total length $b'M$, then $w(J)\le b'M+o(m)$. It is enough to bound the total length of pieces whose rows span all the others.
+\item If more than one base is used, choose the pivot difference at each split, as on page~\pageref{splits}. Thus a common low-dimensional space cannot be reused at many distinct split ranks by moving between keys. Repeating a rank by itself earns no additional spread.
+\end{enumerate}
+For vectors with $\log\|a\|_1=o(m)$ the distinctness proof still applies. One may count the three component sums separately on each spanning row before combining them, giving $\alpha w(J)\le 3Q_U(L)+o(m)$ in that case.
+
+\topic{Why the rank matters in addition to distance}
+A large number of changed bits in each block is compatible in principle with all differences being multiples of one fixed vector of local links. Such a family can fit only $O(\sqrt m)+o(m)$ split ranks by (\ref{rankprice}), even if each choice changes every piece.
+
+\newpage
+\section{An upper bound on both charges}\label{cost}
+On an actual comparison let $J_*$ be all marked ranks with both pivot digits possible at their original detailed nodes. For each such rank one can take the actual continuation and any opposite continuation at that same node. Fix the allowable run count and coefficient growth as in Theorem~13, and fix a small positive $\zeta$ in (\ref{length}).
+
+Minimize over partitions of $J_*$ into at most a fixed number of sets $J$, choosing separate witnesses, projections and masks satisfying (\ref{length}) for each. Define
+\[
+     Q_*=\min\sum_J Q_{U_J}(L_J),\qquad
+     C_{\rm ar}=\min(r,Q_*/\alpha).
+\]
+Use zero for an empty set. The choice can depend on the entire comparison. Singleton-slot projections and an initial interval are always available. Theorem~13 gives $|J_*|\le C_{\rm ar}+o(m)$ uniformly.
+
+\topic{Corollary 14. A weighted exclusion}
+Write $W$ for the nonnegative pathwise sum of the two charges defining $\Tot$ in [1, (5)], so $\E_0 W=\Tot$. For every event $E$, including one defined using the entire path,
+\begin{align}
+   \E_0[\ind_E W]&\le \E_0[\ind_E C_{\rm ar}]+o(m),\label{weightcost}\\
+  2(1-\epsilon)\Sct&\le\E_0 C_{\rm ar}+o(m).
+\end{align}
+Further, the contribution to (\ref{six}) with the first and reference gates applied on $E$ but without requiring a hit is at most
+\[
+          \tfrac12 \E_0[\ind_E C_{\rm ar}]+\epsilon r/2+o(m).
+\]
+Here the restricted contribution means $\E_0[\ind_E\sum_j t(u)\ind_{F_c Q_{s,c}}]$, with $s,c$ evaluated at $u$. Requiring a hit bounds this by half the mean marked count on $E$. The total loss from missed hits is at most $\epsilon\Sct\le\epsilon r/2$ by (\ref{hit}). This also proves the unrestricted second inequality.
+
+\newpage
+\section{Why the pathwise restriction is allowed}\label{arithmetic}
+\textbf{Proof of (\ref{weightcost}).} At rank $j$ write $\nu_j$ for the digit law at the pivot node and $\mu_j$ for its law after adding the two auxiliary pasts through ranks strictly below $j+\ord_3(v_i)$. Let $\Ut_p,\Ut_3$ be the original eligible ranks of [1, p.~4]. Given the joint past and $R$, the rank-$j$ summand of
+\[
+ U=\sum_{j\in\Ut_p}\left(-\log\nu_j(d_j)
+                             +\ind_{j\notin\Ut_3}\log\mu_j(d_j)\right)
+\]
+has conditional mean equal to the corresponding summand of $W$, namely the relative entropy of $\mu_j$ from $\nu_j$ plus the eligible joint entropy. The error terms are martingale differences. Their unconditional second moments are uniformly bounded since each log surprise is measured under its own conditional law on at most two outcomes. Consequently $\E_0|U-W|=O(\sqrt m)$ [1, p.~30].
+
+Drop the nonpositive terms from $U$. The remaining terms have $j\in J_*$ by page~\pageref{freeze}. Since the pivot eligibility is known before its next time given $R$, the same martingale estimate in the pivot filtration replaces the pivot surprises on $\Ut_p$ by the corresponding entropies with $O(\sqrt m)$ mean absolute error. Each entropy is at most one. Hence
+\[
+                \E_0[(W-|J_*|)_+]=O(\sqrt m).
+\]
+Now restrict by any indicator and apply the deterministic bound. \hfill$\square$
+
+\topic{What this excludes}
+If the split differences of a comparison admit the above cover by a bounded number of matrices of rank $o(\sqrt m)$, its class contributes only $o(m)$ to $\Tot$. More generally a bound $C_{\rm ar}\le aM$ on a class limits the contribution to $aM$ times its original probability, up to $o(m)$. For the common event on page~\pageref{fraction} one can simultaneously require $C_{\rm ar}\ge 28.257M$. Indeed on the opposite event $H_E\le\E_E|J_*|\le28.257M+o(m)$. Use (\ref{half}) and the very same Brier cutoff.
+
+\newpage
+\section{Making different schedules share one budget}\label{joint}
+The sum $Z_t$ lets different schedules reuse the same probability, subject to the compensation in (\ref{weighted}). We now give an alternative criterion that charges the full cost of reuse. At fixed $\tup$ use the two original conditional distributions on first leaves and references.
+
+For each reference $R$ of positive mass, allocate part of the first distribution to each schedule $I$ of size $d$. Require each allocated submeasure to be balanced on $I$ with the actual marks against $R$. At every first leaf the sum allocated over \emph{all} schedules must be at most its conditional weight. Maximize the total mass allocated, and average this maximum over $\tup,R$ with the original weights. Denote the result by $\mathcal L_d^{\col}$ and omit the superscript for constant colors.
+
+\topic{An equivalent finite linear program}
+Each balanced submeasure is a mixture of uniform distributions on full trees of its schedule. To see this, at a skipped level choose a child according to its share. At a scheduled node sample a child separately on each digit according to the conditional masses. Continue recursively in these children. Choosing a uniform path through the sampled tree now has precisely the required normalized law.
+
+Thus at fixed $\tup,R$ we can put a variable $x_T\ge0$ on each feasible tree of depth $d$ across all schedules, with conditional first weights $p_\omega$. The primal and dual objectives are
+\begin{equation}
+\begin{aligned}
+ \max\ &\sum_T x_T
+    &&\text{subject to } \sum_{T\ni\omega} 2^{-d} x_T\le p_\omega ,\\
+ \min\ &\sum_\omega p_\omega y_\omega
+    &&\text{subject to } 2^{-d}\sum_{\omega\in T}y_\omega\ge1,\quad y_\omega\ge0 .
+\end{aligned}\label{dual}
+\end{equation}
+They agree by finite linear programming duality. In particular one cheap assignment of prices working on every tree suffices. Prices may depend on the full reference. The same price per leaf must work across all schedules at that reference.
+
+\newpage
+\section{A packing that retains the digit information}\label{fair}
+\topic{Theorem 15. Exact criterion with shared weights}
+For $1\le d\le r$,
+\begin{equation}
+ \begin{aligned}
+       d\,\mathcal L_d^{\col}&\le2S_*,\\
+       H_*&\le \HH_0(\col\mid B,R)+1+\log V_d+d+
+                             r\log(3)\,\mathcal L_d^{\col} .
+ \end{aligned}\label{capacity}
+\end{equation}
+Thus $\Sct=o(m)$ is equivalent to $\mathcal L_{\floor{xM}}=o(1)$ for every sufficiently small fixed $x>0$. For the forward direction one can use any colors. For the reverse, their entropy cost divided by $M$ must tend to zero as $x\downarrow0$.
+
+\textbf{Proof.} In the dual use $2/d$ times the number of original minor outcomes on marked nodes. Uniformly sampling a path of a feasible tree gives exactly one half chance of such an outcome at each scheduled split. Thus every dual constraint holds, and the mean price is $2S_*/d$.
+
+For the second inequality construct a distribution of schedules by a different backward assignment. Start with each leaf in the empty schedule. At each node collect submeasures of the same later schedule $T$ from each digit. Skip an unmarked node. At a marked node with respective masses $a_T,b_T$, take $\min(a_T,b_T)$ on each side by proportional scaling. Give this combined mass the schedule $T\cup\{j\}$. Leave the excess with $T$. This operation preserves every later balancing constraint since it scales whole submeasures within each child. It also preserves the original total at every leaf.
+
+At a marked node the new schedule determines the old one. Given the new schedule, the digit is determined when $j$ was omitted and fair when $j$ was included. Thus the entropy of the old schedule and digit together is bounded above by the entropy of the new schedule plus the probability of including $j$. Conditioning on exact times once again gives the lower bound by the digit entropy plus the mean entropy in the children. This also explains why both sides of a matched pair now pay for the split.
+
+\newpage
+\section{An equivalent count on large families}\label{dense}
+Induction gives the marked digit entropy after color disclosure at most $\HH(I)+\E|I|$ for the random schedule $I$ at each $(\tup,R)$. This is the entropy of the schedule together with the fair bits on it. For $|I|<d$ these two terms cost at most $\log V_d+d$ conditionally. For $|I|\ge d$ the pair can be written with $r$ symbols from a three-letter alphabet (skipped, even, odd). Its conditional entropy is at most $r\log 3$. The chance of this class, averaged over $\tup,R$, is at most $\mathcal L_d^{\col}$ since each longer schedule can be shortened to $d$ ranks. Include the class bit and the disclosure cost to prove (\ref{capacity}). Use (\ref{hit}) and let $x\downarrow0$ for the equivalence. \hfill$\square$
+
+\topic{Restricting the linear program to frequent carry strings}
+For each fixed $x>0$ small let $d=\floor{xM}$ and fix $\xi>0$. Retain only schedules whose string at this reference has
+\begin{equation}
+        \min(a_{I,\mathbf c},b_{I,\mathbf c})
+                   \ge2^{-(\bits(R_0,x)+\xi)M} .\label{lpthreshold}
+\end{equation}
+If the reference passes no string it supports no tree. The optimized mean decreases by at most $2^{-\xi M+o(m)}$. Indeed for a fixed schedule and string the total allocated over compatible references, weighted by their probabilities, is at most $a_{I,\mathbf c}b_{I,\mathbf c}$. Use (\ref{nocharge}) and sum over $\binom rd$ schedules. This argument needs no optimizing selection.
+
+For the separated classes one may discard the exceptional tuples of Lemma~9 as well. Each retained schedule with a feasible tree then has at least
+\[
+ 2^{(\beta-\bits(R_0,x)-\xi-x)M}
+ \quad\text{disjoint trees and}\quad
+ 2^{(\beta-\bits(R_0,x)-\xi)M}\quad\text{references},
+\]
+by (\ref{packing}) and $d\le xM$. The individuals charged in the program still have to fit the original probability budget. Taking $x,\xi,C_0$ small gives an equivalent test using only exponentially large families.
+
+\newpage
+\section{A finite test with the original multiplicities}\label{finite}
+We used the three reduced-depth lines of [1, pp.~23--24]. Here $m=52$, $k=33$, $h=4$. The twelve tested ranks are 13 through 24. All placements in those tables and both reference orientations are included. Earlier equal cells are fixed. We use no coloring or selection. The table uses $\epsilon=0$ and reports probabilities and means multiplied by $10^9$, rounded to the nearest integer.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Line&$L$&$\Sct=S_*$&$\E_0|S|$&$\Pr(|S|\ge2)$&$\E_0 Z_2$&Depth $\ge2$\\
+\midrule
+1&1&44,798,156&44,638,603&94,791&379,163&2,489,421\\
+1&2&11,460,754&11,405,854&70,508&282,032&1,547,750\\
+1&3&7,068,735&7,068,735&0&0&0\\
+2&1&27,940,221&27,940,221&0&0&0\\
+3&1&31,428,796&30,609,378&0&0&0\\
+3&2&9,472,929&9,224,824&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the original probability of a pair $(B,R)$ admitting a tree of depth at least two. The statistic $\E_0 Z_2$ adds balanced masses over all two-rank schedules. Inequality (\ref{weighted}) at $d=t=2$ gives $4\Pr(|S|\ge2)\le\E_0 Z_2$ before rounding.
+
+On all 96 rows the simultaneous packing on page~\pageref{fair} attains the upper bound $\E_0 Z_2$ for $\mathcal L_2$. The checker verifies this before rounding by constructing a feasible allocation at each leaf. For comparison, on a uniform complete three-level binary tree with every split marked, $\E_0 Z_2=3$ but $\mathcal L_2=1$.
+
+\topic{What recurs}
+Line 1 really permits a tree of depth two even with a two-rank withheld block. Thus an exclusion of all repeated choices cannot follow just from the local rules used in this finite model. None of the 96 rows admits a tree of depth three. These calculations do not extrapolate to the entropy depth.
+
+\topic{Checks}
+The generator groups equal sets of admissible faces and uses inverse face counts. The checker reconstructs complete links and every terminal table, relabels individual leaves, and tests schedules directly, with rational weights. A separate test uses all $2^{10}$ markings of a three-level tree with three possible first times, including two of one parity, and two weight profiles.
+
+\newpage
+\section{The remaining population estimate}\label{open}
+For [1, (35)] one sufficient target at true depth is
+\begin{equation}
+ \boxed{\displaystyle
+ \lim_{\epsilon\downarrow0}\limsup_m
+     \prob_0\big(\mathcal E_z\cap\{C_{\rm ar}\ge aM\}\big)=0 .}
+ \label{openprob}
+\end{equation}
+Use the same supremum over allowed populations as in [1]. It suffices to do this for constants tending to zero with $a,C_0,\bits(R_0,x),z\to0$, for instance $\theta=x/2$, $0<\xi<\theta$ and $z=\bits(R_0,x)$. One can use constant colors or the separated classes on page~\pageref{color} with $F,b\downarrow0$. For this last choice use the full-depth hypotheses of page~\pageref{population}.
+
+\textbf{Why this suffices.} In the original rank code, the large, spread labels outside $\mathcal E_z$ have exponentially small mass. The low-cost class has at most $aM+o(m)$ marked choices per comparison, so its labels have size at most $aM+o(m)$. Use $0<a<x$ and (\ref{spreadprice}). This gives
+\[
+ \frac{2(1-\epsilon)\Sct}{M}\le
+ C_0+\max\{\bits(R_0,x),z\}
+ +R_0\,\prob_0(\mathcal E_z,\ C_{\rm ar}\ge aM)+o(1).
+\]
+Let the constants decrease after the two limits. Lemma~1 and [1, Theorems~2--3] would give the required vanishing of $\Tot$.
+
+\topic{The precise gap}
+The integer argument excludes compression of the differences into few independent rows. It permits rank comparable with the number of observed pieces. The list estimates control collisions when a block is fixed, while a large family separated on every block can still pass them. An upper bound on the original probability of these simultaneous, high-rank families is missing. The shared budget in (\ref{dual}) is an alternative necessary and sufficient test even when large families exist.
+
+\callout{Neither $\Tot=o(m)$ in general nor the uniform ATG bound $45m+o(m)$ follows here. Even a proof of [1, (35)] addresses the selected obstruction of [2, (33)]. The cases with frequent simultaneous disagreements or large variation of the even halves would still require control.}
+
+\newpage
+\section{Reproduction and sources}\label{sources}
+Run \texttt{make reproduce-rank-trees} at the repository root. The calculation needs Python 3.10 or later and its standard library. Run \texttt{make rank-trees} to rebuild the PDF with pdfLaTeX.
+
+\topic{Data and checks}
+\begin{itemize}
+\item \texttt{src/rank\_trees.py} generates \texttt{data/rank\_trees.csv} from the three terminal lines in \texttt{src/matched\_carries.py}. The column \texttt{tenths} is $10\epsilon$. After the three identifiers the eight scaled columns are $\Sct$, $S_*$, $\E_0|S|$, $\Pr(|S|\ge2)$, $\E_0 Z_2$, the probability of supporting depth at least two, the mean packed depth and the packed probability of depth at least two. The last column gives maximum depth without scaling.
+\item \texttt{src/check\_rank\_trees.py} verifies each row, checks the original product against \texttt{data/matched\_carries.csv} and certifies the exponents on page~\pageref{rates} by rational enclosures of binary entropy. The asymptotic argument on pages~\pageref{separate}--\pageref{rank} is mathematical and gives no finite threshold to test.
+\end{itemize}
+
+\topic{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item \old{matched-carries}{Matching the auxiliary histories}. In particular (35) on p.~33, Theorems~1--4 and 6, Corollary~7 and the spacing and list arguments on pp.~27--30.
+\item \old{triple-carries}{Three readings of one terminal gap}. Counting inputs on p.~3, pivot variation and entropy on pp.~10--15, Theorem~10 and (33).
+\item \old{parity-residence}{Parity and divisor proximity}. Scalar entropy inequalities and certificates used in the distant observation bound.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+
+\end{document}

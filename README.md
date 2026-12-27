@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Trees of common ranks (PDF)](output/pdf/rank-trees.pdf) · [LaTeX source](note/rank-trees.tex) · [Weighted tree counts](data/rank_trees.csv)
+
 [Matching the auxiliary histories (PDF)](output/pdf/matched-carries.pdf) · [LaTeX source](note/matched-carries.tex) · [Weighted matching costs](data/matched_carries.csv)
 
 [Three readings of one terminal gap (PDF)](output/pdf/triple-carries.pdf) · [LaTeX source](note/triple-carries.tex) · [Three terminal examples](data/triple_forks.csv) · [Weighted carry tests](data/triple_weights.csv)
@@ -115,6 +117,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Simultaneous recurrence of the six products
+
+[Trees of common ranks](output/pdf/rank-trees.pdf) pursues [equation (35) on page 33](output/pdf/matched-carries.pdf#page=33). A tree takes both digit choices at the same prescribed ranks on every branch. It uses actual pivot times, one first base, one reference and the original weights. Here $M=10^{-6}m$.
+
+* [Theorem 3, pages 6–8](output/pdf/rank-trees.pdf#page=6) proves that the sum is $o(m)$ exactly when discarding comparisons of total probability $o(1)$ leaves only trees of depth $o(m)$.
+* [Theorems 5–10, pages 10–19](output/pdf/rank-trees.pdf#page=10) combine the two tables with the distant observations. Under the [selection hypotheses](output/pdf/rank-trees.pdf#page=13) a positive fraction must support more than $2^{.98M}$ rank sets of size $\lfloor .50M\rfloor$ at the same pair of base classes. Each set supports more than $2^{15.42M}$ disjoint trees against more than $2^{15.92M}$ common references. Witnesses may vary between sets. A second family keeps the same witnesses through all subsets of a longer schedule.
+* [Theorem 13 and Corollary 14, pages 23–26](output/pdf/rank-trees.pdf#page=23) use the exact quotient to bound the contribution to $\mathcal T$ of split differences that span few independent rows of local links. A bounded number of admissible matrices of rank $o(\sqrt m)$ contributes only $o(m)$.
+* [Theorem 15, pages 27–29](output/pdf/rank-trees.pdf#page=27) gives a second equivalent criterion. Pack trees across different schedules without ever using more than the original weight of a comparison. At each sufficiently small fixed $x>0$ the mass packable at depth $\lfloor xM\rfloor$ must tend to zero. The [finite calculations](output/pdf/rank-trees.pdf#page=30) determine the two-rank optimum on 96 reduced-depth tests.
+* [Equation (33), page 31](output/pdf/rank-trees.pdf#page=31) gives a sufficient probability estimate for the remaining families with many independent differences. The general estimate $\mathcal T=o(m)$ and the uniform ATG target remain open.
 
 ### Matching the two auxiliary histories
 
@@ -609,7 +621,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-nine PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, and Matching the auxiliary histories use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, and Trees of common ranks use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -628,6 +640,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make rank-trees` | Compile the note on simultaneous recurrence of the six products. |
+| `make reproduce-rank-trees` | Regenerate the tree counts, compare all 96 rows and verify the arithmetic and packing bounds. |
 | `make matched-carries` | Compile the note on matching and distant parity observations. |
 | `make reproduce-matched-carries` | Repeat the search, regenerate and compare the weighted table, and check the construction and projection bounds. |
 | `make triple-carries` | Compile the note on simultaneous terminal carries. |
@@ -705,7 +719,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 113 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 114 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -713,7 +727,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all forty-nine PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all fifty PDFs. |
+
+### Trees of common ranks
+
+* The [generator](src/rank_trees.py) compares individual capacities with a simultaneous packing at the original inverse placement weights. The [table](data/rank_trees.csv) uses billionths for the eight columns after the identifiers. Maximum depth is an integer. See [page 32](output/pdf/rank-trees.pdf#page=32) for definitions.
+* The [checker](src/check_rank_trees.py) rebuilds the whole-link tables and checks each allocated mass at the leaves and each required equal split. It also enumerates all 1,024 markings of a small tree under two weight profiles and verifies the full-depth numerical bounds by rational intervals.
 
 ### Matching the auxiliary histories
 
