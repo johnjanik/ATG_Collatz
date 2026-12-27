@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Varying steps on Collatz lines (PDF)](output/pdf/stride.pdf) · [LaTeX source](note/stride.tex) · [Progression counts](data/stride.csv)
+
 [Simultaneous recurrence at rank two (PDF)](output/pdf/recurrence.pdf) · [LaTeX source](note/recurrence.tex) · [Recurrence counts](data/recurrence.csv)
 
 [Collisions and mixed projections (PDF)](output/pdf/collision-energy.pdf) · [LaTeX source](note/collision-energy.tex) · [Matching arrays](data/collision_arrays.csv) · [Moment bounds](data/collision_moments.csv)
@@ -99,6 +101,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Can genuine parity control varying progression steps?
+
+[Varying steps on Collatz lines](output/pdf/stride.pdf) studies [equation (34) on page 31](output/pdf/recurrence.pdf#page=31). Write $M=10^{-6}m$. The new results are at rank two. The full population estimate and the uniform ATG target remain open.
+
+* **A gap test at every loss.** [Theorem 10 and Corollary 12](output/pdf/stride.pdf#page=22) bound all placements where any private cross gap is zero or its absolute value after removing all factors of two and three is at most $2^{412M}$. The proof fixes the first member and compares compatible completions at that same root. For such gaps, 1,018 disjoint parity windows would require more entropy than the allowed mean distance can supply. This applies even to sparse families.
+* **A different progression for each key.** [Corollary 13](output/pdf/stride.pdf#page=30) bounds the sum over first keys of the largest count each can put on a progression of $2^{410M}$ terms with step $2^a3^b$. The statistic is the greatest common divisor of the three absolute matched gaps. The choice of progression is inside the sum.
+* **One list across bins.** [Theorems 3, 5 and 6](output/pdf/stride.pdf#page=8) use the three private words to recover the common step vector. If the low index digits have near-maximal conditional entropy at the scale on page 5, at most $2^{4618.6M+o(m)}$ vectors suffice outside placements already within budget. For families of size about $2^\ell$ in $2^{\ell+o(m)}$ consecutive terms this proves the population estimate from loss $L=6442M$, or $272M$ when the total height allowance is sublinear.
+* **What remains.** [Theorem 9](output/pdf/stride.pdf#page=19) also bounds the mean parity distance possible in a large population. At small loss a short list may consist of very large steps coprime to six. Sparse index sets can also fail the entropy condition. [Page 31](output/pdf/stride.pdf#page=31) states the residual count after the new tests.
 
 ### Can all three private histories recur at rank two?
 
@@ -516,11 +527,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-one PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections and Simultaneous recurrence at rank two use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-two PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two and Varying steps on Collatz lines use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence and the parity distance estimates. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps and the seven window bounds. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -535,6 +546,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make stride` | Compile the note on varying steps at rank two. |
+| `make reproduce-stride` | Regenerate the 12 progression classes and verify the links, common rectangles, bit predictions and arithmetic inequalities. |
 | `make recurrence` | Compile the note on simultaneous recurrence at rank two. |
 | `make reproduce-recurrence` | Regenerate 192 groups of rank-two pairs and check the whole links, parity counts and asymptotic inequalities. |
 | `make collision-energy` | Compile the note on collision energy and mixed projections. |
@@ -596,7 +609,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 95 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 96 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -604,7 +617,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-four vector figures and compile all forty-one PDFs. |
+| `make note` | Render the thirty-four vector figures and compile all forty-two PDFs. |
+
+### Varying steps on Collatz lines
+
+* [The generator](src/stride.py) searches four-term progressions in 11,433 genuine middle words at length 52 and reduced depth 4. The [12 rows](data/stride.csv) record the chosen starts, six shared offsets, exact quotient tests and results of the parity votes.
+* [The independent checks](src/check_stride.py) use a search by endpoints, subset sums, whole links and explicit trials of both slope bits. They bound all seven window tests with rational arithmetic and check the count of 6,841 common rectangles.
 
 ### Simultaneous recurrence at rank two
 

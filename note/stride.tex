@@ -1,0 +1,816 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Varying steps on Collatz lines},pdfsubject={Using three parity words to count progression steps}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Varying steps on Collatz lines}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Parity information across three private positions}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\forms}{\refnote{1afbc317e6fa44d6ea68a00c2c5a92dde87db216}{triple-forms}{Conserved forms on Collatz rectangles}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\stable}{\refnote{4f2796d9da2dcac4f43c7a6d9317f3b27e8e4d20}{stable-bands}{Counting stable pairs by their projections}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\previous}{\refnote{b73e49535316e19fc7029b354bfe00a4be3ace8a}{cross-histories}{Signed differences across both triples}}
+\newcommand{\db}{\boldsymbol d}
+\newcommand{\collision}{\refnote{2044e91c07862fb65f163f967dba3662e4eae490}{collision-energy}{Collisions and mixed projections}}
+\newcommand{\recurrence}{\refnote{fc79d85f30e8cb7015172a719150487284b33dd4}{recurrence}{Simultaneous recurrence at rank two}}
+\newcommand{\V}{\boldsymbol q}
+\newcommand{\vct}{\boldsymbol v}
+\newcommand{\W}{\mathcal W}
+\newcommand{\TC}{\operatorname{TC}}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}Varying steps on Collatz lines\par}
+{\sffamily\large\color{sea}What three parity words reveal about a common progression\par}
+\smallskip
+\callout{We prove part of equation (34) on page 31 of [1]. At rank two, write $M=10^{-6}m$. At every loss we can pay for all placements where even one cross gap vanishes or has size at most $2^{412M}$ after its factors of two and three are removed. This holds for sparse families too. The uniform ATG bound remains open.}
+
+\section{How to recognize a step}
+In [1, Proposition 9] the population spreads over many steps. We use a feature of genuine words. Once the lower input bits are known, changing the next bit flips the next parity and preserves all earlier ones. Samples from two branches of the progression index can therefore vote on a bit of its slope. One collection of samples tests many bits. A mean-square estimate controls the dependence among the votes.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=east,text=slate] at (-.45,1.93) {Member};
+\foreach \k in {0,1,2,3}{
+ \node[text=ink] at (2.25*\k,1.93) {$t=\k$};
+ \draw[draw=slate!24,densely dashed] (2.25*\k,1.67)--(2.25*\k,-.24);
+}
+\fill[sea!10,rounded corners=4pt] (1.99,-.24) rectangle (2.51,1.63);
+\foreach \i/\row in {1/1.38,2/.69,3/0}{
+ \node[anchor=east,text=slate] at (-.45,\row) {Position \i};
+ \foreach \k in {0,1,2}{
+  \draw[->,draw=sea,thick] (2.25*\k+.11,\row)--(2.25*\k+2.10,\row) node[midway,fill=white,inner sep=2pt,text=ink] {$+q_{\i}$};
+ }
+ \foreach \k in {0,1,2,3}{\fill[ink] (2.25*\k,\row) circle (2.4pt);}
+ \fill[sea] (2.25,\row) circle (3pt);
+}
+\node[align=left,text width=3.28cm,anchor=west,text=slate] at (7.14,.72) {Each column is one triple. All three positions advance with the same index.};
+\end{tikzpicture}
+\end{center}
+
+\topic{The main conclusions}
+\begin{itemize}
+\item For families of size about $2^\ell$ in $2^{\ell+o(m)}$ consecutive progression terms, the steps can vary even within a bin. One list of $2^{4618.6M+o(m)}$ vectors covers all bins outside a paid exception. The bound follows for these occurrences from loss $L=6442M$, or $272M$ when $d_*=o(m)$.
+\item At \emph{any} loss, such families with mean suffix distance above $0.016258m$ by a fixed linear margin in even one position meet the budget. At small $d_*$ the full-word cutoff is $0.000880m$.
+\item Theorem~10 and Corollary~12 on pages~\pageref{any}--\pageref{arith} give the gap test above. Corollary~13 on page~\pageref{direct} bounds the count even when each first key chooses its own progression for the common divisor of the three gaps.
+\end{itemize}
+
+\newpage
+\section{The count to be proved}\label{goal}
+Use binary logarithms throughout. Put $\alpha=\log 3$, $p=1/\alpha$, $\theta=1-H_2(p)$, $M=10^{-6}m$, $k=\ceil{pm}$ and $h=\floor{mH_2(k/m)}$. In a parity word $X$ of length $m$, write $W(t)$ for the number of ones before $t$. Require $W(m)=k$ and $e_t=\alpha W(t)-t\ge0$. Set
+\begin{align*}
+ D&=3^k,\qquad A=2^{m+h},\qquad C(X)=\sum_{i:X_i=1}2^i3^{k-W(i+1)},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\qquad J=\floor{\log V},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad R=D/G .
+\end{align*}
+Thus $J=\theta m+O(1)$, $\log G=J+O(1)$ and $\log R=h+O(1)$. Write $[\,\cdot\,]_n$ for the least residue. The exact terminal test uses
+\begin{equation}
+ [A^{-1}C(X)]_D=Gz+\nu,\qquad 0\le\nu<G .\label{bin}
+\end{equation}
+For fixed bin $z$ and remainder $\nu$ there are $O(m)$ words. Indeed $0\le C(X)\le kD/3$, and $[-C(X)/D]_{2^m}$, with division by an odd unit, is the input residue determining $X$ under the shortcut Collatz map.
+
+\topic{The population of [1, (34)]}
+In one directed class let $E_*$ be the surviving pairs of keys. Their private histories are $P,Q$, with the same six other words at each placement. With the costs on page~\pageref{setup} the question is
+\begin{equation}
+ \sum_{\db}\#\{Z\in E_*:Q-P=\db\}
+ =|E_*|\ \stackrel{?}{\le}\ \Bcal\,2^{o(m)},\qquad
+ \Bcal=N_0\,2^{\ell+L-552M} .\label{target}
+\end{equation}
+All six matching tests have already been applied. We retain the original sets of roots of the remaining pairs when counting.
+
+\newpage
+\section{The accounting from the earlier notes}\label{setup}
+Fix the common profile of [1--4]. There are $O(\sqrt m)$ pieces $[t_i,t_{i+1})$ of lengths $B_i\le\ceil{\sqrt m}$ with fixed weights $v_i$ and first minima. Write
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{t_i\le t\le t_{i+1}}e_t,\qquad
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ S_i&=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i,\qquad N_0=R2^{-S}.
+\end{align*}
+Here $a_i$ pays for the anchor record. Use subscripts for sums on piece sets and $*$ for all pieces. Then $l_*=h+O(1)$, $d_*\le520M$ and $h-S=8(J+d_*)+a_*+O(1)$.
+
+Each key gives eight vectors of piecewise integer link differences from the anchor and its record. On each piece the link is $C$ computed locally. The nine literal words $Y$ determine the key $K$. Given $K$ the anchor determines $Y$. At a root there are also two specified early changes of combined log cost $C$ given $Y$. This scalar cost is distinct from the link $C(X)$.
+
+\topic{Two counting units}
+Each selected key admits at most $2^{S+w+o(m)}$ first nines, $w=1276M+O(1)$. By [1, pp.~3--4] each directed pair has $2^{S+w+C-L+o(m)}$ surviving placements. Thus the placement budget is
+\begin{equation}
+ \Bcal\,2^{S+w+C-L}=2^{h+C+724M+\ell+O(1)} .\label{place}
+\end{equation}
+If a test accounts for this many placements up to $2^{o(m)}$, the pairs passing it on at least a $2^{-o(m)}$ fraction of their roots satisfy (\ref{target}). We also use [3, Proposition~6, proof], which bounds the number of possible first keys by $N_0\,2^{-288.997M+o(m)}$ before the rectangle tests.
+
+\newpage
+\section{The integer line at a row}\label{row}
+A row fixes six literal words including the anchor, the early changes and slot conventions. Retain the genuine first-key tables, including their terminal pruning. When we count possible first members we may drop tests that require a particular second member. Use these facts from [1, p.~3], [4, Lemma~2] and [6].
+\begin{itemize}
+\item There are at most $2^b$ available words in a selected bin, $b\le125.15M+O(1)$. Given just the shared six the changes cost at most $C+14.9705M+o(m)$.
+\item At rank two the row has at most $2^{42.5M}$ disjoint families. A pair uses two disjoint triples from one such family of size in $[2^\ell,2^{\ell+1})$, with $\ell\ge40.77M$.
+\item The ordered triple of remainders satisfies two independent affine equations with integer normals of height at most $2^M$. Their span contains no coordinate vector.
+\end{itemize}
+
+\topic{Normalize the progression before counting}
+The primitive cross product $\vct$ of the normals has no zero entries and $\|\vct\|_\infty\le 2^{2M+1}$. Orient it by $v_1>0$ and take the point of least first coordinate as origin. All differences are integer multiples of $\vct$. Divide the integer parameters by their positive gcd $s$. For the resulting index $t$ write
+\begin{equation}
+ \boldsymbol\nu(t)=\boldsymbol\nu(0)+t\V,\qquad
+ \V=s\vct,\qquad 0\le t<2^a,\quad a=\ceil{\log(1+\max t)} .\label{line}
+\end{equation}
+There are polynomially many triples at one index by (\ref{bin}). Thus $s$ exists for large $m$, $0<|q_i|<G$ and $\ell\le b+o(m)$. A single private word at a given family determines the entire triple up to polynomial multiplicity. We allow repeated indices and gaps between indices.
+
+\newpage
+\section{Which families does the argument cover?}\label{condition}
+Give the members of each family equal mass and let $T$ be their index. The hypothesis used to learn $\V$ is that some integer $r$ satisfies
+\begin{equation}
+ \sqrt m=o(r),\qquad r=o(m),\qquad
+ \HH(T\bmod 2^r\mid\floor{T/2^r})\ge r-o(r) .\label{rich}
+\end{equation}
+All error rates are uniform over the families under consideration. One can group by $r$ at polynomial cost. No equidistribution of the high index is required. Entropies are in bits.
+
+\topic{Why a short progression suffices}
+We have $\HH(T)\ge\ell-O(\log m)$ by polynomial multiplicity. When $a\le\ell+o(m)$, take $r$ larger by a diverging factor than both $\sqrt m$ and $(a-\ell)_++\log m$, with $r=o(m)$. The high index costs at most $a-r$ bits. Subtraction gives (\ref{rich}). This also works if the family was given in any other integer progression of the stated length, since gcd normalization can only shorten its span.
+
+A family can instead occupy many widely separated blocks of $2^r$ consecutive indices. It satisfies (\ref{rich}) if the mean entropy deficit inside the blocks is $o(r)$. For estimates using the distance between two indices we state the extra cost explicitly, writing
+\begin{equation}
+                         a\le \ell+\chi+o(m),\qquad\chi\ge0 .\label{span}
+\end{equation}
+
+\topic{Which probability law is used?}
+For any collection of whole families let $W$ count incidences of a row, a family and one member. Sample a uniform incidence. Conditional on its family the member is uniform. A first member at a row has at most $2^{\ell+1}$ possible partners. Consequently
+\begin{equation}
+                 W\le 2^{h+C+724M+o(m)}\label{budgetW}
+\end{equation}
+suffices for (\ref{place}). We never assume (\ref{rich}) of the marginal law obtained by sampling a surviving pair.
+
+\newpage
+\section{The integer slope seen by a parity word}\label{slope}
+Fix a private position $i$ and a cut $u$ at a piece boundary. Use a window $I$ of $B=J+o(m)$ bits starting at $u$, a union of whole pieces. Assume $e_u=o(m)$. We can always take $u=0$. Denote the suffix link by $C_u$, its odd multiplier by $D_u=3^{k-W(u)}$ and put $A_u=A/2^u$.
+
+\topic{Lemma 1. The input at the cut}
+For the member at $t$ in one family, the input residue to the suffix satisfies
+\begin{equation}
+ x_u(t)=
+ \left[\floor{A_u(Gz+\nu_i(t))/D_u}-\floor{C_u(t)/D_u}\right]_{2^{m-u}} .
+ \label{identity}
+\end{equation}
+Let $Z=\floor{A_u q_i/D_u}$, a possibly negative integer. For two members in the same high-index block of (\ref{rich}),
+\begin{equation}
+ x_u(t')\equiv x_u(t)+(t'-t)Z+E_{t'}\pmod {2^{m-u}},
+ \qquad |E_{t'}|\le2^r+2+m2^{e_u} .\label{offset}
+\end{equation}
+
+\textbf{Proof.} The early link contributes a multiple of $D_u$ and the suffix contributes $2^u C_u$ to $C(X)$. Reduce (\ref{bin}) modulo $D_u$ and divide by $2^u$. The two fractions in (\ref{identity}) have the same fractional part. Their difference gives $-C_u/D_u$ in the binary residue ring because $2^{m-u}$ divides $A_u$. Survival gives $0\le C_u/D_u\le m2^{e_u}/3$ by summing the individual terms. Taking differences of the floors proves (\ref{offset}), including the case of two words with the same index. \hfill$\square$
+
+The errors can be sent exactly in $o(m)$ bits per sample. It matters that the quotient is the same for the two members. An unspecified extra multiple of $G$ in the difference changes the slope calculation.
+
+\newpage
+\section{From slope digits to signed steps}\label{spacing}
+\topic{Lemma 2. Spacing}
+For $B'=J+o(m)$, any specified $Z\bmod 2^{B'}$ allows at most $2^{o(m)}$ values of $q_i$ in $(-G,G)$ at a cut as on page~\pageref{slope}. The bound is uniform.
+
+\textbf{Proof.} This is a two-variable version of the spacing argument in [5, Lemma~4]. Suppose two solutions differ by $n$ with $0<|n|\le 2^{J-\epsilon m}$ for some fixed $\epsilon>0$. Equality of the floor residues gives integers
+\[
+       X=A_u n,\qquad Y=D_u 2^{B'}j,\qquad |X-Y|<D_u .
+\]
+Here $\log(A_u/D_u)=h-e_m+e_u=h+o(m)$, so $Y\ne0$ for large $m$. Also $\log D_u=m-u+e_m-e_u\ge J-o(m)$, so $X=Y$ would imply the impossibility $D_u\mid n$.
+
+Use the linear forms $X,X-Y$ at infinity and $X,Y$ at both $2$ and $3$. With the usual normalized prime absolute values the product is bounded by
+\begin{equation}
+ |X|\,|X-Y| \prod_{v=2,3}|X|_v|Y|_v
+ \le A_u|n|D_u\cdot A_u^{-1}(D_u 2^{B'})^{-1}
+ \le 2^{-\epsilon m+o(m)} .\label{space}
+\end{equation}
+The norm is at most $2^{O(m)}$. The $p$-adic subspace theorem [7] for these fixed independent forms at each place confines such integer points to finitely many rational lines. On any infinite sequence $Y/X\to1$, forcing $X=Y$ eventually. This is impossible.
+
+Thus the spacing exceeds $2^{J-\epsilon m}$ eventually, for each $\epsilon>0$. The claimed count follows from $\log G=J+O(1)$. \hfill$\square$
+
+\callout{We only need the slope up to its first $J-o(m)$ bits. The use of the subspace theorem makes this an asymptotic estimate. It gives no numerical length at which the step bounds must start to hold.}
+
+\newpage
+\section{Predicting a step from one word}\label{decoder}
+Write $X_i$ for the literal word at private position $i$ and $X_{i,I}$ for its parity window. For piece sets put
+\[
+ \kappa_I=\sum_{j\in I} B_j\KL(v_j/B_j\Vert p),\quad
+ K_0=\KL(1/2\Vert p)>0.05124 .
+\]
+Here $\KL$ is relative entropy of Bernoulli laws in bits. Fixed weights give $\HH(X_{i,I})\le l_I-\kappa_I$ by the binomial bound.
+
+\topic{Theorem 3. Reading the step}
+Under the uniform incidence law on any collection satisfying (\ref{rich}), at any window as in Lemma~1,
+\begin{equation}
+                    \HH(q_i\mid X_{i,I})\le\kappa_I/K_0+o(m) .
+ \label{read}
+\end{equation}
+The observer is given only the window, the common profile and public parameters. In particular, the observer need not know the bin, family or any of its other members.
+
+\topic{How one pair of samples tests a bit}
+Take the sampled member as center, with index $t$. At level $k'<r$ keep its high index and its lowest $k'$ digits fixed. Select one member in each child according to digit $k'$. For each send the signed difference $t'-t$ and the integer error from (\ref{offset}). Suppose the digits below $j$ of $Z$ have been recovered correctly.
+
+The center window determines $x_u(t)\bmod 2^B$. In (\ref{offset}) try both values for bit $j$ of $Z$. Higher digits have no effect through position $j+k'<B$ because $2^{k'}\mid(t'-t)$. The two trials differ at position $j+k'$ in exactly one child. Indeed one difference is divisible by $2^{k'+1}$ and the other is not.
+
+Adding $2^b$ preserves the first $b$ parities and changes the input after $b$ steps by an odd power of three or by one. Thus the product of the two signs at $j+k'$ reverses between trials. Vote for the trial giving agreement. We must still show that the true trial wins often enough.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[rounded corners=4pt,fill=ink,text=white,minimum width=4.5cm,minimum height=.7cm] (p) at (0,1.65) {Same low $k'$ index digits};
+\node[rounded corners=4pt,fill=mist,text=ink,minimum width=5.42cm,minimum height=.72cm] (a) at (-3.35,.25) {$t'-t\equiv 0\pmod{2^{k'+1}}$};
+\node[rounded corners=4pt,fill=mist,text=ink,minimum width=5.42cm,minimum height=.72cm] (b) at (3.35,.25) {$t'-t\equiv 2^{k'}\pmod{2^{k'+1}}$};
+\draw[->,thick,draw=sea] (p.south)--(a.north);
+\draw[->,thick,draw=sea] (p.south)--(b.north);
+\node[text=slate] at (-3.35,-.48) {Parity at $j+k'$ stays fixed};
+\node[text=sea] at (3.35,-.48) {Parity at $j+k'$ reverses};
+\end{tikzpicture}
+\end{center}
+
+\newpage
+\section{Choosing levels with little change of bias}\label{mart}
+\topic{Proof of Theorem 3, continued}
+Use the same $r$ within one group. Let $\mathcal F_k$ specify the family including its row, the high index $\floor{T/2^r}$ and $T\bmod 2^k$. Write $f_l=2(X_{i,I})_l-1$ and $M_{k,l}=\E(f_l\mid\mathcal F_k)$. Call a node good when each child has conditional probability at least $1/4$. The chain rule in (\ref{rich}) gives
+\[
+       \sum_{k<r}\Pr(\text{node at }k\text{ is not good})=o(r)
+\]
+since every such node has entropy deficit at least $1-H_2(1/4)$.
+
+For each $l$ the increments of $M_{k,l}$ are orthogonal. Therefore
+\begin{equation}
+ \sum_{l<B}\sum_{k<r}\E(M_{k+1,l}-M_{k,l})^2\le B .\label{energy}
+\end{equation}
+Fix a large integer $K$. Partition the levels into $K$ consecutive intervals of nearly equal lengths. Choose $[c,c+w')$ carrying at most $B/K$ of (\ref{energy}). This choice is made for the distribution once. For every $k$ in the interval,
+\[
+             \sum_{l<B}\E(M_{k+1,l}-M_{c,l})^2\le B/K .
+\]
+
+\topic{What this says about two different children}
+Let $m_{0,l},m_{1,l}$ be the two child means at the center node of level $k$. On good nodes each child receives at least a quarter of the probability. Conditioning on $\mathcal F_k$ yields
+\begin{equation}
+ \sum_{l<B}\E\left[{\bf1}_{\rm good}\sum_{a=0}^1(m_{a,l}-M_{c,l})^2\right]
+ \le4B/K .\label{two}
+\end{equation}
+The means may depend on $k$ and on the center. We do not assume independence of the parity bits, or a fixed sign for every child bias.
+
+\newpage
+\section{Why the true trial gets a positive vote}\label{bias}
+Choose $k$ uniformly in the selected interval. At a good node sample the two members independently in their children. At a bad node send a flag and abstain. Given the center, the expected signed vote for the correct trial at $0\le j<B-r$ is
+\[
+       V_j=\frac1{w'}\sum_{k=c}^{c+w'-1}
+       {\bf1}_{\rm good}\,m_{0,j+k}m_{1,j+k} .
+\]
+By (\ref{two}), Cauchy--Schwarz and the bound on the frequency of bad nodes, for fixed $K$ we have
+\begin{equation}
+ \sum_{j<B-r}\E\left|V_j-\frac1{w'}\sum_{k=c}^{c+w'-1}M_{c,j+k}^2\right|
+ \le O(B/\sqrt K)+o(B) .\label{square}
+\end{equation}
+Indeed the product error is bounded by the sum of the absolute child errors, and the missing terms by one. Sum first over $j$ at fixed $k$, then average over $k$.
+
+\topic{The role of the common profile}
+Fill each position $l$ of a piece of density $v/B'$ with the deterministic value $p_l=v/B'$. Put $\bar p_j=(w')^{-1}\sum_k p_{j+k}$ over the same levels. Every member has average sign $2\bar p_j-1+O(\sqrt m/w')$ in this interval because only the two boundary pieces can be incomplete. This holds also after conditioning on $\mathcal F_c$. Hence Jensen's inequality bounds the square average in (\ref{square}) below by
+\[
+                (2\bar p_j-1)^2-o(1).
+\]
+For $0<\delta<2p-1$ mark the positions with $|2\bar p_j-1|<\delta$. Convexity and sliding the average give
+\begin{equation}
+ \#\{\text{marked }j\}\,\KL((1+\delta)/2\Vert p)
+ \le\sum_j\KL(\bar p_j\Vert p)\le\kappa_I .\label{mark}
+\end{equation}
+Each entry of the profile has total weight at most one in this sum. The estimate permits regions with almost exactly half ones.
+
+\newpage
+\section{One sample list for all digits}\label{code}
+For the unmarked positions, (\ref{square}) bounds the expected number with $V_j<\delta^2/2$ by $O(B/(\delta^2\sqrt K))+o(B)$. Draw $N$ independent copies of the experiment given the center. Reuse all $N$ at every bit. Given the center at a position with $V_j\ge\delta^2/2$, Chebyshev's inequality bounds the probability of an incorrect majority, including ties, by $4/(N\delta^4)$.
+
+\topic{A successive decoder}
+Send the levels, flags, index differences and integer errors for these samples. Their total cost is $o(m)$ for fixed $K,N$ by Lemma~1. Also send the true marked bits and a binary mask of the incorrect predictions among the unmarked bits. Define these errors using the correct lower digits, breaking ties by a fixed rule. The observer can decode from low to high, correcting each prediction before making the next one.
+
+If the mask is padded by zeros to length $B$, its mean fraction of ones is bounded by
+\[
+       \epsilon_{K,N}\le O((\delta^2\sqrt K)^{-1})+4/(N\delta^4)+o(1).
+\]
+Subadditivity and concavity bound its entropy by $B H_2(\epsilon_{K,N})$ using the actual mean. This works even if an error at one bit is highly predictive of an error at another bit. The auxiliary randomness costs only the information in the transmitted list, since reconstruction from that list and the other messages is exact.
+
+We have recovered the first $B-r=J+o(m)$ slope digits. Lemma~2 costs just $o(m)$ more bits to choose $q_i$. After division by $m$, take the limit superior first in $m$, then let $K,N$ grow for fixed $\delta$, then let $\delta$ decrease to zero in (\ref{mark}). This proves (\ref{read}). \hfill$\square$
+
+\callout{The two necessary properties of an index sample are now visible. Both children must be accessible on almost all tested levels, and their differences from the center must cost $o(m)$ bits to report. The number of family members alone gives neither guarantee.}
+
+\newpage
+\section{Entropy forced by a large population}\label{large}
+For the next estimates suppose the collection of whole families has
+\begin{equation}
+                  \log W\ge h+C+724M-o(m) .\label{big}
+\end{equation}
+This hypothesis is used only to bound large classes. Recall that $Y$ consists of nine words including the three at the sampled member. The words and changes determine the incidence up to bounded order choices. Write
+\[
+               \lambda=\log N_0-\HH(K).
+\]
+By the cost $C+o(m)$ of the changes given $Y$ and the upper bound on the nines per key we get
+\begin{align}
+ \HH(Y)&\ge h+724M-o(m),\qquad \lambda\le552M+o(m),\nonumber\\
+ \HH(Y\mid K)&=\HH(Y)-\HH(K)\ge S+724M+\lambda-o(m) .\label{mass}
+\end{align}
+
+\topic{One word almost determines the incidence in entropy}
+For any one private word $X_i$ its bin is known from (\ref{bin}). Restore the six shared words there, then the two changes, then the family. A single remainder determines the point on the line. Restoring the other two literal words costs $O(\log m)$. Hence
+\[
+ \log W\le\HH(X_i)+6b+C+14.9705M+42.5M+o(m).
+\]
+In particular, for $\sigma=84.3705M$,
+\begin{equation}
+              \HH(X_i)\ge h-\sigma-o(m),\qquad
+              \kappa_*\le\sigma+o(m).\label{one}
+\end{equation}
+The second inequality uses $\HH(X_i)\le l_*-\kappa_*$.
+
+\topic{What is missing from the one-word estimate?}
+The same step might carry substantial information in each private prefix. If the three prefixes were identical, repeated readings would give little additional control. The next estimate bounds how much information the prefixes can share. It uses the full nine and keeps the record in the key.
+
+\newpage
+\section{The entropy of the nine prefixes}\label{deficits}
+Take $I$ to be the longest initial union of pieces of length at most $J$, so $J-B_I=O(\sqrt m)$. Put $\bar I=I^c$ and let $Y_I$ denote all nine parity prefixes.
+
+\topic{Lemma 4. Prefix deficit}
+With (\ref{big}), we have
+\begin{equation}
+     9l_I-\HH(Y_I)
+       \le 10\lambda+497.11M/2-724M+o(m)
+       \le 5044.555M+o(m) .\label{prefix}
+\end{equation}
+
+\textbf{Proof.} Write $K_j$ for the piece of the key and $Z_j$ for its eight input offsets, the eight differences multiplied by $-3^{-v_j}$ modulo $2^{B_j}$. Put
+\begin{align*}
+ D'_j&=8(B_j+d_j)+a_j-\HH(K_j),\\
+ L'_j&=8d_j+a_j-\HH(K_j\mid Z_j).
+\end{align*}
+Both are nonnegative up to $O(\log m)$ by the local link bound. For a run $U$ of length at most $J$, [5, Theorem~3] bounds the log cost of extending one scalar history by $J-B_U+d_*-d_U+o(m)$. This gives
+\[
+ \HH(K_U)\ge 8(B_U+d_U)+a_U-\lambda-o(m).
+\]
+Apply this to $I$ and to each of 19 consecutive runs partitioning $\bar I$. Such a partition exists eventually since $1-\theta<19\theta$ with strict slack for the rounding to piece boundaries. Subadditivity yields
+\[
+                  \sum_{j\in\bar I}D'_j\le19\lambda+o(m).
+\]
+For the $L'_j$, start by sending the eight signed gaps for $8J+o(m)$ bits and their whole integer link differences for $O(\log m)$ more. Reading pieces from the left determines $Z_j$ from these data and the preceding differences, since the remaining odd multiplier is invertible modulo $2^{B_j}$. Thus $\HH(K)\le 8J+\sum_j\HH(K_j\mid Z_j)+o(m)$ and $\sum_j L'_j\le\lambda+o(m)$.
+
+\newpage
+\section{Paying for the exterior with the ninth moment}\label{exterior}
+\topic{Proof of Lemma 4, continued}
+For $\tau=0.63038$ let $\mu_n$ give each input modulo $2^n$ the probability of its parity word with independent bias $\tau$. For $z_0=0$ write
+\[
+ F_n(z)=2^{8n}\sum_x\prod_{a=0}^8\mu_n(x+z_a),\qquad
+ c_n(y)=2^n\sum_x\mu_n(x)\mu_n(x+y).
+\]
+Under uniform offsets, expanding the square by the difference of the two reference inputs gives $\E_z F_n^2=\E_y c_n^9\ll\eta_9^n$, with $\eta_9=1.000332944332$ by [3, p.~26].
+
+On piece $j$ put $n=B_j$, and write $l_j(\tau)$ for $l_j$ with bias $\tau$. At fixed offsets a local nine determines its key piece. Each such nine has product mass $2^{-9l_j(\tau)}$. Counting the support at those offsets gives
+\[
+ \HH(K_j\mid Z_j)+\HH(Y_j\mid K_j)
+ \le9l_j(\tau)-8n+\E\log F_n(Z_j).
+\]
+Relative entropy against uniform offsets with test $2\log F_n$ bounds twice the last expectation by $8n-\HH(Z_j)+n\log\eta_9+O(1)$. Here $8n-\HH(Z_j)=D'_j-L'_j$. Thus
+\[
+ \HH(Y_j\mid K_j)\le S_j+9(l_j(\tau)-l_j)
+       +\tfrac12(D'_j+L'_j+n\log\eta_9)+O(1).
+\]
+The tilt correction on $I$ is nonnegative since $\tau<p$ and the initial density is at least $p$. On the full word it is $m\KL(p\Vert\tau)+O(1)$ before the factor nine. As $10^6(\log\eta_9+18\KL(p\Vert\tau))<497.11$, summation yields
+\[
+       \HH(Y_{\bar I}\mid K)\le S_{\bar I}+10\lambda+497.11M/2+o(m).
+\]
+Finally $\HH(Y_I)\ge\HH(K_I)+\HH(Y\mid K)-\HH(Y_{\bar I}\mid K)$ since $K_I$ is a function of $Y_I$. Substitute (\ref{mass}) and the run bound for $I$ to obtain (\ref{prefix}). \hfill$\square$
+
+\newpage
+\section{All three positions read the same step}\label{joint}
+\topic{Theorem 5. Entropy of the step vector}
+Under (\ref{rich}) and (\ref{big}), with no upper bound on $a$ beyond (\ref{line}),
+\begin{equation}
+                       \HH(\V)\le4618.6M+o(m) .\label{step}
+\end{equation}
+
+\textbf{Proof.} Given any $q_i$, the integer $|v_i|$ divides $|q_i|$. It has only $2^{o(m)}$ possible values by the divisor bound. For completeness, each prime above $2^B$ contributes at most its exponent in bits to the divisor count, at most $O(m/B)$ in total. The finitely many smaller primes contribute $O_B(\log m)$ bits. Let $B$ increase. Once $v_i$ is known, $s$ is known. The other two signed components of $\vct$ cost at most $4M+O(1)$ together. Hence for $U_i=X_{i,I}$,
+\[
+                 \HH(\V\mid U_i)\le4M+\kappa_I/K_0+o(m)
+\]
+by Theorem~3. The total correlation of the three prefixes is
+\[
+ \TC(U)=\sum_{i=1}^3\HH(U_i)-\HH(U_1,U_2,U_3)
+ \le 9(l_I-\kappa_I)-\HH(Y_I).
+\]
+This follows by bounding each of the six other prefixes by its own profile entropy. Subadditivity conditionally on $\V$ gives the key inequality
+\begin{equation}
+                2\HH(\V)\le\TC(U)+\sum_{i=1}^3\HH(\V\mid U_i).
+ \label{simultaneous}
+\end{equation}
+Indeed the difference of the right side and left side is the conditional total correlation plus $\HH(\V\mid U_1,U_2,U_3)$.
+
+By Lemma~4 and (\ref{one}), the upper bound for $\HH(\V)/M$ up to $o(1)$ is
+\[
+ \frac{5044.555}{2}+6+
+ \left(\frac{1.5}{0.05124}-4.5\right)84.3705 <4618.6 .
+\]
+This proves (\ref{step}). \hfill$\square$
+
+\newpage
+\section{One list across all bins}\label{list}
+\topic{Theorem 6. A simultaneous population bound}
+For any class of rank-two families satisfying (\ref{rich}), there is one list $\mathcal L$ of at most $2^{4618.6M+o(m)}$ vectors such that all occurrences with $\V\notin\mathcal L$ together meet (\ref{place}). For families satisfying also (\ref{span}), the directed pairs represented on at least a $2^{-o(m)}$ fraction of their roots by these families satisfy
+\begin{equation}
+ \#\{\text{such pairs}\}
+ \le\Bcal\left(1+2^{4618.6M+3d_*+263.003M+\chi-L}\right)2^{o(m)} .
+ \label{count}
+\end{equation}
+In particular (\ref{target}) holds for this part when $L\ge6442M+\chi$.
+
+\textbf{Proof.} Group whole families by $r$ and then group their vectors by the integer part of $\log W_{\V}$, counting all member incidences at a vector in the group. There are polynomially many groups since the total log count is $O(m)$. Classes below $2^{h+C+724M}$ together meet (\ref{budgetW}). In each other class the uniform incidence law satisfies (\ref{big}). If there are $n$ labels there, every atom has probability at most $2/n$, so $\log n\le1+\HH(\V)$. Apply Theorem~5 and take the union. This grouping is needed because an entropy bound alone need not bound the support.
+
+On the list choose the first key in at most $N_0\,2^{-288.997M+o(m)}$ ways. Choose $\V$ and the signed index difference at cost at most $4618.6M+\ell+\chi+o(m)$. The three matched remainder gaps are then known. Each gap determines its scalar history up to $2^{d_*+o(m)}$ possibilities by the left-to-right reading on page~\pageref{deficits}. Adding these histories to the first triple determines the other key, with the same record and shared histories.
+
+Divide this count by $\Bcal$ to get the exponential term. Off the list use (\ref{place}). A pair represented as in the statement either has a listed witness or is covered by the off-list estimate at a $2^{-o(m)}$ fraction. This proves (\ref{count}). \hfill$\square$
+
+\newpage
+\section{When many cuts are available}\label{flat}
+\topic{Corollary 7. Small total height allowance}
+Suppose $d_*=o(m)$. For families satisfying (\ref{rich}) the list in Theorem~6 can be taken to have log size at most $8.688M+o(m)$. With (\ref{span}), $L\ge272M+\chi$ suffices.
+
+\textbf{Proof.} The positive increments $e_{t_{j+1}}-e_{t_j}$ sum over their positive part to at most $d_*$. The sum of their absolute values is at most $2d_*$ since the total increment is nonnegative. Thus every cut height is $o(m)$, and $\kappa_*=o(m)$ by $\KL(v\Vert p)\ll|v-p|$ on $[0,1]$.
+
+Take 19 consecutive disjoint windows of length $J+O(\sqrt m)$ with endpoints on cuts. They fit since $19\theta<1$. For any fixed position $i$, each window $U_j$ of that word reads $q_i$ with conditional entropy $o(m)$ by Theorem~3. The conditional subadditivity argument in (\ref{simultaneous}) now gives
+\[
+ 18\HH(q_i)\le\sum_{j=1}^{19}\HH(U_j)-\HH(U_1,\ldots,U_{19})+o(m)
+             \le h-\HH(X_i)+o(m).
+\]
+For the last inequality use the profile cost on every window and on the unused part. By (\ref{one}), $\HH(q_i)\le4.688M+o(m)$ on every large class. Complete the vector at cost $4M+o(m)$ as before. The dyadic grouping and key count on page~\pageref{list} apply with $8.688$ in place of $4618.6$ and $3d_*=o(m)$. \hfill$\square$
+
+\topic{A scalar version}
+Grouping by each $q_i$ separately gives three lists of log size at most $4.688M+o(m)$ each, outside a common exception satisfying (\ref{budgetW}). A union of three exceptional counts is harmless. These smaller lists suffice when only one matched pair of words is observed.
+
+\newpage
+\section{Individual pairs at any loss}\label{distance}
+Here and on pages~\pageref{disp}--\pageref{limits} assume $a\le\ell+o(m)$ unless stated otherwise. For two private words at the same position of the two triples, let $r$ be their Hamming distance, the number of different parities. Put
+\[
+              \Psi(r)=h-r-(m-r)H_2\left(\frac{k-r/2}{m-r}\right).
+\]
+
+\topic{Corollary 8. A test over the entire population}
+The placements with $r\ge0.084m$ in at least one matched position meet (\ref{place}). For $d_*=o(m)$ one may use $0.00174m$.
+
+\textbf{Proof.} Use Theorem~6 or the scalar lists of Corollary~7. At position $i$ the signed gap $q_i(t'-t)$ is in a list of log size at most $s+\ell+o(m)$ where $s=4618.6M$ or $4.688M$ respectively. The same holds for the input offset since only the whole integer lift of the gap is required. All lists are fixed globally before the word pair is decoded.
+
+Given an offset, the lower input bits predict agreement or disagreement at the next parity. Choose the first word's parity fairly on disagreements and with bias $(k-r/2)/(m-r)$ on agreements. Equal weights require $r/2$ ones among disagreements. Thus each successful word has probability $2^{-h+\Psi(r)}$ at fixed distance. Sum over distances and offsets as in [1, Lemma~3]. Restore the shared six, changes and family as on page~\pageref{large}. Both triples are then specified to polynomial multiplicity. The resulting log placement count is at most
+\[
+             h+C+\ell+724M+\sigma+s-\Psi(r)+o(m)
+\]
+at distance $r$. The off-list count is already paid. The function $\Psi$ increases on feasible distances by differentiation, and at the respective cutoffs $\Psi(r)>\sigma+s$ for large $m$. \hfill$\square$
+
+This test concerns the \emph{actual pair} at a root. We next obtain a smaller distance threshold for the mean over a family, which includes pairs that might fail the final joint tests.
+
+\newpage
+\section{Mean distances inside a family}\label{disp}
+Let $\bar D_i(U)$ denote the mean Hamming distance on the piece set $U$ between position $i$ of two independent uniform members of one family. Allow sampling the same member twice. Use the prefix $I$ on page~\pageref{deficits}.
+
+\topic{Theorem 9. Dispersion at any loss}
+For each fixed $\epsilon>0$, the families satisfying any one of the following tests at any position contribute at most (\ref{place}) up to $2^{o(m)}$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Additional hypothesis & Test on the family\\\midrule
+None beyond $a\le\ell+o(m)$ & $\bar D_i(\bar I)>16258M+\epsilon m$\\
+$\kappa_I=o(m)$ & $\bar D_i(\bar I)>834M+\epsilon m$\\
+$d_*=o(m)$ & $\bar D_i(*)>880M+\epsilon m$\\\bottomrule
+\end{tabular}
+\end{center}
+For families under just (\ref{rich}), the same tests apply if the second member is sampled conditionally on the high index of the first. The distance is then averaged over high indices according to their actual mass.
+
+\topic{Proof. The cost of additional samples}
+Fix the tested position, take a whole-family collection satisfying (\ref{big}) and write $X=X_i$. Conditional on the family draw the center and $n$ further independent members, $n$ fixed. Form a message $F$ with the $n$ index differences from the center and the $n$ whole integer lifts selected by the corresponding gaps. These lift indices cost $O(n\log m)$ bits by (\ref{bin}). Given the step, $F$ fixes the $n$ input offsets.
+
+Although the message can be long, its information about the center is small. Its entropy is at most $n\ell+o(m)$ by the span. Given even the family and center, the independent sampled indices have entropy at least $n\ell-O(n\log m)$ by polynomial multiplicity. Hence
+\begin{equation}
+                 I(X;F\mid q_i)\le o(m) .\label{free}
+\end{equation}
+For the high-index version sample independently within the block. Then $F$ itself has length $o(m)$ since $r=o(m)$. All sampled words still have the same marginal law.
+
+\newpage
+\section{What the additional samples cost in parity}\label{tangent}
+\topic{Proof of Theorem 9, continued}
+Let $U=\bar I$ in the first two rows and $U=*$ in the last. For each bit $j$ of $U$ condition on $q_i,F$ and all preceding center parities. Write $b_j$ for the conditional mean of the center sign. Relative to the center, all other signs at $j$ are already known up to the common flip. Indeed the input offsets are given and the previous parities determine the lower center input bits. Let $c_j$ be the average of these $n+1$ relative signs, including $+1$ for the center.
+
+Set $\rho=2p-1$, $g(b)=H_2((1+b)/2)$ and $\gamma=\log(p/(1-p))/(4\rho)$. As a function of $b^2$, $g$ is concave since $\operatorname{arctanh}(b)/b$ increases on $(0,1)$. The tangent at $\rho^2$ and $(b_j-\rho c_j)^2\ge0$ give
+\begin{align*}
+ g(b_j)&\le H_2(p)+\gamma(\rho^2-b_j^2)\\
+       &\le H_2(p)+2\gamma\rho(\rho-b_jc_j)-\gamma\rho^2(1-c_j^2).
+\end{align*}
+The conditional mean of the average of the actual signs is $b_jc_j$. Summing the first two terms of the last line in expectation gives $l_U$ exactly by the fixed weights. Squaring the average of signs counts ordered disagreements, so
+\[
+     \sum_{j\in U}\E(1-c_j^2)
+            =\frac{2n}{n+1}\E\bar D_i(U).
+\]
+Here the expectation also averages the sampled family. Thus, putting $\xi=2\gamma\rho^2>0.10128$, the chain rule gives
+\begin{equation}
+ \HH(X_U\mid X_{U^c},q_i,F)
+     \le l_U-\xi\,\frac{n}{n+1}\E\bar D_i(U) .\label{distcost}
+\end{equation}
+The order of conditioning is valid since $U^c$ is either the initial prefix or empty. There is no independence assumption on the signs given the offsets.
+
+\newpage
+\section{The remaining distance allowance}\label{limits}
+\topic{Completion of Theorem 9}
+By (\ref{free}), conditioning on $F$ after $q_i$ and the prefix costs only $o(m)$ bits of entropy. The conditional mutual information is bounded by that for the full word by the chain rule. Combine (\ref{one}) and (\ref{distcost}) to obtain
+\begin{equation}
+ \xi\,\frac{n}{n+1}\E\bar D_i(U)
+ \le \sigma-\kappa_{U^c}+\HH(q_i\mid X_{U^c})+o(m) .\label{allow}
+\end{equation}
+For $U=\bar I$, substitute Theorem~3. The right side is at most
+\[
+            \sigma+(1/K_0-1)\kappa_I+o(m)
+            \le \sigma/K_0+o(m).
+\]
+If $\kappa_I=o(m)$ the first bound gives $\sigma+o(m)$. For the full-word case use the scalar entropy bound of Corollary~7 to get $\sigma+4.688M+o(m)$. Let $m$ increase for fixed $n$ and then let $n$ grow. Dividing by $\xi$ gives the three thresholds on page~\pageref{disp} with upward rounding.
+
+If a class passing a given test exceeded (\ref{budgetW}) by a fixed exponential factor along a subsequence, we could use precisely those whole families in (\ref{big}). Their mean would exceed the derived bound, a contradiction. Sum over the three positions and apply the partner count. \hfill$\square$
+
+\topic{A refinement for sparse families}
+Under (\ref{rich}) and (\ref{span}), the unconditional independent-sample version of (\ref{allow}) still holds with $n\chi$ added on the right, for each fixed $n$. The message length is at most $n(\ell+\chi)+o(m)$ and the lower entropy given the family and center is unchanged. One may use a smaller cost if all the index differences across the chosen families lie in a common smaller set. In contrast, sampling inside the high-index block costs $o(m)$ even for sparse sets.
+
+Small mean distance does not imply a small family at the scales needed here. The inequality controls the dispersion of its parities. It leaves open the arithmetic question of which sets of nearby parity words can occupy the same line.
+
+\newpage
+\section{A test with no density assumption}\label{any}
+Return to \emph{all} rank-two families. For a nonzero integer $q$ write
+\[
+             q^\circ=|q|\,|q|_2\,|q|_3
+\]
+for the positive integer remaining after removal of its powers of two and three. This part uses a different consequence of the exact quotient. It gives an unconditional exclusion in (\ref{target}) at every loss.
+
+\topic{Theorem 10. Translated progressions at a fixed first member}
+Fix a row, family and first member. At any one of the three private positions of the second member, designate an arbitrary translated progression of remainders
+\begin{equation}
+            y+q t,\qquad 0\le t<2^{fM+o(m)},\qquad
+            0<|q|\le G,\qquad q^\circ\le 2^{cM+o(m)} .\label{test}
+\end{equation}
+Both $y$ and $q$ may depend on the entire fixed data. They must be chosen before specifying the second member. For any line of the following table, placements hitting the designated progression meet (\ref{place}) in aggregate. A union of $2^{o(m)}$ choices per fixed data is allowed.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$c$&$f$&$n$&Windows&Distance cap$/M$&Height cap$/M$\\\midrule
+0&412&1&1018&8997&520\\
+300&141&2&987&8662&520\\
+400&86&3&943&8163&520\\
+500&53&7&884&7561&520\\
+550&44&13&851&7192&520\\
+610&40.77&1000&810&6863&520\\
+0&650&1&1459&13697&$o(1)$\\\bottomrule
+\end{tabular}
+\end{center}
+The last line assumes $d_*=o(m)$. All other lines allow the full $520M$. Here $n$ counts additional independent samples. The distance column bounds the mean under a hypothetical excess. The window count will contradict it.
+
+\newpage
+\section{Why a short window distinguishes indices}\label{distinguish}
+\topic{Lemma 11. Separation with powers of two and three removed}
+At one bin, let distinct remainders differ by $g$ with $g^\circ\le2^{b'+o(m)}$. Fix a run of whole pieces starting at $u$ of length $B$. Suppose $D_u>G$ and
+\[
+                         B\ge b'+e_u+\epsilon m
+\]
+for fixed $\epsilon>0$. For all sufficiently large $m$ the two words cannot agree throughout the run.
+
+\textbf{Proof.} Equation (\ref{identity}) holds at arbitrary cut height. If the words agree then their input residues at the cut agree modulo $2^B$. Subtract the exact formulas before taking residues. For some integer $j$ we obtain
+\[
+        X=A_u g,\qquad Y=2^B D_u j,\qquad
+        X-Y=C_u'-C_u,\qquad |X-Y|\le m2^{e_u}D_u .
+\]
+Since $A_u/D_u=2^{h-e_m+e_u}$, $Y/X\to1$ and $Y\ne0$ eventually. Equality $X=Y$ would give $D_u\mid g$, impossible since $0<|g|<G$. Use the forms of Lemma~2. This time retain both prime factors of the gap itself. The product is at most
+\begin{equation}
+           m2^{e_u-B}|g|\,|g|_2\,|g|_3
+              \le 2^{-\epsilon m+o(m)} .\label{prod}
+\end{equation}
+The norm is still at most $2^{O(m)}$. The same fixed-lines argument proves the assertion. \hfill$\square$
+
+\topic{Application inside one designated progression}
+Any two distinct points in (\ref{test}) differ by $q(t'-t)$ whose part coprime to six is at most $2^{(c+f)M+o(m)}$. Also $e_u\le d_*$ at every piece boundary. On a long enough run a parity window therefore determines the progression index given the fixed data. This statement applies simultaneously to every bin and progression. No assumption on the distribution of the indices is needed.
+
+\newpage
+\section{How much choice a second member needs}\label{sample}
+\topic{Proof of Theorem 10}
+Choose one line of the table and one position. If (\ref{place}) fails by a fixed exponential factor along a sequence, sample uniformly from the successful placements on that sequence. Let $B_0$ specify the row, family and first member, and let $X$ be the observed word of the second. The rest of the second triple costs $O(\log m)$ given $B_0,X$, by rank two. By counting the anchor, five more shared words, changes, family and first member,
+\[
+              \HH(B_0)\le h+5b+C+14.9705M+42.5M+\ell+o(m).
+\]
+Thus, in the designated progression,
+\begin{equation}
+ \HH(t\mid B_0)\ge724M-5b-14.9705M-42.5M-o(m)
+                   \ge40.77M-o(m) .\label{second}
+\end{equation}
+At a fixed index the remaining choices are polynomial. Counting instead from $X$ by the six shared words, changes, family and first member gives $\HH(X)\ge h-\sigma-o(m)$ as on page~\pageref{large}. These are average bounds under the actual placement law. There is no need for every fixed first member to admit many partners.
+
+\topic{Sample only compatible completions}
+Given $B_0$, draw $n$ more independent second members with this same conditional law. Every sample is compatible with the same first member at the original root. Let $F$ consist of $q$, the $n$ index differences from the sampled center $X$, and the whole integer lifts. There are only polynomially many possible pairs of valuations of $q$. Therefore
+\[
+ \HH(F)\le(c+nf)M+o(m),\quad
+ \HH(F\mid X)\ge \HH(F\mid X,B_0)\ge n\cdot40.77M-o(m).
+\]
+As in (\ref{distcost}), the resulting offsets determine the relative signs at each step given the lower center bits. For $\bar D$ the expected full distance between two conditional samples, this proves
+\begin{equation}
+ \xi\,\frac n{n+1}\bar D
+    \le \sigma+\big[c+n(f-40.77)\big]M+o(m) .\label{upperD}
+\end{equation}
+The bound on each table line follows by using $\xi>0.10128$.
+
+\newpage
+\section{A lower bound from all the windows}\label{distancefloor}
+\topic{Proof of Theorem 10, continued}
+Take the first $N=949900M+O(\sqrt m)$ bits, rounded to a piece boundary. All cuts there have $D_u>G$ eventually since $1-0.949900>\theta$. With height allowance $e_u\le E M+o(m)$, take
+\[
+              a_0=\floor{\frac{949900}{c+f+E+1}}
+\]
+disjoint runs of equal length up to piece rounding. Each has a fixed linear margin for Lemma~11. Consequently the entropy of the observed word on \emph{each} run given $B_0$ is at least $40.77M-o(m)$ by (\ref{second}).
+
+For a bit with conditional probability $p_j$ of one, two independent conditional samples disagree with probability $v_j=2p_j(1-p_j)$. Put
+\[
+       \Phi(v)=H_2\left(\frac{1-\sqrt{1-2v}}2\right),\qquad 0\le v\le1/2 .
+\]
+This is increasing and concave by the same concavity in the squared sign bias as on page~\pageref{tangent}. The entropy of the bit is $\E\Phi(v_j)$. Summing the entropy bound separately on each run, then applying subadditivity and Jensen, gives
+\begin{equation}
+        a_0\,40.77M\le \sum_{j<N}\E\Phi(v_j)+o(m)
+                      \le N\Phi(\bar D/N)+o(m) .\label{lowerD}
+\end{equation}
+Here (\ref{upperD}) ensures $\bar D/N<1/2$. We have summed \emph{marginal} run entropies. We do not add them as independent information in the full word.
+
+For example the first line requires $41503.86M$ bits on the left. With $\bar D\le8997M+o(m)$ the right is below $41379M$ for large $m$. Every line gives a strict contradiction by the rational checks on page~\pageref{refs}. If there are $2^{o(m)}$ designations, apply the bound to each list index separately, padding short lists with empty sets. This proves Theorem~10. \hfill$\square$
+
+\newpage
+\section{Consequences for varying steps}\label{arith}
+\topic{Corollary 12. One observed gap suffices}
+Take any position of the second triple and any word fixed by the row and first member. Write $g$ for their signed remainder difference. At every loss, all rank-two placements with
+\begin{equation}
+               g=0\qquad\text{or}\qquad g^\circ\le2^{412M+o(m)}
+               \label{gaptest}
+\end{equation}
+meet (\ref{place}) together. For $d_*=o(m)$ one may use $650M$ in the exponent. The same conclusion holds with the roles reversed.
+
+\textbf{Proof.} At a fixed first member use the observed reference remainder for the translate and use both signs of $2^a3^b$ for the step. Only polynomially many valuation pairs are possible. Include the zero index. Apply the corresponding $c=0$ line of Theorem~10. \hfill$\square$
+
+This includes all nine cross gaps. In particular, for a matched pair it requires the product $q_i^\circ\,|t'-t|^\circ$ to be large at every position of any remaining witness with distinct indices. Large powers of two and three in the step or index difference do not pay for this restriction.
+
+\topic{An exclusion for entire families}
+If the span is at most $2^{\ell+o(m)}$, any position with $\log q_i^\circ\le610M+o(m)$ suffices for (\ref{place}), even when $\ell>40.77M$. Use the whole-family law (\ref{big}) in place of the placement law and condition on the family. In (\ref{upperD}) replace both $f$ and $40.77$ by $\ell/M$. They cancel. In (\ref{lowerD}) use the actual $\ell$ per window. With $z=\ell/M$ the lower bound in units of $M$ is at least
+\[
+                  z\left(\frac{949900}{610+z+520+1}-1\right).
+\]
+This is increasing for $40.77\le z\le125.15$. Its minimum exceeds $32882$. The upper bound $949900\Phi(6863/949900)$ is below $32882$. For $d_*=o(m)$, Theorem~9 gives $880M$ directly and the same argument with $6900$ in place of $610$ and zero height gives a minimum above $5538$ against an upper bound below $5511$.
+
+\newpage
+\section{A finite test on actual parity words}\label{experiment}
+For an experiment use $m=52$, $k=33$ and reduced depth $h=4$. Take $A=2^{56}$, $D=3^{33}$ and $G=3^{31}$. These are experimental parameters. The five triples of piece length, weight and first minimum are
+\[
+          (4,3,0),\quad(7,5,0),\quad(20,12,20),\quad(11,7,0),\quad(10,6,10).
+\]
+The piece lists have sizes $2,7,11433,30,30$. The outer four pieces are common to the words at a placement. Only the middle varies. Its term in $C$ is $2^{11}3^{13}C(w)$, so in (\ref{bin}) the varying term is $3^{13}P(w)$ with
+\[
+            P(w)=[2^{-45}C(w)]_{3^{20}}.
+\]
+All 11,433 phases are distinct. Search on the circle of length $3^{20}$ for starts $x,x+y,x+z$ of four-term progressions of one positive step $s$, with
+\begin{equation}
+                0<3s<y<y+3s<z<z+3s<3^{18} .\label{arc}
+\end{equation}
+The three private positions in layer $t=0,1,2,3$ use the three starts plus $ts$. Their common remainder step within a bin is $3^{13}s$. The two differences between the second and first, and the third and first, are conserved.
+
+\topic{A finite check on unintended relations}
+For each pair of layers take signed coefficients from $\{-1,0,1\}$ on their six entries, with coefficient sum zero. Reject a zero signed sum unless the coefficients of $y,z,s$ vanish identically. Of 13,174 separated choices in the twelve retained step classes, 13,117 pass. At each step take the least passing $(z,y,x)$ in lexicographic order. Greedily append six common phases in order along the arc, excluding any new zero-sum relation of height one using a common phase. This finite test checks a specific part of the relation conditions in [6].
+
+\newpage
+\section{The common rectangle test}\label{faces}
+For each of the $2\cdot7$ early choices and each layer, form a $30$ by $30$ table on the last two pieces. Keep a cell if the nine words have identical quotient in (\ref{bin}). Repeatedly delete rows and columns with fewer than six surviving entries, separately for each layer. Intersect the four resulting masks. For each pair of distinct second-piece choices and both first-piece choices count common cells across the four corners. One rectangle here specifies its terminal cell.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Step $s$ & Passing starts$^\dagger$ & Raw cells & Pruned cells & Bins & Rectangles\\\midrule
+6770271&2&4954&4617&9&21\\
+7250130&15&7932&7932&9&1447\\
+10602009&1&5919&5919&9&238\\
+10875195&4&3629&2378&9&0\\
+11421567&10&7684&7684&9&1267\\
+11967939&11&6704&6704&9&591\\
+13060683&12902&8633&8633&9&2239\\
+14153427&4&7333&7333&9&1038\\
+20310813&2&4403&4033&9&0\\
+26121366&160&3921&3005&9&0\\
+27081084&3&1816&130&9&0\\
+39182049&3&587&0&0&0\\\midrule
+Total&13117&63515&58368& &6841\\\bottomrule
+\end{tabular}
+\end{center}
+{\footnotesize $^\dagger$Triples of starts passing the height-one test before choosing the representative. All columns to their right refer to that representative only.\par}
+
+Seven representatives support at least one rectangle. Choosing any of its four corners as root gives 27,364 rooted incidences in total. The bin count is the number of distinct quotients among the common pruned cells of each representative. At this depth there are nine possible quotients.
+
+\callout{These are genuine integer links and exact quotients at reduced depth. The experiment tests the parity mechanism in a setting with several steps. It does not verify all asymptotic selection tests or provide a counterexample to (\ref{target}).}
+
+\newpage
+\section{Where the three predictions disagree}\label{votes}
+For the four-term examples take $r=2$ and use both levels. On the 20-bit middle pieces the local input at start $x+u$, with $u=0,y,z$, can be written modulo $2^{20}$ as
+\[
+ \floor{2^{45}(x+u+ts)/3^{12}}-\floor{C(w_t)/3^{12}} .
+\]
+Indeed the defining phase congruence holds modulo $3^{20}$ and hence modulo $3^{12}$. The formula is the local parity input $-3^{-12}C(w_t)$ in the binary ring. The slope for this calculation is $\floor{2^{45}s/3^{12}}$.
+
+For each center and bit $j=0,\ldots,18$, use the true lower slope bits and the actual corrections from the input formula. Give each level equal weight, averaging over its child pairs exactly. At level zero these are even versus odd indices, and at level one the two indices agreeing with the center modulo two. Pool the signed scores of the three positions. Count a tie separately.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Vote&Correct&Tied&Wrong&Trials\\\midrule
+One position, summed over three&1894&262&580&2736\\
+All three pooled&670&44&198&912\\\bottomrule
+\end{tabular}
+\end{center}
+Averaging positions decreases the tie rate. It does not remove the errors. The proportion wrong including ties in the denominator is slightly higher for the pooled trial. These are tests with the correct lower bits restored, as in the mask construction, across all twelve representatives including those that fail the rectangle test.
+
+\topic{How the proof uses three positions}
+Theorem~5 uses conditional entropy at each position and bounds the common information in the three readings. It never assumes that a majority over three parities is reliable. At this small length neither a long interval of index levels nor a negligible correction cost is available.
+
+\newpage
+\section{A direct bound for [1, equation (34)]}\label{direct}
+The signed gap of a scalar history $H$ is determined before specifying a root. In fact it is the unique integer $g(H)$ in $(-G,G)$ satisfying
+\[
+ A g(H)\equiv\sum_j2^{t_j}3^{k-W(t_{j+1})}H_j\pmod D ,
+\]
+since $D>2G$ eventually. For the three matched positions define
+\[
+      g_i=g(Q_i-P_i),\qquad \mathfrak g(\db)=\gcd(|g_1|,|g_2|,|g_3|).
+\]
+Use $0^\circ=0$ and $\gcd(0,0,0)=0$. For the rank-two population in [1, (34)], Corollary~12 gives
+\begin{equation}
+         \sum_{\db:\ \min_i g_i^\circ\le 2^{412M}} n^*_{\db}
+                 \le\Bcal\,2^{o(m)} .\label{match}
+\end{equation}
+Every root of a counted pair qualifies. All nine cross gaps are likewise invariant as a set, even if an order convention changes.
+
+\topic{Corollary 13. A different progression at every first key}
+Let $\mathcal P$ range over translates of at most $2^{410M}$ consecutive terms with step $2^a3^b$, $a,b\ge0$ integers. Write $n^*_{K,\db}$ for the count at first key $K$ and matching difference $\db$. Then
+\begin{equation}
+ \boxed{\displaystyle\sum_K\max_{\mathcal P}
+    \sum_{\db:\ \mathfrak g(\db)\in\mathcal P} n^*_{K,\db}
+       \le\Bcal\,2^{o(m)} .}\label{max}
+\end{equation}
+If $d_*=o(m)$ one may replace $410$ by $648$.
+
+\textbf{Proof.} Fix a maximizing progression at each first key. At any row and first member the signed gap vector equals $\pm \mathfrak g(\db)\vct$ by primitivity in (\ref{line}). Hence the first private remainder of the second member is in one of two progressions obtained by scaling the chosen progression by $\pm v_1$ and translating by the first remainder. The step after removal of powers of two and three costs at most $2M+1$ bits. A step exceeding $G$ in magnitude leaves at most one possible remainder, covered by a singleton. For $n=1$ the bounds on pages~\pageref{sample}--\pageref{distancefloor} use $c,f$ only through $c+f$. Apply the same proof at $2+410=412$, or $2+648=650$. All roots of every counted pair pass, proving (\ref{max}). \hfill$\square$
+
+\newpage
+\section{What remains of [1, equation (34)]}\label{remain}
+At rank two, first remove the pairs counted here by (\ref{match}) and (\ref{max}), using one maximizing progression per key. Mark roots covered by the gap test (\ref{gaptest}) in either direction and by any of the prescribed tests in Theorem~10. For a class satisfying (\ref{rich}) also mark the off-list roots of Theorem~6. Under the span and height hypotheses above include the corresponding distance and whole-family exclusions. Remove pairs with at least half their roots marked. By (\ref{place}) the cost is at most $\Bcal 2^{o(m)}$. One may also remove the pairs counted directly by (\ref{count}) whenever its exponent is nonpositive.
+
+Let $E_{\rm rem}$ be the remaining pairs with their unmarked witnesses and let $P,Q$ retain the original piece histories. The outstanding count in this band is
+\begin{equation}
+  \boxed{\displaystyle
+  \sum_{\db}\#\{Z\in E_{\rm rem}:Q-P=\db\}
+     \ \stackrel{?}{\le}\ N_0\,2^{\ell+L-552M+o(m)} .}
+ \label{residual}
+\end{equation}
+At every such witness each cross gap is nonzero and its part coprime to six exceeds $2^{412M}$. In a short progression at small loss, very large integers coprime to six can have very low entropy across bins. The list bound controls how many step values are needed. Lemma~11 depends on their magnitudes after removing prime factors. Neither bound implies the other.
+
+\topic{How dispersed a failure would have to be}
+Suppose the original population has at least $\Bcal 2^{\eta m}$ pairs along a subsequence for some fixed $\eta>0$. Write $T_K$ for the number at $K$ and $A_K$ for its maximum in (\ref{max}). Keys with $A_K\ge T_K 2^{-\eta m/2}$ account for at most $\Bcal 2^{\eta m/2+o(m)}$ pairs by summation. Thus at almost every first key under the pair law, covering even half the divisor values counted with multiplicity needs at least $2^{\eta m/2-1}$ such progressions.
+
+\topic{Two distinct obstacles}
+An index set may carry only a fraction of one bit per low level even after gcd normalization. For instance, allowing only the digits in positions $0,2,4,\ldots$ to vary gives gcd one and fails (\ref{rich}). This is only an example of indices. For dense families the second problem is to improve the window bound for a large step from a short list, or to rule out the small mean distances of Theorem~9 for such steps.
+
+The smaller ranks in [1] still need their own estimates. Thus this work gives no proof of the uniform price target $45m+o(m)$ and no disproof of it.
+
+\newpage
+\section{Reproduction and sources}\label{refs}
+At the repository root run \texttt{make stride} to typeset this note and \texttt{make reproduce-stride} to regenerate the data, compare them byte for byte and check the calculation. The checks are included in \texttt{make check}.
+
+\topic{What is certified}
+\texttt{src/stride.py} generates \texttt{data/stride.csv}. Each row gives the step, numbers of individual starts, separated triples and passing triples, the chosen $x,y,z$, six common offsets, raw and pruned cells, occupied bins, rectangles and rooted incidences. The final fields give the pooled and individual results and total pairwise distance within the three four-term lines.
+
+\texttt{src/check\_stride.py} searches by the two endpoints, checks relations by subset sums, evaluates the whole-link quotient, prunes explicit cell sets and tries both candidate slope bits with the shortcut map. It checks the constants using rational bounds for logarithms and rounds the square root down when bounding $\Phi$ from above. The order-nine bound uses the archived certificate of [3]. These checks concern the finite calculation and numerical margins. The asymptotic arguments, including both uses of the subspace theorem, are mathematical proofs on the preceding pages.
+
+\topic{Sources at fixed revisions}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=5pt]
+\item \recurrence. In particular equation (34) on page 31, the adaptive bit count and the example with varying steps.
+\item \collision. Matching tests and simultaneous recurrence.
+\item \previous. The order-nine estimate and the bound on first keys in Proposition~6.
+\item \stable. The cost of projected changes and the local entropy argument.
+\item \cores. Theorem~3 on extension from a run and Lemma~4 on spacing.
+\item \forms. Construction of the families and their conserved equations.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\end{document}
