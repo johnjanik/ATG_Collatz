@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Differences of packed trees (PDF)](output/pdf/tree-differences.pdf) · [LaTeX source](note/tree-differences.tex) · [Support and collision counts](data/tree_differences.csv)
+
 [Trees of common ranks (PDF)](output/pdf/rank-trees.pdf) · [LaTeX source](note/rank-trees.tex) · [Weighted tree counts](data/rank_trees.csv)
 
 [Matching the auxiliary histories (PDF)](output/pdf/matched-carries.pdf) · [LaTeX source](note/matched-carries.tex) · [Weighted matching costs](data/matched_carries.csv)
@@ -117,6 +119,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How often can two packed histories have the same difference?
+
+[Differences of packed trees](output/pdf/tree-differences.pdf) pursues [equation (33) on page 31](output/pdf/rank-trees.pdf#page=31) using the shared probability budget of [Theorem 15](output/pdf/rank-trees.pdf#page=28). Two first continuations use the same base and reference. Write $M=10^{-6}m$.
+
+* [Theorems 1 and 3, pages 5–8](output/pdf/tree-differences.pdf#page=5) bound the mass of every list of differences for two depth-$d$ trees, even when their rank sets differ. Integer collision energy is at most $(3/8)^d$. Equality for a single tree forces its shifts to be all subset sums of fixed steps, up to translation.
+* [Theorem 8 and Corollaries 9–10, pages 15–17](output/pdf/tree-differences.pdf#page=15) exclude simultaneous concentration on lists of $N_B 2^{1.606M}$ differences at a base of $N_B$ placements when both pivot scores are at most $1.002M$. A positive part of the earlier low-variation selection must escape those lists on every admissible observation of all three slots.
+* [Proposition 11 and Theorem 12, pages 19–21](output/pdf/tree-differences.pdf#page=19) locate the weight of every linear-depth packing inside the high-rank tests and give an equivalent vanishing criterion on two paths.
+* [Proposition 13, pages 22–26](output/pdf/tree-differences.pdf#page=22) constructs genuine parity words satisfying the low trits and rank tests while relaxing the common high quotient and original key restrictions. This comparison separates membership from packed weight. The [reduced-depth tables](output/pdf/tree-differences.pdf#page=27) attain the sharp integer energy bound at depth two.
+* [Equation (25), page 29](output/pdf/tree-differences.pdf#page=29) leaves the aggregate probability of the many infrequently repeated differences open. Neither the general estimate $\mathcal T=o(m)$ nor the uniform ATG target follows yet.
 
 ### Simultaneous recurrence of the six products
 
@@ -621,7 +633,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, and Trees of common ranks use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-one PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, and Trees of common ranks use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -640,6 +652,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make tree-differences` | Compile the note on integer differences and the shared tree budget. |
+| `make reproduce-tree-differences` | Compare weighted supports and collision counts, verify the list thresholds and test the relaxed quotient example. |
 | `make rank-trees` | Compile the note on simultaneous recurrence of the six products. |
 | `make reproduce-rank-trees` | Regenerate the tree counts, compare all 96 rows and verify the arithmetic and packing bounds. |
 | `make matched-carries` | Compile the note on matching and distant parity observations. |
@@ -719,7 +733,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 114 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 115 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -727,7 +741,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all fifty PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all fifty-one PDFs. |
+
+### Differences of packed trees
+
+* The [generator](src/tree_differences.py) enumerates synchronized splits on the three reduced terminal lines. The [96-row table](data/tree_differences.csv) distinguishes a base admitting a tree, a sampled leaf lying in a tree, and the weight that can actually be packed. See [page 30](output/pdf/tree-differences.pdf#page=30) for the column definitions.
+* The [checker](src/check_tree_differences.py) reconstructs whole links and enumerates four-element supports independently. It verifies the probabilities and spectra, checks 6,305,121 ordered pairs of small ternary trees and certifies the numerical thresholds. The [separate tail test](src/relaxed_tails.py) checks all 128 shifts in the length-100,000 example, including failure of the high quotient.
 
 ### Trees of common ranks
 

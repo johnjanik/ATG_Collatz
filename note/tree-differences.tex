@@ -1,0 +1,721 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Differences of packed trees},pdfsubject={Weighted recurrence and arithmetic at the exact quotient}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Differences of packed trees}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rank two and the terminal quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\trit}{\mathbb F_3}
+\newcommand{\old}[2]{\refnote{d18ef9ada93f115623f2638b4b8d49933772501a}{#1}{#2}}
+\newcommand{\ev}{\mathcal A}
+\newcommand{\pv}{\star}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ut}{\mathcal U}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Sct}{\mathcal S}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\EE}{\mathcal V}
+\newcommand{\Div}{D_2}
+\begin{document}
+\newcommand{\bits}{\mathsf b}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\capI}{\mathsf p}
+\newcommand{\col}{\chi}
+\newcommand{\tup}{\tau}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\scrG}{\mathcal G}
+\newcommand{\pair}{\mathbb P_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\cost}{C_{\rm ar}}
+\newcommand{\mass}{\mathcal L}
+\newcommand{\test}{\mathcal E}
+\newcommand{\wt}{\mathsf J}
+\newcommand{\gain}{\mathsf D}
+
+{\sffamily\bfseries\fontsize{25}{28}\selectfont\color{ink}Differences of packed trees\par}
+{\sffamily\large\color{sea}How much probability can recurrent Collatz families carry?\par}
+
+\callout{Equation (33) of [1, p.~31] counts membership in families of high rank. Theorem~15 there limits how much of the original probability can be used by trees. We separate these questions and bound the second by testing two continuations against one fixed reference.}
+
+\section{Results and scope}
+Throughout, $M=10^{-6}m$. The bounds retain the original inverse placement weights and the exact terminal quotient. A separate comparison relaxes the quotient.
+\begin{enumerate}
+\item For two trees of depth $d$, the probability of any list of displacement differences is at most the mass of that many largest atoms of $(1/2,1/4,1/4)^{\otimes d}$. This gives a bound for the entire packing. Equality in the integer collision bound forces the shifts of a tree to be all subset sums of fixed steps, up to translation.
+\item At the true depth a linear number of splits cannot act by disjoint switches of the literal parity bits. This holds even for the extremal sets of shifts. The depth-two examples in the reduced tables do use disjoint switches.
+\item In the low-variation selection of [1], a positive fraction must escape lists of differences considerably larger than the number of continuations per base. For example, a base with $N_B$ placements can be tested against $N_B\,2^{1.606M}$ predicted differences. The estimate applies simultaneously to projected integer links in all three slots.
+\item We give an exact vanishing criterion using pairs of genuinely weighted comparisons that pass the high-rank tests and escape prescribed lists. A construction with the high quotient relaxed explains the problem with converting membership directly into packed mass.
+\end{enumerate}
+
+The remaining probability estimate and the uniform ATG upper bound are open. Page~\pageref{open} specifies the missing estimate.
+
+\newpage
+\section{Integer data and original weights}\label{setup}
+Use binary logarithms and $\alpha=\log 3$. At full depth put
+\[
+ k=\ceil{m/\alpha},\quad h=\floor{m\ent(k/m)},\quad
+ A=2^{m+h},\quad D=3^k,\quad V=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},
+\]
+\[
+         r=\floor{\log_3(2V+1)},\qquad G=3^r,\qquad r\le R_0M,\quad R_0=31576
+\]
+eventually. Here $\ent$ is binary entropy. A shortcut Collatz parity word $X$ has weight $k$ and decreasing times $a_l(X)$ of its ones, starting at rank zero. The count before time $t$ is $W_X(t)$ and $e_t=\alpha W_X(t)-t\ge0$. Write
+\[
+ C(X)=\sum_{l<k}3^l 2^{a_l(X)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\quad 0\le\nu<G .
+\]
+Use least residues. The bin is the exact quotient $z$.
+
+Keep the directed rank-two class, common profile, surviving key tables and actual placements of [1, pp.~2, 13]. Sample a first key $K$ with weight $T_K/n$ for $T_K$ partners among $n$ directed pairs. At $K$ draw two independent uniform partners, each with a uniform placement of its own pair. Write $\omega,R$ for the draws, $\prob_0$ for this law. The first base $B$ fixes $K$, the six shared words, anchor, first private triple $P$, slot conventions, family, changes, direction $v$ and bin. The reference $R$ need not have this base.
+
+The first partner triple $Y$ satisfies
+\begin{equation}
+ \nu(Y_i)-\nu(P_i)=v_i g,\qquad
+ C(Y_i)-C(P_i)\equiv Av_i g\pmod D,\qquad 0<g<G .\label{link}
+\end{equation}
+All $v_i$ are nonzero, $v$ is primitive and the pivot $\pv$ is the first slot with $3\nmid v_\pv$. At $B$, $g$ specifies $\omega$ up to polynomial multiplicity. Indeed each remainder in the bin specifies $O(m)$ links and each link fixes its word [1, p.~2].
+
+\newpage
+\section{Which choices can be packed?}\label{mark}
+At rank $j<r$ reveal the pivot time $a_j(Y_\pv)$. The detailed node $u_j$ gives $B$ and all earlier pivot times. The trit $d_j$ of $[Ag]_G$ from the low end satisfies
+\[
+ d_j=c_j+O_j,\quad O_j=\frac{2^{a_j(Y_\pv)}-2^{a_j(P_\pv)}}{v_\pv}
+           \in\{0,s_j\},\qquad s_j=\frac{(-1)^{a_j(P_\pv)}}{v_\pv}
+            \quad\text{in }\trit .
+\]
+The incoming $c_j$ is known at $u_j$ by (\ref{link}). Several times can encode the same digit. Write $t_j$ for the smaller original digit probability at the node.
+
+\topic{The frozen tests from [1, pp.~3--4]}
+With $a=\max(0,j-L+1)$ give $x=(B,a_{<a}(Y_\pv))$ and the reference cell prefix $y=(O'_l,d'_l)_{l<a}$. Write
+\[
+ m_c(x)=\E_0[t_j\ind_{c_j=c}\mid x],\quad m(x)=\sum_c m_c(x),\qquad
+ F(s,c)=\{(0,c+s),(s,c)\}.
+\]
+Mark $u_j$ against $R$ if, at the actual $s_j,c_j$,
+\begin{enumerate}
+ \item $m_{c_j}(x)\ge(1-\epsilon)m(x)>0$,
+ \item the original chance at $K,y$ of the reference cell landing in $F(s_j,c_j)$ is at least $1-\epsilon$,
+ \item the actual reference cell belongs to that pair.
+\end{enumerate}
+The mark $\Mark_j$ is known given $u_j,R$. Keep it unchanged after selection. For the six-product sum $\Sct$ and matching cost $\Tot$ of [1] put
+\begin{equation}
+ \wt(\omega,R)=\sum_j\Mark_j\ent(t_j),\qquad
+ 2(1-\epsilon)\Sct\le\E_0\wt,\qquad
+ \Tot\le\E_0\wt\le r h_*(\Sct/r),\label{J}
+\end{equation}
+where $h_*(x)=\ent(\min(x,1/2))$. These are [1, Lemma~1] and its eligibility inclusion. Vanishing is understood in the iterated limit of [2, (35)].
+
+\newpage
+\section{Membership and usable probability}\label{budget}
+Write $F=(B,R)$ for the initial information, distinct from the cell pair $F(s,c)$. It fixes $K$. We allow an additional deterministic first color when stated. Given $F$, a tree on a schedule $I$ of size $d$ chooses one actual time on skipped ranks and one time per digit on scheduled ranks, using only marked nodes there. After the last rank keep one placement on each path. Under the uniform path measure all $2^d$ leaves have equal mass.
+
+Write $p_F$ for the conditional first law. A packing is a nonnegative combination $\mu_F$ of uniform tree measures of depth $d$, with $\mu_F(\omega)\le p_F(\omega)$ at every leaf across all schedules. Let $\lambda_F$ be the maximum total mass. Theorem~15 of [1] gives, without extra color,
+\begin{align}
+  d\,\mass_d&\le2\Sct,\qquad \mass_d=\E_0\lambda_F,\nonumber\\
+  \E_0\wt&\le 1+\log\sum_{i<d}\binom ri+d+r\log(3)\,\mass_d .\label{packing}
+\end{align}
+Allowing a color adds its conditional entropy to the last bound. Thus $\Sct=o(m)$ precisely when the mean packing at depth $\floor{aM}$ vanishes for every sufficiently small fixed $a>0$.
+
+\topic{The event in equation (33)}
+Write $\test_z$ for the schedule and reference requirements of [1, pp.~11--12, 17], detailed on page~\pageref{transfer} below. The previous sufficient target counts
+\[
+                \test_z\cap\{\cost\ge bM\}.
+\]
+Here $\cost$ is the minimum covering cost of the local link matrices divided by $\alpha$ and capped at $r$, as in [1, p.~25]. It bounds the number of marked ranks with two possible digits up to $o(m)$. A comparison can be in many trees even if its alternative branches have very small weight.
+
+We first quantify what can be packed. Under $\pair$, sample $F$ as before and then draw $\omega_1,\omega_2$ independently from $p_F$. Both keep $R$. The signed displacement difference is $\Delta=g(\omega_1)-g(\omega_2)$. This extra draw is a counting device. It does not require the original reference to use $B$.
+
+\newpage
+\section{A sharp bound on prescribed differences}\label{major}
+Let $\Phi_d(k)$ be the sum of the $k$ largest atoms of
+\[
+                           (1/2,1/4,1/4)^{\otimes d},
+\]
+padding with zeros. To compute it take, in order $j=0,\ldots,d$, the $\binom dj 2^j$ atoms of size $2^{-d-j}$.
+
+\topic{Theorem 1. A simultaneous list bound}
+Take any two feasible trees of depth $d$, with possibly different schedules. Draw one uniform path independently from each. For any list of $k$ signed differences,
+\begin{equation}
+                     \Pr(\Delta\text{ in the list})\le\Phi_d(k).\label{phi}
+\end{equation}
+The same holds modulo $G$, and for $ug_1\pm vg_2$ with fixed coefficients prime to three. Lists may depend on the two trees but must be specified before sampling their paths.
+
+\textbf{Proof.} Read the trits of the combination after multiplication by $A$. Given both detailed pasts, the incoming carry is fixed. If just one path splits, the new trit has two equally likely choices. If both split, combine their two binary supports in $\trit$. The conditional law is a permutation of $(1/2,1/4,1/4)$. Skipped ranks are deterministic.
+
+For completeness, fix a target list of trit strings at a pair of nodes. Group it by the next trit into lists of sizes $k_i$. The induction bound on success after that trit depends only on $k_i$ and the remaining schedule types, even if several path pairs yield that trit. Thus the bound is the sum of the next probabilities times the corresponding largest-$k_i$ masses in the remaining product. This is bounded by the largest-$\sum k_i$ mass in the whole product, proving the induction.
+
+With $j$ common splits the product uses $j$ ternary factors and $2(d-j)$ fair bits. Two fair bits have atom vector $(1,1,1,1)/4$, majorized by $(2,1,1,0)/4$. Tensoring preserves majorization. Replace each remaining pair of bits to get (\ref{phi}). Reducing an integer list modulo $G$ only shortens it. \hfill$\square$
+
+\newpage
+\section{An upper bound using the entire probability budget}\label{upper}
+Write $\Lambda_F$ for an arbitrary list of at most $k$ integer differences chosen given $F$. Let $p_F^{\otimes2}$ denote the independent pair law at $F$.
+
+\topic{Corollary 2. No sum over schedules}
+For $\Phi_d(k)<1$ one has
+\begin{equation}
+ \boxed{\displaystyle
+  \mass_d\le\E_0\sqrt{\frac{p_F^{\otimes2}\{\Delta\notin\Lambda_F\}}
+                               {1-\Phi_d(k)}}
+     \le\sqrt{\frac{\pair\{\Delta\notin\Lambda_F\}}{1-\Phi_d(k)}} .}\label{escape}
+\end{equation}
+More generally the event in the numerator may require both comparisons to belong to a set containing all but $\gamma$ mean mass of an optimal packing, at an additive cost $2\gamma$ to the \emph{squared} bound before dividing by $1-\Phi_d(k)$.
+
+\textbf{Proof.} At fixed $F$, use the product of a maximizing submeasure with itself. Its mass is $\lambda_F^2$, and it is dominated pointwise by the original product. Theorem~1 applied to each pair of trees leaves at least $(1-\Phi_d(k))\lambda_F^2$ outside the list. Average and use Jensen. Removing mass $\gamma_F$ from a subprobability can remove at most $2\gamma_F$ from its square. \hfill$\square$
+
+\topic{The exponential threshold}
+For $0<\delta<1/2$ and $k\le2^{(3/2-\delta)d}$,
+\begin{equation}
+          \Phi_d(k)\le \exp(-\delta^2 d/2)+2^{-\delta d/2}.\label{threshold}
+\end{equation}
+The surprise of a sampled product atom is $d+\operatorname{Bin}(d,1/2)$. Split according to whether this is below $(3/2-\delta/2)d$ and use Hoeffding's inequality. The list can be the $k$ most frequent differences. At small $d$ use the exact $\Phi_d$, for instance $\Phi_2(5)=3/4$.
+
+At the full-depth base sizes a list this short can be too small even to cover the variation unrelated to the splits. Pages~\pageref{entropy}--\pageref{selected} address this issue using the whole conditional law.
+
+\newpage
+\section{When the integer energy is as large as possible}\label{energy}
+For the uniform shift distribution $\mu$ of one tree let $D_\mu(w)=\Pr(g_1-g_2=w)$ for independent draws. Its integer collision energy is
+\[
+                         E(\mu)=\sum_w D_\mu(w)^2 .
+\]
+All leaves have distinct shifts by their first different trit. At a split rank $j$, two leaves in different children have $\ord_3(g_1-g_2)=j$. In the same child it is greater than $j$ or the difference is zero.
+
+\topic{Theorem 3. The equality case}
+One has $E(\mu)\le(3/8)^d$. Equality holds precisely when the $2^d$ shifts are
+\begin{equation}
+             g_0+\left\{\sum_{j\in I}\epsilon_j b_j:
+                          \epsilon_j\in\{0,1\}\right\},
+             \quad b_j>0,\quad\ord_3 b_j=j .\label{cube}
+\end{equation}
+Here $I$ is the schedule. In particular two independent uniform trees have difference collision probability at most $(3/8)^d$, with equality only for translates of the same set (\ref{cube}).
+
+\textbf{Proof.} At the first split let $\mu_0,\mu_1$ be the conditional laws. Write $D_i=D_{\mu_i}$ and $E_i=\|D_i\|_2^2$. The two oriented cross differences and the internal differences lie in three distinct classes after removing $3^j$ and reducing modulo three. The squared norm of either cross law is $\langle D_0,D_1\rangle$ by counting equal differences in the integers. Thus
+\begin{equation}
+ E(\mu)=\frac{E_0+E_1+4\langle D_0,D_1\rangle}{16}
+       =\frac{3(E_0+E_1)-2\|D_0-D_1\|_2^2}{16} .\label{energyid}
+\end{equation}
+Induction from a single leaf proves the upper bound. Equality requires both children to attain their bounds and have identical signed difference laws. For two different trees the same inner product identity gives the bound by Cauchy--Schwarz. Equality again requires equal laws and both individual maxima.
+
+\newpage
+\section{Recovering the steps and measuring losses}\label{steps}
+For a set of the form (\ref{cube}), the polynomial of all signed differences with multiplicity, shifted so that its minimum exponent is zero, is
+\[
+                         \prod_{j\in I}(1+X^{b_j})^2 .
+\]
+It determines the positive steps with multiplicities. Take the unique square root with constant coefficient one, read the smallest positive exponent and its coefficient, remove that many copies of the corresponding factor and continue. Thus the extremal children on page~\pageref{energy} are translates of the same smaller set. The difference of their minima has order $j$ at the first split, so taking its absolute value supplies the new step. This completes the forward induction.
+
+Conversely all signed sums of the steps with coefficients in $\{-1,0,1\}$ are distinct. At the first unequal coefficient the nonzero difference is a unit at three. Each coordinate therefore has independent difference probabilities $(1/2,1/4,1/4)$, proving equality for the energy and for the list curve. \hfill$\square$
+
+\topic{A quantitative loss at each split}
+When $E_0+E_1>0$ put
+\[
+                  q=\frac{2\langle D_0,D_1\rangle}{E_0+E_1}\in[0,1].
+\]
+Dividing (\ref{energyid}) by $(3/8)^d$ expresses the normalized energy as $(1+2q)/3$ times the average normalized child energy. Iterating gives the exact formula
+\begin{equation}
+            \frac{E(\mu)}{(3/8)^d}
+             =\E_{\rm path}\prod_{j\in I}\frac{1+2q_j}{3} .\label{product}
+\end{equation}
+For example if every path has at least $\delta d$ splits where $q_j\le1-\epsilon$, the list bound improves to
+\[
+     \Pr(\Delta\in\Lambda)
+       \le \sqrt{|\Lambda|\,(3/8)^d(1-2\epsilon/3)^{\delta d}}
+\]
+for two such trees. This uses Cauchy--Schwarz twice. Formula (\ref{product}) keeps the order of the splits and compares the two \emph{integer} laws below each of them. It does not presume that failures at different ranks are independent.
+
+\newpage
+\section{Literal parities cannot split independently}\label{literal}
+Even when the shifts attain (\ref{cube}), a genuine full-depth tree has to change many of its literal bits jointly. Here we assume the full-depth profile of [1, p.~13]. Write $J_G=\log G$, $B_l\le\ceil{\sqrt m}$ for piece lengths and $d_l$ for the end height minus the minimum on piece $l$, with $\sum_l d_l\le520M+o(m)$.
+
+For a mask $U$ of whole pieces in the first $949400M$ chronological positions define $d_{\rm gap}(U)$ similarly, summing over complementary intervals. For a fixed bound on the number of runs take
+\begin{equation}
+          |U|\ge J_G+d_{\rm gap}(U)+\zeta M ,\qquad \zeta>0 .\label{mask}
+\end{equation}
+By [1, Lemma~12], a combination of within-bin differences with bounded coefficients and bounded term count vanishing on $U$ in every local link has either zero total remainder difference or one with log magnitude at least $|U|-d_{\rm gap}(U)-o(m)$. The latter exceeds $J_G$ by a linear margin. This result uses the $p$-adic subspace theorem and has no effective threshold.
+
+\topic{Proposition 4. Interactions among split choices}
+Index the tree by its $d$ binary choices, consistently labeling a digit at each reached node, and write $f_t:\{0,1\}^d\to\{-1,1\}$ for a literal parity sign at time $t$ of any fixed private slot. For any fixed small $\zeta$ and a mask satisfying (\ref{mask}) with a further fixed linear margin, every pair of distinct leaves differs on an unbounded number of pieces there, uniformly as $m\to\infty$.
+
+Indeed, if at most $C$ pieces differed along a subsequence, remove them. This deletes $O(C\sqrt m)$ positions and adds at most $C$ runs. For this assertion use the sufficient length $J_G+(520+2\zeta)M$ before removal, or observe that merging a gap with the deleted pieces can increase its allowance by at most the sum of their allowances and lengths. The new mask still satisfies (\ref{mask}) with positive slack. The slot difference is nonzero by (\ref{link}) but has magnitude below $G$, a contradiction.
+
+\newpage
+\section{How much interaction is required?}\label{fourier}
+Write $\widehat f_t(S)$ for normalized Walsh coefficients under the uniform leaf law. If the minimum distance in the mask is $b_U$, then
+\begin{equation}
+ \sum_{t\in U}\sum_{S\subseteq[d]}|S|\widehat f_t(S)^2
+  = \sum_{i=1}^d \E_\xi\,\operatorname{dist}_U(Y(\xi),Y(\xi\oplus e_i))
+  \ge d b_U .\label{influence}
+\end{equation}
+This is Parseval applied to each difference under a coordinate flip, with the factor four canceled by using signs. In particular a tree of linear depth cannot have all these literal parities given by polynomials of bounded Walsh degree. The left side would then be $O(m)$ and page~\pageref{literal} gives $b_U\to\infty$. In particular the split choices cannot act on disjoint sets of bits. \hfill$\square$
+
+\topic{A stronger conclusion with separated classes}
+With the colors of [1, Lemma~8], for each mask in that lemma $b_U>bM$. Set $\delta=bM/|U|$. Normalize the Fourier mass in (\ref{influence}) to total one by dividing by $|U|$. At least $\delta/(2-\delta)$ of that mass has $|S|\ge\delta d/2$, by bounding $|S|/d$ by one on this part and $\delta/2$ elsewhere. This holds on each of the 54 observations of [1, row A] with $b=1$. The colors are a single initial disclosure.
+
+\topic{Shifts versus links}
+The conclusion concerns parity bits as functions of the split choices. A scalar shift affine in those choices need not give affine parity bits. The argument therefore excludes a literal implementation of the equality case by independent switches, leaving open a nonlinear implementation. Section~\ref{finite} tests precisely this distinction in the finite tables.
+
+\newpage
+\section{The entropy of subtracting two genuine histories}\label{entropy}
+The sharp tree bound pays only for scheduled ranks. We now use every rank, including times that distinguish two paths taking the same digit. For the next estimates use $F=(B,R)$ without extra color.
+
+\topic{Lemma 5. A one-trit inequality}
+If $X,Y$ are independent on $\trit$, each supported on at most two trits, then
+\begin{equation}
+            \HH(X\pm Y)\ge \tfrac34(\HH(X)+\HH(Y)).\label{binary}
+\end{equation}
+Equality holds for two fair binary laws. More precisely with binary parameters $p,q$ the loss from the entropy of the pair is at most $2\sqrt{p(1-p)q(1-q)}$.
+
+\textbf{Proof.} The four choices fall into one double cell and two single cells, with zero probabilities allowed. If the masses in the double cell are $a,b$, the loss is
+\[
+ (a+b)\ent(a/(a+b))\le 2\sqrt{ab}
+   =2\sqrt{p(1-p)q(1-q)}\le p(1-p)+q(1-q).
+\]
+This is at most $(\ent(p)+\ent(q))/4$. Deterministic cases follow directly or by continuity.
+
+For the binary bounds put $t=|1-2p|$. The series
+\[
+              1-\ent((1-t)/2)
+             =\frac1{\ln 2}\sum_{j\ge1}\frac{t^{2j}}{2j(2j-1)}
+\]
+is at most $t^2$ since the coefficients sum to one. For the other direction $\sqrt{1-t^2}-\ent((1-t)/2)$ vanishes at both endpoints. Its derivative at $t=\tanh u$ has the sign of $u/\sinh u-\ln 2$ for $u>0$. This ratio decreases from one to zero. Thus the difference is nonnegative. \hfill$\square$
+
+The inequality is conditional on the detailed pasts. At a fixed trit prefix alone all three digits could be possible. Conditioning on exact pivot times is what licenses the binary estimate.
+
+\newpage
+\section{Retaining pairs selected for recurrence}\label{joint}
+Suppose an event in $\pair$ has probability $2^{-o(m)}$, allowing also a positive constant. Write $Q$ for the conditional law. Such an event can depend on the whole pair, including its signed difference. Put $U_j=(F,a^1_{<j},a^2_{<j})$ for the two earlier pivot time lists and
+\[
+                   J_i^Q=\sum_{j<r}\HH_Q(d^i_j\mid U_j).
+\]
+
+\topic{Theorem 6. Conditional growth on any substantial event}
+For any two coefficients $u,v$ prime to three, fixed given $F$,
+\begin{equation}
+ \HH_Q([A(ug_1+vg_2)]_G\mid F)
+           \ge \tfrac34(J_1^Q+J_2^Q)-o(m).\label{jointgrowth}
+\end{equation}
+In particular $J_i^Q\ge\E_Q\wt(\omega_i,R)-o(m)$. The analogous assertion for one draw compares the selected marked entropy to its mean original score $\wt$ with error $o(m)$.
+
+\textbf{Proof.} The divergence of $Q$ from $\pair$ is $o(m)$. Read $F$ first and then both pivot times at each rank. By the chain rule, the sum of mean divergences of the conditional digit pairs from the original products is $o(m)$, since the times determine the digits. The original pair conditional on $U_j$ is independent. Pinsker's inequality and Cauchy--Schwarz give a total mean variation error $o(m)$ over the $O(m)$ ranks. Entropy on an alphabet of bounded size is uniformly continuous, so the total entropy error is $o(m)$ too. The argument allows the gates to be kept fixed and gives the stated comparison to $\wt$.
+
+The lower trits of the combination and its incoming carry are known at $U_j$. In the chain rule for the sum, give both earlier time lists at each step for a lower bound. Use (\ref{binary}) in the original product and transfer back with the preceding error. This proves (\ref{jointgrowth}). \hfill$\square$
+
+In particular, conditioning on a predicted list of common differences requires no assumption of independent digits after the selection.
+
+\newpage
+\section{The cost of earlier times}\label{half}
+Here we use the full-depth population inputs of [1, p.~13]. In a class with $n$ directed pairs, let $U_*$ be the typical placement count per pair up to $2^{o(m)}$. The hypothesis $\eta\ge-o(1)$ of [1] gives
+\[
+ \begin{gathered}\#B\le nU_* 2^{-40.7795M+o(m)},\qquad
+ \max_{\omega}\prob_0(\omega)\le(nU_*)^{-1}2^{o(m)},\\
+ \max_X\prob_0(Y_\pv=X)\le 2^{-h+84.3705M+o(m)}.\end{gathered}
+\]
+If $N_B$ counts actual first placements at $B$, then except with exponentially small probability
+\begin{equation}
+           \log N_B\ge(40.7795-\delta)M\qquad(\delta>0).\label{base}
+\end{equation}
+Indeed sum the atom bound over all smaller bases. Within each base the probabilities differ from $1/N_B$ by factors $2^{o(m)}$. Giving $R$ changes none of these probabilities.
+
+At a pivot time let $a_{-1}=m$ and $q_j=\floor{(a_{j-1}-a_j-1)/2}$. Before giving each $q_j$ for $j<r-1$ give the current digit, hence the parity of the time. Use any fixed forecast $\pi_j$ for the half $q_j$ based on $F$, this path's earlier times and its current digit. Record
+\[
+              V_i=\sum_{j<r-1}\left(1-2\pi_j(q_j)+\sum_y\pi_j(y)^2\right)
+\]
+on path $i$. One may train the forecast in a selected law, with any fixed extension off its support.
+
+\topic{Lemma 7. A bound in the selected pair law}
+In the notation of Theorem~6,
+\begin{equation}
+ J_i^Q\ge \E_Q\log N_B-11.16\,\E_Q V_i-1.34M-o(m).\label{lower}
+\end{equation}
+The constants apply to the true depth. The digit entropy in (\ref{lower}) is over all ranks. The result does not assume a bound on variation of the other two private slots.
+
+\newpage
+\section{Why the same forecasts work after selection}\label{lowerproof}
+\textbf{Proof.} Conditional on $F,\omega_{3-i}$, the original law of $\omega_i$ is $p_F$. The chain rule for divergence and the conditional atom bound give
+\[
+      \HH_Q(\omega_i\mid F,\omega_{3-i})\ge\E_Q\log N_B-o(m).
+\]
+Decode this path with the entire other path known. Supply each digit and, except at the last digit, the current half. These data recover the required times for the next step. At the end the digits give $g$, leaving only polynomial ambiguity. Giving only the earlier times of the other path instead of all of it increases the digit entropy bound to $J_i^Q$.
+
+For a conditional law $\pi$ of the half given all information at its decoding step, the mean forecast score equals $1-\|\pi\|_2^2+\|\pi-\pi_j\|_2^2$. Use [3, Lemma~3] with $\lambda=\log(72/71)$:
+\[
+      \HH(\pi)\le 11.16(1-\|\pi\|_2^2)+\log(1+2^{-16})
+                                    +\lambda\,\E_\pi(q-7)_+ .
+\]
+For clarity, the tail estimate in [3, Lemma~4] still applies here. The marginal probability of a literal pivot word under $Q$ increases by at most the inverse event probability, $2^{o(m)}$. Relative to independent bits of bias $1/\alpha$, its density is therefore at most $2^{84.3705M+o(m)}$. Reading those bits in reverse with an infinite continuation, the halves are independent geometric variables with tail ratio $u=(1-1/\alpha)^2$. The one-half moment of $7^{(q-7)_+}$ is $1+6u^8/(1-7u)$. For the first $\floor{32850M}$ halves its product has log below $.73M$.
+
+By Jensen, the total tail charge is at most
+\[
+                \frac{\lambda}{\log 7}(84.3705+.73)M+o(m).
+\]
+Adding $32850M\log(1+2^{-16})$ gives at most $1.34M+o(m)$. Summing the half bounds proves (\ref{lower}). The identical proof works on one selected comparison without giving another path. \hfill$\square$
+
+\newpage
+\section{An aggregate exclusion for high rank}\label{population}
+For each $F$ prescribe a list $\Lambda_F$ of possible integer differences. It can be chosen from the genuine tables using their original probabilities. Set $\Delta=g_1-g_2$. Fix $s\ge0$ and a positive slack $\delta$.
+
+\topic{Theorem 8. Lists larger than the base}
+If each nonempty list satisfies
+\begin{equation}
+ \log|\Lambda_F|
+        \le \tfrac32\big(\log N_B-(1.34+11.16s)M\big)-\delta M ,
+ \label{size}
+\end{equation}
+then for some $c>0$ eventually
+\begin{equation}
+         \pair(V_1,V_2\le sM,\ \Delta\in\Lambda_F)\le2^{-cm} .\label{rare}
+\end{equation}
+The conclusion includes lists of residues of $A\Delta$ modulo $G$. It also holds for a union over $2^{o(m)}$ choices of tests. The constants need not give an effective starting length.
+
+\textbf{Proof.} If the uniform exponential assertion fails, pass to a subsequence and choose offending populations and lists on which the event has probability $2^{-o(m)}$. In its conditional law $Q$ the entropy of $[A\Delta]_G$ given $F$ is bounded by $\E_Q\log|\Lambda_F|$. Apply (\ref{jointgrowth}) and (\ref{lower}) to contradict the slack in (\ref{size}). The union follows directly. \hfill$\square$
+
+In particular for $s=1$ the threshold at the smallest typical base is $42.41925M$ bits, up to arbitrarily small fixed linear slack. More generally, using (\ref{base}), the following lists fit with a fixed margin outside exponentially rare bases.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$s$&$40.7795-1.34-11.16s$&Excess over $\log N_B$ at $40.7795M$&List size\\
+\midrule
+$1$&$28.2795$&$1.63975M$&$N_B\,2^{1.63M}$\\
+$1.002$&$28.25718$&$1.60627M$&$N_B\,2^{1.606M}$\\
+$1.05$&$27.7215$&$.80275M$&$N_B\,2^{.802M}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The excess for a larger base increases by one half the increase in $\log N_B$. These are upper bounds on the mass carried by the entire list, including differences reused by many roots.
+
+\newpage
+\section{Counting parallel differences across the three words}\label{lifts}
+At fixed $F$ write
+\[
+      L_{i,U}(\omega)=\big(C_l(Y_i(\omega))\big)_{l\in U},\qquad
+      Z_{i,U}=L_{i,U}(\omega_1)-L_{i,U}(\omega_2),
+\]
+where a local link uses times and odd ranks internal to its piece. Take all masks on page~\pageref{literal} with the prescribed fixed run bound. Include the scalar $\Delta$ among the tests.
+
+\topic{Corollary 9. A frequency bound at the same anchor}
+Except on a set of exponentially small original pair mass, every comparison pair with $V_1,V_2\le1.002M$ satisfies the following at once for these tests. The number of ordered first-placement pairs at $B$ realizing its tested value is less than
+\begin{equation}
+                           N_B\,2^{-1.606M} .\label{frequency}
+\end{equation}
+The conclusion counts all realizations at $B$, including ones with high scores or different reference compatibility.
+
+\textbf{Proof.} Two realizations of the same $Z_{i,U}$ give a combination of four words with local link sum zero on $U$. Each pair cancels its own quotient. The corresponding difference of remainder gaps has magnitude below $2G$. The spacing statement on page~\pageref{literal} forces it to vanish. Hence $v_i\Delta$ and therefore $\Delta$ are determined by $Z_{i,U}$ at the base. The same reasoning applies to a fixed signed combination of slots with nonzero dot product with $v$.
+
+Among $N_B^2$ ordered pairs, the number of tested values occurring at least as often as (\ref{frequency}) is at most $N_B\,2^{1.606M}$. Use Theorem~8 and the polynomial number of masks. \hfill$\square$
+
+\topic{A direct upper bound on the population}
+At each $F$ choose \emph{any} subset $A_F$ whose shift difference set, or whose difference set in one of the projections, has at most $N_B\,2^{1.606M}$ elements. Then
+\[
+            \prob_0(\omega\in A_F,\ V\le1.002M)\le 2^{-\Omega(m)} .
+\]
+Indeed square its conditional probability and apply Theorem~8. The subset may maximize the left side separately at every $F$. No linear rank bound on these sets is used.
+
+\newpage
+\section{The selected comparisons that must escape}\label{selected}
+Return to the selection $\ev$ of [1, p.~13]. Its probability is $P\ge p>0$. The mean number of simultaneous disagreements in $O,d_j$ under selection is $\rho M=o(m)$. The mean sum of the conditional Gini variations of the pivot halves is at most $M$. Take $L=o(m)$ and $\epsilon\downarrow0$ with $(L/m+\rho)/\epsilon\to0$.
+
+Use the actual conditional half forecasts on $\ev$ for page~\pageref{half}. Then $\E_\ev V\le M$. Write $\mathcal U$ for passing all six rows of [1, Theorem~10] and having $\cost\ge28.257M$. This event includes the high-rank conditions at the same comparison.
+
+\topic{Corollary 10. A common reference and two escaping paths}
+Let $E=\ev\cap\{V\le1.002M\}\cap\mathcal U$. Let $\mathcal D$ require (\ref{frequency}) and avoidance of any subexponential collection of lists per $F$ of size at most $N_B 2^{1.606M}$, for the scalar or the observed link differences. Then
+\begin{equation}
+ \boxed{\displaystyle
+ \pair(\omega_1,\omega_2\text{ both in }E,\ \mathcal D)
+                  \ge (P/501)^2-o(1).}\label{selectedpair}
+\end{equation}
+Here membership in $E$ includes the common $R$. Thus the two first draws have the very same key, base, initial private words, direction and reference, and all terminal constraints remain in force.
+
+\textbf{Proof.} Markov gives $\prob_0(\ev,V\le1.002M)\ge P/501$. In the proof of [1, (22), p.~19] failure of any row on this subevent has vanishing probability. Indeed the selected digit lower bound on any further positive-mass subevent is at least
+\[
+               (39.4395-11.16\cdot1.002)M-o(m)=28.25718M-o(m),
+\]
+whereas failure gives at most $28.257M+o(m)$ including the early-row allowance. The same comparison excludes $\cost<28.257M$ by [1, p.~26]. Square the conditional probability of $E$ at $F$, average and apply Jensen. Theorems~6--8 and Corollary~9 remove the exceptional pairs. \hfill$\square$
+
+\newpage
+\section{The high-rank event without a variation assumption}\label{transfer}
+To connect the packing to (33) of [1], we recall the exact event. Use constant colors for this section. Put $\tup=(K,B,B')$ where $B'$ is the base of $R$. Write $\bits(a,b)=a\ent(b/a)$ and use constants $0<\theta\le x<R_0/2$, $0<\xi<\theta$, $z\ge0$. Set
+\[
+ D_0=\floor{xM},\quad t=\floor{\theta M},\qquad
+ H=\theta+\bits(x,\theta),\quad e=\bits(R_0,\theta)-H,\quad
+ e_0=\bits(R_0,x)-x .
+\]
+For a schedule $I$ its spread $w(I)$ is the length in $[0,r)$ of the union of intervals of length $\ceil{\log(m+1)}$ starting at its ranks.
+
+At $\tup$, for a prescribed string of first carries, use the maximum balanced first mass on $I$ passing the first gate with those carries and the reference mass passing both remaining tests for that string. These are the two original conditional tables of [1, p.~9]. The event $\test_z$ requires both conditions below.
+\begin{itemize}
+\item At least $2^{(H-\xi)M}$ schedules of size $t$ and spread at least $zM$ have some string with both masses at least $2^{-(e+\xi)M}$.
+\item The actual first leaf lies in a full tree on some schedule of size $D_0$ and spread at least $zM$. Its string has both masses at least $2^{-(e_0+\xi)M}$ and the actual reference passes the tests on that string.
+\end{itemize}
+Use the previous mask and coefficient conventions for $\cost$. More explicitly, cover the marked ranks admitting two digits by a bounded partition. For each group take one opposite pair at each split, an admissible slot combination and a mask as in [1, (26)]. Use the cheapest rows spanning its difference matrix over $\mathbb Q$, pricing a row at $B_l+d_l$. Minimize the total over all choices, divide by $\alpha$ and cap at $r$.
+
+\topic{A small parameter choice}
+For a desired depth $d=\floor{aM}$, $a>0$ small, choose $x<a$ so that $\bits(R_0,x)<a/2$, $\theta=x/2$, $\xi=\theta/2$, $z=\bits(R_0,x)$, and put $\scrG_a=\test_z\cap\{\cost\ge xM/2\}$.
+
+\newpage
+\section{Where Theorem 15 puts the probability}\label{capture}
+\topic{Proposition 11. Capture of the packed mass}
+For these parameters, uniformly over all feasible packings of depth $d$ and each fixed $0<\delta<a/2$,
+\begin{equation}
+ \E_0\mu_F\{\omega:(\omega,R)\notin\scrG_a
+                 \ \text{or}\ \wt(\omega,R)<(a-\delta)M\}
+                             \le 2^{-\Omega(m)} .\label{captureeq}
+\end{equation}
+The average is over $F$. The smaller schedule size in $\scrG_a$ is important.
+
+\textbf{Proof.} Give each marked digit its original conditional surprise $-\log\prob_0(d_j\mid u_j)$ and let $S$ be the sum. On any fixed full tree the product of the original digit probabilities on the scheduled choices assigns total mass one to its leaves. The tree fixes the times between those choices. Other marked surprises are nonnegative. Uniformly sampling a tree leaf therefore gives
+\[
+                        \Pr(S<d-b)\le 2^{-b}.
+\]
+Under the original law the difference $S-\wt$ is a martingale sum with an exponential upper tail at every fixed linear threshold. Indeed for any binary probability vector the surprise $Z$ obeys $\E 2^{Z/2}\le\sqrt2$. Hence $\E 2^{t(Z-\E Z)}\le 1+C t^2$ for $0\le t\le1/4$ by Taylor's formula with a uniform remainder. Iterate conditionally with the predictable marks and apply Markov with a sufficiently small fixed $t$. Domination by $p_F$ proves the score part of (\ref{captureeq}).
+
+On a packed leaf $\cost\ge d-o(m)$ by [1, Corollary~14 and the deterministic estimate preceding it]. It remains to handle the schedule event. If a mass $2^{-o(m)}$ with high score lay outside $\test_z$, the same would hold under the original law. Condition that law on this event. By the one-path assertion of Theorem~6, its selected marked digit entropy would be at least $(a-\delta)M-o(m)$. The next page gives the contradictory upper bound.
+
+\newpage
+\section{A weighted pair test for the remaining mass}\label{pairtest}
+Use the backward rank code in [1, Lemma~2], formed after this conditioning. By [1, (13)--(16) and p.~17], the \emph{original} probability of selected paths outside $\test_z$ with code size at least $D_0$ and spread at least $zM$ is at most $2^{-\xi M+o(m)}$. These estimates apply to arbitrary selection because the selected submeasure is dominated leafwise. Dividing by the conditioning probability $2^{-o(m)}$ still makes this exceptional mass negligible. All other codes have log count at most
+\[
+                    \max\{\bits(R_0,x),z\}M+o(m)<aM/2+o(m).
+\]
+The entropy of the code bounds the selected marked entropy from above. This contradiction proves Proposition~11. \hfill$\square$
+
+\topic{Theorem 12. An equivalent vanishing test}
+Put $E_a=\scrG_a\cap\{\wt\ge 3aM/4\}$. Given $F$, define $p_a(F)=p_F(E_a)$. Choose lists of size at most $2^{aM}$ as on page~\pageref{lifts} in any subexponential number of tests, and let $\mathcal D_a$ be avoidance of all of them. Write
+\begin{equation}
+       Q_a=\pair(\omega_1,\omega_2\text{ both in }E_a,\ \mathcal D_a).
+       \label{Qa}
+\end{equation}
+Then
+\begin{equation}
+ \boxed{\displaystyle
+       \mass_d^2\le Q_a+2^{-\Omega(m)},\qquad
+       Q_a=\E_0 p_a(F)^2+O(2^{-\Omega(m)}),\qquad
+       \tfrac34 aM Q_a\le \E_0\wt .}\label{equivalence}
+\end{equation}
+In particular $\Sct=o(m)$ is equivalent to $Q_a=o(1)$ for every sufficiently small fixed $a>0$, using the same length and threshold sequences. The equivalence is uniform in the lists. This criterion gives no weight to raw membership unsupported by a substantial marked score.
+
+\newpage
+\section{Why the two paths have to be tested jointly}\label{paired}
+\textbf{Proof of Theorem 12.} If a listed difference occurred with both scores at least $3aM/4$ on an event of probability $2^{-o(m)}$, the event would have, by Theorem~6, conditional difference entropy at least $9aM/8-o(m)$ given $F$. The lists allow at most $aM+o(m)$ bits. Use the lift argument on page~\pageref{lifts} to include link projections. Thus the excluded part of the squared conditional mass is exponentially small. Proposition~11 gives $\E_0 p_a(F)\ge\mass_d-2^{-\Omega(m)}$. Apply Jensen. Finally $Q_a\le\prob_0(E_a)$ and each such path has the stated score. Equations (\ref{packing}) and (\ref{J}) prove the equivalence by letting $a\downarrow0$. \hfill$\square$
+
+\topic{Limits of the small-list assertion}
+At typical large bases, a list of $2^{aM}$ scalar differences for very small $a$ is already inexpensive by the conditional atom bound. The extra information in Theorem~12 is the capture of the packing on the same high-rank comparisons. The longer lists of Corollaries~9--10 go beyond that atom bound. They require the additional score restriction.
+
+For a continuous range of scores one can strengthen (\ref{Qa}) further. Fix $\delta>0$. At the observed $F$ let $p_F^\Delta(w)$ be the probability of the exact integer difference under two independent draws. Except for exponentially small probability,
+\begin{equation}
+ -\log p_F^\Delta(\Delta)
+     \ge \tfrac34\left(\wt(\omega_1,R)+\wt(\omega_2,R)\right)-\delta M .
+ \label{pointwise}
+\end{equation}
+Indeed, on a contrary event of probability $2^{-o(m)}$, the mean left side is cross entropy and so is at least $\HH_Q(\Delta\mid F)$. This contradicts Theorem~6. The same proof allows \emph{any} predictive probability on the differences given $F$. It also permits projected local link differences in place of $\Delta$, since they determine $\Delta$ at $F$. The condition (\ref{pointwise}) can therefore be imposed in (\ref{Qa}) without changing its vanishing criterion.
+
+\newpage
+\newpage
+\section{Genuine parity words with a relaxed quotient}\label{model}
+We now test what can be inferred from the packing, the high-rank test and the low trits alone. The comparison uses genuine surviving words at the true $m,k,h,G$. It retains all $r$ trits of the congruence in (\ref{link}) but drops its common quotient, replacing the modulus $D$ by $G$. It also drops the original key tables, grid, family and recurrence requirements. The sampling is a single formal key and base with uniform distinct partners, keeping the same mark and packing rules. This is a relaxation of the test, not a counterexample to the Collatz statement.
+
+\topic{Proposition 13. Two distinct obstructions}
+In this relaxed model we construct tables with the same tested ranks and the following properties.
+\begin{enumerate}
+\item For the numerical parameters of row A of [1], constant colors and $L=1$, the event in [1, (33)] has probability at least $1/4$, even with $\epsilon=0$. Yet $\Sct=o(m)$ and every packing of linear depth has vanishing mass.
+\item With two alternating roles the same tests permit a packing of linear depth and mass $1/2$. On the opposite-type selection the variation of the halves and the simultaneous disagreement count are both zero.
+\end{enumerate}
+Both versions pass the genuine parity, carry, height, distance and rank conditions proved below. They show why it matters to impose the rest of (\ref{link}) and the actual population restrictions when attempting to close the argument.
+
+\topic{The word layout}
+Let $n_0=\floor{45M}$, $n=\ceil{11M}$, $b=\ceil{.1M}$, $N=n_0+n+(n+b+1)$. Immediately before a final 16-position marker take $N$ blocks of length 60. At their boundaries prescribe accumulated weight $\ceil{t/\alpha}+8$ at time $t$. Reading in reverse, the first $n_0$ blocks encode free choices, the next $n$ are the tested blocks, and the last $n+b+1$ encode completions. In the second construction instead use $N=2(n_0+n)$ blocks, one half per type. Both layouts take less than $6800M$ positions eventually. In particular every block lies among the last $r$ odd ranks. Use the same tail in all three slots of each triple. The fixed first triple is denoted by $P$, and $v=(1,1,1)$.
+
+\newpage
+\section{Exact trits on every branch}\label{roles}
+Adapt the 60-position choices of [2, pp.~15--17]. The final marker has weight $w=k-\ceil{(m-16)/\alpha}-8\in\{2,3\}$. Use the first $w-1$ positions and position $w-1$ for $P$, $w+1$ for type I and $w+3$ for type II, locally from zero. Moving the last one adds a common power of two times $3$ or $15$. Thus trit one distinguishes the types and neither displacement vanishes modulo nine.
+
+Each block starting at $T$ has weight $w=37$ or $38$. Use the first $w-3$ positions, then $37,39$ for bit zero or $38,39$ for bit one, and finally $40+6t$ with $t\in\{0,1,2\}$. The first triple takes zero bit and $t=0$. The first local height minimum is at 60 for weight 37 and at zero for 38, and at 16 in the marker. The prescribed endpoint counts give survival. Group adjacent blocks in pieces of length at most $\ceil{\sqrt m}$, preserving common weights and minima.
+
+Suppose position $T+37$ of $P$ has reverse rank $j$. The last one in the block has rank $j-2$. Varying $t$ contributes
+\[
+                    3^{j-2}2^{T+40}(2^{6t}-1).
+\]
+This fixes lower trits and changes the carry at $j$ by $2^{T+40}t$ modulo three since $2^6=1+7\cdot9$. Choose $t$ from the already processed bits and type before choosing the current bit. With $s=(-1)^{T+37}$ use these prescribed cells:
+\[
+\begin{array}{c|cc}
+   &0&1\\ \hline
+  \text{ordinary or active block}&(0,0)&(s,s)\\
+  \text{passive block}&(0,s)&\text{unused}
+\end{array}
+\]
+At all other ranks below $r$ the sign difference is zero. The choice of $t$ is deterministic from the preceding history, so it reveals no new bit. With $g=[A^{-1}(C(Y_\pv)-C(P_\pv))]_G$ the digits are exactly those of $[Ag]_G$. The marker and first differing bit make all $g$ distinct. We keep all words common across slots in the final $r$ ranks, so this congruence holds for all three slots.
+
+\newpage
+\section{A full tree of very small mass}\label{model2}
+Both types use all $2^{n_0}$ free strings. Type I uses the active rule on all $n$ tested blocks. In the first construction each nonzero block string has one completion, and the all-zero string has $2^{n+b}$ completions. Type II is passive throughout the tested block, with $2^{n+b}+2^n-1$ completions. Use distinct completion strings of the specified length and the ordinary rule outside the tested block. Thus the types have equal probability. At $L=1$ the type is known at the tested prefixes on both sides.
+
+In the first construction the only marked choices occur on the tested blocks for type I against type II. All active nodes have carry zero and both alternatives. The passive reference is exactly $(0,s)$, whereas an ordinary or active reference misses the opposite pair. The total minority mass at each tested rank is at most the probability of a nonzero block in the first type, at most $2^{-b}$. Thus $\Sct\le n2^{-b}$. Equation (\ref{packing}) gives vanishing at every linear depth.
+
+Use the parameters $x=.64$, $\theta=.50$, $\xi=.001$, $z=10.902$. Select one completion for every active block string below each free string. This gives balanced first mass at least $2^{-b-2}$ on every subset of the tested ranks and reference mass $1/2$. The thresholds of [1, row A] are much smaller, since $e>7$ and $e_0>10$. Any actual completion can be included. The tested ranks are spaced by 37 or 38. By retaining $o(m)$ of them at intervals at most $\ceil{\log(m+1)}$ one covers the span between the first and last, more than $10.902M$ positions. There are $2^{\bits(11,.50)M-o(m)}$ shorter schedules containing this cover, more than required. It extends to a longer schedule too. Thus $\test_z$ holds on every type I versus type II comparison.
+
+In the second construction each type takes all $2^{n_0+n}$ strings on its own half of the blocks and is passive on the other half. At each reference the opposite type gives balanced mass $1/2$ on its active ranks. With $\epsilon=0$, $L=1$ the matching charge is $(n_0+n)/2$ by [2, Theorem~1]. On opposite types every tested comparison agrees in sign or digit. The other ranks have common sign. The reference fixes the type on this selection, so earlier times and current parity determine the current time. Thus the pivot half variation is zero.
+
+\newpage
+\section{Choosing genuine earlier pieces}\label{random}
+Use pieces of length between $\sqrt m/2$ and $\ceil{\sqrt m}$ before the 60-position blocks, with common cut counts $\ceil{t/\alpha}+8$ except at the origin. Round the partition to integers. In each piece use only words whose cumulative count stays at least on the straight line joining the two endpoint counts. At prescribed weight $w$ and length $B_l$, at least $\binom{B_l}w/B_l$ such words exist. Indeed a rotation after a minimum of the count minus that line suffices, with at most $B_l$ preimages. This gives at least $2^{.94B_l}$ choices for large $m$.
+
+The local minimum is the lower endpoint, with no internal tie since $\alpha$ is irrational. All words survive. Grouping the later blocks as on page~\pageref{roles} gives $O(\sqrt m)$ pieces with common minima, all endpoint heights $O(1)$, and $d_*=O(\sqrt m)$. Use identical predetermined pieces on the stretch from the end of the initial $949400M$ region to the 60-position blocks, including any straddling piece. All random pieces then have more than $r$ ones to their right. They cannot change any of the trits.
+
+Independently for each partner, private slot and whole piece in that initial region, sample uniformly from the choices just described. Use fixed admissible earlier pieces for $P$. Both tables have fewer than $2^{60M}$ partners eventually. For every mask in this region of length at least $42000M$, the maximum atom of a slot observation is at most $2^{-.94|U|}$. Given one word the Hamming ball of radius $M$ has at most $2^{22M}$ strings, by the binomial bound even in $m$ positions. A union over all partners, slots and $2^{O(\sqrt m)}$ masks shows that with probability tending to one every two distinct partners differ by more than $M$ on every such observation in each slot.
+
+\topic{Why the masks are long enough}
+The tested ranks are below $4300M$ for large $m$, by the counts on page~\pageref{model}. In [1, (26)] the required mask length for any group of these ranks is at least $J_G-4300\alpha M>42000M$. This includes the easier fixed-length observations of row A.
+
+\newpage
+\section{Uniform rank over all opposite pairs}\label{randomrank}
+Set $q=\ceil{m^{3/4}}$. Select any $q$ distinct tested ranks and one pair of partners splitting at each of them. The resulting graph on partner labels is a forest. Indeed the scalar shift differences have distinct orders at three, since each pair agrees in all lower trits and differs at its chosen rank. A cycle would give a signed zero sum with a unique term of least order.
+
+For a mask $U$ on page~\pageref{random} form the matrix of local link differences, one column per edge. Use any common nonzero integer combination of the three slots with coefficient norm at most $2^{\sqrt m}$. For any fixed matrix the probability of realizing it is at most
+\[
+                             2^{-.94 |U| q}.
+\]
+Expose the roots of the forest and then expose children after parents. At each new partner expose the other two slots first, keeping one with nonzero coefficient. The prescribed column fixes the remaining local links on $U$, hence their words, since at fixed weight a link fixes the input modulo $2^{B_l}$.
+
+Count matrices having a spanning row set of total length at most $100M$. Choose a column basis of size $O(\sqrt m)$ and specify its full entries. This costs $O(m^{3/2})$ bits since a row entry takes at most $5B_l$ bits, including sign and coefficients, by $B_l\ge\sqrt m/2$ and the local link bound. For every other column specify just its spanning-row entries at cost at most $500M$ per column. Restriction to a spanning row set is injective on the column space. The choices of bases, masks, ranks and coefficients besides the pairs cost $O(m^{3/2})$ bits in total.
+
+There are at most $2^{120Mq}$ ordered choices of the pairs. Thus the probability of any failure is at most
+\[
+             2^{O(m^{3/2})+(120+500-.94\cdot42000)Mq}=o(1).
+\]
+Every bounded partition of the active tested ranks has a part with at least $q$ ranks eventually. Restricting its matrix to $q$ columns preserves any row spanning relation. Hence $\cost\ge100M/\alpha$ there, well above $.32M$. This proves Proposition~13. The earlier pieces are genuine, but they have been chosen freely of the required high quotient. Enforcing that condition is exactly where this construction stops. \hfill$\square$
+
+
+\topic{A finite check of the high quotient}
+At $m=100000$, $k=63093$, $h=94995$ and $r=3158$, take the second layout with six binary choices per type and a common earlier word. All 128 distinct shifts pass the low-trit test. For every one, $[A^{-1}(C(Y)-C(P))]_D$ lies in $[G,D-G]$, which precludes a common quotient. This checks the carry construction alone. The random earlier pieces used for the asymptotic rank estimate are separate.
+
+\newpage
+\section{Genuine reduced-depth trees}\label{finite}
+We retained all placements and inverse face weights of the three graphs of [2, pp.~23--24]. Here $m=52$, $k=33$, $h=4$, $G=3^{31}$, with the twelve middle ranks 13 through 24 tested. These finite examples are outside the full-depth asymptotics.
+
+The table gives original probabilities in billionths, rounded to the nearest integer. At depth two the first column of probabilities asks whether any full tree exists at $F$. The second asks whether the sampled leaf itself occurs in one. The last probability gives the maximum total mass with the shared budget of Theorem~15 in [1].
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Line&$L$&$\epsilon$&Any tree&Leaf in tree&Packed mass\\
+\midrule
+1&1&0&2,489,421&692,790&379,163\\
+1&2&0&1,547,750&491,151&282,032\\
+1&2&.3&2,082,990&657,557&370,868\\
+1&3&0&0&0&0\\
+2&1&0&0&0&0\\
+3&1&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the three counts already differ for actual words. In the first row the packing is about $54.7\%$ of the weight of leaves in trees. Its optimality was checked in [1] by equality with the sum of separate capacities. The new computation also enumerates the actual four-leaf supports.
+
+\topic{All three shift sets are translates}
+In the first row, divide $g$ by $3^{13}$. The three distinct sets are
+\[
+               b+\{0,\ 26121366,\ 50193837,\ 76315203\},
+\]
+with $b=14426613,83365794,84185352$. The two steps have orders $4,7$ at three in these units, hence split at ranks $17,20$. Each difference law puts $12/16$ on its five largest atoms and has energy $36/256$. Both are the sharp values of Theorems~1 and 3. This is a finite example where estimating energy with a strict universal saving would fail.
+
+\newpage
+\section{What changes in the literal words?}\label{bits}
+All three translates in the first row come from the same four triples of middle words, viewed from different first triples. The middle layer indices in increasing order are $-26121366,0,24072471,50193837$. In each position of the triple the words as 20-bit integers are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Slot&$00$&$10$&$01$&$11$\\
+\midrule
+1&121277&120253&121323&120299\\
+2&331709&119741&331755&119787\\
+3&183741&63933&183787&63979\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row, going from the first word to either of the next two changes disjoint sets of bits. Applying both changes gives the fourth word. Even the local links satisfy $C_{00}+C_{11}=C_{10}+C_{01}$. The small example realizes equality in the integer problem in the simplest possible way. Proposition~4 rules out that bit implementation for linearly many choices at full depth.
+
+\topic{Why high rank alone does not detect the distinction}
+A matrix can have linearly independent columns that are reused unchanged on parallel edges of a cube. The rank test counts independent directions. The integer energy measures reuse of their differences. The Walsh test asks how the choices interact in the actual parity words. In particular the local link relation above does not by itself force the two switches to act on disjoint bits in longer words.
+
+\topic{Independent checks}
+The generator joins two opposite-digit pairs on the same later split rank. The checker reconstructs whole-word quotients and tests each four-element subset for one admissible split followed by two synchronized splits. It checks all admissible occurrences against the original inverse face weights. Separately it enumerates all $2511$ ternary trees on three trits with exactly two scheduled levels, including arbitrary skipped trits. The majorization bound passes on all $6,305,121$ ordered pairs. For the integer energy it tests the equality characterization on every individual tree.
+
+\newpage
+\section{What remains to prove}\label{open}
+Under the selection on page~\pageref{selected}, even the uncolored packing of depth $\floor M$ has to be large:
+\begin{equation}
+                    \mass_{\floor M}\ge .000217 P-o(1).\label{numeric}
+\end{equation}
+Indeed, apply the constructive half of [1, Theorem~15] inside the selected law with the original marks. The selected marked entropy is at least $28.2795M-o(m)$ by [1, p.~13]. Multiplying each conditional packing by the selection probability at $F$ gives a feasible original packing. Use $\bits(31576,1)<16.390$ and $r\log 3<50048M$ in (\ref{packing}) to obtain (\ref{numeric}).
+
+\topic{A remaining estimate at full depth}
+For the general question it suffices, and in the threshold limit is necessary, to prove for every sufficiently small fixed $a>0$ that
+\begin{equation}
+ \boxed{\displaystyle
+     \lim_{\epsilon\downarrow0}\ \limsup_{m\to\infty}
+             \ \sup_{\text{allowed populations}} Q_a=0 .}\label{target}
+\end{equation}
+Use the prescribed lengths $L=L(m)$ and the choices on pages~\pageref{transfer}--\pageref{pairtest}. The quantity counts two placements with high marked scores at the same base and reference, with dispersed differences. It permits all the additional tests on page~\pageref{paired}. By Theorem~12 and [2, Theorems~1--3] this would give $\Tot=o(m)$ in the required limit.
+
+Corollary~9 bounds the probability carried by popular differences, even in high rank. Corollary~10 requires the low-variation selection to put substantial probability on differences with few parallel realizations. The estimates do not bound the \emph{total} mass of these many infrequent differences by $o(1)$. A small number of realizations of each value is compatible with many different values at one reference.
+
+\callout{The full Collatz membership estimate [1, (33)] remains open. The relaxed construction only separates that estimate from the packing criterion. Neither the vanishing of $\Tot$ in general nor the ATG price $45m+o(m)$ is proved here. Even vanishing would leave the cases of frequent simultaneous disagreements or large variation of the even halves [2, p.~33].}
+
+\newpage
+\section{Reproduction and references}\label{sources}
+Run \texttt{make reproduce-tree-differences} at the repository root to regenerate and compare the data, verify the terminal weights and check the numerical thresholds. The scripts use only the Python standard library. Use \texttt{make tree-differences} to compile the note.
+
+\topic{Reading the data}
+\texttt{data/tree\_differences.csv} contains 96 rows. The first three columns are the line, withheld length and $10\epsilon$. The next five are probabilities in billionths.
+\begin{itemize}
+\item \texttt{leaf\_one} measures whether the sampled leaf belongs to a tree of depth at least one.
+\item \texttt{base\_two}, \texttt{leaf\_two}, \texttt{packed\_two} are the three probabilities on page~\pageref{finite}.
+\item \texttt{parallelogram\_two} restricts leaf membership to trees with the sum of the smallest and largest shifts equal to the sum of the two middle ones.
+\end{itemize}
+The last columns give the number of distinct four-shift sets, the maximum top-five count out of 16 and the maximum integer collision count out of 256 across ordered pairs of such sets. Empty maxima are recorded as zero.
+
+\topic{Programs}
+\begin{itemize}
+\item \texttt{src/tree\_differences.py} generates the table.
+\item \texttt{src/check\_tree\_differences.py} verifies the supports, capacities and spectra on page~\pageref{bits}.
+\item \texttt{src/relaxed\_tails.py} checks the separate construction on page~\pageref{randomrank}. The asymptotic arguments, including the ineffective spacing bound, are analytic.
+\end{itemize}
+
+\topic{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item \old{rank-trees}{Trees of common ranks}. In particular Lemma~12, Theorems~13 and 15, and equation (33) on p.~31.
+\item \old{matched-carries}{Matching the auxiliary histories}. Theorems~1--3 and 6, Corollary~7 and the original weighted terminal lines.
+\item \old{triple-carries}{Three readings of one terminal gap}. Lemmas~3--4, the Gini and Brier scores, Theorem~10 and the original selection in (33).
+\end{enumerate}
+
+\end{document}
