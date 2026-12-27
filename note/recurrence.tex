@@ -1,0 +1,785 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Simultaneous recurrence at rank two},pdfsubject={Counting Collatz key pairs with three recurring histories}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Simultaneous recurrence at rank two}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Three private histories and the weighted population}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\forms}{\refnote{1afbc317e6fa44d6ea68a00c2c5a92dde87db216}{triple-forms}{Conserved forms on Collatz rectangles}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\bands}{\refnote{f6f2cbe4e715a6fb1543da356a629762c0004cce}{key-lists}{Recurring lists of complete keys}}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\stable}{\refnote{4f2796d9da2dcac4f43c7a6d9317f3b27e8e4d20}{stable-bands}{Counting stable pairs by their projections}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\previous}{\refnote{b73e49535316e19fc7029b354bfe00a4be3ace8a}{cross-histories}{Signed differences across both triples}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\db}{\boldsymbol d}
+\newcommand{\collision}{\refnote{2044e91c07862fb65f163f967dba3662e4eae490}{collision-energy}{Collisions and mixed projections}}
+\newcommand{\sg}{\mathcal D}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\loss}{\mathcal W}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ink}Simultaneous recurrence at rank two\par}
+{\sffamily\large\color{sea}Counting the configurations behind three matching differences\par}
+\smallskip
+\callout{Corollary 6 of [1] does not force a contradiction by itself. A common root for all its alternatives would be impossible. The alternatives are allowed to use different roots. We bound the population that can do this and prove additional cases of [1, (28), p.~30]. The uniform ATG bound remains open.}
+
+\section{What can recur together?}
+Take two Collatz nines sharing six words. Match the two private triples in remainder order. Hold the three resulting signed histories fixed. An exponential excess over the proposed population bound would force all of the following in a single remaining set, with $M=10^{-6}m$ and loss $L$.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Private histories free to change & Choices with everything else fixed\\\midrule
+Any one & $>2^{1063M+L}$\\
+Any two & $>2^{49009M+L}$\\
+All three & $>2^{99573M+L}$\\\bottomrule
+\end{tabular}
+\end{center}
+Theorem~1 gives all 255 tests, including simultaneous changes of shared and private histories. Even after combining all lifts of one signed gap, each private position still needs more than $2^{543M+L}$ different gaps. Theorem~2 bounds how many pairs can concentrate on any set of matching differences. For instance, it settles rank two throughout $L\ge46863M$ in this comparison.
+
+\topic{Where arithmetic matters}
+At a reduced depth, 87,808 genuine directed pairs exhibit simultaneous recurrence. At the prescribed depth a comparison using artificial local links exceeds the target by an exponential factor. The comparison preserves the terminal quotient but drops the local parity requirement. Proposition~7 excludes a fixed-step realization for genuine words. Proposition~9 shows how varying the step evades this test in the comparison.
+
+\newpage
+\section{The words and their terminal quotient}\label{setup}
+We use binary logarithms, binary entropy $H_2$ and the minimum-weight comparison of [1--3]. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad d=H_2(p),\quad\theta=1-d,\quad
+ k=\ceil{pm},\quad h=\floor{mH_2(k/m)} .
+\]
+A word $x$ records the parities in $m$ steps, $n/2$ on even inputs and $(3n+1)/2$ on odd ones. Its number of ones before $t$ is $W(t)$. Require $W(m)=k$ and $e_t=\alpha W(t)-t\ge0$. Define
+\begin{align*}
+ C(x)&=\sum_{i:x_i=1}2^i3^{k-W(i+1)},\qquad D=3^k,\quad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\quad J=\floor{\log V},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad R=D/G.
+\end{align*}
+For the least residue write
+\begin{equation}
+ [A^{-1}C(x)]_D=Gz(x)+\nu(x),\qquad 0\le\nu(x)<G .\label{terminal}
+\end{equation}
+Then $J=\theta m+O(1)$, $\log G=J+O(1)$ and $\log R=h+O(1)$. A bin $z$ and a remainder $\nu$ specify at most $O(m)$ words. Indeed $C(x)\le kD/3$ and the input residue $-3^{-k} C(x)\bmod 2^m$ recovers the word.
+
+\topic{One profile throughout}
+Use $O(\sqrt m)$ pieces $[t_i,t_{i+1})$ of lengths $B_i\le\ceil{\sqrt m}$. Fix their weights $v_i$ and first minima. Define
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e_t,\qquad
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ A_i&=B_i+d_i-l_i,\qquad S_i=l_i-8A_i-a_i .
+\end{align*}
+Subscripts on costs denote sums on piece sets. Here $a_i$ pays for the original anchor record on that piece. Write $S=\sum_i S_i$, $d_*\le520M$, $a_*\le441700M$, $h_0=J+d_*$. Thus $h-S=8h_0+a_*+O(1)$.
+
+\newpage
+\section{What an arithmetic configuration includes}\label{root}
+An edge history is the vector of differences of the two integer links on each piece, computing $C$ locally from position zero. A key consists of the eight histories from its anchor and the original record $\rho$. On a piece set $I$ the anchor determines its record there, of log cost at most $a_I+o(m)$. A key and a literal anchor determine every word.
+
+Use the actual placements of [1, pp.~3--4]. Each includes a literal anchor and two nonzero changes on the prescribed early axes. Call this a root. Both endpoint keys must work at it. Each key has its own terminal table [6], with (\ref{terminal}) imposed before pruning. All the grid, bin and earlier simultaneous tests are retained. We use the following upper bounds from [2, pp.~3--4, 18] and [3, pp.~3--7].
+\begin{itemize}
+\item Selected bins contain at most $2^b$ available words, $b\le125.15M+O(1)$. The changes cost at most $C+o(m)$ bits given one key and its anchor. Given only the six literal shared words, use $C+\delta_6+o(m)$, with $\delta_6=14.9705M$. These are bounds on two axes in the fixed stratum.
+\item At a literal six and changes there are at most $2^{21.25jM}$ families of rank $j=0,1,2$. The two disjoint triples belong to one family of size $[2^\ell,2^{\ell+1})$. Write
+\[
+ \ell_0=(83.27-21.25j)M,\qquad \Delta=\ell-\ell_0\ge0.
+\]
+\item A family satisfies $j$ independent affine equations on the sorted remainder triples [5]. The normals have height at most $H=\floor{2^M}$, and their span contains no coordinate vector. At rank two any one private remainder determines the other two within a given family. In particular $\ell\le b+o(m)$ there.
+\end{itemize}
+Orders and slot positions cost $O(1)$ bits. All asymptotic estimates below are uniform within the comparison. We suppress bounded rounding errors in exponents.
+
+\newpage
+\section{The population in equation (28)}\label{target}
+Begin with $\Gamma^\circ$ on page 30 of [1], in one class $G'$. Each directed key pair $Z$ has actual surviving root count
+\[
+              2^{S+w+C-L+o(m)},\qquad w=1276M+O(1).
+\]
+Here $L$ is the sum of the two directed projection losses of [1, p.~4]. Counting pairs to the budget $\Bcal$ is equivalent to counting their placements to the budget on the right below.
+\begin{equation}
+ N_0=R2^{-S},\qquad
+ \Bcal=N_0\,2^{\ell+L-552M},\qquad
+ \Bcal\,2^{S+w+C-L}=2^{h+C+\ell+724M+O(1)} .\label{budget}
+\end{equation}
+
+Write $U$ for five histories to the other shared words and $P,Q$ for the private triples of histories. Put $\db=Q-P$. At matching $\pi$ let $m_\pi(Z)$ count pairs with the same $(U,(Q_{\pi(i)}-P_i)_{i=1}^3)$ as $Z$. For $r_\pi=(j+\#\mathrm{cycles}(\pi)-3)_+$ use
+\begin{align*}
+ k_\pi&=\floor{2^{a_*+\ell+L-552M+r_\pi(J-2M)}},\\
+ u_\pi(Z)&=
+ \begin{cases}1 & k_\pi=0,\\
+ \min\{1,(m_\pi(Z)-1)/k_\pi\} & k_\pi>0.
+ \end{cases}
+\end{align*}
+For any subset $E$ of this class the question concerns
+\begin{equation}
+ \loss(E)=\sum_{Z\in E}\prod_{\pi\in\mathfrak S_3}u_\pi(Z),\qquad
+ \loss(\Gamma^\circ)\ \stackrel{?}{\le}\ \Bcal\,2^{o(m)} .\label{weight}
+\end{equation}
+Always $\loss(E)\le |E|$. Even recomputing the multiplicities inside $E$, all but $\Bcal 2^{o(m)}$ pairs have every factor equal to one by [2, Lemma~1 and Theorem~2]. Indeed the number of signatures times $k_\pi$ is within that budget for each $\pi$. This lets us delete whole pairs while keeping each remaining pair's original roots.
+
+\newpage
+\section{The quantifiers in Corollary 6}\label{logic}
+Fix the basis, record, positions and three matching differences in [1, Corollary~6]. At fixed $U,P$ the other triple is $P+\db$. For every occupied entry and each $i$, more than $2^{267M+L}$ values of $P_i$ occur with the other seven coordinates fixed. The witness for a new value is a directed pair with its own root set.
+
+\topic{A contradiction if one root had to work throughout}
+At a specified root, the anchor and a choice of the missing first word determine its history, hence both keys. That gives at most $2^b$ alternatives. Since $b\le125.15M+O(1)$, even one of the three required lists cannot be supported at a single root for large $m$.
+
+This argument does not put all alternatives at that root. In fact, after fixing the other coordinates the alternatives may have disjoint supports. Even when two occur at the same root they may be in different families. A line is determined by its direction and a point on it. Fixing the direction and only two entries of a point still allows different parallel lines.
+
+\topic{What multiplication does prove}
+At fixed $U,\rho,\db$ take the uniform distribution on the set of $P$ in a nonempty table with the fixed basis. The entropy chain rule gives
+\[
+ \HH(P)\ge\sum_{i=1}^3\HH(P_i\mid P_{\ne i})>3(267M+L).
+\]
+The joint row bound in [1] is already stronger at small $L$. The individual bounds give neither a Cartesian product on the same three lists nor a common literal anchor for that product.
+
+\callout{We next count the \emph{union} of the anchors supporting a list. Every directed pair must supply its own placement count. A bound on the number of pairs per anchor turns this into a lower bound on the size of the union.}
+
+\newpage
+\section{All coordinate sets at rank two}\label{degrees}
+\topic{Theorem 1. Simultaneous lower bounds on the same pairs}
+At rank two one may set aside at most $\Bcal\,2^{o(m)}$ more pairs so that the following holds at every remaining pair. Fix the positions, $\rho$ and all three fine matching differences $\db$. Allow any $u$ entries of $U$ and any $r$ entries of $P$ to vary, fixing every other entry. The number of choices in the remaining collection is greater than
+\begin{equation}
+                 2^{L+M T_{u,r}}\label{tablebound}
+\end{equation}
+for every nonempty selection, with the following table.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$u$ & $r=0$ & $r=1$ & $r=2$ & $r=3$\\\midrule
+0 & --- & 1063 & 49009 & 99573\\
+1 & 3695 & 51621 & 99573 & 149618\\
+2 & 54253 & 102179 & 149642 & 199662\\
+3 & 104811 & 152271 & 199679 & 249707\\
+4 & 154904 & 202309 & 249717 & 299751\\
+5 & 204942 & 252347 & 299755 & 349795\\\bottomrule
+\end{tabular}
+\end{center}
+The table counts the union over admissible bases. Page~\pageref{directions} gives simultaneous bounds with the original basis held fixed as in [1, Corollary~6]. When the gap vector is nonzero its direction already specifies the plane of normals.
+
+\topic{A consequence for occupied tables}
+At fixed $(\rho,\db)$ use the first row with $r=3$, then the last row with $r=0$ at each resulting $P$. This gives more than $2^{304515M+2L}$ distinct pairs. The bottom right entry also gives $>2^{349795M+L}$. These are simultaneous necessary conditions if the budget fails by a fixed exponential factor.
+
+\topic{The changes must move the remainders}
+For each of the $n=u+r$ entries allowed to change, a signed gap permits at most $2^{520M+o(m)}$ fine lifts by page~\pageref{directions}. Thus the log count of distinct gap tuples exceeds $L+(T_{u,r}-520n)M$ after retaining the rounding margin on page~\pageref{fraction}. For one, two and three private entries the coefficients are $543$, $47969$ and $98013$. In particular the single-entry recurrence cannot be explained by alternative lifts of one gap. By [1, Lemma~7], restricting to any interval of whole pieces longer than $0.050565m$ still distinguishes the different gaps.
+
+\newpage
+\section{How many matching triples can occur?}\label{directions}
+If two words are in the same bin, their history $H'$ and signed gap $g$ satisfy
+\begin{equation}
+   \sum_i 2^{t_i}3^{k-W(t_{i+1})} H'_i\equiv Ag\pmod D,\qquad |g|<G .
+   \label{lifts}
+\end{equation}
+Every history determines at most one gap since $2G<D$ eventually. Conversely, fixing the gap leaves $O(m)$ choices of the whole integer difference. Read pieces from the left modulo successive powers $2^{B_i}$. The local links are $O(m2^{B_i+d_i})$ by the local height minimum. This leaves at most $2^{d_*+o(m)}$ histories, and at most $2^{h_0+o(m)}$ over all gaps.
+
+\topic{A degree bound in any one position}
+Write $\sg$ for all admissible triples $\db$ at rank two. For the three signed gaps let $z'=(g_1,g_2,g_3)$. The two independent normals annihilate $z'$. Their reduced cross product is primitive, with height at most $2H^2$ and no zero coordinate. Hence $z'$ is an integer multiple of this vector.
+
+Fix any one history. If its gap is zero, all three gaps vanish. Otherwise the corresponding primitive component divides the fixed gap. The divisor bound for integers of size $2^{O(m)}$ gives $2^{o(m)}$ signed choices. Choose the other components for at most $4M+o(m)$ bits, then lift the two gaps. Thus by the argument of [1, Lemma~3],
+\begin{equation}
+ \max_{i,H'}\#\{\db\in\sg:\db_i=H'\}\le 2^{2d_*+4M+o(m)},\qquad
+ |\sg|\le 2^{\Lambda+o(m)},\quad \Lambda=J+3d_*+4M .\label{directionsbound}
+\end{equation}
+We only count the differences. In particular no multiplicity of bases enters (\ref{directionsbound}). The same upper bounds hold on restricting to actual shifts represented in any subcollection.
+
+\topic{Keeping the assigned basis as well}
+For the exact convention of [1, Corollary~6], one may also impose all 255 tests at the assigned basis with $T_{u,r}$ replaced by $T_{u,r}-7$. Indeed the two ordered normals have at most $(2H+1)^6=2^{6M+o(m)}$ possibilities. Adding this label costs at most $6M$ in the direct count and $6M/(1-\theta)<7M$ in the fractional cutoff on page~\pageref{fraction}. Interleave both sets of deletions. In particular at a fixed original basis each private position still requires more than $2^{1056M+L}$ histories and $2^{536M+L}$ distinct gaps. For the whole triple keep the larger $99571M+L$ log cutoff from [1] as well.
+
+\newpage
+\section{Arcs of the full word}\label{arc}
+Take all $m$ cyclic arcs of length $J$ in the \emph{whole} word, rounding inward to whole pieces. Let $I$ be the resulting piece set and $\av{\cdot}$ the average. No independence between early and terminal choices is needed. Each piece occurs with frequency $\theta+O(m^{-1/2})$. In particular
+\begin{equation}
+ \av{S_I}=\theta S+o(m),\qquad
+ \av{A_I}=\theta h_0+o(m),\qquad \av{d_I}=\theta d_*+o(m).
+ \label{arcavg}
+\end{equation}
+The sum of absolute values of each cost sequence is $O(m)$. By [4, Theorem~3] applied to at most two runs and all signed gaps, a local history on $I$ has at most $2^{D_I+o(m)}$ full extensions, where
+\begin{equation}
+ D_I=d_*-d_I,\qquad B_I+d_I+D_I=h_0+o(m),\qquad
+ l_I+D_I=h_0-A_I+o(m).\label{arcD}
+\end{equation}
+This input uses the $p$-adic subspace theorem. It gives no effective starting length for the estimates.
+
+\topic{An entropy inequality for actual supports}
+For any nonempty set $\A$ of literal anchors put $\pi_I(\A)=|\pr_I\A|$. Then
+\begin{equation}
+        \av{\log\pi_I(\A)}\ge\theta\log|\A|-o(m).\label{chain}
+\end{equation}
+Use a uniform anchor in $\A$. Expand the entropy of its pieces from left to right. In a projection the conditioning omits earlier pieces outside $I$, which only increases the terms retained. Sum with the stated frequencies and bound the projected entropy by log support.
+
+It is important that $\A$ may be a union of root supports over a whole list of pairs. It need not be a product. The projection of such a union keeps every anchor once even when many distinct root witnesses project to it.
+
+\newpage
+\section{Moments of a matched pair}\label{moment}
+Let $f_I(H')$ count ordered local word pairs with difference $H'$ on $I$, divided by $2^{l_I-A_I}$. Impose the local profile and relax the records and terminal tests. As in [1, Lemma~2], for $s=1,2,3,4,6,9$,
+\begin{equation}
+ \log\sum_{H'}f_I(H')^s\le h_0+(s-1)d_I+C_s(I)+o(m),\qquad
+ \av{C_s(I)}\le\theta c_s M+o(m).\label{fmoment}
+\end{equation}
+The sum is over full histories. Use $C_1=0$ by counting at most $2^{2l_I}$ local pairs and applying (\ref{arcD}). The constants are
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$s$&1&2&3&4&6&9\\\midrule
+$c_s$&0&1.31&4.94&13.21&72.91&497.11\\\bottomrule
+\end{tabular}
+\end{center}
+
+For clarity, merge local integer differences giving the same input offset modulo $2^{B_i}$. This increases the sum of powers. Under independent parities of bias $\tau$, let $F_b$ be the input density relative to uniform residues on $b$ bits and let $c_b(z)=\E_x F_b(x)F_b(x+z)$. The merged count on piece $i$ is at most $2^{2l_i(\tau)-B_i}c_{B_i}(z)$, by the Bernoulli mass, where $l_i(\tau)$ replaces $p$ by $\tau$.
+
+Use $\E_z c_b(z)^s\ll\eta_s^b$ from [1, pp.~9--10, 13] at $\tau=0.63088$ through order six and [2, p.~26] at $\tau=0.63038$ for order nine. Multiplying, normalizing and extending at cost $D_I$ gives (\ref{fmoment}) with
+\[
+ C_s(I)=B_I\log\eta_s+2s(l_I(\tau)-l_I).
+\]
+Averaging gives $\theta m(\log\eta_s+2s\KL(p\Vert\tau))+o(m)$, proving the stated constants from the certified rates. The tilt is fixed within each application.
+
+\newpage
+\section{Counting a list with entries missing}\label{list}
+Choose the $u+r=n$ entries to vary in Theorem~1 and put $t=3-r$. A label $\lambda$ retains $\rho,\db$ and all $8-n$ other entries. Let $F_\lambda$ count distinct directed pairs with that label. There are at most
+\begin{equation}
+           N_0\,2^{-nh_0+\Lambda+o(m)}\label{labels}
+\end{equation}
+labels by (\ref{directionsbound}), since $\log N_0=8h_0+a_*+O(1)$. Thus deleting lists with $\log F_\lambda\le P_n$ costs at most $\Bcal\,2^{o(m)}$ pairs, where
+\begin{equation}
+              P_n=nh_0-\Lambda+\ell+L-552M .\label{plain}
+\end{equation}
+
+\topic{How many placements can share the anchor?}
+Let $\A_\lambda$ be the union of literal anchors in the original surviving roots of these pairs. Set
+\begin{equation}
+ \eta=ub+
+ \begin{cases}
+  0 & r=0,\\
+  42.5M+\delta_6 & r=1,2,\\
+  42.5M+\delta_6+\ell & r=3 .
+ \end{cases}\label{eta}
+\end{equation}
+At one anchor, restore the $u$ missing shared words from the bin. For $r=0$ the first key is now known and the changes cost at most $C+o(m)$. Otherwise pay $C+\delta_6+o(m)$ after the six, then choose the family. If $r=1,2$ one retained private word determines the entire first triple up to polynomial multiplicity. For $r=3$ choose a first member of the family. Finally $\db$ gives the other triple. Thus one anchor accounts for at most $2^{C+\eta+o(m)}$ placements, and
+\begin{equation}
+              |\A_\lambda|\ge F_\lambda\,2^{S+w-L-\eta-o(m)}.\label{unions}
+\end{equation}
+For a single private change this gives more than $2^{S+w+1005M}$ distinct literal anchors by Theorem~1. For two or three private changes the bounds are $2^{S+w+48951M}$ and $2^{S+w+99390M}$, respectively, using $\ell\le b+o(m)$. The loss $L$ cancels. These lower bounds use the projected cost of changes before the first key is known.
+
+\newpage
+\section{Projecting a union of literal supports}\label{union}
+For this paragraph fix $\db$ and let $\lambda$ range over its labels. Put $T'$ equal to the $t$ retained private positions. Count the pairs $(\lambda,\text{projected anchor})$ by specifying the following.
+\begin{enumerate}
+\item The anchor and $5-u$ shared words on $I$ cost at most $(6-u)l_I$ bits.
+\item The $t$ matched pairs there have count at most
+$2^{t(l_I-A_I)}\prod_{i\in T'} f_I(\db_i)$.
+\item The words give the retained histories on $I$. Extend the $8-n$ histories of the first key at cost $(8-n)D_I+o(m)$. Restore the record outside $I$ at cost $a_{\bar I}+o(m)$.
+\end{enumerate}
+These data determine the label and projected anchor. The retained second words need no further extensions. By (\ref{arcD}) the sum of the costs apart from the $f_I$ terms is
+\[
+ (9-n)l_I-tA_I+(8-n)D_I+a_{\bar I}
+ =\log N_0-nh_0+S_I+(n-t)A_I+o(m).
+\]
+Consequently
+\begin{equation}
+ \sum_{\lambda:\db}\pi_I(\A_\lambda)
+ \le N_0\,2^{-nh_0+S_I+(n-t)A_I+o(m)}
+          \prod_{i\in T'}f_I(\db_i).\label{perd}
+\end{equation}
+
+\topic{Sum over shifts only once}
+For $t>0$ use H\"older on $\sg$ with $t$ equal exponents. Bound the number of completions at each fixed entry by (\ref{directionsbound}), then use (\ref{fmoment}). For each available order $tq$ this yields
+\begin{equation}
+ \log\sum_{\db\in\sg}\prod_{i\in T'}f_I(\db_i)^q
+    \le \Lambda+(tq-1)d_I+C_{tq}(I)+o(m).\label{sumd}
+\end{equation}
+For $t=0$ use $\Lambda+o(m)$ instead, with $c_0=0$. In particular the three private differences never receive three independent full gap allowances.
+
+\newpage
+\section{The fractional moment and deletion}\label{fraction}
+For any collection of lists as above, (\ref{chain}) and (\ref{unions}) give a lower bound on the geometric mean of each projected support size. Sum these means by H\"older, then use (\ref{perd}), (\ref{sumd}) with $q=1$, and (\ref{arcavg}). We obtain
+\begin{align}
+ \log\sum_\lambda F_\lambda^\theta
+    &\le \log N_0-nh_0+\Lambda+\theta B_{n,t}+o(m),\label{fractional}\\
+ B_{n,t}&=(n-t)h_0+(t-1)_+d_*+c_t M-w+L+\eta .\nonumber
+\end{align}
+In particular, the number of labels with at least $2^v$ alternatives is at most the exponential of the right hand side minus $\theta v$, in base two.
+
+For lists of size at most $2^v$ use $F_\lambda\le 2^{(1-\theta)v}F_\lambda^\theta$. By (\ref{plain}) and (\ref{fractional}), the log cutoff we can afford is
+\begin{equation}
+ \max\left\{P_n,\ \frac{P_n-\theta B_{n,t}}{1-\theta}\right\} .\label{cut}
+\end{equation}
+Both expressions rise by $L$ from their values at zero loss. Both are nondecreasing in $\ell$ even with $r=3$. At $\ell_0=40.77M$, inserting $b\le125.15M+O(1)$ and $0\le d_*/M\le520$ gives the table on page~\pageref{degrees}. The rational check uses $50044.46<J/M<50044.48$ eventually and verifies every displayed lower threshold with an extra $0.001M$ of slack. Use this margin in the deletions for the gap conclusion on page~\pageref{degrees}.
+
+\topic{No factor for the number of rounds}
+Delete any nonempty list failing its threshold until none fails. For a fixed coordinate choice each label is emptied at most once. Apply the bounds to the union of the lists at their deletion times, with the original roots of the deleted pairs. The costs add over just $2^8-1$ coordinate choices. The same reasoning allows interleaving the earlier fixed-basis tests. This proves Theorem~1. \hfill$\square$
+
+\newpage
+\section{How many shifts can carry the weight?}\label{population}
+Group pairs by the full triple $\db$ alone, allowing $U,P$ and the record to vary. Set $\Lambda_j=(3-j)J+3d_*+2jM$, so $\Lambda_2=\Lambda$. Write $n_{\db}$ for the number of directed pairs in a group.
+
+\topic{Theorem 2. A bound on every collection of shifts}
+For any set $\mathcal D'$ of at most $2^{\Lambda_j-a+o(m)}$ shifts, let $E$ consist of the pairs in $\Gamma^\circ$ with shifts in $\mathcal D'$. For $q=1,2,3$ one has
+\begin{equation}
+ \log\frac{\loss(E)}{\Bcal}\le\log\frac{|E|}{\Bcal}
+ \le K_{j,q}M-\Delta-dL-(1-1/q)a+o(m) .\label{pop}
+\end{equation}
+Zero counts are interpreted with log $-\infty$. The bounds apply simultaneously to all such sets, with no enumeration of the sets themselves.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Rank $j$ & $K_{j,1}$ & $K_{j,2}$ & $K_{j,3}$\\\midrule
+0&144507&144547&144560\\
+1&94512&94539&94548\\
+2&44517&44532&44543\\\bottomrule
+\end{tabular}
+\end{center}
+At rank two, $dL+\Delta\ge44517M$ settles (\ref{weight}) across all shifts. In particular $L\ge46863M$ suffices. In the coordinates of [1, p.~5] the point $x=1650M$, $y=\beta=45250M$, $\Delta=0$ passes this test while $L-0.05271\beta<44569M$ and $y<45301M$. This compares the inequalities without claiming that this class is populated.
+
+At $L=40000M$, a fixed exponential violation would require more than $2^{40230M}$ different full matching triples even at minimum $\Delta$. Indeed (\ref{pop}) with $q=3$ forces $a<1.5(44543M-dL)$ and $\Lambda_2\ge J+4M$.
+
+\newpage
+\section{A moment of the entire shift group}\label{pow}
+For each pair $Z$ let $\pi_I(Z)$ count distinct projected literal anchors in its original surviving support. At fixed pair and anchor one can pay $C+o(m)$ for the changes, so
+\[
+       \av{\log\pi_I(Z)}\ge\theta(S+w-L)-o(m).
+\]
+In (\ref{perd}) take $n=0,t=3$. Now $\lambda$ specifies a single pair and the argument works at every rank. For $W_I(\db)=\sum_{Z:\db}\pi_I(Z)$ we have
+\[
+   W_I(\db)\le N_0\,2^{S_I-3A_I+o(m)}\prod_{i=1}^3 f_I(\db_i).
+\]
+Expand the $q$th power over ordered tuples from the very same group. Apply H\"older over arcs to their geometric means. This gives
+\begin{equation}
+ \log\sum_{\db} n_{\db}^q\le
+  \av{\log\sum_{\db} W_I(\db)^q}-q\theta(S+w-L)+o(m).\label{geometric}
+\end{equation}
+No $q$ pairs in this sum have to share a literal anchor.
+
+\topic{The other ranks}
+At rank zero take three independent sums of $f_I^q$. At rank one fix two nonzero positions of a normal and hold the remaining history fixed. Given either active gap and the remaining gap, choose their two normal coefficients for $2M+o(m)$ bits. The product of the missing coefficient and gap is now known. If it vanishes the missing gap is zero, otherwise use the divisor bound. Including lifts, both degrees on the two active positions are at most $2^{d_*+2M+o(m)}$.
+
+Cauchy--Schwarz over these edges costs that degree times $\sum f_I^{2q}$, and the remaining position costs $\sum f_I^q$. At rank two use (\ref{sumd}). These arguments also show that the number of distinct shifts is at most $2^{\Lambda_j+o(m)}$ for every rank.
+
+\newpage
+\section{Converting the moments to a count}\label{conversion}
+Write $c_4=13.21$ from the same certificate in [1], and set
+\[
+       c_{j,q}'=(3c_q,\ c_{2q}+c_q,\ c_{3q})_j
+       \qquad(j=0,1,2).
+\]
+By (\ref{fmoment}) the averaged log of the shift sum of $\prod_i f_I(\db_i)^q$ is at most
+\[
+    \Lambda_j+\theta\big((3q+j-3)d_*+c_{j,q}'M\big)+o(m).
+\]
+Inserting this in (\ref{geometric}) yields the population moment itself,
+\begin{align}
+ \log\sum_{\db} n_{\db}^q
+ &\le q\log N_0+\Lambda_j+q\theta(-3h_0-w+L)\nonumber\\
+ &\qquad{}+\theta\big((3q+j-3)d_*+c_{j,q}'M\big)+o(m).\label{mompop}
+\end{align}
+For example the number of shifts with $n_{\db}\ge 2^v$ has log at most the right hand side of (\ref{mompop}) minus $qv$. This counts groups realizing simultaneous recurrence after the deletions, since the estimate holds on every subcollection.
+
+\topic{The weighted budget}
+Use $|E|\le|\mathcal D'|^{1-1/q}(\sum_{\db} n_{\db}^q)^{1/q}$ and subtract $\log\Bcal$. The loss term is $-(1-\theta)L=-dL$. The constant required for (\ref{pop}) is bounded above by rounding up
+\[
+ \frac{\Lambda_j+552M-\ell_0-\theta(3h_0+w)}{M}
+       +\frac{\theta}{q}\left((3q+j-3)\frac{d_*}{M}+c_{j,q}'\right)
+\]
+in the asymptotic range. The table uses rational enclosures for the endpoints, allowing $J/M$ and $\theta$ to vary independently within their enclosures. This proves Theorem~2. \hfill$\square$
+
+For small $L$ the general upper bounds from [2, p.~28] can be much smaller. Taking the minimum is valid. Neither estimate forces the sign needed in (\ref{weight}) at every loss.
+
+\newpage
+\section{A test using genuine parity bits}\label{causal}
+Take any two words $X,Y$ of weight $k$. Their input residues are $x$ and $x+z$ modulo $2^m$, with
+\[
+                 z=[-3^{-k}(C(Y)-C(X))]_{2^m}.
+\]
+Fix in advance a probability rule for each next bit $z_i$ given only the lower bits of $z$ and $x$. The rule can depend on the fixed profile and class. Write $q(x,z)$ for the product of the assigned probabilities. Let $r$ be the Hamming distance between the parities $X,Y$. Put
+\begin{equation}
+ \Psi(r)=h-r-(m-r)H_2\left(\frac{k-r/2}{m-r}\right).
+ \label{psi}
+\end{equation}
+
+\topic{Lemma 3. A count with adaptive offsets}
+For any fixed rule, the number of ordered word pairs satisfying
+\begin{equation}
+                      \Psi(r)+\log q(x,z)\ge s\label{score}
+\end{equation}
+is at most $2^{h-s+o(m)}$. A library of $2^{o(m)}$ fixed rules is allowed.
+
+\textbf{Proof.} The next parity bit of a shortcut input is its next input bit plus a function of lower bits, modulo two. Indeed adding $2^i$ to an input leaves the first $i$ parities unchanged and adds an odd power of three, or one, after $i$ steps. Once $z_i$ is drawn, the carry in $x+z$ and the two lower input strings are known. Thus agreement or disagreement is known \emph{before} choosing $X_i$.
+
+For a specified final distance $r$, choose $X_i$ fairly on disagreements and with bias $(k-r/2)/(m-r)$ toward one on agreements. This determines $x_i$. Equal final weights require $r/2$ ones in each word among the disagreements. Every successful leaf therefore has probability $q(x,z)2^{-h+\Psi(r)}$. Their probabilities sum to at most one. Sum the resulting count over at most $m+1$ distances. The endpoint biases use the continuous convention. \hfill$\square$
+
+\newpage
+\section{Charging one of nine cross pairs}\label{charge}
+At a placement choose $X$ from the first private triple and $Y$ from the second. There are nine possible choices, including the positions off the identity matching. Set
+\[
+ \mu_j=\min\{\ell,(2-j)b\},\quad
+ \sigma_j=6b+\delta_6+21.25jM+2\mu_j-724M-\ell .
+\]
+
+\topic{Theorem 4. Counting placements through an observed pair}
+For any set of $T$ possible ordered literal pairs $(X,Y)$, the number of placements using one of these pairs in the nine positions is at most
+\begin{equation}
+              T\,2^{C+\ell+724M+\sigma_j+o(m)} .\label{literal}
+\end{equation}
+Consequently all directed pairs with a $2^{-o(m)}$ or larger fraction of their surviving roots passing (\ref{score}) for $s=\sigma_j$ at some cross pair meet the budget in (\ref{weight}).
+
+\textbf{Proof.} The observed pair determines the common bin. Restore six shared words there for $6b$ bits, then the changes for $C+\delta_6+o(m)$ and the family for $21.25jM+O(1)$. Each triple already has one specified word. Either choose a member of the family or specify another $2-j$ free words in the bin. One can include the given word among the free columns, since the span of the normals contains no coordinate vector [3, p.~7]. The remaining remainders are then determined, hence the words up to polynomial factors. This costs $\mu_j+o(m)$ per triple. The literal words give the record and both keys. This proves (\ref{literal}). Apply Lemma~3 and divide by the guaranteed number of placements per counted pair, using (\ref{budget}). \hfill$\square$
+
+Uniformly $\sigma_j/M$ is at most $293$, $189$ and $44$ in rank order, up to $o(1)$. In rank two we have the more useful
+\begin{equation}
+             \sigma_2\le84.3705M-\ell+O(1).\label{slack}
+\end{equation}
+With the balanced axes chosen in advance in [2, p.~28], $X$ is already available when reading the changes. Paying $\delta_7\le10.134M+o(m)$ instead gives $79.534M-\ell+o(m)$.
+
+\newpage
+\section{Arithmetic restrictions on a survivor}\label{distance}
+A static list of $N$ possible signed gaps supplies an offset rule of cost at most $\log N+o(m)$. Indeed (\ref{lifts}) and $|C(Y)-C(X)|\le kD/3$ leave $O(m)$ possible integer lifts per gap. Choose uniformly from the resulting offsets and reveal their bits in order. The full list costs $J+o(m)$. Any smaller list used in this argument must be specified in advance or paid for.
+
+For $v=r/m$ the limiting value of $\Psi(r)/m$ is
+\[
+ \psi(v)=d-v-(1-v)H_2((p-v/2)/(1-v)).
+\]
+It is increasing on its feasible interval. Writing $a=(p-v/2)/(1-v)$ gives $\psi'(v)=-1-\tfrac12\log(a(1-a))>0$ in the interior. The following lower bounds are rounded down.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$v$ & .00156 & .00165 & .05 & .10 & .25 & .483 & .484\\\midrule
+$10^6\psi(v)$ & 80 & 84.68 & 2702 & 5717 & 17316 & 50208 & 50422\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Two consequences for the same population}
+\begin{itemize}
+\item In every rank, a cross pair at distance $\ge0.484m$ passes the test even with the entire gap list. At rank two, $0.483m$ suffices.
+\item At rank two, if the cross gap is in a prescribed list of size $2^{\ell+o(m)}$, distance $\ge0.00165m$ suffices by (\ref{slack}). With the balanced axes the threshold is $0.00156m$.
+\end{itemize}
+For instance, remove pairs with at least half their roots covered by the union of the tests. Their total meets (\ref{budget}). Each remaining pair retains more than half its roots on which \emph{all nine} cross pairs avoid the chosen tests. We have no general proof that this last event is rare. Short distances and high uncertainty about the offset can both prevent (\ref{score}) from holding.
+
+\newpage
+\section{Counting exceptional progression steps}\label{steps}
+There is another restriction on recurring short lists, even at very small Hamming distance. In the selected bins let $Q(g)$ count ordered pairs of profile words with signed remainder gap $g$. There are at most $2^{h+o(m)}$ profile words and at most $2^b$ choices of a partner. Hence
+\begin{equation}
+ \sum_g Q(g)\le 2^{h+b+o(m)},\qquad
+ \sum_{s=1}^{G-1}\ \sum_{0<|t|\le N} Q(st)\le 2^{h+b+o(m)} .\label{stepcount}
+\end{equation}
+Here $Q$ vanishes outside $(-G,G)$ and $N$ is arbitrary. The second inequality follows since every nonzero gap has only $2^{o(m)}$ positive divisors. Zero gaps cannot be included in this argument.
+
+\topic{Corollary 5. A short list of exceptional steps}
+At rank two, all but at most
+\begin{equation}
+                    2^{b-\ell+84.3705M+o(m)}\label{few}
+\end{equation}
+positive steps $s<G$ have the following property. For that fixed step, all pairs with a cross gap in $\{st:0<|t|\le N\}$ at a $2^{-o(m)}$ fraction of their roots satisfy the population budget.
+
+\textbf{Proof.} Except for the stated number of steps, the inner sum in (\ref{stepcount}) is at most $2^{h+\ell-84.3705M}$ by Markov's inequality. Use this sum for $T$ in (\ref{literal}) and apply (\ref{slack}). \hfill$\square$
+
+For $\ell=b+o(m)$ the exceptional set thus costs at most $84.3705M+o(m)$ bits to index among roughly $2^{50044M}$ possible steps. This is a bound on the number of steps that can each sustain an excess. Summing a full budget separately over many nonexceptional steps would still be too expensive. The unresolved population can mix steps.
+
+\newpage
+\section{Using all frequent steps at once}\label{stepunion}
+The parity rule also gives a test for the union of the exceptional progressions. Take $N\le 2^{\ell+o(m)}$ and use
+\[
+    T_s=\sum_{0<|t|\le N}Q(st),\qquad \mathcal E_v=\{s:1\le s<G,\ T_s\ge 2^{h-v}\}.
+\]
+By (\ref{stepcount}), $|\mathcal E_v|\le 2^{b+v+o(m)}$. Cover their union by at most $2^{b+v+\ell+o(m)}$ possible signed gaps. The list is defined on the entire stratum using literal words. No knowledge of the future bits of the observed pair is needed to form it.
+
+\topic{Corollary 6. A joint distance test at rank two}
+Count every placement with some cross gap $st$, $s\in\mathcal E_v$, $0<|t|\le N$, at distance $r$ satisfying
+\begin{equation}
+                       \Psi(r)\ge b+v+84.3705M .\label{joinsteps}
+\end{equation}
+Their total meets the placement budget in (\ref{budget}). Indeed the uniform rule on the preceding list of gaps and their possible integer lifts meets (\ref{score}) with $s$ there equal to $\sigma_2$ up to $o(m)$. Apply Theorem~4. One can sum over integral $v$ in an $O(m)$ range.
+
+\topic{Applying this to the exceptional set}
+For the exceptional steps in the proof of Corollary~5 take $v=84.3705M-\ell$. The right hand side in (\ref{joinsteps}) is then
+\[
+                   b-\ell+168.741M\le253.121M+O(1).
+\]
+Thus $r\ge0.00495m$ suffices simultaneously for all these steps, since $10^6\psi(0.00495)>254$. When $\ell=b+o(m)$, distance $0.00329m$ suffices since $10^6\psi(0.00329)>169$.
+
+This argument pays for the union once. A pair with small distance at all occurrences of such a progression can evade it. So can an aggregate distributed over many infrequent steps.
+
+\newpage
+\section{A finite example on genuine words}\label{finite}
+Use the reduced depth in [1, p.~28], with $m=82$, $k=52$, $h=13$, $A=2^{95}$, $D=3^{52}$ and $G=3^{44}$. The six triples of piece length, weight and first minimum are
+\[
+ (4,3,0),\ (7,5,0),\ (21,13,21),\ (29,18,29),\ (11,7,0),\ (10,6,10).
+\]
+Use the same words on pieces one, two, five and six for all slots of a placement. The other two pieces specify 95 distinct middle words. Integers store the earliest parity in the low bit. The anchor is $(569207,186457951)$. Each of the five shared positions chooses one of the two fourth pieces in its row.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Piece three & Piece four, choice 0 & Piece four, choice 1\\\midrule
+452443&154658207&96106159\\
+642399&164224727&83290935\\
+433279&115759967&57899807\\
+588475&104314655&149802861\\
+452443&191568375&95453135\\\bottomrule
+\end{tabular}
+\end{center}
+For the private triple take \emph{one entry independently from each column} of this table of fourth pieces.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+First & Second & Third\\\midrule
+58289775&41319263&63241195\\
+187814903&160385021&154889823\\
+118356575&119906267&75425403\\
+54918523&24561631&26140631\\
+191404991&182888379&174814461\\
+16590839&186300127&114214877\\
+104287739&108622319&28441455\\\bottomrule
+\end{tabular}
+\end{center}
+There are four layers. Layer $a=0,1,2,3$ gives all three private words the same third piece $437599,375215,211947,614107$, respectively. For each choice of the shared and private entries, take the eight directed edges joining two layers whose binary labels differ in one bit.
+
+\newpage
+\section{Three independent choices and one direction}\label{square}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\y/\l/\c in {0/2.25/00/sea,6/2.25/10/ink,0/0/01/ink,6/0/11/sea}{
+ \node[rounded corners=4pt,fill=\c,minimum width=1.45cm,minimum height=.75cm,text=white] at (\x,\y) {\bfseries \l};
+}
+\draw[<->,line width=1pt,sea] (.83,2.25)--(5.17,2.25) node[midway,fill=white] {$\pm379612$};
+\draw[<->,line width=1pt,sea] (.83,0)--(5.17,0) node[midway,fill=white] {$\pm379612$};
+\draw[<->,line width=1pt,ink] (0,.49)--(0,1.76) node[midway,left] {$\pm463056$};
+\draw[<->,line width=1pt,ink] (6,.49)--(6,1.76) node[midway,right] {$\pm463056$};
+\node[text=slate] at (3,1.12) {Same fourth pieces};
+\end{tikzpicture}
+\end{center}
+The edges give the signed local link changes on the third piece. Opposite edges repeat the entire fine shift. Changing the layer moves the three remainders by the same signed amount. The four members of the family lie on a line of direction $(1,1,1)$, with normals $(1,-1,0),(1,0,-1)$. The two colors give a complete two-by-two split.
+
+At fixed shared choices $U$ and fixed directed shift, either of two parallel edges and any of $7^3$ private choices work. Holding the other two private entries fixed leaves seven choices in each private position. Each shared entry has two choices with the other entries fixed. Hence there are
+\[
+     2^5\cdot 7^3\cdot8=87808
+\]
+directed pairs. For every pair the six matching multiplicities in lexicographic order are
+\[
+             (686,14,14,2,2,14).
+\]
+Even the entire array of nine differences repeats twice. The sum of the products of the six off-diagonal multiplicities is
+\[
+                 87808\cdot685\cdot13^3=132146210560 .
+\]
+These are untruncated counts. The example exhibits recurrence at a common root with small lists. It does not reach the required asymptotic sizes.
+
+\newpage
+\section{Checking quotient agreement and rank}\label{finitechecks}
+There are $30$ possible words on each of the last two pieces. Evaluate (\ref{terminal}) by whole integer links. Exactly 585 of the 900 cells put every middle word in the anchor bin. On all other cells neither choice of the fourth shared position is in that bin. Each occupied row and column has at least six cells. The six shared histories force a unique middle anchor. For example, intersecting the admissible fourth-piece links successively with the five translated constraints, allowing either choice in each row, leaves
+\[
+                        24868,\quad343,\quad48,\quad2,\quad1
+\]
+possible anchors. The unique one works with every choice.
+
+The first two pieces have two and seven choices. Their changes are multiples of $G$ in the terminal residue, preserving bin agreement. This gives $14\cdot585=8190$ anchors in 4723 bins and $8190\cdot1\cdot6=49140$ roots per pair, or $4\,314\,885\,120$ incidences. Every edge here uses the same support, so its loss relative to that support is zero.
+
+\topic{Testing the rank rather than just the direction}
+Write $U'$ for the five shared gaps, $x$ for the first three private gaps and $x+s\mathbf 1$ for the second three, relative to the anchor. For every choice and distinct layers the checker verifies that
+\[
+          c\cdot U'+a\cdot x+b'\cdot(x+s\mathbf1)=0
+\]
+with coefficients in $\{-1,0,1\}$ implies $c=0$, $a=-b'$ and $\sum b'_i=0$. It enumerates the shared signed sums and tests every possible $(a+b',\sum b'_i)$. This checks the zero-error relations at height one.
+
+\callout{The experiment changes $h,G$ and omits the asymptotic profile bounds, large family thresholds, stronger equation tests and entropy deletions. Its localized switches could not persist at entropy depth by [1, Lemma~7]. It is no counterexample to the ATG estimate.}
+
+\newpage
+\section{Can one step fill the bins?}\label{packing}
+For an arbitrary predetermined list $\mathcal L$ of at most $2^a$ signed gaps, split the literal pairs at Hamming distance $vm$, where $0<v<1/2$. A fixed first word has at most $2^{mH_2(v)+o(m)}$ neighbors below that distance, regardless of the list. For larger distances use Lemma~3 with the list. Thus
+\begin{equation}
+ \log\sum_{g\in\mathcal L}Q(g)
+ \le h+\max\{mH_2(v),a-m\psi(v)\}+o(m).\label{pack}
+\end{equation}
+This is uniform over lists. It remains valid if one chooses a different list for each $m$, fixed before counting literal pairs.
+
+\topic{Proposition 7. An exclusion even for an exceptional step}
+Fix any positive step $s$ and a size $N=2^{\ell+o(m)}$, with $\ell\ge40.77M$. In each of $B'$ selected bins suppose at least a fixed positive proportion of an $N$-term arithmetic progression of step $s$ is present among the remainders. The starting point may vary with the bin. Then
+\[
+ \log B'\le h-\ell-0.09M+o(m).
+\]
+For $\ell=125.15M+o(m)$ one has $\log B'\le h-\ell-0.33M+o(m)$.
+
+\textbf{Proof.} Each bin supplies $\gg N^2$ distinct ordered word pairs with gaps $st$, $0<|t|<N$. In (\ref{pack}) take $a=\ell+o(m)$ and $v=0.0000019$. The bounds are $10^6H_2(v)<38.86$ and $10^6\psi(v)>0.09$. For the second bound use $v=0.00000668$, giving $124.48$ and $0.33$. Divide by the per-bin contribution. \hfill$\square$
+
+A union over exponentially many steps spends the saving. The next construction explains why a uniform exclusion for a single step is useful.
+
+\newpage
+\section{A comparison at the original quotient depth}\label{model}
+\topic{Proposition 8. What the recurrence tests alone permit}
+Keep $m,k,h,D,A,G$ exactly as on page~\pageref{setup}. Replace the local Collatz links by integer digits. In this comparison one can realize all 255 degree conditions, two independent conserved forms, the exact common quotient, six simultaneous matching multiplicities above the clipping thresholds and the prescribed rooted support exponent at $L=0$. The weighted count exceeds $\Bcal$ by a factor $2^{26.90M+o(m)}$.
+
+This statement concerns the listed conditions. Artificial digits need not decode to parity words of the profile. We make no assertion about the other tests defining $\Gamma^\circ$ or the actual stable tables.
+
+\topic{The artificial link alphabet}
+Take consecutive pieces of length $\ceil{\sqrt m}$ with a possibly shorter last piece. Use the nominal profile $W(t)=\ceil{pt}$, so $d_*=o(m)$. Use no record. Compute the link of a digit vector $c$ by
+\[
+           C(c)=\sum_i 2^{t_i}3^{k-W(t_{i+1})}c_i .
+\]
+Every residue modulo $D$ has a unique representation with $0\le c_i<3^{v_i}$. Read from the right, reducing modulo $3^{v_i}$ and cancelling the unit $2^{t_i}$ before subtracting the term and dividing by $3^{v_i}$. We allow final digits up to $2\cdot3^{v_i}-1$ for common translations. Even then $C(c)=O(\sqrt m)D$ since $2^{t_i}\le3^{W(t_i)}$.
+
+\topic{Choices of root}
+Take an initial segment of whole pieces ending at $f$ with $\alpha W(f)=S+w+o(m)$. This is possible since $S=h-8J+o(m)$ and $0<S+w<h$ eventually. Translate all slots by the same independently chosen digits $0\le u_i<3^{v_i}$ on that prefix, without reducing individual sums. The fine differences are unchanged. Such translations realize exactly the subgroup of multiples of $3^{k-W(f)}$ modulo $D$, by the same reverse decoding.
+
+\newpage
+\section{Placing rank-two families in the bins}\label{modelbins}
+The subgroup is contained in the multiples of $G$. Multiplication by $A^{-1}$ preserves it. Every base bin therefore moves through one coset of $2^{S+w+o(m)}$ bins, each exactly once, leaving the remainders fixed. Use disjoint cosets, one base bin per coset. Set
+\[
+ b=125.15M,\quad N=2^{\floor b-4},\quad\ell=\log N,\qquad
+ \#\{\text{cosets used}\}=2^{h-S-w-b+o(m)}.
+\]
+There are enough cosets since $\log R=h+O(1)$. Split the translated digits into two nonempty axes of linear total lengths, leaving any desired initial $o(m)$ pieces fixed under the changes. At a root allow each axis a nontrivial substitution. Their combined log count is denoted by $C$ in this model. All four corners stay in the same coset. Each pair has $2^{S+w+C+o(m)}$ roots. The two axes can also be part of a finer product grid.
+
+\topic{Remainders before translation}
+In each base bin give each of the nine slots a separate ordered interval in $(0,G)$ of length comparable to $G$. Take one common integer step $1\le s\le G/(1000N)$. In slot $i$ put $N$ remainders
+\begin{equation}
+              a_i'+v_i' s t_i',\qquad 0\le t_i'<N,
+              \quad v'=(1,1,1,1,1,1,1,2,3).\label{modelgap}
+\end{equation}
+For example put each $a_i'$ in the first quarter of its own ninth of the range. Encode each residue $A(Gz+\nu)\bmod D$ by the digits on page~\pageref{model}. There are $9N\le2^b$ symbols per bin. Use independent indices in the six shared slots including the anchor. Take the same index $t$ in the last three slots. Varying $t$ describes one family of $N$ triples on a line of direction $(1,2,3)$, with normals $(2,-1,0)$ and $(3,0,-1)$. Use every ordered $t\ne t'$ in a family.
+
+\newpage
+\section{Controlling duplicates in the comparison}\label{modelmany}
+Within a base bin the eight signed gaps of a key recover its indices. The difference of the last two private gaps recovers $t$ after subtracting the known base offsets. A private gap then recovers the anchor index, and the others give the five remaining shared indices. Thus each bin supplies $N^7$ base keys before translations.
+
+Choose the offsets independently and uniformly in their intervals, also independently across cosets. For two fixed keys from different cosets, conditional on the anchor offsets and the first key, all eight other offsets in the second bin are prescribed by equality of the gaps. The probability is $O(G^{-8})$. The total number of base keys before removals is
+\[
+         2^{8J-w+6b+o(m)}=2^{8J-525.10M+o(m)} .
+\]
+In particular the expected fraction with any duplicate in a different coset is exponentially small. Discard the affected families, at a further cost of at most a factor $N$. The fraction lost is still exponentially small.
+
+\topic{Optional control of other short exact relations}
+One can also discard every family with any short unintended homogeneous relation in its eleven signed gaps at any ordered pair of indices. For fixed indices and coefficients of height $\le H$, a nonzero shared coefficient or a nonzero sum of corresponding private coefficients prescribes an offset after conditioning on the others. This costs probability $O(1/G)$. Otherwise the relation reduces to
+\[
+                  (t'-t)s\,b'\cdot(1,2,3)=0,
+\]
+which is the desired plane of normals. The union bound over at most $N^2(2H+1)^{11}$ choices per family is exponentially small. Both deletions can therefore leave a $1-o(1)$ fraction of whole families.
+
+The remaining directed pairs are distinct and number
+\begin{equation}
+   2^{h-S-w-b+8b+o(m)}
+       =\Bcal\,2^{6b-724M+o(m)}=\Bcal\,2^{26.90M+o(m)}.\label{excess}
+\end{equation}
+
+\newpage
+\section{Checking all the recurrence conditions}\label{modelcheck}
+The matched signed gaps are $(t'-t)s(1,2,3)$. A fixed gap has only $2^{o(m)}$ possible fine differences in the model. Indeed reduce its whole difference from the right, as on page~\pageref{model}. At each piece a difference of base digits has absolute value less than $3^{v_i}$, giving at most two lifts. Translation leaves that difference unchanged. There are at most $2^{b+o(m)}$ triples $\db$ and $2^{J+o(m)}$ scalar histories.
+
+For $n=u+r>0$ this gives at most $2^{(8-n)J+b+o(m)}$ labels in Theorem~1. The cost of deleting every failing list, even iteratively, has log at most
+\[
+                   (8-n)J+b+(T_{u,r}+0.001)M+o(m).
+\]
+For every entry of the table this is less than the log of (\ref{excess}) by at least $40000M$ eventually. This follows by substituting $J>50044.46M$. One basis works throughout, so the original fixed-basis conditions of [1, Corollary~6] also hold on the remaining pairs.
+
+\topic{Checking the six clipped factors}
+For the identity matching the three gaps cost $b+o(m)$, for a transposition at most $b+J+o(m)$, and for a three-cycle at most $3J+o(m)$. In the middle case specify $t'-t$ and one moved gap. The sum of the two moved gaps is known. Add $5J+o(m)$ for $U$ and lift as above. For each matching the label count times $k_\pi$ is at most $\Bcal 2^{o(m)}$ by the formula on page~\pageref{target}. Delete any signature class with at most $k_\pi$ pairs, interleaving with the coordinate deletions. Thus all remaining weights are one. This proves Proposition~8. \hfill$\square$
+
+Every used bin contains a progression of the same step in the anchor slot, across $2^{h-b+o(m)}$ bins if all its symbols are counted before deletions. Even after the deletions a $1-o(1)$ fraction of the bins can retain a positive fraction of those symbols by (\ref{excess}) and the negligible fraction lost. Proposition~7 rules out this density of genuine words for \emph{every} step.
+
+\newpage
+\section{Spreading the same construction over many steps}\label{spreadmodel}
+\topic{Proposition 9. Small counts at every single gap}
+In the comparison of Proposition~8, let $Q_{\rm mod}(g)$ count ordered pairs of symbols in the same bin, over all bins. One can realize the same excess (\ref{excess}) and all 255 conditions while also requiring, simultaneously,
+\begin{align}
+   \max_{0<|g|<G}Q_{\rm mod}(g)&\le 2^{h-40000M+o(m)},\label{flat}\\
+   m_\pi(Z)&>2^{9000M}\max\{1,k_\pi\}
+                \qquad\text{for every remaining $Z,\pi$}.\label{sixhigh}
+\end{align}
+The second assertion includes both three-cycles, even though their clipping thresholds vanish in this example.
+
+\textbf{Proof.} Put $a=40000M$. Allocate the $B_0=2^{8J-w-b+o(m)}$ cosets as evenly as possible to $\floor{2^a}$ different steps in $[1,G/(1000N)]$. This is possible since $a+b<J$ by a linear margin. Keep one step per coset. The probability bounds for distinct keys and additional short relations hold conditionally on this choice of steps.
+
+There are at most $2^{a+b+o(m)}$ triples $\db$. The cost of the 255 deletions on page~\pageref{modelcheck} increases by at most $a$ bits. For every nonempty coordinate choice the remaining margin in bits is at least
+\[
+                  nJ-w+6b-(T_{u,r}+0.001)M-a+o(m).
+\]
+This is positive by a fixed linear amount by the same table. For a matching with $c$ cycles, specify the step and $t'-t$. On each cycle the sum of its gaps is now known, because the first and second slot offsets cancel in the sum. Specify $3-c$ more gaps and lift. With $U$, the number of signatures has log at most
+\[
+                        (8-c)J+a+b+o(m).
+\]
+Subtract this from $\log|\Gamma_{\rm mod}|=8J-w+7b+o(m)$ before deletions. The difference $cJ-w+6b-a$ exceeds $9000M+\log\max(1,k_\pi)$ by a linear margin for $c=1,2,3$. Interleaving the strengthened deletions thus still leaves a $1-o(1)$ fraction.
+
+\newpage
+\section{Why every individual gap can be rare}\label{rare}
+Each coset has $2^{S+w+o(m)}$ bins with the same symbol gaps. Fix $g\ne0$. For two symbols of the same slot, the step divides $g$. At most $2^{o(m)}$ steps can contribute. For each such step at most $O(B_0 2^{-a})$ cosets contribute, with $O(N)$ pairs per bin at the fixed gap. Their total is at most
+\[
+             2^{S+w+o(m)} B_0\,2^{-a}N=2^{h-a+o(m)}.
+\]
+
+For different slots let $X_{i,g}$ count pairs at gap $g$ in the base bin of coset $i$, before any deletions. Then $0\le X_{i,g}\le9N$ since symbols have distinct remainders. Independence of the offsets in two slots gives $\E X_{i,g}=O(N^2/G)$. The cosets are independent. Consequently
+\[
+ \E\sum_i X_{i,g}=O(B_0N^2/G)=o(B_0N2^{-a}),\qquad
+ \operatorname{Var}\sum_i X_{i,g}=O(B_0N^2).
+\]
+Chebyshev's inequality and a union bound over all nonzero gaps show that the probability of \emph{any} sum exceeding $B_0N2^{-a}$ is $O(G2^{2a}/B_0)=o(1)$. Indeed $J+2a<8J-w-b$ by a linear margin. This event of uniform control can coexist with the negligible losses proved on page~\pageref{modelmany}, by Markov's inequality. Restore the bins of each coset to obtain (\ref{flat}). Deletions only decrease the count. \hfill$\square$
+
+\topic{What this rules out as a proof strategy}
+Any set of at most $2^{39900M}$ nonzero gaps has total model pair count at most $2^{h-100M+o(m)}$. For genuine words such a count places the corresponding occurrences within the budget by Theorem~4 at rank two. Yet the model has the full excess spread over the union. Its artificial links do not justify using the parity rule in Lemma~3. The example shows why one must control how the different gaps are used together.
+
+\topic{The numerical moment restrictions also allow this population}
+For (\ref{fractional}) use concavity, the model count below $2^{8J+o(m)}$ and at most $2^{(8-n)J+a+b+o(m)}$ labels. The resulting log upper bound is
+\[
+         8J-(1-\theta)nJ+(1-\theta)(a+b)+o(m).
+\]
+It is below the right side of (\ref{fractional}), since $(1-\theta)(a+b)+\theta(3J+w)<J$ by a linear margin. In (\ref{mompop}) the trivial $q$th power of the total fits for $q\le3$, since $3\theta(3J+w)<J$. These comparisons concern the resulting inequalities only.
+
+\newpage
+\section{The remaining population}\label{remaining}
+Return to genuine words in the original comparison. For a fixed library of $2^{o(m)}$ rules, remove pairs with at least half their roots covered by Theorem~4. One can include the lists on pages~\pageref{distance} and \pageref{stepunion}. Apply the degree deletions of Theorem~1 at rank two. Simultaneously delete each signature class with at most $k_\pi$ remaining members. As on page~\pageref{target}, this last operation over all rounds costs at most $\Bcal 2^{o(m)}$. Let $E_*$ denote the result.
+
+\topic{An exact outstanding inequality}
+Since the remaining pairs have every factor equal to one even after recomputation, the unresolved part of [1, (28)] is
+\begin{equation}
+ \boxed{\displaystyle
+   \sum_{\db} n^*_{\db}\ \stackrel{?}{\le}\ N_0\,2^{\ell+L-552M+o(m)},
+   \qquad n^*_{\db}=\#\{Z\in E_*:Q-P=\db\}.}
+ \label{final}
+\end{equation}
+Theorem~2 controls the sum over every set whose log size deficit $a$ makes (\ref{pop}) nonpositive for some $q$. At rank two the entire band can be omitted if $dL+\Delta\ge44517M$. The tests in [1--3] still apply.
+
+\topic{Where the attempted contradiction stops}
+The large degrees are required in a common set of pairs. Their placements may use different bins and, inside a bin, different lines. The single-step estimate on page~\pageref{packing} rules out the repeated dense progressions of Proposition~8 for genuine words. Proposition~9 evades that exclusion in the comparison. A genuine family could use sparse subsets of lines with many different steps. Its three recurrent histories can be witnessed at different roots without ever filling a progression in a fixed list of bins.
+
+No estimate here sums those configurations at the required cost in every band. In particular the rank-two case is unresolved at small loss, and the two lower ranks also remain open. This leaves the uniform ATG price bound unproved.
+
+\newpage
+\section{Verification and sources}\label{refs}
+From the repository root use
+\begin{itemize}
+\item \texttt{make recurrence} to build this note,
+\item \texttt{make reproduce-recurrence} to regenerate the 192 rows of \texttt{data/recurrence.csv}, compare them byte for byte and run the independent checks,
+\item \texttt{make check} to run the repository checks including this calculation.
+\end{itemize}
+
+\topic{What the checks establish}
+\texttt{src/recurrence.py} computes fine differences, terminal supports and six matching tables from the middle words. Each output row gives one shared mask, signed third-piece shift, remainder gap and parity distance, then support sizes, pair count, private and shared degrees, six matching counts, the full-array count and the contribution to the off-diagonal energy.
+
+\texttt{src/check\_recurrence.py} uses whole integer links and enumerates the admissible middle anchors. It checks the exact terminal cells, height-one relations and all matching multiplicities. It also tests the adaptive probability identity on every pair of input and offset paths through seven bits. The asymptotic constants are bounded with rational arithmetic using the valuation tables of [1,2]. The checks support the proofs and do not extrapolate the finite example to longer words.
+
+\topic{Earlier notes at fixed revisions}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=6pt]
+\item \collision. Corollary~6 on pages 22--23, equation (28) on page~30, and the mixed projection and binary moment estimates.
+\item \previous. Matching counts, the ninth-order binary certificate and the choice of axes.
+\item \stable. Directed loss bands, costs of projected changes and reconstruction from free positions.
+\item \cores. Theorem~3 on extending histories from a bounded number of runs.
+\item \forms. Rank, affine levels and the partition into conserved families.
+\item \bands. The original placement tests and counting over deletion rounds.
+\end{enumerate}
+\end{document}
