@@ -635,11 +635,11 @@ The bound on each table line follows by using $\xi>0.10128$.
 \newpage
 \section{A lower bound from all the windows}\label{distancefloor}
 \topic{Proof of Theorem 10, continued}
-Take the first $N=949900M+O(\sqrt m)$ bits, rounded to a piece boundary. All cuts there have $D_u>G$ eventually since $1-0.949900>\theta$. With height allowance $e_u\le E M+o(m)$, take
+Take the first $N=949900M+O(\sqrt m)$ bits, rounded to a piece boundary. With height allowance $e_u\le E M+o(m)$, take
 \[
               a_0=\floor{\frac{949900}{c+f+E+1}}
 \]
-disjoint runs of equal length up to piece rounding. Each has a fixed linear margin for Lemma~11. Consequently the entropy of the observed word on \emph{each} run given $B_0$ is at least $40.77M-o(m)$ by (\ref{second}).
+disjoint runs of equal length up to piece rounding. At each run start $u$, $\log D_u=m-u+e_m-e_u\ge m-N+N/a_0-EM-o(m)>\log G$ since $1-0.949900>\theta$. Each run has a fixed linear margin for Lemma~11. Consequently the entropy of the observed word on \emph{each} run given $B_0$ is at least $40.77M-o(m)$ by (\ref{second}).
 
 For a bit with conditional probability $p_j$ of one, two independent conditional samples disagree with probability $v_j=2p_j(1-p_j)$. Put
 \[

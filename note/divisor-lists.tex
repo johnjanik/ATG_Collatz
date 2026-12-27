@@ -1,0 +1,644 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Common divisors across progressions},pdfsubject={Rank-two divisor distributions and weighted collision counts}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Common divisors across progressions}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Progression lists and collisions at a common key}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\stable}{\refnote{4f2796d9da2dcac4f43c7a6d9317f3b27e8e4d20}{stable-bands}{Counting stable pairs by their projections}}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\db}{\boldsymbol d}
+\newcommand{\recurrence}{\refnote{fc79d85f30e8cb7015172a719150487284b33dd4}{recurrence}{Simultaneous recurrence at rank two}}
+\newcommand{\vct}{\boldsymbol v}
+\newcommand{\stride}{\refnote{1983a3ef8fb8aafd486355a7925021481c0c7804}{stride}{Varying steps on Collatz lines}}
+\newcommand{\cores}{\refnote{76c4f9090de66ea1ea9ae3ae63c3e34118779dd0}{terminal-cores}{Counting large histories}}
+\newcommand{\pres}{\mathcal P}
+\newcommand{\cg}{\mathfrak g}
+\newcommand{\pop}{\mathcal E}
+\newcommand{\expo}{\mathcal D}
+\begin{document}
+{\sffamily\bfseries\fontsize{22}{28}\selectfont\color{ink}Common divisors across progressions\par}
+{\sffamily\large\color{sea}Counting lists and collisions at the same first key\par}
+\smallskip
+\callout{Corollary 13 of [1] allows one progression for each first key. At the same length $2^{410M}$, we can allow $2^{0.825M}$ progressions independently at \emph{every} first key, where $M=10^{-6}m$. The covered part of equation (35) on page 31 of [1] meets its budget. The full uniform ATG bound remains open.}
+
+\section{Two ways of measuring concentration}
+Take a rank-two pair of Collatz keys. Its three matched remainder gaps have a greatest common divisor $g$. Give the first key its own list of progressions with steps $2^a3^b$, and count a pair once if its $g$ lies anywhere in that list. Theorem~1 controls the sum of these counts. The list may be chosen after seeing all the divisors and their multiplicities.
+
+\topic{Two independent partners}
+At each first key choose two of its partners independently, allowing repeats. Write $g,g'$ for the divisors. Theorem~2 bounds the probability that $g,g'$ fit together in \emph{some} allowed progression. They need not have been realized at the same anchor. Weight each probability by the number of partners before summing over first keys.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Terms per progression & Progressions per key & Collision sum / budget\\\midrule
+$2^{100M}$ & $2^{29.008M}$ & $\le 2^{-27.514M+o(m)}$\\
+$2^{300M}$ & $2^{12.072M}$ & $\le 2^{-11.352M+o(m)}$\\
+$2^{410M}$ & $2^{0.825M}$ & $\le 2^{-0.772M+o(m)}$\\\bottomrule
+\end{tabular}
+\end{center}
+The proof counts words lying in crowded parts of their own bins. Once those words have been charged, a bound at each individual root controls the remaining choices. Page~\pageref{residual} gives the new residual count.
+
+\newpage
+\section{The exact arithmetic being used}\label{setup}
+Write all logarithms to base two and let $H_2$ denote binary entropy. Set
+\[
+ \alpha=\log 3,\qquad p=1/\alpha,\qquad d=H_2(p),\qquad
+ k=\ceil{pm},\qquad h=\floor{m H_2(k/m)}.
+\]
+The shortcut map sends $x$ to $x/2$ on even inputs and $(3x+1)/2$ on odd inputs. A word $X$ records the $m$ parities in chronological order. Write $W(t)$ for the number of ones before $t$ and $e_t=\alpha W(t)-t$. Require $W(m)=k$ and $e_t\ge0$ throughout. Define
+\begin{align*}
+ C(X)&=\sum_{j:X_j=1}2^j3^{k-W(j+1)},\quad D=3^k,\quad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},\quad
+ G=3^{\floor{\log_3(2V+1)}},\quad R=D/G.
+\end{align*}
+The least residue defines both the bin $z$ and the remainder $\nu$ by
+\begin{equation}
+              [A^{-1} C(X)]_D=Gz+\nu,\qquad 0\le\nu<G .\label{bin}
+\end{equation}
+We have $\log G=(1-d)m+O(1)$ and $\log R=h+O(1)$. The link lies in $[0,kD/3]$ by survival. At given $z,\nu$ it has $O(m)$ lifts, and $[-3^{-k}C(X)]_{2^m}$ recovers the input and hence the word.
+
+\topic{Profile and heights}
+As in [1--3], fix $O(\sqrt m)$ pieces $[u_i,u_{i+1})$ of lengths $B_i\le\ceil{\sqrt m}$ with common weights $v_i$ and first height minima. Put
+\[
+ d_i=e_{u_{i+1}}-\min_{u_i\le t\le u_{i+1}}e_t,\qquad d_*=\sum_i d_i .
+\]
+The positive height increments between cuts sum to at most $d_*$. We write $e_{u_i}\le EM+o(m)$, using $E=520$ in the original range and $E=0$ if $d_*=o(m)$. The profile lets us compare input residues at the same cut of two words.
+
+\newpage
+\section{From key pairs to placements}\label{account}
+We work in one directed class of [1, pp.~2--4, 31] at rank two. A key gives the eight piecewise integer link differences of a nine from its anchor and the original anchor record. The link on a piece uses local positions and weights. An anchor and a key recover the nine. For the record costs $a_i$ write
+\[
+ l_i=-v_i\log p-(B_i-v_i)\log(1-p),\quad
+ S=\sum_i\{9l_i-8(B_i+d_i)-a_i\},\quad N_0=R2^{-S}.
+\]
+
+Let $\pop$ be any subcollection of the surviving pairs, with their original surviving roots. Each placement has six shared words, including the anchor, two specified early changes, and two disjoint triples at the same bin. Keep both actual terminal tables and all earlier tests. The shared six with the changes and slot conventions specify a row. Use these bounds from [1, pp.~3--4] and [3, pp.~3--7].
+\begin{itemize}
+\item The bin holds at most $2^b$ available profile words, $b\le125.15M+O(1)$. Given the shared six, changes cost at most $C+14.9705M+o(m)$ bits. Here $C$ is a class parameter, distinct from $C(X)$.
+\item At most $2^{42.5M}$ disjoint rank-two families occur in a row. Both triples lie in one family of size in $[2^\ell,2^{\ell+1})$. Order and slot choices cost $O(1)$ bits.
+\item The number of placements per pair is $U2^{o(m)}$ uniformly, with $U=2^{S+1276M+C-L}$ for the directed loss $L$.
+\end{itemize}
+
+\topic{The target in the two units}
+With $P,Q$ the private triples of histories, equation (35) of [1] asks for
+\begin{equation}
+ \sum_{\db}\#\{Z\in\pop:Q-P=\db\}=|\pop|
+ \ \stackrel{?}{\le}\ \Bcal 2^{o(m)},\qquad
+ \Bcal=N_0 2^{\ell+L-552M} .\label{target}
+\end{equation}
+Its placement budget is $\Bcal U=2^{h+C+\ell+724M+O(1)}$. Passing between the two units costs at most $2^{o(m)}$, also in estimates with a fixed exponential saving.
+
+\newpage
+\section{What the common divisor records}\label{divisor}
+For a scalar history $H$ write $g(H)$ for the signed remainder gap. It is fixed by
+\[
+      A g(H)\equiv\sum_i2^{u_i}3^{k-W(u_{i+1})}H_i\pmod D,\qquad |g(H)|<G ,
+\]
+since $D>2G$ eventually. For a directed pair $Z$ write
+\begin{equation}
+           g_i=g(Q_i-P_i),\qquad
+           \cg(Z)=\gcd(|g_1|,|g_2|,|g_3|) .\label{gcd}
+\end{equation}
+Use zero for the gcd of three zeros. Throughout a fixed order convention, these data are unchanged as the anchor varies.
+
+\topic{What is fixed before choosing the second member?}
+Write $B$ for a row, its family and the first member. Call this the base of a placement. The family has two independent integer normals of height at most $2^M$, whose span contains no coordinate vector. Its primitive direction $\vct$ has no zero entry and $\|\vct\|_\infty\le 2^{2M+1}$ by taking a cross product. For a signed integer $\lambda$ the second remainder triple satisfies
+\begin{equation}
+               \boldsymbol\nu'=\boldsymbol\nu+\lambda\vct,
+                   \qquad\cg(Z)=|\lambda| .\label{primitive}
+\end{equation}
+Any one coordinate determines $\lambda$. At a given first private word of the second member, only polynomially many second members are possible by (\ref{bin}).
+
+\topic{Progressions}
+Write $w^\circ=|w|\,|w|_2\,|w|_3$ for $w\ne0$, removing factors of two and three. Put $0^\circ=0$. Let $\pres_f$ consist of translates of at most $2^{fM}$ consecutive terms with positive integer step $2^a3^b$ for $a,b\ge0$. Rounding the length up, or multiplying it by $2^{o(m)}$, is harmless in our estimates. The progressions may be far from zero.
+
+At a base, restricting $\cg$ to one such progression restricts the observed remainder $\nu'_1$ to two progressions of that length with step $|v_1|2^a3^b$. This is the arithmetic input of Corollary~13 of [1].
+
+\newpage
+\section{The two population estimates}\label{theorems}
+Write $\pop_K$ for the pairs with first key $K$, $T_K=|\pop_K|$, and omit empty fibers. Take $f,\beta,\delta$ from a row on page~\pageref{rates}. The constants are in units of $M$. No regularity or density assumption on the family indices is imposed.
+
+\topic{Theorem 1. Exponentially many progressions per key}
+One has
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_K\max_{\substack{\mathcal L_K\subseteq\pres_f\\
+                 |\mathcal L_K|\le 2^{\beta M}}}
+ \#\{Z\in\pop_K:\cg(Z)\in\bigcup\mathcal L_K\}
+       \le \Bcal\,2^{o(m)} .}\label{list}
+\end{equation}
+The maximum can be taken independently at every first key. A progression of a general nonzero step $s$ and length $W$ is allowed whenever $1+(W-1)s^\circ\le 2^{fM}$, by filling the intervening terms with step $2^a3^b$.
+
+\topic{Theorem 2. Collisions across all progressions}
+Define the weighted count
+\begin{equation}
+ \mathcal C_f(\pop)=\sum_K\frac1{T_K}
+ \#\{(Z,Z')\in\pop_K^2:
+               (\cg(Z)-\cg(Z'))^\circ\le 2^{fM}\} .\label{kernel}
+\end{equation}
+Then
+\begin{equation}
+          \boxed{\displaystyle
+          \mathcal C_f(\pop)\le\Bcal\,2^{-\delta M+o(m)} .}\label{energy}
+\end{equation}
+The diagonal is included. This counts the union of all the proximity tests, each ordered pair once. Two integers passing the test belong to a common progression of at most $2^{fM}+1$ terms by extracting the prime powers from their difference. They may belong to many such progressions.
+
+The two theorems work with the key roles reversed as well. We will prove them for arbitrary subcollections, including ones chosen using the answers to earlier tests.
+
+\newpage
+\section{How a window identifies a word}\label{separate}
+Let $N=949940$ and use the first $NM+O(\sqrt m)$ parity bits, rounded at a cut. This leaves a strict margin since $10^6d>949940$. Write $D_u=3^{k-W(u)}$. We need $D_u>G$ at the \emph{starts} of our windows. Since $\log D_u=m-u+e_m-e_u$, the height cannot simply be omitted near the endpoint. The calculation on page~\pageref{entropy} also supplies the needed justification for [1, p.~25], where the earlier wording referred to all cuts.
+
+\topic{Lemma 3. A separation criterion}
+Take a run of whole pieces of length $B'$ starting at $u$ with $D_u>G$. For two distinct remainders in the same bin with difference $w$, the words cannot agree on that run if
+\begin{equation}
+           B'\ge \log w^\circ + e_u+\epsilon m\label{sep}
+\end{equation}
+for any fixed $\epsilon>0$ and all sufficiently large $m$.
+
+\textbf{Proof.} This is [1, Lemma~11]. To recall why the powers disappear, let $C_u$ be the suffix link and put $A_u=A/2^u$. The early link contributes a multiple of $D_u$. Hence $C_u\equiv A_u(Gz+\nu)\pmod{D_u}$. The input residue at $u$ is
+\[
+              (A_u(Gz+\nu)-C_u)/D_u\pmod {2^{m-u}}.
+\]
+Equality on the run gives $X-Y=C_u'-C_u$ with $X=A_u w$, $Y=2^{B'}D_u j$ and integer $j$. Survival gives $|X-Y|\le m2^{e_u}D_u$. Thus $Y/X\to1$ and $X\ne Y$ since $D_u\nmid w$. For the forms $X,X-Y$ at infinity and $X,Y$ at both primes $2,3$, the product of absolute values is at most
+\[
+             m2^{e_u-B'} w^\circ\le m2^{-\epsilon m}.
+\]
+The norm is $2^{O(m)}$. The $p$-adic subspace theorem [5] confines these points to finitely many rational lines. The limiting slope forces equality on any infinite sequence, a contradiction. \hfill$\square$
+
+\newpage
+\section{The entropy required by a crowded block}\label{entropy}
+Take one fixed positive step $q\le G$ with $q^\circ\le 2^{2M+O(1)}$. In each bin partition the available words by the residue of $\nu$ modulo $q$ and by a partition of the quotient into consecutive intervals of at most $2^{fM+o(m)}$ terms. For now keep one such partition. Take any union of blocks, each containing at least $2^{tM}$ distinct words. Sample a uniform word $X$ from the union. Given its block $B'$, draw $X'$ independently and uniformly in that block.
+
+\topic{Many separate observations of the same index}
+Take an integer $a$ with
+\begin{equation}
+                      N>a(f+2+E) .\label{run}
+\end{equation}
+Use $a$ successive runs of equal length up to piece rounding in the first $NM$ bits. At their starts $\log D_u\ge m-NM+NM/a-EM-o(m)>\log G$. Within a block, two distinct remainders have $w^\circ\le2^{(f+2)M+o(m)}$. By Lemma~3, on every run $I$ the word $X_I$ specifies the remainder given $B'$, hence the whole word up to polynomial multiplicity. Therefore
+\[
+                       \HH(X_I\mid B')\ge tM-o(m).
+\]
+
+Let $\bar D=\E\,\mathrm{dist}(X,X')$ be the mean number of differing parities. If the conditional probability of a one at position $j$ is $p_j$, its probability of disagreement is $v_j=2p_j(1-p_j)$. Put
+\[
+               \Phi(v)=H_2\left((1-\sqrt{1-2v})/2\right).
+\]
+This is increasing and concave on $[0,1/2]$. Indeed $H_2((1+x)/2)$ is concave as a function of $x^2$ by monotonicity of $\operatorname{arctanh}(x)/x$ on $(0,1)$. The bit entropy is $\E\Phi(v_j)$. Sum the marginal run inequalities and apply subadditivity within each run and Jensen over positions and blocks. If $\bar D<NM/2$ this gives
+\begin{equation}
+                 a\,tM\le NM\Phi(\bar D/(NM))+o(m) .\label{entropyfloor}
+\end{equation}
+No independence of different runs is used.
+
+\newpage
+\section{An exact charge for the distance}\label{charge}
+Choose $0<x<1/2$ with $N H_2(x)<a t$. By (\ref{entropyfloor}), including the case $\bar D\ge NM/2$, we have $\bar D/m\ge v-o(1)$, where
+\begin{equation}
+ v=\frac{2Nx(1-x)}{10^6},\qquad
+ \psi(v)=d-v-(1-v)H_2\left(\frac{p-v/2}{1-v}\right).\label{psi}
+\end{equation}
+
+\topic{Lemma 4. Counting at fixed offset}
+For a fixed input offset modulo $2^m$, the number of ordered weight-$k$ pairs with that offset and distance $s$ is at most
+\[
+                   2^{s+(m-s)H_2((k-s/2)/(m-s))}.
+\]
+
+\textbf{Proof.} Given the lower input bits of the first word, compute the corresponding lower bits of the second and the carry into the next bit. The shortcut map reverses the next parity when that input bit is flipped, independently of the higher bits. This follows by adding $2^j$ to the input, which preserves the first $j$ parities and changes the value at time $j$ by an odd integer. Thus agreement of the two next parities is known before choosing the first one.
+
+Use probability $1/2$ for a one at a disagreement, and probability $(k-s/2)/(m-s)$ at an agreement. Both words have exactly $s/2$ ones among disagreements. Each successful path has probability equal to the reciprocal of the displayed bound. The path probabilities sum to at most one. This is the fixed-offset case of [2, Lemma~3]. \hfill$\square$
+
+\topic{Why the full distance function matters}
+For $p'=k/m$, let $\psi_{p'}$ denote (\ref{psi}) with $p',H_2(p')$ in place of $p,d$. In the interior, writing $u=(p'-v/2)/(1-v)$ gives
+\[
+               \psi_{p'}'(v)=-1-\tfrac12\log(u(1-u)).
+\]
+Since $u$ increases from $p'>1/2$, the function is increasing and convex through the feasible interval by continuity. This lets us charge the mean distance with the full function, retaining the curvature lost in a linear bound.
+
+\newpage
+\section{Counting the exceptional words only once}\label{rich}
+For a fixed step and partition on page~\pageref{entropy}, the difference of two remainders in a block has at most $2^{fM+o(m)}$ possibilities. For each such difference, (\ref{bin}) gives $O(m)$ possible integer link differences. These determine the input offset. Taking entropy conditional on the offset and distance, Lemma~4 and convexity give
+\begin{align*}
+ \HH(X,X')&\le fM+h-m\,\E\psi_{k/m}(\mathrm{dist}(X,X')/m)+o(m)\\
+           &\le h+(f-10^6\psi(v))M+o(m).
+\end{align*}
+The lower bound is $\HH(X)+tM$ since $X$ specifies its block. Thus the size of this union of blocks is at most $2^{h-(10^6\psi(v)+t-f)M+o(m)}$.
+
+\topic{Proposition 5. An exceptional set independent of the keys}
+For $a,t,x$ as in (\ref{run})--(\ref{psi}), there is a set $\mathcal X_{f,t}$ of words with
+\begin{equation}
+ |\mathcal X_{f,t}|\le 2^{h-\expo M+o(m)},\qquad
+          \expo=10^6\psi(v)+t-f-2 ,\label{exception}
+\end{equation}
+such that in every bin every progression of at most $\ceil{2^{fM}}+1$ terms with $q^\circ\le 2^{2M+1}$ contains fewer than $2^{tM+o(m)}$ remaining words.
+
+\textbf{Proof.} In each residue class partition the integer quotient into intervals of length $2W$ with $W=\ceil{2^{fM}}+1$. Use the two grids with origins $0,W$. Any interval of $W$ terms fits in one of these blocks. Include all words of every block containing at least $2^{tM}$ words. Sum the fixed-grid bound over the two grids and at most $2^{2M+o(m)}$ steps. There are only polynomially many possible exponents of two and three for $q\le G$. Larger steps meet the bin at most once and only polynomially many words share a remainder. This proves (\ref{exception}). \hfill$\square$
+
+In particular the exceptional set is independent of the translates. A union bound over exponentially many chosen translates would be too expensive here.
+
+\newpage
+\section{How a word count pays for placements}\label{transfer}
+Observe the first private word $X$ of the second member. The following two counting orders will be used with the same base and the same terminal constraints. Put
+\[
+       a_*=724-5(125.15)-14.9705-42.5=40.7795,\quad
+       \sigma=125.15-a_*=84.3705 .
+\]
+Here $a_*$ denotes a numerical constant for this note only.
+
+\topic{Start from the observed word}
+It specifies the bin. Restore the shared six words, then the changes and family. The observed word leaves polynomially many choices of the second member. Choose the first member at cost $\ell+O(1)$. By (\ref{exception}), placements using an exceptional word number at most
+\begin{align}
+ 2^{h-\expo M+6b+C+(14.9705+42.5)M+\ell+o(m)}
+          &\le\Bcal U\,2^{(\sigma-\expo)M+o(m)} .\label{richcost}
+\end{align}
+
+\topic{Start from the base}
+There are at most $2^{h+O(1)}$ anchors. Choose the other five shared words, changes, family and first member. The number of bases is at most
+\begin{equation}
+       2^{h+5b+C+(14.9705+42.5)M+\ell+o(m)}
+             \le\Bcal U\,2^{-a_* M+o(m)} .\label{bases}
+\end{equation}
+At every base a progression from $\pres_f$ for $\cg$ gives at most two progressions of the type in Proposition~5 for $\nu'_1$ by (\ref{primitive}). Every nonexceptional word in them allows only polynomially many completions. Hence the number of nonexceptional second members in \emph{any} designated progression is at most $2^{tM+o(m)}$.
+
+\topic{A useful distinction}
+The exceptional count uses all words in a crowded block at once, before choosing the lists. The per-base bound uses only the remaining words. These two estimates have different exponents, which we balance separately for list size and collision probability.
+
+\newpage
+\section{Proof of the list bound}\label{listproof}
+Allow at most $2^{sM+o(m)}$ progressions at every base, with no consistency required between bases. By (\ref{richcost}) and (\ref{bases}), the total number of placements counted is at most
+\begin{equation}
+  \Bcal U\left(2^{(\sigma-\expo)M}
+               +2^{(s+t-a_*)M}\right)2^{o(m)} .\label{trade}
+\end{equation}
+If lists are specified at first keys, every root of every counted pair qualifies. We may divide by $U2^{o(m)}$ and optimize the individual lists, since (\ref{trade}) is uniform in all choices.
+
+\topic{Theorem 1 follows}
+For a rate $\beta$ on page~\pageref{rates}, use $s=\beta$ and $t=a_*-\beta$. The first certificate on each line gives $\expo>\sigma$. Both exponents in (\ref{trade}) are nonpositive, as desired. For the placement estimate each base may choose its list after seeing all compatible second members. \hfill$\square$
+
+\topic{Example at the length of Corollary 13}
+Use $E=520$, $f=410$, $a=1019$ windows and $t=39.9545$. A crowded block in a fixed grid costs enough distance that its words remain rare even when the primitive component can vary over $2^{2M+o(m)}$ values. At ordinary bases the remaining charge per list is
+\[
+        2^{0.825M}\,2^{39.9545M+o(m)}
+              =2^{40.7795M+o(m)} .
+\]
+Equation (\ref{bases}) absorbs precisely that cost. Applying Corollary~13 separately to each of the $2^{0.825M}$ choices would instead accumulate a factor $2^{0.825M}$.
+
+\callout{For a longer list, (\ref{trade}) gives a continuous tradeoff. For example, a population above the budget by $2^{\eta M}$ needs lists with log size greater than $(a_*-t+\eta)M-o(m)$ whenever $\expo>\sigma-\eta$ and the lists are to cover a fixed positive fraction.}
+
+\topic{A stronger maximum after discarding a small set}
+Use the list witness $t=a_*-\beta$. Discard pairs for which at least half of the placements use an exceptional word. By (\ref{richcost}) this costs at most $\Bcal 2^{-(\expo-\sigma)M+o(m)}$ with $\expo>\sigma$. Writing $\pop$ for any subset of the remaining pairs gives
+\[
+ \sum_K\max_{P\in\pres_f}\#\{Z\in\pop_K:\cg(Z)\in P\}
+       \le\Bcal 2^{-\beta M+o(m)}.
+\]
+Indeed each pair counted by the maximizing choices still has at least half its original placements available. Count only those ordinary placements in (\ref{bases}) and pay $tM+o(m)$ bits per base. The same argument before discarding pairs, using the collision witness in (\ref{trade}) with $s=0$, gives the exponent $-\delta$.
+
+\newpage
+\section{From separate roots to a common key}\label{pool}
+For each key independently, partition the possible divisor values into cells, each contained in some member of $\pres_f$. There is no restriction on the number of cells. Let $n_{K,j}$ count the pairs in cell $j$. We first bound
+\begin{equation}
+                \sum_K \frac{\sum_j n_{K,j}^2}{T_K} .\label{cells}
+\end{equation}
+
+\topic{Lemma 6. Pooling inequality}
+Count placements for now. At base $B$ of first key $K$ write $d_B$ for the total degree in the collection and $d_{B,j}$ for the degree in cell $j$. Omit zero degrees. Put $D_{K,j}=\sum_{B\text{ at }K}d_{B,j}$ and $D_K=\sum_jD_{K,j}$. Then
+\begin{equation}
+          \sum_K\frac{\sum_j D_{K,j}^2}{D_K}
+             \le\sum_B\frac{\sum_j d_{B,j}^2}{d_B} .\label{jensen}
+\end{equation}
+Indeed $D_{K,j}/D_K$ is the weighted average of $d_{B,j}/d_B$ with weights $d_B/D_K$. Use convexity of the square. The left side equals (\ref{cells}) times $U2^{o(m)}$ since each individual pair has that many placements. The right side compares partners present together. In particular (\ref{jensen}) bounds a sum including pairs of partners with disjoint root supports.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[rounded corners,fill=ink,minimum width=2.1cm,minimum height=.83cm,text=white] (K) at (0,0) {Key $K$};
+\foreach \i/\y/\size/\len in {1/1.1/2.7/2.2,2/0/5.4/.7,3/-1.1/3.6/1.3}{
+ \draw[->,draw=slate] (K.east)--(3.1,\y) node[near end,fill=white,inner sep=1.5pt] {$B_{\i}$};
+ \fill[slate!15] (3.3,\y-.22) rectangle (3.3+\size,\y+.22);
+ \fill[sea] (3.3,\y-.22) rectangle (3.3+\len,\y+.22);
+}
+\node[anchor=west,text=sea] at (9.05,.42) {One cell};
+\node[anchor=west,text=slate] at (9.05,-.26) {Other cells};
+\end{tikzpicture}
+\end{center}
+A long bar stands for many partner occurrences. The averaging weights are the full bar lengths, even when looking at one cell.
+
+\newpage
+\section{The collision bound without a list cutoff}\label{collproof}
+\topic{Proof of Theorem 2}
+For one partition as on page~\pageref{pool}, split $d_{B,j}=u_{B,j}+v_{B,j}$ into ordinary and exceptional occurrences by Proposition~5. The local estimate gives $\max_j u_{B,j}\le 2^{tM+o(m)}$. At each base,
+\[
+ \frac{\sum_jd_{B,j}^2}{d_B}
+ \le\frac{\sum_j u_{B,j}d_{B,j}}{d_B}+\sum_j v_{B,j}
+ \le 2^{tM+o(m)}+\sum_j v_{B,j}.
+\]
+By (\ref{richcost}), (\ref{bases}) and Lemma~6 we have, simultaneously for any such partition,
+\begin{equation}
+      \sum_K\frac{\sum_j n_{K,j}^2}{T_K}
+       \le \Bcal\left(2^{(\sigma-\expo)M}+2^{(t-a_*)M}\right)2^{o(m)} .
+ \label{collisiontrade}
+\end{equation}
+Take $t=a_*-\delta$. The second certificate on each line on page~\pageref{rates} gives $\expo>\sigma+\delta$.
+
+\topic{Covering the full proximity test}
+If $\cg(Z)\ne\cg(Z')$, write their difference in absolute value as $2^a3^b u$ with $\gcd(u,6)=1$. The test in (\ref{kernel}) requires $u\le2^{fM}$. For each step $2^a3^b$ first partition by the residue modulo this step. Within a residue use the two interval grids of page~\pageref{rich} on the quotient. At least one grid puts both divisor values in one cell. Equal values are automatically together. Every cell is contained in a progression with at most $2(\ceil{2^{fM}}+1)$ terms. This fixed factor changes only the $o(m)$ cost in the proof.
+
+There are $O(m^2)$ valuation pairs since the divisors are below $G$. Sum (\ref{collisiontrade}) over these partitions to prove (\ref{energy}). \hfill$\square$
+
+\callout{We pool roots only after choosing a partition. Convexity of the sum of squares does not by itself apply to the overlapping family of all intervals.}
+
+\newpage
+\section{Relations using several partners}\label{forms}
+\topic{Corollary 7. Additive relations at a key}
+Given $K$, draw $Z_1,\ldots,Z_s$ independently from $\pop_K$ with replacement, $s\ge2$. Let $g_i'=\cg(Z_i)$. For any integers $A_K,B_K\ne0$ and $c_K$ of size at most $2^{O(m)}$, we have
+\begin{equation}
+ \sum_K T_K\Pr\left((A_Kg_1'+B_Kg_2'+c_K)^\circ
+                \le 2^{fM}\mid K\right)
+              \le\Bcal 2^{-\delta M+o(m)} .\label{affine}
+\end{equation}
+The three coefficients may depend on the remaining samples at that key. In particular this covers $g_1'+g_2'=g_3'+g_4'$ and the corresponding near equalities.
+
+\textbf{Proof.} Place $A_Kg_1'$ and $-B_Kg_2'-c_K$ in the partitions of page~\pageref{collproof}, extended to the required signed range. The preimage of a progression under an integer affine map with nonzero slope $A$ is empty or a progression of step $s'/\gcd(s',|A|)$ where $s'$ is the original step. The number of terms cannot increase. In particular the preimage step has prime factors only two and three. Thus (\ref{collisiontrade}) applies to each of the two induced partitions separately. For their cell probabilities $p_j,q_j$, use
+\[
+                \sum_j p_jq_j\le \tfrac12\sum_j(p_j^2+q_j^2).
+\]
+Sum over keys and then grids. If the coefficients depend on extra samples, first fix one realization of those samples at every key and use the uniform bound, then average. \hfill$\square$
+
+\topic{An application to all three matched gaps}
+At each base, any fixed integral linear form on the matched gap vector has value $\lambda A$ by (\ref{primitive}). On directions with $A\ne0$ the same inverse-image argument applies locally, with at most two signs. Thus the list and partition proofs also work for these scalar observables on subcollections where the form is nonzero on the direction. A conserved normal gives a constant zero and must be excluded.
+
+\newpage
+\section{What the bounds force after repeated deletions}\label{delete}
+The list result has a useful version for a changing collection. For each of the finitely many certified scales choose $0<\gamma<\beta$. While there is a pair $Z$ at a key $K$ with at least a proportion $2^{-\gamma M}$ of current partners $Z'$ satisfying
+\[
+                     (\cg(Z')-\cg(Z))^\circ\le 2^{fM},
+\]
+remove that entire neighborhood at $K$. Other deletions may be interleaved, including deletions in the opposite role.
+
+\topic{Corollary 8. No factor for the number of rounds}
+All pairs removed by these rules together meet (\ref{target}). In the surviving set, at every nonempty key, every neighborhood centered at a surviving value has relative mass below $2^{-\gamma M}$ at its scale. In particular each progression at that scale has mass below the same bound.
+
+\textbf{Proof.} A neighborhood is covered by polynomially many progressions by specifying a sign and two valuations of the difference from its center. At one key, one role and one scale, each charged round reduces the live count by at least a fraction $2^{-\gamma M}$. There are at most $O((1+\log T_K)2^{\gamma M})$ such rounds. This follows by iterating the decrease until fewer than one pair remains. All those neighborhoods together fit into one list of at most $2^{\beta M}$ progressions for large $m$. Apply Theorem~1 once over all keys. The claim about a progression follows by centering at an occupied value in it. \hfill$\square$
+
+This proof permits $\gamma=\beta-o(1)$ if the gap times $M$ dominates $\log m$. For example take $\gamma=\beta-m^{-1/3}$ for large $m$. A divisor distribution supported on fewer than $2^{\gamma M}$ such progressions then cannot remain at even one key.
+
+\topic{A separate averaged statement}
+If $|\pop|\ge\Bcal 2^{\eta M}$, drawing $K$ with probability $T_K/|\pop|$ gives mean proximity probability at most $2^{-(\eta+\delta)M+o(m)}$ by Theorem~2. This statement applies before any of these new deletions.
+
+\newpage
+\section{A numerical certificate for each scale}\label{rates}
+Take $a=\floor{949940/(E+f+2.02)}$, leaving a strict linear margin in (\ref{run}). The following rates are simultaneous. Use the last two columns only when $d_*=o(m)$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$E=520$}&\multicolumn{2}{c}{$E=0$}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$f$&List $\beta$&Collision $\delta$&List $\beta$&Collision $\delta$\\\midrule
+10&35.077&33.377&40.643&40.595\\
+40&33.161&31.524&40.180&40.019\\
+100&29.008&27.514&38.756&38.403\\
+150&25.215&23.866&37.098&36.615\\
+200&21.125&19.952&35.039&34.455\\
+250&16.746&15.782&32.599&31.944\\
+300&12.072&11.352&29.797&29.100\\
+350&7.126&6.687&26.644&25.937\\
+375&4.526&4.242&24.941&24.242\\
+400&1.901&1.780&23.153&22.469\\
+410&0.825&0.772&22.418&21.744\\
+415&0.261&0.244&22.042&21.372\\
+417&0.049&0.046&21.899&21.231\\\bottomrule
+\end{tabular}
+\end{center}
+For $E=0$ there are five more certificates.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$f$&500&600&648&650&658\\\midrule
+List $\beta$&15.219&6.043&1.242&1.023&0.211\\
+Collision $\delta$&14.683&5.798&1.189&0.979&0.201\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{How to check the figures}
+The table file stores $1000\beta,1000\delta$ and the two witnesses $10^{12}x$. For each witness verify $NH_2(x)<at$ and the required deficit in (\ref{exception}) with $t=a_*-\beta$ or $a_*-\delta$ as appropriate. At $f=410,E=520$ the witness numerators are $4667506010$ and $4674855885$. For the second, $t=40.0075$. The rational check verifies both deficit inequalities with more than $0.009$ to spare in units of $M$.
+
+\newpage
+\section{Can the distribution estimates alone suffice?}\label{model}
+The following comparison isolates what the new bounds use from Collatz arithmetic. It modifies the construction of [2, Propositions~8--9]. We give the details because the change from dense to sparse indices affects both the number of signatures and the gap multiplicities.
+
+\topic{Proposition 9. Sparse indices in the integer digit comparison}
+Replace the local Collatz links by the unrestricted integer digits on page~\pageref{digits}. At the original quotient depth, with no record and $L=0$, one can have all the following simultaneously.
+\begin{itemize}
+\item The exact quotient, rank-two line geometry, bin cap, root exponent and prescribed rectangle changes of the comparison hold.
+\item The 255 coordinate recurrence conditions of [2, Theorem~1] hold. All six signature counts exceed the strengthened thresholds of [2, Proposition~9]. Every fixed nonzero gap occurs in at most $2^{h-40000M+o(m)}$ ordered symbol pairs over the bins.
+\item Every subcollection satisfies the list and collision bounds on page~\pageref{theorems} at all rates on page~\pageref{rates}. Yet the total directed population is $\Bcal 2^{26.90M+o(m)}$.
+\end{itemize}
+This concerns those conditions only. In particular we do not construct genuine words, selected Collatz keys or their full terminal tables.
+
+\topic{A sparse set of indices}
+Let $b=125.15M$, $n=2^{\floor b-4}$ and $\ell=\log n$. Choose $n$ distinct indices in $[0,2^{8000M})$ whose binary digits can vary only at positions $0,2,4,\ldots$. Include $0,1$ and require all positive differences of distinct indices to be different.
+
+For existence take the other indices independently and uniformly from $2^{\floor{4000M}}$ such strings. Each unwanted coincidence or nontrivial equality of sums involving a random entry with nonzero coefficient has probability at most $2^{-\floor{4000M}}$ by revealing the others. The two fixed entries alone have no unwanted equality. There are $O(n^4)$ tests. In particular no two distinct partners of a fixed index are equally far from it.
+
+\newpage
+\section{Sparse lines at the exact quotient depth}\label{digits}
+Use the cuts of [2, p.~25], the nominal $W(t)=\ceil{pt}$ and no record. Then $d_*=o(m)$ and $S=h-8J+o(m)$ for $J=\floor{\log G}$. Use integer digits $0\le c_i<3^{v_i}$ with
+\[
+              C(c)=\sum_i2^{u_i}3^{k-W(u_{i+1})}c_i .
+\]
+Each residue modulo $D$ has one such expansion, by reading from the right modulo $3^{v_i}$, canceling the power of two and dividing off $3^{v_i}$ before continuing. The resulting digit vector need not be a vector of parity links.
+
+Translate the initial pieces through a cut $u$ with $\alpha W(u)=S+1276M+o(m)$ by independent digits of the same sizes, common to all symbols. Allow the digit sums without reduction. This moves the link through the subgroup of multiples of $3^{k-W(u)}$ modulo $D$. After multiplication by $A^{-1}$ these are multiples of $G$. Thus a base bin visits exactly one coset of $2^{S+1276M+o(m)}$ bins, with the remainders and fine differences unchanged. Use
+\[
+              B_0=2^{8J-1276M-b+o(m)}
+\]
+disjoint cosets, rounding down and using $\log R=h+O(1)$. Two disjoint axes in the translated prefix give nonzero changes with combined log cost $C$. All four corners stay in the same coset. Each pair has $U2^{o(m)}$ roots.
+
+\topic{The slot coordinates}
+Allocate the cosets evenly among $2^{a+o(m)}$ distinct steps $s$ coprime to six in $[2^a,8\cdot2^a]$, where $a=40000M-b$. In nine disjoint ordered intervals of length comparable to $G$ use the remainders
+\[
+                 r_i+s\,v_i' t_i,\qquad v'=(1,1,1,1,1,1,1,2,3).
+\]
+Choose offsets in the first quarters. There is room since $a+8000M<J$ by a linear margin. The first six indices vary freely in the sparse set. The last three use one common index, giving a line of direction $(1,2,3)$. Encode $A(Gz+\nu)$ at each base bin by the digits above. There are $9n\le2^b$ symbols per bin.
+
+\newpage
+\section{How many keys and individual gaps survive?}\label{compare}
+Within a coset the eight signed gaps recover the seven indices of a key. Subtract the offsets and take the difference between the last two private gaps to find the common index. The private gaps then determine the anchor index and the other five follow. Each coset supplies $n^7$ keys.
+
+Choose offsets independently and uniformly in their allowed intervals, independently across cosets. Equality of two given keys from different cosets forces eight offsets once the second anchor offset and the first key are fixed. Its probability is $O(G^{-8})$. Before removals there are
+\[
+                 B_0n^7=2^{8J-525.10M+o(m)}
+\]
+keys, so the expected fraction affected is exponentially small even after multiplying by $n$ to discard whole affected families.
+
+Any cross gap between different slots can also be required to have part coprime to six above $2^{7000M}$. The excluded set has size $2^{7000M+o(m)}$, and a prescribed gap fixes one offset given the other. Sum over $O(n^2)$ choices per coset. For a nonzero gap within a slot this condition follows already from the factor $s$. As in [2, p.~27], an unintended short homogeneous relation of height $2^M$ on the eleven pair gaps either fixes an offset or reduces to a normal annihilating $(1,2,3)$. The union bound costs $O(n^2(2^{M+1}+1)^{11}/G)$ per family.
+
+\topic{No popular nonzero gap}
+For a fixed nonzero gap within a slot, the step must divide it. There are $2^{o(m)}$ possible steps by the divisor bound. The distinct-difference condition leaves at most one pair per slot and coset, so translations give at most
+\[
+            2^{S+1276M+o(m)}B_0 2^{-a}=2^{h-40000M+o(m)}
+\]
+occurrences. Between slots the base count per coset is $O(n)$ with mean $O(n^2/G)$. Independence across cosets, Chebyshev and a union bound over gaps give probability $O(Gn^2 2^{2a}/B_0)=o(1)$ of exceeding a constant times $B_0 2^{-a}$ for any gap. The mean is negligible at that threshold. Thus a choice with all these bounds and negligible deletions exists.
+
+\newpage
+\section{Recurrence and dispersion in the comparison}\label{compareend}
+Using every ordered pair of different private indices gives, before the last deletions,
+\begin{equation}
+ |\Gamma_{\rm dig}|=2^{8J-1276M+7b+o(m)}
+                    =\Bcal\,2^{26.90M+o(m)} .\label{excess}
+\end{equation}
+Each prescribed gap costs only $o(m)$ extra bits for fine differences since each difference of two unshifted digits has at most two lifts at the next reverse decoding step. There are at most $2^{a+2b+o(m)}=2^{40000M+b+o(m)}$ matching triples of histories, allowing both indices and the step. This is the same exponent as in [2, Proposition~9].
+
+For $j=u+r>0$ coordinates free in [2, Theorem~1], there are at most $2^{(8-j)J+40000M+b+o(m)}$ labels. Delete lists at or below the log threshold $(T_{u,r}+0.001)M$ from that theorem. Each label is charged once. The margin below (\ref{excess}) is at least
+\[
+                 jJ-1276M+6b-(T_{u,r}+0.001)M-40000M>4748M
+\]
+eventually, for all 255 choices. For a matching with $c$ cycles the sum on each cycle is fixed by the two indices and step. Adding the five shared gaps costs at most $(8-c)J+40000M+b+o(m)$ bits in total. As in [2], delete classes of size at most $2^{9000M}\max(1,k_\pi)$, where $\log\max(1,k_\pi)\le\max(0,b-552M+(c-1)(J-2M))+o(m)$. The margin exceeds $519M$ in every case. Interleaving these rules loses a vanishing fraction.
+
+\topic{Every first key has separated divisor values}
+At that key the divisors are $s|t'-t|$. Distinct partners have different distances, so each nonzero difference of divisors has part coprime to six at least $s$. Every scale in our table admits at most one of them per progression. The collision sum for any subcollection is the number of its active first keys, at most $\Bcal\,2^{-98.25M+o(m)}$ by (\ref{excess}) and $\ell=b+O(1)$. Multiplying this by the allowed list lengths still fits the budget. The indices have at most $\ceil{r/2}$ free low digits out of $r$ and gcd one, so [1, (5)] does not apply to the original families.
+
+\newpage
+\section{Genuine words at reduced depth}\label{experiment}
+For a separate finite experiment take the five pieces of [1, pp.~27--29]. The triples of length, weight and first minimum are
+\[
+     (4,3,0),\ (7,5,0),\ (20,12,20),\ (11,7,0),\ (10,6,10).
+\]
+Use $m=52$, $k=33$, $h=4$, $D=3^{33}$, $A=2^{56}$ and $G=3^{31}$. Only the middle 20-bit pieces differ within a placement. The other pieces are common. There are 11,433 admissible middle words with distinct phases
+\[
+                   P(w)=[2^{-45}C(w)]_{3^{20}} .
+\]
+Their contribution in (\ref{bin}) is $3^{13}P(w)$. Use the six shared phases
+\[
+          295567,\ 412367,\ 572320,\ 1575191,\ 1578758,\ 2597855 .
+\]
+Use the first as anchor. For the private triple take, in order,
+\[
+               w=u+2^{13}v,\qquad v=14,38,7 ,
+\]
+where $0\le u<2^{13}$ runs through all choices giving admissible words. There are 367 choices. These three endings add fixed offsets to the common contribution of $u$. Relative to the first private phase the other two offsets modulo $3^{20}$ are $67222851,92064593$.
+
+\topic{What is a partner in this experiment?}
+Take the centered representatives relative to the anchor. Retain the 81 triples whose nine phases span less than $3^{18}$. Each triple determines a key through the actual local integer differences. For each pair of triples, reject repeated symbols and any additional zero-sum relation with coefficients in $\{-1,0,1\}$ among the twelve phases. The allowed relations have all shared coefficients zero, cancel at each of the three matched positions and have coefficient sum zero within each private triple.
+
+Thus the two independent differences between private coordinates are conserved. The common divisor is the absolute first-coordinate displacement times $3^{13}$. It is divisible by $3^{16}$ since the three endings have weight three. The next page imposes the terminal and rectangle tests.
+
+\newpage
+\section{Counting the actual common rectangles}\label{rect}
+For each triple and each of the $2\cdot7$ early choices, compute the nine whole-word quotients over the $30$ by $30$ terminal cells. Keep only cells with one common quotient. Repeatedly prune any row or column with fewer than six live entries. For both first-axis choices and each unordered pair of distinct second-axis choices, intersect the four cell sets. A face specifies these choices and one common cell. Count each face once, omitting a constant factor of four for the distinguished corner.
+
+Of 81 candidates, 39 have a face. Intersect face sets for compatible triples and keep the directed pairs with nonempty intersection. There are 38 active first keys with between 6 and 34 partners each, giving 1,014 directed pairs and 866,378 pair-face incidences. All quotient calculations are at the experimental depth.
+
+\topic{How much does optimizing the lists buy?}
+For $W=2^j$, maximize the number of partners covered by one or two progressions of $W$ terms with steps $2^a3^b$. Optimize separately at every key. Repeat with weights given by the common face counts. The first two columns of results count pairs. The last two count pair-face incidences.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$j$&One&Two&One, weighted&Two, weighted\\\midrule
+0&45&86&95072&171197\\
+8&74&143&112797&203735\\
+12&92&170&130584&234701\\
+16&190&353&229963&396734\\
+18&332&603&352265&595292\\
+20&679&874&664715&815115\\
+22&918&1014&854930&866378\\
+24&1014&1014&866378&866378\\\bottomrule
+\end{tabular}
+\end{center}
+One can divide all divisor values by $3^{16}$ for these tests. Any progression on the reduced values lifts by multiplication. The preimage of any original progression has step of the form $2^a3^b$ and at most the same length by the argument on page~\pageref{forms}. An optimum can start at an occupied value because all weights are nonnegative.
+
+\newpage
+\section{The difference between two sampling laws}\label{data}
+Write $g=\cg/3^{16}$ in the experiment. Partition these values by $\floor{g/2^j}$. Compare the left and right sides of (\ref{jensen}) in face units. For each first key, the pooled count samples two partners independently from its full list with probabilities proportional to their face counts. The separate count samples both from the same active face. Weight by the corresponding total number of incidences.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$j$&Pooled&Separate&All near pairs\\\midrule
+0&52525&94459&1034\\
+8&52525&94459&1264\\
+12&53373&95340&1826\\
+16&61355&103554&8628\\
+18&105222&156750&16434\\
+20&292776&367529&24698\\
+22&829891&835676&28074\\
+24&866378&866378&28310\\\bottomrule
+\end{tabular}
+\end{center}
+The middle columns are rounded only for display. The last column uses different units. It counts ordered pairs of partners at a fixed first key, summed over keys, with $(g-g')^\circ<2^j$, including repeats. This strict convention corresponds to fitting inside $2^j$ terms. It includes all steps and translates. The first two columns use a single partition. At $j=8$, for instance, near pairs have appeared that the unshifted interval partition does not detect.
+
+\topic{What the comparison checks}
+For $j=0$, pooling gives $52525.30$ against $94459.41$ with a common face. The inequality is strict at 37 of the 38 first keys. This is why we use the pooling inequality when transferring a count to different roots. Exact rational comparisons hold over all 494 key and scale combinations.
+
+The example checks the mechanics of the count and the distinction between its probability laws. Neither the asymptotic entropy constants nor the selection hypotheses at entropy depth can be inferred from this experiment.
+
+\newpage
+\section{The remaining population}\label{residual}
+Return to the actual rank-two class in [1, (35)]. Apply the exceptional-pair deletion on page~\pageref{listproof} and Corollary~8 at both endpoints and all certified scales. Call the remaining set $E_{\rm spread}$. Since the deletions cost at most $\Bcal 2^{o(m)}$, the outstanding assertion for this class is
+\begin{equation}
+ \boxed{\displaystyle
+ \sum_{\db}\#\{Z\in E_{\rm spread}:Q-P=\db\}
+   \ \stackrel{?}{\le}\ N_0\,2^{\ell+L-552M+o(m)} .}\label{open}
+\end{equation}
+For every remaining pair, at either key less than a $2^{-0.825M+o(m)}$ fraction of its partners have divisor values within the $f=410$ neighborhood of that pair. The corresponding threshold at $f=100$ is $2^{-29.008M+o(m)}$. These are simultaneous restrictions at the same keys, also for sparse index sets.
+
+\topic{A quantitative condition that would finish this band}
+Each proximity neighborhood is covered by polynomially many progressions, independent of the center's size in $[0,G)$. The maximum bound on page~\pageref{listproof} therefore gives $\mathcal C_f(E_{\rm spread})\le\Bcal 2^{-\beta M+o(m)}$ by averaging the neighborhood counts at each key. Thus it would suffice to show for any exponentially excessive remainder that
+\begin{equation}
+ \mathcal C_{410}(E_{\rm spread})\ge
+           |E_{\rm spread}|\,2^{-0.825M-o(m)}.\label{needed}
+\end{equation}
+This would imply (\ref{open}) by cancellation. Any other row gives the analogous test with its own $\beta$. Without the exceptional-pair deletion the exponent furnished by Theorem~2 is $0.772$ at $f=410$.
+
+\topic{Why the direction of the inequality matters}
+The present argument bounds repeated divisors and nearby divisors from above. A very spread distribution can have small collision probability and still carry many pairs. The comparison on pages~\pageref{model}--\pageref{compareend} realizes that distinction under the quotient and recurrence conditions alone. A proof of (\ref{needed}) would have to use additional properties of genuine words, or one could bound the dispersed population directly.
+
+The two smaller ranks in the earlier comparison also remain open. The uniform ATG price bound $45m+o(m)$ has not been established.
+
+\newpage
+\section{Reproduction and sources}\label{refs}
+From the repository root, \texttt{make divisor-lists} builds this note. The command \texttt{make reproduce-divisor-lists} regenerates and compares both tables byte for byte and runs the independent checks. The latter are also part of \texttt{make check}.
+
+\topic{Numerical bounds}
+\texttt{src/divisor\_rates.py} selects the 31 lines of \texttt{data/divisor\_rates.csv} by numerical search. Each line includes an integer witness for each of the two bounds. The independent checker uses rational enclosures for the logarithms, $p$ and $d$. In (\ref{psi}) use a lower bound for $d$ and for $p$ since the agreement bias exceeds $1/2$. For the window test use an upper bound on $H_2(x)$. Thus the search precision is not used as an error estimate.
+
+\topic{Finite arithmetic}
+\texttt{src/divisor\_lists.py} computes \texttt{data/divisor\_lists.csv} using phases, terminal masks and subset sums. Each row gives a prefix, scale, sizes of face and partner sets, number of distinct divisor values, pair-face and active-face counts, two proximity counts, the four list optima, and numerators and denominators for the two pooling counts. The weighted proximity count multiplies the two face counts before summing.
+
+\texttt{src/check\_divisor\_lists.py} uses whole-word arithmetic, explicit cell sets, signed relations and a second search by residue classes. It checks the union of proximity tests by listing the partner pairs covered by actual progressions. It also checks the margins in Proposition~9. The spacing proof, as in [1,4], uses the subspace theorem and gives no effective starting length.
+
+\topic{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=5pt]
+\item \stride. Corollary~13, equation (35), and the original parity window argument.
+\item \recurrence. Fixed-offset counting and the comparison with artificial link digits.
+\item \stable. The root, family and change costs.
+\item \cores. History completion and the use of several valuations.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\end{document}
