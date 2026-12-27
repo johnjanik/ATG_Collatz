@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Three readings of one terminal gap (PDF)](output/pdf/triple-carries.pdf) · [LaTeX source](note/triple-carries.tex) · [Three terminal examples](data/triple_forks.csv) · [Weighted carry tests](data/triple_weights.csv)
+
 [Cancellations and carry failures (PDF)](output/pdf/separated.pdf) · [LaTeX source](note/separated.tex) · [Key comparisons](data/separated_keys.csv) · [Scalar census](data/separated_census.csv) · [Recurring offsets](data/separated_offsets.csv)
 
 [Odd ranks and carry-only failures (PDF)](output/pdf/odd-queues.pdf) · [LaTeX source](note/odd-queues.tex) · [Queue certificate](data/odd_queues.csv) · [Partner laws](data/carry_laws.csv) · [Exact-bin census](data/carry_triples.csv)
@@ -111,6 +113,15 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Three private words reading the same displacement
+
+[Three readings of one terminal gap](output/pdf/triple-carries.pdf) pursues [equation (30) on page 27](output/pdf/separated.pdf#page=27). Put $M=10^{-6}m$. In the rank-two class a partner has three signed remainder gaps $v_i g$. At fixed base the first $r$ ternary digits of $Ag$ recover $g$ and determine the entire partner up to polynomial ambiguity.
+
+* [Lemma 1 and Theorem 2, pages 4–8](output/pdf/triple-carries.pdf#page=4) read digit $j$ at odd rank $j+\operatorname{ord}_3(v_i)$ in each word. If cancellation and carry-only failure are both possible after all three pasts are fixed, each word must exclude the same third digit prescribed by the reference. A product inequality tests concentration after withholding a block on both sides.
+* [Theorem 6 and Corollaries 7–8, pages 14–16](output/pdf/triple-carries.pdf#page=14) strengthen the earlier $M-o(m)$ requirement to $28.27M-o(m)$ ambiguous ranks in conditional mean under the same hypotheses. At least $3.27M-o(m)$ ranks must survive all three pasts if the joint variation is at most $3M$. The old pivot variation bound alone does not imply that additional hypothesis.
+* [Theorems 10 and 12 and Corollary 13, pages 18–23](output/pdf/triple-carries.pdf#page=18) charge the information revealed early by the other two words and the choices still possible under the simultaneous carry test to one count $\mathcal T$ on the original placements. Under the pivot hypothesis a selection of probability $P$ bounded below with sublinear simultaneous disagreements below $r$ requires $\mathcal T\ge28.27PM-o(m)$ for the thresholds in [equation (33), page 29](output/pdf/triple-carries.pdf#page=29). A uniform upper bound on this count, the large-variation and frequent-disagreement cases, and the full ATG bound remain open.
+* [Pages 24–28](output/pdf/triple-carries.pdf#page=24) verify both mechanisms on common terminal faces at reduced depth. At length 52 with $h=4$, the four-rank test at 90% leaves zero observed separated switch weight but positive branch weight in the original graph. This finite result supplies no asymptotic estimate.
 
 ### When sign changes cancel and carries fail elsewhere
 
@@ -586,7 +597,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-seven PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, and Cancellations and carry failures use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-eight PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, and Three readings of one terminal gap use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -605,6 +616,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make triple-carries` | Compile the note on simultaneous terminal carries. |
+| `make reproduce-triple-carries` | Repeat the search, regenerate and compare both tables, and check the three-word and weighted estimates. |
 | `make separated` | Compile the note on cancellations and carry failures. |
 | `make reproduce-separated` | Regenerate the three tables, compare both enumeration orders and check the rate, carry and prediction bounds. |
 | `make odd-queues` | Compile the note on odd ranks and carry-only failures. |
@@ -678,7 +691,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 110 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 112 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -686,7 +699,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all forty-seven PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all forty-eight PDFs. |
+
+### Three readings of one terminal gap
+
+* The [search](src/search_triple_carries.py) extends pivot comparisons to two further coordinates. The [generator](src/triple_carries.py) produces the [three simultaneous examples](data/triple_forks.csv) and [selected and original weights](data/triple_weights.csv). Columns ending in `_ppb` are contributions in billionths, rounded by rank. The final four columns give $\mathcal T$ in billionths of a bit.
+* The [independent checker](src/check_triple_carries.py) uses rational bounds for the entropy constants, checks 486 combinations of residues and reference cells, reconstructs whole words at all four corners of a common face per example, and tests both continuations directly under the original key weights.
 
 ### Cancellations and carry failures
 

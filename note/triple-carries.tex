@@ -1,0 +1,804 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Three readings of one terminal gap},pdfsubject={Simultaneous carry concentration at rank two}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Three readings of one terminal gap}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rank two and the terminal quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\prob}{\mathsf P}
+\newcommand{\trit}{\mathbb F_3}
+\newcommand{\pop}{\mathcal E}
+\newcommand{\old}[2]{\refnote{0adc9ec51def8b66178e4d065a4340026b6e5d28}{#1}{#2}}
+\newcommand{\ev}{\mathcal A}
+\newcommand{\Bf}{\mathsf B}
+\newcommand{\Lf}{\mathsf L}
+\newcommand{\Nf}{\mathsf N}
+\newcommand{\Qf}{\mathsf Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\br}{\mathrm{Br}}
+\newcommand{\pa}{P_{\ev}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Jt}{\{1,2,3\}}
+\newcommand{\pv}{\star}
+\newcommand{\Om}{\mathcal W}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ph}{\Phi}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{27}\selectfont\color{ink}Three readings of one terminal gap\par}
+{\sffamily\large\color{sea}Which carry concentrations can survive a change of partner?\par}
+
+\callout{One common displacement parameter must work in three private words. At a genuine choice between cancellation and carry-only failure, either the other words have already revealed information about the choice, or all three incoming carries must hit a prescribed vector. We quantify both possibilities in the original partner law.}
+
+\section{What changes in equation (30)?}
+Equation (30) of [1, p.~27] required at least $M-o(m)$ ambiguous ranks in conditional mean, where $M=10^{-6}m$. It concerned a selection of appreciable mass, with few simultaneous disagreements and limited variation in the even parts of the gaps between odd times.
+
+\topic{The new restriction}
+Under the same hypotheses the ambiguous ranks must carry at least $28.27M-o(m)$ \emph{bits} of conditional entropy. Each such rank can carry at most one bit. We can test these ranks after hiding a block of recent history on both sides. The number of ranks passing the new test must obey the same lower bound.
+
+There is a separate three-word conclusion. When the total variation measure for the three lists of even shifts is at most $3M$, at least $3.27M-o(m)$ bits must remain even after revealing all three earlier histories. They require a particular agreement of the carries. The alternatives are counted with their actual probabilities, including different witnesses for the two partners.
+
+\topic{What the tests settle}
+Corollary~13 bounds the selected population by one count on the original key tables. In the length-52 graph a four-rank test excludes all observed switches at a $90\%$ threshold. The depth in that graph is reduced. The population estimate and the uniform ATG upper bound remain open.
+
+\newpage
+\section{The exact terminal constraints}\label{setup}
+Use binary logarithms. Put $\alpha=\log 3$, $p=1/\alpha$, $d=\ent(p)$ with $\ent$ the binary entropy. Set
+\[
+  k=\ceil{pm},\quad h=\floor{m\ent(k/m)},\quad D=3^k,\quad A=2^{m+h}.
+\]
+A word $X$ records the first $m$ parities of the shortcut map $x\mapsto x/2$ for even $x$ and $x\mapsto(3x+1)/2$ for odd $x$. It has weight $k$. Write $W_X(t)$ for the number of ones before time $t$, requiring $3^{W_X(t)}\ge 2^t$ for $0\le t\le m$. Let $a_l(X)$ be the times of its ones in decreasing order, with ranks and times starting at zero. Define
+\begin{align*}
+ C(X)&=\sum_{l<k}2^{a_l(X)}3^l,\qquad
+ V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\\
+ r&=\floor{\log_3(2V+1)},\qquad G=3^r,\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X).
+\end{align*}
+Use least residues and $0\le\nu<G$. The exact quotient is $z$. Survival gives $C(X)\le kD/3$. Thus the bin $z$ and remainder $\nu$ give $O(m)$ possible links. Each determines the input $[-C(X)/D]_{2^m}$ and its word.
+
+\topic{The three translations}
+Keep the rank-two class of [1--3]. A placement has six shared words including an anchor and two disjoint private triples $P,Y$ on one line in the same bin. Its two keys, original witnesses, fine profile, terminal tables and earlier tests are retained. Write
+\begin{equation}
+  w_i=\nu(Y_i)-\nu(P_i)=v_i g,\quad g=\gcd_i |w_i|,\qquad
+  C(Y_i)-C(P_i)\equiv A v_i g\pmod D .\label{link}
+\end{equation}
+All three $w_i$ are nonzero. Here $0<g<G$, the direction $v$ is primitive and $|v_i|\le2^{2M+1}$ by [3, p.~4]. The first $r$ trits of $[Ag]_D$ determine $g$. At a fixed first triple and direction, they determine all three partner remainders.
+
+\newpage
+\section{The probability being bounded}\label{law}
+The key records eight piecewise integer link differences from the anchor and the prescribed record. For a subcollection of $n$ directed pairs write $T_K$ for the number of partners of $K$. Choose $K$ with probability $T_K/n$. Choose two independent partners uniformly with replacement at $K$ and an independent uniform original placement of each pair. Keep these choices through all ranks. Write $\omega$ for the first draw including its placement and $R$ for the reference draw. The two witnesses need not share a root.
+
+A base $B$ records the shared six, slot conventions, early changes, family, first triple and orientation. It fixes $K,P,v$ and the bin. For the constants of [1, pp.~2--4] use the family size band $[2^\ell,2^{\ell+1})$, loss $L_0$, log change cost $C_*$ given the first nine and profile sum $S_0$. In that notation
+\[
+ \Bcal=(D/G)2^{-S_0+\ell+L_0-552M},\quad
+ U_*=2^{S_0+1276M+C_*-L_0},\qquad
+ \eta=M^{-1}\log(n/\Bcal).
+\]
+There are $U_*2^{o(m)}$ placements per pair. All estimates below concern this directed class, with the common profile of $O(\sqrt m)$ pieces of length at most $\ceil{\sqrt m}$, prescribed weights and first minima, and cut heights at most $520M+o(m)$.
+
+\topic{Counting inputs inherited from the earlier reduction}
+With $a_*=40.7795$ and $\sigma=84.3705$,
+\begin{align}
+  \#B&\le\Bcal U_*2^{-a_*M+o(m)},\nonumber\\
+  \Pr(Y_i=y)&\le 2^{-h+(\sigma-\eta)M+o(m)} .\label{marginal}
+\end{align}
+Indeed the anchor costs $h+O(1)$ bits, its five companions $5(125.15M)+O(1)$, the changes $C_*+14.9705M+o(m)$, the family $42.5M$ and first triple $\ell+O(1)$. For fixed $y$ pay for six words in its bin instead of the anchor and five. Every direction entry is nonzero, so this works for any slot, also when selected from $B$. Given $B,y$ the remaining choice is polynomial by (\ref{link}).
+
+\newpage
+\section{Reading one trit in three places}\label{read}
+Write $v_i=3^{b_i}u_i$ with $3\nmid u_i$. Use $\pv$ for the least index with $b_i=0$. A trit $d_j$ of $[Ag]_D$, counted from the low end, is read at odd rank $s_i=j+b_i$ in slot $i$. This is possible for all $j<r$ since
+\[
+       r\le31576M,\qquad r+b_i\le32850M<k
+\]
+eventually, by $\log G=(1-d)m+O(1)$ and $b_i\le(2M+1)/\alpha$. For $\Delta_{i,l}=2^{a_l(Y_i)}-2^{a_l(P_i)}$ put
+\[
+ H_{i,j}=\frac{\sum_{l<s_i}3^l\Delta_{i,l}-v_i[Ag]_{3^j}}{3^{s_i}} .
+\]
+This is an integer by (\ref{link}). It can be nonzero initially. By [2, Lemma~1],
+\begin{align}
+ 3H_{i,j+1}&=H_{i,j}+\Delta_{i,s_i}-u_i d_j ,\nonumber\\
+ C_{i,j}&=H_{i,j}/u_i,\qquad
+ \sigma_{i,j}=(-1)^{a_{s_i}(P_i)}/u_i,\nonumber\\
+ O_{i,j}&=\Delta_{i,s_i}/u_i\in\{0,\sigma_{i,j}\},\qquad
+ d_j=C_{i,j}+O_{i,j}\ne F_{i,j}=C_{i,j}-\sigma_{i,j} .\label{digits}
+\end{align}
+Only the last two lines are in $\trit$. Both signs are possible algebraically because $-2=1$ in this field. A genuine continuation can impose more restrictions.
+
+\topic{The comparison in [1]}
+Use $O_j=O_{\pv,j}$ and use primes on the reference, read with its own first unit. The following letters compare the two draws.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+&$d_j=d'_j$&$d_j\ne d'_j$\\\midrule
+$O_j=O'_j$&Quiet $\Qf$&Carry only $\Bf$\\
+$O_j\ne O'_j$&Cancellation $\Lf$&Simultaneous $\Nf$\\\bottomrule
+\end{tabular}
+\end{center}
+Write $B_c,L_c,N_c$ for total counts of the last three types and $J=L_c+N_c$. We use $N$ for the number of $\Nf$ on $[0,r)$ only. Complete separation has $B_c,L_c>0$ and $N_c=0$.
+
+\newpage
+\section{One prescribed vector of carries}\label{target}
+Let $S$ be a set of slots containing $\pv$. At a rank $j<r$ hold $B$ and the times $a_l(Y_i)$ for all $i\in S$, $l<j+b_i$ fixed. This is the first draw's past for $S$. It determines all the carries in (\ref{digits}) for these slots. Indeed the pivot past determines $[Ag]_{3^j}$ by (\ref{link}). Hold $R$ fixed separately.
+
+\topic{Lemma 1. When can both outcomes occur?}
+If two continuations give distinct digits at $j$ and neither gives $\Nf$, one gives $\Bf$ and one $\Lf$. Necessarily
+\begin{equation}
+ \boxed{\quad O'_j\in\{0,\sigma_{\pv,j}\},\qquad
+     F_{i,j}=T_j:=d'_j+O'_j+\sigma_{\pv,j}\quad(i\in S).\quad}
+ \label{align}
+\end{equation}
+In particular, before a choice involving all three words the incoming residues must be $C_{i,j}=T_j+\sigma_{i,j}$ simultaneously.
+
+\textbf{Proof.} Suppress $j$ and write $c=C_\pv,\ s=\sigma_\pv$. The two possible cells $(O,d)$ are $(0,c)$ and $(s,c+s)$. A reference sharing a sign or digit with each must be $(0,c+s)$ or $(s,c)$. Both have $d'+O'+s=c-s$ in $\trit$. The missing digit $c-s$ must be excluded by every other slot as well, since both actual digits occur there. This proves (\ref{align}). Conversely, when (\ref{align}) holds, the two algebraic cells give the stated two types. Existence of both completions still has to be checked. \hfill$\square$
+
+\topic{What changes if only the pivot past is fixed?}
+Suppose two alternatives agree on that past and give $\Bf,\Lf$. In another slot $i$ their times may first differ before $s_i$. At the first such difference the incoming carry is the same, the required digit is still the same, and the times must differ evenly. This includes the initial $b_i$ ranks with zero required difference trits. Thus failure of (\ref{align}) in any auxiliary slot forces an earlier even displacement in at least one of the two paths relative to the other.
+
+\newpage
+\section{A test with a block withheld}\label{block}
+The condition (\ref{align}) is necessary at an individual choice. We test how often the same condition recurs under the original law, before choosing a favorable event. Fix an integer $L\ge1$.
+
+At rank $j$ the detailed first past $\FF_j^S$ consists of $B$ and the earlier times on page~\pageref{target}. Write
+\[
+ t_j=\min\{\Pr(O_j=0\mid\FF_j^S),\
+                  \Pr(O_j=\sigma_{\pv,j}\mid\FF_j^S)\}.
+\]
+The more probable sign, with ties broken toward zero, predicts $d_j$ too. Let $E_j$ indicate a wrong prediction. Thus $t_j$ is its conditional error probability. Both are defined before any selection.
+
+\topic{Information available before the block}
+Put $c=\max(0,j-L+1)$. Disclose $B$, the earlier times through ranks $l<c+b_i$ for $i\in S$, and just the reference cells $(O'_l,d'_l)$ for $l<c$. Write $\GG_j$ for this information. The last $L-1$ earlier ranks, when present, are hidden on both sides. Conditional on $\GG_j$, the first draw and reference are still independent, since $B$ fixes $K$ and the restrictions are separate.
+
+For an event $A_j$ denoting (\ref{align}) define
+\begin{equation}
+ \Pi_{j,L}^S=\frac{\E[t_j\ind_{A_j}\mid\GG_j]}
+                     {\E[t_j\mid\GG_j]}, \label{test}
+\end{equation}
+using zero for a zero denominator. This reweights the first past by the probability of taking its less frequent branch. A fixed digit cannot contribute. The reference keeps its original conditional weights.
+
+\callout{With three slots, the numerator tests a single vector against simultaneous completions. Multiplying three separately estimated probabilities would ignore the common integer $g$. All sums in (\ref{test}) can be evaluated by enumerating the genuine placements and their multiplicities.}
+
+\newpage
+\section{Why concentration is necessary}\label{concentration}
+At any fixed $\GG_j$ with positive denominator, condition further on the detailed first past with weights proportional to $t_j$. On that support all $F_{i,j}$ agree, by the existence of both digits. Let $p_f$ be the distribution of the common excluded trit. Write $q_f$ for the reference probability that $T_j=f$ and $O'_j\in\{0,\sigma_{\pv,j}\}$. The latter is allowed to have total mass below one. Then
+\begin{equation}
+                  \Pi_{j,L}^S=\sum_{f\in\trit}p_f q_f . \label{dot}
+\end{equation}
+This uses the independence of the two original draws under the separate disclosures. No independence of slots is used.
+
+\topic{A common value on both sides}
+For $0<\delta<1/3$, $\Pi_{j,L}^S\ge1-\delta$ forces some $f$ to satisfy
+\begin{equation}
+       p_f\ge1-\delta,\qquad q_f\ge1-\delta .\label{peak}
+\end{equation}
+Indeed both maxima are at least $1-\delta$. If they are at different trits, equality of the labels requires one side to miss its maximum, of probability at most $2\delta$. This contradicts (\ref{dot}).
+
+\topic{What is actually concentrated?}
+For $S=\Jt$ the first statement requires at least $1-\delta$ of the branch weight to give the same vector
+\[
+       (f+\sigma_{1,j},\,f+\sigma_{2,j},\,f+\sigma_{3,j}).
+\]
+The second statement prescribes $O'_j+d'_j$ and limits $O'_j$ to two choices. It need not prescribe the incoming reference carry itself. The first weighting also matters. A large mass of histories with a predetermined next digit need not have these carry residues.
+
+\callout{The old delayed test asked that at least one of two carry distributions have little variation. Here a first-side vector and a reference label must agree with high probability after an entire block has been withheld. The two tests use different weights.}
+
+
+\newpage
+\section{A product inequality for the same draws}\label{product}
+\topic{Theorem 2. Charging errors when the labels disagree}
+Fix $S,L,\delta$ as above. Put $I_j=\ind_{\{\Pi_{j,L}^S<1-\delta\}}$. On any one residue class $\mathcal P$ modulo $L$ in $[0,r)$, write $N_{\mathcal P}$ for the number of simultaneous disagreements. For $0\le\epsilon<1$,
+\begin{equation}
+ \boxed{\displaystyle
+ \E\left[\epsilon^{N_{\mathcal P}}
+       (1+(1-\epsilon)\delta)^{\sum_{j\in\mathcal P} I_jE_j}\right]\le1 .}
+ \label{productbound}
+\end{equation}
+Use $0^0=1$.
+
+\textbf{Proof.} Given $\FF_j^S$ and the reference, if (\ref{align}) fails then at least one of the two algebraic choices gives $\Nf$ whenever $t_j>0$. Here a positive $t_j$ guarantees both choices actually occur. Averaging,
+\[
+  \Pr(\Nf_j\mid\GG_j)
+  \ge \E[t_j\ind_{A_j^c}\mid\GG_j]
+  \ge \delta I_j\,\Pr(E_j=1\mid\GG_j).
+\]
+The mean factor at this rank is at most
+\[
+ 1-(1-\epsilon)\Pr(\Nf_j\mid\GG_j)
+     +(1-\epsilon)\delta I_j\Pr(E_j=1\mid\GG_j)\le1 .
+\]
+The preceding tested rank is $j-L<c$ and all its factors are known at $\GG_j$. Iteration proves the claim. \hfill$\square$
+
+\topic{Cost after selecting an event}
+For any event $\ev$ of positive original probability put $z_*=M^{-1}\log(1/\pa)$, $\pa=\Pr(\ev)$ and $\rho M=\E_{\ev}N$, using subscripts for conditioning. Apply Jensen on $\ev$ in (\ref{productbound}) and add over the $L$ classes to get
+\begin{equation}
+ \E_{\ev}\sum_{j<r} I_jE_j
+ \le M\frac{L z_*+\rho\log(1/\epsilon)}{\log(1+(1-\epsilon)\delta)} .
+ \label{errors}
+\end{equation}
+For $\rho=0$ one may use zero and omit the $\rho$ term. Only the probability cost is repeated $L$ times.
+
+\newpage
+\section{How much must be encoded?}\label{debt}
+In the rest of the note all conditional entropies use the law given $\ev$. The event may involve both complete histories. From (\ref{marginal}) and [1, equation (9)] one has
+\begin{equation}
+  \HH_{\ev}(\omega\mid B,R)\ge(a_*+\eta-z_*)M-o(m).
+ \label{lower}
+\end{equation}
+For clarity, every first placement has original probability at most $2^{o(m)}/(nU_*)$. The conditional joint entropy of $(\omega,R)$ is
+\[
+  \E_{\ev}[-\log\Pr(\omega)-\log\Pr(R\mid K)]+\log\pa.
+\]
+Subtract $\HH_{\ev}(B)+\HH_{\ev}(R\mid B)$ and use nonnegative divergence against the reference law at the key of $B$. The base count on page~\pageref{law} gives (\ref{lower}). This step keeps every reference, including those without a placement at $B$.
+
+\topic{Decoding on the chosen slots}
+For each word $Y_i$ with $i\in S$ write $a_{-1}=m$ and
+\[
+         a_{l-1}-a_l-1=2q_{i,l}+\beta_{i,l},
+                 \qquad \beta_{i,l}\in\{0,1\}.
+\]
+The $q$'s are the rounded halves of the intervening zero counts. With the earlier times known, the two parities give different signs. Use the following order.
+\begin{enumerate}
+\item For $l<b_i$ the difference of links is zero modulo $3^{l+1}$. The earlier times and $P_i$ determine the required parity. Supply $q_{i,l}$ only.
+\item For $j=0,\ldots,r-1$ supply one common $d_j$. Equation (\ref{digits}) fixes \emph{every} current parity from it. Unless $j=r-1$, supply the current halves in a fixed order, pivot first.
+\end{enumerate}
+The first $r$ trits determine $g$ and then $\omega$ up to a polynomial by (\ref{link}). Thus the entropy in (\ref{lower}) is the sum of the digit and half entropies in this order up to $O(\log m)$. The other slots do not cost extra digit strings.
+
+\newpage
+\section{Measuring the even displacements}\label{variation}
+Let $\mathcal H$ at a half denote $B,R$ and everything already decoded, including the current parity. For the current half $q$ put
+\[
+   \pi(x)=\Pr_{\ev}(q=x\mid\mathcal H),\quad
+   D(\pi)=1-\sum_x\pi(x)^2,\qquad
+   \Omega_S=\E_{\ev}\sum_{\rm halves} D(\pi) .
+\]
+Thus $\Omega_S$ counts changes under independent resampling \emph{at the same stage of decoding}. For the pivot alone this is [1, (11)]. Adding other slots can lower the variation at a pivot stage because more of the past is known. The sum now includes their stages as well. There is no automatic bound on the added terms from a bound on the pivot.
+
+\topic{An estimate before any selection}
+Let $\pi^0$ be the corresponding conditional distribution under the original law. At the actual outcome $q$ record the quadratic or Brier score
+\begin{equation}
+   \br_S=\sum_{\rm halves}\left(1-2\pi^0(q)+\sum_x\pi^0(x)^2\right).
+ \label{brier}
+\end{equation}
+At each stage its conditional mean on $\ev$ is $D(\pi)+\sum_x(\pi(x)-\pi^0(x))^2$. In particular
+\[
+                         \Omega_S\le\E_{\ev}\br_S .
+\]
+One can therefore bound whole populations by testing a score defined on individual comparisons. This avoids assuming that a bound on the conditional mean for one event persists after another selection.
+
+\topic{Two entropy sums}
+Define $V_S$ to be the sum of $\HH_{\ev}(d_j\mid\FF_j^S,R)$ over $j<r$, and $Q_S$ to be the sum of $\HH_{\ev}(q\mid\mathcal H)$ over the half stages. If the direction varies with $B$, pad unused stages deterministically. When the pivot index varies, sets of slots below always follow the same convention determined by $B$.
+\begin{equation}
+                     V_S+Q_S\ge(a_*+\eta-z_*)M-o(m).
+ \label{sum}
+\end{equation}
+The next two estimates bound $Q_S$ directly in terms of $\Omega_S$.
+
+\newpage
+\section{An entropy inequality for one half}\label{price}
+\topic{Lemma 3. Pricing an integer by its variation and tail}
+For any law $\pi$ of a nonnegative integer $q$ with finite mean,
+\begin{equation}
+ \HH(q)\le11.16D(\pi)+\log(1+2^{-16})
+               +\lambda\,\E(q-7)_+,\qquad\lambda=\log(72/71).
+ \label{halfper}
+\end{equation}
+
+\textbf{Proof.} Choose a mode. Write $e$ for the probability of missing it, and $a=\log72+7\lambda$. Give the hit indicator. On a miss, use cross entropy against the geometric law $(71/72)^x/72$ on all nonnegative integers. This gives
+\[
+ \HH(q)\le\ent(e)+ae+\lambda\,\E(q-7)_+ .
+\]
+We have $D(\pi)\ge e$ by the largest atom bound and $D(\pi)\ge2e(1-e)$ by merging all other atoms. Put $c=11.16$. For $e\le.0001$ the bound $2c(1-.0001)-a>16$ gives
+\[
+  \ent(e)+ae-cD(\pi)\le\ent(e)-16e\le\log(1+2^{-16}) .
+\]
+The last inequality follows by maximizing in $e$. For the three remaining intervals up to $1/2$, the table gives strict enclosures. Here $l,u$ are the endpoints.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$l$&$u$&$\ent(l)/l+a$ below&$2c(1-u)$ at least\\\midrule
+.0001&.01&21.05&22.09\\
+.01&.25&14.40&16.74\\
+.25&.50&9.56&11.16\\\bottomrule
+\end{tabular}
+\end{center}
+Concavity gives $\ent(e)/e\le\ent(l)/l$. Thus the excess over $cD(\pi)$ is nonpositive. Finally for $e\ge1/2$, use $2+a<c$ and $D(\pi)\ge e$. \hfill$\square$
+
+The tail term is essential for unrestricted integer labels. We will bound it for a literal partner word before conditioning on the earlier times.
+
+\newpage
+\section{A tail estimate from the actual words}\label{tail}
+\topic{Lemma 4. All the halves of one private word}
+With $s=|S|$,
+\begin{equation}
+      Q_S\le 11.16\,\Omega_S+s\big(1.34+.0072z_*\big)M+o(m)
+               \quad\text{if }\eta\ge-o(1).
+ \label{halfprice}
+\end{equation}
+
+\textbf{Proof.} Read an infinite sequence of independent bits of probability $p$ of one, starting from the right edge of the word. The numbers of zeros before successive ones are independent geometric variables. Their rounded halves $q$ have $\Pr(q=n)=(1-u)u^n$ with $u=(1-p)^2$. Hence
+\[
+              \E 7^{(q-7)_+}=1+\frac{6u^8}{1-7u}.
+\]
+For the first $\floor{32850M}$ halves, the log moment is below $.73M$. This dominates the moment needed for the supplied halves since the terms are nonnegative and $r+b_i\le32850M$. In a finite sequence missing a required one, use the infinite continuation for this comparison.
+
+Under the independent bits, each particular word of weight $k$ has mass $p^k(1-p)^{m-k}=2^{-h+O(1)}$. By (\ref{marginal}) the conditional partner law on words has density at most $2^{(\sigma-\eta+z_*)M+o(m)}$ relative to these bits. Extend the word with independent bits if necessary. Jensen now gives, per slot,
+\[
+       \lambda\,\E_{\ev}\sum(q-7)_+
+       \le \frac{\lambda}{\log 7}(\sigma-\eta+z_*+.73)M+o(m).
+\]
+This is a comparison of measures. No independent sampling of the actual gaps is assumed.
+
+Sum (\ref{halfper}) over the conditional laws. The coefficient $\lambda/\log 7$ is below $.0072$. The sum of $32850\log(1+2^{-16})$ and $(\sigma+.73)\lambda/\log7$ is below $1.34$. This proves (\ref{halfprice}). \hfill$\square$
+
+\callout{At $\Omega_{\{\pv\}}\le M$, $z_*=o(1)$ and $\eta\ge-o(1)$, equations (\ref{sum}) and (\ref{halfprice}) leave at least $28.2795M-o(m)$ bits for the pivot digit choices.}
+
+\newpage
+\section{Counting the remaining ranks}\label{aggregate}
+For an individual comparison count a rank in $\Om_S$ when
+\begin{equation}
+       t_j>0,\qquad A_j\text{ holds},\qquad
+                     \Pi_{j,L}^S\ge1-\delta .\label{good}
+\end{equation}
+Use $W_S=|\Om_S|$. This set is determined one rank at a time from $\FF_j^S,R$ and the original law. For $\eta\ge-o(1)$ put
+\[
+ e=\rho+\frac{Lz_*+\rho\log(1/\epsilon)}{\log(1+(1-\epsilon)\delta)},
+ \qquad \ph(x)=31576\,\ent\big(\min(1/2,x/31576)\big).
+\]
+Use the same convention at $\rho=\epsilon=0$ as in (\ref{errors}).
+
+\topic{Theorem 5. A bound for arbitrary selections}
+For $s=|S|$ we have
+\begin{equation}
+\begin{split}
+ (a_*+\eta-z_*)M\ \le\ &11.16\,\Omega_S+s(1.34+.0072z_*)M\\
+        &+\E_{\ev} W_S + M\ph(e)+o(m).
+\end{split}\label{total}
+\end{equation}
+In fact, the contribution to $V_S$ from ranks outside $\Om_S$ is at most $M\ph(e)$.
+
+\textbf{Proof.} At $t_j=0$ the digit is known. When $A_j$ fails, at most one of the possible digits avoids $\Nf$, by Lemma~1. Predict that digit, or either possible one if neither qualifies. At all other ranks outside $\Om_S$ predict the original mode. The number of errors is at most $N+\sum I_j E_j$, of conditional mean at most $eM$ by (\ref{errors}).
+
+Record a zero error at ranks in $\Om_S$. Outside it a single error bit identifies the true digit from the prediction, since there are at most two choices. Conditioning and concavity bound the sum of these error entropies by $M\ph(e)$ using $r\le31576M$ and monotonicity in the available length. Inside $\Om_S$ count one bit per rank. Apply (\ref{sum}) and Lemma~4. \hfill$\square$
+
+For an intersection of tests at several lengths, choose the first failed test. In $e$ keep a single $\rho$ and sum the displayed fractions over the lengths.
+
+\newpage
+\section{Population estimates before selection}\label{examples}
+\topic{Theorem 6. Two explicit exclusions at the rank-two budget}
+Suppose $\eta\ge-o(1)$. Use $L=4,\delta=1/10$. Each of the following two probabilities is at most $2^{-.001M+o(m)}$.
+\begin{align}
+ &\Pr\big(N=0,\ \br_{\{\pv\}}\le M,\ W_{\{\pv\}}\le27.65M\big),\label{scalar}\\
+ &\Pr\big(N=0,\ \br_{\Jt}\le3M,\ W_{\Jt}\le2.65M\big).\label{triple}
+\end{align}
+The scores and the rank sets here can be calculated without knowing a favorable selection in advance. The two bounds apply separately. Each exclusion also works for any event with $N=0$ and the corresponding bounds on $\Omega_S$ and $\E_{\ev}W_S$.
+
+\textbf{Proof.} Select the indicated event if it has positive probability. Equation (\ref{brier}) bounds $\Omega_S$ by the score limit. If $z_*\le.001$, take $\epsilon=0$ in Theorem~5. We have
+\[
+            \ph(.004/\log(1.1))<.626 .
+\]
+In the two cases respectively, after moving $z_*$ to the right, the coefficients of $M$ on the right of (\ref{total}) are at most
+\begin{align*}
+   12.50+27.65+.626+.001+.0072(.001)&<40.7795,\\
+   37.50+2.65+.626+.001+3(.0072)(.001)&<40.7795.
+\end{align*}
+Both contradict (\ref{total}) for sufficiently large $m$. \hfill$\square$
+
+\topic{Longer tests for a positive fraction of the population}
+Any event contributing a positive fraction of $m$ to the expected number of failures has probability bounded below, since each count is at most $k$. For such an event $z_*=O(1/m)$. If $\rho=o(1)$, take $\epsilon=1/2$. Then even for $L=o(m)$, the digit entropy outside $\Om_S$ is $o(m)$ at any fixed $\delta$. The same holds for $\delta$ tending to zero provided $(Lz_*+\rho)/\delta\to0$. No rate of convergence of $\rho$ is required for fixed $\delta$.
+
+\newpage
+\section{Intersecting with equation (30)}\label{oldcount}
+Assume $\eta\ge-o(1)$ and $z_*,\rho=o(1)$. Take fixed $L,\delta$ or any tests as on page~\pageref{examples} with $e=o(1)$. Use $\Lambda$ for the \emph{set} counted in [1, pp.~21--22, 27]. At the selected pivot node $(B,R,\text{earlier pivot times})$ both $\Bf$ and $\Lf$ must occur. Also, for $0\le a\le\min(h_0,j-1)$, each old weight $W_j^{(a)}$ must be below a fixed $\delta_0>0$, with $h_0$ fixed.
+
+For that weight, on each side reveal its base, times before $i=j-a-1$, gap parity at $i$, half modulo $3^a$ there and all intervening zero counts. Use the product of the two original conditional carry disagreement probabilities. The forecast chooses the likelier of $\Bf,\Lf$ before exposing the missing half and current parity.
+
+\topic{Corollary 7. The two tests must pass on the same ranks}
+The entropy contributing to $V_S$ outside $\Lambda\cap\Om_S$ is $o(m)$. Thus
+\begin{align}
+ \Omega_{\{\pv\}}\le M&\ \Longrightarrow\
+   \E_{\ev}|\Lambda\cap\Om_{\{\pv\}}|\ge28.27M-o(m),\label{pivotneed}\\
+ \Omega_{\Jt}\le3M&\ \Longrightarrow\
+   \E_{\ev}|\Lambda\cap\Om_{\Jt}|\ge3.27M-o(m).\label{allneed}
+\end{align}
+
+\textbf{Proof.} At a pivot node without both outcomes, at most one selected digit avoids $\Nf$. This includes rank zero. Otherwise, outside $\Lambda$ use the first delay of weight at least $\delta_0$. Against this reference the forecast specifies the digit. By [1, (25)] at $\epsilon=1/2$ and Jensen, the mean sum of error weights for delay $a$ is at most
+\[
+               M\big((a+1)z_*+\rho\big)/\log(9/8)
+\]
+after summing the progressions. Divide by $\delta_0$, add over the delays and allow $N$ extra errors. The total is $o(m)$. As on page~\pageref{aggregate} this costs $o(m)$ bits. The same predictor works given the extra pasts. Apply Theorem~5 to the complement of $\Om_S$, then use (\ref{sum}) and (\ref{halfprice}). \hfill$\square$
+
+\newpage
+\section{When another word reveals the choice early}\label{early}
+With the hypotheses of Corollary~7 write $U_j$ for the earlier times in the other two slots, including their initial $b_i$ terms. The information they supply about the current digit is
+\begin{equation}
+ I_{\rm early}=\sum_{j<r} I_{\ev}(d_j\,;\,U_j\mid\FF_j^{\{\pv\}},R)
+                  =V_{\{\pv\}}-V_{\Jt}\ge0 .\label{advance}
+\end{equation}
+Here $I$ denotes conditional mutual information in bits. Each difference is a decrease of entropy after the additional disclosure. Up to $o(m)$ the whole sum comes from $\Lambda$, which is known before observing $d_j$.
+
+\topic{Corollary 8. A restriction using only the old variation hypothesis}
+If $\Omega_{\{\pv\}}\le M$ then
+\begin{equation}
+ \boxed{\displaystyle
+       I_{\rm early}+\E_{\ev}|\Lambda\cap\Om_{\Jt}|
+                           \ \ge\ 28.27M-o(m).}\label{split}
+\end{equation}
+If the second term is $o(m)$, the auxiliary slots together contribute at least $2.29M-o(m)$ to the variation in the joint decoding order.
+
+\textbf{Proof.} Use the pivot entropy lower bound on page~\pageref{tail}, (\ref{advance}) and Corollary~7. If the intersection is small, $V_{\Jt}=o(m)$, so
+\[
+       \Omega_{\Jt}\ \ge\ \frac{40.7795-3(1.34)}{11.16}M-o(m)
+                          >3.29M-o(m).
+\]
+The contribution of the pivot in the three-word order is at most $\Omega_{\{\pv\}}$ by concavity of $D(\pi)$ under the extra conditioning. Subtraction gives the claim. \hfill$\square$
+
+\callout{A disagreement of the three excluded digits at a pivot choice cannot simply erase that choice from the entropy count. The other two lists of odd times may already distinguish the paths. In that case they must transmit the missing information through their earlier even displacements.}
+\newpage
+\section{Which powers of four can vary?}\label{delays}
+Here is an arithmetic interpretation of the triple in Lemma~1. In slot $i$ choose a delay $0\le a<j$ and put $l=j+b_i-a-1$. Disclose the times before $l$, then $\beta_{i,l}$, $q_{i,l}\bmod 3^a$ and the intervening zero counts up to rank $j+b_i-1$. Use such a disclosure in each slot, with the delays allowed to differ.
+
+\topic{Lemma 9. One vector of next half trits}
+With $B,R$ and these disclosures fixed, (\ref{align}) specifies at most one simultaneous vector of the next trits
+\[
+                  \floor{q_{i,l}/3^a}\bmod3\qquad (i=1,2,3).
+\]
+Use the chosen $a,l$ separately for each entry.
+
+\textbf{Proof.} If the half at $l$ changes by $\Delta\ne0$, then $3^a\mid\Delta$. All the times from $l$ through $l+a$ change by $-2\Delta$. The change of the corresponding partial link sum is
+\begin{equation}
+  3^l(4^{-\Delta}-1)\sum_{w=0}^{a}3^w2^{a_{l+w}(Y_i)} .\label{power}
+\end{equation}
+The sum is a unit modulo three. The valuation of $4^{-\Delta}-1$ is $1+\operatorname{ord}_3\Delta$, by successive cubing and the geometric sum for exponents prime to three. Thus the change vanishes modulo $3^{j+b_i}$. The pivot therefore fixes the same lower $j$ trits of $Ag$ for all the alternatives. After division by $3^{j+b_i}u_i$ the residue changes exactly when the next trit of that half changes. Now use (\ref{align}). \hfill$\square$
+
+For a common delay $a$, the product proof works with these first disclosures and the full reference, testing every $a+1$ ranks. Previous factors are then known. With $t_j$ weighting, a successful test at level $1-\delta$ requires at least that mass on the prescribed vector. The block test withholds more information. Conditioning on the intervening zero counts can change the measured concentration.
+
+\newpage
+\section{Which partner can still branch?}\label{roles}
+Fold the pivot cell of either draw into a single label
+\[
+                    Z_j=O_j+d_j=C_{\pv,j}+2O_j\quad\text{in }\trit.
+\]
+It identifies the digit given that draw's detailed past. At a choice with pivot carry $c_0$ and sign coefficient $s_0$, its two values are $c_0,c_0-s_0$. Lemma~1 forces the reference to use the third value $c_0+s_0$.
+
+\topic{A test depending on only one draw}
+At each key use the same rule on either draw $x$. Look just at its cells $(O_l,d_l)$ for $l<c$, where $c=\max(0,j-L+1)$. Under the original partner law at $K$, let $D_j(x)=1$ if
+\begin{equation}
+       \max_z\Pr(Z_j=z\mid K,(O_l,d_l)_{l<c})<1-\delta .\label{diffuse}
+\end{equation}
+Call that prefix diffuse. Otherwise a single label predicts $Z_j$ with error probability at most $\delta$.
+
+Define the set of ranks
+\[
+          \mathcal U_S=\{j\in\Om_S:D_j(\omega)=1\}.
+\]
+Every rank in $\mathcal U_S$ has $D_j(R)=0$. Indeed, the reference distribution in (\ref{dot}) uses exactly this reference prefix. A value of $\Pi_{j,L}^S$ at least $1-\delta$ requires a reference label of mass at least $1-\delta$.
+
+\callout{Switching the order of the two draws gives disjoint sets of ranks on the very same comparison. A first choice carrying substantial entropy needs a diffuse first prefix and a predictable reference prefix. They cannot have identical cell records up to the start of the block.}
+
+Write $\gamma_{K,j}=\Pr(D_j=1\mid K)$. Independently resampling both partners at that key gives the simple bound
+\begin{equation}
+           \E|\mathcal U_S|\le
+              \sum_{j<r}\E_K\big[\gamma_{K,j}(1-\gamma_{K,j})\big].
+ \label{opposite}
+\end{equation}
+We next include the actual sizes of the two branches at each eligible past.
+
+\newpage
+\section{An unselected weighted count}\label{capacity}
+Use the original law to form the following two numbers and an entropy bound, taking the last expression to be zero at $H_S=0$.
+\begin{equation}
+ H_S=\E|\mathcal U_S|,\qquad
+ U_S=\E\sum_{j\in\mathcal U_S}t_j,\qquad
+ \mathcal C_S=H_S\ent(U_S/H_S).\label{capacitydef}
+\end{equation}
+Both $H_S$ and $U_S$ are sums over the original keys and witnesses. They require no membership test for $\ev$ and no estimate of its probability. We have $0\le U_S\le H_S/2$.
+
+\topic{Theorem 10. An upper bound on the weighted population}
+Let $e$ be as on page~\pageref{aggregate} and let
+\[
+              e'=e+Lz_*+31576\log(1+\delta).
+\]
+For any selection $\ev$ and any one block length,
+\begin{equation}
+ \boxed{\displaystyle
+     \pa\big(V_S-M\ph(e')\big)
+        \le \E\sum_{j\in\mathcal U_S}\ent(t_j)
+        \le \mathcal C_S.}\label{transfer}
+\end{equation}
+
+\textbf{Proof.} On a first prefix with $D_j(\omega)=0$, predict the most probable label given that prefix. Charge a miss if the label is wrong. The detailed past identifies a unique digit for a correct label, so the digit prediction costs at most these misses. Let $X$ count them, zeroing the cost on diffuse prefixes. Before each block the conditional mean of two to the power of its single miss indicator is at most $1+\delta$ given the key and the earlier first cells.
+
+On each class modulo $L$ all previous miss indicators are known then. Iteration bounds the mean of $2^{X_{\mathcal P}}$ by $(1+\delta)^{|\mathcal P|}$. Conditional Jensen on $\ev$ and addition give
+\[
+          \E_{\ev}X\le L\log(1/\pa)+r\log(1+\delta).
+\]
+Together with page~\pageref{aggregate} this bounds the digit entropy outside $\mathcal U_S$ by $M\ph(e')$. The remaining comparison of the two laws is on the next page.
+
+\newpage
+\section{Transferring the branch weights}\label{criterion}
+At each node $(\FF_j^S,R)$ let $a$ be the selected fraction, $\pi_1$ the selected law of the digit and $\pi_0$ the unselected law there. Entropy concavity gives
+\[
+            a\HH(\pi_1)\le\HH(\pi_0)=\ent(t_j).
+\]
+Take the left side as zero when $a=0$. The equality uses independence of the reference given $K$. Membership in $\mathcal U_S$ is known at this node. Sum the last display over eligible nodes with their original masses. This bounds the remaining entropy multiplied by $\pa$. A second application of concavity over all eligible nodes and ranks gives the last inequality in (\ref{transfer}). \hfill$\square$
+
+\topic{Corollary 11. A sufficient estimate on original placements}
+Suppose $\eta\ge-o(1)$, $\rho=o(1)$, $\pa$ is bounded below and $\delta\to0$ slowly enough that $(Lz_*+\rho)/\delta\to0$. Taking $\epsilon=1/2$ makes $\ph(e')=o(1)$. By (\ref{sum}), (\ref{halfprice}) and (\ref{transfer}),
+\begin{equation}
+ \pa\big((40.7795+\eta-1.34|S|)M-11.16\Omega_S\big)
+                \ \le\ \mathcal C_S+o(m).\label{raw}
+\end{equation}
+In particular $\Omega_{\{\pv\}}\le M$ forces $\mathcal C_{\{\pv\}}\ge28.27\pa M-o(m)$. The three-slot version at $\Omega_{\Jt}\le3M$ forces $\mathcal C_{\Jt}\ge3.27\pa M-o(m)$. Either count is at most the right side of (\ref{opposite}).
+
+\topic{A criterion that does not involve the selection}
+For fixed $L$ the condition
+\[
+         \lim_{\delta\downarrow0}\limsup_{m\to\infty} U_S(L,\delta)/m=0
+\]
+suffices in each variation range. Indeed $H_S\le r$ and $H_S\ent(U_S/H_S)\le r\ent(U_S/r)$. One may first take $m$ large at fixed $\delta$ in (\ref{transfer}), then let $\delta$ decrease. Thus the unresolved test counts the \emph{less frequent} alternatives weighted by the original terminal multiplicities.
+\newpage
+\section{Charging the early information before selection}\label{charge}
+So far the term $I_{\rm early}$ has depended on the selection. It can also be bounded with the unselected terminal tables. At rank $j$ let $\nu_j^0,\mu_j^0$ be the digit laws under the original measure given $(\FF_j^{\{\pv\}},R)$ and $(\FF_j^{\Jt},R)$ respectively. Write $\nu_j^1,\mu_j^1$ for their selected versions. Here the superscripts label probability laws. Use $D_2$ for relative entropy in bits.
+
+\topic{Theorem 12. Information transfer at the original nodes}
+For any indicators $J_j^*$ known from the pivot past and $R$, put $P=\pa$, $b=\log(1/P)$, and
+\[
+     I^*_{\rm early}=\E_{\ev}\sum_{j<r}J_j^* D_2(\mu_j^1\Vert\nu_j^1).
+\]
+Then
+\begin{equation}
+ P I^*_{\rm early}
+ \le \E\sum_{j<r}J_j^* D_2(\mu_j^0\Vert\nu_j^0)
+                         +Pb+\sqrt{40rPb} .\label{infotransfer}
+\end{equation}
+The last two terms are $o(m)$ even uniformly in $P$, since $P\log(1/P)$ is bounded. No independence of the three words is needed.
+
+\textbf{Proof.} The two pasts are nested. Averaging $\mu_j^1$ given the smaller one gives $\nu_j^1$, so replacing $\nu_j^1$ by $\nu_j^0$ increases the selected mean divergence by the weighted divergence of those two pivot laws. Put $f_j(x)=\log(\mu_j^0(x)/\nu_j^0(x))$ on the support of $\mu_j^0$ and zero elsewhere. We have
+\[
+ D_2(\mu_j^1\Vert\nu_j^0)=D_2(\mu_j^1\Vert\mu_j^0)
+                                   +\sum_x\mu_j^1(x)f_j(x).
+\]
+In the joint decoding order on page~\pageref{debt} the mean sum of the first divergences is at most $b$ by the chain rule. They are a subset of the stages of the divergence from the original pair law, which equals $b$ on conditioning. Replacing $\mu_j^1$ by $\mu_j^0$ in the last sum gives a nonnegative divergence, whose weighted mean times $P$ is bounded by its original mean. We control the replacement error next.
+
+\newpage
+\section{Why rare branches do not spoil the transfer}\label{rare}
+There is no lower bound on a positive branch probability. Use the binary support to control the logarithms in the mean. For a law $\pi$ on at most two points,
+\[
+       \sum_x\pi(x)\log^2\pi(x)
+           \le 2\max_{0\le t\le1}t\log^2 t
+           =8/(\exp(2)\ln^2 2)<2.26 .
+\]
+The original law averages $\mu_j^0$ to $\nu_j^0$ at the pivot past. Expanding a squared difference with $(x-y)^2\le2x^2+2y^2$ therefore gives
+\[
+                  \E\sum_x\mu_j^0(x)f_j(x)^2<10.
+\]
+Each of $P\E_{\ev}\sum_x\mu_j^i(x)f_j(x)^2$, for $i=0,1$, is bounded by that same original expectation. For $i=1$ first undo the conditional average over the actual digit, then drop the selection on a nonnegative quantity.
+
+\topic{Summing over the entire history}
+Suppress the indices of the two laws. Factor the difference of probabilities as $(\sqrt{\mu^1}-\sqrt{\mu^0})(\sqrt{\mu^1}+\sqrt{\mu^0})$. The squared distance of the square roots is at most $D_2(\mu^1\Vert\mu^0)$ by $-\ln x\ge1-x$ applied to the square-root ratio. Cauchy--Schwarz bounds the absolute replacement cost by the product
+\begin{align*}
+ &\left(P\E_{\ev}\sum_{j,x}(\sqrt{\mu_j^1(x)}-\sqrt{\mu_j^0(x)})^2\right)^{1/2}\\
+ &\hspace{12pt}\cdot
+ \left(2P\E_{\ev}\sum_{j,x}(\mu_j^1(x)+\mu_j^0(x)) f_j(x)^2\right)^{1/2}
+                      \le\sqrt{Pb}\sqrt{40r}.
+\end{align*}
+The first factor uses the same chain rule as before. This proves (\ref{infotransfer}). \hfill$\square$
+
+\callout{The probability cost is paid along one full three-word decoding. Paying for the choice of event separately at every rank would give a linear error for a selection of fixed positive probability.}
+
+\newpage
+\section{A single count for both mechanisms}\label{single}
+Abbreviate $\mathcal U_{\{\pv\}}$ to $\mathcal U_p$ and $\mathcal U_{\Jt}$ to $\mathcal U_3$. Compute the following quantity entirely under the original partner law.
+\begin{equation}
+ \mathcal T=\E\sum_{j\in\mathcal U_p}
+ \left[D_2(\mu_j^0\Vert\nu_j^0)+
+                   \ind_{j\in\mathcal U_3}\HH(\mu_j^0)\right].\label{T}
+\end{equation}
+The first term counts information already available from the other two lists. The second charges remaining choices that pass the triple test.
+
+\topic{Corollary 13. Transferring the pivot entropy}
+For any selection, with $e'$ as in Theorem~10,
+\begin{equation}
+ P\big(V_{\{\pv\}}-2M\ph(e')\big)\le\mathcal T+Pb+\sqrt{40rPb}.
+ \label{singlebound}
+\end{equation}
+Indeed the entropy outside $\mathcal U_p$ costs at most $M\ph(e')$. Inside, decompose the pivot entropy into the information of Theorem~12 with $J_j^*=\ind_{j\in\mathcal U_p}$ and the remaining joint digit entropy. The latter outside $\mathcal U_3$ costs at most another $M\ph(e')$. Use the node concavity proof on page~\pageref{criterion} inside the intersection.
+
+\topic{Reading the first term as a matching problem}
+At a pivot node let $Q_0,Q_1$ be the two original distributions of the earlier auxiliary times given the respective digits. Match their common masses. The unmatched fraction is
+\[
+                 \tau=1-\sum_u\min\{Q_0(u),Q_1(u)\}.
+\]
+The mean divergence there is at most $\tau\HH(\nu_j^0)$. Indeed one can first toss a coin of bias $\tau$ independently of the digit. On the common part, sample the normalized overlap regardless of the digit. Only the remaining part can reveal information. The cases $\tau=0,1$ follow directly.
+
+Consequently $0\le\mathcal T\le\mathcal C_{\{\pv\}}$, by averaging the entropy decomposition at the pivot. Also $\mathcal T\le\mathcal C_{\Jt}+\E\sum_{j\in\mathcal U_p}\tau\HH(\nu_j^0)$. Both bounds keep the original inverse placement weights.
+\newpage
+\section{Testing the terminal equations at length 52}\label{finite}
+The next experiments use $m=52,\ k=33$ and the reduced depth $h=4$, giving $A=2^{56},D=3^{33},G=3^{31}$. Use the exact quotient at this depth. The five pieces have lengths, weights and first minima
+\[
+ (4,3,0),\quad(7,5,0),\quad(20,12,20),\quad(11,7,0),\quad(10,6,10).
+\]
+Their list sizes are $2,7,11433,30,30$. Only the middle words differ within a placement. Encode them as integers with the earliest parity in the low bit. The middle contribution to the residue modulo $D$ is $3^{13}$ times
+\[
+                      p(w)=[2^{-45}C(w)]_{3^{20}} .
+\]
+Here $C(w)$ uses local times. The middle starts at time 11 and thirteen ones follow it. The phases $p(w)$ on the list are distinct.
+
+\topic{Four layers and one common face}
+Use six shared middle words including an anchor. Adjoin a triple of private words for each of $P,R,X,Y$, with $R$ here naming the reference triple. Each nine determines its key by actual link differences. For the two early pieces and each layer form the $30$ by $30$ tail table where all nine quotients agree. Repeatedly remove rows and columns with fewer than six remaining cells. A face uses both first choices and two second choices, together with one tail cell present at all four corners. The quotient may depend on the corner.
+
+Check both the intersection of the four layers' face sets and the stronger test of intersecting the raw tables before pruning. The second test provides common faces even with the same surviving rows and columns.
+
+\topic{The signed test}
+For $P$ paired with each other layer, check all equal-cardinality subset-sum coincidences among the twelve remainders. After subtraction, the shared coefficients must vanish, the two private coefficients at each slot must cancel, and the form on the second triple must annihilate the direction. This tests the signed relations of height one. These finite examples do not impose the asymptotic size or loss bands.
+
+\newpage
+\section{A choice with three matching carries}\label{first}
+The first example comes from [1, p.~26]. The next two were found by retaining a pivot comparison and searching the phase list for two more coordinates with the same three scalar shifts. The table gives the shifts in phase units. For a positive direction vector $v^0$, the whole-word remainder differences from $P$ are $3^{13}t v^0$. Hence $g=3^{13}|t|$ and $v=\operatorname{sgn}(t)v^0$ for the partner.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Case&$v^0$&$t_R$&$t_X$&$t_Y$&Common faces\\\midrule
+1&$(1,1,1)$&$-9015138$&$-18797589$&$-68991426$&530\\
+2&$(1,1,1)$&$42870060$&$3688011$&$24072471$&3218\\
+3&$(3,1,1)$&$53881848$&$14699799$&$63664299$&3\\\bottomrule
+\end{tabular}
+\end{center}
+The face counts agree for both pruning orders. All three partners have the same orientation within each case. The comparisons $X,R$ and $Y,R$ have $N_c=0$ over all 33 ranks and have both a cancellation and a carry-only failure.
+
+\topic{Case 1 at rank 20}
+The actual middle words are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+Layer&First&Second&Third&Carry vector&$d_{20}$\\\midrule
+$P$&116351&312959&59007&---&---\\
+$R$&122267&318875&64923&$(2,2,2)$&0\\
+$X$&121323&317931&63979&$(0,0,0)$&0\\
+$Y$&121277&317885&63933&$(0,0,0)$&1\\\bottomrule
+\end{tabular}
+\end{center}
+All three lists for $X,Y$ first differ at rank 20. The excluded digit is 2 in every slot and the reference target is 2. Thus the two actual choices give $\Lf,\Bf$ against that reference. At a fixed common face each has positive probability. This verifies that a simultaneous arithmetic choice is possible even after the exact terminal and signed tests.
+
+\newpage
+\section{Two ways to see the choice earlier}\label{other}
+Write $(l_1,l_2,l_3)$ for the first actual ranks where the earlier times of $X$ and $Y$ differ in the three slots. The compared pivot rank is $j=l_{\pv}$. We list the carries \emph{at the reading ranks} $j+b_i$, which need not equal $j$. The last columns give totals over the whole comparison against $R$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rcccrccrr@{}}
+\toprule
+Case&$(l_1,l_2,l_3)$&$j$&Layer&Carries&$T_j$&Outcome&$L_c$&$B_c$\\\midrule
+1&$(20,20,20)$&20&$X$&$(0,0,0)$&2&$\Lf$&3&7\\
+ &&&$Y$&$(0,0,0)$&2&$\Bf$&2&7\\\addlinespace
+2&$(17,13,13)$&17&$X$&$(0,0,0)$&1&$\Lf$&1&11\\
+ &&&$Y$&$(0,2,1)$&1&$\Bf$&1&11\\\addlinespace
+3&$(17,18,18)$&18&$X$&$(2,0,0)$&2&$\Bf$&1&9\\
+ &&&$Y$&$(1,0,0)$&2&$\Lf$&5&5\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Case 2}
+Both auxiliary slots distinguish the choices four ranks before the first slot. The differences at rank 13 are even, consistent with the common lower digits. A pivot-only choice need not be a choice after the other two pasts have been disclosed.
+
+\topic{Case 3}
+The pivot is the second slot. The first coordinate is divisible by three. It reads $d_{18}$ at rank 19, and its time has changed already at rank 17. Treating all three reading ranks as 18 would use the wrong carry equation.
+
+\callout{For a direct information test restrict to the three directed pairs from $P$, fix one common face and the reference $R$, and select $X,Y$ as alternatives. In all three cases the pivot digit has positive conditional entropy at $j$. With all three pasts given, that entropy remains unchanged in case 1 and drops to zero in cases 2 and 3.}
+
+\newpage
+\section{How much switch weight survives?}\label{graph}
+Use the whole graph of [3, pp.~22--24], with 38 first keys, 1,014 directed pairs and 28,310 ordered comparisons. Give each comparison mass $1/(1014T_K)$ and use independent uniform allowed faces. There are 992 separated comparisons with total probability $3.50953\%$. In this graph the three private pieces are $u+2^{13}v$ with $v=14,38,7$. The nine varying reverse ranks $16$ through $24$ are copies across the slots. Giving the other pasts here adds no information.
+
+At each rank group separated draws by first key, first face and orientation, earlier times and reference. For group masses $u,w$ of $\Bf,\Lf$ under the original law, add $2uw/(u+w)$, zero at an empty group. This gives $.0048198353$ over all ranks, or $.13734$ conditional on separation.
+
+\begin{center}
+\begin{tikzpicture}[x=2.54cm,y=.046cm]
+\foreach \y in {0,25,50,75,100}{
+ \draw[slate!22] (-.49,\y)--(4.49,\y);
+ \node[anchor=east,text=slate,font=\sffamily\footnotesize] at (-.54,\y) {\y\%};}
+\foreach \x/\y/\lab/\foot in {0/77.8/77.80/Single gaps,1/38.29/38.29/1 rank,2/1.31/1.31/2 ranks,3/0/0/4 ranks,4/0/0/9 ranks}{
+ \ifnum\x=0 \def\barcol{slate}\else \def\barcol{sea}\fi
+ \fill[\barcol] (\x-.28,0) rectangle (\x+.28,\y);
+ \node[above,text=\barcol,font=\sffamily\bfseries\small] at (\x,\y) {\lab};
+ \node[below,text=ink,font=\sffamily\small] at (\x,-2) {\foot};}
+\end{tikzpicture}
+
+{\small\color{slate}Fraction of separated switch weight passing each test.}
+\end{center}
+
+The first test holds $R$ fixed and asks for probability one in every single-gap test of Lemma~9 on the varying ranks. The other tests hide blocks as on page~\pageref{block} and require $\Pi_{j,L}^S\ge.9$. Requiring one instead gives the same four totals here. Each bar is computed separately. A zero says that no measured switch passed that test. The separated histories themselves are still present.
+
+\newpage
+\section{The count before imposing separation}\label{rawtable}
+On exactly the same graph use all original comparisons in (\ref{capacitydef}). The next table uses $\delta=.1$. The units of $H_S,U_S$ are expected counts per comparison. The last two columns are in bits. The two pasts convey the same information here. Thus $\tau=0$ and (\ref{T}) sums the binary entropies $\ent(t_j)$ on $\mathcal U_S$. The bound $\mathcal C_S$ pools the branch weights before taking the entropy.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$&$H_S$&$U_S$&$\mathcal T$&$\mathcal C_S$\\\midrule
+1&.10333240&.02985817&.07875946&.08962685\\
+2&.02412663&.00652964&.01725213&.02032384\\
+4&.00076797&.00008113&.00028379&.00037371\\
+9&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+At length four the \emph{unselected} count still has contributions at ranks 20 and 21. The selected switch weight is zero there. A reduction to the unselected count can therefore lose information even on a small graph.
+
+\topic{Why the last row vanishes}
+At length nine all varying earlier cells are hidden at every varying rank. All earlier fixed cells have the same values on both sides. Consequently the two draws use the same distribution in (\ref{diffuse}) and cannot have opposite roles. After the last varying rank the digit is already determined at the detailed past. The zero in this row is automatic for this construction.
+
+\topic{What the graph does and does not test}
+The four-rank result in the chart uses actual counts at different prefixes. It is stronger evidence of a restriction than the automatic zero at length nine. But $h=4$ and the repeated middle pieces make the experiment much smaller than the full problem. In the asymptotic test $L$ cannot simply be taken equal to $r$ for an arbitrary positive-mass event. The term $L\log(1/\pa)$ in the proof could then be of order $m$. Moreover cases 2 and 3 on page~\pageref{other} show that the extra information from the two auxiliary pasts can be substantial even for a single literal choice.
+
+\newpage
+\section{What remains to prove}\label{open}
+The result sought in [1, (29)] is the cumulative estimate
+\begin{equation}
+       \E\big[(B_c+N_c)\one_{J>20M}\big]
+                        \ \stackrel{?}{\le}\ 91.30M+o(m). \label{remaining}
+\end{equation}
+Equation (30) there concerned a part of this population with few simultaneous disagreements and little even variation in the pivot. For that part, on a subsequence of positive probability, (\ref{split}) requires either many actual three-word choices or earlier information about those choices. For $L=o(m)$ and $\delta\to0$ as on page~\pageref{criterion}, Corollary~13 now gives
+\begin{equation}
+ \boxed{\displaystyle
+       \mathcal T\ \ge\ 28.27\pa M-o(m).}\label{last}
+\end{equation}
+Here $\Omega_{\{\pv\}}\le M$ and $\eta\ge-o(1)$. Use the entropy bound on page~\pageref{tail} and $\ph(e')=o(1)$ in (\ref{singlebound}). All weights on the left of (\ref{last}) are evaluated before selection. In particular, a uniform $\mathcal T=o(m)$ would eliminate this part of the population. No common root for the reference has been assumed.
+
+\topic{Two precise counting problems}
+\begin{itemize}
+\item Bound $U_{\Jt}$ in (\ref{capacitydef}) on genuine key tables. A contribution requires the three excluded digits to agree, the reference to hit their target and contrasting degrees of predictability at the same key. A bound $U_{\Jt}=o(m)$ would rule out $\Omega_{\Jt}\le3M$ in this regime.
+\item To use just the old pivot hypothesis, bound the unmatched masses on page~\pageref{single} as well. It suffices to show $\E\sum_{j\in\mathcal U_p}\tau\HH(\nu_j^0)=o(m)$. On the repeated-coordinate graph $\tau=0$. In the three-partner examples 2 and 3 the two alternatives have disjoint auxiliary pasts at the displayed rank. A direct estimate of $\mathcal T$ could use both restrictions together.
+\end{itemize}
+
+\callout{The exact quotient gives the stopping time and enforces one displacement across the three words. It does not yet bound the two contributions to $\mathcal T$ sufficiently. Large pivot variation and many simultaneous disagreements also remain possible. Equation (\ref{remaining}), the rank-two population estimate and the uniform ATG price target $45m+o(m)$ remain open.}
+
+\newpage
+\section{Reproduction and references}\label{repro}
+From the repository root run \texttt{make reproduce-triple-carries} to repeat the search, regenerate both tables, compare with the stored copies and run the independent checks. Use \texttt{make triple-carries} to build this note.
+
+\topic{Files and conventions}
+\begin{itemize}
+\item \texttt{src/search\_triple\_carries.py} finds the two examples with early displacements by extending actual pivot comparisons from the graph. It checks translated phases and searches for six shared words and a common face. It is a construction, without a claim of exhaustiveness.
+\item \texttt{src/triple\_carries.py} stores the shared phases and produces both tables. In \texttt{data/triple\_forks.csv}, layers 0--3 are $P,R,X,Y$. The three middle words are followed by table and face counts, the pivot rank, first different ranks, the carry vector at the reading ranks, target, digit and outcome. Codes $0,1,2,3$ mean $\Qf,\Bf,\Lf,\Nf$. Use $-1$ for inapplicable outcomes and counts on $P$.
+\item In \texttt{data/triple\_weights.csv}, columns ending in \texttt{\_ppb} are unconditional contributions in billionths, rounded separately. The single-gap columns use the first delay, the first two or all available varying delays. The eight prior columns give $H_S,U_S$. The final four give $\mathcal T$ in billionths of a bit. We sum rational probabilities and enclose the logarithms before rounding the totals.
+\item \texttt{src/check\_triple\_carries.py} bounds the constants with rational arithmetic and tests all 486 combinations of pivot sign coefficient, three exclusions and reference cell. It uses whole links, explicit sets of terminal cells and direct comparisons at both alternatives to check the tables. The whole-word checks include all corners of one common face per example.
+\end{itemize}
+
+\topic{Earlier notes in this repository}
+\begin{enumerate}[label={[\arabic*]}]
+\item \old{separated}{Cancellations and carry failures}. Selection law, delayed tests and equation (30) on page 27.
+\item \old{carry-windows}{Signed carry windows}. Arithmetic of the trits and carries.
+\item \old{divisor-lists}{Common divisors across progressions}. Line directions, counts and the original key graph.
+\end{enumerate}
+\end{document}
