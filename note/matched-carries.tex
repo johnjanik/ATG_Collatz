@@ -1,0 +1,821 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Matching the auxiliary histories},pdfsubject={Where the entropy of two Collatz alternatives goes}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Matching the auxiliary histories}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rank two and the terminal quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\trit}{\mathbb F_3}
+\newcommand{\old}[2]{\refnote{ee53051c9a1dafef149092c9637525213eae3d77}{#1}{#2}}
+\newcommand{\ev}{\mathcal A}
+\newcommand{\pv}{\star}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ut}{\mathcal U}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Sct}{\mathcal S}
+\newcommand{\Ls}{\mathcal L}
+\newcommand{\EE}{\mathcal V}
+\newcommand{\Div}{D_2}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Matching the auxiliary histories\par}
+{\sffamily\large\color{sea}Where the entropy of two Collatz alternatives goes\par}
+\section{The answer to equation (33)}
+Equation (33) of [1, p.~29] gives a necessary lower bound on $\Tot$, a weighted count on the original terminal tables. Corollary~13 there suggested matching the earlier histories in the other two private words. This note tests exactly how much such matching can save.
+
+\callout{At perfect carry concentration, matching only moves information between the two terms. Their sum is the full eligible pivot entropy. Near perfect concentration, a change of threshold controls the difference uniformly, even for simultaneous tests of every shorter length.}
+
+\topic{Results}
+\begin{itemize}
+\item Theorems~1--3 give the accounting identity and reduce asymptotic vanishing of $\Tot$ to a product of two one-draw counts. The product uses six possible pairs of cells and the original multiplicities, with no matching optimization.
+\item At the actual entropy depth, Theorem~4 bounds the late contribution using the common quotient. Of the $28.2795M$ bits forced in the selected law, at least $24.600M-o(m)$ must occur while the remaining ternary range still exceeds $10M$ bits, up to rounding. Here $M=10^{-6}m$.
+\item Theorem~5 constructs genuine words with $\Tot=50M+O(1)$ at logarithmic depth. A choice of blocks assigns this total to either term in any limiting proportion. The quotient and four corners are exact.
+\item Theorem~6 returns to full depth. Under the selection hypotheses, equation (\ref{test57}) forces positive mean gain after taking the least favorable of 57 disjoint observations on each comparison.
+\end{itemize}
+
+Theorem~5 uses a restricted witness table. The full-depth estimate $\Tot=o(m)$ and the uniform price bound remain open. Page~\pageref{open} gives the remaining count.
+
+\newpage
+\section{The integer and its three readings}\label{setup}
+Use binary logarithms, $\alpha=\log 3$, $p_0=1/\alpha$, $k=\ceil{p_0m}$, $D=3^k$ and $A=2^{m+h}$. Except in the examples the depth is $h=\floor{m\ent(k/m)}$ with $\ent$ binary entropy. As in [1], put
+\[
+ V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},
+ \qquad r=\floor{\log_3(2V+1)},\qquad G=3^r .
+\]
+A word $X$ specifies the successive parities of the shortcut map, with the odd step $(3x+1)/2$ and the even step $x/2$. Write $W_X(t)$ for the number of ones strictly before $t$ and require $W_X(m)=k$, $e_t=\alpha W_X(t)-t\ge0$. List the times of the ones in decreasing order as $a_l(X)$, starting at rank zero. Define the link and exact quotient by
+\[
+ C(X)=\sum_{l<k}3^l2^{a_l(X)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\qquad 0\le\nu<G.
+\]
+All brackets denote least residues. A word is genuine because the first $m$ parities and the binary input residue correspond bijectively. Given $z,\nu$, the link has $O(m)$ lifts by $C(X)\le kD/3$. Each gives the input $[-C(X)/D]_{2^m}$.
+
+\topic{The common displacement}
+Two keys have six shared words and private triples $P,Y$, all at one quotient. In the directed rank-two class of [1] there is a primitive direction $v$ with nonzero entries such that
+\begin{equation}
+   \nu(Y_i)-\nu(P_i)=v_i g,\qquad
+   C(Y_i)-C(P_i)\equiv A v_i g\pmod D,\qquad 0<g<G .
+   \label{link}
+\end{equation}
+Write $v_i=3^{b_i}u_i$ with $3\nmid u_i$, and take the least $i$ with $b_i=0$ as pivot $\pv$. The first $r$ trits $d_j$ of $[Ag]_D$ determine $g$ and hence all three words up to polynomial ambiguity at a fixed base.
+
+\newpage
+\section{One partner law through all ranks}\label{law}
+Retain the original keys, family, fine profile, terminal tables and surviving placements of [1, pp.~2--3]. For $n$ directed pairs let $T_K$ count the partners at first key $K$. Sample $K$ with probability $T_K/n$. Draw $\omega,R$ independently at that key, each a uniform partner followed by one of its uniform original placements. The base $B$ of $\omega$ fixes $K,P,v$, the six shared words, family, changes and bin. The reference $R$ uses its own base and pivot.
+
+\topic{The two pasts}
+At rank $j<r$ let $\FF_p$ contain $B$ and the pivot times in $Y$ before rank $j$. Enlarge it to $\FF_3$ by including the other two lists before ranks $j+b_i$. Denote these extra lists by $U$. In [1] $r+b_i\le k$ eventually. Put $l_i=j+b_i$ and $\Delta_{i,l}=2^{a_l(Y_i)}-2^{a_l(P_i)}$. In $\trit$ the incoming carry, sign term and digit satisfy
+\begin{align}
+ C_i&=u_i^{-1}\frac{\sum_{l<l_i}3^l\Delta_{i,l}-v_i[Ag]_{3^j}}{3^{l_i}},
+ &s_i&=u_i^{-1}(-1)^{a_{l_i}(P_i)},\nonumber\\
+ O_i&=u_i^{-1}\Delta_{i,l_i}\in\{0,s_i\},
+ &d_j&=C_i+O_i.\label{trit}
+\end{align}
+Divide in the integers before reducing. This follows by (\ref{link}). The pivot past determines the lower $j$ trits. At the pivot write $c=C_\pv$, $s=s_\pv$, $O=O_\pv$. Primes refer to $R$.
+
+At fixed $\FF_p$ the two possible cells $(O,d_j)$ are $(0,c),(s,c+s)$. Both avoid simultaneous disagreement of sign and digit against $R$ precisely if the reference cell belongs to
+\begin{equation}
+          E(s,c)=\{(0,c+s),(s,c)\} .\label{opposite}
+\end{equation}
+One comparison is then a cancellation and the other a carry-only failure. If both digits occur given $\FF_3$, every slot must exclude the same unused trit $c-s$. This last fact is the arithmetic link between the two tests.
+
+\newpage
+\section{Which ranks enter the sum?}\label{tests}
+Let $\nu,\mu$ denote the original conditional digit laws given $\FF_p,\FF_3$ respectively. Here $\nu$ without a word argument is a law. Adding the entire $R$ changes neither. Write $t_p,t_3$ for the smaller of the two masses in each law, zero for a known digit. Let $A_p$ denote (\ref{opposite}) holding at the actual reference cell and $A_3$ its intersection with agreement of the three excluded trits. In particular
+\begin{equation}
+ t_3\ind_{A_3}=t_3\ind_{A_p},\qquad
+       \E[t_3\mid\FF_p,R]\le t_p .\label{dom}
+\end{equation}
+The second inequality is concavity of the smaller mass.
+
+\topic{Withhold the most recent block}
+Fix $L\ge1$ and let $a=\max(0,j-L+1)$. In $\GG_{i,L}$ give the corresponding first past at rank $a$ and the reference cells strictly before $a$. These disclosures constrain the two draws separately. Set
+\[
+   \Pi_{i,L}=\frac{\E[t_i\ind_{A_i}\mid\GG_{i,L}]}
+                    {\E[t_i\mid\GG_{i,L}]} ,
+\]
+using zero when the denominator vanishes. For a draw $x$ use just its key and its own cells before $a$ to predict $Z_j=O+d_j$ under the original law. Call the prefix diffuse if the largest conditional atom of $Z_j$ is less than $1-\delta$.
+
+The event $j\in\Ut_i(L,\delta)$ requires $t_i>0$, $A_i$, $\Pi_{i,L}\ge1-\delta$ and a diffuse first prefix. The opposite pair in (\ref{opposite}) has constant $Z_j$. All tests use the original law, including when subsequently applied to a selection. We consider $0<\delta<1/3$ and also the exact test $\delta=0$.
+
+\topic{The object in [1, equation (30)]}
+Write $\HH$ for entropy and $\Div$ for relative entropy in bits. With ranks always restricted to $j<r$, the count is
+\begin{equation}
+ \Tot=\E\sum_{j\in\Ut_p}
+       \left[\Div(\mu\Vert\nu)+\ind_{j\in\Ut_3}\HH(\mu)\right].
+ \label{T}
+\end{equation}
+The condition defining $\Ut_p$ is known from $\FF_p,R$ at this rank.
+
+\newpage
+\section{What matching can save}\label{identity}
+Define
+\[
+      \PP=\E\sum_{j\in\Ut_p}\HH(\nu),\qquad
+      \Ls=\E\sum_{j\in\Ut_p\setminus\Ut_3}\HH(\mu).
+\]
+The same definitions apply to any prescribed subset of ranks.
+
+\topic{Theorem 1. An exact identity}
+For each length and threshold,
+\begin{equation}
+              \boxed{\Tot=\PP-\Ls.} \label{split}
+\end{equation}
+At $\delta=0$, or at $L=1$ for any threshold, $\Ls=0$.
+
+\textbf{Proof.} Average the divergence in (\ref{T}) at the pivot node. Since $\E[\mu\mid\FF_p,R]=\nu$, its mean is $\HH(\nu)-\E[\HH(\mu)\mid\FF_p,R]$. This gives (\ref{split}). At exact concentration, a pivot block with $\Pi_{p,L}=1$ has no $t_p$ mass on $A_p^c$. By (\ref{dom}) it has no $t_3$ mass on $A_3^c$ either. Its refinement into joint blocks therefore passes on every child carrying positive $t_3$ mass. A child of zero minority mass has zero entropy. When $L=1$ both first pasts are fully available before the test. If $t_3>0$ they ask the same reference question (\ref{opposite}) and have the same conditional reference law. \hfill$\square$
+
+\topic{The overlap in Corollary 13 of [1]}
+Given the two possible pivot digits let $Q_0,Q_1$ be the laws of $U$ and set $\tau=1-\sum_u\min(Q_0(u),Q_1(u))$. The mutual information between digit and $U$ is at most $\tau\HH(\nu)$, by separating out the common part of the two laws. Under perfect matching it is zero and the full entropy remains for the joint test. For disjoint supports the mutual information is the whole entropy and $\HH(\mu)=0$.
+
+\callout{The only saving in (\ref{split}) is a joint child which still admits both digits but fails the joint test. A small unmatched fraction alone gives no upper bound tending to zero for the sum.}
+
+\newpage
+\section{A uniform bound on the loss}\label{sandwich}
+Drop the actual hit and the diffuseness test for the moment. Define
+\[
+ \EE(L,\theta)=\E\sum_{j<r}\HH(\nu)\ind_{\Pi_{p,L}\ge1-\theta},\quad
+ h_*(x)=\ent(\min(x,1/2)).
+\]
+Let $\Tot^\cap$ denote (\ref{T}) with each eligibility set separately intersected over every length $1,\ldots,L$ at the same threshold. Then $\Tot^\cap\le\Tot$. For $0<\theta\le\delta<1/3$ put
+\[
+    b(\theta,\delta)=
+    2h_*\big(\theta/(2\delta)\big)+h_*(\theta/2)+h_*(\delta).
+\]
+
+\topic{Theorem 2. The same histories at all shorter lengths}
+\begin{equation}
+ \boxed{\EE(L,\theta)-r b(\theta,\delta)
+             \le\Tot^\cap(L,\delta)\le\Tot(L,\delta)\le\EE(L,\delta).}
+ \label{sandwichineq}
+\end{equation}
+In particular $b(\delta^2,\delta)\to0$, with no factor depending on $L$.
+
+\textbf{Proof.} Fix $j$ and put $H=\{\Pi_{p,L}\ge1-\theta\}$. Then
+\[
+    \E[\ind_H t_p\ind_{A_p^c}]\le\theta\E[\ind_Ht_p]\le\theta/2.
+\]
+The same upper bound holds with $t_3,A_3$ by (\ref{dom}). For either $i$, reveal the blocks in order $L,L-1,\ldots,1$. This is a nested sequence of disclosures. At the first failure $\Pi_{i,l}<1-\delta$, the conditional $t_i$ mass on $A_i^c$ is at least $\delta$ times all the conditional $t_i$ mass. The first failure and $H$ are known there. Sum over the disjoint first failures to obtain
+\begin{equation}
+ \E[t_i\ind_H\ind_{\{\exists\,l\le L:\Pi_{i,l}<1-\delta\}}]
+                  \le\theta/(2\delta) .\label{stop}
+\end{equation}
+The argument is valid with a vanishing denominator as the relevant mass there is zero. The next page handles the two other eligibility conditions.
+
+\newpage
+\section{A single charge for predictable labels}\label{diffuse}
+At any length the key and first cell prefix are contained in $\FF_p$. Test lengths from $L$ down to 1 and stop the first time the first prefix is not diffuse. Given this record, a mode prediction of $Z_j$ has error probability at most $\delta$. At the detailed pivot past the two possible labels are distinct since $Z_j=c+2O$ in $\trit$. A correct label identifies the digit. Thus
+\begin{equation}
+     \E[t_p\ind_{\{\text{some first prefix is not diffuse}\}}]\le\delta .
+ \label{mode}
+\end{equation}
+Indeed the pivot mode has at most the error of that stopped predictor on the indicated event, which is itself known at the pivot past.
+
+\topic{Completing the proof of Theorem 2}
+For any event $F$, concavity of binary entropy gives
+\[
+      \E[\ind_F\ent(t)]\le h_*(\E[\ind_F t])\qquad(0\le t\le1/2).
+\]
+Start with the pivot entropy on $H$. The actual miss $A_p^c$ loses at most $h_*(\theta/2)$. The failed pivot tests lose at most $h_*(\theta/(2\delta))$ by (\ref{stop}) and the failure of diffuseness at most $h_*(\delta)$ by (\ref{mode}). On the surviving pivot nodes apply (\ref{split}) to the intersections of eligibility sets. Where $t_3>0$, $A_p$ already implies $A_3$, so the loss from joint children costs at most one more $h_*(\theta/(2\delta))$. Sum over the ranks. The upper bounds follow by nonnegativity and (\ref{split}). \hfill$\square$
+
+\topic{Limit of the tests}
+For any prescribed $L=L(m)$, the upper and lower limits as $\delta\downarrow0$ of $\limsup_m\Tot(L,\delta)/m$ agree, and give
+\begin{equation}
+          \lim_{\delta\downarrow0}\limsup_m\EE(L,\delta)/m .\label{lim}
+\end{equation}
+This follows by taking $\theta=\delta^2$ and using monotonicity of $\EE$. It holds for $\Tot^\cap$ too. We do not assume monotonicity of $\Tot$ itself.
+
+\newpage
+\section{Two tables at a first key}\label{product}
+At a fixed key $K$ and rank $j$ draw just one original partner. In the first table group by the first information $x$ before the withheld block, including the base and the pivot times through rank $a-1$. The sign coefficient $s=s(x)$ is known. In a detailed pivot node $u$ inside $x$ let $w_0(u),w_1(u)$ be the two sign masses conditional on $K,x$, including the probability of reaching $u$. Put
+\begin{equation}
+ m_c(x)=\sum_{u:\, C_\pv(u)=c}\min(w_0(u),w_1(u)),
+ \qquad m(x)=\sum_c m_c(x).\label{masses}
+\end{equation}
+In the second table group by the cell prefix $y$ strictly before $a$ at this same key. Let $q_{s,c}(y)$ be the conditional probability of the pair of cells $E(s,c)$ from (\ref{opposite}).
+
+For the six choices $(s,c)\in\{1,2\}\times\trit$ form two numbers
+\begin{align*}
+ A_{K,j,s,c}(\epsilon)
+   &=\E_{x\mid K}\left[m_c(x)
+     \ind_{s(x)=s}\ind_{m_c(x)\ge(1-\epsilon)m(x)}\right],\\
+ B_{K,j,s,c}(\epsilon)
+   &=\Pr_{y\mid K}\big(q_{s,c}(y)\ge1-\epsilon\big).
+\end{align*}
+Use the actual inverse placement weights throughout. Define
+\begin{equation}
+       \boxed{\Sct(L,\epsilon)=
+          \sum_{j<r}\E_K\sum_{s,c} A_{K,j,s,c}(\epsilon) B_{K,j,s,c}(\epsilon).}
+ \label{productcount}
+\end{equation}
+
+\callout{The first table asks how much mass can take the rarer digit with one specified incoming carry. The second asks how often a reference prefix predicts the complementary pair. Each table counts actual partners of the same key. The two prefixes may use different roots.}
+
+No auxiliary past is used in the grouping. Its terminal restrictions remain imposed on every entry.
+
+\newpage
+\section{An equivalent vanishing criterion}\label{equiv}
+\topic{Theorem 3. Six products suffice}
+For $0<\epsilon<1/3$,
+\begin{equation}
+ 2\Sct(L,\epsilon)\le \EE(L,2\epsilon),\qquad
+ \EE(L,\epsilon)\le r h_*\!\left(
+           \frac{\Sct(L,\epsilon)}{(1-\epsilon)r}\right) .\label{prodineq}
+\end{equation}
+Use the second bound for $r>0$. In particular (\ref{lim}) is zero if and only if
+\begin{equation}
+               \lim_{\epsilon\downarrow0}\limsup_m\Sct(L,\epsilon)/m=0.
+ \label{iff}
+\end{equation}
+
+\textbf{Proof.} Independence of the two partners at $K$ gives, for $m(x)>0$,
+\[
+      \Pi_{p,L}(x,y)=\sum_c\frac{m_c(x)}{m(x)} q_{s(x),c}(y).
+\]
+For a fixed $s$ the three pairs $E(s,c)$ are disjoint. If one term has both factors at least $1-\epsilon$ then the sum is at least $1-2\epsilon$. Since $\ent(t_p)\ge2t_p$, this proves the first bound after averaging. Conversely a sum at least $1-\epsilon$ requires a common coordinate of both vectors of size at least $1-\epsilon$. Indeed their maxima must each be this large. Distinct maximizing coordinates give a sum at most $2\epsilon$. Thus the minority mass there is at most $m_c(x)/(1-\epsilon)$. Apply concavity over all ranks to finish. \hfill$\square$
+
+\topic{A precise form of simultaneous recurrence}
+Let $a,b$ stand for $A,B$ in a cell of (\ref{productcount}). For any $\xi>0$, the terms with $\min(a,b)<\xi$ contribute at most $6r\xi$. The other terms contribute between $\xi^2$ and one times their weighted count. Consequently (\ref{iff}) is equivalent to sublinear weighted counts of cells with \emph{both} factors at least $\xi$, in that order of limits, for every fixed $\xi>0$. This is an arithmetic test of the original population, independent of any selected event.
+
+\newpage
+\section{How late can the choices occur?}\label{late}
+Return to the true $h$ on page~\pageref{setup}. We impose the hypotheses of [1, p.~3]. In the family size band $[2^\ell,2^{\ell+1})$, with profile sum $S_0$ and loss $L_0$ of that reduction, assume
+\[
+   \Bcal=(D/G)2^{-S_0+\ell+L_0-552M},\qquad
+   \eta=M^{-1}\log(n/\Bcal)\ge-o(1).
+\]
+There are $O(\sqrt m)$ pieces of length $O(\sqrt m)$, with prescribed weights and first minima. The heights $e_u$ at their cuts are at most $520M+o(m)$. By [1, (2)], even after conditioning on an event of probability bounded below, the pivot word $X=Y_\pv$ satisfies
+\begin{equation}
+             \HH(X)\ge h-84.3705M-o(m). \label{marg}
+\end{equation}
+Indeed the original maximum word probability is at most $2^{-h+(84.3705-\eta)M+o(m)}$. The pivot may be chosen by the base. Throughout pages~\pageref{late}--\pageref{rates}, use the original or this conditional law consistently.
+
+\topic{Theorem 4. A bound from the unread trits}
+For any row $F$ on page~\pageref{rates} define
+\[
+      j_F=r-\floor{FM/\alpha},\qquad
+      \mathcal D_F=(B,R,d_{<j_F}),\qquad
+      tM=\HH(X\mid \mathcal D_F).
+\]
+The late column there bounds $t$ up to $o(1)$, and
+\begin{equation}
+           \sum_{j_F\le j<r}\HH(d_j\mid\FF_p,R)\le tM .\label{lateineq}
+\end{equation}
+In particular it bounds the late part of $\Tot/M$ under the original law, by Theorem~1. For (\ref{lateineq}), the pivot times give the preceding trits. With $B$, $X$ determines $g$ by (\ref{link}). Use the chain rule.
+
+\newpage
+\section{Many disjoint tests of one difference}\label{runs}
+Draw $X,X'$ independently given $\mathcal D_F$. Their actual remainder difference $w$ satisfies
+\[
+                     3^{j_F}\mid w,\qquad |w|<G .
+\]
+The first condition uses $3\nmid A$. The second uses the common quotient. There are $\le 2^{FM+O(1)}$ differences \emph{across all labels}. Each gives polynomially many differences of links and thus of binary inputs. Counting $g-g'$ first and then paying for a direction would waste information.
+
+\topic{Every slot has to change}
+For any two partner triples at that label with distinct $g$, in slot $i$ the nonzero difference is divisible by $3^{j_F+b_i}$ and has magnitude below $G$. Its part coprime to six has logarithm at most $FM+O(1)$. Write $N_0=949950$ and $a=\floor{949949/(F+520)}$. Divide the first $N_0 M$ bits into $a$ equal runs, rounding to whole pieces. At every start $u$,
+\[
+ \log(3^{k-W_X(u)})\ge m-N_0M+N_0M/a-520M-o(m)>\log G .
+\]
+Here $\log G=(1-\ent(p_0))m+O(1)$ and $10^6\ent(p_0)>N_0$. The run length exceeds $(F+520)M$ by a fixed positive multiple of $m$. By [2, Lemma~3], the two words must differ on \emph{each} run, in \emph{each} slot. That separation result uses the $p$-adic subspace theorem and gives no effective starting length.
+
+Thus in any one run $I$, $X_I$ identifies the remainder given $\mathcal D_F$. The remaining word ambiguity is polynomial even for $w=0$, so
+\begin{equation}
+                  \HH(X_I\mid\mathcal D_F)\ge tM-o(m).\label{run}
+\end{equation}
+No independence between runs or between slots is used.
+
+\newpage
+\section{Charging the same two words}\label{rates}
+Write $d'$ for the Hamming distance of $X,X'$ and $w'$ for the number of times $0\le i<m$ with $W_X(i)-W_{X'}(i)$ odd. Use the coefficients $c,\kappa,b_0,\lambda$ in the height-520 row for $F$ of [3, \texttt{parity\_residence.csv}]. Summing [3, Lemma~2] over (\ref{run}) gives
+\[
+     (at-N_0 b_0)M\le (c/2)\E d'+\kappa\E w'+o(m).
+\]
+The running parity changes at each disagreement and returns to zero. Thus there are at most $d'/2$ entries into the odd state across these runs. At a fixed input offset and $d',w'$, the logarithm of the pair count is at most
+$h-\lambda((c/2)d'+\kappa w')+o(m)$ by [3, Lemmas~5--6 and the multiplier inequality]. Use the difference count on page~\pageref{runs} and (\ref{marg}) to get
+\begin{align*}
+ h+(t-84.3705)M-o(m)
+    &\le \HH(X)+\HH(X'\mid X,\mathcal D_F)\\
+    &\le \HH(X,X')\le h+FM-\lambda(at-N_0 b_0)M+o(m).
+\end{align*}
+The middle inequality allows overlapping labels. Hence
+\begin{equation}
+            t\le\frac{F+84.3705+\lambda N_0 b_0}{1+\lambda a}+o(1).
+            \label{rate}
+\end{equation}
+This proves Theorem~4. \hfill$\square$
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$F$ & Runs $a$ & Late upper bound & Earlier bits required$/M$\\\midrule
+10 & 1792 & 3.679 & 24.600\\
+40 & 1696 & 4.992 & 23.287\\
+100 & 1532 & 7.845 & 20.434\\
+200 & 1319 & 13.377 & 14.902\\
+300 & 1158 & 19.863 & 8.416\\
+410 & 1021 & 28.042 & .237\\\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the selection on the next page. All bounds are rounded outwards and allow $o(1)$.
+
+\newpage
+\section{The compulsory earlier contribution}\label{early}
+In [1, (33)] let $P=\Pr(\ev)\ge p>0$, let $\rho M$ be the conditional mean on $\ev$ of the number of simultaneous disagreements below $r$, and suppose $\rho=o(1)$. Assume $\Omega_{\{\pv\}}\le M$. This is the sum, under selection, of the expected values of $1-\sum_x\pi(x)^2$ for the successive halves
+\[
+        \floor{(a_{j-1}(X)-a_j(X)-1)/2},\qquad 0\le j<r-1,\quad a_{-1}=m ,
+\]
+where the law $\pi$ of each half conditions on $B,R$, previous pivot times and current parity. Take $L=o(m)$ and $\delta\downarrow0$ with $(L/m+\rho)/\delta\to0$.
+
+By [1, pp.~12--15], the selected digit entropy summed as in (\ref{lateineq}) over all ranks is at least $(40.7795-11.16-1.34)M-o(m)$. Subtract the late cap \emph{in the selected law}. For $c_F$ in the last column on page~\pageref{rates}, this leaves at least $c_F M-o(m)$ earlier bits.
+
+\topic{Transfer to the original law}
+Corollary~13 of [1] applies with the additional deterministic restriction $j<j_F$. In its proof multiply the information weight by this indicator. The two bounds on entropy outside the eligible sets only decrease. For $b=\log(1/P)$ the remaining errors $Pb+\sqrt{40rPb}$ are $o(m)$. Thus
+\begin{equation}
+     \Tot_{j<j_F}(L,\delta)\ \ge\ P c_F M-o(m).\label{force}
+\end{equation}
+Applying Theorems~1 and 3 with $r\le31576M$ and inverting binary entropy on $[0,1/2]$ gives the necessary bound
+\begin{equation}
+ \liminf_m\frac{\Sct_{j<j_F}(L,\delta)}M
+       \ \ge\ 31576\,\ent^{-1}\!\left(\frac{p c_F}{31576}\right).\label{need}
+\end{equation}
+Here one can pad the entropy average with zeros. For $F=10$, this excludes a concentration of the required choices confined to the final $10M$ bits of range.
+
+\newpage
+\section{A family separating the two costs}\label{family}
+How much can one deduce from matching and the quotient without the large depth or the original population estimates? We give a family where the two terms of (\ref{T}) can be interchanged while keeping their sum fixed.
+
+\topic{Theorem 5. Logarithmic depth}
+Use a new integer index $n\to\infty$, and put
+\begin{equation}
+     h=\floor{n/2}-16,\qquad m=2\cdot3^{18n+69}-h,\qquad
+     N=\floor{100M}. \label{example}
+\end{equation}
+Keep $k,A,D,G,r$ as on page~\pageref{setup} with this new $h$. For each $0\le e\le2N$ there is a table with one directed first key and $2^{N+1}$ distinct partners. Its words are actual surviving parity words of weight $k$. The table has the following properties.
+\begin{itemize}
+\item There are six shared words and two disjoint private triples per pair. They pass the signed test of [1, p.~24], with $v=(1,1,1)$. They have a common exact quotient at each of four corners for all $6\times6$ designated cells. Piece weights and first minima are common.
+\item Select the partner uniformly, then one of its 36 designated faces uniformly. For any $L=o(m)$ and $0\le\delta<1/3$, eventually
+\begin{equation}
+   \Tot=\underbrace{e/4}_{\text{information}}
+        +\underbrace{(2N-e)/4}_{\text{joint choices}}
+        =50M+O(1),\qquad \Ls=0 .\label{familyT}
+\end{equation}
+\item On an event of probability $1/2$, the two draws have zero simultaneous disagreements over \emph{all} $k$ ranks and zero selected pivot variation. Their number of cancellations has law $\mathrm{Binomial}(2N,1/2)$.
+\end{itemize}
+
+This is a restricted table. No claim is made about the weights after adding arbitrary other witnesses, the loss bands, or the marginal bound (\ref{marg}).
+
+\newpage
+\section{Building the parity words}\label{blocks}
+We describe the proof of Theorem~5. Times in a block increase from the low bit of its integer code. Every word starts with the following chronological list. The codes within each row have the indicated weight and attain their first local height minimum at zero.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Use & Count & Length & Weight & Codes\\\midrule
+Early axes &2&11&7&439, 251\\
+Phase adjustment & $2n$ &14&9&511, 6607\\
+Table axes &2&10&7&439, 251, 687, 223, 319, 351\\
+Shared tags &6&10&7&439, 251\\\bottomrule
+\end{tabular}
+\end{center}
+Use 439 on both early and table axes as baseline and on all tags of private words. These axes change identically in every word. The part just displayed has length $28n+102$ and weight $18n+70$.
+
+\topic{Fill to length $m$}
+End a string of $2N$ blocks of length 60 at $t_1=m-16-\floor{m/10}$. From the displayed prefix up to the first such block prescribe the cumulative count
+\[
+        W(t)=\max\{18n+70,\ceil{p_0t}+8\}.
+\]
+It starts at the correct count for large $n$. Use $\ceil{p_0t}+8$ at every block boundary and throughout the common padding from $t_1$ to $m-16$. Thus each block has weight 37 or 38.
+
+Two equal groups of partners use distinct final markers. In the last 16 times, write $w=k-\ceil{p_0(m-16)}-8\in\{2,3\}$. Use the first $w-1$ times and then time $w-1$ or $w+1$ locally. The first triple $P$ uses the former. The link difference between markers is $3\cdot2^{m-16+w-1}$, so $d_1$ distinguishes the groups. The marker minimum is at its end and the final height is nonnegative.
+
+\newpage
+\section{A local choice with two readings}\label{local}
+Partition the $2N$ blocks alternately between the two groups, so each is active in $N$ blocks. A partner uses an independent fair bit in each of its active blocks and zero elsewhere. The first triple uses all zeros. Choose any $e$ blocks for early disclosure.
+
+At a block starting at $T$, of weight $w$, take the first $w-3$ times. Place two ones in the four positions starting at $T+36$ according to the following local code. Place the final one at $T+40+6t$ with $t\in\{0,1,2\}$, the same for all three slots of a triple. For $P$ always take $t=0$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Bit zero & Bit one & Local links\\\midrule
+Pivot and slot 3 & 10 & 12 & 14, 20\\
+Slot 2, ordinary block &10&12&14, 20\\
+Slot 2, early disclosure &3&9&5, 11\\\bottomrule
+\end{tabular}
+\end{center}
+All other positions are zero. The local minimum of the 60 positions is at 60 for weight 37 and at zero for weight 38. This follows by testing the times before the last three ones and the endpoints. The prescribed boundary heights give survival. To obtain $O(\sqrt m)$ pieces keep the four axes separate, group adjacent whole blocks up to $\ceil{\sqrt m}$, and split deterministic stretches separately. All local minima remain common by concatenation and all cut heights are $O(\log m)$.
+
+\topic{Where the information appears}
+In reverse rank order let $j$ read the earlier of the two local ones. At the pivot the later time is always $T+39$ and the earlier time is $T+37$ or $T+38$. On early disclosure blocks slot 2 already reveals the bit at rank $j-1$, with time $T+37$ or $T+39$. Its local link differs from the pivot's by $-9$ in either case, including for $P$. Hence this modification changes no difference between a partner and $P$ in that slot.
+
+\newpage
+\section{Prescribing the incoming carry}\label{control}
+Process the 60-position blocks from right to left. The final one of the block is at rank $j-2$. Moving it by $6t$ adds to the pivot link
+\[
+         3^{j-2}2^{T+40}(2^{6t}-1).
+\]
+Since $2^6=1+7\cdot9$, the earlier trits through $j-1$ stay fixed. The incoming carry at $j$ changes by $2^{T+40}t$ modulo three. Thus any carry can be prescribed before drawing the bit. The earlier processed blocks and the marker are sufficient to do this. All trits calculated this way are the lower trits of the final link difference, since terms of higher rank vanish there.
+
+\topic{Two roles in the same comparison}
+Set $s=(-1)^{T+37}\bmod 3$. Prescribe incoming carry zero in the active group and $s$ in the passive group. The cells are
+\begin{equation}
+  \begin{array}{c|cc}
+               &\text{Bit zero}&\text{Bit one}\\ \hline
+      \text{Active}&(0,0)&(s,s)\\
+      \text{Passive}&(0,s)&\text{unused}
+  \end{array} . \label{roles}
+\end{equation}
+At all other ranks the pivot sign term is zero. Indeed the final one moves evenly, the markers change by two, and the phase codes 511 and 6607 have the same ordered list of position parities. The shared axes are identical across the placement.
+
+The choice of $t$ is deterministic from the group and earlier processed bits. The positions used for phase adjustment are still free and precede these blocks in chronological time. None can affect the displayed trits. We will have $k-r=O(\log m)$, so all the ranks $j$ in (\ref{roles}) lie below $r$. The common padding also gives $j\ge p_0m/10-O(1)$, leaving the group marker visible through every withheld length $L=o(m)$.
+
+\newpage
+\section{Placing a whole triple in the bin}\label{phase}
+For a word $X$ call $[A^{-1}C(X)]_D/D$ its phase, taken modulo one. Write $W=G/D$ on these pages. From (\ref{example}) and the definition of $V$,
+\begin{equation}
+ A\equiv1\pmod {3^{18n+70}},\qquad
+        2^{1-h}/3\le W\le 2^{1-h}(1+o(1)).\label{width}
+\end{equation}
+The congruence uses Euler's theorem. For the lower width bound the extra term $\floor{kD/(3\cdot2^m)}$ eventually exceeds $2^h$, so $2V+1\ge 2D/2^h$. In particular $k-r=h/\alpha+O(1)\to\infty$.
+
+For a prefix block starting at $T$ with local link $C_0$, weight $w$ and $l$ ones before it, its phase contribution is $2^T C_0/3^{l+w}$ modulo one when $l+w\le18n+70$. This follows by cancelling $3^{k-l-w}$ and applying (\ref{width}).
+
+\topic{Two independent series of choices}
+Let
+\[
+    R_0=2^{14}/3^9,\quad q=R_0^2,\quad
+    z_0=(2^{11}/3^7)^2\,17808/3^9 .
+\]
+Switching 511 to 6607 increases the local link from 19171 to 36979. Number the $2n$ blocks from zero. Even and odd indices therefore allow phase increments
+\[
+   z_0\sum_{i<n}\epsilon_i q^i,\qquad
+   z_0R_0\sum_{i<n}\epsilon'_i q^i,\qquad
+   \epsilon_i,\epsilon'_i\in\{0,1\}.
+\]
+Direct comparison gives $1/2<q<1/\sqrt{2}$ and $1<z_0 R_0/(1-q)< z_0/(1-q)<3$. Each stream can approximate an arbitrary adjustment on the circle. The next page controls the truncation and couples the three placements.
+
+\newpage
+\section{One adjustment per slot, then one per triple}\label{tune}
+For either leading coefficient $z$ the interval $[0,z/(1-q)]$ is the union of its two images under $x\mapsto qx$ and $x\mapsto z+qx$. Iterate using an image containing the target. The error after $n$ steps is at most
+\[
+           3q^n<10^{-4} W
+\]
+by (\ref{width}) and $h=\floor{n/2}-16$.
+
+\topic{First fix the offsets}
+Except for phase adjustment, every phase difference between two slots of the same triple is constant across $P$ and all partners. This follows from the local change by $-9$ on page~\pageref{local}, with its fixed position and following weight. Use the odd indices for slots 2 and 3, fixed once for all triples, to put their phase offsets from the pivot at $.03W$ and $.10W$ respectively, within $10^{-4}W$. Leave the pivot odd indices at baseline.
+
+\topic{Then place the pivots}
+For each triple use the even indices identically in the three slots. Put the pivot of $P$ at $.10W$ and each partner pivot at $.60W$ within $10^{-4}W$. This is done after all the decisions of page~\pageref{control}. The two private triples of every pair now fit in the first bin. In each directed pair the actual displacement is the same in all three slots, with $g/D$ within $.0002W$ of $.50W$.
+
+No distinct histories merge. Two groups use different $d_1$. Within a group the first differing decision in reverse order changes $d_j$ by (\ref{roles}). Since $g$ fixes those trits, the partners have distinct $g$. Their keys are distinct because a change in the whole link difference requires some piecewise difference to change. The different offsets also make the slots within each triple distinct.
+
+\newpage
+\section{Six shared words and common faces}\label{faces}
+Take six copies of the pivot of $P$, switching in copy $i$ just the $i$th tag from 439 to 251. The local link increases by four. The six positive phase increments have first term
+\[
+       (2^{11}/3^7)^2 q^n (2^{10}/3^7)^2\,4/3^7
+\]
+and ratio $2^{10}/3^7<1/2$. Their sum is below $.001W$, and each exceeds the sum of all subsequent terms. Choose one of these shared words as anchor.
+
+\topic{The signed relations}
+Subtract two equal-size subset sums on the twelve remainders. Use coefficients in $\{-1,0,1\}$ and subtract the common pivot of $P$ from all positions. The shift $g/D$ dominates twice the sum of the two private offsets plus all tags. Thus the sum of the three partner coefficients must vanish for equality. The larger offset dominates twice the smaller plus the tags. Each slot's two coefficients must therefore sum to zero for slots 3 and 2. The tag increments force all shared coefficients to vanish. Equal size now gives the same conclusion for slot 1. This is exactly the height-one test in [1]. In particular, the two independent differences of coordinate forms are conserved.
+
+\topic{Changing the axes}
+The two table axes shift every phase by the same amount of magnitude below $2q^n$ using the range of their local links. This keeps every point in the same bin. The first two axes add common multiples of $W$ since $k-r\ge14$ eventually. They may change the quotient, preserving every remainder at that cell. The changes are identical in every word and all piece weights are fixed, so every piecewise link difference persists. Thus the indicated faces support the same keys at all four corners, with six options on each table axis. Even pruning after intersecting all the layers keeps the full designated grid.
+
+Take a fixed corner as root and keep the same record of the four changes for this table. This completes the verification of the terminal constraints claimed in Theorem~5.
+
+\newpage
+\section{Evaluating both terms}\label{evaluate}
+At each of the $2N$ designated ranks, the groups of both draws are known at the withheld prefixes by $d_1$. Every earlier pivot time in reverse order depends only on the group, the face and already processed bits. The same is true of the earlier cells. The phase choices may depend on all the bits, but occur later in reverse order. The table gives the same faces with the same weights to every partner.
+
+\topic{Active first, passive reference}
+This order has probability $1/4$. At an active pivot the next bit is fair, including after disclosing $B$ and the detailed pivot past. Thus $t_p=1/2$ and the first label $Z_j$ has two equally likely outcomes at the shorter prefix as well. The passive reference is exactly $(0,s)$, which is in $E(s,0)$. All active nodes have carry zero, giving $\Pi_{p,L}=1$. An active reference would miss both complementary cells, and a passive first draw has no choice.
+
+For early disclosure, the two auxiliary pasts given the two digits have disjoint supports. The information term is one bit and joint entropy is zero. Otherwise the two laws of the extra past agree, since all earlier processed bits are known from the pivot times. Now $\Pi_{3,L}=1$ and the surviving joint entropy is one bit. At the other ranks the pivot sign cannot branch. This proves (\ref{familyT}), even if all shorter lengths have to pass simultaneously.
+
+\topic{Conditioning on opposite groups}
+With probability $1/2$ the groups differ. Each decision gives a cancellation for bit one and a carry-only failure for bit zero. All other ranks have common sign, so no simultaneous disagreement occurs. The $2N$ active bits across the two draws are independent and fair. Given $R$ and this event, the group is known. The earlier pivot times and current parity determine the current time, including at the decision ranks. After the decisions are read even the phase codes are known. Hence every selected pivot half is determined. This finishes the proof. \hfill$\square$
+
+\newpage
+\section{Why the depth restriction matters}\label{threshold}
+One can choose the auxiliary matching to be perfect or completely disjoint throughout this construction. In either case almost all of the opposite-group comparisons have more than $20M$ cancellations, by the binomial law. At each designated rank the active side contributes $1/4$ to $A_{K,j,s,0}$ and the passive side gives $B_{K,j,s,0}=1/2$ in the exact test. Hence the product in (\ref{productcount}) is itself linear.
+
+\topic{The cost of placing the words}
+For an even exponent $b$ one has
+\[
+           \operatorname{ord}_3(2^b-1)=1+\operatorname{ord}_3(b/2)
+\]
+by factoring $4^{b/2}-1$ and successively cubing. An odd exponent gives zero valuation. Thus the congruence used in (\ref{width}) can only be imposed through $O(\log m)$ ones when $h=O(m)$. The elementary phase increments it unlocks give geometric precision in that many terms. At true depth $G/D=2^{-h+O(1)}$ is exponentially smaller.
+
+\topic{A direct obstruction at full depth}
+There is a second problem even if some other procedure placed the phases. In these words the common deterministic stretch before the decision blocks includes a run longer than $.1m$ near the beginning, starting at a cut of height $O(\log m)$. At true depth $3^{k-W_X(u)}>G$ there and any two distinct remainders in the bin differ by $w$ with
+\[
+                \log w^\circ\le\log G<.051m .
+\]
+Here $w^\circ$ removes all factors of two and three from $|w|$. The common run violates [2, Lemma~3] for large $m$.
+
+\callout{Matching alone cannot force a saving under the displayed local constraints. Any full-depth family must also distribute the differences through distant parts of the words, as quantified on page~\pageref{runs}.}
+
+\newpage
+\section{An experiment with partial matching}\label{experiment}
+Use $m=52,\ k=33,\ h=4,\ G=3^{31}$ as in [1, pp.~24--28]. The five pieces have lengths $(4,7,20,11,10)$, weights $(3,5,12,7,6)$ and first minima $(0,0,20,0,10)$. The middle list has 11,433 words with distinct phases $[2^{-45}C(w)]_{3^{20}}$. Their contributions to the residue are these phases times $3^{13}$.
+
+\topic{Constructing the three graphs}
+For lines 1 and 2 start from examples 2 and 3 in [1]. Line 3 comes from a search for a pivot past at which some auxiliary pasts preserve the choice and others resolve it. A seed with this property at rank 18 has 1,236 common faces for five layers. The generating triples, shared six, directions and seed shifts are in \texttt{src/matched\_carries.py} and its imports.
+
+For each seed $p$ take all ordered triples $p+tv$ present in the phase list modulo $3^{20}$, using lifts of span below $3^{18}$ with the fixed six. In every layer test the whole quotient for every early choice and every cell of the $30\times30$ tail table. Iteratively remove rows and columns of degree below six. A face consists of the two first choices, two of the seven second choices and one tail cell retained at all four corners. Join layers in both directions when they have a common face, twelve distinct words and pass the signed test. Isolated layers supply no keys.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Line & Layers & Keys & Pairs & Comparisons & Pair--face incidences\\\midrule
+1&46&29&532&10,362&685,028\\
+2&5&4&12&36&1,296\\
+3&39&29&484&8,566&486,126\\\bottomrule
+\end{tabular}
+\end{center}
+Comparisons count ordered partner choices with replacement before sampling faces. The prior gives equal mass to directed pairs, then divides by the number of faces of that pair. A common face for both draws is never required.
+
+\newpage
+\section{Both costs on the same line}\label{plot}
+On line 3 at $90\%$ concentration, withholding more ranks reduces both charges in this experiment. The bars give thousandths of a bit per original comparison. Each bar uses one linear scale. Numbers at the ends are the totals.
+\begin{center}
+\begin{tikzpicture}[x=.123cm,y=.69cm,font=\sffamily\small]
+\fill[ink] (0,6.95) rectangle (3,7.35);
+\node[right,ink] at (4,7.15) {Information revealed earlier};
+\fill[sea] (48,6.95) rectangle (51,7.35);
+\node[right,sea] at (52,7.15) {Joint choices};
+\foreach \x in {0,20,40,60,80}{
+  \draw[slate!18] (\x,.56)--(\x,6.45);
+  \node[below,slate] at (\x,.53){\x};}
+\foreach \y/\l/\a/\b/\t in {
+6/1/29.814608/75.040957/75.041,
+5/2/7.578076/23.164983/23.165,
+4/3/2.622001/7.567477/7.567,
+3/4/1.596356/4.206798/4.207,
+2/5/0/.638321/.638,
+1/6/0/.089656/.090}{
+\node[left,ink] at (-1,\y) {$L=\l$};
+\fill[ink] (0,\y-.28) rectangle (\a,\y+.28);
+\fill[sea] (\a,\y-.28) rectangle (\b,\y+.28);
+\node[right,ink] at (\b+.6,\y) {\t};}
+\end{tikzpicture}
+\end{center}
+
+At $L=4$, the information term is $.001596356$ bits and the joint term is $.002610442$. Of the total $.004206798$, the pivot nodes with $0<\tau<1$ supply $.001233683$ bits. The upper bound using $\tau\HH(\nu)$ for information is $.001898906$. The exact test gives the same numbers here. By $L=8$ the recorded total is zero.
+
+Across the 96 rows the loss $\Ls$ is zero to the displayed precision. Theorem~1 proves this for exact tests and for $L=1$. The other zeros are finite observations. In particular the presence of a choice under the original law is a different statistic from the separated switches on a selected event in [1].
+
+The three graphs sample particular lines at reduced depth. The decline with $L$ is not a uniform estimate. In Theorem~5 every shorter length passes at the same choices.
+
+\newpage
+\section{What distant pieces must predict}\label{distant}
+Return to the original depth and weights on page~\pageref{late}. This section gives a further restriction on the matching problem. All predictions below are made under the original law. For the first draw write
+\[
+ W_*=\sum_{j\in\Ut_p}\left[\Div(\mu\Vert\nu)
+                         +\ind_{j\in\Ut_3}\HH(\mu)\right],
+             \qquad \E W_*=\Tot .
+\]
+Put $J_G=\log G$. Use the original total height allowance of [2, p.~2] and [5, p.~3]. For consecutive piece boundaries $t_l$ it is
+\begin{equation}
+      d_*=\sum_l\big(e_{t_{l+1}}-
+                    \min_{[t_l,t_{l+1}]} e_t\big)\le520M+o(m).
+      \label{allowance}
+\end{equation}
+This is stronger than just bounding each cut height.
+
+\topic{Separate observations}
+Fix any constant bound of at least one on the number of runs. In the first $949400M$ chronological positions, take \emph{every} mask $I$ of whole pieces with at most this many runs and total length
+\begin{equation}
+                  |I|=J_G+(520-F)M+O(\sqrt m).\label{length}
+\end{equation}
+Use a fixed rounding tolerance sufficient for piece boundaries. For each such $I$ and any one private slot $i$, disclose $Z=(Y_i)_I$. Equivalently disclose those pieces of the partner's link differences from the anchor, since the base fixes the anchor and a local link determines its word.
+
+These are genuinely earlier positions in chronological time. For $j<r$ the pivot time satisfies $a_j\ge m-J_G-520M-o(m)>949400M$, by the weight and the maximum piece length. So $Z$ tests information still to come in the reverse reading. It may use a different slot from the pivot.
+
+\newpage
+\section{A simultaneous prediction test}\label{visible}
+Let $\nu^Z_j$ denote the digit law given $\FF_p,R,Z$ at rank $j$. With eligibility unchanged, compute the gain on the actual draw and the part of its charge covered by \emph{every} observation,
+\begin{align}
+       G_Z&=\sum_{j\in\Ut_p}\log\frac{\nu^Z_j(d_j)}{\nu(d_j)},\nonumber\\
+       C_F&=\min\left\{W_*,\left[\min_Z G_Z\right]_+\right\} .
+       \label{visibledef}
+\end{align}
+Here $[x]_+=\max(x,0)$. The minimum runs over the slot and mask on the same comparison. No sum of gains from different masks is assumed.
+
+\topic{Theorem 6. The least gain across all observations}
+With $u_F,c'_F$ in the last two columns below,
+\begin{align}
+       0\le\Tot-\E C_F &\le u_F M+o(m),\label{cover}\\
+       \E C_F &\ge P c'_F M-o(m)
+                    \quad\text{under the selection on page~\pageref{early}.}
+                    \label{forcedcover}
+\end{align}
+The second estimate charges the residual under selection before multiplying by $P$. It can be positive even when subtracting the entire allowance from the unselected lower bound would give nothing.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$F$ & $(|I|-J_G)/M$ & Parts $a$ & Residual $u_F$ & Required $c'_F$\\\midrule
+10&510&89,880&.076&28.203\\
+100&420&8,988&1.381&26.898\\
+410&110&2,192&13.424&14.855\\
+520&0&1,728&20.235&8.044\\
+600&$-80$&1,498&25.961&2.318\\
+625&$-105$&1,438&27.881&.398\\\bottomrule
+\end{tabular}
+\end{center}
+
+\callout{At $F=600$, $19(J_G-80M)<949400M$ with a linear margin. The same bound therefore holds for the minimum over 19 disjoint blocks in each of three different words, giving 57 observations. Each block is shorter than $J_G$.}
+
+\newpage
+\section{One height charge across all gaps}\label{gaps}
+We give the spacing argument explicitly. It adapts [4, Lemma~4] to differences between different bins' internal gaps, without fixing the integer quotients of the missing pieces.
+
+For a fixed mask $I$ let $\Delta_I$ consist of every remainder difference of two surviving words of the profile in one bin agreeing on $I$. Take the union over bins, including zero. For $w\ne0$ in $\Delta_I-\Delta_I$, let $j\le r$ with $3^j\mid w$. Then
+\begin{equation}
+             \log|w|\ge |I|-d_*+\alpha j-o(m) .\label{separate}
+\end{equation}
+Here and in this proof only a bounded run count and the initial region are required, with no prescribed mask length.
+
+\topic{Proof}
+For each complementary interval $[u_s,v_s)$ let $V_s$ be the difference of the two corresponding internal link differences on that interval in whole-word units. Let $\Delta C_s$ be the same combination of four local links. Then
+\begin{align*}
+ X&=Aw,\qquad Y=X-\sum_s V_s\equiv0\pmod D,\\
+ V_s&=2^{u_s}3^{k-W_{\rm cut}(v_s)}\Delta C_s .
+\end{align*}
+In the exponent $W_{\rm cut}(v_s)$ denotes the common prescribed count at that cut. Each pair cancels its own quotient and its observed pieces. With $d'_s=e_{v_s}-\min_{[u_s,v_s]}e_t$, the local link formula gives
+\[
+   |V_s|\le4mD,\qquad |\Delta C_s|\le4m\,2^{v_s-u_s+d'_s},
+                 \qquad\sum_s d'_s\le d_* .
+\]
+The last inequality follows by adding the piece allowances from the piece of minimum height to the end of each gap. This is where (\ref{allowance}) matters.
+
+\newpage
+\section{Keeping the extra power of three}\label{basis}
+Let $q$ index the last gap, which ends at $m$. At its start $u_q$, the remaining power of three is larger than $2G$ because
+\[
+       m-u_q+e_m-e_{u_q}\ge(10^6-949400-520)M-o(m)>J_G+1.
+\]
+All earlier gap terms contain this power. Since $0<|w|<2G$ and $A$ is a unit at three, $V_q\ne0$ and $3^j\mid V_q$. Thus $3^j\mid\Delta C_q$ as well.
+
+If (\ref{separate}) fails by a fixed linear margin infinitely often, fix the gap count and take an infinite subsequence on a rational subspace of smallest possible dimension for the vectors $(X,(V_s)_s)$. Choose independent gap forms $V_s$, $s\in H$, spanning the gap forms and including $V_q$. Together with $X$ they form a basis, since $|X|\ge A$ dominates $4mD$ exponentially. Replacing $X$ by $Y$ also gives a basis.
+
+Use the former basis at infinity and two, the latter at three. Write $|p|_p=1/p$. The product in the $p$-adic subspace theorem [6] is bounded by
+\begin{align*}
+ \frac{|w|}{D}\prod_{s\in H}|V_s|\,|V_s|_2\,|V_s|_3
+ &\le\frac{|w|}{D}\,3^{-j}
+        \prod_{s\in H}4m\,2^{v_s-u_s+d'_s}\\
+ &\le |w|\,2^{-|I|+d_*-\alpha j+O(\log m)} .
+\end{align*}
+The factors from the fixed endpoints cancel in each product. The improvement $3^{-j}$ uses the last gap. In fixed integral lattice coordinates the norm is at most $2^{O(m)}$. A product exponentially small in $m$ confines these points to finitely many proper subspaces, contradicting minimality. This proves (\ref{separate}) uniformly, with no effective threshold. \hfill$\square$
+
+In particular, after $j$ trits at a fixed base, an observation (\ref{length}) determines $g$ whenever $\alpha j>FM$ by a fixed linear margin. Apply (\ref{separate}) to the slot difference and zero.
+
+\newpage
+\section{Large lists are exponentially rare}\label{lists}
+Fix $I$ from (\ref{length}). Group all surviving words of the profile by their bin and their literal pieces on $I$. Within groups, the possible remainder differences across the whole table number at most $2^{FM+o(m)}$, by packing $(-G,G)$ at spacing (\ref{separate}) with $j=0$.
+
+Split the remaining positions in the initial $949400M$ into $a=\floor{898800/F}$ equal parts in chronological order, rounded to whole pieces. A part may cross a hole in the mask. Its own number of runs is bounded. More than $898800M$ positions remain by a fixed margin. Thus adding \emph{any} one part to $I$ gives length above $J_G+520M$ by a fixed linear margin. By (\ref{separate}) the added bits identify the remainder inside the group.
+
+\topic{A uniform exception estimate}
+For $t>0$ take the union of groups with at least $2^{tM}$ words. If nonempty, draw $X$ uniformly there and $X'$ independently in its group. Repeat page~\pageref{rates} on the $a$ parts. Each part has conditional entropy at least $tM-o(m)$ and charging one bit per run still costs $O(1)$. Thus
+\begin{equation}
+ \HH(X)\le h+\big[F-t-\lambda(at-949400b_0)\big]M+o(m).
+ \label{except}
+\end{equation}
+For the rows in order on page~\pageref{visible}, use $(b_0,\lambda)$ from the rows $(520,10)$, $(520,100)$, $(520,410)$, $(520,500)$, $(0,600)$ and $(0,600)$ of [3]. Only the scalar entropy and offset inequalities are used. They have no height hypothesis. In each case
+\[
+      \frac{F+84.3705+\lambda\,949400 b_0}{1+\lambda a}<u_F .
+\]
+Choose $t$ strictly between these numbers. The union sampled in (\ref{except}) has size below $2^{h-(84.3705+\xi)M}$ for some fixed $\xi>0$. The maximum word probability on page~\pageref{late} applies to each slot. Even after a union over polynomially many masks and three slots, the original probability of any such large list is exponentially small.
+
+\newpage
+\section{The same comparison for every mask}\label{score}
+Set $R_Z=\sum_{j<r}-\log\nu^Z_j(d_j)$. For fixed $B,R,Z$, if the list on page~\pageref{lists} is small there are at most $2^{tM}m^{O(1)}$ possible pivot words. Indeed the observed slot and its bin give the list, each slot word fixes $g$ since $v_i\ne0$, and the pivot link then has only polynomial ambiguity.
+
+The product of the predicted digit probabilities is at least the actual pivot word probability given $B,R,Z$. Expand the latter by reverse times. At each step the digit is determined by the current time and the past, so its probability is at least the time probability. All remaining factors are at most one. Summing probabilities of words with $R_Z>u_F M$ now costs at most $m^{O(1)}2^{-(u_F-t)M}$ on small lists.
+
+Thus $\max_Z R_Z\le u_F M$ except on a set of exponentially small probability. The expected maximum obeys the same bound up to $o(m)$, also on a selection of probability bounded below. Indeed a conditional digit surprise has uniformly bounded second moment by its binary support. The maximum over polynomially many squared sums has polynomial expectation. Apply Cauchy--Schwarz on the exception.
+
+\topic{Passing from log scores to the two charges}
+Put $s_j=-\log\nu(d_j)$ and $s'_j=-\log\mu(d_j)$. Define
+\[
+         U_*=\sum_{j\in\Ut_p}\big(s_j-\ind_{j\notin\Ut_3}s'_j\big).
+\]
+Its summands given $\FF_3,R$ have means exactly the summands of $W_*$. The errors are martingale differences since the next joint past includes the actual digit. Their second moments are bounded by the same binary estimate. Hence $\E|U_*-W_*|=O(\sqrt m)$, also after selection of probability bounded below by restricting the absolute value and dividing by $P$.
+
+\newpage
+\section{The gain required on every projection}\label{allmasks}
+On every comparison, $G_Z\ge U_*-R_Z$ because the omitted joint surprises are nonnegative. Consequently
+\begin{equation}
+          0\le W_*-C_F\le |U_*-W_*|+\max_Z R_Z .
+          \label{path}
+\end{equation}
+This gives (\ref{cover}). For (\ref{forcedcover}), under the selection of page~\pageref{early}, the mean of $\sum_{j\in\Ut_p}s_j$ is at least $28.2795M-o(m)$. Original cross entropy dominates the selected entropy at each such node and [1, Theorem~10] bounds the selected digit entropy outside the eligible nodes by $o(m)$.
+
+The expected subtracted joint surprises on $\Ut_p\setminus\Ut_3$ are $o(m)$ as well. The selected entropies there are covered by the same theorem for all three slots. The excess of cross entropy over selected entropy is at most $\log(1/P)$ in total by the divergence chain rule along the joint decoding. This gives $\E_{\ev}U_*\ge28.2795M-o(m)$. Apply (\ref{path}) on that selection and use $\E C_F\ge P\E_{\ev}C_F$. This proves Theorem~6. \hfill$\square$
+
+\topic{A count that can falsify the required recurrence}
+At $F=600$, let $Z$ run over just the 57 disjoint observations of page~\pageref{visible}. Equation (\ref{forcedcover}) implies
+\begin{equation}
+   \E \left[\min_Z\sum_{j\in\Ut_p}
+                   \log\frac{\nu^Z_j(d_j)}{\nu(d_j)}\right]_+
+                   \ge 2.318\,P M-o(m). \label{test57}
+\end{equation}
+Thus even a sublinear upper bound just for this statistic would exclude the selection. The minimum is inside the expectation and each score uses the same ranks, reference and actual digits. The observations occupy different pieces, but can repeat information about $g$. Adding their gains and comparing the result with the entropy of one displacement would therefore be invalid.
+
+
+\newpage
+\section{How often can a coupling also match a block?}\label{couple}
+Fix $F=10$ and take 18 disjoint intervals of length $J_G+510M$ in the initial region, rounded to pieces. Observe them in each slot. There are now 54 blocks. Work in the selected law of page~\pageref{early}, still testing eligibility with the original weights.
+
+\topic{Corollary 7. Simultaneous differences in all 54 blocks}
+At each eligible pivot node with positive selected digit entropy, couple the two conditional continuation laws given the respective digits in \emph{any} way. In particular one can maximize the chance of equal auxiliary pasts. Let $q_j$ be the chance that the resulting two continuations agree on at least one of the 54 blocks. Write $h_j$ for the selected digit entropy at that pivot node and put $q_j=0$ for deterministic digits. Then
+\begin{equation}
+ \E_{\ev}\sum_{j\in\Ut_p}h_j(1-q_j)
+                   \ \ge\ 24.175 M-o(m). \label{nomatch}
+\end{equation}
+
+\textbf{Proof.} For a fixed block $Z$, the probability of a match is at most the common mass of its two distributions conditional on the two digits. By the overlap argument on page~\pageref{identity}, this common mass times $h_j$ is at most the conditional entropy left after observing $Z$ at this node. Summed over eligible ranks and averaged, the latter is bounded by $\E_\ev R_Z$ since the original probabilities give a cross entropy upper bound. Page~\pageref{score} bounds it by $.076M+o(m)$. The same coupling can be used for all 54 tests, so a union bound costs at most $4.104M+o(m)$. Subtract from the selected eligible entropy $28.2795M-o(m)$. \hfill$\square$
+
+In particular the differences occur in at least 18 distinct positions of every private word on that much entropy weight. This describes pairs of continuations at a common pivot choice. It does not require the independently sampled reference to share their base or to differ in those blocks.
+
+\newpage
+\section{What remains at the entropy depth}\label{open}
+Take the original directed population on page~\pageref{late}. The exact question for a prescribed length sequence is whether
+\begin{equation}
+ \boxed{\displaystyle
+ \lim_{\epsilon\downarrow0}\limsup_{m\to\infty}
+ \frac1m\sum_{j<r}\sum_K\frac{T_K}{n}
+      \sum_{s,c}A_{K,j,s,c}(\epsilon)B_{K,j,s,c}(\epsilon)=0.}
+ \label{openineq}
+\end{equation}
+For uniform estimates include the supremum over allowed populations inside the limits. Equations (\ref{sandwichineq}) and (\ref{prodineq}) are uniform in these choices. This limit would give $\Tot(L,\delta_m)=o(m)$ for every $\delta_m\downarrow0$ by monotonicity of the upper bound. Conversely, a positive limit forces linear cost along a subsequence with thresholds tending to zero, even with simultaneous shorter tests.
+
+\topic{A weaker goal for equation (33) of [1]}
+It suffices to bound the earlier part below the compulsory level (\ref{need}) for some row of the table, for every fixed lower probability $p>0$. For example, take $F=10$. Even if the late part realizes its full allowance, the earlier part must support two events at the same keys for linearly many weighted ranks.
+\begin{enumerate}
+\item One incoming carry holds almost all the minority mass below a first disclosure. Its total weighted alternatives have positive density.
+\item At the same key a positive fraction of reference prefixes put nearly all their weight on the complementary cells for that carry.
+\end{enumerate}
+The original multiplicities and all three terminal completions must be enforced in each event. Theorem~4 limits how late this can occur. Theorem~6 requires simultaneous prediction gains from distant pieces. The remaining arithmetic question is how much mass can pass both restrictions.
+
+\callout{Even a proof of (\ref{openineq}) would leave the cases of large pivot variation or frequent simultaneous disagreements in [1]. The full population estimate and the uniform ATG price target $45m+o(m)$ are open.}
+
+\newpage
+\section{Reproduction and sources}\label{sources}
+Run \texttt{make matched-carries} to build this note. Run \texttt{make reproduce-matched-carries} to repeat the search, regenerate and compare the table, and check the arithmetic. The checks are also included in \texttt{make check}.
+
+\small
+\topic{Files and units}
+\begin{itemize}
+\item \texttt{src/search\_matched\_carries.py} recovers the seed. Using equal sets of incident faces, \texttt{src/matched\_carries.py} writes \texttt{data/matched\_carries.csv}. The threshold column gives $10\delta$. The last ten columns use billionths, rounded separately.
+\item \texttt{pivot}, \texttt{early}, \texttt{joint} and \texttt{lost} give $\PP$, the terms in (\ref{T}) and $\Ls$. The next two give pivot entropy on partially matched nodes and the sum of pivot entropies weighted by $\tau$. The last four give eligible pivot minority mass, $\Sct$, minority mass with just the pivot concentration test, and pivot entropy eligible through all shorter lengths.
+\item \texttt{src/check\_matched\_carries.py} reconstructs the tables with whole links, enumerates subset sums and uses rational entropy bounds. The checks in \texttt{src/matching\_depth.py} cover (\ref{rate}), the table on page~\pageref{visible}, local codes, the phase intervals and 2,916 local carry cases. The infinite construction is proved symbolically on pages~\pageref{family}--\pageref{evaluate}.
+\end{itemize}
+
+\topic{References}
+\begin{enumerate}[label={[\arabic*]}]
+\item \old{triple-carries}{Three readings of one terminal gap}. Equations (2), (30)--(33), Theorem~12 and Corollary~13.
+\item \old{divisor-lists}{Common divisors across progressions}. Lemma~3, the separation estimate for a run of pieces.
+\item \old{parity-residence}{Parity and divisor proximity}. Lemmas 2, 5 and 6, and the coefficient certificates on pp.~11--15.
+\item \old{terminal-cores}{Counting large histories}. Lemma~4 uses the contributions from the missing runs to prove spacing at fixed quotients.
+\item \old{stride}{Varying steps on Collatz lines}. Profile cost and height allowance.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\end{document}

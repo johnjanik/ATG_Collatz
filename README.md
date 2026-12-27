@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Matching the auxiliary histories (PDF)](output/pdf/matched-carries.pdf) · [LaTeX source](note/matched-carries.tex) · [Weighted matching costs](data/matched_carries.csv)
+
 [Three readings of one terminal gap (PDF)](output/pdf/triple-carries.pdf) · [LaTeX source](note/triple-carries.tex) · [Three terminal examples](data/triple_forks.csv) · [Weighted carry tests](data/triple_weights.csv)
 
 [Cancellations and carry failures (PDF)](output/pdf/separated.pdf) · [LaTeX source](note/separated.tex) · [Key comparisons](data/separated_keys.csv) · [Scalar census](data/separated_census.csv) · [Recurring offsets](data/separated_offsets.csv)
@@ -113,6 +115,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Matching the two auxiliary histories
+
+[Matching the auxiliary histories](output/pdf/matched-carries.pdf) pursues [equation (33) on page 29](output/pdf/triple-carries.pdf#page=29) using the matching problem in Corollary 13. Here $M=10^{-6}m$ and $P$ is the probability of the selected event in that equation.
+
+* [Theorems 1–3, pages 5–9](output/pdf/matched-carries.pdf#page=5) show that under exact concentration, the information revealed by the other two histories and the entropy left at the joint test sum to the entire eligible pivot entropy. Near exact concentration a uniform bound applies through every shorter test. Vanishing in the threshold limit is equivalent to a sum of six products of weighted counts at each key and rank.
+* [Theorem 4 and equation (19), pages 10–13](output/pdf/matched-carries.pdf#page=10) bound the late charge by $3.679M+o(m)$ when the remaining ternary range has $10M$ bits. Under the earlier selection hypotheses this forces at least $24.600PM-o(m)$ of the original charge before that cutoff.
+* [Theorem 5, pages 14–22](output/pdf/matched-carries.pdf#page=14) constructs restricted tables of genuine parity words at **logarithmic depth** with $\mathcal T=50M+O(1)$, in any limiting split between the two terms. The construction preserves the quotient at each corner and the signed test. Its long common stretch is impossible at the ATG depth. [Pages 23–24](output/pdf/matched-carries.pdf#page=23) measure partial matching on three finite lines.
+* [Theorem 6 and Corollary 7, pages 25–32](output/pdf/matched-carries.pdf#page=25) return to the true depth. With the original total height allowance, the positive part of the minimum prediction gain across 57 disjoint observations must average at least $2.318PM-o(m)$ under the selection hypotheses. With 54 slightly longer blocks, any coupling of the two digit alternatives leaves at least $24.175M-o(m)$ of selected entropy weight on pairs differing in every block.
+* [Equation (35), page 33](output/pdf/matched-carries.pdf#page=33) gives the remaining weighted count. The frequency of these simultaneous events, $\mathcal T=o(m)$ at full depth and the uniform ATG bound remain open.
 
 ### Three private words reading the same displacement
 
@@ -597,11 +609,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-eight PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, and Three readings of one terminal gap use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-nine PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, and Matching the auxiliary histories use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps, the seven window bounds, common divisor lists, weighted collisions, the sparse comparison, the two-state parity prediction, terminal residue probabilities, ternary carry increments, selected digit intervals, terminal cancellation examples, odd-rank queues, the two-sided carry forecast and its finite certificate. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps, the seven window bounds, common divisor lists, weighted collisions, the sparse comparison, the two-state parity prediction, terminal residue probabilities, ternary carry increments, selected digit intervals, terminal cancellation examples, odd-rank queues, the two-sided carry forecast, the terminal matching costs and the projection bounds. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -616,6 +628,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make matched-carries` | Compile the note on matching and distant parity observations. |
+| `make reproduce-matched-carries` | Repeat the search, regenerate and compare the weighted table, and check the construction and projection bounds. |
 | `make triple-carries` | Compile the note on simultaneous terminal carries. |
 | `make reproduce-triple-carries` | Repeat the search, regenerate and compare both tables, and check the three-word and weighted estimates. |
 | `make separated` | Compile the note on cancellations and carry failures. |
@@ -691,7 +705,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 112 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 113 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -699,7 +713,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all forty-eight PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all forty-nine PDFs. |
+
+### Matching the auxiliary histories
+
+* The [search](src/search_matched_carries.py) finds a partial match at rank 18. The [generator](src/matched_carries.py) extends three lines into weighted graphs. The [table](data/matched_carries.csv) covers eight lengths and four thresholds on each line. The last ten columns use billionths, with definitions on [page 34](output/pdf/matched-carries.pdf#page=34).
+* The [independent checker](src/check_matched_carries.py) reconstructs the quotients and common faces with whole links, enumerates subset sums, and checks the costs with rational entropy enclosures. The [arithmetic checks](src/matching_depth.py) verify the local branches, phase intervals and numerical bounds for Theorems 4–6 and Corollary 7. The asymptotic spacing argument has no effective starting length.
 
 ### Three readings of one terminal gap
 
