@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Odd ranks and carry-only failures (PDF)](output/pdf/odd-queues.pdf) · [LaTeX source](note/odd-queues.tex) · [Queue certificate](data/odd_queues.csv) · [Partner laws](data/carry_laws.csv) · [Exact-bin census](data/carry_triples.csv)
+
 [Signed carry windows (PDF)](output/pdf/carry-windows.pdf) · [LaTeX source](note/carry-windows.tex) · [Window comparisons](data/carry_windows.csv) · [Digit tests](data/carry_steps.csv) · [Terminal examples](data/carry_gadgets.csv)
 
 [Parity and divisor proximity (PDF)](output/pdf/parity-residence.pdf) · [LaTeX source](note/parity-residence.tex) · [Certified rates](data/parity_residence.csv) · [Terminal counts](data/terminal_proximity.csv) · [Carry increments](data/ternary_increments.csv)
@@ -107,6 +109,17 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Can the exact quotient control carry-only failures?
+
+[Odd ranks and carry-only failures](output/pdf/odd-queues.pdf) pursues [equation (20) on page 25](output/pdf/carry-windows.pdf#page=25) at rank two. Sample the first key in proportion to its number of partners, then draw two partners independently with replacement. Choose a uniform original placement for each and use its first unit coordinate throughout. Let $J$ count differences between the sign terms at matched odd ranks. A carry-only failure is a digit disagreement when the sign terms agree.
+
+* [Theorem 1 and Lemma 2, pages 5–12](output/pdf/odd-queues.pdf#page=5) use the exact quotient to recover the same signed gap from each of 19 disjoint parity intervals. A queue tracks the odd positions still awaiting a match. The proof uses the $p$-adic subspace theorem and gives no effective starting length.
+* [Theorem 5 and Corollary 6, pages 15–16](output/pdf/odd-queues.pdf#page=15) use the genuine placement counts. At or above the population budget, $\Pr(J\le10M)\le2^{-1.973M+o(m)}$ for $M=10^{-6}m$. Even all the failures on these comparisons contribute only $o(m)$. The same conclusion holds at $20M$ with exponent $0.012M$.
+* [Theorem 7 and equation (23), pages 17–18](output/pdf/odd-queues.pdf#page=17) give a second test. If $\mathbb E 16^{-J}\ge 2^{-18M-o(m)}$, a surviving excess needs more than $39.80M$ expected carry-only failures after weighting by $16^{-J}$ and normalizing. Neither the mass assumption nor a matching upper bound is established.
+* [The length-27 example and the key experiment, pages 19–22](output/pdf/odd-queues.pdf#page=19) separate two issues. Exact bins at the true entropy depth permit a cancellation followed by a carry-only failure in scalar comparisons. The separate 38-key graph at reduced depth has 7.47 carry-only failures among 10.35 expected failures. Over 97% of its carry-only contribution occurs on comparisons with some sign disagreement.
+* [Proposition 8, page 23](output/pdf/odd-queues.pdf#page=23) shows that if all failures at a surviving key are carry-only, each tested circular interval at scale 10 must have more than $23.35M$ ranks where the digit varies but the sign term is fixed across all partners and witnesses.
+* [Equation (26), page 24](output/pdf/odd-queues.pdf#page=24) isolates histories with $J>20M$. Many signs can cancel while carries fail elsewhere on the same comparison. This remaining estimate and the uniform ATG price target are open.
 
 ### How much disagreement can signed carries prevent?
 
@@ -561,7 +574,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-five PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity and Signed carry windows use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All forty-six PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows and Odd ranks and carry-only failures use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -580,6 +593,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make odd-queues` | Compile the note on odd ranks and carry-only failures. |
+| `make reproduce-odd-queues` | Regenerate all three tables and check the queue certificate, rate bounds, true-depth census and four partner laws. |
 | `make carry-windows` | Compile the note on cumulative ternary disagreements. |
 | `make reproduce-carry-windows` | Regenerate and compare the three tables and verify digit readings, interval counts, the examples and the numerical cutoffs. |
 | `make parity-residence` | Render the probability comparison and compile the parity note. |
@@ -649,7 +664,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 104 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 107 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -657,7 +672,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all forty-five PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all forty-six PDFs. |
+
+### Odd ranks and carry-only failures
+
+* [The generator](src/odd_queues.py) builds [256 potential values](data/odd_queues.csv), [36 rows for four sampling laws](data/carry_laws.csv) and [20 censuses at the true entropy depth](data/carry_triples.csv). For each number of sign disagreements the sampling table records the probability and the contributions to five means in billionths.
+* [The checker](src/check_odd_queues.py) verifies the inequalities with rational enclosures, checks 48,620 equal-weight orbit pairs, reconstructs every exact-bin comparison through lengths 8–27 and checks every projection onto the nine varying sign ranks at each of 38 keys.
 
 ### Signed carry windows
 

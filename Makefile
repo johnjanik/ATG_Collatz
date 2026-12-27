@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+ODD_QUEUES := output/pdf/odd-queues.pdf
 CARRY_WINDOWS := output/pdf/carry-windows.pdf
 PARITY_RESIDENCE := output/pdf/parity-residence.pdf
 DIVISORS := output/pdf/divisor-lists.pdf
@@ -48,7 +49,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: carry-windows reproduce-carry-windows parity-residence reproduce-parity-residence divisor-lists reproduce-divisor-lists stride reproduce-stride recurrence reproduce-recurrence collision-energy reproduce-collision-energy cross-histories reproduce-cross-histories stable-bands reproduce-stable-bands key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: odd-queues reproduce-odd-queues carry-windows reproduce-carry-windows parity-residence reproduce-parity-residence divisor-lists reproduce-divisor-lists stride reproduce-stride recurrence reproduce-recurrence collision-energy reproduce-collision-energy cross-histories reproduce-cross-histories stable-bands reproduce-stable-bands key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -97,6 +98,7 @@ check:
 	$(PYTHON) src/check_divisor_lists.py
 	$(PYTHON) src/check_parity_residence.py
 	$(PYTHON) src/check_carry_windows.py
+	$(PYTHON) src/check_odd_queues.py
 
 $(BUILD):
 	mkdir -p $@
@@ -367,6 +369,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-divisor-lists
 	$(MAKE) reproduce-parity-residence
 	$(MAKE) reproduce-carry-windows
+	$(MAKE) reproduce-odd-queues
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -375,7 +378,22 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues
+
+reproduce-odd-queues: | $(BUILD)
+	$(PYTHON) src/odd_queues.py $(BUILD)/odd_queues.csv $(BUILD)/carry_laws.csv $(BUILD)/carry_triples.csv
+	cmp data/odd_queues.csv $(BUILD)/odd_queues.csv
+	cmp data/carry_laws.csv $(BUILD)/carry_laws.csv
+	cmp data/carry_triples.csv $(BUILD)/carry_triples.csv
+	$(PYTHON) src/check_odd_queues.py
+
+odd-queues: $(ODD_QUEUES)
+
+$(ODD_QUEUES): note/odd-queues.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/odd-queues.pdf $@
 
 reproduce-carry-windows: | $(BUILD)
 	$(PYTHON) src/carry_windows.py $(BUILD)/carry_windows.csv $(BUILD)/carry_steps.csv

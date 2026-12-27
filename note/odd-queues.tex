@@ -1,0 +1,707 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Odd ranks and carry-only failures},pdfsubject={Cumulative disagreement in the Collatz key count}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Odd ranks and carry-only failures}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rank two and the exact quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\prob}{\mathsf P}
+\newcommand{\mi}{\mathsf I}
+\newcommand{\trit}{\mathbb F_3}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\pop}{\mathcal E}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\sigs}{\mathcal S}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\lagg}{B_{\ge2}}
+\newcommand{\old}[2]{\refnote{b033ba74d5511130b9563a5fa38e81b595642b07}{#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Odd ranks and carry-only failures\par}
+{\sffamily\large\color{sea}The exact quotient and the partner law in equation (20)\par}
+
+\callout{The uniform ATG bound remains open. We bound the contribution from comparisons with very few changes of sign term, even when arbitrarily many carries differ. The obstruction that remains allows many sign changes to cancel and carries to fail elsewhere on the same two draws.}
+
+\section{How much can the carries do on their own?}
+In [1, p.~25], two partners of a Collatz key give ternary digits. A digit can change when its incoming carry changes and the term from the current odd positions stays the same. Call this a \emph{carry-only failure}. Write $M=10^{-6}m$ for words of length $m$.
+
+\topic{A population estimate}
+Keep the directed rank-two class of [1] and all its original witnesses. At or above its counting budget, two independent partners with the witness law on page~\pageref{law} disagree in sign term at least $20.96M-o(m)$ times on average. The probability of at most $10M$ such disagreements is at most $2^{-1.973M+o(m)}$. Even counting every possible carry failure on those comparisons gives $o(m)$ in (20).
+
+\topic{A test for the rest}
+Weight a comparison by $16^{-J}$ where $J$ counts sign disagreements. If the mean weight is at least $2^{-18M}$, a surviving excess must still have more than $39.80M$ carry-only failures on average under the normalized weights. Page~\pageref{cutoffs} gives six more thresholds. We have no general upper bound of this strength.
+
+\topic{Why the distinction matters}
+A length-27 example at the actual entropy depth gives a cancellation followed immediately by a carry-only failure in an exact common bin. On a separate reduced-depth graph retaining the key tests, over $97\%$ of carry-only mass comes from comparisons with some sign difference.
+
+\newpage
+\section{Words, bins and genuine placements}\label{setup}
+Use binary logarithms and entropies in bits. Write $\alpha=\log 3$, $p=1/\alpha$, $d=H_2(p)$ with $H_2$ binary entropy. Fix
+\[
+ k=\ceil{pm},\quad h=\floor{mH_2(k/m)},\quad D=3^k,\quad A=2^{m+h}.
+\]
+The shortcut map sends even $x$ to $x/2$ and odd $x$ to $(3x+1)/2$. A word $X$ gives its first $m$ parities. Let $W_X(t)$ count ones strictly before time $t$. We require $W_X(m)=k$ and $e_t=\alpha W_X(t)-t\ge0$. Let $a_j(X)$ be the position of the $j$th one counted from the right, starting at $j=0$. Positions run from zero to $m-1$. Set
+\begin{align*}
+ C(X)&=\sum_{j<k}2^{a_j(X)}3^j,\qquad
+ V=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\\
+ G&=3^{\floor{\log_3(2V+1)}},\qquad \log G=(1-d)m+O(1).
+\end{align*}
+Use least residues for the bin $z$ and remainder $\nu$,
+\begin{equation}
+           [A^{-1}C(X)]_D=Gz(X)+\nu(X),\qquad 0\le\nu(X)<G .
+ \label{bin}
+\end{equation}
+Survival gives $0\le C(X)\le kD/3$ term by term. Thus $z,\nu$ leave only $O(m)$ links, each giving the input $[-C(X)/D]_{2^m}$ and the word.
+
+\topic{Data kept from the rank-two reduction}
+A key records eight vectors of piecewise integer link differences from an anchor and the prescribed record. A placement realizes two keys on the same six words, including that anchor, and two disjoint private triples from one line family. All twelve words are in one bin. We retain both terminal tables, the changes, all previous compatibility tests and the original multiplicities of [1--3].
+
+Use one fixed profile of $O(\sqrt m)$ pieces of length at most $\ceil{\sqrt m}$ with fixed weights and first minima. At every piece cut $e_t\le520M+o(m)$. Thus the running counts at cuts are common. All asymptotic errors below are uniform in the class under these hypotheses.
+
+\newpage
+\section{Which signs and which probability?}\label{law}
+Write $P_i,Y_i$ for the matched private words at a placement, $1\le i\le3$. Put $w_i=\nu(Y_i)-\nu(P_i)$, $g=\gcd_i|w_i|$ and $v_i=w_i/g$. These nonzero gaps are fixed across the witnesses of a directed pair by [3, p.~4]. The vector $v$ is primitive. Take the least $i$ with $3\nmid v_i$. Use this coordinate at every rank and abbreviate $P=P_i$, $Y=Y_i$, $v=v_i$ in scalar formulas. The exact quotient gives
+\[
+ C(Y)-C(P)\equiv Avg\pmod D .
+\]
+Let $d_j$ be digit $j$ of $[Ag]_D$ from the low end and $R_j=[Ag]_{3^j}$. In $\trit$ we have
+\begin{align}
+ C_j&=v^{-1}\frac{\sum_{l<j}(2^{a_l(Y)}-2^{a_l(P)})3^l-vR_j}{3^j},
+ \nonumber\\
+ O_j&=v^{-1}\big((-1)^{a_j(Y)}-(-1)^{a_j(P)}\big),\qquad
+ d_j=C_j+O_j . \label{read}
+\end{align}
+Perform the integral division before reducing. This is the unit reading of [1, Lemma~1].
+
+\topic{Independent partners, including the diagonal}
+In any nonempty subcollection $\pop$ of $N$ pairs let $T_K$ count the partners of first key $K$. Choose $K$ with probability $T_K/N$. Draw two partners independently and uniformly at $K$. For each draw choose a uniform original placement of that pair, independently, once for all ranks. These choices affect the split of failures. They leave every $d_j$ unchanged. Use primes on the second draw and put
+\begin{align*}
+ J&=\#\{j:O_j\ne O'_j\},\qquad
+ B_c=\#\{j:O_j=O'_j,\ d_j\ne d'_j\},\\
+ L_c&=\#\{j:O_j\ne O'_j,\ d_j=d'_j\},\qquad
+ U=\E[B_c+J-L_c].
+\end{align*}
+The left side of [1, (20)] is exactly $U$. It counts every differing digit, even after other differences. A sufficient upper estimate is $91.30M+o(m)$ on a surviving excess. No agreement of the two witnesses is assumed.
+
+\newpage
+\section{What the multiplicities buy}\label{budget}
+For piece lengths $n_i$, weights $k_i$, end heights above the piece minima $d_i^*$ and record costs $a_i^*$ put
+\begin{align*}
+ l_i&=-k_i\log p-(n_i-k_i)\log(1-p),\\
+ S_0&=\sum_i\big(9l_i-8(n_i+d_i^*)-a_i^*\big),\quad N_0=(D/G)2^{-S_0}.
+\end{align*}
+Use family size $[2^\ell,2^{\ell+1})$, directed loss $L$ and log change cost $C_*$ given the first nine. By [1, p.~15] and [3, pp.~3--4] the budget and placements per pair are respectively $\Bcal$ and $U_*2^{o(m)}$, where
+\[
+ \Bcal=N_0 2^{\ell+L-552M},\quad U_*=2^{S_0+1276M+C_*-L},
+ \quad \Bcal U_*=2^{h+C_*+\ell+724M+O(1)}.
+\]
+Write $\eta=M^{-1}\log(N/\Bcal)$. An excessive sequence has $\eta$ bounded below by a positive constant on a subsequence.
+
+\topic{Two counts with different data given}
+Let $B$ denote a base, specifying the six shared words, slot choices, changes, family and first triple. Include the orientation of the primitive line, so the signed direction, $P$, unit coordinate and first key are fixed. This costs at most one extra bit. A bin has at most $2^{125.15M+O(1)}$ available words. Count the anchor with $h+O(1)$ bits, its five companions with $5(125.15M)+O(1)$, changes with $C_*+14.9705M+o(m)$, family with $42.5M$ and first triple with $\ell+O(1)$. Thus
+\begin{equation}
+ \#B\le\Bcal U_*2^{-a_*M+o(m)},\qquad
+ a_*=724-5(125.15)-14.9705-42.5=40.7795 . \label{bases}
+\end{equation}
+At $B$ a single partner word $Y$ determines the remaining two up to polynomial multiplicity. Every line component is nonzero and (\ref{bin}) bounds the lifts. If $Y$ is given first it specifies the bin. Pay for six companions in that bin and the same further data. For each literal $y$ this gives
+\begin{equation}
+ \#\{\text{placements with }Y=y\}
+ \le\Bcal U_*2^{-h+\sigma M+o(m)},\qquad
+ \sigma=125.15-a_*=84.3705 . \label{literal}
+\end{equation}
+
+\newpage
+\section{A bound for two words from the same bin}\label{goal}
+For now take a label $F$ fixing a bin and draw $X,Y$ independently with the same conditional distribution of profile words given $F$. These are two copies of a partner word in the later application. They need not be uniform and $F$ need not be recovered from either word.
+
+Define the sign vector $\sigs(X)=((-1)^{a_j(X)})_{j<k}$ and set
+\[
+ J_0=\operatorname{dist}_H(\sigs(X),\sigs(Y)),\qquad
+ tM=\HH(X\mid F),\qquad D_0M=h-\HH(X).
+\]
+Here $\operatorname{dist}_H$ is Hamming distance. The full integer difference $w=\nu(Y)-\nu(X)$ lies in $(-G,G)$. Even when $F$ varies,
+\begin{equation}
+               C(Y)-C(X)\equiv Aw\pmod D. \label{offset}
+\end{equation}
+
+\topic{Theorem 1. Dispersion of odd positions}
+With $\lambda=.15$ the following bound holds for every such law,
+\begin{equation}
+ \boxed{\displaystyle
+ 2.75\,\E J_0\ \ge\
+ \left(19\lambda t+\frac{19}{18}(t-D_0)-12.56\right)M-o(m) .}
+ \label{dispersion}
+\end{equation}
+For example $t\ge40.7795-o(1)$ and $D_0\le84.3705+o(1)$ force at least $20.96M-o(m)$ sign differences on average. Both inequalities will follow from counting actual placements. They can weaken if one selects comparisons for unusually good agreement.
+
+\topic{Where the factors come from}
+Each of 19 disjoint intervals recovers $w$ from its two local parity words. This gives 18 redundant observations of exactly the same random integer. At fixed $w$ there are only polynomially many input offsets. We estimate the cost of matching odd ranks at those offsets by keeping track of the ones still awaiting a partner.
+
+Pages~\pageref{recover}--\pageref{combine} prove the theorem. Pages~\pageref{mask}--\pageref{transfer} explain how to use it without assuming that independent partners at a key have a common placement.
+
+\newpage
+\section{Nineteen observations of a signed gap}\label{recover}
+Partition $[0,m)$ into 19 consecutive intervals by rounding the equally spaced cuts to whole pieces. Let $I=[u,u+b)$ be any one of them. Write $D_u=3^{k-W_X(u)}$. Since $d>0.94995552$ and $1/19>1-d+.000520$, we have for a fixed $\epsilon>0$ and all large $m$,
+\[
+ b>\log G+e_u+\epsilon m,\qquad
+ \log D_u=m-u+e_m-e_u>\log(2G).
+\]
+
+\topic{Lemma 2. The bin need not be supplied to the decoder}
+The two local strings $X_I,Y_I$ determine $w$ for all sufficiently large $m$. Each candidate pair must use a common bin internally. Different candidates may come from different bins.
+
+\textbf{Proof.} Suppose two pairs agree on both local strings but give distinct gaps. Write $n=w-\widetilde w$, $0<|n|<2G$. Use $C_u$ for a suffix link with local time origin $u$. Put
+\[
+ T=An,\qquad
+ W=2^u\big(C_u(Y)-C_u(X)-C_u(\widetilde Y)+C_u(\widetilde X)\big).
+\]
+The prefixes contribute multiples of $D_u$. Subtracting (\ref{offset}) gives $D_u\mid T-W$. Local agreement and the fixed weights make $2^{u+b}\mid W$, hence $2^{u+b}D_u\mid T-W$. We have $0<|W|\le2mD$ by survival and $D_u\nmid n$.
+
+For $(T,W)$ use the forms $T,W$ at infinity and $T,T-W$ at both two and three. With $|q|_q=1/q$ for primes $q$, the product of the six absolute values is at most
+\[
+          |n|\cdot 2mD\,2^{-u-b}D_u^{-1}
+           =2m|n|\,2^{e_u-b}\le 4m\,2^{-\epsilon m}.
+\]
+The norm is $2^{O(m)}$. The $p$-adic subspace theorem [4] confines such points to finitely many rational lines. On any infinite subsequence $W/T\to0$, impossible on these lines with $W\ne0$. \hfill$\square$
+
+This is the two-pair version of the spacing argument in [1, Lemma~5]. It supplies no effective threshold for $m$.
+
+\newpage
+\section{How much can the gap cost?}\label{gap}
+Conditional on $F$, one local string determines its remainder. Indeed compare two words in the bin agreeing on that interval with a diagonal pair. Lemma~2 forces their gap to be zero. By (\ref{bin}) there are then $O(m)$ choices of word. Thus
+\[
+                    \HH(X_I\mid F)\ge tM-O(\log m).
+\]
+For the pair write $T_0=\sum_I\HH(Y_I\mid X_I)$. Conditional independence and subadditivity give the two inequalities
+\begin{align}
+ h+(t-D_0)M&\le \HH(X,Y),\nonumber\\
+ \HH(X,Y)&\le\HH(w)+\sum_I\HH(X_I,Y_I\mid w)
+ \le h+T_0-18\HH(w)+O(1). \label{gapbudget}
+\end{align}
+The first uses $\HH(Y\mid X)\ge\HH(Y\mid F,X)=tM$. In the second, each pair of strings determines $w$ without $F$. Also $\sum_I\HH(X_I)\le h+O(1)$ by the binary entropy bound and the fixed total weight.
+
+\topic{An economical description when the running counts coincide}
+Read chronologically. At each time before reading its bits, call the queue active if $W_X\ne W_Y$. Count
+\begin{itemize}
+\item $R$ starts, where the counts agree but the next bits differ,
+\item $B_1$ active times with $|W_X-W_Y|=1$,
+\item $\lagg$ active times with $|W_X-W_Y|\ge2$.
+\end{itemize}
+Use bars for expectations. Given $X_I$, describe the set of starts in $I$. At equal counts, this tells whether to copy or flip the next bit. At active times send one bit of $Y_I$. The initial counts are known at every cut. By the entropy chain rule the active bits cost at most their mean number. Subadditivity for the start indicators and concavity over all times give
+\begin{equation}
+ T_0\le m H_2(\bar R/m)+\bar B_1+\overline{\lagg}. \label{send}
+\end{equation}
+A bound just by $\log(2G)$ would lose the saving when the partners tend to stay synchronized.
+
+\newpage
+\section{Matching odd ranks in chronological order}\label{queue}
+At positive queue length call the word with more ones so far the leader. Keep its unmatched ones in order, oldest first. Store a bit for each, equal to one if its time has the same parity as the current time. At an active step use the following operations in order.
+\begin{enumerate}
+\item If the lagging bit is one, remove the front. Charge a mismatch if it was zero.
+\item If the leading bit is one, append a one.
+\item Complement every bit in the queue as time advances.
+\end{enumerate}
+At equal counts agreeing bits keep the queue empty. Different bits start a queue with state $0$ at the next time. All charges together give $J_0$ exactly. Each pop compares the same chronological rank. Both words have weight $k$, so this also pairs the same ranks from the right.
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=.64cm,font=\small\sffamily]
+\foreach \t/\a/\b/\w/\y in {0/1/0/e/0,1/1/0/0/10,2/0/1/10/1,3/1/1/1/0,4/0/1/0/e}{
+  \node[ink] at (\t,3){\t};
+  \node[ink] at (\t,2){\a};
+  \node[ink] at (\t,1){\b};
+  \if e\w\node[slate] at (\t,0){$\varnothing$};\else\node[sea] at (\t,0){\textbf{\w}};\fi}
+\foreach \y/\txt in {3/Time,2/First,1/Second,0/Queue before}{
+  \node[anchor=east,slate] at (-.53,\y){\txt};}
+\draw[slate!30] (-.43,2.53)--(4.45,2.53);
+\draw[sea,thick,rounded corners=2pt] (3.60,-.37) rectangle (4.40,1.40);
+\node[anchor=west,sea] at (4.6,.54){Mismatch};
+\end{tikzpicture}
+\end{center}
+The one positions are $(0,1,3)$ and $(2,3,4)$. Only the last match is charged. Here $(R,B_1,\lagg,J_0)=(1,3,1,1)$.
+
+\topic{What a fixed gap reveals}
+By (\ref{offset}) and the link range, $w$ leaves $O(m)$ possible values of $C(Y)-C(X)$, hence $O(m)$ input offsets modulo $2^m$. Fix one such offset and read both inputs from low bits to high. Changing the next input bit flips both current parities since the two slopes after clearing the halving factors are odd. Their exclusive-or is known before that bit.
+
+\newpage
+\section{The extra information at a start}\label{start}
+At a start the current orbit values differ by an odd integer $z$. It is fixed by the initial offset and the lower parities because the running counts are equal. Use integer lifts at the prescribed offset throughout. If the first parity is zero the difference after the step is
+\[
+                       x+(3z+1)/2,
+\]
+where $x$ is the first current value. If the first parity is one, it is $-x+(z-1)/2$. The first terms in the two cases have opposite parity, and the remaining terms differ by the even integer $z+1$. Thus the two possible starts give opposite exclusive-ors at the next step. This is the equal-count case of [2, Lemma~5].
+
+\topic{Lemma 3. Cost at one offset}
+Let $A_0=1.889$, $c=2.75$, $\lambda=.15$ and
+\[
+ b_1=1/18+.525\lambda,\qquad b_2=1/18+\lambda,\qquad
+ \cost=A_0\bar R+b_1\bar B_1+b_2\overline{\lagg}-c\,\E J_0.
+\]
+For the law on page~\pageref{goal},
+\begin{equation}
+                 \HH(X,Y)\le h+\HH(w)-\cost+O(\log m).
+ \label{charge}
+\end{equation}
+
+\textbf{Proof.} Put $q=1-p$, $s_*=\sqrt{pq}$. Give the bit pairs $00,11,01,10$ respective weights $q,p,s_*,s_*$. At each start multiply by $2^{A_0}$. At each active step multiply by $2^{b_1}$ or $2^{b_2}$ according to queue length and by $2^{-c}$ for a charged mismatch. On a pair of weight-$k$ words the product before multipliers is $p^k q^{m-k}=2^{-h+O(1)}$.
+
+At any fixed offset the sum of the modified products over all such leaves is at most one by the potential inequalities on the next page. The entropy bound by mean negative log weight follows by normalizing this subprobability and using nonnegativity of relative entropy. Condition first on the offset and $w$, then use the polynomial number of offsets per gap. \hfill$\square$
+
+\newpage
+\section{Checking a potential for every queue length}\label{potential}
+For a queue string $r$, write $\widehat r$ for bitwise complement, $r^-$ for deletion of the front and $r1$ for concatenation. The potential $V_0$ is one on the empty queue. At a nonempty queue put $u=2^{-c}$ if its front is zero, $u=1$ otherwise, and $b=b_1$ at length one or $b_2$ at larger lengths. The two possible next sums are
+\begin{align*}
+ L_0(r)&=2^b\big(qV_0(\widehat r)+puV_0(\widehat{(r^-)1})\big),\\
+ L_1(r)&=2^b s_*\big(uV_0(\widehat{r^-})+V_0(\widehat{r1})\big).
+\end{align*}
+In the first line $(r^-)1$ means append the bit one after deleting the front. Subscripts on $L$ give the known exclusive-or. The certificate verifies
+\begin{equation}
+ L_0(r),L_1(r)\le V_0(r),\qquad
+ 2^{A_0}s_*\big(L_0(0)+L_1(0)\big)\le1 . \label{pot}
+\end{equation}
+At an empty queue with equal bits the sum is $q+p=1$. With unequal bits use the second inequality, looking two steps ahead. Both branches first reach the one-bit queue $0$ and have opposite next exclusive-ors. A start on the last step cannot end empty. Backward induction now bounds the total mass of paths ending empty by one.
+
+\topic{A rational, finite verification}
+Use the 254 nonempty strings through length seven. At greater lengths use just two values, according to the front bit. Four entries are
+\begin{align*}
+ V_0(0)&=.2885742726, & V_0(1)&=.5948330327,\\
+ V_0(0*)&=.0503917914, & V_0(1*)&=.0788344241 .
+\end{align*}
+The last two refer to lengths above seven. Checking through length nine suffices. At length eight a pop can reach length seven. From length nine on, only the first two bits can affect either of the next sums. The checker uses the table of exact fractions and upward enclosures for all positive coefficients. The numerical search for the potential plays no part in accepting the inequalities.
+
+\newpage
+\section{Entropy at equal and adjacent counts}\label{entropy}
+We also need a lower bound on how much of the queue is used. The short queue gets a smaller coefficient here, which is important in (\ref{pot}).
+
+\topic{Lemma 4. An inequality for independent conditional copies}
+With $b_0=.000045$ and $c_0=7.5$,
+\begin{equation}
+           19tM\le b_0m+c_0\bar R+.525\bar B_1+
+                   \overline{\lagg}+O(\log m). \label{lower}
+\end{equation}
+\textbf{Proof.} Sum the 19 bounds for $\HH(X_I\mid F)$ from page~\pageref{gap}. In each interval use the chain rule. Earlier local bits determine the current count since the starting count is prescribed. For an upper bound on each bit entropy keep only $F$ and the current count.
+
+At fixed time and label, let $q_i$ be the probability of count $i$ and $p_i$ the chance of a one given this count. Put
+\[
+ f(v)=\max_{0\le x\le1/2}\{H_2(x)-2vx(1-x)\}.
+\]
+By independence, the probability of a start is $\sum_i2q_i^2p_i(1-p_i)$. The entropy of the current bit given its count is at most $c_0$ times this probability plus $\sum_i q_i f(c_0 q_i)$. Convexity of $f$ and the three bounds $f(0)=1$, $f(3)<.03$, $f(7.5)<b_0$ give
+\[
+ f(c_0 q)\le
+ \begin{cases}
+  1-2q, & q\le.4,\\
+  b_0+.05(1-q), & q>.4.
+ \end{cases}
+\]
+The two strict bounds use the rational tangent calculation of [2, p.~17]. Indeed $H_2(x)$ is concave in $2x(1-x)$ on this half interval, so an upper tangent minus $v$ times the argument is maximized at an endpoint.
+
+The remaining step uses the fact that two counts at distance one can be adjacent in only two ways. We give the details next.
+
+\newpage
+\section{Paying for adjacent counts}\label{combine}
+Call $q_i$ small when $q_i\le.4$ and large otherwise. Relative to $b_0+\sum_i q_i(1-q_i)$ the bound for the last sum on page~\pageref{entropy} saves at least
+\[
+              \sum_{\rm small} q_i^2+.95\sum_{\rm large}q_i(1-q_i).
+\]
+For adjacent small indices use $2q_iq_{i+1}\le q_i^2+q_{i+1}^2$. Summing pays at least $\sum q_i q_{i+1}$ over such edges. On each remaining edge a large endpoint pays $.95 q_iq_{i+1}$, since $1-q_i$ contains all its neighbors. Total saving is at least $.475$ times the probability of distance one. The original sum $\sum_iq_i(1-q_i)$ is the probability of any positive distance. Average and sum to get (\ref{lower}). \hfill$\square$
+
+\topic{Proof of Theorem 1}
+By (\ref{gapbudget}) we have $18\HH(w)\le T_0+(D_0-t)M+O(1)$. Use (\ref{charge}) and the lower bound in (\ref{gapbudget}) to obtain
+\[
+      \cost\le T_0/18+(19/18)(D_0-t)M+O(\log m).
+\]
+Substitute (\ref{send}) and the definition of $\cost$. After subtracting $1/18$ from each active coefficient we have exactly $\lambda$ times the two coefficients in (\ref{lower}). It follows, with $x=\bar R/m$, that
+\begin{align*}
+ c\,\E J_0\ \ge{}&
+     \left(19\lambda t+\tfrac{19}{18}(t-D_0)\right)M\\
+    &-m\left(\lambda b_0+\frac{H_2(x)}{18}-
+                      (A_0-\lambda c_0)x\right)-O(\log m).
+\end{align*}
+The maximum of $H_2(x)-vx$ over $[0,1]$ is $\log(1+2^{-v})$. The rational checks give
+\[
+ 10^6\left(\lambda b_0+
+       \frac{\log(1+2^{-18(A_0-\lambda c_0)})}{18}\right)<12.56 .
+\]
+This proves (\ref{dispersion}). \hfill$\square$
+
+\newpage
+\section{A random set of ranks}\label{mask}
+We return to the independent partners on page~\pageref{law}. We want a probability bound for unusually close sign vectors. A lower bound on their mean distance alone would allow many identical vectors.
+
+For $s\ge0$ define a normalizing factor, a cost in bits and the expectation under the reweighted law,
+\begin{equation}
+ Z_s=\E 2^{-sJ},\qquad \Psi(s)=-\log Z_s,\qquad
+ \E_s f=\E[f\,2^{-sJ}]/Z_s . \label{tilt}
+\end{equation}
+Then $\Psi(0)=0$, $\Psi'(s)=\E_s J$ and $\Psi''(s)=-(\ln 2)\operatorname{Var}_s(J)\le0$.
+
+\topic{A representation by ordinary conditioning}
+Choose a random subset $I$ of the ranks independently of both draws. Retain each rank independently with probability $1-2^{-s}$. Write $o=O_I$ for the observed vector. Let $E$ be agreement of the two vectors on $I$. Given the two draws the probability of $E$ is exactly $2^{-sJ}$. Thus $\Pr(E)=Z_s$.
+
+Denote the original law by $\prob$ and the law conditional on $E$ by $Q$. At fixed $K,I$ let $p_o$ be the original probability of label $o$ on one draw, which includes its witness. Under $Q$ the triple $(K,I,o)$ has mass
+\begin{equation}
+                  \prob(K,I)\,p_o^2/Z_s. \label{mixture}
+\end{equation}
+Given this triple, the two placements are independent with identical conditional law $\prob(\cdot\mid K,I,o)$. This is true even when the partners have disjoint sets of roots.
+
+\topic{Why another pair of copies is needed}
+Add the base $B$ of the \emph{first} placement to the label $F=(K,I,o,B)$. Draw two new conditionally independent copies given $F$. At fixed $B$ the map from $(-1)^{a_j(Y)}$ to $O_j$ is injective by (\ref{read}). Hence their expected sign distance is the $\E J_0$ of Theorem~1 with the new one-word law. We next account for its entropies and compare the two means.
+
+\newpage
+\section{Charging the selection only once}\label{transfer}
+Let $\omega$ be the first placement, including both keys of its directed pair. Write $r=\E_Q\log(1/p_o)$. The marginal density of $(\omega,I)$ under $Q$ relative to its original law is $p_o/Z_s$. Consequently
+\begin{equation}
+     \KL(Q_{\omega,I}\Vert\prob_\omega\prob_I)=\Psi(s)-r .
+ \label{kl}
+\end{equation}
+Each original placement has mass at most $2^{o(m)}/(NU_*)$. Taking cross entropy in (\ref{kl}) and dropping the nonnegative divergence of the mask marginal gives
+\[
+     \HH_Q(\omega\mid I)\ge\log(NU_*)-\Psi(s)+r-o(m).
+\]
+The cost of giving $o$ once $K,I$ are known is at most $r$ by cross entropy against $p_o$. Since $B$ determines $K$, (\ref{bases}) and the polynomial ambiguity given $B,Y$ imply
+\begin{align}
+ tM=\HH_Q(Y\mid F)
+ &\ge \HH_Q(\omega\mid I)-\log\# B-r-o(m)\nonumber\\
+ &\ge (a_*+\eta)M-\Psi(s)-o(m). \label{t}
+\end{align}
+By (\ref{literal}), the original mass of any $Y$ is at most $2^{-h+(\sigma-\eta)M+o(m)}$. Apply data processing to (\ref{kl}) and the same cross entropy estimate to obtain
+\begin{equation}
+ D_0M=h-\HH_Q(Y)\le(\sigma-\eta)M+\Psi(s)+o(m). \label{d}
+\end{equation}
+
+\topic{Back to independent partners at the key}
+For a categorical distribution $\pi$ the probability of disagreement in two independent samples is $1-\sum\pi_a^2$, a concave function. Given $(K,I,o)$, the distribution of $O_j$ is a mixture over $B$. Its disagreement is at least the mean disagreement within each base. Summing over ranks and using (\ref{mixture}) gives
+\begin{equation}
+                \Psi'(s)=\E_s J\ \ge\ \E J_0. \label{concavity}
+\end{equation}
+The new copies enter a one-sided inequality only. Substituting a common root into the original two-partner probability could change that probability.
+
+\newpage
+\section{An exponential tail for sign agreement}\label{tail}
+\topic{Theorem 5. Rare comparisons with few changes of sign term}
+Put $\rho=20.96$ and $\gamma=893/495$. In every nonempty population under the law on page~\pageref{law}, for each fixed $s\ge0$,
+\begin{align}
+ \Psi'(s)&\ge(\rho+\gamma\eta)M-\gamma\Psi(s)-o(m), \label{diff}\\
+ \Psi(s)&\ge(\rho/\gamma+\eta)(1-\exp(-\gamma s))M-o(m). \label{integrated}
+\end{align}
+The exponential in (\ref{integrated}) is natural. In particular if $N\ge\Bcal 2^{-o(m)}$ then $\E J\ge20.96M-o(m)$ and the following bounds hold.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Cutoff $x$&Parameter $s$&$\delta$ in $\Pr(J\le xM)\le2^{-\delta M+o(m)}$\\\midrule
+0&4&11.609\\
+5&.795&4.874\\
+10&.410&1.973\\
+15&.185&.521\\
+18&.084&.121\\
+20&.026&.012\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Proof.} Substitute (\ref{t})--(\ref{concavity}) into Theorem~1. The coefficient of $\eta M-\Psi(s)$ before division by $2.75$ is $19\lambda+38/18$. The constant term after division is greater than $20.96$. This gives (\ref{diff}). The error is uniform over the conditional laws, so multiplication by $\exp(\gamma s)$ and integration from zero gives (\ref{integrated}). Finally,
+\[
+                     \Pr(J\le xM)\le 2^{sxM-\Psi(s)} .
+\]
+The table rounds down using a lower Taylor sum for $\exp(\gamma s)$. \hfill$\square$
+
+\callout{At $x=0$ every failure is carry-only. The converse need not hold. Many sign changes can all cancel, leaving only carry-only failures. The table controls the number of changed signs, including those cancellations.}
+
+\newpage
+\section{Upper bounds on carry-only mass}\label{carrymass}
+\topic{Corollary 6. Comparisons with few changes}
+For each row $(x,s,\delta)$ on page~\pageref{tail}, if $N\ge\Bcal 2^{-o(m)}$,
+\begin{equation}
+ \E[B_c\,{\bf1}_{J\le xM}]\le k\,2^{-\delta M+o(m)}=o(m).
+ \label{small}
+\end{equation}
+The same holds with $B_c$ replaced by the full number of failures. In particular, comparisons with no sign-only or reinforcing failures and at most $20M$ cancellations have negligible first moment. The estimate is simultaneous for all ranks. It does not require a bound on the duration of any carry.
+
+\topic{A version at each surviving key}
+Delete whole stars for which the conditional probability at a key exceeds $2^{-\delta M}$ in any of the six rows. Here a star consists of all current pairs at that key. The deleted population costs at most $\Bcal 2^{o(m)}$. Indeed group the deleted stars by the offending row. Each key enters only once. In their union the conditional probabilities are unchanged from deletion time, and the average exceeds that cutoff. If this union were excessive, the positive $\eta$ term in (\ref{integrated}) would contradict the cutoff. This also permits alternating the two roles when the same budget hypotheses hold in each. Group the charges separately by role and row.
+
+\topic{What we can say without a cutoff}
+For a component $(K,I,o)$ in (\ref{mixture}) write $\pi_a$ for the conditional mass of $O_j=a$ and $p_{a,l}$ for that of $(O_j,d_j)=(a,l)$. The exact conditional carry-only probability is
+\[
+ \sum_a\left(\pi_a^2-\sum_l p_{a,l}^2\right)
+ =\frac23\sum_a\pi_a^2-\sum_{a,l}(p_{a,l}-\pi_a/3)^2 .
+\]
+Sum and average, writing $C_s=\E_s B_c$. This yields
+\begin{equation}
+                   C_s\le \tfrac23(k-\Psi'(s)). \label{weak}
+\end{equation}
+At $s=0$ the saving from Theorem~5 over $2k/3$ is at least $13.97M-o(m)$. The leading term here is still far above the needed scale.
+
+\newpage
+\section{Testing the remaining comparisons}\label{circle}
+Suppose the population is in the remainder of [1, Corollary~7] with the digit tests at scale 10 in force. The next argument only needs the collision upper bound for each circular interval of length
+\[
+ n=\ceil{(\log G-10M)/\alpha}\le31569M .
+\]
+For ordinary independent partners at the key, matching on any such interval has probability at most $2^{-37.015M}$. The intervals that wrap around zero are covered by [1, (10) and Theorem~6], with a single gap. We will also use the unconditioned first-key mixture. Subsequent whole-star deletions at this same endpoint preserve the conditional probabilities. When alternating roles, reapply the older deletion tests as well.
+
+\topic{Theorem 7. Paying for a bias toward matching signs}
+Let $U_s=\E_s[B_c+J-L_c]$. Set
+\[
+ y=.00007239,\qquad b=-\log(1-y),\qquad
+ a=\log(2(1-y)/y)/1.9992 .
+\]
+For any $s\ge0$ we have
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{k}{n}(37.015M-\Psi(s))\le kb+a U_s
+               \le kb+a(C_s+\Psi'(s)).} \label{tilted}
+\end{equation}
+
+\textbf{Proof.} On an interval $H$ let $D_H$ be the digit string and $Q_s(H)$ the probability of a match under (\ref{tilt}). Since $2^{-sJ}\le1$,
+\[
+ Q_s(H)\le 2^{\Psi(s)-37.015M}.
+\]
+Conditional on $(K,I,o)$ in (\ref{mixture}) this is an ordinary collision averaged over the components. Jensen gives $-\log Q_s(H)\le\HH_Q(D_H\mid K,I,o)$. By [1, Theorem~3], the entropy of a ternary symbol with disagreement probability $e$ is at most $b+a e$. Apply it inside each component. By subadditivity and summing over all starts, every digit enters $n$ times, giving the first inequality. The second drops the cancellations. \hfill$\square$
+
+\newpage
+\section{How many failures would be necessary?}\label{cutoffs}
+Use the reweighting $2^{-4J}=16^{-J}$. The next table applies to any excessive sequence satisfying the interval tests. Its first column assumes $\Psi(4)\le xM+o(m)$. All three bounds use units of $M$ with asymptotic errors. The lower and upper columns are rounded out.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Cost cap $x$&Secant start $u$&$U_4$ lower&$\E_4 J$ upper&$C_4$ lower\\\midrule
+12&2.25&58.815&.333&58.48\\
+15&1.5&50.691&1.664&49.02\\
+18&1.25&42.566&2.764&39.80\\
+20&1&37.150&3.432&33.71\\
+25&.795&23.609&5.040&18.56\\
+30&.795&10.068&6.600&3.46\\
+31&.795&7.360&6.912&.44\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Derivation.} Write $f(u)=(\rho/\gamma)(1-\exp(-\gamma u))$. Combining (\ref{tilted}) with $k\ge630929M$, then using concavity of $\Psi$ and (\ref{integrated}), gives
+\begin{align*}
+ U_4/M &\ge (630929/a)\big((37.015-x)/31569-b\big)-o(1),\\
+ \E_4 J/M &\le \frac{\Psi(4)-\Psi(u)}{(4-u)M}
+             \le (x-f(u))/(4-u)+o(1).
+\end{align*}
+The last column subtracts the second bound from the first. All the rounded lower bounds retain a strict constant margin. At $s=0$ the first inequality of (\ref{tilted}) instead gives the original cutoff $91.30M$.
+
+\topic{A sufficient estimate involving carries alone after reweighting}
+For example, it would suffice to prove on any surviving excess
+\begin{equation}
+    \E 16^{-J}\ge 2^{-18M-o(m)}
+    \quad\text{and}\quad
+    \E[B_c16^{-J}]\le (39.80M+o(m))\,\E16^{-J} . \label{criterion}
+\end{equation}
+Neither part follows from the tail table. If the denominator is exponentially small, an absolutely small numerator can still give a large ratio.
+
+\newpage
+\section{A failure in an exact common bin}\label{example}
+For a finite test use $m=27$, $k=18$, $h=24$, $G=27$. Take these three parity strings written in chronological order, with $P$ first.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+ &Word&$C$&$\nu$\\\midrule
+$P$&\texttt{110111111010101100111111000}&810448973&1\\
+$Y$&\texttt{111011110100111111010110100}&770116513&14\\
+$Y'$&\texttt{111110101011011111110110000}&678832681&5\\\bottomrule
+\end{tabular}
+\end{center}
+All survive. Each $[2^{-51}C]_{3^{18}}$ is $27\cdot2288226+\nu$. In the scalar reading $v=1$ for both partners and $g=13$, $g'=4$. The last three odd positions are $(23,22,21)$, $(24,22,21)$ and $(22,21,19)$ respectively.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$j$&$C_j$&$C'_j$&$O_j$&$O'_j$&$d_j$&$d'_j$&Outcome\\\midrule
+0&0&0&2&2&2&2&Agree\\
+1&1&0&0&1&1&1&Cancel\\
+2&0&1&0&0&0&1&Carry only\\\bottomrule
+\end{tabular}
+\end{center}
+At rank zero the exact difference between the two new contributions is $2^{24}-2^{22}=3\cdot2^{22}$. At rank one the incoming difference is $2^{22}$ and the new difference is $2^{22}-2^{21}=2^{21}$. Their sum is $3\cdot2^{21}$. At rank two the incoming difference is $2^{21}$ and the new difference $2^{21}-2^{19}$ vanishes modulo three. Agreement ends.
+
+\callout{The full expansions have seven sign differences, nine carry-only failures and twelve failures in total. This example has the true entropy depth and the high quotient. It is a scalar calculation without a prescribed common fine profile, private line of triples, or either nine-word key table.}
+
+\newpage
+\section{How often does the first difference do this?}\label{census}
+We enumerated all surviving words at the minimum weight and entropy depth for $8\le m\le27$. Within each exact bin choose a reference $P$ and an unordered pair of distinct other words $Y,Y'$. Require both signed gaps from $P$ to be nonzero. Read each scalar with $g=|\nu(Y)-\nu(P)|$ and $v$ the sign of that gap.
+
+Only the following three lengths yield any such comparisons. Count the first differing trit only when the two absolute gaps differ. In the final row the immediately preceding rank must have different sign terms and equal digits.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Length $m$&22&26&27\\\midrule
+Surviving words&17,637&312,455&663,535\\
+Occupied bins&17,525&310,583&653,075\\
+Directed nonzero gaps&228&3,792&21,042\\
+Comparisons&6&72&183\\
+With distinct absolute gaps&6&72&176\\
+First failure from carry alone&0&1&12\\
+Of those, preceded by cancellation&0&0&4\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Cumulative counts on the same comparisons}
+Counting every digit without stopping at the first difference gives the following totals. Here all comparisons enter, including those with equal absolute gaps.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$\sum J$&Carry only&Sign only&Reinforce&Cancel\\\midrule
+22&49&23&23&12&14\\
+26&673&425&284&205&184\\
+27&1781&852&700&474&607\\\bottomrule
+\end{tabular}
+\end{center}
+These small bin populations make the distinction between the first failure and the full count visible. They do not estimate the probability in the rank-two class.
+
+\newpage
+\section{Four ways to weight the same keys}\label{graph}
+We used the length-52 graph of [1, p.~23] and [3, pp.~22--24]. It has $k=33$ and reduced depth $h=4$. It retains the common quotient at that depth, both terminal tables, the signed compatibility check and nonempty intersections of allowed faces. There are 38 first keys, 1,014 directed pairs and 866,378 incidences of pairs with common faces. The sign terms here are independent of which face witnesses a pair.
+
+At a key with $n$ partners let $F_i$ be the faces of partner $i$, $f_i=|F_i|$ and $f=\sum_i f_i$. The table uses the following unnormalized masses for ordered comparisons $(i,j)$, each divided by its total over the graph.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Law&Mass at $(i,j)$&Total\\\midrule
+0. Independent partners&$1/n$&1,014\\
+1. One shared face&$\displaystyle\sum_{r\in F_i\cap F_j}
+      \frac{1}{f_i f_j\sum_{u:r\in F_u}1/f_u}$&1,014\\[6pt]
+2. Count comparisons&$1$&28,310\\
+3. Draw placements&$f_if_j/f$&866,378\\\bottomrule
+\end{tabular}
+\end{center}
+Law 1 starts with a uniform directed pair, then a uniform face of that pair, then a fresh partner from the posterior distribution given the same key and face. Law 3 draws a uniform incidence and a fresh incidence at its key.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Law&$\Pr(J=0)$&$\E J$&$\E B_c$&$\E L_c$&$U$\\\midrule
+0&.05770&4.04364&7.47045&1.15927&10.35483\\
+1&.14521&3.43366&6.86973&.98285&9.32054\\
+2&.05602&4.05517&7.48435&1.16581&10.37372\\
+3&.07942&4.06785&7.37625&1.19374&10.25037\\\bottomrule
+\end{tabular}
+\end{center}
+The common-face law suppresses 2,588 comparisons entirely. The proof of (\ref{concavity}) avoids this bias by using the shared base only for a lower bound on sign disagreement. All the results on the next page use law 0.
+
+\newpage
+\section{Where the carry-only contribution occurs}\label{bars}
+The height at $j$ is $\E[B_c{\bf1}_{J=j}]$ for the reduced-depth graph. Heights add to the unconditional mean $7.47045$. The first 16 ranks agree. The signs also agree in ranks 25 through 32, but earlier changes can still reach them in the carry.
+
+\begin{center}
+\begin{tikzpicture}[x=1.38cm,y=2.50cm,font=\sffamily\small]
+\foreach \y in {0,0.5,1,1.5}{
+  \draw[slate!20] (-.45,\y)--(8.45,\y);
+  \node[anchor=east,slate] at (-.48,\y){\y};}
+\foreach \i/\y/\lab in {0/.212443/.21,1/.720501/.72,2/.795264/.80,3/1.145355/1.15,4/1.479193/1.48,5/1.464864/1.46,6/1.073775/1.07,7/.524913/.52,8/.054145/.05}{
+  \ifnum\i=0 \fill[slate] (\i-.31,0) rectangle (\i+.31,\y);
+  \else\fill[sea] (\i-.31,0) rectangle (\i+.31,\y);\fi
+  \node[anchor=north,slate] at (\i,0){\i};
+  \node[anchor=south,ink] at (\i,\y){\lab};}
+\node[anchor=north,slate] at (4,-.24){Number of sign disagreements $J$};
+\end{tikzpicture}
+\end{center}
+Complete sign agreement accounts for only $0.21244$ carry-only failures per draw. The other bars supply $97.16\%$ of the total. The table below gives conditional means under (\ref{tilt}). The last line uses exact agreement of all signs.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$&$\Psi(s)$ in bits&$\E_s J$&$C_s$&$U_s$\\\midrule
+0&0&4.0436&7.4705&10.3548\\
+1&2.6846&1.4839&6.9047&7.9739\\
+2&3.5535&.4738&5.4911&5.8446\\
+4&3.9927&.0880&4.1532&4.2224\\
+$\infty$&4.1153&0&3.6818&3.6818\\\bottomrule
+\end{tabular}
+\end{center}
+The large reduction in sign differences coexists with a substantial conditional carry count. This is a check of the weighting and of the arithmetic at reduced depth. No asymptotic rate is inferred from this graph.
+
+\newpage
+\section{Where must the signs concentrate?}\label{locked}
+Fix one surviving key under the original partner law. At rank $j$ write $e_j$ for the digit disagreement probability, $n_j$ for the probability that both digit and sign term differ and $p_j$ for the largest atom of the sign term over partners and placements. Write $N_H=\sum_{j\in H} n_j$.
+
+\topic{Proposition 8. A necessary condition for failure mostly by carries}
+Let $R_H(\tau)=\#\{j\in H:p_j\ge1-\tau\}$, with $0<\tau<1$. For the entropy constants $a,b$ on page~\pageref{circle},
+\begin{equation}
+ \begin{aligned}
+ \sum_{j\in H} (e_j-n_j)&\le \tfrac23 R_H(\tau)+
+                      (1/\tau-1)N_H,\\
+ \sum_{j\in H}\HH(d_j\mid K\text{ fixed})
+       &\le \alpha R_H(\tau)+b|H|+aN_H/\tau .
+ \end{aligned}\label{rigid}
+\end{equation}
+\textbf{Proof.} Suppress the rank index. Let $\pi_o$ be the sign masses and $q_o$ the conditional digit distributions. The carry-only probability satisfies
+\[
+ e-n=\sum_o\pi_o^2(1-\|q_o\|_2^2)
+       \le p\sum_o\pi_o(1-\|q_o\|_2^2)\le p e ,
+\]
+by concavity, with $p=\max_o\pi_o$ here. Thus when $p<1-\tau$ we have $e\le n/\tau$. Apply the marginal entropy bound at these ranks. At the remaining ranks use $e\le2/3$ and entropy at most $\alpha$. \hfill$\square$
+
+\topic{Concrete restrictions on the same key}
+For every circular interval $H$ of the length on page~\pageref{circle}, the entropy sum exceeds $37.015M$. If $N_H\le.1M$ then $R_H(.1)>16.61M$. Over the full expansion the entropy sum exceeds $739.77M$ by [1, Corollary~8]. If $N_{[0,k)}\le2M$, at more than $332M$ ranks one sign term has probability at least $.9$.
+
+When all failures are carry-only, $n_j=0$ forces $p_j=1$ wherever $e_j>0$. Thus every such interval contains more than $23.35M$ ranks with variable digit and a sign term fixed across \emph{all} partners and their witnesses. At each base this fixes the sign of the partner's corresponding odd position by (\ref{read}).
+
+\newpage
+\section{The remaining population}\label{next}
+Keep all the tests of [1, p.~25]. Apply also the six deletions of Corollary~6, alternating with earlier tests if both roles are used. Retain the original witnesses of the remaining pairs $\pop^\dagger$. Total deletions at this stage cost at most $\Bcal 2^{o(m)}$. For this directed class the question remains
+\begin{equation}
+ \boxed{\displaystyle
+      |\pop^\dagger|\ \stackrel{?}{\le}\ N_0\,2^{\ell+L-552M+o(m)} .}
+ \label{target}
+\end{equation}
+
+\topic{Exactly what is left of equation (20)}
+On any excessive sequence use the same two independent partners for the whole history. By (\ref{small}) at $x=20$ the original sufficient upper estimate is equivalent, up to $o(m)$, to
+\begin{equation}
+ \boxed{\displaystyle
+  \E\big[(B_c+J-L_c){\bf1}_{J>20M}\big]
+                  \ \stackrel{?}{\le}\ 91.30M+o(m).}
+ \label{open}
+\end{equation}
+For these histories it matters \emph{where} the two components vary. At a fixed key and rank, condition on both draws giving the same specified sign term. The probability of unequal trits under that condition, weighted by the squared mass of the sign term and summed over signs, is exactly the carry-only contribution on page~\pageref{carrymass}. The queue estimate limits agreement over the whole sign vector. It does not force the ranks with dispersed signs to coincide with the ranks with dispersed digits.
+
+\topic{A second possibility}
+One may instead try (\ref{criterion}) or another row of page~\pageref{cutoffs}. A proof would need a lower bound on the mass retained by the sign weights and a sufficiently small carry count \emph{under those weights}. The graph shows why replacing the latter count by the one obtained on a common face requires justification.
+
+\callout{We have proved neither (\ref{open}) nor (\ref{criterion}). Even a proof of (\ref{target}) concerns this rank-two class at minimum weight. The other ranks and the full uniform ATG price target $45m+o(m)$ remain open.}
+
+\newpage
+\section{Reproduction and sources}\label{end}
+Run \texttt{make odd-queues} to compile the note. Run \texttt{make reproduce-odd-queues} to regenerate the three tables, compare them byte for byte and run \texttt{src/check\_odd\_queues.py}. This checker also runs in \texttt{make check}. The generator is \texttt{src/odd\_queues.py}.
+
+\topic{Tables and independent checks}
+\begin{itemize}
+\item \texttt{data/odd\_queues.csv} lists the 256 nonempty queue values, scaled by $10^{10}$. Length $-1$ records the front bit above length seven. The checker verifies (\ref{pot}) with rational bounds, including 2,044 active transitions. It also checks the mismatch count on all 48,620 equal-weight pairs of length nine and verifies 82,452 starts using input lifts.
+\item \texttt{data/carry\_triples.csv} counts all the scalar comparisons on page~\pageref{census}. The generator reads forward. The checker chooses odd times from the right with a survival cutoff and computes whole-word residues directly.
+\item \texttt{data/carry\_laws.csv} uses the four laws on page~\pageref{graph}. At each $J$ it gives the raw number of positive-mass comparisons and $10^9$ times the probability and contributions to the five means. The checker uses literal face sets, direct digits of $Ag$ and truncated link sums. It encloses the final rounding and tests all 512 masks on the nine varying sign ranks at each key.
+\end{itemize}
+The finite computations verify the certificates and examples. The asymptotic spacing input is a theorem about integer points, independent of those enumerations.
+
+\topic{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.9em,itemsep=4pt]
+\item \old{carry-windows}{Signed carry windows}. The preceding question, integer carries, marginal entropy and circular masks.
+\item \old{parity-residence}{Parity and divisor proximity}. Input offsets, the scalar entropy majorant and original rate certificates.
+\item \old{divisor-lists}{Common divisors across progressions}. The placement budget, line families and length-52 graph.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+\end{document}
