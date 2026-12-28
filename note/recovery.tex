@@ -1,0 +1,797 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Descent and recovery},pdfsubject={Vanishing at logarithmic resolution}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Descent and recovery}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Collatz trajectories at logarithmic resolution}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{9cb3478e56847b27104bc824c7e809d33e791ae6}{#1}{#2}}
+\newcommand{\fig}[1]{\par\medskip\noindent\includegraphics[page=#1,width=\linewidth]{build/recovery-figures.pdf}\par}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\pp}{O_{\Prb}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\earlier}{\old{island}{Where the Collatz island goes}}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Descent and recovery\par}
+{\sffamily\large\color{sea}Which Collatz islands vanish at $k\sim20\log_2 N$?\par}
+
+\callout{\textbf{First-wrap hits become rare in the completed sample.} Select uniformly from starts through $N$ that reach 1. The probability of ever visiting the strip tends to zero. So does the fraction of all recorded steps that are first-wrap visits. These conclusions require no assumption that every start reaches 1.}
+
+\topic{The point of the time estimate}
+Write $m=\log_2 N$. The first wrap begins after about $20m$ divisions. A typical trajectory reaches its global minimum in about $cm$ divisions, where $c=1/(1-\tfrac12\log_2 3)\approx4.819$. A large fall followed by recovery to a fixed fraction of the start is rare up to that minimum. On an eventually periodic path the same estimate extends to the first repetition.
+
+\topic{What remains for arbitrary starts}
+The possible obstruction is growth \emph{after} the minimum of a divergent orbit. We give a necessary and sufficient condition for first-wrap hitting probabilities to vanish for every $k\sim20m$. It concerns the growth rates of individual fixed orbits. A different criterion governs the number of visits. The latter vanishes after normalization outside a sparse set of scales, unconditionally.
+
+\topic{When recovery alone would persist}
+A positive proportion making the page 14 drop and recovering to a fixed fraction of the start on the first wrap would require a divergent trajectory with upper logarithmic speed at least $1/(40-c)$ bits per division. Section~\ref{sec:hits} proves the converse for a suitable sequence of grids.
+
+\topic{What the picture can show}
+The smallest area carrying any fixed proportion strictly between 0 and 1 of completed trajectories has order $1/\sqrt m$. This also holds for arbitrary starts observed up to $2k$ divisions. Even the mixed cells occupy at least $0.30117\%$ in the limit inferior. At the original cutoff six contributing paths generate all 251 island cells via suffixes and initial halvings.
+
+{\small\color{slate}This note follows p.~14 of \earlier. Sections 1--8 give the results and the finite check. Sections 9--16 prove the two inputs on timing and predecessor counts. Section 17 gives sources and reproduction details. The target uniform tensor price and the Collatz conjecture remain open.}
+
+\next{What is being sampled?}\label{sec:setup}
+Let $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. The original display records the state \emph{before} each ordinary step. At division count $E=i$ there is a primary state $x=T^i(n)$ with $O=W_i$, the number of odd inputs among the first $i$ shortcuts. When this $x$ is odd there is also an intermediate state $3x+1$ at the same $E$ with $O=W_i+1$.
+
+Stop before 1 or the first repeated ordinary state. An infinite record without repetitions tends to infinity. For statements about minima and fixed targets, use the forward $T$ orbit, which can always be continued. Put
+\[
+ \alpha=\log_2 3,\qquad p=1/\alpha,\qquad
+ c=(1-\alpha/2)^{-1}=4.818841\ldots,\qquad m=\log_2 N.
+\]
+Take integer $k=k(N)$ with $k/m\to20$, and $b_k$ nearest to $pk$. The grid coordinates are $(E\bmod k,O\bmod k)$. With $[\,\cdot\,]_k$ the real residue in $[0,k)$, the selection is
+\begin{equation}
+ b_k-30\le [O-(b_k/k)(E\bmod k)]_k<b_k. \label{eq:strip}
+\end{equation}
+It occupies exactly $30/k$ of the grid by definition. Let $H_k(n)$ count visits satisfying (\ref{eq:strip}) on the first wrap $k\le E<2k$. We distinguish
+\begin{equation}
+ A_N=\frac1N\sum_{n\le N}\ind_{\{H_k(n)>0\}},\qquad
+ U_N=\frac1{Nk}\sum_{n\le N} H_k(n)\le2A_N. \label{eq:two}
+\end{equation}
+The denominator of $U_N$ uses $k$ available division counts, each with at most two records. The fraction of all recorded steps in a finite sample has a different denominator. We treat it explicitly in Section~\ref{sec:recovery}.
+
+\topic{Two populations}
+Write $\CC_N=\{n\le N:T^i(n)=1\text{ for some }i\}$ and let $\mathcal P_N$ consist of the eventually periodic starts, including $\CC_N$. The second set allows unknown cycles. All unqualified probabilities refer to a uniform integer in $[1,N]$. A statement about the fraction within $\CC_N$ uses $|\CC_N|$ in the denominator.
+
+\next{Where the peak estimate helps}\label{sec:height}
+On a record of distinct states we have the exact height formula
+\begin{equation}
+ \log_2(x/n)=\alpha O-E+R,\qquad
+ R=\sum_{\text{earlier odd }z}\log_2(1+1/(3z)).
+ \label{eq:height}
+\end{equation}
+The two-block ATG estimate, Theorem 5 of \earlier, bounds visits up to $X$ by $O(X^\beta)$ with $\beta=0.93350281$. Summing over dyadic intervals above $X$ bounds that part of $R$ by $O(X^{\beta-1})$. In particular $0\le R\le C_0$ absolutely.
+
+\topic{A visit requires recovery}
+Write $D=O-(b_k/k)E$. Since $(E-m)/2\le O\le E+1$, for $E<k$ one has $b_k-k<D<b_k-30$ for large $N$. On the first wrap $-.77k<D<.75k$. Substituting into (\ref{eq:strip}) leaves only
+\begin{equation}
+ -30\le D<0,\qquad -31<O-pE<1,\qquad
+ 3^{-31}n<x<3\cdot2^{C_0}n. \label{eq:window}
+\end{equation}
+The associated primary state is between $x/4$ and $x$. Page 14 of the earlier note already bounds starts staying above $n2^{-.02\ceil m}$ for $2\ceil m$ shortcuts by $O(N^{0.987694})$. Thus the unresolved event there was a deep fall followed by recovery.
+
+\topic{Localizing Theorem 10 of the earlier note}
+The bound $O(P^{\beta_*}/k^2)$ for occupied area, with $\beta_*<\beta$, gives no decay from a peak allowance $P\ge N$. Instead restart counters at the first entrance in $[1,B]$. From each of the finitely many entry states follow the path up to its global minimum, or to its first repeat if eventually periodic. The largest height $P_B$ on these finite pieces is finite. Theorem 10 now bounds their combined area in the restarted coordinates by $O(P_B^{\beta_*}/k^2)$, and Theorem 5 bounds their individual lengths by $O(P_B^\beta)$.
+
+We use fixed $B$ first. No rate of growth of $P_B$ is needed. The original paths translate those pieces by different counter offsets. Controlling these offsets requires information on the descent time. A divergent tail beyond the minimum leaves every fixed height range.
+
+\newpage
+\topic{A sharper count before the recovery}
+There is a gain over the earlier Proposition 11 at its growing allowance. Write $l=\ceil m$, $s=.02l$, $q=.98/\alpha$ and $h(q)=-q\log_2 q-(1-q)\log_2(1-q)$. For $n\le N$ staying at or above $n2^{-s}$ through $2l$ shortcuts, the count is
+\begin{equation}
+          O\!\left(N^{h(q)}/\sqrt m\right),
+          \qquad h(q)=0.95922607\ldots . \label{eq:shallow}
+\end{equation}
+Indeed discard $n<\sqrt N$. On the first $l$ shortcuts each primary state stays above or at $\sqrt N\,2^{-s}$. The correction through these shortcuts is $O(l2^s/\sqrt N)=o(1)$ without requiring distinctness. At time $l$ the height identity forces $W_l\ge ql-O(1)$. Even requiring this height only at $l$ together with the correction bound suffices.
+
+Each parity word of length $l$ occurs at most once in $[1,N]$, since $N\le2^l$. The binomial tail starting at $\ceil{ql-O(1)}$ is bounded by a constant times its first term because $q>1/2$. Stirling's bounds give (\ref{eq:shallow}), including the discarded starts. This improves the exponent $0.987694$ at this particular allowance. For a constant allowance the earlier two-block estimate is stronger.
+
+\topic{A separate check on the height correction}
+The sharper ATG occupation exponent is useful for the peak bound. Even a one-block estimate suffices to justify bounded $R$ on its own. On a segment of distinct shortcut states count indices with $x_i<2^r$ for a large integer $r$. Discard its last $r$ indices. At most $(r+1)2^{.99r}$ of the remaining indices have a state below $2^{.99r}$ in the next $r$ steps including the present state. For each fixed offset the shifted states are distinct.
+
+All other indices have correction $o(1)$ over the next $r$ shortcuts and height change in bits at least $-.01r$. Thus their $r$-bit words have at least $.62r$ ones for large $r$. There are at most $2^{h(.62)r}$ such distinct inputs by the parity bijection. Both bounds are summable after division by $2^r$, so a dyadic sum gives a uniform bound on the total correction from odd inputs.
+
+\next{Timing the descent}\label{sec:clock}
+Let $\sigma(n)$ be the first time $T^i(n)$ attains its global minimum. It exists by well-ordering. Write $\tau_B$ for the first shortcut entrance in $[1,B]$, with value $\infty$ on a miss. Set
+\[
+ \DD_B(n)=\max_{0\le i\le\tau_B}|W_i-i/2|
+\]
+and assign value $\infty$ on a miss as well.
+
+\topic{Theorem 1 \quad The clock and the path}
+For every $\varepsilon>0$ there are finite $B,D$ such that for all sufficiently large $N$,
+\begin{equation}
+ \Prb\{\DD_B>D\sqrt m\}<\varepsilon . \label{eq:entry}
+\end{equation}
+Consequently, for uniform starts,
+\begin{equation}
+ |\sigma-cm|+\max_{i\le\sigma}|W_i-i/2|=\pp(\sqrt m).
+ \label{eq:clock}
+\end{equation}
+Here $\pp(\sqrt m)$ means that division by $\sqrt m$ gives a tight family. The same bound holds on starts reaching any fixed target for its first shortcut hitting time, and on $\mathcal P_N$ for the first shortcut repetition. In these subset statements the exceptional counts are measured relative to $N$.
+
+\textbf{Deduction.} Sections~\ref{sec:log}--\ref{sec:transfer} prove (\ref{eq:entry}). Since $\log_2 n=m+\pp(1)$, (\ref{eq:height}) at entrance gives
+\[
+ \tau_B/c=\log_2 n-\log_2 T^{\tau_B}(n)
+       +\alpha(W_{\tau_B}-\tau_B/2)+R=m+\pp(\sqrt m)
+\]
+on the high-probability event for fixed $B$. The shortcut states up to first entrance are distinct. The bound for $R$ needs only these states since all the preceding odd inputs are primary. After entrance the bounded pieces in Section~\ref{sec:height} add $O_B(1)$ time and discrepancy. For a fixed target enlarge $B$ to contain it and use only entry states from which it is reached. For repetition, a repeat involving an earlier state can only shorten the additional wait. This proves the deductions. \hfill$\square$
+
+\topic{Lemma 2 \quad There are enough completed paths}
+For every fixed positive $b$ with $3\nmid b$, at least $\delta_b N$ starts through $N$ reach $b$ by shortcuts, for some $\delta_b>0$ and all large $N$. Sections~\ref{sec:inv}--\ref{sec:count} give a proof. In particular $|\CC_N|\gg N$.
+
+\next{A large drop and recovery are rare}\label{sec:recovery}
+\topic{Theorem 3 \quad Up to the minimum, or through a finite record}
+Fix $A>0$ and let $s=s(N)\to\infty$. Count any start which first falls below $n2^{-s}$ and subsequently reaches at least $n2^{-A}$ by the first attainment of its global minimum. Include also such recoveries anywhere in a record from $\mathcal P_N$. The proportion of these starts among $[1,N]$ is at most
+\begin{equation}
+ 2^{A+C_0+2-s}+o(1). \label{eq:fall}
+\end{equation}
+The error has no asserted power rate.
+
+\textbf{Proof.} Put $S_i=\alpha W_i-i$ and $\ell=\floor{m/2}$. A low state requires $S_i<-s$ at the corresponding primary state. A recovery requires $S_j\ge-A-C_0-2$ since the intermediate state is at most four times the primary one. For $j\ge\ell$, Theorem 1 gives simultaneously up to the indicated stopping times
+\[
+ S_j\le -\ell/c+\pp(\sqrt m).
+\]
+Thus later recoveries contribute $o(1)$. Through $\ell$ the shortcut bits are within $2^\ell/N$ in total variation of fair independent bits. Indeed each word of length $\ell$ specifies one residue modulo $2^\ell$ since the two lifts of a length-$i$ prefix give states at time $i$ differing by $3^{W_i}$, an odd number.
+
+In that model $2^{S_i}$ is a nonnegative martingale with multipliers $1/2$ and $3/2$. At first crossing below $2^{-s}$ the conditional probability of subsequently reaching $2^{-A-C_0-2}$ by $\ell$ is at most their ratio, by the maximal inequality. This proves (\ref{eq:fall}). \hfill$\square$
+
+\topic{Corollary 4 \quad Vanishing for the completed sample}
+Take $A=31\alpha$ and $s=.02\ceil m$ in (\ref{eq:fall}) and use Section~\ref{sec:height}. More directly, Theorem 1 gives only $o(N)$ starts in $\mathcal P_N$ surviving to $k$. Only $o(N)$ among all starts have yet to attain their minimum by $k$. Thus among $\CC_N$ the hitting probability for \emph{any} wrap vanishes, as does the mean of the individual fractions of time in the strip (count a zero-length path as zero).
+
+For record lengths $J_n$, Lemma 2 gives $\sum_{\CC_N}J_n\gg Nm$ since all but $\sqrt N$ starts need at least $m/2$ divisions. As $H_k\le2k$, the pooled ratio $\sum_{\CC_N}H_k/\sum_{\CC_N}J_n$ tends to zero. This last argument does not cover an unbounded number of later wraps on exceptionally long records.
+
+\next{A sharp distinction between two areas}\label{sec:area}
+\topic{Theorem 5 \quad The full support has positive area}
+Let $\mathcal A_k$ count cells visited with both parities by completed paths, divided by $k^2$. Then
+\begin{equation}
+ \liminf_{N\to\infty}\mathcal A_k\ \ge\
+ \frac{1}{800(2-\alpha)}=\frac c{1600}>0.0030117. \label{eq:area}
+\end{equation}
+
+\textbf{Proof.} By Theorem 1 and Lemma 2 take one path reaching 10 at $t=cm+O(\sqrt m)$ with $|W_i-i/2|\ll\sqrt m$ throughout. It goes next to 5 and then eventually to 1. For each target $x=10,5$ and $0\le j\le W_t$, some suffix to $x$ has exactly $j$ odd inputs, since the count changes by at most one at each step. Its length $e$ satisfies $|e-2j|\ll\sqrt m$ by subtracting discrepancies.
+
+Let $y$ be the suffix start. For any integer $i\ge e$, start instead at $2^{i-e}y$. This visits $x$ at $(E,O)=(i,j)$ and has size at most $10\cdot2^i/3^j$ by (\ref{eq:height}). Thus for large fixed $K$ every cell
+\[
+      2j+K\sqrt m\le i\le m-4+\alpha j,\qquad j\ge0,
+\]
+has both witnesses. Indeed $j\le(m-4-K\sqrt m)/(2-\alpha)\le W_t$. There is no folding. Counting the lattice points gives $m^2/(2(2-\alpha))+O(m^{3/2})$. \hfill$\square$
+
+\fig{1}
+{\small\color{slate}\textbf{Figure 1.} The triangle is a guaranteed subset in the limit, up to a boundary layer. Its upper side is the typical path to 1. Two targets on one such path generate the interior via suffixes and initial divisions.}
+
+\newpage
+\topic{Theorem 6 \quad Area carrying a fixed fraction of the paths}
+For $0<\varepsilon<1$ let $a_\varepsilon$ be the least fraction of the grid covered by the union of complete records of at least $(1-\varepsilon)|\CC_N|$ distinct starts in $\CC_N$. Then
+\begin{equation}
+              a_\varepsilon=\Theta_\varepsilon(m^{-1/2}).
+              \label{eq:typical}
+\end{equation}
+The same order holds using all $N$ starts with records truncated at $E<2k$, including divergent ones.
+
+\textbf{Upper bound for completed paths.} By Lemma 2 we can make the exceptional probability in Theorem 1 small compared with $\varepsilon|\CC_N|/N$. The remaining paths stay in $|O-E/2|\le D\sqrt m+1$ up to $E\le cm+D\sqrt m$ for fixed $D$. This gives $O_\varepsilon(m^{3/2})$ cells. On the unit torus the typical line runs from $(0,0)$ to $(c/20,c/40)$.
+
+\textbf{After the minimum.} For arbitrary starts apply (\ref{eq:entry}) and the entrance time estimate. Up to entrance the same band works. The entry offsets $(\tau_B,W_{\tau_B})$ lie in a box of side $O_\varepsilon(\sqrt m)$ about $(cm,cm/2)$. All later points are translations by these offsets of at most $B$ fixed forward paths observed for $2k$ divisions. Divide each into pieces of $\ceil{\sqrt m}$ divisions. Each piece, \emph{including all its translations}, lies in a box with $O_\varepsilon(m)$ cells. There are $O_\varepsilon(\sqrt m)$ pieces in total. Reduction modulo $k$ preserves this upper bound. No growth restriction on the fixed paths enters here.
+
+\textbf{Matching lower bound.} In either sample keep any $\delta N$ starts with $\delta>0$ fixed, and discard those below $N^{3/4}$. At each integer $m/4\le i\le m/2$ every remaining start has $T^i(n)>1$ and cannot have reached 1 earlier. For the arbitrary sample discard also the $o(N)$ starts repeating that early, by Theorem 1. Among all starts any value of $W_i$ occurs with probability at most
+\[
+ 2^{-i}\binom{i}{\floor{i/2}}+2^i/N\ll m^{-1/2}.
+\]
+Thus $\gg_\delta\sqrt m$ rows occur in each of $\gg m$ different columns. There is no folding in these columns. This proves (\ref{eq:typical}). \hfill$\square$
+
+\topic{Translating the earlier Theorem 10}
+Discard also the smallest fixed fraction of starts within the loss budget. At bounded entrance $\alpha W_{\tau_B}-\tau_B=-m+O_\varepsilon(1)$ by (\ref{eq:height}). Thus there are only $O_\varepsilon(\sqrt m)$ possible offsets, since each entrance time leaves boundedly many odd counts. Translating the restarted pieces from Section~\ref{sec:height} costs at most $O_\varepsilon(\sqrt m\,P_B^{\beta_*}/k^2)=O_\varepsilon(m^{-3/2})$ in area for the completed sample after entry.
+
+\next{What would prevent first-wrap vanishing?}\label{sec:hits}
+For a fixed divergent $T$ orbit starting at $b$, let $g_j=\log_2 T^j(b)$ and define
+\[
+ I=[1/(40-c),1/(20-c)]\simeq[0.0284243,0.0658711],
+ \qquad J(r)=[(20-c)r,(40-c)r].
+\]
+Divergence means escape to infinity. The orbit is fixed while $j$ increases.
+
+\topic{Theorem 7 \quad Two exact criteria for hits}
+\begin{enumerate}[label=(\roman*)]
+\item $A_N\to0$ for \emph{every} choice $k\sim20m$ if and only if, on each fixed divergent orbit, the sequence $g_j/j$ has no subsequential limit in $I$.
+\item For $k=20m+O(\sqrt m)$, including nearest-integer rounding, $A_N\to0$ if and only if on each fixed divergent orbit
+\begin{equation}
+ \frac{\operatorname{dist}(j,J(g_j))}{\sqrt{g_j}}\longrightarrow\infty .
+ \label{eq:near}
+\end{equation}
+\end{enumerate}
+The second condition resolves how a speed approaching an endpoint from outside the interval would have to be tested. Since consecutive speeds differ by $O_b(1/j)$, the condition in (i) says that on each divergent orbit either the upper limit is below $1/(40-c)$ or the lower limit is above $1/(20-c)$.
+
+\topic{From many starts to a fixed tail}
+Suppose $A_N\ge\eta>0$ along a subsequence. Discard starts $n<\eta N/4$. Use Theorem 1 with sufficiently small error to obtain at least $\eta N/2$ hitting starts which enter a fixed $[1,B]$ at times $t=cm+O_\eta(\sqrt m)$ before the first wrap. One entry point $b\le B$ recurs along a subsequence. Its future is unbounded because the primary state of a hit is comparable to $n$ by (\ref{eq:window}). Hence its orbit diverges. At a hit $E=t+j$,
+\begin{equation}
+ g_j=m+O_\eta(1),\qquad k-t\le j<2k-t. \label{eq:landing}
+\end{equation}
+This gives a cluster speed in $I$ by compactness. In case (ii) it gives bounded ratios along a subsequence in (\ref{eq:near}). The converse must turn one point on this fixed orbit into a positive proportion of \emph{genuine} starts, at a common resolution.
+
+\newpage
+\topic{Turning a high point into many strip hits}
+If necessary move $b$ forward to a state prime to 3. After an odd shortcut this always holds, and a fixed time shift changes neither condition. We use the following refinement of Lemma 2, proved in Section~\ref{sec:shiftclock}.
+
+\textbf{Lemma 8.} For fixed $3\nmid b$ and $K>0$, each choice of sign gives constants $L>K$ and $\delta>0$ such that for all large $X$ at least $\delta X$ starts $n\in[\delta X,X]$ first reach $b$ at shortcut times $t$ satisfying
+\begin{equation}
+ K\sqrt{\log_2 X}\ \le\ \pm(t-c\log_2 X)\ \le\ L\sqrt{\log_2 X}.
+ \label{eq:both}
+\end{equation}
+
+\textbf{The exact strip.} Fix any $C\ge1$. Suppose $|g_j-r|\le C$ for a large integer $r$. Set $X=2^{r-F}$ for a fixed integer $F>C+C_0+5$. Use either group in (\ref{eq:both}), taking common $\delta,L$ by reducing $\delta$ and increasing $L$. At primary time $E=t+j$, (\ref{eq:height}) gives
+\[
+ D'=O-pE=p(g_j-\log_2 n-R).
+\]
+It is positive and bounded in terms of $F,C,\delta$. Prepend
+\begin{equation}
+ d=\ceil{(D'+15)/p}\quad\text{halvings, replacing } n\text{ by }n'=2^dn.
+ \label{eq:pad}
+\end{equation}
+At $E'=E+d$ the new discrepancy is in $[-15-p,-15]$. Whenever $k\le E'<2k$ the rounded slope changes it by less than one. Thus this is an actual first-wrap hit. Since the tail diverges, no constructed path can have stopped.
+
+There is a constant $d_0$ bounding all these $d$. Use the single cutoff $N=2^{d_0}X$, so $m=r+O(1)$. Each $n'$ comes from at most $d_0+1$ different $n$. Even when multiple $j$ are used, each pair $(n',E')$ comes from at most $d_0+1$ pairs $(n,j)$ since $d$ recovers both. This bounded multiplicity will also control visit counts.
+
+\newpage
+\topic{Fitting the times into one wrap}
+For (i) take $j$ along a subsequence with $g_j/j\to v\in I$, $r=\floor{g_j}$, $C=1$. Use either sign and $K=1$. All the padded times satisfy
+\[
+ E'/m\longrightarrow c+1/v\in[20,40]
+\]
+uniformly within the group. Hence the integer interval
+\[
+ \left[\floor{\max E'/2}+1,\ \min E'\right]
+\]
+is nonempty and contains an integer $k=20m+o(m)$, by choosing the closest one to $20m$. At that resolution
+\begin{equation}
+ A_N\ \ge\ \frac{\delta}{(d_0+1)2^{d_0}}>0 . \label{eq:mac}
+\end{equation}
+Pass to strictly increasing cutoffs and use nearest-integer rounding at every other cutoff. This proves the converse even for a limiting speed at an endpoint.
+
+For (ii), suppose $\operatorname{dist}(j,J(g_j))\le H\sqrt{g_j}$ infinitely often and $|k-20m|\le Q\sqrt m$ eventually. Use $K>H+2Q+2$. If $j\le(30-c)g_j$, choose the plus group in (\ref{eq:both}). Then $E'\ge20m+(K-H+o(1))\sqrt m$ and $E'\le30m+O(\sqrt m)$. In the other case use the minus group, giving $E'\le40m-(K-H+o(1))\sqrt m$ and $E'\ge30m-O(\sqrt m)$. All shifts $d,F,d_0$ are fixed or bounded independently of $r$. Thus $k\le E'<2k$ eventually and (\ref{eq:mac}) applies. This completes Theorem 7. \hfill$\square$
+
+\topic{A test in terms of parity}
+The uniform bound on $R$ also gives
+\[
+ g_j/j=\alpha W_j(b)/j-1+O_b(1/j).
+\]
+A possible exceptional tail must therefore approach odd frequencies in $(1+I)/\alpha$ along a subsequence. A proof that all divergent orbits have subexponential growth would suffice for vanishing. No such growth estimate is assumed here. The shift in (\ref{eq:pad}) is important since comparability to the start alone does not put the point on the required side of the strip.
+
+\newpage
+\topic{Recovery without the strip test}
+The height condition alone has a simpler exact obstruction. Fix $A>0$. Let $F_N$ be the proportion of all starts that fall below $n2^{-.02\ceil m}$ by $2\ceil m$ divisions and later reach at least $n2^{-A}$ at some $k\le E<2k$, in either kind of recorded state. Every hit except the shallow exceptional set requires this recovery when $A=31\alpha$.
+
+\textbf{Proposition.} Vanishing of $F_N$ for every $k\sim20m$ is equivalent to the following inequality for each fixed divergent orbit,
+\begin{equation}
+                  \limsup_{j\to\infty}g_j/j<1/(40-c).
+                  \label{eq:upper}
+\end{equation}
+Here the quantifier over resolutions is part of the vanishing statement. For a given $k=20m+O(\sqrt m)$ the necessary and sufficient condition is instead
+\begin{equation}
+            \frac{j-(40-c)g_j}{\sqrt{g_j}}\longrightarrow+\infty
+            \quad\text{on each fixed divergent orbit}. \label{eq:deadline}
+\end{equation}
+
+\textbf{Proof.} If $F_N$ stays large, use the same fixed entrance argument as for (\ref{eq:landing}). Now $g_j\ge m-O(1)$ and $j<(40-c)m+o(m)$, with an $O(\sqrt m)$ error for the more precise resolution. These violate the corresponding conditions.
+
+Conversely, for failure of (\ref{eq:upper}) choose $j$ with $g_j/j\to v\ge1/(40-c)$, possible since $T(x)\le2x$. Put
+\[
+             m_0=\min\{g_j,j/(30-c)\},\qquad N=2^{\floor{m_0}} .
+\]
+As before we may shift to a fixed unit $b$. By Lemmas 2 and Theorem 1 a positive fraction reach $b$ at $t=cm+O(\sqrt m)$. The state at $E=t+j$ is at least $N$. Since $E/m\to c+\max\{1/v,30-c\}\in[30,40]$, a common $k\sim20m$ fits these times as in Theorem 7. Equation (\ref{eq:shallow}) removes only $o(N)$ starts that have not made the required drop.
+
+For failure of (\ref{eq:deadline}), take $j\le(40-c)g_j+H\sqrt{g_j}$ infinitely often, with $H>0$ fixed. Use the same $m_0,N$ and the minus group of Lemma 8 with $K>H+2Q+2$ as on the preceding page. If $m_0=j/(30-c)$ the times are $30m+O(\sqrt m)$. Otherwise $g_j=m+O(1)$ and the negative shift fits them below $2k$, still above $k$. The same deletion finishes the proof. \hfill$\square$
+
+\newpage
+\topic{One high point can fill consecutive columns}
+Write $B_N$ for the fraction of the $30k$ eligible cells visited on the first wrap by \emph{any} start through $N$. A high state on one fixed orbit can force a positive fraction of these cells to be occupied. To include the borderline speeds, we need an incoming path slightly slower than the typical descent.
+
+\textbf{Incoming path lemma.} For each fixed $3\nmid b$ there is $\theta>0$ such that for every sufficiently large real $g$ some path first reaches $b$ at time
+\[
+ t=(c+\theta)g+o(g),\qquad
+ \max_{0\le i\le t}\log_2 T^i(n)\le g-g^{2/3}/2 .             \tag{A}
+\]
+Here the path also satisfies $\log_2 n=g+o(g)$. This is an existence statement about a possibly very rare initial word.
+
+\textbf{Proof.} Put $X=2^{\floor{g-g^{2/3}}}$, $m_X=\log_2 X$. Use the fixed-length comparison of Section~\ref{sec:shiftclock}, with $\ell=\floor{\theta m_X}$ for sufficiently small fixed $\theta$. Prescribe the single prefix with $W_i=\floor{pi}$ for $i\le\ell$. The comparison is uniform even conditional on this word. Its $Y$ satisfies $\log_2 Y=m_X+O(1)$ because $\alpha p=1$.
+
+As in Section~\ref{sec:shiftclock}, a positive fraction of the conditional pairs have a successful meeting and hit $b$ first at $t=\ell+cm_X+O(\sqrt{m_X})$. Impose also the path discrepancy bound from Theorem 1 on $z$ up to that hit. During the first $\floor{m_X/4}$ shortcuts of the second stage, the state $y_a+3^w u$ has nearly uniform low bits since $u$ runs over an interval and $3^w$ is odd. Thus its initial discrepancy maximum is $O(\sqrt{m_X})$ outside an arbitrarily small conditional fraction by the maximal inequality. The two bounds hold together on a positive fraction by choosing large constants. We may also require $n\gg_b X$ by deleting a small fraction of $u$.
+
+On the prescribed prefix $\alpha W_i-i\le0$. Before meeting, the second stage adds at most $O(\sqrt{m_X})$ in log height, and after meeting we follow $z$ with the same upper bound relative to $\log_2 Y$. Use (\ref{eq:height}) on the distinct states up to the first hit. Thus every primary height is at most $m_X+O(\sqrt{m_X})$ in bits, proving (A). \hfill$\square$
+
+\newpage
+\topic{Filling every eligible row across consecutive columns}
+\textbf{Proposition.} Suppose a fixed divergent orbit has $g_j/j\to v>0$ along a subsequence. After a fixed shift assume $3\nmid b$. At the cutoffs $N=2^{\ceil{g_j}+50}$, for \emph{every} $k\sim20m$,
+\begin{equation}
+ \liminf B_N\ \ge\
+ \frac{\big[\min(40,1/v+c+\theta)-\max(20,1/v+1)\big]_+}{20}
+ \label{eq:columns}
+\end{equation}
+along that subsequence, with $\theta$ from (A). In particular this lower bound is positive throughout the closed interval $I$ of Theorem 7. For example $v=1/25$ gives at least $(c-1)/20>19\%$ of the eligible cells.
+
+\textbf{Proof.} Put $g=g_j$, $w=W_j(b)$ and follow the incoming path in (A) by the $j$ steps from $b$. The resulting trajectory diverges. Its two odd counts satisfy
+\[
+       \alpha w=j+g+O_b(1),\qquad
+       \alpha W_t=t-g+o(g)
+\]
+by (\ref{eq:height}). Fix any small $\xi>0$. Take a first-wrap column with lifted division count $E$ in
+\[
+             j+(1+\xi)g\le E\le j+(c+\theta-\xi)g .
+\]
+Its 30 eligible rows have the 30 unique lifts $O$ with $-30\le O-(b_k/k)E<0$. Thus $\alpha O=E+O(1)$, so $0\le O-w\le W_t$ for large $g$.
+
+Choose a suffix of the incoming path having exactly $O-w$ odd steps. Write $y$ for its start and $e$ for its number of divisions. From $y$ the chosen high point has coordinates $(e+j,O)$. To move it to the required cell, prepend
+\[
+    d=E-e-j=g-\log_2 y-R+(E-\alpha O)
+\]
+divisions. This integer is nonnegative by (A) and (\ref{eq:window}), and $\log_2(2^dy)=g-R+(E-\alpha O)<g+31\alpha<\log_2 N$. All 30 witnesses are therefore genuine. Count the intersection of the column interval with $[k,2k)$, divide by $k$ and let $\xi\downarrow0$. \hfill$\square$
+
+\callout{If the occupied fraction of the strip tends to zero even for one prescribed rule $k\sim20m$, the column bound and Theorem 7(i) give vanishing of the hitting probability for every such rule. We have no converse from counting starts alone.}
+
+\next{How many visits can a tail supply?}\label{sec:visits}
+\topic{Theorem 9 \quad An exact criterion for normalized time}
+For any prescribed $k\sim20m$, $U_N\to0$ if and only if for every fixed divergent $b$ and every fixed $C\ge1$,
+\begin{equation}
+ M_b(r,C):=\#\{j\in J(r)\cap\mathbb Z:|g_j-r|\le C\}=o(r)
+ \quad(r\to\infty,\ r\in\mathbb N).
+ \label{eq:plateau}
+\end{equation}
+In particular a limiting logarithmic speed on every divergent orbit, at \emph{any} value, suffices for this conclusion.
+
+\textbf{Proof.} If $U_N\ge\eta>0$, some positive fraction of the starts have at least $\eta k/2$ hits, since there are at most $2k$ per start. Choose one such start comparable to $N$ with the entrance estimate used in (\ref{eq:landing}). Pass to a fixed entry point $b$ on a subsequence. Its orbit diverges and supplies at least $\eta k/4$ distinct indices $j$ satisfying (\ref{eq:landing}) for that start. At $r=\floor m$ the time interval there differs from $J(r)$ by $o(r)$ indices. Thus (\ref{eq:plateau}) fails for a fixed $C$.
+
+Conversely suppose $M_b(r,C)\ge\eta r$ infinitely often. A fixed shift to a unit $b$ loses only $O(1)$ indices. Use the common $X,N$ and one group of starts of Section~\ref{sec:hits} with $K=1$. Uniformly over the group and the paddings, $t+d=cr+O(\sqrt r)$ and $k=20r+o(r)$. Discard $o(r)$ indices at the two ends of $J(r)$ so all remaining pairs fit in the first wrap. The number of distinct padded visits is at least
+\[
+ \frac{\delta X\,\eta r}{2(d_0+1)}\gg Nk.
+\]
+This contradicts vanishing. Finally, $\eta r$ distinct times in $J(r)$ include two separated by at least $\eta r-1$. If both heights are $r+O(1)$, their two speeds differ by an amount bounded away from zero. This proves the last assertion. \hfill$\square$
+
+\callout{One visit needs one high point. Nonvanishing time needs a linear number of returns to the same bounded interval in log height, on the very same fixed orbit. The visits need not be consecutive.}
+
+\newpage
+\topic{Corollary 10 \quad Unconditional vanishing outside sparse scales}
+Fix $\eta>0$. For every large $M$ at most $O_\eta(1)$ integers $r\in[M,2M)$ admit \emph{any} pair
+\begin{equation}
+ 2^r\le N<2^{r+1},\qquad 19m\le k\le21m,\qquad U_N\ge\eta.
+ \label{eq:sparse}
+\end{equation}
+Here $U_N$ uses the specified $k$. The bound allows all choices of the resolution and the sample size within each range.
+
+\textbf{Proof.} As above, a positive fraction of starts carry at least $\eta k/2$ hits. More precisely the fraction is at least $\eta/4$. Discard the smallest $\eta N/16$ starts. Apply Theorem 1 with error below $\eta/16$ to find such a start entering $[1,B]$ before $k$, where $B$ depends only on $\eta$. The height inequalities in Section~\ref{sec:height} hold uniformly over this slightly larger resolution range. The selected entry $b$ supplies $\gg_\eta M$ different $j$ with
+\[
+        0\le j\le 90M,\qquad |\log_2 T^j(b)-r|\le C_\eta.
+\]
+For each $b\le B$ and each $j$ at most $2C_\eta+2$ integers $r$ work. Summing over this fixed finite set of orbits and $O(M)$ times gives $O_\eta(M)$ incidences, proving (\ref{eq:sparse}). \hfill$\square$
+
+\topic{Consequence for sampling several orders of magnitude}
+Let $u_r$ be the maximum of $U_N$ over the ranges in (\ref{eq:sparse}). Since $0\le u_r\le2$,
+\[
+ \frac1M\sum_{M\le r<2M}u_r\ \le\ \eta+O_\eta(1/M),
+\]
+so the mean tends to zero by taking the upper limit and then sending $\eta$ to zero. In particular the logarithmic average of $U_N$ over $N$ tends to zero for every $k\sim20m$, by summing dyadic ranges with weights $1/N$. For each fixed threshold only $O_\eta(\log R)$ exceptional exponents through $R$ are possible.
+
+This bound permits individual exceptional scales recurring indefinitely. Excluding them requires (\ref{eq:plateau}). The counting proof also explains why the same result about the number of exceptional scales does not follow for the event of a single hit.
+
+\newpage
+\topic{What changes when observation continues?}
+For a complete record let $J_n$ be its number of states, with $J_n=\infty$ on a divergent trajectory. For an integer horizon $L\ge2k$ put
+\[
+ J_n(L)=\#\{\text{records with }E<L\},\qquad
+ f_N(L)=\frac{\sum_{n\le N} H_k(n)}{\sum_{n\le N} J_n(L)}.
+\]
+In the numerator we always count just the first wrap. At $L=2k$ the denominator lies between a constant times $Nm$ and $4Nk$. For the lower bound use Lemma 2 and the completed paths with $n>\sqrt N$. Thus $f_N(2k)\asymp U_N$. This also holds for $2k\le L=O(k)$. Theorem 9 and Corollary 10 therefore apply to actual pooled visit fractions on these horizons.
+
+\textbf{Longer observations.} For all $L\ge2k$ there is an unconditional bound
+\begin{equation}
+                 f_N(L)\le o(1)+2k/L. \label{eq:long}
+\end{equation}
+Indeed only $o(N)$ eventually periodic starts can contribute, giving at most $o(Nk)$ visits in total. Each divergent start supplies at least $L$ states to the denominator and at most $2k$ to the numerator. In particular $f_N(L)\to0$ for every $L/k\to\infty$. The bound concerns the share of the first wrap in the longer record. Later wraps are excluded from its numerator.
+
+\topic{Removing the recovery deadline is a stronger question}
+Count the initial drop of the preceding section and allow recovery to $n2^{-A}$ at \emph{any} later time before stopping, with no strip test. The proportion of all starts doing so tends to zero if and only if there are no divergent positive orbits.
+
+If none diverge, Theorem 3 applies to everyone. If one diverges, choose a fixed unit $b$ on it. Lemma 2 supplies at least $\delta_b N$ divergent starts. Outside the $O(N^{h(q)}/\sqrt m)$ shallow exceptions from (\ref{eq:shallow}), all of them make the specified fall and eventually recover by divergence. This gives a positive lower limit for the unrestricted recovery probability.
+
+This distinction prevents replacing the first-wrap deadline by an unrestricted return probability. A counterexample with very slow divergent growth would already affect the latter probability. It could still satisfy the growth bound (\ref{eq:upper}).
+
+\next{What recovery looked like at the original cutoff}\label{sec:data}
+At $N=10^{11}$, $m=36.5412\ldots$ and the nearest integer to $20m$ is 731. Reconstruct the 140 starts from the earlier search. Set $L$ to the minimum state before $E=k$, $Y$ to the first strip state and $Z$ to the largest strip state on the first wrap. The table counts starts except in the visits column.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$k$ & Hit starts & Visits & $Y>L$ & $Z>L$ & $Z\ge n/16$\\
+\midrule
+729&140&3,233&92&124&0\\
+731&135&2,857&76&120&0\\
+740&95&1,404&48&63&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 731 every $Z/n$ is below $1.5\cdot10^{-6}$. The largest $Z/L$ is $9{,}232/103$, about 89.63. A large rebound relative to a local minimum can still leave the orbit very small relative to its start.
+
+\fig{2}
+{\small\color{slate}\textbf{Figure 2.} Heights are $\log_2 x$ for the path attaining that ratio. The low is at $E=702$ and the strip maximum at $E=732$. The trajectory reaches 1 after 758 divisions. The shaded part lies inside the first wrap.}
+
+The asymptotic factor $3^{-31}2^{.02\ceil m}$ from the earlier page 14 is below one at this cutoff. The finite recovery counts do not test its behavior as $m\to\infty$.
+
+\newpage
+\topic{Six source paths account for the entire island}
+For a contributing start $a$, take the family of all contributing starts
+\[
+                    n=2^d T^i(a)\le10^{11},\qquad i,d\ge0.
+\]
+Each member follows a suffix of the source path after its initial halvings. Take the union of the cells visited by those members. At 729 the best single source is $75{,}128{,}138{,}247$. Its 17 members cover 196 cells. The source alone visits 51.
+
+\fig{3}
+{\small\color{slate}\textbf{Figure 3.} The earlier 251 cells with no smoothing. Colors count each cell once, giving priority to the source and then to its family. The pale cells in this rectangle are unoccupied.}
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Source budget & 1&2&3&4&5&6\\
+\midrule
+Maximum cells at 729 &196&236&245&249&250&251\\
+Maximum cells at 731 &184&215&224&228&229&230\\
+Maximum cells at 740 &114&129&136&140&141&142\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Optimality within the contributing starts.} Enumerate all cuts $i$ up to the first 1 and every allowed padding $d$ and retain only contributing members. At 729 the 140 source paths give 88 different cell sets, only 13 maximal under inclusion. Replacing any set by a superset cannot decrease coverage. Testing all subsets of at most six of the 13 proves the first row. The other rows have 12 and 9 maximal sets. The same six sources suffice at all three resolutions. This is a cover of cells. At 729 their families contain only 66 of the 140 starts.
+
+\next{A descent estimate with harmonic weights}\label{sec:log}
+We prove Theorem 1, with references for related and stronger results in Section~\ref{sec:refs}. The analytic inputs in the proofs below are Tao's Propositions 1.11 and 1.14 [2]. This section uses the first.
+
+Take $a=1.001$ and give odd integers in $[2^r,2^{ar}]$ probability proportional to $1/n$, writing $\nu_r$ for that law. The Syracuse map takes an odd integer to the next odd integer along its forward trajectory. Couple $n_+\sim\nu_r$ and $n_-\sim\nu_{r/a}$ by their first \emph{odd} landings at or below $2^{r/a^2}$. Proposition 1.11, with $x=2^{r/a^2}$, gives equality of the two landings except with probability $O(r^{-\gamma})$ for some $\gamma>0$. The arbitrary assignment on a miss costs exponentially little. One first couples the outputs and then samples each input conditionally.
+
+\topic{Both landings occur early}
+Use $s=\floor{r/10}$ shortcuts and put $A_\pm=\max_{j\le s}|W_j(n_\pm)-j/2|$. Under either marginal the first bit is odd and the remaining bits are within $O(2^{s-r/a})$ in total variation of fair independent bits. Indeed the harmonic sums on any two odd residues modulo $2^s$ differ by $O(2^{-r/a})$ by interlacing their terms and using monotonicity. Now use the parity bijection. The maximal $L^2$ inequality gives $\Ex A_\pm\ll\sqrt r$.
+
+At $h=\floor{s/2}$ the expected linear drop $h/c$ exceeds $.010r$ for large $r$, while $(a-a^{-2})r<.0031r$. All primary states through $s$ exceed or equal $2^{r/a-s}$, so the correction in (\ref{eq:height}) is $o(1)$ directly. A binomial tail bound puts the state at $h$ below threshold except with exponentially small probability. The probability of no odd state from $h$ through $s-1$ is also exponentially small. Before the next odd state there are only halvings. Thus both first odd landings occur by $s$ at the stated cost.
+
+\topic{Comparing the two discrepancies}
+On a match with both landings by $s$, for any fixed $B$ one has
+\begin{equation}
+ \DD_B(n_+)\le A_++2A_-+\DD_B(n_-). \label{eq:chain}
+\end{equation}
+
+\newpage
+If $n_+$ has entered $[1,B]$ by its landing, $A_+$ suffices. Otherwise the common landing exceeds $B$. The lower path cannot already have entered $[1,B]$, since its next odd value after entrance would be at most $B$ and would qualify as a landing. Both paths now have the same future. Subtract the lower discrepancy at its landing and add the upper discrepancy there. This proves (\ref{eq:chain}), even with just one copy of $A_-$ in this case.
+
+\topic{Summing the scales}
+Take $B=2^R$ for a large fixed integer $R$. Starting at $\nu_r$, use successive marginal laws $\nu_{r_i}$ for $r_i=r/a^i$ until $ar_i\le R$. The last input is already in $[1,B]$. Adjacent couplings can be joined by sampling the next input conditionally on the current one. The probability of any mismatch or late landing is
+\[
+ \ll\sum_{i:\,ar_i>R} r_i^{-\gamma}\ll R^{-\gamma}.
+\]
+The sum of the expected $A$ terms is $O(\sum_i\sqrt{r_i})=O(\sqrt r)$. Markov's inequality therefore gives for each such source
+\[
+ \Prb_{\nu_r}\{\DD_B>D\sqrt r\}\ll R^{-\gamma}+1/D .
+\]
+Cover the odd integers through $2^{2m}$ by the adjacent ranges with $r=2m/a,2m/a^2,\ldots$ down to $ar\le R$. Endpoints can be counted twice. Each range has harmonic mass $O(r)$ and the sum is $O(m)$. For $z=2^v w$ with $w$ odd, one has $\DD_B(z)\le v/2+\DD_B(w)$ and harmonic weight $2^{-v}/w$. Summing over $v$, using $\sum v2^{-v}<\infty$, yields
+\begin{equation}
+ \frac1m\sum_{\substack{z\le2^{2m}\\ \DD_B(z)>D\sqrt m}}\frac1z
+              \ll R^{-\gamma}+1/D \qquad(D\ge1).
+ \label{eq:harmonic}
+\end{equation}
+
+\callout{A logarithmically weighted bound alone allows an exceptional terminal dyadic interval. Sections~\ref{sec:pair}--\ref{sec:transfer} give the passage to uniform integers, using the arithmetic of two trajectories at the same shortcut time.}
+
+\next{Two trajectories driven by one parity sequence}\label{sec:pair}
+We give the coalescence estimate needed for the change of sampling law. See [3,4] for related proofs and attribution. A balanced meeting means equal states at the same shortcut time with equal accumulated odd counts.
+
+\topic{Lemma 11 \quad Uniform balanced meeting}
+For an integer shift $h$, let $q_t(h)$ be the fraction of residues $x\bmod 2^t$ for which $x,x+h$ have not met in this sense by $t$. Take representatives large enough for positivity. Then
+\begin{equation}
+ \lim_{\xi\downarrow0}\limsup_{t\to\infty}
+ \sup_{\log_2(2+|h|)\le\xi t} q_t(h)=0. \label{eq:merge}
+\end{equation}
+
+\textbf{Pair coordinates.} At any step write $y=A x+B'$ for the current pair, with $A=3^d$ and $d$ the second odd count minus the first. Initially $d=0,B'=h$. Put $b=B'/\min(1,A)$. With current bits $u,v$,
+\[
+ v\equiv u+b\pmod2,\qquad
+ d_1=d+v-u,\quad A_1=3^{d_1},\quad
+ B'_1=(3^v B'+v-A_1u)/2 .
+\]
+Indeed for $d<0$ multiply the current identity by $3^{-d}$ first. In either order the intercept after clearing the denominator is integral. The update preserves this by the parity relation, or by evaluating at one integer pair. Thus $b$ is integral and the entire evolution uses the fair independent bits $u$ of the first trajectory. This also proves the residue assertion. Absorption is $(d,b)=(0,0)$.
+
+\topic{A contraction for the intercept}
+Use the other normalization $Z=B'/\max(1,A)$ and $V=\sqrt{|Z|}$. The additive part in the update of $Z$ has absolute value at most $1/2$. Its multiplier is $3^u/2$ for $d>0$, $3^v/2$ for $d<0$, and $3^{\min(u,v)}/2$ at zero. Both bits are conditionally fair. Consequently, given the past $\mathcal F$,
+\begin{equation}
+ \Ex(V_1\mid\mathcal F)\le\rho V+1,\qquad
+ \rho=(1+\sqrt3)/(2\sqrt2)<.98 .
+ \label{eq:drift}
+\end{equation}
+
+\newpage
+\topic{The motion of the odd-count difference}
+If $b$ is odd, the next change of $d$ is immediate and equally likely to be $+1$ or $-1$. If $b$ is even the two bits agree and $d$ holds. At a nonzero level put
+\[
+ t_d=\nu_2(3^{|d|}-1)=
+ \begin{cases}1&d\text{ odd},\\2+\nu_2(|d|)&d\text{ even}.\end{cases}
+\]
+This follows by repeated squaring. At an even $b$ the two possible new intercepts after clearing denominators are
+\[
+ b/2,\qquad (3b+(1-A)/\min(1,A))/2 .
+\]
+When $\nu_2(b)<t_d$ its valuation decreases by one. Otherwise exactly one of these choices gives valuation $t_d-1$, including when $b=0$ with infinite valuation. Thus the expected number of steps to leave this level is at most $t_d+2$, uniformly over the entering intercept. At $d=0,b\ne0$ it is exactly $\nu_2(b)+1$ steps to a change. Until absorption the walk sampled at changes is simple symmetric, and returns to zero almost surely.
+
+\topic{An estimate at the first return}
+Let $a_0=.98$ and $Y=a_0^{|d|}V$. By (\ref{eq:drift}) and $|d_1-d|\le1$,
+\[
+ \Ex(Y_1\mid\mathcal F)\le(\rho/a_0)Y+a_0^{|d|}/a_0.
+\]
+From any $d\ne0$ stop on first hitting zero, at time $\zeta$. A simple symmetric walk on the positive half-line killed at zero visits $i\ge1$ in expectation at most $2\min(i,|d|)$ times. Indeed the probability to reach $i$ is $\min(1,|d|/i)$ and each visit has probability $1/(2i)$ of being the last. Reflect for negative $d$. Including the holding times gives
+\[
+ \Ex\sum_{u<\zeta}a_0^{|d_u|}\le
+ \sum_{i\ge1}2i(t_i+2)a_0^i<\infty .
+\]
+Stop first at $\zeta\wedge l$, sum the conditional inequalities and use Fatou's lemma as $l\to\infty$. With an absolute constant $C$ this gives
+\begin{equation}
+               \Ex V_\zeta\le a_0^{|d|}V+C. \label{eq:return}
+\end{equation}
+
+\next{Absorption and growing initial shifts}\label{sec:absorb}
+At a zero level take one step and, if necessary, wait for the next zero level. By (\ref{eq:drift}) and (\ref{eq:return}), the expected $V$ at that next observation is at most $\rho V+C+1$. Keep observing at zero after absorption. Starting at any fixed shift, these observations have uniformly bounded expected $V=\sqrt{|b|}$.
+
+\topic{Every bounded intercept has a chance of absorption}
+At zero, for even positive $b$ take an even bit to halve it. For odd positive $b$ put $l=\nu_2(3b+1)$. Choose $l$ zero bits for the first path and then one odd bit. During the zeros the second path has one odd shortcut followed by halvings. Its state after them is three times the first state plus the odd number $(3b+1)/2^l$. The last step returns to level zero with intercept
+\[
+                  ((3b+1)/2^l-1)/2 < b .
+\]
+It is nonnegative. Iterate to obtain a finite absorbing word. Swap paths for negative intercepts, since the other sequence is also conditionally fair at each step.
+
+For each fixed bound on $|b|$ the probability of eventual absorption is therefore bounded below by a positive constant at such observations. The conditional probabilities of eventual absorption converge almost surely to its indicator, by bounded martingale convergence along the increasing observation times. On nonabsorption the observations must eventually escape every bounded interval. Their uniform moment bound rules this out by Markov's inequality. Thus absorption occurs almost surely for every fixed shift.
+
+\topic{The uniform estimate}
+It suffices by a diagonal argument to handle any sequence with $\log_2(2+|h|)=o(t)$. Run $s=\ceil{C_1\log_2(2+|h|)}=o(t)$ steps. By (\ref{eq:drift}), $\Ex V_s=O(1)$ for $C_1$ large. Also $\Ex d_s^2\le s$ by the martingale difference property. Put $H=\ceil{\sqrt t}$. From $d_s$ the chance of reaching $|d|\ge H$ before zero is at most $\Ex|d_s|/H=o(1)$. The expected time to either boundary, counting zero time if already outside, is at most
+\[
+ 2\Ex|d_s|\sum_{i<H,\,i\ge1}(t_i+2)\ll\sqrt{s}\,H=o(t),
+\]
+since $\sum_{i\le H}\nu_2(i)\le H$. By (\ref{eq:return}) the intercept at the next zero level is tight. With high probability at least $t/2$ steps remain there. Apply fixed-shift absorption on a finite set and then enlarge the set. This proves (\ref{eq:merge}). \hfill$\square$
+
+\next{From harmonic weights to uniform starts}\label{sec:transfer}
+For small fixed $\theta>0$ let $L=\floor{\theta m}$, choose $\ell$ uniformly from $L$ through $2L$, and put $t=\floor{m/4}$. Replace a uniform start in $[1,N]$ by
+\[
+ n=a+2^\ell u,\quad 0\le a<2^\ell,\quad
+ 0\le u<M_\ell=\floor{N/2^\ell},
+\]
+with both variables independent uniform. The variation cost is $O(2^\ell/N)$, including the endpoint zero which may be discarded. For $w=W_\ell(a)$ the exact shortcut identity gives
+\[
+ T^\ell(n)=y_a+3^w u,\qquad
+ 0\le y_a=T^\ell(a)\le(\ell+1)3^w .
+\]
+The bound follows by iterating the affine formula, allowing $T(0)=0$ here. Compare with
+\begin{equation}
+ z=3^w u+r+1,\qquad 0\le r<3^w
+ \label{eq:replace}
+\end{equation}
+where $r$ is independent uniform given $a,\ell$. Given that prefix, $z$ is uniform from 1 through $Y=3^w M_\ell$. Given also $r$, the two states have the fixed shift $h=y_a-r-1$ with $\log_2(2+|h|)\le\alpha\ell+O(\log m)$. Since $3^w$ is odd, $z\bmod 2^t$ is uniform up to variation $O(2^t/M_\ell)$.
+
+\topic{Why the comparison is uniform in the initial word}
+Lemma 11 now bounds the failure probability of a balanced meeting by time $t$ by a quantity whose upper limit tends to zero as $\theta\downarrow0$. This holds for every prefix, even a prescribed one. For fixed $B$ the probability that either path has entered $[1,B]$ too soon is $o(1)$ uniformly in that prefix. Indeed $u>B2^t$ suffices to prevent entrance through $\ell+t$ for $n$ and through $t$ for $z$.
+
+On a successful comparison,
+\[
+ \DD_B(n)\le\max_{i\le\ell+t}|W_i(n)-i/2|+2\DD_B(z).
+\]
+Subtract the discrepancy at time $t$ of $z$ to bound subsequent increments on the common path. For the unconditional initial word the first maximum is $\pp(\sqrt m)$ by the parity bijection and the maximal inequality, since $\ell+t<m$ with a linear margin.
+
+\newpage
+\topic{Why the mixture of the comparison points is useful}
+It remains to bound the law of $z$ when $\ell$ varies. For fixed $\ell$, $w$ has law $\operatorname{Bin}(\ell,1/2)$, so we may model all these marginal laws by one walk
+\[
+ S_\ell=\alpha\sum_{i=1}^\ell \epsilon_i-\ell,\qquad
+ \Prb(\epsilon_i=0)=\Prb(\epsilon_i=1)=1/2
+\]
+with independent increments. We use the walk only in a sum of expectations. The distribution of $\log_2Y$ is that of $m+S_\ell+O(1)$, with the bounded error from rounding $M_\ell$. For any interval of bounded length $d$,
+\[
+ \sup_x\sum_{\ell\ge0}\Prb(S_\ell\in[x,x+d])<\infty.
+\]
+Indeed stop at the first entrance. Starting anywhere in the interval, the probability to be in it $j$ steps later is at most $\Prb(S_j\ge-d)$, exponentially small for large $j$ by negative drift and the binomial tail bound.
+
+For any integer $z_0\ge1$ group the possible $Y\ge z_0$ into $[2^h z_0,2^{h+1}z_0)$ for $h\ge0$. By the preceding estimate,
+\begin{align}
+ \Prb(z=z_0)
+ &=\frac1{L+1}\sum_{\ell=L}^{2L}
+       \Ex\big[\ind_{\{Y\ge z_0\}}/Y\mid\ell\big]\notag\\
+ &\ll \frac1{Lz_0}\sum_{h\ge0}2^{-h}\ll\frac1{\theta m z_0}.
+ \label{eq:point}
+\end{align}
+Also $Y\le2^{2m}$ for the chosen range. Combining (\ref{eq:point}) with (\ref{eq:harmonic}) gives
+\[
+ \Prb\{\DD_B(z)>D\sqrt m\}
+       \ll \theta^{-1}(R^{-\gamma}+1/D).
+\]
+
+Choose $\theta$ small first to control the meeting error. Choose fixed $R$ and then $D$ large enough to control this last bound and the initial maximum. Finally take $N$ large. The comparison proves (\ref{eq:entry}) after multiplying $D$ by an absolute constant, completing Theorem 1. \hfill$\square$
+
+\next{Moving the arrival time in either direction}\label{sec:shiftclock}
+We prove Lemma 8. The proof uses Lemma 2, established independently below. Fix $b$ prime to 3 and write $m_X=\log_2 X$. Use just one length $\ell=\floor{\theta m_X}$ and $t=\floor{m_X/4}$ in Section~\ref{sec:transfer}, with $N=X$. Conditional on any initial word, $z$ in (\ref{eq:replace}) is uniform through $Y=3^w M_\ell$. For every word, $Y$ tends to infinity and $\log_2Y$ lies between $m_X/2$ and $2m_X$ for small $\theta$.
+
+\topic{Retaining a positive proportion for each word}
+By Lemma 2 and Theorem 1, for a constant $D_b$ independent of the word, with probability at least $\delta_b/2$ the first time $t_z$ to $b$ is finite and
+\[
+                  |t_z-c\log_2 Y|\le D_b\sqrt{m_X}.
+\]
+This is a marginal probability over $u,r$. Choose $\theta$ small enough that the uniform cost of failure to meet or of either path visiting $b$ too early is less than $\delta_b/4$ for all large $X$. The two successful events therefore overlap with probability at least $\delta_b/4$ for each word, without needing independence. On the overlap, the first time from $n$ is $t_n=\ell+t_z$. Since $t_n$ depends only on $n$, this is also a lower bound on the proportion of $u$ satisfying
+\begin{equation}
+ t_n-cm_X=c\alpha(w-\ell/2)+e,\qquad
+ |e|\le D_b\sqrt{m_X}+O(1).
+ \label{eq:shift}
+\end{equation}
+Here $1+c(\alpha/2-1)=0$ cancels the deterministic part of $\ell$.
+
+\topic{Choosing the word weight}
+For either sign choose the words with
+\[
+ R_0\sqrt{m_X}\le\pm(w-\ell/2)\le(R_0+1)\sqrt{m_X}
+\]
+for $R_0$ fixed so large that $c\alpha R_0>K+D_b+1$. By the binomial central limit theorem their probability has a strictly positive limit for fixed $\theta$. Equation (\ref{eq:shift}) gives (\ref{eq:both}) with a finite $L$. Restoring the original sample costs $o(1)$. Reducing the positive constant and deleting the smallest $\delta X$ starts proves Lemma 8. \hfill$\square$
+
+\next{Counting predecessors of a fixed target}\label{sec:inv}
+Here is a proof of Lemma 2 using the inverse histories of Mazur [5,6]. We give the details because an inverse count of size $N^{1-o(1)}$ would not justify conditioning on completed paths. We use one-step changes of mass and a barrier on every prefix. The second analytic input is Tao's fine-scale mixing theorem [2].
+
+\topic{Words and densities}
+Start at an odd $M$ and read inverse odd steps $a_i\ge1$,
+\[
+ x_0=M,\quad x_i=(2^{a_i}x_{i-1}-1)/3,\quad
+ S_i=\sum_{h=1}^i a_h,\quad D_i=S_i-\alpha i,\quad w_i=2^{-D_i}.
+\]
+Admit a word when every $x_i$ is integral, hence positive and odd. Each forward odd transition from $x_i$ uses exactly $a_i$ divisions. With $w_0=1$,
+\begin{equation}
+ M=w_d x_d+\tfrac13\sum_{i=1}^d w_i. \label{eq:inverse}
+\end{equation}
+Use uniform probability for residue averages. On functions of $y\bmod 3^q$, define a function modulo $3^{q+1}$ by
+\[
+ (L_a f)(y)=3\,2^{-a}\ind_{\{2^ay\equiv1\bmod3\}}\,
+                       f((2^ay-1)/3).
+\]
+The product is defined to be zero off the indicated class. The mean is $2^{-a}$ times the mean of $f$, by a bijection from the admissible class. Put $\rho_0=1$, $\rho_{q+1}=\sum_{a\ge1}L_a\rho_q$. These are nonnegative mean-one densities.
+
+In fact $\rho_q$ is $3^q$ times the law modulo $3^q$ of the sum $\sum_{i=1}^q3^{i-1}2^{-S_i}$ with independent $\Prb(a_i=a)=2^{-a}$. This follows by peeling off the first valuation. The law is consistent under reduction and is Tao's Syracuse random variable, up to reversal of the independent list. Proposition 1.14 of [2] gives, with $\rho_q$ lifted to the finer modulus,
+\begin{equation}
+             \Ex_{3^Q}|\rho_Q-\rho_q|\ll_A q^{-A}
+             \qquad(1\le q\le Q) \label{eq:mix}
+\end{equation}
+for every fixed $A>0$.
+
+\next{Preserving mass while enforcing every prefix}\label{sec:good}
+Call a word good through $d$ if $|S_i-2i|\le i/10+C$ for all $i\le d$. Fix $C$ large so that the probability of goodness for all times under the independent law is at least $3/4$. This follows by summable exponential tails for a geometric sum, followed by increasing $C$ for the finitely many early times. Set
+\[
+ \lambda=1.9-\alpha,\quad \Lambda=2.1-\alpha,\quad
+ q_d=\max(1,\floor{d/10}).
+\]
+Then $\lambda i-C\le D_i\le\Lambda i+C$ and $\sum_{i\le d}w_i/3\le C'$ for a constant depending only on $C$. Define the mass
+\begin{equation}
+ Z_d(M)=\sum_{\text{admitted good words}}w_d\rho_{q_d}(x_d).
+ \label{eq:mass}
+\end{equation}
+
+\topic{A uniform histogram bound}
+For any subset of these words and any nonnegative $f$ modulo $3^q$,
+\begin{equation}
+ \sum w_d f(x_d)\ll_C(d+1)\Ex_{3^q}f
+       \qquad\text{if }3^q\le2^{\lambda d}.   \label{eq:hist}
+\end{equation}
+Indeed at each fixed $S_d$ the weight $w_d$ is fixed. Equation (\ref{eq:inverse}) puts $x_d$ in an interval of length $C'/w_d$. The endpoints at this depth are distinct, since forward iteration fixes the valuations. The weight per residue is at most $C'3^{-q}+w_d\ll_C 3^{-q}$. Sum over $O_C(d+1)$ possible $S_d$. No dependence on $M$ enters.
+
+\topic{Extending any chosen subset of parents}
+Take any subset of admitted good words at depth $d$. First allow every integral child without testing its final barrier. Replacing $\rho_{q_d}$ by $\rho_{q_{d+1}+1}$ gives exactly this new mass by the transfer formula. Applying (\ref{eq:hist}) to the absolute difference and using (\ref{eq:mix}) with $A=4$ costs $O_C(d^{-3})$ for all sufficiently large $d$.
+
+\newpage
+\topic{The cost of a first failure}
+Extending the words that survived all earlier barriers is essential. A last step could violate the barrier by a tiny margin, so testing the size of that one step would not suffice.
+
+Set $h=\floor{(d+1)/20}$ and $t=d+1-h$. If the first failure is at $d+1$ then
+\[
+               |S_{d+1}-S_t-2h|>h/10 .
+\]
+Discard all restrictions except goodness and admissibility through $t$, integrality afterward and this last deviation. By positivity the removed mass is at most the sum of $w_t f(x_t)$ over all admitted good prefixes through $t$, with
+\[
+ f=\sum_{\substack{a_1,\ldots,a_h\ge1\\
+         |\sum a_i-2h|>h/10}}
+                L_{a_1}\cdots L_{a_h}\rho_{q_{d+1}} .
+\]
+Its mean is the probability of the indicated independent geometric deviation and is $O(e^{-\kappa h})$ for some $\kappa>0$. Its modulus is $3^{q_{d+1}+h}$, within the histogram range since
+\[
+ \lim_{d\to\infty}\alpha\,\frac{q_{d+1}+h}{t}
+       =\alpha\frac3{19}<\lambda .
+\]
+Thus (\ref{eq:hist}) makes the lost mass $O_C((d+1)e^{-\kappa h})$. Together with the preceding change of density this proves the following uniform statement.
+
+\callout{\textbf{One-step estimate.} At each sufficiently large depth $d$, the absolute change of mass when \emph{any subset} of good admitted parents is replaced by its good admitted children is at most $C_2d^{-3}$. All other words may be held fixed at their earlier weights and density precisions.}
+
+\topic{Finding a seed for the given target}
+Choose $d_0$ so large the sum of these bounds from $d_0$ on is below $1/4$. Averaged over $M\bmod 3^{d_0+q_{d_0}}$, (\ref{eq:mass}) is the independent probability of goodness through $d_0$. This follows by applying the transfer mean formula to each good word. It is at least $3/4$, so there is a residue class with $Z_{d_0}(M)\ge3/4$.
+
+\next{Turning stopped mass into distinct integers}\label{sec:count}
+Given the fixed target $b$ with $3\nmid b$, realize the chosen residue by arbitrarily large odd $M=(2^e b-1)/3$, since $2$ generates the units modulo $3^{d_0+q_{d_0}+1}$. Indeed $\nu_3(4^{3^i}-1)=i+1$ by cubing, so the order is twice the relevant power of 3. Then $T^e(M)=b$. Choose $M$ with no positive return to itself. If $b$ lies on a cycle take $M$ larger than the cycle maximum. Otherwise a periodic $M$ is impossible.
+
+\topic{Stop at the first crossing}
+For a large integer $L$ advance each live word from $d_0$ until $D_d\ge L$, freezing it there at its current mass. Take $L>\Lambda d_0+C$. Every surviving crossing occurs at a depth in
+\[
+       (L-C)/\Lambda\le d\le\ceil{(L+C)/\lambda}.
+\]
+Every good word still live at the upper depth must cross by then. The one-step estimate applies to just the live subset at each depth, so total frozen mass is at least $1/2$. This allows large last steps.
+
+For each frozen word subtract $2j$ from its last $a_d$ so the new discrepancy lies in $[L,L+2)$. The new exponent is positive since $D_{d-1}<L$. Integrality is preserved by $4^j\equiv1\bmod3$. The reduced endpoint $z$ and the original endpoint satisfy
+\begin{equation}
+ z\le 4M2^L,\qquad x_d=4^jz+(4^j-1)/3,\qquad
+ w_d\le 2^{-L}4^{-j}. \label{eq:reduce}
+\end{equation}
+The height bound follows from (\ref{eq:inverse}) for the reduced word. Each $z$ determines its full reduced word since its odd forward orbit reaches $M$ at only one depth by nonreturn. For given $z,j$ there is at most one original word. Each $z$ reaches $b$.
+
+\topic{Why a last density spike cannot supply the mass}
+Let $Q$ be the largest precision $q_d$ in the indicated depth range. Then $3^Q\ll_C 2^L$ since $\alpha/10<\lambda$. Fix $q_*$ large, independently of $L$. For sufficiently large $L$ all terminal precisions are at least $q_*$.
+
+\newpage
+By telescoping the lifts of the densities to modulus $3^Q$, all terminal densities are bounded pointwise by
+\[
+ 3^{q_*}+G,\qquad G=\sum_{q=q_*}^{Q-1}|\rho_{q+1}-\rho_q|,\qquad
+ \Ex_{3^Q}G\ll q_*^{-2}
+\]
+using (\ref{eq:mix}) with $A=3$ and $\rho_{q_*}\le3^{q_*}$. For any fixed $j$, the affine map in (\ref{eq:reduce}) permutes residues modulo $3^Q$. By nonnegativity, summing over \emph{all} positive integers $z\le4M2^L$ gives
+\[
+ \sum_{z\le4M2^L} G(4^jz+(4^j-1)/3)
+ \le (4M2^L+3^Q)\Ex_{3^Q}G.
+\]
+Multiply by $2^{-L}4^{-j}$ and sum over $j\ge0$. The total error in the frozen mass is $\ll_C M q_*^{-2}$. Now choose $q_*$ sufficiently large for this fixed seed to make that error smaller than $1/4$, and then take $L$ large. For the set $\mathcal Z_L$ of distinct reduced endpoints,
+\[
+ \frac14\le 3^{q_*}2^{-L}|\mathcal Z_L|\sum_{j\ge0}4^{-j}.
+\]
+This proves $|\mathcal Z_L|\gg_b2^L$. For any sufficiently large $N$ take the greatest $L$ with $4M2^L\le N$. Then $2^L>N/(8M)$, proving Lemma 2. \hfill$\square$
+
+\topic{Logical dependencies}
+The entrance estimate uses first passage, coalescence and the uniform correction bound. The inverse count uses ternary mixing. Neither assumes an answer to the Collatz conjecture. Their combination justifies both the denominator for the completed sample and the positive fraction of genuine prefixes used in the converse parts of Theorems 7 and 9.
+
+\callout{\textbf{Remaining arithmetic question.} Can a single divergent orbit return to a bounded interval around log height $r$ on a linear number of occasions between $(20-c)r$ and $(40-c)r$ divisions, for infinitely many $r$? Excluding that behavior would settle normalized first-wrap time. The hitting question needs the stronger exclusion in Theorem 7.}
+
+\next{Sources and reproducibility}\label{sec:refs}
+\topic{Inputs and related work}
+{\small
+[1] \earlier, especially Theorems 5, 6, 10 and 12 and Proposition 11. This supplies the ATG visit bound, the strip from J.~A. Janik's trefoil revision and the finite search. The address estimate used there comes from \old{pair-transfer}{Seven remaining words}, p.~28.
+
+[2] T.~Tao, \href{https://doi.org/10.1017/fmp.2022.8}{\emph{Almost all orbits of the Collatz map attain almost bounded values}}, Forum of Mathematics, Pi \textbf{10} (2022), e12. We use the published Propositions 1.11 and 1.14. The change from harmonic to uniform starts is proved here.
+
+The following preprints motivate the proofs. We include the needed arguments, without assuming their stronger conclusions or claiming priority for the timing, coalescence or positive-density results.
+
+[3] A.~Petojevi\'c and S.~Tamura, \href{https://arxiv.org/abs/2611.39424v1}{\emph{Coalescence of orbits, natural density of invariant sets and primes for Collatz-type maps}}, v1, \S\S11--12, especially Propositions 12.1 and 12.26. Sections~\ref{sec:pair}--\ref{sec:transfer} adapt the pair process and comparison to a stopped path maximum. See also O.~J. Said Duran on \href{https://doi.org/10.5281/zenodo.23003524}{consecutive inputs} and D.~Leen on \href{https://doi.org/10.5281/zenodo.23268751}{synchronization rates}.
+
+[4] D.~Leen, \href{https://doi.org/10.5281/zenodo.23269488}{\emph{Brownian motion in Collatz orbits}}, v2, Corollary 1.1 and Proposition 7.7. This gives context for the stronger distributional results on the time to minimum and height profile.
+
+[5] L.~Mazur, \href{https://www.proofatlas.ai/formalizations/positive-density-log-time-collatz/}{\emph{Explicit positive-density Collatz convergence in logarithmic time}}, \S\S2--6, and \href{https://www.proofatlas.ai/formalizations/natural-density-log-time-collatz/}{\emph{Natural-density almost-bounded Collatz orbits in logarithmic time}}. The weighted history method informs Sections~\ref{sec:inv}--\ref{sec:count}.
+
+[6] L.~Mazur, \href{https://www.proofatlas.ai/formalizations/positive-lower-density-collatz-predecessors/}{\emph{Positive lower density of Collatz predecessors}}, Theorem 1.1. Lemma 2 uses shortcut visits. We arrange these by placing a nonreturning seed above the target.
+}
+
+\topic{From the repository root}
+{\small
+\texttt{make reproduce-recovery} replays the archived endpoints. It compares \href{https://github.com/johnjanik/ATG_Collatz/blob/main/data/recovery.csv}{the recovery counts}, the \href{https://github.com/johnjanik/ATG_Collatz/blob/main/data/recovery_witnesses.csv}{1,569 suffix links} and the \href{https://github.com/johnjanik/ATG_Collatz/blob/main/data/recovery_covers.csv}{optimal covers}, byte for byte. It checks the ordinary and shortcut counts, triangle witnesses, all length-14 parity words, 17,133 padding tests, affine transitions, stationary transfer and overshoot identities. These are finite consistency tests. The proofs above supply the asymptotic conclusions. Use \texttt{make reproduce-island} to repeat the original search through $10^{11}$ and \texttt{make recovery} to draw the three figures and compile this note.
+}
+\end{document}
