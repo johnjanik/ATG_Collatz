@@ -1,0 +1,868 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Reference quotients},pdfsubject={Same-quotient tests for Collatz reference histories}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Reference quotients}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Collatz differences at rank two}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{2311b8917033435ee8bd674b37464d86c8f98dfa}{#1}{#2}}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\pair}{\mathbb P_2}
+\newcommand{\pv}{\star}
+\newcommand{\core}{\mathcal C_a}
+\newcommand{\ev}{E_a}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fro}{\mathsf F}
+\newcommand{\Tle}{\mathsf T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\divg}{D_2}
+\newcommand{\law}{\mathcal L}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\powt}{\mathcal P_t}
+\newcommand{\msc}{\mathcal S}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\fiber}{\mathcal F}
+\newcommand{\limall}{\limsup_{m\to\infty}\ \sup_{\rm allowed}}
+\newcommand{\Ta}{\boldsymbol\tau}
+\newcommand{\tr}{\mathbb F_3}
+\newcommand{\sig}{\mathcal E}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Two ratios at one reference quotient\par}
+{\sffamily\large\color{sea}Conditional weights, parity compatibility and simultaneous returns\par}
+
+\section{The question in equation (41)}
+Corollary~15 of [1, p.~31] asks how often a reference prefix reaches a substantial share of the quotients carrying missed predictions, with those misses still present. Both requirements have to hold on the same quotients.
+
+\callout{\textbf{Main finding.} The distribution used to count quotients matters. In some loss ranges, if populated, support alone forces the original sufficient test to fail over an interval of ranks. Using the conditional distribution at the observed prefix gives a necessary and sufficient comparison once the first split weights are restored. Both tests enforce the exact terminal quotient.}
+
+\begin{itemize}
+\item Pages~\pageref{old}--\pageref{spread} quantify the obstruction in the original test. A fixed bin at one key supports at most $2^{250.30M+o(m)}$ different reference prefixes, where $M=10^{-6}m$.
+\item Pages~\pageref{post}--\pageref{diagnostic} give the conditional estimate, with explicit finite errors. Pages~\pageref{path}--\pageref{endproof} require the same two reference partner keys to return together over linearly many ranks in more than $2^{800M}$ bins. In a smaller loss range the cutoff is $2^{69000M}$ with the relative histories of all 24 slots fixed.
+\item Pages~\pageref{grid}--\pageref{gridproof} require selected subsets of alternatives to return together. Pages~\pageref{cost}--\pageref{costproof} bound the original cost in bits.
+\item Pages~\pageref{construction}--\pageref{laws} construct two different outcomes on genuine restricted tables at logarithmic depth. Pages~\pageref{finite}--\pageref{checks} check the ratios on four finite graphs.
+\end{itemize}
+
+The total weight of the returning configurations at entropy depth remains open. We do not establish $\Tot=o(m)$ in general or the uniform arithmetic tensor geometry (ATG) price bound. Page~\pageref{remaining} specifies the unresolved estimate.
+
+\newpage
+\section{The full-depth problem}\label{setup}
+All logs are binary. Put $\alpha=\log 3$, $p=1/\alpha$, $d=\ent(p)$ with $\ent$ binary entropy. Use the minimum-weight comparison of [1--5]. Set
+\begin{align*}
+ k&=\ceil{pm},& h&=\floor{m\ent(k/m)},& D&=3^k,& A&=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},&
+ r&=\floor{\log_3(2V+1)},& G&=3^r,& J&=\log G .
+\end{align*}
+Then $J=(1-d)m+O(1)$ and $r=\Theta(m)$. The shortcut Collatz map uses $x/2$ for even inputs and $(3x+1)/2$ for odd inputs. Each word $X$ gives $m$ successive parities, with $k$ ones and $\alpha W_X(t)-t\ge0$ for every $t$, where $W_X(t)$ counts ones strictly before time $t$. Let $\tau_j(X)$ be the time of one $j$ counted from the right, starting at zero. Define
+\begin{equation}
+ C(X)=\sum_{j<k}3^j2^{\tau_j(X)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\quad 0\le\nu<G.
+ \label{division}
+\end{equation}
+Brackets mean least residues. In one placement the six shared words, initial private triple $P$ and partner triple $Y$ have the \emph{same} quotient. Their remainders obey
+\begin{equation}
+       \nu(Y_i)-\nu(P_i)=v_i g,\qquad 0<g<G ,
+       \label{gap}
+\end{equation}
+with primitive oriented direction $v$ having nonzero entries of magnitude at most $2^{2M+1}$. All profiles, keys, order conventions, changes, rectangles, families, terminal tables and placement filters are retained as in [1,2].
+
+There are $n$ directed key pairs. Choose first key $K$ with probability $T_K/n$ for its $T_K$ partners. Given $K$, draw $\omega$ and $R$ independently. Each draw takes a uniform partner $Q$ followed by one of the $U_{KQ}$ actual placements uniformly. A base $B$ specifies $K$, six shared words, $P$, choices of changes, family, slots, direction and bin. Use $z$ for the first bin and $\zeta$ for the bin of $R$. The two draws need not share a bin.
+
+\newpage
+\section{Splits and complementary cells}\label{split}
+Use the first pivot $i$ with $3\nmid v_i$. At rank $0\le j<r$ set $\tau_j=\tau_j(Y_i)$ and $\sigma_j=\tau_j(P_i)$. In $\tr$ write
+\begin{equation}
+ s_j=(-1)^{\sigma_j}/v_i,\qquad
+ O_j=(2^{\tau_j}-2^{\sigma_j})/v_i,\qquad
+ d_j=\operatorname{trit}_j([Ag]_G),\qquad c_j=d_j-O_j.
+ \label{cell}
+\end{equation}
+By (\ref{division})--(\ref{gap}), $B$ and the detailed past $u=\tau_{<j}$ determine the carry $c_j$. Subtract the two links and determine the lower trits successively. The new term at rank $j$ is $O_j\in\{0,s_j\}$. The reference uses its own pivot and cells $(O'_j,d'_j)$.
+
+For prescribed withheld length $L\ge1$ set $a=\max(0,j-L+1)$, $x=(B,\tau_{<a})$ and $y=(O',d')_{<a}$. Given $x$ let $w_b(u)$ be the probability of the past and sign $O_j=b s_j$, $b=0,1$. Set
+\begin{equation}
+ D_c(x)=\sum_{u:c_j(u)=c}\frac{w_0(u)w_1(u)}{w_0(u)+w_1(u)},
+ \qquad D_x=\sum_c D_c(x)\le1/4 .
+ \label{ordered}
+\end{equation}
+Each term counts a past followed by two independent continuations at that past with signs $0,s_j$ in order. Use zero for undefined terms.
+
+For $s=1,2$ and $c\in\tr$ the reference miss event and probabilities are
+\begin{align}
+ F_{s,c}&=\{(O'_j,d'_j)\notin\{(0,c+s),(s,c)\}\},\nonumber\\
+ b(y)&=\Pr(F_{s,c}\mid K,j,y),\qquad
+ \bar b=\Pr(F_{s,c}\mid K,j).
+ \label{miss}
+\end{align}
+We suppress $K,j,s,c$ in the probabilities. At fixed $K,j$ the draws have the same marginal law. Both first cells $(0,c),(s,c+s)$ of a split at $(s,c)$ miss the indicated target. Therefore $\E_{x\mid K,j}\ind_{\{s_j=s\}}D_c(x)\le\bar b/4$.
+
+\newpage
+\section{The two measures in the original test}\label{old}
+Let $j$ be uniform. The target is the threshold-limit estimate of [1,3],
+\begin{equation}
+          \lim_{\delta\downarrow0}\limall\Tot(L,\delta)/m=0 .
+          \label{goal}
+\end{equation}
+Let $\mu_p,\mu_3$ be the conditional digit laws at the detailed pivot past and with the two auxiliary pasts added. For the respective eligible ranks $\mathcal U_p,\mathcal U_3$ of [3, pp.~3--4] the cost in bits is
+\[
+     \Tot(L,\delta)=\E\sum_{j\in\mathcal U_p}
+          \big[D_2(\mu_3\Vert\mu_p)+
+               \ind_{\{j\in\mathcal U_3\}}\mathsf H(\mu_3)\big].
+\]
+This counts information exposed by the other two histories and the remaining eligible entropy. See page~\pageref{costproof} for the tests. The supremum uses the same full-depth rank-two populations. By [1, Theorem~12] the exact equivalent is $\lim_{\lambda\to\infty}\limall R_\lambda=0$, where
+\begin{equation}
+ R_\lambda=\E_{K,j,x,y}\sum_c
+  \big[D_c(x)-\lambda\{D_x-D_c(x)+b(y)D_c(x)\}\big]_+ .
+ \label{deficit}
+\end{equation}
+In this sum use $s=s_j$ in $b(y)$, and $[u]_+=\max(u,0)$. The normalization in (\ref{ordered}) includes the probability of reaching each detailed past.
+
+At fixed $K,j,s,c$ put $p_\zeta=\Pr(\zeta\mid K,j)$, $p_\zeta^y=\Pr(\zeta\mid K,j,y)$, $b_\zeta=\Pr(F_{s,c}\mid K,j,\zeta)$ and $b_\zeta^y=\Pr(F_{s,c}\mid K,j,\zeta,y)$. With $\bar b>0$, set
+\begin{align}
+ L_1&=p_\zeta^y/p_\zeta,\qquad L_2=b_\zeta^y/b_\zeta,\qquad
+ w_\zeta=p_\zeta b_\zeta/\bar b,\nonumber\\
+ G_\rho(y)&=\sum_\zeta w_\zeta\ind_{\{L_1,L_2\ge\rho\}} .
+ \label{original}
+\end{align}
+Take $L_2=0$ at unreachable bins and ignore $w_\zeta=0$. Zero-miss contexts contribute zero to the comparison. With $0<\rho<1$, [1, (41)] says
+\begin{equation}
+ R_\lambda\le X_\rho+\frac{3}{2\lambda\rho^3},\qquad
+ X_\rho=\tfrac14\E_{K,j,y}\sum_{s,c}\bar b\ind_{\{G_\rho(y)<\rho\}} .
+ \label{old41}
+\end{equation}
+This uses $b(y)=\bar b\sum_\zeta w_\zeta L_1L_2$. The weights in $G_\rho$ sample the missed population \emph{before} the given prefix has been imposed.
+
+\newpage
+\section{An exact diagnosis of the original bound}\label{overlap}
+\topic{Proposition 1. The common part of two measures}
+For a fixed context define the overlap of the missed measures by
+\[
+        U(y)=\sum_\zeta \min\{p_\zeta b_\zeta,\ p_\zeta^y b_\zeta^y\}.
+\]
+Then
+\begin{equation}
+       \rho^2\bar b\,G_\rho(y)\ \le\ U(y)\
+                     \le\ \bar b\,G_\rho(y)+2\rho .
+       \label{overlapineq}
+\end{equation}
+In particular $X_\rho$ tends uniformly to zero in the limits of (\ref{goal}) with $\rho$ replacing $\delta$ precisely when
+\begin{equation}
+    \limsup_{\epsilon\downarrow0}\limall
+      \E_{K,j,y}\sum_{s,c}\bar b\,\ind_{\{U(y)<\epsilon\}}=0 .
+    \label{overlaptest}
+\end{equation}
+
+\textbf{Proof.} On jointly good bins the second measure is at least $\rho^2$ times the first. On $L_1<\rho$ its mass is at most $\rho\sum p_\zeta$ and on $L_2<\rho$ at most $\rho\sum p_\zeta^y$. This gives (\ref{overlapineq}). If $G_\rho<\rho$, then $U<3\rho$. Conversely $U<\rho^4$ forces $G_\rho<\rho$ unless $\bar b<\rho$, which costs at most $6\rho$ in the sum. \hfill$\square$
+
+\topic{What can go wrong}
+The total of the second measure is $b(y)$. A small overlap does not imply that $b(y)$ is small. The conditional missed mass may be concentrated in bins of very small original probability. No separate estimates on the two marginal good sets can establish their intersection without also controlling their alignment.
+
+This issue occurs even if every tested prefix has many possible quotients. The next two pages quantify the effect using genuine parity words at the original depth. A construction on pages~\pageref{construction}--\pageref{laws} realizes it at a modified depth.
+
+
+\newpage
+\section{How many prefixes can one bin reach?}\label{support}
+Use the stratum of [2, pp.~2--3] and [4, pp.~3--4]. Denote the placement loss in bits by $\Lambda$, distinct from the withholding length $L$. Let $b_0=125.15$. The family log size $\ell$, change cost $C_*$ and profile sum $S$ obey
+\begin{align}
+ 40.77M&\le\ell\le b_0 M+o(m),\quad C_*\le100M+o(m),\nonumber\\
+ \log U_{KQ}&=S+1276M+C_*-\Lambda+o(m),\nonumber\\
+ \log n&\ge h-S+\ell+\Lambda-552M-o(m).
+ \label{budget}
+\end{align}
+Each key has $2^{S+1276M+o(m)}$ initial nines before rectangle tests in the selected bin range. A bin contains at most $2^{b_0 M+o(m)}$ available words. Since an anchor costs $h+O(1)$ bits and the nine fixes its key,
+\begin{equation}
+         \#\{K\}\le 2^{h-S-274.8M+o(m)},\qquad
+                      274.8=1276-8b_0 .
+         \label{keys}
+\end{equation}
+
+\topic{Lemma 2. Two counts in opposite directions}
+At a fixed key and rank, a single exact quotient can support at most $2^{2b_0M+o(m)}$ distinct shortened cell prefixes $y$. Conversely, one such prefix is possible at at most
+\begin{equation}
+      2^{\alpha(r-a)+6M+3d_*+o(m)}
+      \label{prefix}
+\end{equation}
+different partner keys at $K$. Here $d_*\le520M+o(m)$ is the sum of the end heights above the minima of the fine pieces.
+
+\textbf{Proof.} For the first count give the two pivot words in the bin. Their nonzero signed remainder gap fixes $g$ and the pivot coefficient up to $2^{o(m)}$ choices by the divisor bound, since their product is fixed and has $O(m)$ bits. Equation (\ref{cell}) now gives the entire path. For the converse the prefix specifies $[Ag]_{3^a}$. There are at most $3^{r-a}$ possibilities for $g$ and at most $2^{6M+o(m)}$ directions.
+
+\newpage
+\section{A loss range where the sufficient test fails}\label{spread}
+Each of the three signed gaps specifies the whole link difference modulo $D$ and has $O(m)$ integer lifts since $0\le C(X)\le mD/3$. Peel pieces from the left. On a piece of length $B_i$ the local difference is fixed modulo $2^{B_i}$ after removing earlier pieces and their binary powers, because the ternary coefficient is odd. The link bound from the local minimum is $O(m2^{B_i+d_i})$ with $d_i$ its end height above that minimum. Summing the lift costs over $O(\sqrt m)$ pieces costs at most $d_*+o(m)$ per slot. The three histories and $K$ determine $Q$ up to order conventions. This proves Lemma~2. \hfill$\square$
+
+\topic{Theorem 3. A conditional obstruction at entropy depth}
+At any rank satisfying, for fixed $\epsilon>0$,
+\begin{equation}
+      \Lambda\ge \alpha(r-a)+3d_*+492.73M+\epsilon m ,
+      \label{regime}
+\end{equation}
+the contribution to $X_\rho$ conditional on this rank is at least $1-2^{-\Omega(m)}$ for every fixed $0<\rho<1$. In particular, if allowed populations exist with $\Lambda\ge(2052.73+\eta)M$ for fixed $\eta>0$ and $L=o(m)$, then the original \emph{sufficient} test cannot vanish on that sequence.
+
+\textbf{Proof.} Draw $y$ and independently a bin from $p_\zeta$ at the same $K$. The probability that the bin admits $y$ is at most
+\[
+ \frac{\#\{K\}}{n}\,2^{2b_0M+\alpha(r-a)+6M+3d_*+o(m)}
+ \le 2^{\alpha(r-a)+3d_*+492.73M-\Lambda+o(m)} .
+\]
+Indeed each prefix has probability at most (\ref{prefix}) divided by $T_K$. This cancels the $T_K$ in the key law. For each target, $\bar b G_\rho$ is bounded by the admitted mass. Use Markov and $\sum_{s,c}\bar b\ge4$, since a cell hits at most two of the six targets. Under the displayed loss hypothesis a positive fraction of the last ranks satisfies (\ref{regime}). \hfill$\square$
+
+This proves neither existence of such populations nor a lower bound on $\Tot$. A grouping of at most $2^u$ bins per class gives the same obstruction with $u$ added to the right side of (\ref{regime}).
+
+\newpage
+\section{Count the quotients reached by the prefix}\label{post}
+We now use $p_\zeta^y$ and retain both likelihood ratios on the same bin. Include a test that the bin itself has appreciable missed mass. Define
+\begin{equation}
+ H_\rho(y)=\sum_\zeta p_\zeta^y\,
+         \ind_{\{L_1\ge\rho,\ L_2\ge\rho,\ b_\zeta\ge\rho\}} .
+ \label{postmass}
+\end{equation}
+If $\bar b=0$, put $H_\rho=0$. All underlying comparisons still use actual common quotients.
+
+\topic{Theorem 4. Uniform joint control}
+For every fixed $K,j,s,c$,
+\begin{align}
+ \rho^2 H_\rho(y)&\le b(y)\le H_\rho(y)+2\rho+e_\rho(y),\nonumber\\
+ e_\rho(y)&=\sum_{\zeta:b_\zeta<\rho}p_\zeta^y b_\zeta^y,
+             \qquad \E_y e_\rho(y)\le\rho .\label{tilt}
+\end{align}
+In particular
+\begin{equation}
+ \E_y b(y)\ind_{\{H_\rho<\rho\}}\le4\rho,\qquad
+          \{b(y)<\rho^3\}\subseteq\{H_\rho<\rho\}.
+ \label{transfer}
+\end{equation}
+
+\textbf{Proof.} On every bin in (\ref{postmass}) the conditional miss probability is at least $\rho^2$. The total conditional probability of $L_1<\rho$ is at most $\rho$ by summing $p_\zeta^y<\rho p_\zeta$. On reached bins with $b_\zeta\ge\rho$ and $L_2<\rho$ the conditional miss probability is below $\rho$. The remaining error has expectation $\sum_{b_\zeta<\rho}p_\zeta b_\zeta\le\rho$ by conditioning on the bin first. This proves both displays. \hfill$\square$
+
+The bounds permit arbitrary dependence between prefix and quotient. They also allow $L_1$ to be exponentially large on the reached bins. For example, if $b(y)\ge b_*>0$, then $H_\rho\ge b_*/2$ except on prefixes of total probability at most $4\rho/b_*$ for $\rho\le b_*/8$.
+
+\newpage
+\section{An exact test with the two ratios}\label{criterion}
+At each $K,j,s,c$ take the first-side weight
+\[
+ A_\rho=\E_{x\mid K,j}\ind_{\{s_j=s\}}
+       [D_c(x)-\rho^{-1}(D_x-D_c(x))]_+ .
+\]
+The sum over $s,c$ is at most $1/4$. Define
+\begin{align}
+ Y_\rho&=\tfrac14\E_{K,j,y}\sum_{s,c}\bar b\,\ind_{\{H_\rho(y)<\rho\}},\nonumber\\
+ P_\rho&=\E_{K,j,y}\sum_{s,c} A_\rho\,\ind_{\{H_\rho(y)<\rho\}} .
+ \label{paired}
+\end{align}
+Both quantities decrease as $\rho$ decreases. The first comparison on page~\pageref{split} gives $P_\rho\le Y_\rho$.
+
+\topic{Theorem 5. Necessary and sufficient comparison}
+Uniformly for $0<\rho<1$,
+\begin{equation}
+   \boxed{\displaystyle R_{\rho^{-3}}\le P_\rho
+                \le R_{\rho^{-1/2}}+\sqrt\rho .}
+      \label{sandwich}
+\end{equation}
+Consequently the desired vanishing (\ref{goal}) holds exactly when
+\begin{equation}
+              \boxed{\displaystyle\lim_{\rho\downarrow0}\limall P_\rho=0 .}
+              \label{iff}
+\end{equation}
+
+\textbf{Proof.} A positive summand of $R_{\rho^{-3}}$ requires $b(y)<\rho^3$. Apply (\ref{transfer}) and drop the miss term while lowering the price to $1/\rho$. Conversely, for $\lambda\le1/\rho$ use $[u]_+\le[u-v]_++v$ for $v\ge0$, at the lower price $\lambda$, with $v=\lambda b(y)D_c$. For each $x,c$, average only over $y$ with $H_\rho<\rho$. By (\ref{transfer}) the payment is at most $4\lambda\rho D_c$. Sum and use $D_x\le1/4$ to get $P_\rho\le R_\lambda+\lambda\rho$. Take $\lambda=\rho^{-1/2}$. Page~\pageref{old} now gives (\ref{iff}). \hfill$\square$
+
+\newpage
+\section{What the conditional estimate removes}\label{diagnostic}
+For each $K,j$ and target the posterior test is sufficient if almost every prefix reaches a nonnegligible proportion of bins with both ratios and baseline miss probability bounded below. Theorem~5 only needs this in the part weighted by $A_\rho$.
+
+\topic{A finite exclusion even for scattered bins}
+Let $B_\rho$ be the event $H_\rho(y)<\rho$ in one context. For any $v>3\rho$, (\ref{tilt}) gives
+\begin{equation}
+           \Pr_y(B_\rho,\ b(y)\ge v)\le \rho/(v-3\rho).
+           \label{exception}
+\end{equation}
+Thus the part of $P_\rho$ on $b(y)\ge\sqrt\rho$ is at most
+$\sqrt\rho/[4(1-3\sqrt\rho)]$ for $\rho<1/9$. The conclusion has no factor for the number of bins or for the number of partners. This removes the small-overlap obstruction of page~\pageref{overlap} whenever the prefix itself still admits frequent misses.
+
+\topic{What vanishing of $Y_\rho$ would mean}
+From (\ref{transfer}) and (\ref{exception}) we have the exact equivalence
+\begin{align*}
+  \lim_{\rho\downarrow0}\limall Y_\rho=0
+    \quad\Longleftrightarrow\quad
+  \lim_{v\downarrow0}\limall\E_{K,j,y}
+          \sum_{s,c}\bar b\,\ind_{\{b(y)<v\}}=0 .
+\end{align*}
+In the reverse implication take $v=\sqrt\rho$. Thus the conditional test retains precisely the strength of the bound in [1, (39)], whereas the original weighting in [1, (41)] can impose the extra overlap condition (\ref{overlaptest}).
+
+This comparison does not prove (\ref{iff}). It pinpoints the hard part. A typical reference with a very small $b(y)$ has to hit a target which is simultaneously the complement of a genuine split carrying substantial first weight. We now enforce this at many ranks on the very same draws.
+
+
+\newpage
+\section{A single quotient through all ranks}\label{path}
+For $i\le j$ let $y_i=(O',d')_{<i}$. Use $L_1(\zeta,y_i)$ for the same ratio at this prefix, and write $b_\zeta(y_i)$ for the conditional probability of $F_{s,c}$ at the fixed future rank $j$. These probabilities always use the original law.
+
+\topic{Lemma 6. Simultaneous bounds for a sampled reference}
+For $0<t<1$ the actual $R$ satisfies
+\begin{equation}
+ \Pr\{\min_{0\le i\le r}L_1(\zeta,y_i)<t\mid K\}\le t .
+ \label{maxreach}
+\end{equation}
+For fixed $j,s,c$ and $0<\epsilon,v<1$,
+\begin{align}
+ \Pr\{b(y_a)<\epsilon,\ \max_{a\le i\le j} b_\zeta(y_i)>v\mid K\}
+           &\le\epsilon/v ,\nonumber\\
+ \Pr\{F_{s,c},\ \min_{0\le i\le j} b_\zeta(y_i)<t\mid K\}
+           &\le t .\label{maxmiss}
+\end{align}
+The maximum may include further disclosures up to the detailed pivot past. The second inequality can also be used with $L_2<t$ in place of $b_\zeta(y_i)<t$.
+
+\textbf{Proof.} Conditional on $K$, compare the joint law of $\zeta$ and the cell path with their independent product law. On a prefix cylinder including the quotient the likelihood ratio is $L_1$. Sum over disjoint first crossings below $t$, proving (\ref{maxreach}). For the first line of (\ref{maxmiss}), start at $y_a$, disclose $\zeta$, then disclose later cells successively. The conditional probability of the event is a bounded martingale. Sum over first crossings above $v$, charging the initial missed mass. For the second line start at $\zeta$ and sum actual misses at first crossings below $t$. At a reached bin $L_2<t$ implies $b_\zeta(y_i)<t$ up to null events. \hfill$\square$
+
+In particular a loss in $L_1$ at one of many ranks need only be charged once on the sampled path. No independence of the rank tests is used.
+
+\newpage
+\section{Two ways the reference can suppress misses}\label{patterns}
+After drawing $K,\omega,R$, sample $\widetilde R$ independently of the details of $R$ given $K,\zeta$ from the original reference law at that \emph{exact} quotient. Its prefix is $\tilde y_i$. For each rank take the actual first target $(s,c)=(s_j,c_j)$ of $\omega$, and let $\pi$ be the probability of sign $s_j$ given $B,u$. All the following events use these frozen probabilities.
+
+\topic{The common requirements}
+Fix a constant $t>0$ and an error $\epsilon>0$. Call a rank eligible here if all of the following hold.
+\begin{enumerate}
+\item $\min(\pi,1-\pi)\ge t$, $D_x\ge t$, $D_c(x)\ge(1-\epsilon)D_x$.
+\item $b(y_a)\le\epsilon$, the actual $R$ hits the target, and
+$\max_{a\le i\le j}b_\zeta(y_i)\le\epsilon$.
+\item At the first quotient $z$, the unconditional missed probability $b_z$ at $K,j,s,c$ is at least $t$.
+\end{enumerate}
+Use additionally the path requirement that (\ref{maxreach})'s minimum is at least $t$ on both reference paths. The two reference partner keys must be distinct.
+
+\topic{Type I. The whole reference bin}
+Require $b_\zeta\le\epsilon$ and require $\widetilde R$ to hit the same target. For $\epsilon<t$ the first and reference quotients necessarily differ.
+
+\topic{Type II. Two prefixes in the same reference bin}
+Require $b_\zeta\ge t$, an actual miss on $\widetilde R$ and
+\begin{equation}
+       \min_{0\le i\le j}b_\zeta(\tilde y_i)\ge t .
+       \label{other}
+\end{equation}
+Then $L_2(\zeta,y_i)\le\epsilon/t$ for $a\le i\le j$ although $L_1(\zeta,y_i)\ge t$. At the same bin and all these lengths, $\widetilde R$ has both ratios at least $t$. The two shortened prefixes must already differ at $a$.
+
+\newpage
+\section{An equivalent event on three actual paths}\label{paththm}
+\topic{Theorem 7. Linear sets of ranks}
+The estimate (\ref{goal}) fails precisely if there exist constants $t,\gamma,\eta>0$, a type I or II, lengths tending to infinity, allowed populations and $\epsilon_m\to0$ such that
+\begin{equation}
+  \Pr\{\text{path requirements and at least $\gamma m$ ranks of that type}\}
+                  \ge\eta .
+       \label{badpaths}
+\end{equation}
+One may insist on $0<\gamma\le10^{-6}$. The same paths are used at every one of the ranks. Neither the reference bin nor the second partner can be resampled separately at the different ranks.
+
+\textbf{Proof of sufficiency for failure.} For large $m$ take $\epsilon_m<1/2$. At any counted rank $D_c\ge t/2$ and
+\[
+       \frac{D_x-D_c+b(y_a)D_c}{D_c}
+                  \le\frac{\epsilon_m}{1-\epsilon_m}+\epsilon_m .
+\]
+For any fixed price $\lambda$ the summand for this $c$ in (\ref{deficit}) is at least $t/4$ eventually. For a uniform rank the probability of the counted event is at least $\eta\gamma m/r$. Averaging in the enlarged experiment leaves $R_\lambda$ unchanged. Hence its uniform upper limit is bounded below independently of $\lambda$.
+
+\topic{Two different reference partners are available}
+For the converse we will use the large-base estimate [2, Lemma~1]. Outside exponentially small probability there are at least $2^{40.77M}$ placements at $B$. Conditional on the base each partner has mass at most $2^{o(m)}$ divided by this count, by (\ref{budget}) and uniqueness of a placement at fixed base and label, up to order conventions. Thus
+\[
+ \Pr(Q_R=Q_{\widetilde R})
+ =\E_{K,\zeta}\sum_Q\Pr(Q\mid K,\zeta)^2
+ \le \E_{B_R}\sum_Q\Pr(Q\mid B_R)^2=2^{-\Omega(m)} .
+\]
+The inequality is Jensen since $B_R$ refines $(K,\zeta)$. This step uses the actual base law.
+
+\newpage
+\section{Extracting the two types}\label{extract}
+\topic{Proof of necessity in Theorem 7}
+By (\ref{deficit}), failure gives prices $\lambda_m\to\infty$ with $R_{\lambda_m}$ bounded below along a sequence. Draw the original $\omega,R$ and a uniform rank. On positive summands $D_x-D_c<D_c/\lambda_m$ and $b(y_a)<1/\lambda_m$. Their total is at most the mean of
+\[
+       \pi(1-\pi)\,\ind_{\{\text{summand at actual }c_j>0\}},
+\]
+by (\ref{ordered}). Discard $\min(\pi,1-\pi)<t_0$ and $D_x<t_0$ at cost at most $2t_0$ in this mean. Also discard $b_z<t_0$. The first draw itself misses its own target. Summing over the six targets, this last loss is at most $6t_0$ since the first draw has the reference marginal. Take $t_0>0$ sufficiently small.
+
+The remaining probability is bounded below. The first inequality in (\ref{maxmiss}) at $v=\lambda_m^{-1/2}$ and the bound on $b(y_a)$ let us require the actual hit and all the conditional bounds in item 2 of page~\pageref{patterns}, at cost $o(1)$.
+
+If a positive fraction of this probability has $b_\zeta\ge\kappa$ for some fixed $\kappa>0$ along a subsequence, the new reference misses with probability at least $\kappa$ there. Starting with that quotient, the chance of a miss with a conditional probability below $\kappa/2$ at any intervening prefix is at most $\kappa/2$ by the stopping proof of (\ref{maxmiss}). This gives type II. Otherwise choose $\kappa_m\downarrow0$ slowly enough to retain positive probability with $b_\zeta\le\kappa_m$. The second reference hits except with probability $\le\kappa_m$ there. This gives type I.
+
+Reduce $t$ below the fixed thresholds and apply (\ref{maxreach}) to both paths at total cost $\le2t$. Remove repeated partners as on page~\pageref{paththm}. Increase the vanishing error to cover all the conditional bounds. A positive mean fraction of ranks now passes on this common triple of paths. Since the fraction is at most one and $r=\Theta(m)$, a positive probability of a linear count follows. \hfill$\square$
+
+\newpage
+\section{How many bins must keep both keys?}\label{returns}
+For an outcome of (\ref{badpaths}) select $\ceil{\gamma m}$ of the counted ranks by any deterministic rule. Record the mask of these ranks and the actual cells of $\widetilde R$ there. Let a reference exterior consist of the anchor front through the last fine cut at or before $J$, the tail starting at the last cut with at least $r$ ones left, and the original and replacement anchor choices on the two change axes.
+
+\topic{Theorem 8. Returns on the same rank set}
+Under the comparison budgets, including the population bound of [5, Theorem~2], one can impose the following further requirements in (\ref{badpaths}) outside exponentially small probability.
+\begin{itemize}
+\item Fix $K$, the entire first draw $\omega$, both reference partner keys with orders, both sets of change data, the first reference anchor tail, the rank mask and the indicated second reference cells. Require more than $2^{800M}$ different exact reference quotients realizing these data in the same event. In each such bin the two references use that very bin together.
+\item If $\Lambda\le36000M$, fix both complete reference exteriors and the signed local differences between their two anchors as well, with the same cutoff. If $\Lambda\le2100M$, use more than $2^{69000M}$ bins with this fuller record.
+\end{itemize}
+The first reference anchor tail and keys fix its cell path once the orders are given. In the fuller record the same holds for the second reference. All 24 reference slots then have the same signed local differences relative to one anchor throughout the returns. The first draw, which supplies the split tests, stays unchanged.
+
+One can retain positive probability in (\ref{badpaths}) while also requiring a fixed positive conditional probability of that event at each returning $(K,\omega,\zeta)$. This last probability is evaluated before fixing the reference labels or the rank mask.
+
+\newpage
+\section{The counting inputs for two references}\label{pricing}
+\topic{Proof of Theorem 8}
+For piece lengths $B_i$, weights $w_i$, allowances $d_i$ and optional record costs $a_i$ as in [1, p.~17], use
+\[
+ l_i=-w_i\log p-(B_i-w_i)\log(1-p),\quad
+ S_i=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_iS_i .
+\]
+Write $\Fro,\Tle$ for the front and tail and $*$ for total sums. We recall the precise rates used here.
+\begin{enumerate}
+\item $h-S=8(J+d_*)+a_*+O(1)$ with $a_*\le441700M+o(m)$. Hence $S>103739M$ eventually. Without records add $441700M$ to this lower bound.
+\item Outside exponentially small key mass, the log numbers of available anchor tails and pairs of ends at $K$ are at most $S_{\Tle}+553M$ and $S_{\Fro}+S_{\Tle}+1106M$ up to $o(m)$ by [2, Lemma~6] and [6, Lemma~5]. In the recorded case [2, Lemma~7] gives $a_{\Tle}\ge21100M$, $a_{\Fro}+a_{\Tle}\ge43380M+.4e$ outside exponentially small probability, with $0\le e\le520M+o(m)$ the height at the tail cut.
+\end{enumerate}
+Using $J/M<50044.48$ eventually, put $C_0=(9d-8)J$, $C_1=9\cdot1.439-8$. From the end costs in [1,2] the two log counts are bounded respectively by
+\begin{align*}
+ & C_0+C_1 e-21100M+553M+o(m)<9532M,\\
+ & 2C_0+(C_1-.4)e-43380M+1106M+o(m)<15102M .
+\end{align*}
+Without records one may add $21100M$ and $43588M$ respectively. This is absorbed by the larger $S$ in either calculation.
+
+All exceptional sets can be removed for both references. Each separately has the original marginal even though their joint law is strongly dependent.
+
+\newpage
+\section{Pricing the labels and the rank mask}\label{count}
+A key has at most $2^{S+1276M+C_*+o(m)}$ initial roots including changes, each admitting at most $2^{125.15M+o(m)}$ partners. Indeed the first private triple fixes its disjoint family and a single partner word suffices up to polynomial ambiguity by (\ref{gap}). Divide by the placement count in (\ref{budget}) to get
+\begin{equation}
+                  T_K\le2^{\Lambda+125.15M+o(m)} .
+                  \label{degree}
+\end{equation}
+Also $\Lambda<46863M$ eventually for the population under consideration. In fact [5, Theorem~2, order one] gives
+\[
+   \log n-\{h-S+\ell+\Lambda-552M\}
+          \le44517M-d\Lambda-(\ell-40.77M)+o(m).
+\]
+Here $.94995552\cdot46863>44517$. If using only (\ref{budget}) without this additional input, impose $\Lambda\le46863M$ explicitly for the first assertion of Theorem~8.
+
+The mask and second cells cost less than $25M$ eventually, since
+\[
+ \log\binom{m}{\ceil{\gamma m}}+\gamma m\log 9
+       \le m\ent(10^{-6})+M\log 9+o(m)<25M .
+\]
+The two references' original and replacement changes cost at most $4C_*+o(m)$ at fixed key by the product lists of [2, p.~17]. Orders have bounded cost. Directions and gaps are fixed by the keys and orders, since the signed link differences determine the gaps in $(-G,G)$.
+
+\topic{The probability charged at a bin}
+At fixed $K$ take each $\omega$ separately and sum its conditional probabilities to one at the end. A realization of the first reference costs probability $1/(nU_{KQ_R})$, including the first key. We upper bound the conditional probability of the second reference by one. Pay for both labels in the record by (\ref{degree}). At fixed bin there are at most $2^{125.15M+o(m)}$ choices of the first reference anchor. This determines its placement once the data above are given.
+
+\newpage
+\section{The simultaneous count}\label{endproof}
+Combine (\ref{keys}) with $nU_{KQ}\ge2^{h+\ell+C_*+724M-o(m)}$. After charging $K$, before charging any other data we have a margin in bits of at least
+\[
+                  (103739+724+40.77+274.8)M+C_*
+\]
+up to $o(m)$ in the recorded case. Abbreviate the coefficient by $B_0$. For the first claim of Theorem~8 the margin before the mask and list of bins, divided by $M$, is at least
+\[
+   B_0-2(46863+125.15)-9532-125.15-300-o(1)>845
+\]
+eventually. This pays for $25M$ mask bits and a list of at most $2^{800M}$ quotients with linear slack.
+
+With both exteriors fixed a bin determines each anchor uniquely. Equal bin and tail give a link difference divisible by $D$, and equal front gives divisibility by $2^f$, where $f=J+O(\sqrt m)$ is the front length. Since $2^f>m$ eventually, survival forces equality of links and therefore of words. The two tails give the signed remainder difference of the anchors at their common quotient. Lift their signed local histories at cost $d_*+o(m)$ by page~\pageref{spread}. The key $K$ fixes the offsets of each initial nine, and each partner key fixes its three further offsets. The margin before the mask and list in bits is now at least
+\[
+     (B_0-2\cdot125.15-2\cdot15102-300-520)M-2\Lambda-o(m)
+                    >73504M-2\Lambda .
+\]
+This pays for either stated list in the corresponding range. In every case, for each record whose successful bins form a short list, take that entire list. Summing the probability charges over all these records proves the exclusions. No concentration inside a list or uniformity across the bins was assumed.
+
+Finally, if the event has probability at least $\eta$, discard $(K,\omega,\zeta)$ with conditional probability below $\eta/2$. This costs at most $\eta/2$. Apply the same list count to this restricted event. All recorded ranks have the required type throughout the retained bins. \hfill$\square$
+
+
+\newpage
+\section{Alternatives at all three bases}\label{grid}
+The preceding count returned two particular partner labels. We can also require many alternatives at the original three bases, with returns for \emph{every} specified small subset. The rank conditions are frozen under the original probability law throughout.
+
+\topic{Theorem 9. A simultaneous family of returns}
+In Theorem~7 take $\gamma\le10^{-7}$, decreasing it if necessary. Select $\ceil{\gamma m}$ counted ranks. Retain the type, these ranks, their targets $(s,c)$ and all three actual cells at the selected ranks. Outside exponentially small probability in the event, the following requirements can all be imposed.
+\begin{enumerate}
+\item At the three actual bases choose three sets of $\ceil{2^{17M}}$ partner keys, all keys distinct across the sets, including the respective actual choices. Every combination of one from each set satisfies the path and selected rank requirements with the retained data.
+\item Every partner choice for the first draw returns at more than $2^{42500M}$ distinct first quotients $z$, fixing its exterior, including changes. Each pair of reference choices returns at more than $2^{800M}$ distinct common quotients $\zeta$ with the first record of Theorem~8, or $2^{69000M}$ with both exteriors when $\Lambda\le2100M$. The stronger exterior requirement for $\Lambda\le36000M$ applies too.
+\item For $\Lambda\le2100M$, choose \emph{any} 32 keys from the first set and \emph{any} 16 keys from each reference set. The 32 first choices return at one base per bin in more than $2^{17000M}$ first bins. The two sets of 16 return together at one base per role per bin in more than $2^{1800M}$ reference bins. Fix all exteriors and relative histories within each side.
+\end{enumerate}
+Every first bin in a stated return set works with every reference bin of the corresponding return set for the selected tests. The original $K$ is fixed. Each returning base keeps the selected rank tests. The large sets of alternatives are required at the starting bases. The return lists can depend on the chosen subsets.
+
+\newpage
+\section{Separate the tests before counting}\label{factor}
+\topic{Proof of Theorem 9}
+Write $H_0$ for the selected data in the opening of Theorem~9. The number of possible records is less than $2^{4M}$ eventually since
+\begin{equation}
+ 10^6\big(\ent(10^{-7})+10^{-7}\log(6\cdot9^3)\big)<4 .
+ \label{smallmask}
+\end{equation}
+For a fixed record test the indicated ranks without asking whether the selection rule would have chosen them. At $K$, first require the targets of $\omega$ to equal the record. All three sets of tests now depend separately on the corresponding placement and frozen law. In particular $b_z$ is a first test. The two references have their imposed common quotient. Set aside distinctness for the moment.
+
+Condition on $K$ and the three bases. Each base includes its own quotient. By construction the three partner choices are independent given these data, with the original conditional law at each base. For a fixed $H_0$ let $p_0,p_1,p_2$ be the conditional probabilities of the three separate tests, including the specified cells and path conditions. The conditional mass of success before distinctness is
+\begin{equation}
+                              p_0p_1p_2 .\label{product}
+\end{equation}
+This factorization also explains the Cartesian product of first and reference bins on page~\pageref{grid}. Their tests communicate only through $K,H_0$ and the fixed labels for distinctness.
+
+Remove small bases as on page~\pageref{paththm} and the exceptional keys and ends of page~\pageref{pricing} \emph{before} any union bound. Also discard successes with any $p_i<2^{-5M}$. For each record the latter cost is at most $3\cdot2^{-5M}$, acceptable by (\ref{smallmask}).
+
+At the remaining bases, independently in each role $i$, sample $\ceil{2^{17M}}$ labels from its conditional law given its tests, counting the original selection first. This argument is made for one record at a time on the product event (\ref{product}), enlarged by omitting distinctness and any canonical choice of the mask.
+
+\newpage
+\section{Counting the simultaneous lists}\label{listcount}
+First charge any collision among the sampled labels. A conditional atom from role $i$ is at most $2^{-40.77M+o(m)}/p_i$. For any specified two positions the other selection can be held fixed by independence. Multiplication by (\ref{product}) cancels the denominator. Even after charging all position pairs and records this costs at most
+\[
+                   2^{(34+4-40.77)M+o(m)} .
+\]
+Order ambiguities cost $2^{o(m)}$. We may require all partner keys to be distinct.
+
+\topic{Unconditioned costs before selecting positions}
+At a fixed record and $K$, consider $q$ first choices sampled at the same base, or $q_1,q_2$ reference choices at the two respective bases in a common bin with $q=q_1+q_2$. The role bases use the original marginals, including their joint law for the references. Sample independently within each base before imposing the tests. Count only lists realizing the fixed record's tests in all indicated roles with the designated labels, orders and exterior data.
+
+A first list of at most $2^b$ distinct bins has probability charge at most
+\begin{equation}
+    2^{b-X_F(q)+o(m)},\qquad
+    X_F(q)=(B_0-15102-100)M-q(\Lambda+125.15M).
+    \label{fcost}
+\end{equation}
+For a reference list with both exteriors and the relative anchor differences fixed the corresponding margin is
+\begin{equation}
+    X_R(q)=(B_0-2\cdot15102-300-520)M-q(\Lambda+125.15M).
+    \label{rcost}
+\end{equation}
+Indeed the proof on pages~\pageref{count}--\pageref{endproof} charges just one actual original placement, and takes conditional probabilities of all further labels or bases bounded by one. Each additional label costs at most (\ref{degree}). No new exterior is needed within a role. For a first list there is just one anchor, with change cost $2C_*$ and credit $C_*$. For two references without the full exteriors we also have the $845M$ margin on page~\pageref{endproof}.
+
+\newpage
+\section{Why the alternative choices can be simultaneous}\label{gridproof}
+Consider a fixed choice of sample positions. For one draw in each relevant role, multiplication by (\ref{product}) cancels all conditional denominators. An omitted role leaves a factor at most one. Thus at the cost of the $4M$ record bits and $17M$ per sampled position in a union bound, we may use the unconditioned estimates of page~\pageref{listcount}. For $q$ choices across $u$ relevant roles, add $5(q-u)M$ bits since each additional conditioning costs at most $1/p_i\le 2^{5M}$.
+
+The following table gives strict lower bounds on the margins divided by $M$, the charge $4+17q+5(q-u)$, and the desired log list length divided by $M$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Roles & Upper $\Lambda/M$ & Margin & Charge & List\\\midrule
+One first & 46863 & 42588 & 21 & 42500\\
+One per reference & 46863 & 845 & 38 & 800\\
+Both, full exteriors & 36000 & 1504 & 38 & 800\\
+Both, full exteriors & 2100 & 69304 & 38 & 69000\\
+32 first & 2100 & 18371 & 703 & 17000\\
+16 per reference & 2100 & 2549 & 698 & 1800\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row the last two entries sum to less than the margin. In particular the last line still has more than $51M$ slack before lower-order terms. A fixed position choice can include the originally drawn label because, for the enlarged product event at fixed record, it has exactly the same conditional law as its replacements.
+
+Integrate over the bases and sum the error probabilities. If no extension exists for an original outcome, every completion by random samples must fail. The union bound has just shown that these outcomes carry exponentially small probability. This proves Theorem~9. \hfill$\square$
+
+The argument uses no independence between ranks. It also avoids multiplying the small-base exception by the number of samples, since all replacements stay at the same bases.
+
+
+\newpage
+\section{The remaining weighted count}\label{remaining}
+Let $\sig^i(t,\gamma,\epsilon)$ require the event in (\ref{badpaths}) for type $i$ and the simultaneous alternatives and returns of Theorem~9 on its selected ranks. Compute all probabilities in the tests before imposing any further restrictions. By Theorems~7 and 9 the unresolved estimate, equivalent to (\ref{goal}), is
+\begin{equation}
+ \boxed{\displaystyle
+       \limsup_{\epsilon\downarrow0}\limall
+          \Pr\{\sig^i(t,\gamma,\epsilon)\}=0 ,
+        \qquad i=\mathrm{I},\mathrm{II} .}
+ \label{remainingtest}
+\end{equation}
+This is required for every fixed $t>0$ and $0<\gamma\le10^{-7}$. A positive upper limit gives the sequence in Theorem~7 by a diagonal choice. Conversely, the event of Theorem~7 persists at each fixed larger error, where Theorem~9 removes only exponentially small probability.
+
+\topic{What arithmetic has to control}
+For example, keep both reference exteriors and all relative histories as in item 3 of Theorem~9. For two returning bins write $\delta_i$ for the change of the first anchor's local link on piece $i$. All slots at both bases have to translate by exactly this $\delta_i$, including all the prescribed private triples. The tails are fixed, so
+\begin{equation}
+    \sum_i 2^{t_i}3^{k-W(t_{i+1})}\delta_i
+                 \equiv AG(\zeta'-\zeta)\pmod D .
+    \label{move}
+\end{equation}
+Check actual local lists, records, common remainder intervals, rectangles and all placement tests as in [1, pp.~3--4]. The competing labels in $b_\zeta,b_\zeta^y$ must be counted with their original weights, including partners outside the specified sets. Neither mere existence of the translations nor an upper bound for one exceptional pair controls (\ref{remainingtest}).
+
+Even a proof of (\ref{remainingtest}) would need the remaining population estimates for large pivot variation and simultaneous disagreements [7, p.~33] on the way to the uniform ATG price target $45m+o(m)$.
+
+\newpage
+\section{Direct bounds in bits}\label{cost}
+One can compare the joint statistic with the original cost even before taking a limit. For $0\le x\le1/4$ put
+\[
+  \Phi(x)=\ent\!\left(\frac{1-\sqrt{1-4x}}{2}\right).
+\]
+Extend $\Phi$ by 1 above $1/4$. It is nondecreasing and concave. Indeed expanding the logarithms gives the continuous series on $[0,1/4]$
+\[
+    \Phi(x)=1-\frac1{\ln 2}\sum_{n\ge1}
+              \frac{(1-4x)^n}{2n(2n-1)} .
+\]
+In particular $\Phi(x)\ge4x$ on that interval, and $\Phi(\pi(1-\pi))=\ent(\pi)$ for a split probability $\pi$.
+
+\topic{Corollary 10. From the two ratios to the matching cost}
+At fixed size let $P_{0+}=\lim_{\rho\downarrow0}P_\rho$. Then
+\begin{equation}
+          \boxed{\displaystyle 4P_{0+}\ \le\ \Tot(L,0)/r\
+                                      \le\ \Phi(P_{0+}).}
+          \label{fixedcost}
+\end{equation}
+For $0<\delta<1/3$, $0<\rho<1$, if $\delta<\rho^3$ and $2\delta(1+1/\rho)<1$, then
+\begin{equation}
+     \Tot(L,\delta)/r
+         \le\Phi\left(\frac{P_\rho}{1-2\delta(1+1/\rho)}\right).
+         \label{uppercost}
+\end{equation}
+In the other direction take $v>3\rho$ and $\theta=v+2\rho\le\delta$. Then
+\begin{equation}
+     \Tot(L,\delta)/r
+          \ge 4P_\rho-\frac{\rho}{v-3\rho}
+          -2\ent\left(\frac{\theta}{2\delta}\right)
+          -\ent(\theta/2)-\ent(\delta).
+          \label{lowercost}
+\end{equation}
+The two directions use different thresholds. For example, use $\delta=\rho^4$ for the upper bound and $v=\sqrt\rho$, $\delta=\sqrt\theta$ for the lower bound when $\rho$ is small. These estimates give another proof of (\ref{iff}) by [3, Theorem~2].
+
+\newpage
+\section{Minority mass and ordered split mass}\label{costproof}
+At each past let $t$ be the smaller digit mass, zero for a fixed digit. For the joint past, include times of slot $i$ before rank $j+\operatorname{ord}_3(v_i)$. Eligibility requires $t>0$, an actual reference hit, and conditional hit probability at least $1-\delta$ weighted by $t$ given both shortened pasts. Shorten the first past to rank $a$ with the same slot offsets and use $y$ for the reference. Also require that the largest atom of $O_j+d_j$ given $K$ and just the first cells before $a$ is below $1-\delta$. At a joint choice the three unused trits automatically agree [3, p.~3].
+
+\topic{Proof of Corollary 10}
+At $x$ put $m_c=\sum_{u:c_j(u)=c}\min(w_0(u),w_1(u))$ and $m_*=\sum m_c$. Thus $D_c\le m_c\le2D_c$. Write $q_c=1-b(y)$ for the target $(s_j,c)$. The concentration test in [3, pp.~4--7] is
+\[
+      \Pi=\sum_c(m_c/m_*)q_c,\qquad
+      E(\theta)=\E\big[\ent(\pi)\ind_{\{\Pi\ge1-\theta\}}\big].
+\]
+Here $\pi$ is the conditional probability at the actual detailed past. Set $\Pi=0$ if $m_*=0$. Theorem~2 of [3] bounds $\Tot(L,\delta)/r$ above by $E(\delta)$ and below by $E(\theta)$ minus the three entropy terms in (\ref{lowercost}).
+
+If $\Pi\ge1-\delta$, both vectors have a common coordinate of size at least $1-\delta$. Indeed $\sum q_c\le1$ by disjointness of the target pairs. Both maxima must reach $1-\delta$, and distinct maximizing coordinates would give a sum at most $2\delta$. Thus $b(y)\le\delta$ and $D_x-D_c\le\delta m_*\le2\delta D_x$. By (\ref{transfer}) the term of $P_\rho$ there is at least $(1-2\delta(1+1/\rho))D_x$. Conditional on $x,y$ the mean of $\pi(1-\pi)$ is $D_x$. Apply Jensen with $\Phi$, putting zero outside the selected event. This proves (\ref{uppercost}).
+
+For (\ref{lowercost}), discard from $P_\rho$ the terms with $b(y)\ge v$ at cost at most $\rho/[4(v-3\rho)]$ by (\ref{exception}). Positive remaining terms have $D_x-D_c<\rho D_c$, hence $m_*-m_c\le2\rho m_*$. This gives $\Pi\ge1-\theta$. Their sum is bounded by the corresponding mean $D_x$, and $\ent(\pi)\ge4\pi(1-\pi)$. Apply the lower bound just cited.
+
+Finally $P_{0+}=\E[D_x\ind_{\{\Pi=1\}}]$ since in a finite table a positive missed mass survives in at least one bin. At exact concentration the actual hit holds wherever the minority is positive, failure of diffuseness forces zero entropy and the auxiliary loss is zero [3, Theorem~1]. Thus $\Tot(L,0)/r=E(0)$. The two bounds using $\Phi$ give (\ref{fixedcost}). \hfill$\square$
+
+
+\newpage
+\section{Two examples with many exact quotients}\label{construction}
+We change the depth to separate the effects of the two ratios by genuine parity arithmetic. The examples use designated placements, one directed first key and no optional anchor record. The full-depth population hypotheses are not imposed here.
+
+\topic{Proposition 11. Different outcomes at logarithmic depth}
+There are sequences of restricted parity tables with the following properties for every $L=o(m)$, $0\le\delta<1/3$ and fixed $0<\rho<1$.
+\begin{enumerate}
+\item In the one-group table $\Tot=0$. At $N-o(m)$ ranks, $N=\floor{100M}$, there is a genuine split target for which $b(y)=1$ and $H_\rho=1$ but $G_\rho\to0$ for every realized prefix. Thus $X_\rho$ stays bounded away from zero.
+\item In the two-group table $\Tot=(N-u)/2$ for a parameter $u=O(\log m)$. At an active split, half the references have $L_2=0$ in every reached bin even though $b_\zeta=1/2$. One may have $L_1=1$ in every bin or have $L_1\to\infty$ on a growing set of reached bins.
+\end{enumerate}
+The number of designated root quotients in both examples grows polynomially with $m$. In each placement all twelve words have common quotient at each of four corners and all 36 designated cells. This extends the ordinary blocks in [3, Theorem~5] by inserting initial pieces that control the quotient.
+
+\topic{Parameters for the proof}
+Use a fresh index $n_0\to\infty$. Set
+\begin{align*}
+ q&=\floor{n_0/20},& l&=\ceil{8pq},& f&=\floor{\alpha l},\\
+ h&=\floor{n_0/2}-16,& m&=2\cdot3^{18n_0+69+l}-h .
+\end{align*}
+Keep $k,A,D,V,G,r$ defined from these $h,m$ as on page~\pageref{setup}. Here $f$ denotes the length of the inserted initial segment. It belongs to $\{8q,8q+1\}$.
+
+\newpage
+\section{Moving the quotient with the initial pieces}
+Let $W=G/D$ be the width of one bin in the phase $[A^{-1}C(X)]_D/D$. Euler's theorem gives the first assertion below. The estimate on $V$ gives the second, since $\floor{kD/(3\cdot2^m)}$ eventually exceeds $2^h$.
+\begin{equation}
+   A\equiv1\pmod {3^{18n_0+70+l}},\qquad
+   \frac{2^{1-h}}3\le W\le 2^{1-h}(1+o(1)).
+   \label{phasewidth}
+\end{equation}
+In particular $k-r=h/\alpha+O(1)>l+14$ eventually.
+
+\topic{A binary address with $q$ entries}
+On each of $q$ eight-position blocks, take the weight $w=5$ or $6$ prescribed by the boundary counts $\ceil{pt}$. Use the first $w$ positions, or delay the last one by one. Both versions first minimize local height at the end for $w=5$ and at the start for $w=6$. The positions before each delayed one have positive local height after the initial ones. Pad with $f-8q$ zeros. Boundary heights are nonnegative, including the final height $\alpha l-f\in[0,1)$.
+
+These $2^q$ addresses give distinct link residues modulo $3^l$. For two different addresses take their rightmost differing block. Its local link changes by $\pm2^{w-1}$, so after dividing out the power of three for later ones the difference is a unit modulo three. All earlier differences are divisible by three after that division.
+
+\topic{Apply the same address in every slot}
+Compared with a fixed baseline address, the phase change modulo one in every word is
+\[
+               \frac{C(\text{address})-C(\text{baseline})}{3^l}.
+\]
+It is a multiple of $W$ by (\ref{phasewidth}). Root quotients are therefore distinct and all remainders stay fixed. Keep the address separate from subsequent pieces. It changes none of the relative local links or keys. The calculation also applies at each changed corner.
+
+\newpage
+\section{The sign and carry choices}
+After the address use the following chronological pieces from [3, pp.~15--17]. Code bits are read from the low end. The weights and first minima within each row are common.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Use & Count & Length & Weight & Codes\\\midrule
+Early changes &2&11&7&439, 251\\
+Phase adjustment & $2n_0$ &14&9&511, 6607\\
+Table axes &2&10&7&439, 251, 687, 223, 319, 351\\
+Shared tags &6&10&7&439, 251\\\bottomrule
+\end{tabular}
+\end{center}
+End $2N$ blocks of length 60 at $m-16-\floor{m/10}$. After the display fill to the first block with cumulative counts $\max\{l+18n_0+70,\ceil{pt}+8\}$. This joins since $28p<18$. Use $\ceil{pt}+8$ at block boundaries and in the subsequent padding up to $m-16$. In the final 16 positions use the first two or three ones as required for $k$, delaying the last by two only in group B. This preserves survival and distinguishes groups by $d_1$. The initial triple uses the undelayed marker.
+
+Alternate the active group in the 60-position blocks. A block starting at $T$ has weight $w=37$ or $38$. Place the first $w-3$ ones immediately, then use $T+37$ or $T+38$ for the decision, $T+39$ and $T+40+6v'$ with $v'\in\{0,1,2\}$. All three slots agree. The initial triple takes earlier decisions and $v'=0$. These are the ordinary blocks of [3] with common first minima and survival. Group whole blocks as there to obtain $O(\sqrt m)$ pieces.
+
+Read from the right. If $j$ is the decision rank, varying $v'$ adds $3^{j-2}2^{T+40}(2^{6v'}-1)$ to the link. Since $2^6=1+7\cdot9$, this chooses any carry at $j$ without changing earlier trits. Set $s=(-1)^{T+37}$ in $\tr$. Before choosing the bit, prescribe carry zero when active and $s$ when passive. The resulting cells are $(0,0),(s,s)$ for an active fair bit and $(0,s)$ for a passive block. All other sign terms vanish.
+
+\newpage
+\section{Fitting all the corners into bins}
+Start at the baseline address, with code 439 as baseline for changes, tables and tags. Put
+\[
+ R_0=2^{14}/3^9,\qquad Q_0=R_0^2,\qquad
+ Z=\frac{2^f}{3^l}\left(\frac{2^{11}}{3^7}\right)^2\frac{17808}{3^9}.
+\]
+The adjustment codes differ in link by 17808, with identical ordered time parities. By (\ref{phasewidth}) the alternating streams have phase increments $ZQ_0^i$ and $ZR_0Q_0^i$ for $0\le i<n_0$. Direct comparison gives
+\[
+ \tfrac12<Q_0<1/\sqrt2,\qquad
+             1<ZR_0/(1-Q_0)<Z/(1-Q_0)<3 ,
+\]
+using $2^f/3^l>1/2$. For either leading term $z_0$, the interval $[0,z_0/(1-Q_0)]$ is covered by its two images under $x\mapsto Q_0x$ and $x\mapsto z_0+Q_0x$. Thus any phase adjustment modulo one is possible within $3Q_0^{n_0}<10^{-4}W$.
+
+Use the second stream to set common slot offsets $.03W,.10W$ from each pivot, then the first identically across each triple to place the initial pivot at $.10W$ and every partner pivot at $.60W$, all within the stated errors. The actual displacement agrees across slots, so $v=(1,1,1)$. Six copies of the initial pivot change just one distinct tag from 439 to 251. Their positive increments form a geometric list of ratio $2^{10}/3^7<1/2$ with sum below $.001W$. The displacement dominates twice the sum of both offsets and the tags. The larger offset dominates twice the smaller and the tags. Hence the height-one signed test follows by eliminating the partner sum, the two slot sums, then the tags as in [3, p.~20].
+
+The two table axes move every point alike by less than $2Q_0^{n_0}$ in total, keeping the bin. Changes on the early axes are common multiples of $W$ since $k-r>l+14$. The anchor is one of the shared copies. Marker or first differing decision distinguishes all partner keys via the trits of $[Ag]_G$. The address may now vary as proved above.
+
+
+\newpage
+\section{What the prefix predicts in each example}\label{laws}
+In each retained group use all $2^N$ possible messages of $N$ fair decision bits, read from the right. Tie the first $u$ address bits to the first $u$ message bits, $0\le u\le q$, and leave the others free. Use a fixed root corner. Give each label its $36\cdot2^{q-u}$ designated placements with equal weights. This is a restriction of the table even if other faces also pass the arithmetic tests.
+
+Each of the $2^q$ root bins is equally likely. All decisions lie below $r$ and above $pm/10-O(1)$ by the padding and (\ref{phasewidth}). Thus the group is visible at the shortened prefixes. Except at $O(u+L+1)=o(m)$ initial decisions in reverse order, the prefix also reveals the first $u$ message bits. No decision prefix reveals any free address bit. The quotient law given the prefix is therefore uniform on $2^{q-u}$ bins, with $L_1=2^u$ there and zero elsewhere.
+
+\topic{Group A alone}
+At every active decision the reference misses $(s,0)$ with certainty, meaning it avoids both target cells. Thus $L_2=1$ at every reached bin. Take $u=\floor{q/2}$. On the indicated ranks $G_\rho=2^{-u}$ while $H_\rho=1$, giving $X_\rho\ge(N-o(m))/(4r)$ eventually. Only active decisions can split and none has a hit. Thus $\Tot=0$.
+
+\topic{Both groups}
+At every decision one group is active and the other passive. The groups are equally likely at every bin, hence $b_\zeta=1/2$. A passive reference prefix has $b(y)=0$ and $L_2=0$ throughout its support. Take $u=0$ or $\floor{q/2}$ for the two alternatives in Proposition~11.
+
+The first $u$ bits per group are fixed by the first base. Each later active bit is fair even at the detailed past since controls use only preceding bits. The first cell sum is diffuse at the shortened cell prefix. All active carries are zero and a passive reference hits surely. The other two private pasts give no extra information here. Thus [3, p.~4] counts exactly one bit for active first and passive reference, of probability $1/4$ at each of $2(N-u)$ decisions. This gives $\Tot=(N-u)/2$. \hfill$\square$
+
+\newpage
+\section{Checking the two ratios on genuine words}\label{finite}
+Use four reduced graphs from [3, pp.~23--24] and [6, pp.~19--22]. Here $m=52$, $k=33$, $h=4$, $G=3^{31}$ and $D/G=9$. These are finite checks of the weights. They have neither the entropy depth nor the full population hypotheses.
+
+\topic{The sample}
+The five pieces have lengths $(4,7,20,11,10)$, weights $(3,5,12,7,6)$ and first minima $(0,0,20,0,10)$. The 11,433 possible middle words are indexed by $[2^{-45}C(w)]_{3^{20}}$. A layer uses six fixed phases and a private triple on a line with prescribed direction. Use only the indicated lifts of span below $3^{18}$. At each of $2\times7$ early choices, keep the cells of the $30\times30$ terminal table where all nine quotients agree. Repeatedly remove rows and columns of degree below six.
+
+A face consists of both first choices, a pair of second choices and a terminal cell present at all four corners. Take the quotient at the corner of smaller local links. Join layers with a common face, twelve distinct words and the signed test of [6]. Use all nonisolated layers as initial keys and both orientations.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Graph & 1 & 2 & 3 & 4 & Total\\\midrule
+Initial keys &29&4&29&53&115\\
+Directed pairs &532&12&484&2,008&3,036\\\bottomrule
+\end{tabular}
+\end{center}
+
+Take a uniform directed edge followed by a uniform common face, and an independent partner and face at the same initial key. Thus the two draws can have different bins. First bases distinguish the two sides of the initial layer. Use uniform ranks 13 through 24, omitting the first 13 common terminal times in the past and their constant reference cells. Use $L=1,2,4,8,12$ within these twelve ranks.
+
+\topic{A direct check of the joint event}
+The next page exhibits two distinct sets of passing bins at a single prefix. Each captures more than half the original missed mass, but their intersection captures less than one third.
+
+\newpage
+\section{Both tests pass separately in one comparison}\label{witness}
+In graph 1 take layer $50{,}193{,}837$, rank $20$, $L=4$, $s=1$, $c=0$ and $\rho=1/2$. Out of its 19 neighbors, the shortened reference prefix
+\[
+             ((0,0),(0,0),(1,1),(1,1))
+\]
+selects $-129{,}797{,}973$ and $-116{,}737{,}290$. Keep their actual face weights, with each neighbor initially equally likely.
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.86cm,font=\sffamily\small]
+\node[anchor=east,text=slate] at (-.75,0) {Quotient};
+\node[anchor=east] at (-.75,-1) {$L_1\ge1/2$};
+\node[anchor=east] at (-.75,-2) {$L_2\ge1/2$};
+\node[anchor=east,text=sea] at (-.75,-3) {\bfseries Both};
+\node[text=slate] at (10,0) {$w$-mass};
+\foreach \x in {0,...,8}{
+ \node[text=slate] at (\x,0) {\x};
+ \foreach \y in {-1,-2,-3}{
+ \fill[slate!8,rounded corners=2pt] (\x-.38,\y-.34) rectangle (\x+.38,\y+.34);}}
+\foreach \x in {2,3,4,6,8}{
+ \fill[ink,rounded corners=2pt] (\x-.38,-1.34) rectangle (\x+.38,-.66);}
+\foreach \x in {0,1,3,5,6,7,8}{
+ \fill[ink,rounded corners=2pt] (\x-.38,-2.34) rectangle (\x+.38,-1.66);}
+\foreach \x in {3,6,8}{
+ \fill[sea,rounded corners=2pt] (\x-.38,-3.34) rectangle (\x+.38,-2.66);}
+\node at (10,-1) {0.553161};
+\node at (10,-2) {0.771895};
+\node[text=sea] at (10,-3) {\bfseries 0.325056};
+\end{tikzpicture}
+\end{center}
+
+Filled cells pass the indicated test. The right column sums $w_\zeta$ over those cells, rounded to six decimals. These are masses under the same law in all three rows. In particular the good-bin counts alone would give different numbers.
+
+\topic{How the masses were obtained}
+Let $a_{\zeta i}$ be the fraction of faces at neighbor $i$ giving quotient $\zeta$. For each bin sum this over all neighbors, over neighbors with this prefix, over missing neighbors and over the intersection of prefix and misses. Denote the results by $T,U,F,I$ respectively. Then
+\[
+        L_1=\frac{19U}{2T},\qquad L_2=\frac{IT}{UF},\qquad
+                 w_\zeta=\frac{F}{\sum_{\zeta'} F_{\zeta'}} .
+\]
+Use the conventions on page~\pageref{old}. The two inequalities for the colored cells are $19U\ge T$ and $2IT\ge UF$ on supported bins. This example concerns the sufficient reference test alone. It makes no assertion about how much first split mass uses this target.
+
+\newpage
+\section{How much weight survives?}\label{results}
+The first table uses $L=4$ and $\rho=1/2$. The column marked Separate gives the part of $X_\rho$ in which both individual good sets have mass at least $\rho$, but their intersection has mass below $\rho$, as on page~\pageref{witness}. Values are rounded to seven places.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Graph & Separate & $X_\rho$ & $Y_\rho$ & $P_\rho$\\\midrule
+1 &.0001360 &.0981620 &.1295217 &.0004854\\
+2 &.0000000 &.0572917 &.1047454 &.0000000\\
+3 &.0000000 &.1024458 &.1270104 &.0000818\\
+4 &.0004879 &.0719143 &.0994682 &.0001329\\\bottomrule
+\end{tabular}
+\end{center}
+The conditional test also imposes $b_\zeta\ge\rho$. It need not have a smaller exceptional mass at a fixed positive threshold. Restoring the first weights makes a substantial difference on these graphs.
+
+\topic{Taking the threshold to zero at fixed size}
+On finite tables $X_{0+}=Y_{0+}$, because either a miss is possible at the prefix in some bin with positive probability or there is no such bin. The paired test also requires no competition from other carries at that first node. The following table gives $10^6 P_{0+}$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Graph & $L=1$ & 2 & 4 & 8 & 12\\\midrule
+1&2525.416&608.225&128.660&0&0\\
+2&1170.866&0&0&0&0\\
+3&1510.743&460.081&78.060&0&0\\
+4&3218.424&839.152&80.642&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+For example, graph 4 still has $X_{0+}=.003292767492$ at $L=8$ even though $P_{0+}=0$. At $L=4$, (\ref{fixedcost}) puts its exact cost per tested rank between $.0003225$ and $.001214$ bits. All four graphs have zero exact cost on these ranks at $L=8$ and $12$.
+
+\callout{The finite limit takes the threshold to zero first. The uniform assertion (\ref{iff}) takes the upper length limit first. The examples do not justify exchanging these limits.}
+
+\newpage
+\section{Checks and earlier results}\label{checks}
+Run \texttt{make reproduce-reference-ratios} to regenerate the table, compare it with the committed copy and run the independent checks. Use \texttt{make reference-ratios} for this note.
+
+\topic{Reproducing the weights}
+The file \texttt{data/reference\_ratios.csv} contains 120 rows. After graph and withheld length, the inverse threshold is $2,4,8,64,1024$ or 0 for the limit. Remaining entries are rounded in trillionths. The first two apply the original test with only $L_1$ or only $L_2$. Next come the separate contribution on page~\pageref{results}, $X_\rho,Y_\rho,P_\rho$ and the part of $Y_\rho$ on $b(y)\ge4\rho$ for positive thresholds, set to zero for the limit.
+
+\begin{itemize}
+\item \texttt{src/reference\_ratios.py} counts faces by bit masks. All ratio and threshold tests use integer comparisons. Split terms are truncated in units of $10^{-32}$. After averaging over keys, ranks and prefixes, an upper bound on the error in trillionths is $2\cdot18900(1+3\cdot1024)10^{-20}<10^{-8}$, allowing both sides, all faces and the price. Per neighbor and face there is just one detailed past. Rounding is checked at both ends.
+\item \texttt{src/check\_reference\_ratios.py} reconstructs bins with whole words, uses explicit face sets and ordered pairs, verifies all entries and the numerical witness, checks the margins with rational bounds and compares (\ref{fixedcost}) against 15 earlier costs.
+\item \texttt{src/check\_reference\_addresses.py} checks local codes, phase intervals, 8,190 address words and 40 small probability laws. The proof for growing lengths is symbolic.
+\end{itemize}
+
+\topic{Sources in the repository}
+\begin{enumerate}[label={[\arabic*]},itemsep=1pt]
+\item \old{global-compatibility}{Global arithmetic compatibility}, especially Theorem~12 and (41).
+\item \old{quotient-grids}{Recurrence at the exact quotient}, Lemmas~1, 6 and 7.
+\item \old{matched-carries}{Matching the auxiliary histories}, pp.~3--4 and Theorem~5.
+\item \old{stable-bands}{Counting stable pairs by their projections}, pp.~2--4.
+\item \old{recurrence}{Simultaneous recurrence at rank two}, Theorem~2.
+\item \old{varying-partners}{Partner choices across bins}, Lemma~5 and pp.~19--22.
+\item \old{triple-carries}{Three readings of one terminal gap}, p.~33.
+\end{enumerate}
+\end{document}

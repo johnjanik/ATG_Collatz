@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Two ratios at one reference quotient (PDF)](output/pdf/reference-ratios.pdf) · [LaTeX source](note/reference-ratios.tex) · [Reference ratio data](data/reference_ratios.csv)
+
 [Global arithmetic compatibility (PDF)](output/pdf/global-compatibility.pdf) · [LaTeX source](note/global-compatibility.tex) · [Quotient precision](data/quotient_precision.csv) · [Weighted tests](data/quotient_compatibility.csv) · [Hidden mass](data/quotient_deficit.csv)
 
 [Partner choices across bins (PDF)](output/pdf/varying-partners.pdf) · [LaTeX source](note/varying-partners.tex) · [Partner switches](data/varying_partners.csv) · [Two complete grids](data/partner_witness.csv)
@@ -125,6 +127,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Do both ratios hold on the same reference quotients?
+
+[Two ratios at one reference quotient](output/pdf/reference-ratios.pdf) studies [Corollary 15 and equation (41)](output/pdf/global-compatibility.pdf#page=31). The original test weights bins by their share of all misses before the prefix is known. A prefix can miss with certainty and still reach very little of that distribution. The new test uses the bins reached by the prefix and restores the probability of a genuine first split. The uniform vanishing of $\mathcal T/m$ and the uniform ATG bound remain open.
+
+* [Pages 4–7](output/pdf/reference-ratios.pdf#page=4) quantify the obstruction in the sufficient test. With $M=10^{-6}m$ a bin at one key supports at most $2^{250.30M+o(m)}$ shortened reference prefixes. For $L=o(m)$, if populations exist with placement loss at least $(2052.73+\eta)M$ for fixed $\eta>0$, support alone forces the sufficient test to fail on a positive fraction of ranks.
+* [Theorems 4–5, pages 8–10](output/pdf/reference-ratios.pdf#page=8) test both ratios and the bin's initial miss probability on the same reached quotients. The resulting split-weighted statistic $P_\rho$ satisfies $R_{\rho^{-3}}\le P_\rho\le R_{\rho^{-1/2}}+\sqrt{\rho}$. [Corollary 10, pages 24–25](output/pdf/reference-ratios.pdf#page=24) gives direct finite bounds in bits.
+* [Theorems 7–9, pages 12–22](output/pdf/reference-ratios.pdf#page=12) require a failure to persist across linearly many ranks on the same three draws. A whole reference bin can have vanishing miss probability, or two prefixes at one bin can separate hits from misses. Each of the three bases must support at least $2^{17M}$ alternative keys. Every chosen reference pair must return in more than $2^{800M}$ common bins. At loss at most $2100M$, any 16 labels per reference must return together in over $2^{1800M}$ bins. The bins can depend on the subset.
+* [Equation (32), page 23](output/pdf/reference-ratios.pdf#page=23) gives the unresolved weighted count. [Pages 26–30](output/pdf/reference-ratios.pdf#page=26) construct both zero and linear cost with many exact quotients at logarithmic depth on restricted placements. These examples do not settle the entropy-depth count.
+* [Pages 31–34](output/pdf/reference-ratios.pdf#page=31) compare all 3,036 directed pairs across four reduced graphs. In one example the two marginal tests pass on 55.3% and 77.2% of the missed mass. Their intersection has only 32.5%.
 
 ### Which terminal quotients matter for vanishing?
 
@@ -669,7 +681,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-four PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, and Global arithmetic compatibility use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-five PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -688,6 +700,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make reference-ratios` | Compile the note on joint likelihood ratios and simultaneous returns. |
+| `make reproduce-reference-ratios` | Regenerate the reference ratio table and check the graph weights, exponents and restricted constructions. |
 | `make global-compatibility` | Compile the note on simultaneous returns and terminal quotient precision. |
 | `make reproduce-global-compatibility` | Regenerate the three quotient tables and run the whole-word and margin checks. |
 | `make varying-partners` | Compile the note on joint grids, forced changes and the logarithmic-depth construction. |
@@ -775,7 +789,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 122 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 123 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -783,7 +797,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all fifty-four PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all fifty-five PDFs. |
+
+### Two ratios at one reference quotient
+
+* [The calculation](src/reference_ratios.py) gives [120 rows](data/reference_ratios.csv) for four graphs, five withheld lengths and six thresholds. Entries after the three indices are rounded in trillionths. Inverse threshold zero means the limit at fixed size.
+* [The independent check](src/check_reference_ratios.py) uses whole words, explicit face sets and ordered continuations. It verifies all rows, the nine-bin example, the return margins and the finite entropy bounds against 15 [previous costs](data/matched_carries.csv).
+* [The construction checks](src/check_reference_addresses.py) cover the local arithmetic and phase intervals, all 8,190 addresses through 12 blocks and 40 small message laws. The unbounded construction is proved symbolically.
 
 ### Global arithmetic compatibility
 
