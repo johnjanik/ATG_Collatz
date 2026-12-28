@@ -1,0 +1,487 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The 251-cell island},pdfsubject={Visits, grid resolution and Collatz orbit bounds}}
+\setlength{\parindent}{0pt}
+\linespread{1.11}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}The 251-cell island}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Counting even and odd steps on the torus}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{b65987ad301149bfdb35777d025386583dab8fe7}{#1}{#2}}
+\newcommand{\fig}[1]{\par\medskip\noindent\includegraphics[page=#1,width=\linewidth]{build/island-figures.pdf}\par}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\datafile}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/data/island_#1.csv}{#2}}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Where the Collatz island goes\par}
+{\sffamily\large\color{sea}A trajectory reconstruction and two limits for the torus display\par}
+
+\callout{\textbf{The 251 cells have an exact explanation.} In the range $1\le n\le10^{11}$, exactly 140 starts produce all 3,233 visits. Every visit occurs after the counter of divisions by two reaches 729. Let that counter keep running on the page and the island connects directly to the main band.}
+
+\topic{Which size is shrinking?}
+For this sample, increasing the grid from 729 to 767 removes the entire secondary cluster. The trajectory points remain. The fraction of the grid covered by the \emph{whole} sample decays as $k^{-2}$, and its diameter on the unit torus as $O(k^{-1})$. At fixed grid size, adding starts has the opposite effect. Eventually every cell receives both parities, even using only starts that reach 1.
+
+When both the sample and resolution grow, the two-block address bound from the ATG program gives a uniform estimate on any orbit segment of distinct positive states,
+\[
+ \boxed{\quad \#\{\text{visits below }X\}\ll X^\beta,
+             \qquad \beta=0.93350281 .\quad}
+\]
+The earlier one-block exponent was $0.94995553$ to eight decimal places. The proof uses the established counting bound and leaves the tensor price conjecture open.
+
+\topic{What the estimate buys}
+For paths of distinct states with largest value $P$, the fraction of the entire grid covered is $O(P^\beta/k^2)$, regardless of how many paths are plotted.
+
+For these paths from starts up to $N=o(k^{1/\beta})$, the fraction of time in the strip during the first wrap tends uniformly to zero. For all wraps together the same conclusion holds if the largest observed value has $o(k)$ bits. Here $1/\beta\approx1.071234$.
+
+\textbf{Without any peak restriction}, fix a positive time fraction and display the same sample at every integer resolution from $K$ through $2K-1$. For $N=o(K^{1/\beta})$, only a bounded number of those resolutions can exceed the chosen fraction. The bound depends on the fraction alone.
+
+\smallskip
+{\small\color{slate}Sections 1--5 reconstruct the experiment. Sections 6--13 give orbit and area estimates. Sections 14--16 treat filling and rare visits. Section 17 gives reproduction details and sources.}
+
+\newpage
+\section{Two consecutive points explain the gap}
+Start at $x=n$. At each recorded state take $x\mapsto x/2$ if even and $x\mapsto3x+1$ if odd. Write $E,O$ for the numbers of even and odd steps already taken. Record $(E,O,x)$ \emph{before} each step and stop before recording the first 1. The display uses $(r_2,r_3)=(E\bmod k,O\bmod k)$. Here the horizontal axis counts divisions.
+
+\fig{1}
+{\small\color{slate}\textbf{Figure 1.} The same 140 trajectories in both panels. The right panel enlarges the crossing. Colors identify when a point is recorded. The left panel omits empty rows above 500. Other starts in the original experiment are omitted.}
+
+\topic{The first start to reach the island is 12,235,060,455}
+The first crossing occurs in the following two uncompressed steps.
+\[
+ (728,441,23)\longrightarrow(728,442,70)\longrightarrow(729,442,35).
+\]
+The display sends the last point to $(0,442)$. The last two cells are neighbors on the torus. At $E=729$ the 140 paths reach 57 distinct integers, with odd counts ranging from 438 to 448. This first start gives 13 visits before reaching 1. Its size explains the absence of the island at $10^{10}$.
+
+The long apparent jump in the square therefore needs no exclusion zone from a Diophantine inequality. The rational direction $460/729$ will enter the exact strip test on the next page.
+
+\newpage
+\section{The exact strip and its lift}
+Put $\alpha=\log_2 3$, $p=1/\alpha=\log_3 2$ and let $[s]_k$ denote the real residue in $[0,k)$. At $k=729$ the selection in Janik's trefoil revision [1, \S7] is
+\[
+        430\le [r_3-460r_2/729]_{729}<460 .
+\]
+For other integer resolutions $k\ge729$ we choose the nearest integer $b$ to $pk$ and keep the same width of 30 cells. Define
+\begin{equation}
+        G_k=\{(r_2,r_3): b-30\le [r_3-(b/k)r_2]_k<b\}.
+        \label{strip}
+\end{equation}
+This continuation is a convention for testing resolution. Each column has exactly 30 eligible rows. Thus $|G_k|/k^2=30/k$ regardless of the data. This area bound alone says nothing about how many visits the strip receives.
+
+\topic{Lemma 1 \quad Lifting the coordinates}
+Write $a=\floor{E/k}$ and $D=O-(b/k)E$. Membership is equivalent to the existence of an integer $\ell$ with
+\begin{equation}
+             -30\le D+(a-1)b-\ell k<0.
+             \label{lift}
+\end{equation}
+Indeed $r_2=E-ak$ and reduction of $O$ changes the expression only by a multiple of $k$. Subtracting $b$ from the strip test gives (\ref{lift}).
+
+\textbf{Before the first wrap.} For $n\le10^{11}$ and $E<k$ the strip is empty. Two odd steps cannot be consecutive and $3x+1\le4x$, so
+\[
+       (E-\log_2 n)/2\le O\le E+1.
+\]
+Since $.630<b/k<.632$ and $\log_2 n<37$, we get
+\[
+ b-k<-.132k-37/2\le D\le .370k+1<b-30 .
+\]
+This places $D$ in the gap between successive copies of the interval.
+
+\textbf{First wrap.} For $k\le E<2k$ and $n\le2^k$, we get $-.764k\le D\le .740k+1$. Only $\ell=0$ is possible in (\ref{lift}). Hence the test is exactly $-30\le D<0$, implying
+\begin{equation}
+                      -31<O-pE<1 .                \label{window}
+\end{equation}
+Here $|p-b/k|E<1$. The restriction on the start matters when interpreting later experiments.
+
+\newpage
+\section{Moving the edge of the square}
+\topic{Result 2 \quad Exhaustive finite count for $1\le n\le10^{11}$}
+For every integer $k\ge729$ and every recorded visit in this sample,
+\[
+             (r_2,r_3)\in G_k\qquad\Longleftrightarrow\qquad E\ge k .
+\]
+Lemma 1 excludes earlier visits. Sections 4--5 exhaust all paths with a recorded state at $E\ge729$. Their largest recorded $E$ is 766. For each retained visit the integer test $-30k\le kO-bE<0$ holds at every $729\le k\le E$. Thus the equivalence uses only 38 nonempty resolutions.
+
+\fig{2}
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Resolution &729&730&740&750&760&766&767\\
+\midrule
+Starts contributing &140&136&95&51&12&1&0\\
+Visits &3,233&3,046&1,404&470&31&1&0\\
+Occupied cells &251&240&142&62&15&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 729 the 251 cells split into 161 mixed, 87 even only and 3 odd only. The start fraction is $1.4\cdot10^{-9}$. The visit fraction is about $1.29\cdot10^{-10}$ using the reported total of $2.51\cdot10^{13}$ steps [1,3]. The last remaining point is $(766,461,2)$ from $n=75{,}128{,}138{,}247$. The next step lands on 1.
+
+\newpage
+\section{Finding every start that crosses}
+The shortcut map $T$ combines an odd step with its mandatory division,
+\[
+ T(x)=\begin{cases}x/2& x\ \text{even},\\ (3x+1)/2& x\ \text{odd}.\end{cases}
+\]
+Each shortcut adds one to $E$. Let $\tau(n)$ be the number of shortcuts to the first 1, allowing infinity. A recorded visit at $E\ge729$ occurs exactly when $\tau(n)>729$. Equality does not qualify. For residue computations continue $T$ on the cycle $1,2$ and set $T(0)=0$.
+
+\topic{Grouping starts without losing late arrivals}
+Write $n=A+2^r u$ with $0\le A<2^r$. If $w$ of the first $r$ shortcuts from $A$ are odd and $y=T^r(A)$, then
+\begin{equation}
+                   T^r(n)=y+3^w u . \label{address}
+\end{equation}
+Induction gives the same first $r$ parities, since the difference after $j<r$ steps still contains a factor $2^{r-j}$. Formula (\ref{address}) also explains why each $r$-bit parity word specifies exactly one residue modulo $2^r$. The next bit toggles the next parity.
+
+Build the distinct pairs $(w,y)$ starting at $(0,0)$. To pass to the next length, try both $z=y$ and $z=y+3^w$. Retain $(w+(z\bmod 2),T(z))$ and remove duplicates. The two possibilities are precisely the two choices for the next bit of $A$. At $r=26$ this gives $11{,}650{,}326$ pairs.
+
+For each pair take $0\le u\le\floor{10^{11}/2^{26}}=1490$, including the last partial block. Test the endpoint in (\ref{address}) for survival past division 729. An earlier encounter with 1 keeps the trajectory in $\{1,2\}$, so checking for this cycle before the last step and testing $T^{729}(n)>1$ at the last step is exact.
+
+\topic{Undoing the grouping}
+The search retains 88 triples $(w,y,u)$. Undo each shortcut by $y\mapsto 2y$, or by $y\mapsto(2y-1)/3$ when $y\equiv2\pmod3$, decrementing $w$ on the latter branch. After $r$ steps require weight zero, $0\le A<2^r$ and $1\le n\le10^{11}$. This recovers 140 starts. Replay their uncompressed trajectories to 1.
+
+\newpage
+\section{Checking the census and the full picture}
+\topic{Safe early rejection}
+First tabulate $\tau(x)$ for $1\le x<2^{21}$ by iterating to a smaller value and adding its known delay. To cover $x<2^{30}$, use (\ref{address}) at $r=19$ for every low pair and all $2^{11}$ high choices. Take 16-step jumps until the small table applies and add its delay. Passing 1 inside a jump can only overestimate the time. The maximum upper bound is 616. Thus at division $i\le729-616=113$ a value below $2^{30}$ cannot contribute.
+
+Jumps use (\ref{address}) with the jump length as the split. For $\ell\le16$,
+\[
+            T^\ell(x)+1\le (3/2)^\ell(x+1).
+\]
+Inputs below $2^{54}$ therefore fit 64-bit unsigned jumps. The interleaved pass tests all four jump inputs and replays from the seed in wider arithmetic if any threshold is crossed. The 128-bit jumps require inputs below $2^{118}$. Checks abort on unsupported sizes or excessive table delays.
+
+\topic{A second parameter choice}
+Using split 25, jumps of 14 and cutoff $2^{29}$ with bound 602 returns the identical 140 starts. Both runs use the same search code. A separate checker works a division at a time and inserts the intermediate even state after each odd shortcut. It verifies all four tables. Small exhaustive tests also compare the search to literal delays.
+
+\topic{Corollary 3 \quad The entire occupied set}
+Every path in the sample reaches 1 by division 767. For $\tau\le729$ the terminal odd count is at most $p\tau<460$ since $1\ge n3^O/2^\tau$. The replay gives maximum 461 on the others. Thus all points lie in $[0,766]\times[0,461]$.
+
+For $k\ge729$ reduction is injective on the distinct recorded coordinate pairs. Within each side of $E=k$ this follows from the ranges. Across the two sides Result 2 separates the images. Hence the full reported counts of 23,268 occupied and 21,632 mixed cells [1] persist at every such $k$. Using that census, occupied area on the unit torus is $23{,}268/k^2$. For $k\ge767$ the diameter of the cell centers is at most $\sqrt{766^2+461^2}/k$. All nonempty paths start at the origin and take unit lattice steps, so their union is connected with torus adjacency.
+
+Track the \emph{same} 251 cells instead of redefining a strip. Their area is exactly $251/k^2$ for $k\ge729$ and their 3,233 visits are unchanged.
+
+\newpage
+\section{Putting a small deficit into the ATG count}
+Write $Q=2^m$. Let $W_j(x)$ count odd shortcuts among the first $j$ from $x$. A word survives if $\alpha W_j-j\ge0$ for every prefix. For $0\le u<Q$, let $h_u$ count surviving starts of length $2m$ in $[uQ,(u+1)Q)$. These counts retain multiplicity at repeated endpoints. The proved estimate in [5, p.~28] is
+\begin{equation}
+       \limsup_{m\to\infty}m^{-1}\log_2\max_u h_u
+        <\beta=0.93350281 . \label{proved}
+\end{equation}
+In particular, $\max_u h_u\ll 2^{(\beta-\delta)m}$ for some fixed $\delta>0$. We use the strict margin only to absorb powers of $m$.
+
+\topic{Lemma 4 \quad Transferring a prefix deficit}
+For $s\ge0$ and $t=\ceil{s/(\alpha-1)}\le2m$, put
+\[
+ A_m(s)=\{0\le x<Q:\ \alpha W_j(x)-j\ge-s
+                              \text{ for }0\le j\le2m\}.
+\]
+Then $|A_m(s)|\le2\cdot3^t\max_u h_u$. In particular $|A_m(s)|\ll 2^{\beta m}$ for $s=O(\log m)$, with the implied constant depending on the chosen allowance.
+
+\textbf{Proof.} For each $x$ choose the unique $0\le v<3^t$ with $3^t\mid x+1+vQ^2$. Define the integer
+\begin{equation}
+                 y=2^t\frac{x+1+vQ^2}{3^t}-1 . \label{prepend}
+\end{equation}
+It is nonnegative. For odd $z$, $T(z)+1=3(z+1)/2$. Consequently the first $t$ shortcuts from $y$ are odd and $T^t(y)=x+vQ^2$. The next $2m-t$ parities agree with those of $x$ by (\ref{address}). The initial gain $t(\alpha-1)$ pays every allowed deficit. Thus $y\bmod Q^2$ survives for $2m$ steps.
+
+Fix $v$. The possible $y$ are distinct and lie in an interval of length less than $Q$, since the slope in (\ref{prepend}) is $(2/3)^t$. Modulo $Q^2$ they stay distinct and meet at most two aligned intervals of length $Q$, even across the boundary. Sum their bounds over $v$ and apply (\ref{proved}). \hfill$\square$
+
+\newpage
+\section{An improved bound along one orbit}
+\topic{Theorem 5 \quad Uniform occupation}
+On any finite segment of distinct positive shortcut states the number below $X$ is $O(X^\beta)$, uniformly in the segment and $X\ge1$. The same holds for uncompressed states. Excursions above $X$ are unrestricted.
+
+\textbf{Proof.} Let $F(m)$ be the supremum of the shortcut count below $Q=2^m$ over these segments. Trivially $F(m)\le Q$. Take $L=\ceil{3\log_2 m}$ and $m$ sufficiently large. Discard the last $2m$ indices so all the required futures exist.
+
+For each remaining $x_i<Q$, ask whether $x_{i+j}<2^{m-L}$ for some $0\le j\le2m$. For each fixed $j$, the time shift $i\mapsto i+j$ is injective. Thus at most $(2m+1)F(m-L)$ indices have such a drop, including those already below the threshold.
+
+At every other index, for $j\le2m$,
+\[
+ \log_2(x_{i+j}/x_i)=\alpha W_j(x_i)-j+R_j,\qquad
+ R_j=\sum_{\substack{0\le h<j\\x_{i+h}\ {\rm odd}}}
+             \log_2\!\left(1+\frac{1}{3x_{i+h}}\right).
+\]
+Here $0\le R_j\le 2m\,2^L/(3Q\ln 2)<1$. Since $x_{i+j}/x_i\ge2^{-L}$, we have $x_i\in A_m(L+1)$. The $x_i$ are distinct. Lemma 4 gives
+\begin{equation}
+        F(m)\le2m+(2m+1)F(m-L)+C2^{\beta m}. \label{rec}
+\end{equation}
+Now $(2m+1)2^{-\beta L}\to0$. Divide by $2^{\beta m}$ and use induction, taking the coefficient of the earlier normalized bound below $1/2$. Enlarging the constant handles small $m$. Rounding $X$ up to a power of two proves the first claim.
+
+An omitted intermediate state $3x+1<X$ has a distinct preceding odd shortcut state $x<X$. Counting these at most doubles the bound, allowing a boundary state. \hfill$\square$
+
+\callout{Since $\beta<1$, summing over dyadic shells gives $\sum_i 1/x_i\ll1$ on every such segment. All constants are independent of its length, starting value and peak.}
+
+\newpage
+\section{Time in the first wrap}
+Use any finite path of distinct uncompressed states starting at $n$. Write $J$ for its number of recorded states, and $H_k(n)$ for the number in $G_k$ with $k\le E<2k$. These definitions allow truncation before the first repetition even if termination is unknown.
+
+\topic{Theorem 6 \quad The first wrap has bounded height}
+For $n\le2^k$ every such visit satisfies $3^{-31}n<x\le C_1 n$. Consequently, uniformly in $k$ and in the path,
+\begin{equation}
+       H_k(n)\ll n^\beta,\qquad
+       \frac{H_k(n)}{J}\ll \frac{n^\beta}{k}\quad(J>0).
+       \label{first}
+\end{equation}
+
+\textbf{Proof.} The uncompressed height formula is
+\begin{equation}
+       \log_2(x/n)=\alpha O-E+R,\qquad
+       R=\sum_{\text{earlier odd }z}\log_2(1+1/(3z)).
+       \label{height}
+\end{equation}
+By Theorem 5, $0\le R\le C_0$ for an absolute constant. Substitute (\ref{window}) in (\ref{height}) to obtain the height interval, with $C_1=3\cdot 2^{C_0}$. Apply Theorem 5 to its upper end. A contributing path has $J\ge k$. \hfill$\square$
+
+\topic{Three consequences}
+\textbf{Fixed start.} Even an infinite nonrepeating path has only finitely many states below $C_1n$. Eventually $H_k(n)=0$. Each such state can contribute only for $E/2<k\le E$. In fact,
+\[
+ \sum_{k\ge\max(729,\ceil{\log_2 n})}\frac{H_k(n)}{k}\ll n^\beta .
+\]
+An unstopped periodic tail also eventually misses the first wrap. Each full period gives $\alpha\Delta O-\Delta E<0$ by (\ref{height}), so $O-pE$ tends to $-\infty$.
+
+\textbf{Growing sample.} For $N=o(k^{1/\beta})$, (\ref{first}) tends to zero uniformly over $n\le N$, and also after pooling visits and lengths. This controls time, leaving open the fraction of starts with even one hit.
+
+\textbf{Occupied part of the strip.} Across these starts at most $O(N^{1+\beta})$ distinct cells can be visited in the first wrap. Their fraction of the $30k$ eligible cells vanishes if $N=o(k^{1/(1+\beta)})$.
+
+\newpage
+\section{How often can the strip return?}
+Let $P$ be the largest state in a nonempty distinct segment from $n$, and $V_k$ the number of visits to $G_k$ over \emph{all} wraps. Set
+\[
+ B=31+p(\log_2 P+C_0),\qquad
+ q=\min\{d\ge1:\ \dist(dp,\mathbb Z)\le 2B/k\},
+\]
+where $d$ ranges over integers. Pigeonholing fractional parts gives existence. For $\log P=o(k)$, $q\to\infty$ because $p$ is irrational.
+
+\topic{Theorem 7 \quad A bound including arbitrarily many wraps}
+If $q\ge2$ and $n\le2^k$, then
+\begin{equation}
+             \frac{V_k}{J}\ \le\ \frac{H_k(n)}{J}+\frac{2}{q}
+             \ \ll\ \frac{n^\beta}{k}+\frac{1}{q}.
+             \label{total}
+\end{equation}
+
+\textbf{Proof.} For $a=\floor{E/k}$, rewrite (\ref{lift}) as
+\[
+ -30\le (O-pE) + ((a-1)p-\ell)k
+                 +(b-pk)(a-1-E/k)<0.
+\]
+The final term has modulus at most 1, independent of the number of wraps. Also $|O-pE|\le p(\log_2 P+C_0)$ by (\ref{height}). Thus a necessary condition on the wrap number is
+\begin{equation}
+               \dist((a-1)p,\mathbb Z)\le B/k . \label{rotation}
+\end{equation}
+Any two different eligible numbers differ by at least $q$, by subtraction. The number 1 always passes (\ref{rotation}), so 0 is excluded. Among $2\le a\le\floor{E_{\max}/k}$ at most $E_{\max}/(kq)$ numbers pass. Each covers at most $2k$ recorded states since any value of $E$ occurs at most twice. Use $E_{\max}\le J$ and add the first wrap. \hfill$\square$
+
+\callout{\textbf{Vanishing over all wraps.} If $N=o(k^{1/\beta})$ and $\log_2 P=o(k)$ uniformly for $n\le N$, then $V_k/J\to0$ uniformly and the pooled fraction also vanishes. The peak condition is an explicit hypothesis. No bound on the number of wraps is assumed.}
+
+\newpage
+\section{Only a few resolutions can concentrate}
+We can remove the peak condition if we allow exceptional resolutions. Fix $K\ge729$. Use the \emph{same} finite path at every integer resolution $K\le k<2K$. Put $U_k=V_k-H_k$, counting all strip visits except those on the first wrap. For an integer $L\ge2$, set
+\[
+ \lambda_L=\min_{1\le d\le2L+1}\dist(dp,\mathbb Z)>0,\qquad
+ C_L=(4L+2)(8L+5)(1+64/\lambda_L).
+\]
+\topic{Theorem 8 \quad Simultaneous count across resolutions}
+For every path of $J>0$ recorded states, with repetitions allowed,
+\begin{equation}
+        \sum_{k=K}^{2K-1}\left(\frac{U_k}{J}-\frac4L\right)_+^2
+                   \le C_L .                         \label{exceptional}
+\end{equation}
+The same bound holds for a weighted average of these fractions with fixed nonnegative weights summing to 1. When $J\ge LK$, one can include the first wrap as well.
+
+\topic{Proof, part one \quad Subtract two visits}
+Use (\ref{lift}) and $|b-pk|\le1/2$. At a strip visit the nearest-slope error is bounded independently of the wrap number,
+\[
+            |O-pE+((a-1)p-\ell)k|\le31 .
+\]
+For two visits in \emph{different} wraps less than $2LK$ steps apart, subtract the two expressions. With $d=\Delta a\ne0$, $z=\Delta\ell$ one has
+\begin{equation}
+       |\Delta O-p\Delta E+(dp-z)k|\le32 .            \label{pairs}
+\end{equation}
+The tighter constant follows because the two left sides of (\ref{lift}) lie in a common interval of length 30 and each rounding error is at most 1.
+
+Now $0<|d|\le2L+1$ and $|z|\le4L+2$, since $|\Delta O-p\Delta E|<2LK$. For fixed $d,z$ the allowable $k$ lie in an interval of length at most $64/\lambda_L$. Thus any fixed pair works at most $C_L$ times. This is where using the same two times across the entire range matters.
+
+If $J<LK$, apply the single-visit inequality with $d=a-1\ne0$ instead. The same bounds on $d,z$ apply and each visit is counted for at most $C_L$ resolutions. Hence $\sum_k U_k/J\le C_L$, which implies (\ref{exceptional}).
+
+\newpage
+\section{From pairs to a vanishing time fraction}
+\topic{Proof, part two \quad Keeping arbitrary path lengths}
+For $J\ge LK$ partition the path into consecutive pieces of lengths $M$ in $[LK,2LK)$, adding the final remainder to the last full piece. In one piece let $h_{k,a}$ count strip visits in wrap $a$, $h_k=\sum_a h_{k,a}$. We can now include every wrap. Since a given value of $E$ occurs at most twice, $h_{k,a}\le2k\le4K$. Thus the number of ordered pairs from different wraps satisfies
+\[
+       X_k=h_k^2-\sum_a h_{k,a}^2\ \ge\ (h_k-4K)_+^2 .
+\]
+By (\ref{pairs}), $\sum_k X_k\le M^2 C_L$. Divide by $M^2$ and use $4K/M\le4/L$. This gives (\ref{exceptional}) for the piece with $h_k/M$ on the left. Convexity of $x\mapsto(x-4/L)_+^2$ allows averaging with weights $M/J$, and then pooling paths in the same way. \hfill$\square$
+
+\topic{Corollary 9 \quad A bound independent of the peak}
+Use a common sample at all $K\le k<2K$, with any fixed pooling weights. Write $f_k$ for the resulting fraction of time in the entire strip. For paths of distinct states from starts $n\le N=o(K^{1/\beta})$, fix any $0<\rho\le1$ and take $L=\ceil{16/\rho}$. For large $K$, Theorem 6 bounds the first wrap by $\rho/4$. Thus
+\begin{equation}
+          \#\{K\le k<2K:f_k\ge\rho\}\le4C_L/\rho^2 .  \label{few}
+\end{equation}
+In particular, at any fixed positive threshold the fraction of exceptional resolutions is $O_\rho(1/K)$. This allows the sample to change between doubling intervals. A prescribed sequence such as the powers of 3 could still be exceptional.
+
+\topic{An explicit average}
+For $d\ge1$ and $z$ nearest to $dp$, $2^d$ and $3^z$ differ by at least one. Comparing their logarithms gives $|dp-z|\ge 2^{-d}/(\sqrt3\ln3)$. Hence $C_L\ll L^2 2^{2L}$. Taking $L=\floor{(\log_2 K)/4}$ and applying Cauchy--Schwarz in (\ref{exceptional}) gives
+\[
+ \frac1K\sum_{K\le k<2K}f_k
+     \ll \frac{N^\beta}{K}+\frac4L+\sqrt{C_L/K}
+     \ll \frac{N^\beta}{K}+\frac1{\log K}.
+\]
+
+\newpage
+\section{Area of the entire display}
+This question concerns \emph{all} the occupied cells, including the main band and any secondary clusters. Let $\mathcal A_k$ be their number divided by $k^2$. Take any collection of finite paths of distinct states. Let $P$ be their largest recorded value. Different paths can overlap freely.
+
+\topic{Theorem 10 \quad A bound independent of the number of starts}
+For some $\beta_*<\beta=0.93350281$ one has
+\begin{equation}
+       \mathcal A_k\ll \min\{1,P^{\beta_*}/k^2\}.      \label{area}
+\end{equation}
+In particular the covered fraction tends to zero whenever $P=O(k^{2/\beta})$, where $2/\beta\approx2.142468$. This conclusion also applies to mixed cells and any selection of islands.
+
+\textbf{Proof.} Choose $0<\eta<\beta$ strictly above the limsup in (\ref{proved}). The proofs of Lemma 4 and Theorem 5 hold with $\eta$ in place of $\beta$, since there is still a strict margin. Hence every path has length $O(P^\eta)$. This bounds the number of possible values of $E$ \emph{across the sample}.
+
+For each $E$, the exact identity (\ref{height}) and $1\le n,x\le P$ give
+\[
+       -p(\log_2 P+C_0)\le O-pE\le p\log_2 P .
+\]
+Thus there are $O(1+\log P)$ choices of $O$ for each $E$. Reducing both counters modulo $k$ cannot increase the number of pairs. For any $\eta<\beta_*<\beta$, $P^\eta(1+\log P)\ll P^{\beta_*}$. Division by $k^2$ proves (\ref{area}). \hfill$\square$
+
+\topic{Comparison with the reported experiment}
+For the fixed sample, Corollary 3 is sharper. Its prediction using the audited 23,268 cells agrees with the $0.006\%$ figure in [3, Figure 1].
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Resolution &729&2,187&6,561&19,683\\
+\midrule
+Occupied area & $4.37828\%$ & $0.48648\%$ & $0.05405\%$ & $0.00601\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tripling the resolution divides area by nine while the occupied count stays fixed. For growing samples, (\ref{area}) instead gives a necessary peak size for a positive fraction of the square to remain covered.
+
+\newpage
+\section{When the two parameters grow together}
+\topic{A stronger conclusion with a smaller peak}
+All $J$ states are below $P+1$. Theorem 5 gives $J\ll P^\beta$. If the largest peak satisfies $P=o(k^{1/\beta})$, then $J=o(k)$ uniformly. The paths never wrap, and Lemma 1's pre-wrap proof with $\log_2 n=o(k)$ excludes the strip altogether. The whole occupied set has diameter $O(P^\beta/k)$ after rescaling to the unit torus.
+
+\topic{Testing the scale of the original experiment}
+Here $m=\ceil{\log_2 N}=37$ and $k=729$ is about $20m$. For a growing family with $k\ge2m$, ask whether each contributing start stays above $n/16$ for the first $2m$ shortcuts. \emph{All 140 measured starts do.} The largest ratio of the start to its minimum through 74 divisions is below 12.48.
+
+\textbf{Proposition 11.} At most $O(N^\beta)$ positive starts up to $N$ stay at or above $n/16$ for those $2m$ shortcuts. More generally at most $O(N^{0.987694})$ stay at or above $n2^{-.02m}$.
+
+\textbf{Proof.} Omit the $O(\sqrt N)$ starts below $\sqrt N$ and the possible endpoint $2^m$. If the trajectory stays above $n2^{-s}$, $s=4$ or $.02m$, its accumulated correction through $2m$ is bounded by $2m\,2^s/(3\sqrt N\ln 2)<1$ for large $m$. Thus $n\in A_m(s+1)$. Lemma 4 gives the first estimate. For the second, $t<2m$ eventually and the exponent is at most
+\[
+              \beta+ .02\,\alpha/(\alpha-1)< .987694 .
+\]
+This argument concerns the entire starting interval and needs no peak hypothesis. \hfill$\square$
+
+\topic{The remaining way to reach the first wrap}
+Outside the second exceptional set, a visit at $k\ge2m$ requires falling below $n2^{-.02m}$ and then recovering by a factor greater than $3^{-31}2^{.02m}$ by Theorem 6. This is an asymptotic restriction. The numerical factor is weak at $m=37$. We have no general exclusion of such recoveries or of very large peaks. The vanishing claim for unrestricted growing samples at $k\sim20\log_2 N$ remains open.
+
+\newpage
+\section{Every fixed grid eventually fills}
+\topic{Theorem 12 \quad Both parities at every cell}
+Fix any positive integer $k$. Using only starts that reach 1, every cell of $(\mathbb Z/k\mathbb Z)^2$ receives both parities once
+\begin{equation}
+                   N\ \ge\ 10(32/3)^{k-1}.                 \label{fill}
+\end{equation}
+
+\textbf{Proof.} For a desired cell $(i,j)$ take the representatives $0\le i,j<k$. Choose the desired state $x=5$ for odd parity or 10 for even. Both terminate. Build $j$ inverse blocks. Given $x\ge5$ coprime to 3, choose $d\in\{1,2,3,4\}$ with
+\[
+                 2^d x\equiv4\ \text{or}\ 7\pmod9 .
+\]
+Two choices have residue 1 modulo 3. They differ in exponent by 2 and have distinct residues modulo 9 since multiplying a unit by 4 changes it. At least one avoids 1 modulo 9. Replace $x$ by
+\[
+                         y=(2^d x-1)/3 .
+\]
+This integer is odd and coprime to 3. It is at least 5 since the only smaller possible odd value, 3, is excluded. It maps back to $x$ in one odd step and $d$ divisions. All intermediate states exceed 1.
+
+Let $e$ be the total number of divisions in these blocks. Multiply the final predecessor by $2^{[i-e]_k}$ to prepend the required divisions. The constructed start visits the desired state at $(i,j)$ and then terminates. Each inverse block multiplies by less than $16/3$, and the initial padding by at most $2^{k-1}$. This proves (\ref{fill}). \hfill$\square$
+
+\topic{What becomes of the apparent saturation?}
+At fixed $k$, the occupied and mixed sets both increase with $N$. For $k=729$ the observed 21,632 mixed cells ultimately grow to all 531,441 cells. Even the gap visible in the original square can be filled by terminating paths. This construction uses the two step counters. It makes no assertion about a grid built from simultaneous residues of the current integer itself.
+
+\newpage
+\section{Full coverage can coexist with rare visits}
+\topic{Proposition 13 \quad A different joint limit}
+Take $N\ge2^{2k+1}$. Every cell can be visited with both parities already at $k\le E<2k$. Yet a uniformly chosen start in $[1,N]$ has probability tending exponentially to zero of visiting $G_k$ during that wrap.
+
+\textbf{Coverage.} For cell $(i,j)$ prescribe $E=k+i$ shortcut bits containing exactly $j$ ones, followed by the desired next parity. By (\ref{address}) there is a residue modulo $2^{E+1}$ giving this word. Take its representative in $[2^{E+1},2^{E+2})$. Through $E$ divisions the integer is at least $n/2^E\ge2$. Thus the recorded state at this time is valid. Only the initial path through this visit is needed.
+
+\textbf{Probability.} At division $E$ a recorded point has $O=W_E$ or $W_E+1$, the latter at an intermediate even state. Without any restriction on $n$ we have $-1.264k<D\le .740k+1$. In (\ref{lift}) with $a=1$ there are now two possibilities,
+\[
+  \begin{array}{ll}
+   -30\le D<0      &\Longrightarrow W_E>.630 E-31,\\
+   -k-30\le D<-k   &\Longrightarrow W_E<.632 E-k<.132E.
+  \end{array}
+\]
+For $k\ge729$ both cases require $W_E$ outside $[.45E,.55E]$. Each parity word occurs at most $\ceil{N/2^E}\le2N/2^E$ times. By the binomial tail bound and a union over the $k$ divisions, the hitting probability is at most
+\[
+              4k\,2^{-k(1-H_2(.55))},
+\]
+where $H_2$ is binary entropy. No independence between times is used. \hfill$\square$
+
+\callout{For this growth law, every eligible cell is occupied, the eligible fraction of grid area is $30/k$, and almost every start misses the first strip entirely. A count of cells cannot stand in for a probability.}
+
+\newpage
+\section{Thirty paths can cover the whole strip}
+\topic{Proposition 14 \quad Concentration on genuine terminating paths}
+For every $k\ge729$ there are 30 terminating starts whose first wraps together visit all $30k$ cells of $G_k$. For 29 of the starts \emph{every} state in that wrap is in the strip. For those paths, strip visits account for over half the steps up to division $2k$.
+
+\textbf{Prescribe the counts.} For each $s=1,\ldots,30$ require the cumulative shortcut weights
+\[
+      W_i=\max\{0,\ceil{bi/k}-s\},\qquad 0\le i\le 2k .
+\]
+They start at zero with increments in $\{0,1\}$, hence specify a parity word. For $k\le i<2k$, at division $E=i$ the state at the start of the shortcut has
+\[
+                   -s\le O-(b/k)E < 1-s .
+\]
+This is in $[-30,0)$ and the 30 different rows exhaust the eligible cells of each column by (\ref{lift}). If $s\ge2$, an intermediate even state has one extra odd step and still passes. Thus $k+b$ of the first $2k+2b-s$ uncompressed states belong to the first wrap and pass the test. This fraction exceeds $1/2$.
+
+\textbf{Force termination.} Let $A$ be the initial residue given by (\ref{address}) for the word, $w=2b-s$ its weight and $y=T^{2k}(A)$. The last odd shortcut gives a unit modulo 3 and all remaining divisions preserve that property. Choose arbitrarily large $q$ with $2^q\equiv y\pmod {3^w}$. Indeed 2 generates the units modulo $3^w$. Its order modulo 3 is two, and $4^{3^j}-1$ has exact 3-adic valuation $j+1$ by induction using the binomial expansion of a cube. Thus the order is $2\cdot3^{w-1}$.
+
+Now $u=(2^q-y)/3^w$ is a positive integer for large $q$. The start $A+2^{2k}u$ realizes the word and lands on $2^q$, then reaches 1 in $q$ further divisions. It cannot have met 1 earlier since that would force its endpoint into $\{1,2\}$. \hfill$\square$
+
+\callout{These constructed starts can be enormous. The extra $q$ divisions are outside the specified first wrap. The construction gives high early occupancy and makes no claim of a positive fraction over the full stopping time.}
+
+\newpage
+\section{Reproduction and references}
+\topic{From the repository root}
+\begin{itemize}
+\item \texttt{make island} builds the two vector figures and this PDF.
+\item \texttt{python3 src/check\_island.py} checks the data, 712 prefix insertions, terminating witnesses on four small grids and the 30 covering prefixes at 729 and 767.
+\item \texttt{make reproduce-island} scans through $10^{11}$ at split 26, regenerates all four tables, compares them byte for byte and checks four smaller scans against direct enumeration.
+\item \texttt{make cross-check-island} repeats the large search at split 25 with a different jump length and cutoff, then compares the starts.
+\end{itemize}
+The scans use C++17, OpenMP, 128-bit integers and two threads by default. The exact data are the \datafile{endpoints}{88 endpoint triples}, \datafile{starts}{140 starts}, \datafile{cells}{251 cells} and \datafile{scales}{39 resolutions}. Rounded numerators use $3^{2b-1}<4^k<3^{2b+1}$. The scan certifies completeness for the selected strip. Full-grid counts and the total-step denominator come from the manuscripts.
+
+\topic{Manuscripts and the counting input}
+{\small
+[1] J.~A. Janik, \emph{Syracuse Dynamics on the Trefoil Knot}, v3, \S\S3, 7 and 10.2. The square display and the precise 729 selection come from this revision.
+
+[2] J.~A. Janik, \emph{Combinatorial Saturation and Machine-Checked Reduction of the Collatz Conjecture}, \S\S6 and 10.2, Table 2, Figures 4--5. The trajectory reconstruction revisits the proposed explanation of the empty gap.
+
+[3] J.~A. Janik, \emph{Diophantine Confinement in Syracuse Dynamics}, \S8.2. We use the inclusive range stated in the text. Its summary table lists $9.9\cdot10^{10}$ starts, while the text and [1] specify $10^{11}$.
+
+[4] \old{atg-collatz}{Arithmetic tensor geometry and Collatz}, Proposition 2, Corollary 3 and \S\S5--6. These give the one-block estimate, parity identity and definitions.
+
+[5] \old{pair-transfer}{Seven remaining words}, p.~28. The separate address inequality (\ref{proved}) supplies the exponent. The numerical margin is checked by \texttt{src/check\_pair\_transfer.py}.
+
+[6] J. Janik, \emph{A Reduction Program for the Collatz Conjecture}, paper 5, Problem 1. Stabilized residue cluster extinction concerns a fixed odd start and all future valuation prefixes. A vanishing area or time fraction does not establish that condition, the uniform tensor price, or the Collatz conjecture.
+}
+\end{document}

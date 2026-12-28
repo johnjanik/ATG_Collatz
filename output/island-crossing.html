@@ -1,0 +1,179 @@
+<div id="janik-island-crossing">
+  <style>
+    #janik-island-crossing { display:grid; gap:14px; color:var(--foreground); }
+    #janik-island-crossing .plots { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr)); }
+    #janik-island-crossing canvas { display:block; width:100%; height:235px; }
+    #janik-island-crossing .key { display:flex; gap:6px; align-items:center; }
+    #janik-island-crossing .key i { width:9px; height:9px; background:var(--viz-series-1); }
+    #janik-island-crossing .key:last-child i { border-radius:50%; background:var(--viz-series-2); }
+    #janik-island-crossing .tally { display:flex; flex-wrap:wrap; gap:4px 18px; }
+    #janik-island-crossing .plots > div { min-width:0; }
+  </style>
+  <h2>Where the 251 cells go</h2>
+  <div class="viz-controls">
+    <label class="form-label">Grid resolution <output class="tabular-nums" id="janik-k-out">729</output>
+      <input id="janik-k" class="form-range" type="range" min="729" max="767" value="729" step="1">
+    </label>
+    <label class="form-label">Starting value
+      <select class="form-select" id="janik-start"><option value="all">All 140 paths</option></select>
+    </label>
+  </div>
+  <div class="tally tabular-nums" aria-live="polite">
+    <span><strong id="janik-cells">251</strong> <span id="janik-cells-unit">island cells</span></span>
+    <span><strong id="janik-visits">3,233</strong> <span id="janik-visits-unit">visits</span></span>
+    <span><strong id="janik-contributors">140</strong> <span id="janik-contributors-unit">contributing starts</span></span>
+  </div>
+  <div class="plots">
+    <div><h3 id="janik-fold-name">Folded at 729</h3>
+      <canvas role="img" id="janik-fold" aria-label="Even and odd step counters modulo the grid resolution"></canvas>
+    </div>
+    <div><h3>Continuous count · close-up</h3>
+      <canvas role="img" id="janik-lift" aria-label="The same trajectories with the division counter continuing across the grid edge"></canvas>
+    </div>
+  </div>
+  <div class="viz-row text-small">
+    <span class="key"><i></i>Before the edge</span>
+    <span class="key"><i></i>Island after wrapping</span>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("janik-island-crossing");
+  const el = name => root.querySelector("#janik-" + name);
+  const starts = [
+    12235060455,13371194527,14500812391,17828259369,18352590683,19334416521,20056791791,20646664519,21751218587,24470120910,
+    24470120911,26742389054,26742389055,27528886025,29001624782,29001624783,30085187687,30969996779,31694683323,32626827881,
+    34841246377,35656518738,35656518739,36211143151,36705181366,36705181367,38076565663,38668833042,38668833043,40113583582,
+    40113583583,41293329038,41293329039,43502437174,43502437175,45127781531,45743471803,46454995169,47542024985,48190653423,
+    48281524201,48940241820,48940241821,48940241822,50768754217,50768754223,51461405778,51461405779,51558444057,52261869566,
+    52261869567,53484778108,53484778109,53484778110,54214485099,54316714727,55057772050,55057772051,57114848495,58003249564,
+    58003249565,58003249566,60170375374,60170375375,60991295737,60991295739,61939993558,61939993559,63389366646,63389366647,
+    64375365601,65253655761,65253655762,65253655763,67691672289,67691672295,67691672297,68615207705,68615207707,68744592075,
+    69682492754,69682492755,71313037476,71313037477,71313037478,71313037479,72285980135,72422286302,72422286303,73410362732,
+    73410362733,73410362734,75128138247,76153131326,76153131327,76153131335,76912087291,77337666084,77337666085,77337666086,
+    77337666087,80227167164,80227167165,80227167166,81321727649,81475072091,82586658076,82586658077,82586658078,83987887551,
+    84519155529,85672272743,85833820801,86526098203,87004874348,87004874349,87004874350,88541975023,90255563062,90255563063,
+    91486943595,91486943606,91486943607,91486943609,91659456103,92909990338,92909990339,95084049969,95084049970,95084049971,
+    96381306843,96381306846,96381306847,96563048402,96563048403,97341860479,97880483640,97880483642,97880483644,97880483645
+  ];
+  const slider = el("k"), choice = el("start");
+  const format = n => n.toLocaleString("en-US");
+  const paths = starts.map(n => {
+    choice.add(new Option(format(n), String(n)));
+    let x = BigInt(n), e = 0, o = 0;
+    const path = [];
+    while (x > 1n) {
+      path.push([e,o]);
+      if (x % 2n) { x = 3n*x+1n; o++; }
+      else { x /= 2n; e++; }
+    }
+    return {n, path, end:e};
+  });
+  let selected, points, multiplicity;
+  function collect() {
+    selected = choice.value === "all" ? paths : paths.filter(p => p.n === +choice.value);
+    const seen = new Map();
+    multiplicity = new Uint32Array(768);
+    for (const line of selected) {
+      for (const pair of line.path) {
+        seen.set(pair[0]*1000+pair[1],pair);
+        multiplicity[pair[0]]++;
+      }
+    }
+    points = Array.from(seen.values());
+  }
+  function draw(canvas, close, k) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(w*ratio);
+    canvas.height = Math.round(h*ratio);
+    const c = canvas.getContext("2d");
+    c.scale(ratio,ratio);
+    const css = getComputedStyle(root);
+    const color = (key) => css.getPropertyValue("--"+key).trim() || css.color;
+    const muted = color("muted-foreground"), guide = color("border");
+    const early = color("viz-series-1"), late = color("viz-series-2");
+    const x0 = close ? 686 : -5, x1 = close ? 772 : k+5;
+    const y0 = close ? 401 : -8, y1 = close ? 470 : 490;
+    const x = e => 35+(w-53)*(e-x0)/(x1-x0);
+    const y = o => h-43-(h-70)*(o-y0)/(y1-y0);
+    const label = (value, a, b, align="center", col=muted) => {
+      c.fillStyle=col; c.textAlign=align; c.fillText(value,a,b);
+    };
+    const line = (x1,y1,x2,y2,col) => {
+      c.strokeStyle=col;
+      c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke();
+    };
+    c.font = "12px "+css.fontFamily;
+    label("Odd steps",35,16,"left");
+    for (const tick of (close ? [410,430,450,470] : [0,100,200,300,400])) {
+      line(35,y(tick),w-18,y(tick),guide);
+      label(tick,29,y(tick)+4,"right");
+    }
+    for (const tick of (close ? [690,710,730,750,770] : [0,200,400,600,k])) {
+      line(x(tick),27,x(tick),h-43,guide);
+      label(tick,x(tick),h-24);
+    }
+    label(close ? "Divisions" : "Divisions modulo "+k,(w+17)/2,h-3);
+    if (close) {
+      c.setLineDash([3,3]);
+      line(x(k-.5),27,x(k-.5),h-43,muted);
+      c.setLineDash([]);
+      label("Edge "+k,x(k-.5),16,"center",css.color);
+    }
+    const r = close ? Math.max(1.1,Math.min(1.6,(w-53)/200)) : .83;
+    c.fillStyle=early;
+    for (const [e,o] of points) {
+      if (e>=k || (close && (e<x0 || o<y0))) continue;
+      c.fillRect(x(e)-r,y(o)-r,r*2,r*2);
+    }
+    c.fillStyle=late;
+    c.beginPath();
+    for (const [e,o] of points) {
+      if (e<k) continue;
+      const a=x(close?e:e-k), b=y(o), radius=close ? r+.22 : 1.26;
+      c.moveTo(a+radius,b); c.arc(a,b,radius,0,2*Math.PI);
+    }
+    c.fill();
+    if (!close && selected.some(s => s.end>k)) label("Island",x(73),y(438)+3,"left",late);
+  }
+  function render() {
+    const k = +slider.value;
+    const visits = multiplicity.subarray(k).reduce((a,b)=>a+b,0);
+    const cells = points.reduce((a,p) => a + (p[0]>=k),0);
+    el("k-out").textContent = k;
+    const contributors = selected.filter(s => s.end>k).length;
+    for (const [id, value, unit] of [["cells", cells, "island cell"], ["visits", visits, "visit"],
+                                     ["contributors", contributors, "contributing start"]]) {
+      el(id).textContent = format(value);
+      el(id+"-unit").textContent = unit + (value === 1 ? "" : "s");
+    }
+    el("fold-name").textContent = "Folded at "+k;
+    draw(el("fold"),false,k);
+    draw(el("lift"),true,k);
+  }
+  function save() {
+    const state = {resolution:+slider.value, start:choice.value};
+    window.openai?.setWidgetState?.({modelContent:state,privateContent:null}).catch(()=>{});
+  }
+  function restore(snapshot) {
+    const state=snapshot?.modelContent;
+    const k=state?.resolution;
+    slider.value=Number.isInteger(k) && k>=729 && k<=767 ? k : 729;
+    choice.value=starts.includes(+state?.start) ? String(state.start) : "all";
+    collect(); render();
+  }
+  restore(window.openai?.widgetState);
+  slider.addEventListener("input",render);
+  slider.addEventListener("change",save);
+  choice.addEventListener("change",()=>{ collect(); render(); save(); });
+  window.addEventListener("openai:set_globals",event=>{
+    const globals=event.detail?.globals;
+    if (globals && "widgetState" in globals) restore(globals.widgetState);
+    else render();
+  });
+  new ResizeObserver(render).observe(root.querySelector(".plots"));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+})();
+</script>
