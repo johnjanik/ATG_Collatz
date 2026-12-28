@@ -1,0 +1,691 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Bin occupancy},pdfsubject={Collatz quotients, conditional collisions and the uniform ATG price}}
+\setlength{\parindent}{0pt}
+\linespread{1.19}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Bin occupancy}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Entropy depth and the uniform price}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{e4dee65f820e2ecaa89d4a4abcc530c6934abfbd}{#1}{#2}}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\diam}{\mathcal D}
+\newcommand{\upcost}{\mathcal A}
+\newcommand{\profile}{\mathcal W}
+\newcommand{\KL}{\mathrm{KL}_2}
+\newcommand{\cent}{\mathcal E}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Bin occupancy at entropy depth\par}
+{\sffamily\large\color{sea}Which translated suffix lists can sustain a large bin?\par}
+
+\section{Results}
+In equation (20) of [1, p.~22] a suffix selects a low class and shifts the permitted prefix residues. Proposition~11 bounded the two lists separately at length 52. Three different conclusions emerge when the length grows.
+
+\begin{itemize}[itemsep=7pt]
+\item \textbf{Finite lengths.} Without fixing any intermediate weight, the exact maximum at length 52 and weight 33 is three, over $1{,}857{,}112{,}329{,}035$ surviving words. At every critical weight through length 88, no bin supports twelve distinct words. See Theorem~\ref{finite}.
+\item \textbf{Growing lengths.} At any fixed positive fraction of the length below the entropy rate, even the average low list can grow exponentially. Theorem~\ref{scaling} gives the exponent. A bound on how many prefixes fit the shifts is essential.
+\item \textbf{A uniform exclusion.} Write $M=m/10^6$. For the rank-two populations of [1], any fixed positive share requires bins with at least $111.08825M-o(m)$ bits of occupancy. Along each such quotient the conditional collision costs must accumulate at least $40.7795M-o(m)$ bits, simultaneously for every grouping of the fine cuts, outside negligible probability. Theorem~\ref{robust} retains four separated remainders. Theorem~\ref{sameseven} tests the same seven words throughout. Page~\pageref{unread} leaves a linear number of high digits unread.
+\end{itemize}
+
+\callout{A separate computation improves the uniform price at the unit equilateral placement to $\calP\le45.609576m+o(m)$ for the 48-row tensor. The target $45m+o(m)$ and the general short-withholding estimate $\Tot=o(m)$ remain open.}
+
+\newpage
+\section{The exact division}\label{notation}
+Logs are binary. Let $\alpha=\log 3$, $p=1/\alpha$, $d=\ent(p)=.949955527\ldots$ and $k=\ceil{pm}$, with $\ent$ binary entropy. Put
+\begin{align*}
+ h&=\floor{m\ent(k/m)},&D&=3^k,& A&=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot 2^m)})/2^h},&
+ r&=\floor{\log_3(2V+1)},&G&=3^r,\qquad R=D/G .
+\end{align*}
+Thus $h=dm+O(1)$ and $\log R=h+O(1)$. Brackets denote least residues. A word $X$ has $W_X(i)$ ones in its first $i$ positions. Survival means $e_i=\alpha W_X(i)-i\ge0$ at every time. The link of any word of weight $k'$ is
+\[
+ C(X)=\sum_{i:X_i=1}2^i3^{k'-W_X(i+1)} .
+\]
+The shortcut map sends $x$ to $x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. The unique starting residue of $X$ is $[-3^{-k'}C(X)]_{2^{|X|}}$, by iterating this rule or reversing it one step at a time.
+
+For a full word, $[A^{-1}C(X)]_D=Gz+\nu$ with $0\le\nu<G$. Split $X=UT$ at $a$ with $w$ prefix ones, $q=k-w\ge r$, $P=3^w$, $B=3^{q-r}$. Write
+\[
+ [A^{-1}2^aC(T)]_D=3^q h_T+l_T,\qquad
+ u_U=[A^{-1}C(U)]_P,\qquad c_T=\floor{l_T/G},
+\]
+where $0\le l_T<3^q$. Since $C(UT)=3^q C(U)+2^aC(T)$,
+\begin{equation}
+ z=c_T+B[u_U+h_T]_P,\qquad \nu=[l_T]_G . \label{division}
+\end{equation}
+Thus for freely combining lists the exact bin count is
+\begin{equation}
+ F_{c+Bv}=\sum_{T:c_T=c} f([v-h_T]_P),\qquad
+ f(u)=\#\{U:u_U=u\}. \label{exact}
+\end{equation}
+
+\newpage
+\section{Why the product estimate loses information}
+\newcounter{result}
+\newcommand{\result}[3]{\refstepcounter{result}\label{#2}\topic{#1 \theresult. #3}}
+\result{Theorem}{scaling}{Exponential low classes}
+Fix $0<\lambda<d$ and $a=\floor{\lambda m}$. At the cut $w=\ceil{pa}$, take all surviving words. With $N_c=\#\{T:c_T=c\}$ the mean over \emph{all} $B$ classes satisfies
+\begin{equation}
+  B^{-1}\sum_c N_c=2^{(1-d)a+O(\log m)}. \label{raw}
+\end{equation}
+A uniformly sampled suffix lies in a class smaller than $2^{-\eta m}$ times this mean with probability at most $2^{-\eta m}$, for any $\eta>0$.
+
+\textbf{Proof.} For an interval of length $n$ with $v=pn+O(1)$ ones, at least $\binom nv/n$ words stay on or above the chord joining their endpoint heights. Rotate each word at a minimum of $W(i)-iv/n$. Each rotated word has at most $n$ preimages. Both cut heights and the final height are nonnegative. Thus the two lists combine freely and have log sizes $da+O(\log m)$ and $d(m-a)+O(\log m)$ by the binomial bounds. Subtract $\log B=dm-a+O(1)$ for (\ref{raw}). The small classes together contain at most $B$ times the threshold. \hfill$\square$
+
+The same exponent up to $o(m)$ is attainable within one fine profile. Subdivide both intervals into pieces of order $\sqrt m$, using cumulative weights $\ceil{pi}$ at the boundaries. Apply the rotation construction in every piece and keep the most frequent position of its first height minimum. The total log loss is $O(\sqrt m\log m)$.
+
+Every surviving prefix satisfies $C(U)\le wP/3$ by survival before each one. Equal links fix the same prefix. Hence $\max f\le1+w/3$. Even with $\max f=1$, the upper bound $\max N_c\max f$ exceeds $2^{40.77M}$ already at $\lambda=.000815$ for large $m$. This is a lower bound on the \emph{size of the upper bound}. It implies no comparable lower bound on $F_z$.
+
+\newpage
+\section{Transferring occupancy to probability}\label{law}
+We use [1, pp.~2, 14] and [2, pp.~2--3, 5]. Fix the allowed common profile with $O(\sqrt m)$ pieces of lengths at most $\ceil{\sqrt m}$, prescribed weights and first height minima. Its survival conditions are local at fixed boundary heights. Let $\profile$ be the full product of those lists, $N=|\profile|$ and $F_z$ the number in bin $z$, before the further key tests. Write $\Prb$ for the original placement marginal.
+
+\topic{Counting inputs}
+There are $n$ directed key pairs with $U_{KQ}=U_*2^{o(m)}$ placements each. A placement has probability $1/(nU_{KQ})$. In the regime at issue,
+\begin{equation}
+ nU_*\ge 2^{h+C_*+\ell+724M-o(m)},\qquad
+ F_z\le 2^{b_0 M+o(m)},\quad b_0=125.15 \label{budget}
+\end{equation}
+on selected bins. The six shared words include the anchor. Given them, changes, slots and orders cost at most $C_*+14.9705M+o(m)$ bits. The row has at most $2^{42.5M}$ disjoint families of size in $[2^\ell,2^{\ell+1})$. A choice of initial triple in its family fixes the base. All words have the same quotient.
+
+\result{Lemma}{seventh}{A seventh power pays for a placement}
+For every set of selected bins $E$,
+\begin{equation}
+ \Prb(z\in E)\ \le\
+ 2^{-h-\rho M+o(m)}\sum_{z\in E}F_z^7,\qquad \rho=666.5295 .
+ \label{seventhbound}
+\end{equation}
+\textbf{Proof.} Give the six words, changes, family, initial triple and one private partner word. The last word fixes $g$ by the nonzero coordinate of $\nu(Y_i)-\nu(P_i)=v_i g$. For a fixed base this specifies the placement up to polynomial multiplicity [2]. Charge $F_z^6$ choices for the six and $F_z$ for the last word. The factor $2^\ell$ for the initial triple cancels in (\ref{budget}), leaving $724-14.9705-42.5=\rho$. \hfill$\square$
+
+\newpage
+\section{How many large bins are needed?}\label{thresholds}
+\result{Corollary}{bands}{Occupancy and number of bins}
+For a collection $E$ where $\log F_z\le sM+o(m)$,
+\begin{align}
+ \Prb(z\in E)&\le 2^{(6s-\rho)M+o(m)},\label{cap1}\\
+ \Prb(z\in E)&\le |E|\,2^{-h+(7s-\rho)M+o(m)} .\label{cap2}
+\end{align}
+Indeed $\sum_z F_z=N\le\binom mk\le2^{h+1}$. Use one copy in (\ref{seventhbound}) for the first estimate and cap all seven for the second. In particular, for every fixed $\epsilon>0$, outside probability $2^{-\Omega_\epsilon(m)}$,
+\[
+ (111.08825-\epsilon)M\le\log F_z\le(125.15+\epsilon)M.
+\]
+A fixed positive probability must meet at least $2^{h-209.5205M-o(m)}$ bins. Moreover
+\begin{equation}
+ \Prb(z\in E)\le 2^{-h-40.7795M+o(m)}\sum_{z\in E} F_z^2 .\label{second}
+\end{equation}
+This uses $\rho-5b_0=40.7795$. No independence between placements was used.
+
+\topic{A cut chosen after seeing the bin}
+At any fine cut let $N_U$ count the prefixes. The bins with $N_c\le L$ together contain at most $BLN_U$ words. By (\ref{seventhbound}) and the cap, apart from exponentially small probability,
+\begin{equation}
+ \log N_{[z]_B}\ge\log P-\log N_U-(84.3705+\epsilon)M .
+ \label{selectedlow}
+\end{equation}
+Here $6b_0-\rho=84.3705$. The exceptional probabilities sum over all cuts. Bernoulli mass at bias $p$ gives $\log N_U\le da-p\log(p/(1-p)) e_a$. Since $4200(1-d)>209.5205$, at every such cut with $a\ge .0042m$ and $q\ge r$ the low list is exponentially longer than the entire bin, for sufficiently small $\epsilon$. Choosing a favorable macroscopic cut cannot fix this loss.
+
+\newpage
+\section{Reading the same quotient from right to left}\label{steps}
+Keep the last fine cut $a_J$ with $q_J\ge r$ ones remaining. Group the pieces to its left in any way using consecutive blocks, with boundaries
+\[
+ 0=a_0<a_1<\cdots<a_J,\qquad
+ w_i=W(a_i),\quad q_i=k-w_i,\quad B_i=3^{q_i-r}.
+\]
+The notation $J$ counts blocks here. We have $B_0=R$ and $\log B_J=O(\sqrt m)$. Put $b_i=B_{i-1}/B_i$ for $1\le i\le J$. Start with $[z]_{B_J}$ and read the digits $[\floor{z/B_i}]_{b_i}$ for $i=J,\ldots,1$.
+
+For this calculation only, sample uniformly from $\profile$, giving bin law $Q(z)=F_z/N$. At a parent $c=[z]_{B_i}$ of positive probability, let $\eta_{i,c}$ be the law of $[h_T]_{b_i}$ for a uniform suffix at $a_i$ with $c_T=c$ in (\ref{division}). Let $\mu_i$ be the law on $\mathbb Z/b_i$ of
+\[
+       [A^{-1}2^{a_{i-1}} C(U_i)]_{b_i}
+\]
+for the uniform block $U_i$ between $a_{i-1}$ and $a_i$. Keep multiplicities in both laws.
+
+\result{Lemma}{local}{The next digit has a convolution law}
+The conditional law of this digit under $Q$ is
+\begin{equation}
+       Q_i(\cdot\mid c)=\mu_i*\eta_{i,c} . \label{block}
+\end{equation}
+\textbf{Proof.} The parent condition involves only the suffix. The product list leaves the current block uniform and independent. Earlier blocks contribute a multiple of $b_i$ to the prefix term after division, by (\ref{division}). Taking the residue gives (\ref{block}). When $b_i=1$ the digit is deterministic. \hfill$\square$
+
+No statement of independence is needed under the actual placement law. Its contribution will enter through (\ref{seventhbound}).
+
+\newpage
+\section{A normalized moment along one path}\label{tilt}
+For any law $u$ on $b$ digits define its relative moment
+\[
+       C_t(u)=b^{t-1}\sum_x u(x)^t,\qquad t>1 .
+\]
+For a grouping $\pi$, let $L_t^\pi(z)$ sum $\log C_t(Q_i(\cdot\mid [z]_{B_i}))$ along the path. Include also the log moment of the initial digit $[z]_{B_J}$ under $Q$, with alphabet size $B_J$. Let $L_t(z)$ be the minimum over all groupings. The normalized second moment is one plus the squared deviation of the density from one, averaged over uniform digits.
+
+\result{Theorem}{tilted}{A bound valid after choosing the cuts}
+For any nonempty product profile and fixed $t>1$,
+\begin{equation}
+ \sum_{z:F_z>0} F_z^t 2^{-L_t^\pi(z)}
+      =\frac{N^t}{R^{t-1}},\qquad
+ \sum_{z:F_z>0} F_z^t 2^{-L_t(z)}
+      \le 2^{O(\sqrt m)}\frac{N^t}{R^{t-1}} .\label{norm}
+\end{equation}
+\textbf{Proof.} At each parent replace the transition law $u(x)$ by
+\[
+       \frac{b^{t-1}u(x)^t}{C_t(u)} .
+\]
+This sums to one. Do the same for the initial digit. The product on a path is $R^{t-1}Q(z)^t 2^{-L_t^\pi(z)}$. Summing the resulting probability law proves equality. The maximum of the resulting masses over all groupings is at most their sum. At most $2^{O(\sqrt m)}$ choices occur. \hfill$\square$
+
+In particular the number of bins with $\log F_z\ge f$ and $L_t(z)\le y$ is at most
+\begin{equation}
+  2^{\log R-t\diam+y-tf+O(\sqrt m)},\qquad \diam=\log(R/N) .
+  \label{count}
+\end{equation}
+This count holds at growing lengths before imposing the sampling assumptions. It retains the exact terminal quotient in every factor. The deficit $\diam$ is bounded below by $-O(1)$.
+
+\newpage
+\section{What the selected paths must pay}\label{path}
+\result{Corollary}{tails}{Simultaneous necessary inequalities}
+Write $f_z=\log F_z$ on occupied bins. For fixed $1<t\le7$,
+\begin{equation}
+ \E_{\Prb}\,2^{\rho M-(7-t)f_z+t\diam-L_t(z)}
+       \le 2^{o(m)} . \label{master}
+\end{equation}
+Indeed, insert (\ref{seventhbound}) in the expectation and use (\ref{norm}). All powers of $N$ and $R$ cancel except $R/2^h=2^{O(1)}$. For every fixed $\epsilon>0$ the following conditions therefore hold outside exponentially small probability,
+\begin{align}
+ L_2(z)&\ge \rho M-5 f_z+2\diam-\epsilon M
+             \ge (40.7795-2\epsilon)M+2\diam,\label{two}\\
+ L_7(z)&\ge (\rho-\epsilon)M+7\diam . \label{seven}
+\end{align}
+Here the last cap in (\ref{two}) holds for sufficiently large $m$. Every grouping must pass both tests. They hold jointly for the first and reference bins since each of the three placements of [1, p.~2] has the original marginal. In particular conditioning the second reference on the first reference bin does not square the tail probability.
+
+\topic{A numerical comparison}
+The first inequality in (\ref{two}) can be appreciably stronger than its uniform version. The entries give required bits per million, omitting $2\diam$ and arbitrarily small losses.
+\begin{center}
+\begin{tabular}{@{}r r r@{}}
+\toprule
+Upper $f_z/M$ & Lower $L_2(z)/M$ & Lower $L_7(z)/M$\\\midrule
+112 &106.5295&666.5295\\
+115 &91.5295&666.5295\\
+120 &66.5295&666.5295\\
+125.15 &40.7795&666.5295\\\bottomrule
+\end{tabular}
+\end{center}
+A proof controlling the costs uniformly on all occupied paths would suffice. A bound just on the mass of paths passing these tests and the original rank tests would also suffice.
+
+\newpage
+\section{An arithmetic test using suffixes alone}\label{energysec}
+For a law $\eta$ on $\mathbb Z/b$, let $H_1,\ldots,H_4$ be independent samples and put
+\begin{equation}
+ \cent(\eta)=b\,\Pr(H_1+H_2=H_3+H_4\bmod b)-1 .
+ \label{centered}
+\end{equation}
+This subtracts exactly the zero Fourier frequency. In the test below the $H_j$ come from the genuine suffix list with \emph{one specified low class}. Sampling with replacement includes diagonal coincidences.
+
+For block $i$ let $n_i$ be its length, $v_i=w_i-w_{i-1}$ its weight, and $\delta_i$ the largest rise from its minimum to its right endpoint among its allowed words. Thus $\delta_i\ge\max(0,\alpha v_i-n_i)$. For each grouping form
+\begin{equation}
+ A^\pi(z)=\sum_{i=1}^J \log\big(1+2^{\delta_i}
+              \cent(\eta_{i,[z]_{B_i}})\big),\qquad
+ \upcost(z)=\min_\pi A^\pi(z).
+ \label{arithmetic}
+\end{equation}
+
+\result{Theorem}{energy}{A uniform bound for paths with controlled additive energy}
+At critical weight for every such product profile,
+\begin{equation}
+  \sum_{z:F_z>0} F_z^2 \,2^{-\upcost(z)/2}
+       \le 2^{h+2.528785M+o(m)} . \label{unconditional}
+\end{equation}
+Consequently for every allowed population and fixed $\epsilon>0$,
+\begin{equation}
+ \boxed{\Prb\{\upcost(z)\le(76.50143-\epsilon)M\}
+           \le 2^{-\epsilon M/2+o(m)} .} \label{exclude}
+\end{equation}
+The constant in (\ref{unconditional}) can be taken strictly below $2.528785$. Substitution in (\ref{second}) gives (\ref{exclude}). This covers any path admitting even one grouping with sufficiently small cost. Pages~\pageref{binary}--\pageref{finish} prove the estimate.
+
+\newpage
+\section{Paying for a block by its binary input}\label{binary}
+Let $\lambda=.6309297$, $c_2=.000005324$. For independent parity bits of bias $\lambda$, let $\theta_n$ denote the distribution of the starting residue modulo $2^n$. We use the complete grid estimate from [3, pp.~27--28] and [4, Lemma~12],
+\begin{equation}
+       \sum_{\xi\bmod 2^n}|\widehat{\theta_n}(\xi)|^4
+                   \ll 2^{c_2 n}. \label{binarygrid}
+\end{equation}
+Fourier coefficients of a law are expectations of characters. The rate here is for the complete binary grid only. For the $N_i$ allowed words in a block put
+\[
+ l_i=-v_i\log\lambda-(n_i-v_i)\log(1-\lambda),
+                 \qquad g_i=l_i-\log N_i\ge0 .
+\]
+We claim
+\begin{equation}
+ 1+\cent(\mu_i)\ \ll\ (1+n_i)\,2^{\delta_i+c_2 n_i+4g_i} . \label{lift}
+\end{equation}
+
+\textbf{Proof.} Write $b=3^{v_i}$, $n=n_i$. The multiplier in $\mu_i$ is a unit, so the congruence in (\ref{centered}) is a signed sum of four local links equal to zero modulo $b$. Each link lies in $[0,n2^{n+\delta_i}/3]$, by bounding each term at its local height. Thus there are $O((1+n)2^{n+\delta_i}/b)$ possible integer multiples of $b$. The factor $2^{n+\delta_i}/b$ is at least one.
+
+For each such value reduce modulo $2^n$ and multiply by $-3^{-v_i}$. This prescribes a signed sum of four starting residues. On the allowed words the uniform measure is $2^{g_i}$ times the restricted biased law. Dropping all four restrictions bounds the probability by $2^{4g_i}$ times the corresponding probability for $\theta_n$. The latter is at most $2^{-n}\sum|\widehat{\theta_n}|^4$, by Fourier inversion at the specified residue. Multiply by the number of lifts and by $b$ to obtain (\ref{lift}). \hfill$\square$
+
+\newpage
+\section{Summing over the path}\label{finish}
+By Parseval, convolution and Cauchy--Schwarz away from zero,
+\begin{align}
+ C_2(Q_i(\cdot\mid c))
+ &=1+\sum_{\xi\ne0}|\widehat\mu_i(\xi)|^2
+                            |\widehat\eta_{i,c}(\xi)|^2 \notag\\
+ &\le 1+\sqrt{\cent(\mu_i)\cent(\eta_{i,c})}. \label{overlap}
+\end{align}
+Indeed $\cent(u)=\sum_{\xi\ne0}|\widehat u(\xi)|^4$. By (\ref{lift}) the log of the right side is at most
+\[
+ \tfrac12(c_2 n_i+4g_i)
+ +\tfrac12\log(1+2^{\delta_i}\cent(\eta_{i,c}))+O(\log(m+1)).
+\]
+There are $O(\sqrt m)$ blocks. The initial digit costs at most $\log B_J=O(\sqrt m)$. The total length charged is $a_J\le\alpha(k-r)=dm+O(1)$ by survival. The omitted terminal list also has nonnegative $g$, so
+\[
+ \sum_i g_i\le h-\log N+m\KL(p\Vert\lambda)+O(1)
+          =\diam+m\KL(p\Vert\lambda)+O(1) .
+\]
+This uses the fixed total weight $k=pm+O(1)$ and the full product list. For every bin choose the grouping minimizing (\ref{arithmetic}). Then
+\begin{equation}
+ L_2(z)\le\tfrac12\upcost(z)+2\diam+
+       \big(\tfrac12c_2d+2\KL(p\Vert\lambda)\big)m+o(m).
+ \label{priceA}
+\end{equation}
+The resulting rate is below $2.528785\cdot10^{-6}$, since $d<.94995554$ and $10^6\KL(p\Vert\lambda)<10^{-7}$. In (\ref{norm}) use $t=2$ and (\ref{priceA}). The factor $2^{2\diam}$ cancels $N^2/R^2$ exactly. This proves (\ref{unconditional}) and Theorem~\ref{energy}. \hfill$\square$
+
+The centering matters. A uniform shift list contributes zero in (\ref{arithmetic}) even for a block with a large rise from its minimum.
+
+\newpage
+\section{How scattered can the exceptions be?}\label{scatter}
+The arithmetic in (\ref{centered}) is explicit. Write $T_1,\ldots,T_4$ for suffixes at $a_i$ with $c_T=c$, and use $\Delta$ to sum entries one and two and subtract three and four. Their equality of high shifts modulo $b_i$ is equivalent to
+\begin{equation}
+ 2^{a_i}\Delta C(T)\equiv A\Delta\nu
+                 \pmod {3^{q_i} b_i}. \label{carry}
+\end{equation}
+Indeed the terms $Gc$ cancel in the four lower residues. Conversely divide the difference by $3^{q_i}$ after multiplying by $A^{-1}$. The modulus divides $D$. The signed remainder obeys $|\Delta\nu|\le2(G-1)$, and every individual suffix must still give the same low class.
+
+\result{Corollary}{trimresult}{Concentration on a limited number of digits}
+For a grouping $\pi$ allow any set $I$ of blocks, chosen separately on each path. Put $x_I=\sum_{i\in I}\log b_i$ and let $A^\pi_{\bar I}$ omit these blocks in (\ref{arithmetic}). Except on exponentially small placement probability, simultaneously for all such choices,
+\begin{equation}
+       2x_I+A^\pi_{\bar I}(z)\ \ge\ (76.50143-\epsilon)M
+       \qquad (\epsilon>0\ \text{fixed}). \label{trim}
+\end{equation}
+
+\textbf{Proof.} Use $\log C_2\le\log b_i$ on the omitted blocks in the proof of (\ref{priceA}). The other costs are nonnegative and may be bounded by the previous full budget. Apply (\ref{two}) with a sufficiently small loss. Its simultaneous bound already allows every grouping. \hfill$\square$
+
+Thus if outside some blocks the weighted excess in (\ref{arithmetic}) costs $o(m)$, those blocks must span at least $38.250715M-o(m)$ bits of the quotient on any positive share. For example, allowing arbitrary dependence on $30M$ bits still leaves more than $16.50M$ bits of cumulative cost required elsewhere. These are bits of ternary alphabet size. No density of good cuts by itself yields the conclusion.
+
+\newpage
+\section{Removing repeated remainders}\label{pruneSec}
+A local list may put much of its mass on a single remainder. That mass can be discarded \emph{before} computing the next digit, with a small cost in every large final bin. Use groupings with every block of length at most $m^{2/3}$. In particular the original fine grouping qualifies for large $m$.
+
+\topic{A deterministic deletion rule}
+Start with the terminal suffixes in their classes $[z]_{B_J}$. At each occupied parent $c$ at cut $a_i$, use the list inherited from earlier steps. Whenever one remainder $\nu$ has more than a fraction $\theta=2^{-110M}$ of this list, remove all suffixes with that remainder. Resolve ties by taking the least eligible $\nu$. Repeat on the smaller list. If it empties, stop the branch. Otherwise form $\eta^\sharp_{i,c}$ from the remaining list. Prepend each possible block $U_i$ and sort the resulting suffixes into the child classes for the next step.
+
+\result{Lemma}{remove}{Cost of pruning on each path}
+Write $F_z^\sharp$ for the surviving counts. Uniformly over the indicated groupings and all bins,
+\begin{equation}
+ 0\le F_z-F_z^\sharp\ \le\ O(m^{5/2})2^{110M}. \label{pruneloss}
+\end{equation}
+\textbf{Proof.} The starting size at any parent is at most $2^m$. Each deletion reduces it by a factor at most $1-\theta$, so there are $O(m/\theta)$ deleted remainders at that parent, including a possible last deletion. Each bin sees only one parent per step. Its full remainder is already determined by the suffix since $q_i\ge r$.
+
+At fixed $(z,\nu)$ the full link is fixed modulo $D$ and lies between $0$ and $kD/3$. Each integer lift fixes the full word. Thus deleting a remainder costs at most $1+k/3$ words in any one final bin, irrespective of how many suffixes were removed locally. Sum over the $O(\sqrt m)$ steps. \hfill$\square$
+
+By (\ref{cap1}) bins with $f_z<111M$ have mass at most $2^{-.5295M+o(m)}$. In every remaining bin the relative loss in (\ref{pruneloss}) is exponentially small.
+
+\newpage
+\section{Which quadruples can still matter?}\label{sepSec}
+For the post-deletion law draw four suffixes independently, and retain their remainders $\boldsymbol\nu=(\nu_1,\ldots,\nu_4)$. Let $\|x\|_G$ denote distance to $G\mathbb Z$. Call the draw separated if for every integer $0\le j\le m+h$,
+\begin{align}
+ \|2^j\boldsymbol u\cdot\boldsymbol\nu\|_G
+    &> 2^{20M}\quad
+       (0<\|\boldsymbol u\|_\infty\le2^{20M},\
+                        \boldsymbol u\in\mathbb Z^4), \label{indep}\\
+ \|2^j\Delta\nu\|_G&>2^{100M} . \label{wide}
+\end{align}
+This includes four different remainders. Since $j=m+h-a_i$ occurs, (\ref{carry}) forces $\|\Delta C(T)\|_G>2^{100M}$ for such a hit.
+
+\result{Lemma}{rare}{Uniform loss from these restrictions}
+The conditional probability of failing separation at any nonempty post-deletion parent is at most $2^{-10M+o(m)}$.
+
+\textbf{Proof.} For (\ref{indep}) fix $j,\boldsymbol u$ and all but a coordinate having a nonzero coefficient. As $2^j$ is a unit modulo $G$, the multiplicity of the resulting affine map on residues is $g=\gcd(u_i,G)\le2^{20M}$ on its image, a coset with spacing $g$. The forbidden interval has at most $2\floor{2^{20M}}+1+g$ preimages, counting possible wraparound on the circle. Each has conditional probability at most $2^{-110M}$. There are at most $2^{80M+O(1)}$ coefficient vectors. For (\ref{wide}) one has $g=1$ and at most $2^{100M+O(1)}$ choices. Sum over $j$. \hfill$\square$
+
+At these block sizes $\log b_i+\delta_i=O(m^{2/3})$. Even after multiplication by $2^{\delta_i}b_i$ the discarded probability is exponentially small, uniformly in the parent. This is why the restrictions use sublinear block sizes.
+
+\newpage
+\section{The bound with four separated suffixes}\label{robustSec}
+At a surviving parent use the four draws of page~\pageref{sepSec}. Write
+\[
+ \cent^\sharp_{i,c}=\big(b_i\Prb_{\sharp}\{\text{(\ref{carry}) and separation}\}-1\big)_+ .
+\]
+Keep the original denominator, without conditioning on separation. Define $A^{\pi,\sharp}$ by (\ref{arithmetic}) using $\cent^\sharp$. Write $r_{i,c}$ for the retained fraction at a parent and $D^\pi_z=\sum_i\log(1/r_{i,[z]_{B_i}})$ on a surviving path.
+
+\result{Theorem}{robust}{The cost of the retained lists}
+Outside exponentially small placement probability, for every grouping on page~\pageref{pruneSec} and every subset $I$ of its blocks,
+\begin{equation}
+       2x_I+A^{\pi,\sharp}_{\bar I}(z)\ge(76.50143-\epsilon)M+4D^\pi_z
+                 \qquad(\epsilon>0\ \text{fixed}). \label{robusttest}
+\end{equation}
+
+\textbf{Proof.} Use the original initial law and transitions $\mu_i*\eta^\sharp_{i,c}$ where defined. A deleted branch carries zero. At each parent every remaining suffix has the same number of left completions. By (\ref{block}), the actual surviving fraction entering a child equals the transition probability times $r_{i,c}$, relative to the mass entering that parent. Hence the product of the initial and transition probabilities on a surviving path is exactly $2^{D^\pi_z}F_z^\sharp/N$.
+
+The normalized transitions in Theorem~\ref{tilted} now give total mass at most one. Thus for each grouping the first identity in (\ref{norm}) holds as an upper bound with $2^{D^\pi_z}F_z^\sharp$ on the left and the original $N$ on the right. For $f_z\ge111M$, Lemma~\ref{remove} restores $F_z$ at factor $1+o(1)$. Sum over groupings as before. This recovers (\ref{two}) for the new transition costs on these bins, with $2D^\pi_z$ added to the required lower bound in each grouping.
+
+By Lemma~\ref{rare}, replacing $\cent(\eta^\sharp_{i,c})$ by $\cent^\sharp_{i,c}$ changes the sum of the logs in (\ref{arithmetic}) by $o(1)$ uniformly. Apply the proof of (\ref{trim}), doubling the extra term, and discard smaller bins by (\ref{cap1}). \hfill$\square$
+
+Repeated remainders and short signed sums cannot supply the necessary excess by themselves. Removing a large fraction makes the remaining test stricter.
+
+\newpage
+\section{Leaving the top digits unread}\label{unread}
+Choose any fine cut $a$ with $w$ ones read and $k-w\ge r$. Run the deletion rule only through the suffix to its right, using the fine grouping. Stop when $c=[z]_B$ is known, with $B=R/3^w$. Let $A^\sharp_{>a}(c)$ and $D_{>a}(c)$ denote the energy sum and the log loss on these steps. Both depend only on $c$. Put
+\[
+ \Psi_a(c)=A^\sharp_{>a}(c)-4D_{>a}(c)
+\]
+on surviving classes, and $-\infty$ otherwise. Define $\ell_\lambda=\log(\lambda/(1-\lambda))$, with $\lambda=.6309297$ as on page~\pageref{binary}.
+
+\result{Corollary}{projected}{A necessary condition using only the low class}
+Except on exponentially small placement probability, at all such cuts,
+\begin{equation}
+ \Psi_a([z]_B)\ge (76.50143-\epsilon)M
+         -2\big((1-d)a+(1+p\ell_\lambda)e_a\big). \label{shortcut}
+\end{equation}
+\textbf{Proof.} Finish the path with one block consisting of the whole unread prefix. Use no deletion on this block. By (\ref{exact}) and the prefix bound on page~3 its conditional law has maximum at most $(1+w/3)/N_U$ for every inherited suffix list. Its log relative second moment is at most
+\[
+ \log P-\log N_U+O(\log m)
+ \le (1-d)a+(1+p\ell_\lambda)e_a+2g_U+O(\log m).
+\]
+Indeed $l_U=(d+\KL(p\Vert\lambda))a-p\ell_\lambda e_a$ and $g_U=l_U-\log N_U\ge0$. Use this bound for the last step of Theorem~\ref{robust}. The full budget of $2\sum g_i$ still cancels. A union over the fine cuts proves (\ref{shortcut}). \hfill$\square$
+
+Take the last fine cut at or before $30M$. Since $e_a\le(\alpha-1)a$, the right side exceeds $21M$ for $\epsilon=.1$. If $a\le500M$ and $e_a\le5M$, it exceeds $11M$. Both statements use $1+p\ell_\lambda<1.489$.
+
+\newpage
+\section{An exact search without a prescribed cut}\label{search}
+For the finite question allow every surviving word at weight $k$. Work with the same division as in (\ref{division}) but set
+\[
+  s=[Az]_R,\qquad A\nu=Df_\nu+r_\nu,\quad 0\le r_\nu<D .
+\]
+The variable $s$ is common to every word in a bin. Since $A$ is a unit modulo $R$, it determines $z$ uniquely. Every possible word now has a label $(\nu,j)$ with
+\begin{equation}
+   C=r_\nu+jD+Gs,\qquad
+   x\equiv b+f_\nu-j\pmod{2^i},\qquad
+   b=[-s/R]_{2^i}. \label{labels}
+\end{equation}
+The first equation follows modulo $D$ and the second by multiplying by $-D^{-1}$, since $i\le m$. We need only $j\ge-1$ as $Gs<D$. If $G>1$, skip $3\mid\nu$ since the last one gives $3\nmid C$.
+
+\topic{Bounds on the remaining link}
+At depth $i$ let $w$ be the observed weight and subtract from the link all contributions already known, using the final weight $k$. If $w\le k\le w+m-i$ and survival holds, the remainder is between
+\begin{align}
+ L(i,w)&=2^i(3^{k-w}-2^{k-w}),\notag\\
+ U(w)&=\sum_{j'=w}^{k-1}2^{\min(m-k+j',\,\floor{\alpha j'})}
+                              3^{k-1-j'} . \label{bounds}
+\end{align}
+The minimum puts all remaining ones first. For the maximum, one number $j'$ from the left, starting at zero, needs room for later ones and survival just before it. These give the two upper limits on its position. They increase by at least one at each step and the first is at least $i$, so the latest schedule works. At the root keep all labels whose link range meets these bounds. There are $O(mG)$ of them.
+
+\newpage
+\section{Checking intervals at one integer}\label{interval}
+A node is an address $b\bmod 2^i$. For a surviving label write $u$ for $r_\nu+jD$ minus the observed prefix contribution. The admissible values of $Gs$ must lie in
+\begin{equation}
+ \big[L(i,w)-u,\ U(w)-u\big]\cap[0,D-G]
+   \cap \big(G[-Rb]_{2^i}+G2^i\mathbb Z\big). \label{intervals}
+\end{equation}
+Discard empty intervals and round each left endpoint up to the common lattice. The maximum overlap on the lattice is attained at a rounded left endpoint. In fact move a maximizing point left to the largest left endpoint among its covering intervals. This is why testing each interval for nonemptiness alone gives a weaker rule.
+
+\result{Lemma}{prune}{Correctness at any threshold}
+When searching for $t$ words in one bin, a node of overlap less than $t$ may be discarded. Otherwise branch to $b$ and $b+2^i$ at depth $i+1$. At depth $m$ the overlap gives the exact number of represented words at the maximizing $s$.
+
+\textbf{Proof.} Each genuine word in a fixed bin follows the unique address of its $s$. Equations (\ref{labels})--(\ref{intervals}) retain it at every depth. Two different words at the same $s$ have different labels, as a link fixes the starting residue. For the second child, adding $2^i$ to the input keeps all $i$ parities and adds $3^w$ to the iterate before its next parity. This permits an incremental update. Reject failure of survival or unattainable weight in each child.
+
+At depth $m$ only weight $k$ remains, and $L(m,k)=U(k)=0$. Each retained interval gives exactly the link of its computed word. Its residue yields $Gz+\nu$ for $z=[A^{-1}s]_R$. At fixed $s$ that link also determines $\nu$ and $j$, so distinct labels cannot duplicate one word. This proves both directions. \hfill$\square$
+
+\topic{Independent recurrence at length 52}
+As a check, branch directly on $s=l+2^it$. Represent the remaining local link by $d'+Gt$, dividing out the $2^i$ already read. At $t=2u+e$, $e=0,1$, put $c=d'+Ge$. The next parity $b'=[c]_2$ follows from the link formula since every power of three is odd. The next local link is
+\[
+       (c-b'3^{k-w-1})/2+Gu
+\]
+when $w<k$, with only the even case allowed if $w=k$. A backward recursion computes the extrema for each remaining length and weight. Sweeping integer intervals in $t$ reproduces the last depth, peak width and total of 1,162,118 passing addresses independently of the orbit updates. Neither implementation bounds the number of intermediate addresses by a polynomial.
+
+\newpage
+\section{Exact finite exclusions}\label{certificate}
+\result{Theorem}{finite}{Critical weights through 88}
+For every $1\le m\le88$, $k=\ceil{pm}$, and $h$ as on page~\pageref{notation}, every exact bin contains at most eleven surviving words. At $m=52$ the maximum is exactly three. This covers every weight in $p\le k/m\le.636$ through this range, since $(.636-p)88<1$.
+
+\textbf{Certificate.} Search by Lemma~\ref{prune} at threshold 12 except for threshold 4 at length 52. The table shows the initial label count, last depth with a passing address and total passing addresses over all depths. Every last depth is strictly below $m$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $k$ & $h$ & $G$ & Labels & Last & Addresses\\\midrule
+40&26&37&27&114&7&95\\
+52&33&49&9&48&48&1,162,118\\
+64&41&60&27&180&14&890\\
+72&46&67&81&604&49&9,540,231\\
+80&51&75&81&668&57&14,925,060\\
+88&56&83&81&740&75&126,800,299\\\bottomrule
+\end{tabular}
+\end{center}
+For the lower bound, the inputs from [1, p.~23]
+\[
+ 1489857367698343,\qquad3314123299038875,\qquad2858056816203743
+\]
+have the same quotient $530811401600430$ with remainders $1,5,4$. The recursion adding the counts at $(i,w)$ and $(i,w-1)$ at each allowed $(i+1,w)$, starting at $(0,0)$, gives $1{,}857{,}112{,}329{,}035$ words at $(52,33)$. This includes all values of $W(31)$. \hfill$\square$
+
+The threshold 12 tests the distinct words of a placement. A zero reported by the threshold search means no bin reached the threshold. It gives no exact maximum below that threshold. In particular the table makes no assertion of a common maximum of three through length 88.
+
+\newpage
+\section{A separate uniform price improvement}\label{pricestart}
+For this calculation let $p\le\sigma=k/m\le.636$, $Q_0=2^m$ and $\Delta_0=\sigma-p$. Let $X$ be the distinct first endpoints modulo $Q_0$ from surviving starts in $[0,Q_0)$ of weight $k$. Let $Y$ consist of continuation inputs with $W(i)\ge pi-\Delta_0m$ throughout. For $s\bmod Q_0$, set $r_s=|X\cap(Y-s)|$.
+
+\result{Theorem}{price}{Unit equilateral placement}
+For the 48-row tensor with a single common shift,
+\begin{equation}
+ \calP\left(\sum_s\ \sum_{\mathbf x\in(X\cap(Y-s))^{48}}
+ e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s\right)
+ \le 45.609576m+o(m). \label{uniform}
+\end{equation}
+We retain the grouping method of [5, Theorem~7] and improve the high-digit exponent in [6, Theorem~10]. This argument does not assume a rank-two occupancy conjecture.
+
+\topic{The increment to bound}
+At bias $t=.59805$ let $f_j$ be the binary input density relative to uniform, induced by independent parity bits. With uniform averages modulo $2^j$ let
+\[
+ K_j(y)=\E_x f_j(x)f_j(x+y),\qquad M_j=\E_y K_j(y)^{18}.
+\]
+For $0\le y<2^{j-1}$ take the mean $a$ and absolute half-difference $b$ of $K_j$ at $y,y+2^{j-1}$. Sort $a,b$ separately in decreasing order within each exact binary valuation of $y$, with zero separate. Define $B_j^*$ to be the average over all paired ranks of
+\[
+ \Phi(a,b)=\tfrac12\big((a+b)^{18}+(a-b)^{18}\big)-a^{18}.
+\]
+The renewal estimate [3, \S25, equation on the increment] gives $M_{s+j}-M_{s+j-1}\le M_s B_j^*$. Thus $B_j^*\le(\xi-1)\xi^{j-1}$ implies $M_l\ll\xi^l$ for all $l$, by induction from $l<j$.
+
+\newpage
+\section{A direct bound at depth 26}\label{seed}
+The previous calculation propagates from depth 19 to 26. We replace that step by an exact cyclic correlation of length $n=2^{26}$ with rigorous rounding. For $S=2^{17}$ put
+\[
+ g(x)=\ceil{Sf_{26}(x)},\qquad c(y)=\sum_x g(x)g(x+y) .
+\]
+Since $f_{26}$ has mean one, $0\le c(y)-nS^2 K_{26}(y)\le n(2S+1)$. With $y'=y+n/2$, upper bounds for the two lists are
+\begin{equation}
+ \frac{c(y)+c(y')}{2nS^2},\qquad
+ \frac{|c(y)-c(y')|+n(2S+1)}{2nS^2}.
+ \label{seedpair}
+\end{equation}
+Round both up to the $2^{-40}$ grid, then sort each within valuations. The expansion of $\Phi$ has nonnegative coefficients, so these entrywise upper bounds remain valid after sorting and pairing.
+
+\topic{Integer verification}
+Compute the circular autocorrelation modulo $2013265921$ and $3221225473$ by radix-two transforms with generators 31 and 5. Frequency negation reverses each range $[2^j,2^{j+1})$ of bit-reversed indices and fixes zero. Each true sum is bounded by $\sum_xg(x)^2$, checked below the product of the two primes. Thus the two residues specify it exactly.
+
+For the positive powers in $2\Phi$, round upward after each multiplication on the same grid, using $|a-b|$ for the second. For the subtracted $2a^{18}$ round downward. All power bases are checked at most four. The 26 valuation numerators in \texttt{occupancy\_seed.csv} sum these upper values of $2\Phi$ in grid units. Dividing their sum by $n\,2^{40}$ gives
+\[
+    B_{26}^*\le b_{26}<.16670257485 .
+\]
+The old propagated upper value exceeded $.1678226598$. This comparison is between two certificates for the same increment.
+
+\newpage
+\section{Passing the saving through the recurrence}\label{recurrence}
+Keep the existing slope and rounding certificates from [6, pp.~29--30]. At $j=33,40,\ldots,257$ let $U_{j,i}$ be the numerators from \texttt{form\_rank.csv} divided by $2^{j+42\cdot18}$. The first seven classes have valuations $0$ through $6$, and the last pools multiples of 128. Put $A_0=2(t^2+(1-t)^2)$. At each step round upward to a multiple of $2^{-96}$ in
+\begin{equation}
+ b_j=\sum_{i=0}^6 U_{j,i}+
+           \min\big\{U_{j,7},(A_0^{18}/2)^7 b_{j-7}\big\} .
+ \label{propagate}
+\end{equation}
+Indeed, $K_j(2y)=2(1-t)^2K_{j-1}(y)+2t^2K_{j-1}(3y)$. Both arguments preserve the lower valuation classes. For each sorted list the initial sums on the even side are bounded by $A_0$ times those at the preceding depth, by the triangle inequality and rearrangement. This comparison passes to positive integer powers by convexity and to products by summation by parts. Homogeneity and the halving of the number of ranks give the factor $A_0^{18}/2$. Iterate seven times to obtain the second option. The first option comes directly from [6].
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Depth & Earlier upper bound & New upper bound\\\midrule
+124 & .045528969 & .045242988\\
+236 & .013163680 & .013103601\\
+257 & .011212396 & .01116755529\\\bottomrule
+\end{tabular}
+\end{center}
+Comparing full fractions before rounding for display gives
+\[
+ b_{257}<(\xi-1)\xi^{256},\qquad
+ \xi=1.00400943346,\qquad \log\xi<.0057728247 .
+\]
+The new coefficient replaces $.0057842461$ in the order-18 calculation. The valuation lists starting at depth 20 are independent of the choice of $b_{26}$.
+
+\newpage
+\section{Uniformity in the weight}\label{coefficient}
+Write $\ell_t=\log(t/(1-t))$, $\kappa_t=\KL(p\Vert t)$ and
+\[
+ E=.0057728247+36\kappa_{.59805}<.123709,\qquad
+ \varphi=.000459283 .
+\]
+The low-digit comparison in [6, Theorem~10] uses the same biases as before. With our bound for $M_l$ it gives
+\begin{align*}
+ \log\sum_s r_s^{18}&\le m v_{18}+o(m),\\
+ v_{18}&=1+18(2d-1)+E\\
+ &\quad+\big(17(1+\varphi)/2-E+36\kappa_{.6309297}\big)\alpha\Delta_0 .
+\end{align*}
+Here $E$ has positive coefficient $1-\alpha\Delta_0$. Use [5, Theorem~7] for the unions of matching endpoints over shifts fixed modulo $2^{\floor{\alpha\floor{k/3}}}$. With $a=.632267$, $c=.61572$, $\omega=\alpha\sigma/3$ and $\beta=.000891061-.00001099\Delta_0$, the bound for the log of the sum of their 96th powers is $mU+o(m)$, where
+\begin{align*}
+ u&=d+\kappa_a+\beta/4+\omega(d+\kappa_c-1+.000000974/4)
+                         -(\ell_a-\ell_c)\Delta_0,\\
+ U&=\omega+96u-(\beta+4\KL(\sigma\Vert a))/3 .
+\end{align*}
+The grouping inequality in [5--6] yields
+\begin{equation}
+        \calP/m\le \tfrac32(14U+64v_{18})/78+o(1).
+        \label{group}
+\end{equation}
+This expression increases in $\sigma$, since $v_{18}'>12$, $u'>-.14$ and $\ell_\sigma-\ell_a<1$, so that $U'>-96\cdot.14-4/3$. At $.636$ the coefficient is less than $45.60957593$ by rational enclosures. This proves Theorem~\ref{price}. \hfill$\square$
+
+The gain in (\ref{uniform}) comes from the binary increment. The finite exclusion of twelve words plays no role in the uniform price calculation.
+
+\newpage
+\section{Keeping the same seven words at all cuts}\label{sevenwords}
+The four words used to measure a local energy may change from parent to parent. There is a complementary test using a single tuple throughout. Take the ordered shared six and one specified private partner word. Alternatively, after sampling the bin, draw seven independent uniform profile words there. In either experiment every particular tuple has probability at most
+\begin{equation}
+       2^{-h-\rho M+o(m)} . \label{atomseven}
+\end{equation}
+For the actual tuple this is the encoding in Lemma~\ref{seventh} with the seven words given. In the second experiment divide (\ref{seventhbound}) for one bin by $F_z^7$.
+
+\topic{The number of common translations}
+Use any grouping of page~\pageref{steps}. Let $N_T$ be the size of the final list starting at $a_J$. For block $i$ let $f_i(y)$ count permitted block words with residue $y$ in the definition of $\mu_i$ on page~\pageref{steps}. Write $y_{i,l}$ for this residue on word $l$ of the tuple. Put
+\begin{equation}
+       D_i(\mathbf X)=\sum_{u\bmod b_i}\prod_{l=1}^7
+                               f_i([y_{i,l}+u]_{b_i}) . \label{translate}
+\end{equation}
+This counts ordered choices of blocks, including multiplicities. It allows one common translation per block.
+
+\result{Theorem}{sameseven}{A lower bound for every grouping}
+Except on probability $2^{-\Omega_\epsilon(m)}$, simultaneously for all groupings,
+\begin{equation}
+      \sum_i\log D_i(\mathbf X)
+            \ge h+\rho M-7\log N_T-\epsilon M . \label{allseven}
+\end{equation}
+Under the height budget of the allowed populations, the left side exceeds $.61260m$ with exponentially high probability. In particular this applies to the one-block grouping, where the common translation acts on the entire prefix modulo $3^{w_J}$. The product for a finer grouping counts the choices in (\ref{translate}) separately. Some such choices may fail later quotient constraints.
+
+\newpage
+\section{Decoding through the actual suffixes}\label{decoder}
+\textbf{Proof.} First give the seven terminal suffixes in at most $7\log N_T+O(1)$ bits. At step $i$, all suffixes to the right have been decoded. They specify $h_{T_l}$ and their common low class. The next seven block residues must obey
+\[
+              y_l+h_{T_l}=y_{l'}+h_{T_{l'}}\pmod {b_i}
+                    \qquad(1\le l,l'\le 7).
+\]
+The permitted choices are exactly the common translates of the observed residues with the indicated multiplicities. The decoder can compute their count from its suffixes alone. Give the choice in $\ceil{\log D_i}$ bits in a fixed ordering. The new suffixes are now known. Repeat through the entire prefix.
+
+The total rounding loss and the log number of groupings are $O(\sqrt m)$. Counting shorter descriptions and using (\ref{atomseven}) proves (\ref{allseven}). To evaluate it use the bound $520M+o(m)$ on the sum of fine rises in [2, p.~2]. In particular $e_{a_J}$ is at most this sum. With $\ell_p=\log(p/(1-p))$, Bernoulli mass gives
+\[
+ \log N_T\le d\alpha q_J+(d+p\ell_p)(e_{a_J}-e_m)
+    \le \big(d(1-d)+.00052(d+p\ell_p)\big)m+o(m).
+\]
+Here $\alpha q_J=(1-d)m+o(m)$ and $p\ell_p<.489$. Thus $h+\rho M-7\log N_T>.612604m$ eventually, proving the claim. \hfill$\square$
+
+\topic{Small relations are excluded on the same tuple}
+With exponentially high probability, for every $0\le j\le m+h$ and nonzero integer vector $\mathbf u$ of dimension seven with $\|\mathbf u\|_\infty\le2^{5M}$,
+\begin{equation}
+              \|2^j\mathbf u\cdot\boldsymbol\nu\|_G>2^{5M}. \label{relation}
+\end{equation}
+As in Lemma~\ref{rare}, after fixing the other six words there are $O(2^{5M})$ possible remainders, each giving $O(m)$ words at this bin. Sum $F_z^6$ over selected bins using (\ref{budget}) and $\sum F_z=N$. The vectors cost $35M+O(1)$ bits. By (\ref{atomseven}) the log failure probability is at most $(5b_0+40-\rho)M+o(m)=-.7795M+o(m)$.
+
+\newpage
+\section{The remaining estimate for the matching cost}\label{open}
+Fix $0<\epsilon<1$ and keep the occupied bins passing all of the following tests. Call their set $H_\epsilon$.
+\begin{itemize}
+\item $(111.08825-\epsilon)M\le f_z\le(125.15+\epsilon)M$.
+\item Equation (\ref{selectedlow}) at every fine cut with $q\ge r$.
+\item Equations (\ref{two}), (\ref{seven}), (\ref{trim}), (\ref{robusttest}) and (\ref{shortcut}) on this quotient. Require a surviving path in every grouping used in (\ref{robusttest}).
+\item At least half the ordered seven-tuples in the bin pass (\ref{allseven}) and (\ref{relation}).
+\end{itemize}
+Write $\mathcal E_i(t,\beta,\delta)$ for the original type I or II event of [1, p.~4] with its simultaneous families, split threshold $t$, rank threshold $\ceil{\beta M}$ and error $\delta$. All original conditional probabilities are computed before imposing $H_\epsilon$.
+
+\result{Corollary}{remaining}{Restriction to a common set of quotients}
+For each fixed withholding rule, the uniform vanishing of the matching cost in the limit of [1, equation (3)] is equivalent to the following for both types and every fixed admissible $t,\beta$,
+\begin{equation}
+ \limsup_{\delta\downarrow0}\limsup_{m\to\infty}\ \sup_{\rm allowed}
+ \Prb\big(\mathcal E_i(t,\beta,\delta),\
+               z\in H_\epsilon,\ \zeta\in H_\epsilon\big)=0 .\label{remainingeq}
+\end{equation}
+Here $\Prb$ denotes the full law of [1, p.~2] and $z,\zeta$ its two bins. Indeed the discarded probability is exponentially small by the marginal estimates and Markov applied to the conditional fraction failing the seven-word tests. Apply the equivalence in [1, pp.~4--6]. This restriction holds even with short withholding.
+
+A sufficient, stronger arithmetic estimate would be
+\begin{equation}
+      \#H_\epsilon\ \le\ 2^{h-(209.5205+\gamma)M}
+       \quad\text{for some fixed }\gamma>0 \label{missing}
+\end{equation}
+uniformly for the profiles in question, by (\ref{cap2}) with the original cap. At the $30M$ cut a sufficient projected count is
+\begin{equation}
+       \#\{c<B:\Psi_a(c)\ge21M\}
+         \le B\,2^{-(209.5205+\gamma)M}. \label{lowtarget}
+\end{equation}
+Indeed each class has $3^w$ lifts. Take $\epsilon=.1$ and decrease $\gamma$ slightly to absorb $R/2^h$. Whether enough classes sustain the separated coincidences in (\ref{carry}) is open. Other populations in [7, p.~33] also enter the price program.
+
+\newpage
+\section{Reproduction and sources}\label{checks}
+Run \texttt{make reproduce-bin-occupancy} to regenerate both tables, compare them byte for byte and run both independent checks. Use \texttt{make bin-occupancy} for the PDF.
+
+\topic{Search}
+\texttt{data/bin\_occupancy.csv} records $m,k,h$, target, optional cut and weight (both zero here), $G$, initial labels, last passing depth ($-1$ for none), peak width, total passing addresses, largest occupancy reaching the target and one witness $s$ ($0,-1$ in the last two fields for an exclusion). The 88 runs total 494,418,541 passing addresses.
+
+\texttt{src/bin\_occupancy.cpp} uses 128-bit integers. For the table $D<2^{90}$, $m\le88$ and $G\le81$. The link bounds, interval sums and lattice products fit in signed arithmetic. Unsigned rolling division retains the quotient modulo $2^{128}$ and an exact remainder. Unsigned orbit updates retain at least $128-i$ low bits after $i$ steps. Only parity is queried. The checker uses independent dynamic programming, 211 comparisons against full enumeration through length 22, and two product profiles for (\ref{block}) and (\ref{norm}). It verifies the retained fractions against whole words in six finite pruning tests. At $(m,k)=(20,13)$ and reduced depths 8 and 9 it checks (\ref{translate}) by direct enumeration on seven distinct words in one bin at each depth.
+
+\topic{Price}
+\texttt{src/occupancy\_seed.cpp} produces the depth-26 table. The checker compares with direct quadratic sums at depths 5, 6, 9, 10 and 11. It checks the moduli, integer bounds, (\ref{propagate}) and (\ref{group}) with rational arithmetic. The earlier upper lists and Fourier estimates are used from the preceding notes.
+
+\topic{Earlier notes at the preceding revision}
+\begin{enumerate}[label={[\arabic*]},itemsep=2pt]
+\item \old{aggregate-mass}{How much probability must recur?}
+\item \old{quotient-grids}{Recurrence at the exact quotient}
+\item \old{pair-transfer}{Seven remaining words}
+\item \old{link-windows}{Collatz links and high digits}
+\item \old{cross-histories}{Signed differences across both triples}
+\item \old{triple-forms}{Conserved forms on Collatz rectangles}
+\item \old{triple-carries}{Three readings of one terminal gap}
+\end{enumerate}
+\end{document}
