@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Recurrence at the exact quotient (PDF)](output/pdf/quotient-grids.pdf) · [LaTeX source](note/quotient-grids.tex) · [Block bounds](data/quotient_grids.csv) · [Cross-bin probabilities](data/quotient_faces.csv)
+
 [Differences of packed trees (PDF)](output/pdf/tree-differences.pdf) · [LaTeX source](note/tree-differences.tex) · [Support and collision counts](data/tree_differences.csv)
 
 [Trees of common ranks (PDF)](output/pdf/rank-trees.pdf) · [LaTeX source](note/rank-trees.tex) · [Weighted tree counts](data/rank_trees.csv)
@@ -119,6 +121,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Can the same rare difference recur at many exact quotients?
+
+[Recurrence at the exact quotient](output/pdf/quotient-grids.pdf) studies [equation (25) on page 29](output/pdf/tree-differences.pdf#page=29) in the full-depth rank-two class. A difference with few realizations at one base can still recur at many other bases. Write $M=10^{-6}m$.
+
+* [Theorem 5, pages 11–12](output/pdf/quotient-grids.pdf#page=11) bounds the aggregate probability on signatures supported in few bins. An eight-bit correlation of genuine shortcut inputs gives a positive saving for eighteen simultaneous continuations at the front cut.
+* [Lemmas 6–7 and Theorem 8, pages 13–17](output/pdf/quotient-grids.pdf#page=13) use the exact quotient to count terminal tables and charge the two ends of an anchor together. Except for exponentially small pair probability, more than $2^{525M}$ bins must retain the three keys, reference, both ends of all fifteen words, change data, base size and exact local difference count. This applies within any one chosen event under the original weights.
+* [Theorem 9 and Corollary 10, pages 18–20](output/pdf/quotient-grids.pdf#page=18) enforce the counts after repeated deletions and permit resampling the middle while keeping the same difference. The two realizations can be required to differ in more than $30M$ bits in **each** of the fifteen slots.
+* [Theorems 11 and 13, pages 21–25](output/pdf/quotient-grids.pdf#page=21) give equivalent probability tests using a single common rank and two different bins. [Corollary 14, page 26](output/pdf/quotient-grids.pdf#page=26) forces complete grids of alternative partners through the observed pair for all four digit choices in both bins. Within each grid, all nonzero ordered differences of the chosen shifts can be made distinct.
+* The remaining question is how frequently those grids coexist under the conditional resampling law. Alternative partners can vary between bins. The [finite examples](output/pdf/quotient-grids.pdf#page=27) have both zero and positive contributions. The general estimate $\mathcal T=o(m)$ and the uniform ATG target remain open.
 
 ### How often can two packed histories have the same difference?
 
@@ -633,11 +645,11 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-one PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, and Trees of common ranks use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-two PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, and Recurrence at the exact quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
-| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps, the seven window bounds, common divisor lists, weighted collisions, the sparse comparison, the two-state parity prediction, terminal residue probabilities, ternary carry increments, selected digit intervals, terminal cancellation examples, odd-rank queues, the two-sided carry forecast, the terminal matching costs and the projection bounds. |
+| `make check` | Check the reductions, small endpoint counts, all 59 signed levels, the 356 pairs of resolutions, the weight table, the overlap certificates, the endpoint bounds given the archived peaks, the numerical constants, all lattice certificates, the lift masks, the candidate inputs, recovery of the full classes, the exclusion trees, the common-remainder example, the moment identities, the suffix corrections, the Fourier bounds, the rotations, both five-block formulas, shared translations, centered products, four-block address intervals, carry signs, terminal quotients, conditional counts, cycle partitions, mixed autocorrelations, the shift moment bounds, joint counts, the depth-64 and depth-122 certificates, weighted differences, signed quotient changes, population histograms, survivor entropy, first crossings, array schedules, the depth-124 certificates, quotient forecasts, ternary suffix maxima, the comparison model, compatible suffixes, mixed residues, translated middle words, the staged valuation bounds, the bit predictions at a common anchor, ternary cell counts, projected completion sets, upper-level entropy inequalities, link recovery, translated high-digit histograms, equal sums of bin labels, the fourth and sixth moment rates, genuine block replacements, pair transitions, four-corner incidences, shared nine-hit patterns, the population bounds, the signed-gap estimates, the first descent calculation, the translation entropy certificates, the synchronized intervals, the terminal product, the exterior counts, the two directions of digit prediction, the repeated terminal tests, seven-word extensions, pairs of completing triples, joint rectangle counts, multiword relations, family participation, two-key overlap, joint parity moments, three-key coverage, stable sublist tests, four-key intersections, recovery from three lists, six matchings on private triples, short conserved normals, the price and population rates, collision energies, mixed projections, simultaneous recurrence, parity distance estimates, progression steps, the seven window bounds, common divisor lists, weighted collisions, the sparse comparison, the two-state parity prediction, terminal residue probabilities, ternary carry increments, selected digit intervals, terminal cancellation examples, odd-rank queues, the two-sided carry forecast, the terminal matching costs, the projection bounds, quotient recurrence and replacement grids. |
 | `make reproduce-overlap` | Rebuild the overlap and weight tables and a smaller profile through 22 of 30 bits. Compare both counters with direct enumeration on small inputs. |
 | `make reproduce-profile` | Recompute the full rank and signed profiles including all 30 bits. The two large arrays alone occupy 4 GiB. |
 | `make reproduce-intersections` | Recompute all large intersections at $(19,12)$ and compare both new counters to direct enumeration on six small instances. |
@@ -652,6 +664,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make quotient-grids` | Compile the note on local differences and recurrence across bins. |
+| `make reproduce-quotient-grids` | Regenerate both tables, verify the block and record bounds and check weighted resampling on the three graphs. |
 | `make tree-differences` | Compile the note on integer differences and the shared tree budget. |
 | `make reproduce-tree-differences` | Compare weighted supports and collision counts, verify the list thresholds and test the relaxed quotient example. |
 | `make rank-trees` | Compile the note on simultaneous recurrence of the six products. |
@@ -733,7 +747,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 115 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 117 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -741,7 +755,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all fifty-one PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all fifty-two PDFs. |
+
+### Recurrence at the exact quotient
+
+* The [block calculation](src/quotient_grids.py) gives [20 certified bounds](data/quotient_grids.csv) with explicit tilts. The [independent check](src/check_quotient_grids.py) uses inverse parity decoding and integer cyclic convolution. It also checks both record moments and the replacement bound on all 65,536 four-by-four relations.
+* The [face calculation](src/quotient_faces.py) measures [local uniqueness and cross-bin recurrence](data/quotient_faces.csv) in three reduced terminal graphs. The [checker](src/check_quotient_faces.py) rebuilds whole links and counts ordered face pairs at each terminal cell. See [pages 27–29](output/pdf/quotient-grids.pdf#page=27) for the weights, units and limitations.
 
 ### Differences of packed trees
 

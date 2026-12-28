@@ -1,0 +1,742 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Recurrence at the exact quotient},pdfsubject={Collatz differences across bins at rank two}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Recurrence at the exact quotient}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Collatz differences at rank two}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{93f3c7e25a60df5825466f04434ab5a247c4a755}{#1}{#2}}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\pair}{\mathbb P_2}
+\newcommand{\pv}{\star}
+\newcommand{\wt}{\mathsf J}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\Mark}{\mathsf M}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fro}{\mathsf F}
+\newcommand{\Tle}{\mathsf T}
+\newcommand{\pre}{\mathsf P}
+\newcommand{\lo}{\log(1-u)}
+\newcommand{\hi}{\log(1+u)}
+\newcommand{\occ}{\mathcal C}
+\newcommand{\calD}{\mathcal D}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Recurrence at the exact quotient\par}
+{\sffamily\large\color{sea}Where locally infrequent Collatz differences can carry weight\par}
+
+\section{When does local rarity bound total probability?}
+A difference can be rare at one base yet recur across many bins. Equation (25) of [1, p.~29] asks for the total probability of two high-scoring continuations of one base against a common reference. We prove aggregate bounds when the available bins are restricted, and give a necessary and sufficient test on what survives. Throughout $M=10^{-6}m$. The hypotheses are the full-depth rank-two population conditions on pages~\pageref{data}--\pageref{weights}.
+
+\callout{\textbf{The strongest two-path test.} Except for exponentially small original probability, the same difference must recur in more than $2^{525M}$ distinct bins while retaining the three keys, the reference, both ends of all fifteen words, and even the exact number of local realizations of that difference. This applies within the event under study. The two ends must agree in the \emph{same} bins. See Theorem~8.}
+
+\begin{itemize}
+\item A block estimate for three rows of genuine Collatz inputs also forces recurrence with eighteen continuations at once. It improves the one-bit count in [4]. The table on page~\pageref{rates} distinguishes the two cuts.
+\item We enforce these properties after repeated deletions. Up to exponentially small probability, every counted pair has over $2^{652M}$ ordered extensions inside the surviving set.
+\item The small graphs on page~\pageref{finite} distinguish recurrence anywhere from recurrence with a prescribed exterior. They do not measure asymptotic rates.
+\end{itemize}
+
+The estimates leave open how much weight the surviving pairs carry. The matching cost $\Tot$ measures information exposed by the other two private words together with the eligible digit entropy left after that exposure [3, p.~4]. In particular they do not prove $\Tot=o(m)$ or the uniform ATG bound. The remaining weighted sum is on page~\pageref{open}. Pages~\pageref{alternative}--\pageref{grids} give an equivalent test using large grids of actual alternative partners at both bins.
+
+\newpage
+\section{The exact integer data}\label{data}
+All logs are binary unless the base is indicated. Put $\alpha=\log 3$, $p=1/\alpha$, $d=\ent(p)$ with $\ent$ binary entropy, and
+\begin{align*}
+ k&=\ceil{pm}, & h&=\floor{m\ent(k/m)}, & D&=3^k,\qquad A=2^{m+h},\\
+ V&=\floor{\frac{D+\floor{kD/(3\cdot2^m)}}{2^h}},&
+ r&=\floor{\log_3(2V+1)}, & G&=3^r,\qquad J=\log G .
+\end{align*}
+Thus $h=dm+O(1)$, $J=(1-d)m+O(1)$ and eventually $50044.46<J/M<50044.48$. A word $X$ of weight $k$ prescribes successive parities for the shortcut map $x\mapsto x/2$ on even inputs and $(3x+1)/2$ on odd inputs. With $W(t)$ the weight strictly before $t$, require $e_t=\alpha W(t)-t\ge0$ at all cuts. Define
+\begin{equation}
+ C(X)=\sum_{t:X_t=1}2^t3^{k-W(t+1)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\quad 0\le\nu<G .
+ \label{division}
+\end{equation}
+Brackets denote least residues. Each summand is at most $D/3$. A bin $z$ and remainder $\nu$ allow $O(m)$ links, each fixing the input $[-C(X)/D]_{2^m}$ and hence all its parities.
+
+\topic{Profiles and keys}
+The common profile prescribes $O(\sqrt m)$ consecutive pieces of lengths $B_i\le\ceil{\sqrt m}$, weights $w_i$ and first height minima. With cut indices $t_i$, set
+\begin{align*}
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e,\qquad
+ l_i=-w_i\log p-(B_i-w_i)\log(1-p),\\
+ S_i&=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i .
+\end{align*}
+Subscripts on sets indicate sums, with $*$ for all pieces. Use $d_*\le520M+o(m)$ and $a_*\le441700M+o(m)$. The local link is (\ref{division}) computed on a piece with local times and weight. A key specifies eight lists of signed local link differences from an anchor and its optional record of costs $a_i$ (page~\pageref{record}). An anchor at that key fixes the entire ordered nine.
+
+\newpage
+\section{Population and sampling law}\label{weights}
+Use the directed class and surviving placements of [1--3,5--6], including all the original key, rectangle and terminal tests. There are $n$ directed key pairs $(K,Q)$ with actual placement counts $U_{KQ}=U_*2^{o(m)}$. The hypotheses used below are
+\begin{equation}
+ nU_*\ge 2^{h+C_*+\ell+724M-o(m)},\quad
+ b_0=125.15,\quad t=40.77,\quad \ell\ge tM .\label{budget}
+\end{equation}
+This is the regime $\eta\ge-o(1)$ of [2, p.~13]. The constants below are for this regime. We recall the other counting inputs explicitly.
+\begin{itemize}
+\item A selected bin contains at most $2^{b_0M+o(m)}$ profile words. A key has at most $2^{S+1276M+o(m)}$ nines. The two early changes cost $C_*+o(m)$ bits given the nine, or at most $C_*+14.9705M+o(m)$ given the six shared words.
+\item Those six include the anchor. With changes and slot choices they determine a row, with at most $2^{42.5M}$ disjoint rank-two families, each of size in $[2^\ell,2^{\ell+1})$ in the band. The initial private triple $P$ fixes its family in the row. Orders and witnesses have the conventions of [5--6].
+\item A first placement $\omega$ has base $B$ comprising $K$, the six, $P$, changes, slots, family, direction $v$ and bin. All twelve words have the same exact $z$. The partner triple $Y$ satisfies
+\begin{equation}
+          \nu(Y_i)-\nu(P_i)=v_i g,\qquad 0<g<G .\label{gap}
+\end{equation}
+The oriented primitive $v$ has nonzero entries of modulus $\le 2^{2M+1}$ from two normals of height $\le 2^M$. For fixed $B$, $g$ determines $\omega$ up to polynomial multiplicity.
+\end{itemize}
+Choose $K$ with probability $T_K/n$ for its $T_K$ partners. Independently twice at $K$ choose a uniform partner followed by a uniform placement of that pair. Denote the two draws by $\omega,R$. The reference $R$ has its own base. Put $F=(B,R)$ and let $p_F$ denote the original conditional law of $\omega$.
+
+\newpage
+\section{What is being averaged?}\label{tests}
+Write $\prob_q$ for sampling $F$ as above and then $q$ independent draws from $p_F$. In particular $\prob_1$ is the original comparison law. These draws have the same $B$ and $R$. All scores and gates are frozen under $\prob_1$.
+
+Use $E_a$ exactly as in [1, pp.~18--20], including the schedule and arithmetic rank tests $\mathcal G_a$. Here is the score convention. At rank $j<r$ count ones from the right, starting at zero, and write $\tau_j$ for the time of one $j$ in the pivot word, with pivot $\pv$ the first $3\nmid v_\pv$. In $\mathbb F_3$,
+\[
+ s_j=(-1)^{\tau_j(P_\pv)}/v_\pv,\quad
+ O_j=(2^{\tau_j(Y_\pv)}-2^{\tau_j(P_\pv)})/v_\pv,\quad d_j'=c_j+O_j .
+\]
+Here $d_j'$ is trit $j$ of $[Ag]_G$, $O_j\in\{0,s_j\}$ and $c_j$ is known from $B$ and earlier pivot times. Let $t_j$ be the smaller digit mass given that past. Withhold the last $L-1$ times of the past, or all if shorter.
+\begin{itemize}
+\item The first gate requires positive mean $t_j$ given the shortened past, with at least a $1-\epsilon$ fraction of that mean at the actual $c_j$.
+\item Given $K$ and the reference cells $(O,d')$ before that same cutoff, the reference must hit $\{(0,c_j+s_j),(s_j,c_j)\}$ with probability at least $1-\epsilon$ and actually hit it.
+\end{itemize}
+For the joint mark $\Mark_j$ put $\wt=\sum_j\Mark_j\ent(t_j)$ and $E_a=\mathcal G_a\cap\{\wt\ge3aM/4\}$. Let $\calD_a$ exclude the prescribed lists of [1, Theorem~12], each of size at most $2^{aM}$, in $2^{o(m)}$ tests per $F$. That theorem gives
+\begin{equation}
+ Q_a=\pair(E_a^{(1)},E_a^{(2)},\calD_a)
+       =\E p_F(E_a)^2+O(2^{-\Omega(m)}) .\label{target}
+\end{equation}
+We use only this identity and its threshold implication from [1]. All our bin estimates work for arbitrary subevents, including this one.
+
+\newpage
+\section{An aggregate bound for individual gaps}\label{scalar}
+\topic{Lemma 1. The original atoms}
+Let $N_B$ count the placements with base $B$. Up to $2^{o(m)}$ factors, the first marginal has atoms at most $1/(nU_*)$ and the conditional law has atoms at most $1/N_B$. In fact the first atoms equal $1/(nU_{KQ})$, and conditioning additionally on $R$ costs nothing once $K$ is known. Put $\sigma=84.3705$. Then
+\begin{align}
+ \prob_1(N_B<2^{tM})&\le 2^{-.0095M+o(m)},\label{small}\\
+ \max_x\prob_1(X=x)&\le 2^{-h+\sigma M+o(m)}\label{marg}
+\end{align}
+for the anchor or one private partner word $X$.
+
+\textbf{Proof.} Give the anchor in $h+O(1)$ bits by the weight bound, then the five other shared words in its bin, changes, family and $P$. By (\ref{budget}) this gives at most $nU_*2^{-40.7795M+o(m)}$ bases, proving (\ref{small}). For a fixed anchor add one partner word. For a fixed partner word give all six shared words instead. The single partner remainder determines $g$ once $P$ is given. In both counts $6b_0+14.9705+42.5-724=\sigma$. \hfill$\square$
+
+\topic{Proposition 2. A difference supported on few quotients}
+On large bases $N_B\ge2^{tM}$ let $H$ be any pair event and let $d_H(w)$ count the distinct bins in $H$ with $\Delta=g_1-g_2=w$. Then
+\begin{equation}
+ \pair(H,\ d_H(\Delta)\le 2^x)
+       \le 2^{x+J-h+(\sigma+b_0-t)M+o(m)} .\label{onebin}
+\end{equation}
+Indeed, in each bin choose the first pivot word and apply (\ref{marg}). At every resulting $F,\omega_1$, the value $w$ fixes $g_2$ and hence costs conditional probability at most $2^{-tM+o(m)}$. There are fewer than $2G$ signed values. Thus $x=899740M$ costs at most $2^{-2M+o(m)}$ in total. Different $F$ may supply different witnesses.
+
+\newpage
+\section{The same quotient at two cuts}\label{cuts}
+Use the front $\Fro$ through the last fine cut at or before $J$, and the tail $\Tle$ from the last fine cut with at least $r$ ones left. Write $\pre$ for everything before $\Tle$ and $e$ for the height at its start. Then $0\le e\le d_{\pre}$, and with $a_0=-\log(1-p)<1.439$ the respective lengths $B'$ and weights $w$ satisfy, up to $o(m)$,
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Segment&$B'$&$w$&Bernoulli cost $l$\\
+\midrule
+$\Fro$&$J$&$\ge pB'$&$\le dJ$\\
+$\Tle$&$J+e$&$pJ$&$dJ+a_0 e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This follows by subtracting heights and allowing one piece for rounding. All earlier contributions to (\ref{division}) vanish modulo $G$ on the tail. Its literal words supply their remainders.
+
+\topic{The binary inputs for $q+1$ columns}
+Column zero is $P$ and columns $1,\ldots,q$ are $Y^{(j)}$. Choose an index $i$ with $v_i$ odd. It can differ from the ternary pivot. At either segment let $X_{lj}$ denote the local binary input of row $l$ and column $j$, modulo $2^{B'}$. Put $R_l=X_{l0}$, $T_j=X_{ij}-R_i$. Then
+\begin{equation}
+ X_{lj}=R_l+c_lT_j+b_{lj}\pmod{2^{B'}},\qquad c_l=v_l/v_i .
+ \label{array}
+\end{equation}
+Here $T_0=0$, $b_{l0}=b_{ij}=0$. The offsets collectively cost at most $2q(2M+e')+o(m)$ bits, where $e'=0$ on $\Fro$ and $e'=e$ on $\Tle$.
+
+To see this, let $D_l=C(Y_l^{(j)})-C(P_l)$. By the common quotient, $v_iD_l-v_lD_i$ is a multiple of $D$. Removing contributions before the segment and shifting times down by its starting time $s$ gives an integer multiple of $3^{k-W(s)}$ for the remaining suffix, since $2$ is a unit there.
+
+\newpage
+\section{A block bound for the three rows}\label{moment}
+Every link of the remaining suffix divided by $3^{k-W(s)}$ is bounded by $m2^{e'}$, by survival. Denote the resulting integer for the linear combination on page~\pageref{cuts} by $Q_{lj}$. It is $O(m2^{2M+e'})$. Reducing the binary input identity modulo $2^{B'}$ gives (\ref{array}) with $b_{lj}=-Q_{lj}/v_i$. The front uses only the low input bits of the whole word. This proves the stated charge for all $2q$ offsets.
+
+\topic{Lemma 3. An exact comparison for any block length}
+On $H_b=\mathbb Z/2^b$ use uniform averages, $n'=q+1$, and let $f\ge0$ be any function. For independent uniform $r_l,y_j$ on $H_b$, arbitrary odd $a_{lj},\rho_l$ and shifts $d_{lj}$,
+\begin{align}
+ \E\prod_{l=1}^3\prod_{j=0}^q f(a_{lj}(r_l+\rho_l y_j)+d_{lj})
+ &\le M_b(f,q),\label{holder}\\
+ M_b(f,q)&=\E_{s,t}\left(\E_x f(x)f(x+s)f(x+t)\right)^{n'}.\nonumber
+\end{align}
+Equality holds with unit coefficients and zero shifts.
+
+\textbf{Proof.} Average the columns over their $y_j$ first. Apply H\"older with exponent $n'$ to the resulting functions of the three rows. In each factor, change variables separately in the three $r_l$ by their affine bijections. Its $n'$th power is of the form
+\[
+ \E_r\left(\E_y\prod_{l=1}^3 f(r_l+\beta_l y)\right)^{n'}
+   =\E_{y_0,\ldots,y_q}\prod_{l=1}^3
+        \left(\E_x\prod_{j=0}^q f(x+\beta_l y_j)\right)
+\]
+with each $\beta_l$ odd. Apply H\"older again, this time with exponent three. Multiplication by each $\beta_l$ permutes the entire $y$ vector, so the bound equals the expression with all three $\beta_l=1$. Expanding the cube and subtracting the first row from the other two gives $M_b$. Both applications are equalities in the stated case. \hfill$\square$
+
+\newpage
+\section{From one block to a genuine word}\label{iterate}
+Give $R_1,R_2,R_3,T_1,\ldots,T_q$ in (\ref{array}) independent uniform inputs. We may also give $T_0$ a fresh uniform value by subtracting $c_lT_0$ from every $R_l$ and adding $T_0$ to every other column input. The array is unchanged, and all new free variables are independent by a bijective change of variables.
+
+Write $c_l=2^{s_l}\rho_l$ with $\rho_l$ odd and $0\le s_l\le2M+1$. Reveal the low $s_l$ bits of each row. After $t'$ more bits of every row and $t'$ bits of every column, reveal a fresh block of $b$ bits $r_l,y_j$. By (\ref{array}), the block of cell input starting at $s_l+t'$ has the form $r_l+\rho_l y_j$ plus a known shift. Its preceding parities are known. Iterating the shortcut map to that time multiplies its new block by the odd integer $3^{W(s_l+t')}$ and adds a known shift modulo $2^b$. Here $W$ is local to the cell. Lemma~3 applies conditionally with all past carries fixed.
+
+For $0<u<1$ define
+\begin{equation}
+ \begin{gathered}
+ f(x)=(1+u)^{w_b(x)}(1-u)^{b-w_b(x)},\\
+ R_b=\frac1b\log M_b(f,q),\qquad K_u=p\hi+(1-p)\lo .
+ \end{gathered}
+ \label{tilt}
+\end{equation}
+Here $w_b(x)$ is the number of odd shortcut steps in the first $b$ steps. The parity bijection gives $\E f=1$ and hence $R_b\ge0$ by Jensen. There are $L'=3(q+1)$ cells. After all complete common blocks, at most $2M+O(b)$ positions per cell were skipped. With $b$ fixed, the expected product of the weights of all bits is therefore at most
+\[
+                 2^{B'R_b+2L'M\hi+o(m)} .
+\]
+On success each cell has weight $w$, contributing $2^{w\hi+(B'-w)\lo}$. This calculation uses independence only in the uniform count of free inputs. The original partner law need not give any independent bits.
+
+\newpage
+\section{Counting signatures in one bin}\label{signatures}
+Retain all private triples. Either keep all six shared words or omit them all. Let $o$ be the number omitted, $c=6-o$, $N=c+L'$. At fixed direction the log count of literal arrays on the segment is bounded by $C_q(e')+o(m)$, where
+\begin{align}
+ C_q(e')={}& c(dJ+a_0 e')+(q+3+R_b)(J+e')+2q(2M+e')\nonumber\\
+     &+2L'M\hi-L'\{J K_u+e'\lo\} .\label{cost}
+\end{align}
+Indeed there are $q+3$ free input words, and the $c$ other strings cost at most their Bernoulli information. Apply page~\pageref{iterate} and include all offsets. Giving the direction separately costs at most $6M+o(m)$ via the normals.
+
+\topic{Lemma 4. What to keep beyond the literal words}
+Use a retained slot as root. The front signature includes the direction, prefixes of all $N$ words and their full signed integer link differences from the root. The tail signature includes the direction, the $N$ tails and their signed \emph{piecewise} link differences over the entire word. Their respective additional costs beyond the direction and literal array are
+\begin{equation}
+            o(m),\qquad (N-1)(d_{\pre}-e)+o(m).\label{back}
+\end{equation}
+At a specified bin either signature recovers the retained words with $2^{o(m)}$ ambiguity.
+
+\textbf{Proof for the tail.} The remainders give the full signed differences modulo $D$, with $O(m)$ lifts each. Subtract the tail contributions and divide out the tail power of three. Peel the remaining pieces from the right. For a piece $i$ the remaining difference is
+\[
+        3^{w_i}D_{\rm earlier}+2^{t_i}D_i .
+\]
+Thus $D_i$ is fixed modulo $3^{w_i}$. Each local link is at most $m2^{B_i+d_i}$ by the local minimum. The lift charge is at most $B_i+d_i-\alpha w_i+O(\log m)$ bits. It telescopes to $d_{\pre}-e+o(m)$. With the bin known use (\ref{division}) directly for each word. \hfill$\square$
+
+\newpage
+\section{The spacing at the front}\label{spacing}
+\topic{Completion of Lemma 4}
+We recall the short-prefix argument of [4, Lemma~6]. Fix two prefixes of length $B'=J+O(\sqrt m)$. Each completion in a common bin has a signed remainder gap in $(-G,G)$. For two such completions let $n'$ be the difference of their gaps and $W$ the difference of their full signed link differences. With $X=An'$,
+\[
+             D\mid X-W,\qquad 2^{B'}\mid W,\qquad |W|\le2mD .
+\]
+The binary divisibility uses the common full weight and the fixed initial parities. For $n'\ne0$, $W\ne0$ since $0<|n'|<2G<D$.
+
+For any fixed $\delta>0$, gaps at distance at most $2^{B'-\delta m}$ are eventually identical. Indeed the product for the two-dimensional $S$-adic Subspace Theorem with forms $(X,W)$ at infinity and at two, and $(X,X-W)$ at three, is at most
+\[
+          |XW|\,2^{-m-h-B'}D^{-1}
+                \le 2m|n'|\,2^{-B'} .
+\]
+This is exponentially small in $m$ and the integral height is at most $2^{O(m)}$. The finitely many exceptional rational lines are impossible along an infinite sequence because $W/X\ne0$ tends to zero. Here we use the usual integer-vector version of the theorem [8]. Packing the gaps in $(-G,G)$ and then letting $\delta\downarrow0$ gives $2^{o(m)}$ choices. Each permits only $O(m)$ lifts. The estimate is uniform and ineffective.
+
+Compare words with one fixed prefix in a specified bin to a representative there. The argument bounds their number by $2^{o(m)}$. Thus a front signature fixes its root up to that multiplicity in a given bin, and then fixes every other link. This proves Lemma~4. \hfill$\square$
+
+\topic{Adding the full histories}
+At the front we can also keep all the piecewise differences at a cost of at most $(N-1)d_*+o(m)$. Use the right-to-left argument on page~\pageref{signatures} starting from the full integer differences. The sum per edge is $d_*-e_m\le d_*$.
+
+\newpage
+\section{Aggregate probability across bins}\label{rates}
+\topic{Theorem 5. Recurrence of projected arrays}
+Let $H$ be any subevent of $\prob_q$ on the large bases. In either signature include the slot conventions. Let $D_H$ be the number of distinct bins of the current signature within $H$. Then
+\begin{equation}
+          \prob_q(H,\ D_H\le 2^x)\le 2^{x-X+o(m)},\label{charge}
+\end{equation}
+where, writing $c_{\rm cut}$ for the respective expression below,
+\begin{align*}
+ X&=h+724M+\ell+(q-1)tM-6M-o b_0M-c_{\rm cut},\\
+ c_{\rm front}&=C_q(0),\\
+ c_{\rm tail}&=\max_{0\le y\le520M}\{C_q(y)+(N-1)(520M-y)\}.
+\end{align*}
+Here $o$ is the number of omitted words. The table gives conservative lower bounds on $X/M$ with $b=8$ and the tilts in thousandths. Negative entries indicate no saving by this estimate.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$q$&Omitted&$1000u_{\Fro}$&$1000u_{\Tle}$&Front&Tail\\
+\midrule
+2&0&241&231&436901&425907\\
+11&0&176&173&38340&9880\\
+12&0&172&168&$-6808$&$-37111$\\
+17&6&154&151&50272&15389\\
+18&6&151&148&4513&$-32165$\\
+19&6&149&146&$-41335$&$-79793$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.} Count signatures by (\ref{cost}) and Lemma~4. At each bin fill omitted slots at cost $o b_0M+o(m)$ and use the initial nine for the changes at cost $C_*+o(m)$. These data determine the placements. Sum the reference law at the recovered $K$ to at most one. The remaining atom is at most $(nU_*)^{-1}2^{-(q-1)tM+o(m)}$ by Lemma~1. Substitution proves (\ref{charge}). The table is certified as described on page~\pageref{cert}. \hfill$\square$
+
+\newpage
+\section{Why use eight bits?}\label{chart}
+For $b=1$ the fair input has weight $1+u$ or $1-u$. The exact constant of Lemma~3 reduces to the sign average of [4],
+\[
+           M_1=\frac{(1+3u^2)^{q+1}+3(1-u^2)^{q+1}}4 .
+\]
+For several bits the shifts act on genuine shortcut inputs modulo $2^b$. Even though we have allowed arbitrary initial carries, the successive parities inside the block all come from those same inputs. This improves the count enough to change its sign at $q=18$.
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.0004cm,font=\sffamily\small]
+\foreach \y/\lbl in {-5000/$-5000$,0/$0$,5000/$5000$}{
+ \draw[slate!28] (.55,\y)--(11.25,\y);
+ \node[anchor=east,text=slate] at (.48,\y) {\lbl};}
+\foreach \x/\y/\bval/\uval in {1.7/-5614/1/142,4/-1432/3/147,6.3/89/4/147,8.6/1430/5/149,10.9/4513/8/151}{
+ \ifnum\y<0
+  \fill[slate!83] (\x-.57,0) rectangle (\x+.57,\y);
+  \node[below,text=ink] at (\x,\y){$\y$};
+ \else
+  \fill[sea] (\x-.57,0) rectangle (\x+.57,\y);
+  \node[above,text=sea] at (\x,\y){$+\y$};
+ \fi
+ \node[text=ink] at (\x,-7870) {\bval};
+ \node[text=slate] at (\x,-9500) {.\uval};
+}
+\draw[ink,thin] (.55,0)--(11.6,0);
+\node[anchor=east,text=ink] at (.48,-7870) {$b$};
+\node[anchor=east,text=slate] at (.48,-9500) {$u$};
+\end{tikzpicture}
+
+{\small\color{slate}Certified lower bounds on $X/M$ for the front, eighteen partners and the six shared words omitted. Each bar uses the displayed tilt.}
+\end{center}
+For example, with $q=18$ the array contains $57$ private words. Its front cost at $b=8$ is below $946143M+o(m)$. A signature seen in at most $2^{4500M}$ bins thus contributes to an exceptional set of total probability at most $2^{-13M+o(m)}$. This statement sums over all such signatures. A negative entry for $q=19$ does not imply that an example exists.
+
+\newpage
+\section{How many tails can one key have?}\label{tailkey}
+We next keep both cuts on the same two draws. Let $z_K$ be the number of possible anchor tails in the original terminal table of $K$ before intersecting it with other keys. We may even count all tails compatible with the profile, records and common quotient of that nine. We only consider keys which occur.
+
+\topic{Lemma 6. Large terminal tables have small total key mass}
+For $s>552$,
+\begin{equation}
+             \prob_1(\log z_K>S_{\Tle}+sM)
+                     \le 2^{-(s-552)M+o(m)} .\label{tails}
+\end{equation}
+\textbf{Proof.} Any literal nine on the tail determines the tail portion of its key, including the anchor records there. Within a given tail key every different anchor tail gives a different literal nine. There are at most $2^{9l_{\Tle}}$ such nines altogether. Thus the number of possible tail keys in the bad set is at most
+\[
+         2^{9l_{\Tle}-S_{\Tle}-sM}
+           =2^{8(B_{\Tle}+d_{\Tle})+a_{\Tle}-sM}.
+\]
+An occurring tail key fixes the eight remainder gaps. Indeed the local differences give the corresponding signed label differences modulo $D$, and the quotient puts the gaps in $(-G,G)$, with $2G<D$. This works even if different compatible tails have different anchor remainders. The reverse lift argument of Lemma~4 therefore costs at most $8(d_{\pre}-e)+a_{\pre}+o(m)$ for the rest of the key. Since $B_{\Tle}=J+e+o(m)$ and $h-S=8(J+d_*)+a_*+O(1)$, we have at most $2^{h-S-sM+o(m)}$ bad keys.
+
+For each $K$, give one of its $2^{S+1276M+o(m)}$ or fewer nines, changes at cost $C_*+o(m)$ and a partner in its family at cost $\ell+O(1)$. Lemma~1 and (\ref{budget}) give
+\[
+                  \prob_1(K)\le 2^{-h+S+552M+o(m)} .
+\]
+Multiplying proves (\ref{tails}). \hfill$\square$
+
+This is a bound on the original marginal. It is valid under any of the $\prob_q$ laws since none changes the distribution of $K$.
+
+\newpage
+\section{An anchor record at both ends}\label{record}
+Group the ones of the anchor by fours from the virtual position $-1$. Record lengths of groups with preceding and final endpoints in one piece, and the positions of the remaining ones as in [7, p.~3]. For these internal groups take $a_i$ to be the floor of their summed $-\log\pi(b)$ on piece $i$, with
+\[
+             \pi(b)=\binom{b-1}{3}p^4(1-p)^{b-4},\quad b\ge4 .
+\]
+The number of records on pieces $I$ is at most $2^{a_I+o(m)}$ by summing their product probabilities and encoding the boundary data separately. If records are omitted all $a_i=0$.
+
+\topic{Lemma 7. A joint lower bound when records are used}
+Outside exponentially small probability, for $I=\Fro,\Tle$,
+\begin{equation}
+ a_I\ge21100M,\qquad
+ a_{\Fro}+a_{\Tle}\ge43380M+0.4e .\label{recordbound}
+\end{equation}
+\textbf{Proof.} By (\ref{marg}) the anchor law has density at most $2^{\sigma M+o(m)}$ relative to independent bits of bias $p$. Extend those bits infinitely, so the lengths of successive groups are independent with law $\pi$. Each segment has at least $7893M$ internal groups eventually since $pJ/4>7893M$ with linear slack. Only $O(\sqrt m)$ groups meet piece boundaries. Any ambiguity in the group indices costs $2^{o(m)}$ possible masks by the profile and this boundary count.
+
+Here are two bounds certified on page~\pageref{cert},
+\begin{equation}
+ \log\sum_b\pi(b)^{6/5}<-.5462,\qquad
+ \log\sum_b\pi(b)^{6/5}2^{.08 b}<-.04786 .\label{mgf}
+\end{equation}
+For one segment, use the first bound and Markov on $2^{-a_I/5}$, charging the floors by $o(m)$. The bad probability has log at most
+\[
+          (\sigma+21100/5-7893\cdot .5462)M+o(m)<-6M
+\]
+eventually. A fixed mask may be tested under independent bits by dropping the conditions that made the mask occur.
+
+\newpage
+\section{Keeping a key and a reference fixed}\label{keytest}
+\topic{Completion of Lemma 7}
+For both segments take all groups covering the two ranges of bits, including partial groups and, if needed, the first group ending after $m-1$. With the fixed profile the two ranges are separated by many complete groups. The sum of their lengths is at least $2J+e-o(m)$. Boundary groups need not contribute to the record. Charge each of those by $\E_\pi 2^{.08 b}<\infty$, in total $2^{o(m)}$. Apply the second bound in (\ref{mgf}) on the internal groups. The log probability of failure of the joint inequality is at most
+\begin{align*}
+ &\sigma M+(43380M+.4e)/5-.08(2J+e)\\
+ &\hspace{25mm}{}-15786\cdot .04786M+o(m)<-2M .
+\end{align*}
+The $e$ terms cancel. This proves Lemma~7. \hfill$\square$
+
+\topic{A first application to the same three keys}
+Take $q=2$, $o=0$. Keep all piecewise histories, the full record and thus the ordered keys $K,Q_1,Q_2$. In a front signature add $14d_*+o(m)$ bits for the histories by page~\pageref{spacing}. A tail signature already has them. In either case the observed anchor segment gives its part of the record. Charge at most $420600M+o(m)$ for the rest by Lemma~7, or zero if omitted.
+
+We can additionally fix the actual reference $R$ for the recurrence test. Once $K$ is determined by a signature, do the count in (\ref{charge}) separately for each $R$, then sum with its original probability given $K$. The bad bins may depend on $R$. This works because the bound on the number of placements per bin is uniform in $R$.
+\[
+\begin{array}{lrr}
+ &\text{front}&\text{tail}\\
+ \text{lower bound on }X/M\text{ after these charges}
+     &436901-14\cdot520-420600&425907-420600\\
+     &9021&5307
+\end{array}
+\]
+In particular the cutoffs $9000M$ and $5300M$ in (\ref{charge}) cost exponentially small total probability. These two separate conclusions alone do not give a common set of bins.
+
+\newpage
+\section{Simultaneous recurrence of a local count}\label{both}
+For a signed value $w$ use the full, original ordered multiplicity
+\[
+          n_B(w)=\#\{(\omega,\widetilde\omega)\text{ at }B:
+                            g(\omega)-g(\widetilde\omega)=w\}.
+\]
+These counts include placements outside the event being tested. Write $V_i$ for the variation score of path $i$ from [1, p.~14]. For clarity, put $\tau_{-1}=m$, $q_j=\floor{(\tau_{j-1}-\tau_j-1)/2}$ at the pivot, and use fixed forecasts $\pi_j$ for $q_j$ given $F$, earlier times and the current digit. Then $V_i$ sums $1-2\pi_j(q_j)+\sum_y\pi_j(y)^2$ over $j<r-1$.
+
+\topic{Theorem 8. Both cuts, including the local multiplicity}
+For any pair event $H$, form the following data for each of its pairs.
+\begin{enumerate}
+\item Keep $K,Q_1,Q_2$, the slot conventions, $v$, $R$ and the actual front and tail of all fifteen slots. These fix both $g$ values and their difference.
+\item On the two change axes keep both the original and replacement anchor pieces, so the changes themselves agree.
+\item Keep the two integers $N_B$ and $n_B(\Delta)$.
+\end{enumerate}
+Let $D_H^{(i)}$ count different bins in $H$ with identical data through item $i$. Then
+\begin{equation}
+ \boxed{\displaystyle
+   \pair\big(H,\ D_H^{(i)}\le 2^{x_i M}\big)\le 2^{-\Omega(m)},
+           \qquad (x_1,x_2,x_3)=(870,770,525).}\label{joint}
+\end{equation}
+Items 2 and 3 use the balanced axes of [6, Proposition~3], with $C_*\le100M+o(m)$. For other axes use the actual cost in the proof.
+
+\textbf{Proof.} First delete the exceptional sets of (\ref{small}), Lemma~6 at $s=553$ and Lemma~7. This can only decrease bin supports. Start with the front estimate of Theorem~5 and add the histories. Its remaining exponent in units of $M$ is at least $436901-14\cdot520=429621$. The actual additional log cost of the records and tail is at most
+\[
+                 a_*-a_{\Fro}+S_{\Tle}+553M+o(m).
+\]
+Indeed once the record is given, all three keys are known. Choose an anchor tail from $K$ by Lemma~6. Its piecewise differences with every other slot fix all their tails. Only one table is charged.
+
+\newpage
+\section{The margin in the joint count}\label{margin}
+Use $S_{\Tle}=9l_{\Tle}-8(B_{\Tle}+d_{\Tle})-a_{\Tle}$. For the recorded case the preceding charge is bounded above, to $o(m)$, by
+\begin{align*}
+ &441700M-(a_{\Fro}+a_{\Tle})+(9d-8)J+(9a_0-8)e+553M\\
+ &\qquad\le (441700-43380+553)M+(9d-8)J+(9a_0-8-.4)e .
+\end{align*}
+Without records the first two terms on the first line are replaced by zero, which is cheaper. Subtracting the displayed upper bound from $429621M$ leaves more than $877M$ by $e\le520M+o(m)$ and the certified constants. This proves the first assertion, summing over $R$ as on page~\pageref{keytest}.
+
+For item 2, the two axes together have at most $2^{C_*+o(m)}$ possible original anchor strings at $K$ and as many replacements. Indeed the local list sizes multiply on these early pieces, with the nonzero restriction on each change costing only $o(m)$ in the log. Each of 20,000 axes was balanced for this sum, and the total over all axes is at most $m+o(m)$, giving $C_*\le100M+o(m)$. Fixing both strings now determines the changes, saving the $C_*$ charge per bin in Theorem~5. Thus the net extra charge is at most $100M+o(m)$.
+
+For item 3, $N_B\le2^{b_0M+o(m)}$ by giving one partner word in the bin. For each initial placement $\omega$, specifying the difference fixes the second $g$ and leaves only polynomial ambiguity, hence $n_B(\Delta)\le N_B\,2^{o(m)}$. The two counts cost at most $2b_0 M+o(m)$ together. We have
+\[
+                    877-100-2\cdot125.15=526.70>525.
+\]
+This proves (\ref{joint}). \hfill$\square$
+
+\callout{In the low-variation case $V_1,V_2\le1.002M$ of [1, Corollary~9], outside exponentially small probability $n_B(\Delta)<N_B2^{-1.606M}$. Theorem~8 forces the very same low count to recur across bins. This last ratio requires the additional variation condition.}
+
+\newpage
+\section{A simultaneous test on eighteen paths}\label{core}
+Start with $\prob_{18}$. Require $E_a$ on every draw and $\calD_a$ on every ordered pair. Keep large bases, the record and key bounds of Lemmas~6--7 with $s=553$, and distinct $g$ values. We can require disjoint partner triples across the draws. Given one word in another triple and a position in the new one, equality fixes the new $g$ by (\ref{gap}). Lemma~1 bounds these coincidences by exponentially small probability. Retain all original tests and weights.
+
+For every ordered projection of the eighteen draws, apply the indicated rules to the currently surviving tuples. Remove all tuples through a signature once its projected bin count is at most $2^{xM}$, with the following choices of $x$.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Size & Data kept & Front & Tail\\
+\midrule
+2 & Theorem~5, all words &436890&425900\\
+2 & Also three keys and $R$ &9000&5300\\
+11 & Theorem~5, all words &38330&9870\\
+17 & Theorem~5, private only &50260&15380\\
+18 & Theorem~5, private only &4500& ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also apply Proposition~2 with $x=899740M$ and all three joint tests of Theorem~8 to each ordered pair. Unless explicitly retained, the reference may vary between bins.
+
+\topic{Completion at a single base}
+For each ordered pair including $F$ and both actual placements, also delete its remaining tuples if the conditional probability of completing it by the other sixteen draws is at most $2^{-.1M}$. Use the original product $p_F^{\otimes16}$ for this probability. Continue until no rule applies and project the result onto the first two draws, keeping $F$. Call this set $\occ_a$.
+
+The process is finite. A set satisfying the rules is contained in every intermediate set by induction, since no count can decrease when the ambient set is enlarged. Thus the final set is independent of the order of deletions.
+
+\newpage
+\section{How much probability can deletion cost?}\label{survival}
+\topic{Theorem 9. An equivalent surviving population}
+For each sufficiently small fixed $a>0$,
+\begin{equation}
+              0\le Q_a-\pair(\occ_a)\le2^{-\Omega(m)}.\label{coreeq}
+\end{equation}
+Every pair in $\occ_a$ has more than $2^{652M}$ different ordered vectors of sixteen additional shifts giving surviving tuples at its own $F$.
+
+\textbf{Proof.} The mass of the initial product with all eighteen draws in $E_a$ removed by any additional requirement is exponentially small. This follows for the ordered pair lists by (\ref{target}) and a union bound on the original marginals. It follows for the other requirements by the estimates on page~\pageref{core}.
+
+For each projection and test, collect the projected points actually charged at deletions of that type. Each signature is charged only once, with at most the prescribed number of bins in this collected event. The total lost mass is bounded by its projected marginal, which is exactly $\prob_q$. Use (\ref{onebin}), (\ref{charge}), page~\pageref{keytest} and (\ref{joint}). There are constantly many projections. For the completion test each ordered pair of placements is charged only at its first failure. Integrate against $\pair$ to pay at most $18\cdot17\cdot 2^{-.1M}$ over all rounds.
+
+Let $y_F$ be the conditional probability of a pair counted in $Q_a$ but missing from $\occ_a$. The original mass extending such pairs by sixteen draws in $E_a$ is at least
+\[
+       \E y_F p_F(E_a)^{16}\ \ge\ \E y_F^9\ \ge\ (\E y_F)^9 ,
+\]
+since $y_F\le p_F(E_a)^2$. Every such extension was lost. This proves (\ref{coreeq}). Each fixed additional shift vector has conditional probability at most $2^{-16tM+o(m)}$ by Lemma~1. The completion rule and $16t-.1>652$ prove the last claim. \hfill$\square$
+
+The same reasoning permits extra exclusions on a pair whenever their original probability there is exponentially small. For example, apply [1, Corollary~9] whenever both variation scores meet its hypotheses.
+
+\newpage
+\section{Resampling the middle at the same difference}\label{resample}
+Let $\Sigma$ consist of the data through item 3 of Theorem~8. Draw $\Sigma$ under the full $\pair$ law, then take two independent realizations $U,U'$ from the original pair law conditional on that $\Sigma$. Write $z,z'$ for their respective bins. The sampling of $U'$ includes its own first base. It retains the common reference, and every gate is still computed at its actual base.
+
+\topic{Corollary 10. A uniform conditional list exclusion}
+Given $\Sigma,U$, prescribe any list of at most $2^{525M}$ possible bins for $U'$. Its average success probability is at most $2^{-\Omega(m)}$.
+
+\textbf{Proof.} At each $\Sigma$, the best such list is a list of the most probable bins under the conditional law. It is independent of $U$ because of conditional independence. Apply (\ref{joint}) to the event of hitting that list. Its own support within each $\Sigma$ is at most the list size. \hfill$\square$
+
+In particular we can require both
+\begin{equation}
+ |z-z'|>2^{520M},\qquad
+ \text{each of the fifteen corresponding words differs in more than $30M$ bits}
+ \label{far}
+\end{equation}
+at exponentially small cost. An interval of that radius has fewer than $2^{525M}$ integers eventually. For each word an entire Hamming ball gives at most $2^{m\ent(30\cdot10^{-6})+o(m)}<2^{495M}$ bins, since a word determines its bin. Take a union over slots. Denote (\ref{far}) by $D_{\rm far}$.
+
+\topic{The arithmetic of these two realizations}
+The two realizations differ only in the middle, off the two axes. For each piece $i$, the anchor link changes by an integer $u_i$. Every one of the fifteen local links changes by exactly $u_i$ since the three keys are unchanged. All remainders agree between the two realizations, slot by slot. Consequently
+\begin{equation}
+          \sum_i 2^{t_i}3^{k-W(t_{i+1})}u_i
+                      \equiv A G(z'-z)\pmod D .\label{move}
+\end{equation}
+The same additions also respect the changed corners because the original and replacement pieces on the two axes were fixed. Actual membership in both tables and the surviving graph is required throughout.
+
+\newpage
+\section{Opposite digits at one rank}\label{opposite}
+The remaining mass admits a test using different bins in (\ref{move}) and \emph{one common rank}. A gate can have a very small minority probability, so a bare count of disagreements would give the wrong weights.
+
+At the detailed pivot past of a path $\omega$, let $p_j(b)$ be the original conditional chance that $O_j=b s_j$, $b=0,1$. Define
+\begin{equation}
+       W_j^b(\omega,R)=\Mark_j\ind_{O_j=b s_j}\frac{t_j}{p_j(b)},
+ \qquad W_j(U)=W_j^0(\omega_1,R)\,W_j^1(\omega_2,R) .\label{thin}
+\end{equation}
+Use zero for undefined ratios. The weights lie in $[0,1]$. A positive $W_j$ requires different sign terms $O_j=0,s_j$ and different digits on the two continuations. Indeed $s_j$ is fixed by $P,v$. At that sign the actual reference cell determines the unique $c_j$ whose complementary pair contains it. Both marked paths must use that same carry. One comparison agrees with the reference in digit alone and the other in sign term alone.
+
+\topic{A bound valid after selection}
+Use a uniform $j<r$ independent of all draws. Set
+\[
+ X_a=\E[\ind_{\occ_a}(U) W_j(U)],\qquad
+ \mu_a=\frac1r\sum_{j<r}\E_{\prob_1}[\ind_{E_a}\Mark_j t_j].
+\]
+Then
+\begin{equation}
+       X_a\ge\mu_a^2-r^{-1/2}-2^{-\Omega(m)},\qquad
+       \ent(\mu_a)\ge\frac{3a}{4\cdot31576} Q_a .\label{score}
+\end{equation}
+For the second inequality, $\ent$ is concave, $\ent(0)=0$ and $\prob_1(E_a)\ge Q_a$. Apply Jensen to $\ind_{E_a}\Mark_j t_j$, use the definition of $E_a$ and $r\le31576M$.
+
+For the first, put $T_j=\Mark_j t_j$ on one path. At the two detailed pasts and $F$, the conditional mean of $W_j$ is $T_j^{(1)}T_j^{(2)}$ by independence and predictability. Center before any selection.
+
+\newpage
+\section{An equivalent cross-bin estimate}\label{open}
+The centered terms are bounded martingale differences as the two times at each rank are revealed. Their average has second moment at most $1/r$, so inserting $\ind_{\occ_a}$ changes the comparison between the two averages by at most $r^{-1/2}$. For the product of $T_j$'s replace $\occ_a$ by the two $E_a$ events by (\ref{target}) and (\ref{coreeq}), with exponentially small error. The resulting mean is
+\[
+             \E_{F,j}\left(\E_{p_F}[\ind_{E_a}T_j]\right)^2\ge\mu_a^2 .
+\]
+This proves (\ref{score}) without assuming that the selected digit laws are unchanged.
+
+\topic{Theorem 11. The remaining probability}
+With the joint resampling law of page~\pageref{resample} define
+\begin{equation}
+ Y_a=\E\left[\ind_{D_{\rm far}}\ind_{\occ_a}(U)\ind_{\occ_a}(U')
+                       W_j(U) W_j(U')\right]. \label{residual}
+\end{equation}
+Then $X_a^2-2^{-\Omega(m)}\le Y_a\le X_a\le Q_a$. Indeed without the distance condition the expectation is the mean square of the conditional expectation of $\ind_{\occ_a}W_j$ at $\Sigma,j$. Use Jensen and Corollary~10. The upper bounds follow by domination. Hence by (\ref{score}), [1, (25)] is equivalent to the following estimate for every sufficiently small fixed $a>0$,
+\begin{equation}
+ \boxed{\displaystyle \lim_{\epsilon\downarrow0}\limsup_{m\to\infty}
+               \sup_{\text{allowed populations}}Y_a=0 .}\label{goal}
+\end{equation}
+In both directions use the same prescribed $L(m)$ and high-rank parameters. The inverse of $\ent$ on $[0,1/2]$ is continuous. In particular no subexponential factor multiplies the mass in this equivalence.
+
+The tails fix the observed cells, but other partners at the two bases determine the gate probabilities and the ratios in (\ref{thin}). We cannot bound the average simultaneous weight of those two sets of alternatives. Merely excluding small lists of bins leaves (\ref{residual}) untouched up to exponentially small error. Even a proof of (\ref{goal}), giving $\Tot=o(m)$ via [1--3], would leave the frequent simultaneous disagreement and large half-variation cases of [3, p.~33]. The uniform price $45m+o(m)$ remains open.
+
+\newpage
+\section{A test with the alternatives included}\label{alternative}
+We can require many \emph{actual replacements} through the sampled pair. Fix $0<\lambda<1/4$. At the observed $F,j$, keep the two detailed pasts through rank $j-1$. Let $\mu,\nu$ be the respective original conditional laws of the two full continuations, and $\mu_b,\nu_c$ their further conditionings on the choices $O_j=b s_j,c s_j$ for $b,c\in\{0,1\}$. These symbols are local to this argument.
+
+Write $f(x,y)=\ind_{\occ_a}(F,x,y)$. Use the order of the two draws. For the observed $x,y$ and fresh $x',y'$ define
+\begin{equation}
+ H_{bc}(x,y)=
+ \E_{x'\sim\mu_b,\ y'\sim\nu_c}
+           f(x',y)f(x,y')f(x',y') .\label{rect}
+\end{equation}
+The replacements are independent before testing the three edges. Let $H$ use $\mu,\nu$ instead. Use zero for an impossible conditioning. These are rectangles of \emph{continuations} inside one base, distinct from the original two change axes. The other bin has its own analogous laws.
+
+Let $Z_{a,\lambda}$ be the probability in the resampling experiment of page~\pageref{resample}, with a common uniform rank, of all the following conditions.
+\begin{enumerate}
+\item Require $D_{\rm far}$ and $\occ_a$ for both realizations. In each, both paths are marked and the first has $O_j=0$, the second $O_j=s_j$.
+\item At all four pasts require $t_j\ge\lambda$ and at least $2^{2\lambda M}$ possible original placements.
+\item In each bin require $H_{bc}(x,y)\ge\lambda$ for all four ordered digit choices at the same two pasts.
+\end{enumerate}
+Every tested edge includes its own high scores, list exclusions and surviving extensions from Theorem~9. The new partners may have different keys from the observed partners. The first key, changes, starting triple and reference stay fixed inside each bin.
+
+\newpage
+\section{Controlling four changes of digit}\label{rectenergy}
+\topic{Lemma 12. Mean square stability of the replacement counts}
+Let $J_\lambda$ denote both minority probabilities at least $\lambda$ in one bin. For any test $f$ on pairs of leaves with values in $[0,1]$, fixed before choosing $j$, and each $b,c$,
+\begin{equation}
+           \E_{\pair,j}\ind_{J_\lambda}|H_{bc}-H|^2
+                      \le\frac4{\lambda^2 r} .\label{square}
+\end{equation}
+
+\textbf{Proof.} At the given pair of pasts form the four-edge average
+\[
+ \Phi(\mu,\nu)=\E_{y,y'\sim\nu} K_\mu(y,y')^2,\qquad
+ K_\mu(y,y')=\E_{x\sim\mu} f(x,y)f(x,y') .
+\]
+The two samples of $\nu$ are independent. By expansion the formula is symmetric upon exchanging the roles and transposing $f$. It is convex in either law separately.
+
+Refine the two pasts by their next times, and average $\Phi$ over the resulting pairs of pasts. The increase $I_j$ over the old value is nonnegative by separate convexity and conditional independence. Averaging over $F$ and pasts, the sum of these increases over $j$ is at most one by telescoping. Refining just the first side by the digit is an intermediate refinement, since the next time determines the digit. Consequently
+\[
+ I_j\ge \sum_b \Pr_\mu(b)
+          \E_{\nu\otimes\nu}|K_{\mu_b}-K_\mu|^2 .
+\]
+The same bound holds with the sides exchanged. One may refine in either order.
+
+In (\ref{rect}) first replace $\mu_b$ by $\mu$, leaving $\nu_c$ fixed. The difference is the $\nu_c$ average of $f(x,y')(K_{\mu_b}-K_\mu)(y,y')$. Its mean square over actual $x,y$ is at most $I_j/\lambda^2$ on $J_\lambda$, by Jensen and $\nu_c\le\nu/\lambda$. Replacing $\nu_c$ by $\nu$ next costs at most $I_j/\lambda$ in mean square by the transposed argument. Use $(s+t)^2\le2s^2+2t^2$ and telescope. \hfill$\square$
+
+\newpage
+\section{A probability bound with no digit ratios}\label{raw}
+\topic{Theorem 13. Large replacement sets in both bins}
+With the notation of page~\pageref{alternative},
+\begin{equation}
+ \boxed{\displaystyle
+ \lambda^4 Z_{a,\lambda}\le Y_a\le Z_{a,\lambda}
+    +4\lambda+\frac{4\lambda M}{r}+2(2\lambda)^{1/3}
+    +\frac{32}{\lambda^4 r}.}\label{rawbound}
+\end{equation}
+Thus (\ref{goal}) is equivalent to vanishing of $Z_{a,\lambda}$ in the same limits for all small fixed $a,\lambda>0$.
+
+\textbf{Proof.} The lower bound follows from four ratios each at least $\lambda$. For the upper bound each draw still has its original marginal. A weight in (\ref{thin}) on $t_j<\lambda$ costs at most $\lambda$ in mean, since its conditional mean is $\Mark_j t_j$.
+
+On a single path, stop at the first past with fewer than $2^{2\lambda M}$ possible placements. The sum of expected digit entropies from that past on is at most $2\lambda M$ by the chain rule for the remaining times, which determine the digits. The support size cannot increase. Since $2t_j\le\ent(t_j)$, the corresponding weight at a uniform rank costs at most $\lambda M/r$. Sum both exclusions over the four paths.
+
+At any two pasts let $g=f\ind_{H<2\lambda}$ and $s=\E_{\mu\otimes\nu}g$. The four-edge average for $g$ is at least $s^4$ by two applications of Jensen. It is at most $\E gH\le2\lambda s$ by keeping $g$ on just the observed edge. Thus the probability of $f=1$ but $H<2\lambda$ is at most $(2\lambda)^{1/3}$ in one bin. If $H\ge2\lambda$ but any $H_{bc}<\lambda$, apply Lemma~12 and Markov. A union over the two bins and four choices gives the last term. This proves (\ref{rawbound}). First take $m$ large with $\lambda$ fixed, then let $\lambda$ decrease. \hfill$\square$
+
+The argument never assumes independence after imposing $\occ_a$ or conditioning on matching data across bins. Each exceptional cost is paid using one original marginal.
+
+\newpage
+\section{Large grids through the observed pair}\label{grids}
+\topic{Corollary 14. A restriction on any surviving population}
+In either bin of the event defining $Z_{a,\lambda}$ and for each $b,c$, there are at least
+\[
+        k_0=\floor{\frac{\lambda M}{4\log(1/\lambda)}}\quad
+        \text{new rows and}\quad \ceil{2^{\lambda M/2}}\quad\text{new columns}
+\]
+of choices from $\mu_b,\nu_c$ respectively, for all sufficiently large $m$. Every edge between them, including the original row and column, belongs to $\occ_a$. All private partner triples in this grid may be taken mutually disjoint. Their shifts, including both original ones, have no repeated nonzero ordered difference between distinct entries. The side sizes may also be interchanged in a separate grid.
+
+\textbf{Proof.} Conditional on a detailed past the placement masses differ by factors $2^{o(m)}$, as at the base. By item 2 every atom in either digit law is at most $2^{-2\lambda M+o(m)}$. The same bound holds for one prescribed shift or partner word by (\ref{gap}).
+
+Independently sample $k_0$ additional rows. Measure under $\nu_c$ the set of new columns completing every required edge, giving it mass zero if a row misses the original column. Its expected mass is at least $H_{bc}^{k_0}\ge2^{-\lambda M/4}$ by conditioning on the new column and applying Jensen.
+
+Given $s$ already chosen entries, exclude repeated shifts and words and all new repetitions of ordered differences. At most $O((s+1)^3)$ shift values are forbidden, by equations of the form $w-u=v-v'$ or $2w=u+v$. A word clash with an earlier triple forbids only boundedly many shifts. The two original entries start admissibly by page~\pageref{core}. Thus all invalid row selections together cost $2^{-2\lambda M+o(m)}$. Some valid rows leave at least $2^{-\lambda M/4-1}$ column mass. Choose columns greedily. Through the required size all forbidden mass is at most $2^{-\lambda M/2+o(m)}$, strictly smaller. \hfill$\square$
+
+In (\ref{rawbound}) one can replace item 3 by existence of these grids. The event only grows and the lower bound still follows from items 1 and 2. What remains is to control their joint frequency in both bins. The argument does not identify the new partners across the two bins.
+
+\newpage
+\section{Three finite Collatz graphs}\label{finite}
+We use the three reduced graphs of [3, pp.~23--24], with $m=52$, $k=33$, $h=4$, $G=3^{31}$. Keep their middle layers, signed tests, inverse placement probabilities and whole-word quotient at every corner. Each face uses both first-axis choices, a pair of second-axis choices and one final cell. The bin is that of the corner with the smaller local link on each early axis. Take the same twelve ranks 13 through 24 as in [1] and $\epsilon=0$. Withheld lengths are $1,2,4$.
+
+For a layer $i$ and fixed face and direction, let $I$ be the available partners. If $U_{ia}$ is the number of faces for edge $(i,a)$, put $w_a=1/U_{ia}$ and $S_I'=\sum_{a\in I}w_a$. The ordered pair $(a,b)$, together with a particular reference partner of $i$, has mass at this face
+\[
+                    \frac{w_aw_b}{n T_i S_I'} .
+\]
+This follows by sampling the first edge, its face and then another continuation given that base. The reference face integrates out since the reference cells are constant for that edge. Require $a\ne b$, each continuation to lie below some marked split, and the signed difference to occur just once among ordered pairs at the base.
+
+\topic{What recurs at $L=1$?}
+Fix the layers $i,a,b$ and reference partner. Compare qualifying faces of different bin, optionally keeping the final cell (last 21 bits) or the pair of second-axis choices. Entries are original probabilities in billionths.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Line&Unique&Another bin&Same final cell&Same early choices\\
+\midrule
+1&48,767,121&48,767,121&22,593,972&48,765,642\\
+2&18,826,916&18,826,916&0&18,826,916\\
+3&21,323,845&21,323,845&12,905,837&21,313,401\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two right columns permit different witnesses. Keeping both exteriors here would fix the entire face. In this reduced graph the full fine tail of page~\pageref{cuts} would start at zero. The 21-bit test is a finite analogue only.
+
+\newpage
+\section{Testing the weights under resampling}\label{resampletest}
+For a finite counterpart of (\ref{residual}) take the ordered pairs with unique signed difference. Use $W_j$ of (\ref{thin}) at a uniform one of the twelve ranks. Keep the layers, reference partner, final cell, number of available partners at the base and multiplicity one. Draw a second face conditionally, using every face in this class in its denominator, including unmarked ones. Denote the finite class by $s$.
+
+Write $P_s$ for its full probability and $B_{s,j,z}$ for the sum of probability times $W_j$ over faces of bin $z$ in the class. The three columns below average over $j$ the sums over $s$ of
+\[
+ \sum_z B_{s,j,z},\qquad
+ \frac{(\sum_z B_{s,j,z})^2}{P_s},\qquad
+ \frac{\sum_{z\ne z'}B_{s,j,z} B_{s,j,z'}}{P_s}.
+\]
+They are in trillionths, rounded only at the end.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Line&$L$&One pair&Two conditional draws&Different bins\\
+\midrule
+1&1&459,230,029&281,957,202&46,053,917\\
+1&2&87,902,155&58,143,158&9,308,496\\
+1&4&9,655,238&6,803,044&1,252,321\\
+\addlinespace
+2&1&771,680,084&771,605,378&0\\
+2&2, 4&0&0&0\\
+\addlinespace
+3&1&382,676,144&309,169,058&89,953,761\\
+3&2&97,264,616&79,630,257&24,173,156\\
+3&4&11,307,162&8,544,652&2,265,966\\
+\bottomrule
+\end{tabular}
+\end{center}
+In line 2 the extra bin condition removes the entire two-draw contribution. Lines 1 and 3 have positive contributions even at $L=4$. In these finite tests we impose neither the asymptotic high-rank event nor the eighteen-path deletions, and replace (\ref{far}) by distinct bins alone. These calculations cannot decide (\ref{goal}).
+
+\newpage
+\section{Verification and data}\label{cert}
+Run \texttt{make reproduce-quotient-grids} to regenerate both tables, compare them byte for byte and run the independent checks. Use \texttt{make quotient-grids} to compile this note.
+
+\topic{Arithmetic of the block estimate}
+In \texttt{data/quotient\_grids.csv}, the first five columns give $q,o,b$, tail indicator and $1000u$. The sixth rounds $10^9R_b$ upward. The last three give an upper bound for $c_{\rm cut}/M$, a lower bound for $X/M$ and, when no shared word is omitted, a lower bound after retaining the keys as on page~\pageref{keytest}. The bounds use $\ell/M\ge40.77$ and ignore $o(m)$ in the displayed exponents.
+
+The generator iterates shortcut inputs, groups triples of shifts by permutation and translation, and sums integer weight histograms. The checker inverts the parity words using the full links and evaluates every ordered pair of shifts by cyclic convolution of integers packed into disjoint bit ranges. It checks equality of the exact moments, both endpoints of the affine cost in $e$, the sign case and small arrays with odd multipliers. A separate enumeration tests both refinement steps in Lemma~12 on all $65,536$ four-by-four relations with uniform binary splits.
+
+For (\ref{mgf}) sum through $b=64$, bounding fifth roots above by rational bisection. The tilted factor $2^{2b/25}$ is bounded by integer powering. The ratio of consecutive upper tail terms is at most $(1-p)(64/61)2^{.08}<1/2$, using also $\pi(b+1)/\pi(b)<1$. One extra copy of term 64 suffices for the infinite remainder. The log intervals and the exponents of Theorem~8 are checked with rational endpoints.
+
+\topic{Reading the face table}
+In \texttt{data/quotient\_faces.csv}, after line and length the seven probabilities in billionths give distinct draws, both marked, local uniqueness, recurrence, same final cell, same early choices and both separate requirements. The next column gives the maximum bin count for a qualifying tuple. The final three are the weights on page~\pageref{resampletest}. The independent checker reconstructs whole links and forms a matrix of ordered face pairs at each final cell, testing equality of their bin labels directly.
+
+\newpage
+\section{Sources and scope of the reduction}
+All numbered manuscript references below use the repository snapshot at \texttt{93f3c7e}. This fixes the equation and page numbering.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=9pt]
+\item \old{tree-differences}{Differences of packed trees}, pp.~15--21 and 29. The score, rank event, list exclusions and original question (25).
+\item \old{rank-trees}{Trees of common ranks}, pp.~2--4, 13, 28--31. The full-depth inputs, the marks and their packing interpretation.
+\item \old{matched-carries}{Matching the auxiliary histories}, pp.~2--10, 23--24 and 33. The definition of $\Tot$, its comparison with the six products, the finite graphs and the remaining cases.
+\item \old{joint-support}{Joint support of two Collatz keys}, Lemmas~1 and 6 and Theorem~9. The original two-cut counts and the one-bit comparison.
+\item \old{stride}{Varying steps on Collatz lines}, pp.~2--4. The directed band, families, normal heights and placement budget.
+\item \old{stable-bands}{Counting stable pairs by their projections}, pp.~2--9. The root and projection costs and the balanced change axes.
+\item \old{grid-capacity}{Common choices on complete grids}, p.~3. Anchor records and local lists.
+\item H.~P.~Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+\end{enumerate}
+
+\callout{\textbf{Scope.} Theorem~8 bounds the aggregate probability on the side with few compatible bins. Theorems~11 and 13 give equivalent tests on the other side. A proof would have to control simultaneous alternative digit masses under the common middle translations of (\ref{move}). Bin counts alone leave those masses free in the estimates here.}
+\end{document}

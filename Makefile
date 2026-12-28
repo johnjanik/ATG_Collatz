@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+QUOTIENT_GRIDS := output/pdf/quotient-grids.pdf
 TREE_DIFFERENCES := output/pdf/tree-differences.pdf
 RANK_TREES := output/pdf/rank-trees.pdf
 MATCHED_CARRIES := output/pdf/matched-carries.pdf
@@ -54,7 +55,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: tree-differences reproduce-tree-differences rank-trees reproduce-rank-trees matched-carries reproduce-matched-carries triple-carries reproduce-triple-carries separated reproduce-separated odd-queues reproduce-odd-queues carry-windows reproduce-carry-windows parity-residence reproduce-parity-residence divisor-lists reproduce-divisor-lists stride reproduce-stride recurrence reproduce-recurrence collision-energy reproduce-collision-energy cross-histories reproduce-cross-histories stable-bands reproduce-stable-bands key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: quotient-grids reproduce-quotient-grids tree-differences reproduce-tree-differences rank-trees reproduce-rank-trees matched-carries reproduce-matched-carries triple-carries reproduce-triple-carries separated reproduce-separated odd-queues reproduce-odd-queues carry-windows reproduce-carry-windows parity-residence reproduce-parity-residence divisor-lists reproduce-divisor-lists stride reproduce-stride recurrence reproduce-recurrence collision-energy reproduce-collision-energy cross-histories reproduce-cross-histories stable-bands reproduce-stable-bands key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -111,6 +112,8 @@ check:
 	$(PYTHON) src/check_rank_trees.py
 	$(PYTHON) src/check_tree_differences.py
 	$(PYTHON) src/relaxed_tails.py
+	$(PYTHON) src/check_quotient_grids.py
+	$(PYTHON) src/check_quotient_faces.py
 
 $(BUILD):
 	mkdir -p $@
@@ -387,6 +390,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-matched-carries
 	$(MAKE) reproduce-rank-trees
 	$(MAKE) reproduce-tree-differences
+	$(MAKE) reproduce-quotient-grids
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -395,7 +399,23 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids
+
+reproduce-quotient-grids: | $(BUILD)
+	$(PYTHON) src/quotient_grids.py > $(BUILD)/quotient_grids.csv
+	cmp data/quotient_grids.csv $(BUILD)/quotient_grids.csv
+	$(PYTHON) src/quotient_faces.py > $(BUILD)/quotient_faces.csv
+	cmp data/quotient_faces.csv $(BUILD)/quotient_faces.csv
+	$(PYTHON) src/check_quotient_grids.py
+	$(PYTHON) src/check_quotient_faces.py
+
+quotient-grids: $(QUOTIENT_GRIDS)
+
+$(QUOTIENT_GRIDS): note/quotient-grids.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/quotient-grids.pdf $@
 
 reproduce-tree-differences: | $(BUILD)
 	$(PYTHON) src/tree_differences.py > $(BUILD)/tree_differences.csv
