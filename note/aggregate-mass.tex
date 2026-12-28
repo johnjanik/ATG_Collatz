@@ -1,0 +1,642 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Aggregate probability},pdfsubject={Quantifying simultaneous recurrence at entropy depth}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Aggregate probability}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Collatz differences at rank two}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{8861324ee72a02875e33ae311e3072a1f8e14993}{#1}{#2}}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\pair}{\mathbb P_2}
+\newcommand{\pv}{\star}
+\newcommand{\core}{\mathcal C_a}
+\newcommand{\ev}{E_a}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fro}{\mathsf F}
+\newcommand{\Tle}{\mathsf T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\divg}{D_2}
+\newcommand{\law}{\mathcal L}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\powt}{\mathcal P_t}
+\newcommand{\msc}{\mathcal S}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\fiber}{\mathcal F}
+\newcommand{\limall}{\limsup_{m\to\infty}\ \sup_{\rm allowed}}
+\newcommand{\Ta}{\boldsymbol\tau}
+\newcommand{\tr}{\mathbb F_3}
+\newcommand{\sig}{\mathcal E}
+\begin{document}
+\newcommand{\bcap}{b_0}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\RR}{R_0}
+\newcommand{\cmt}{\mathrm{com}}
+\newcommand{\two}{\mathrm{both}}
+\newcommand{\one}{\mathrm{one}}
+\newcommand{\typ}{\mathrm{I}}
+\newcommand{\tyq}{\mathrm{II}}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}How much probability must recur?\par}
+{\sffamily\large\color{sea}Three Collatz histories and their exact terminal quotients\par}
+
+\section{An answer in probability and in bits}
+Equation (32) of [1, p.~23] asks whether a single draw can support many simultaneous returns at linearly many ranks. It counts the probability of draws admitting a family, once per draw, however many families work.
+
+\callout{\textbf{Substantial means bounded below along a subsequence.}
+Fix positive split and path threshold $t$ and rank density $\gamma$. Keep one type, I or II. An aggregate probability $\ge\eta$ for any fixed $\eta>0$ along arbitrarily large admissible lengths, with the error tending to zero, suffices. A persistent $10^{-12}$ qualifies. A probability $1/\log m$ tending to zero does not.}
+
+For $(r-L)_+=o(m)$, [5] already rules this out. For short withholding, including $L=o(m)$, whether the genuine entropy-depth tables realize this is open. Write $M=m/10^6$, $\beta=10^6\gamma$ and $\cost$ for the limiting upper matching cost in bits per million positions.
+\begin{itemize}
+\item A probability $\eta$ as above forces $\cost\ge\eta\beta\ent(t)$, where $\ent$ is binary entropy. For $\eta=.01$, $\beta=.1$ and $t=.05$ this is over $.00028639$ bits per million.
+\item Conversely, a cost $\cost$ forces probability at least $\cost/125.15$ for the common tests and $(\cost/125.15)^2$ for \emph{both} references to predict hits on the same ranks, with thresholds optimized. Pages~\pageref{types}--\pageref{bands} quantify the two original types separately.
+\item At full depth the mass must spread over more than $2^{1.054358m}$ ordered pairs of bins. Pages~\pageref{classes}--\pageref{density} give a density test within the actual arithmetic lists. Theorem~10 on page~\pageref{larger} increases the compulsory alternatives at each base from $2^{17M}$ to $2^{37.58M}$.
+\item At $m=52$, entropy depth rules out a twelve-word placement among 111,894,412,704 surviving words with the cut on page~\pageref{fullcheck}. Pages~\pageref{finite}--\pageref{graph} explain the positive numbers at reduced depth.
+\end{itemize}
+
+\newpage
+\section{The probability space}\label{law}
+Use the allowed rank-two populations of [1, pp.~2, 6, 16--17] and [3, pp.~2--3]. In particular no new subpopulation may be declared uniform after observing the test. All logarithms are binary unless marked otherwise. Put $\alpha=\log 3$, $p=1/\alpha$, $d=\ent(p)$ and
+\begin{align*}
+ k&=\ceil{pm},& h&=\floor{m\ent(k/m)},& D&=3^k,& A&=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},&
+ r&=\floor{\log_3(2V+1)},& G&=3^r,& J&=\log G .
+\end{align*}
+Thus $J=(1-d)m+O(1)$ and $r/M\to31574.546898\ldots$, with $r\le\RR M$, $\RR=31576$, eventually.
+
+For a shortcut Collatz parity word $X$ of length $m$ and weight $k$, require $\alpha W_X(u)-u\ge0$ with $W_X(u)$ the number of ones before time $u$. Let $\tau_j(X)$ be the time of one $j$ counted from the right, starting at zero. Write
+\[
+ C(X)=\sum_{j<k}3^j2^{\tau_j(X)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\qquad 0\le\nu<G.
+\]
+Brackets mean least residues. Six shared words including an anchor and two private triples $P,Y$ have one quotient per placement, with
+$\nu(Y_i)-\nu(P_i)=v_i g$, $0<g<G$, for the primitive oriented direction $v$. Keep the original changes, records, local keys, slots, family, rectangle and terminal tests.
+
+There are $n$ directed pairs. Select $K$ with weight $T_K/n$ for its $T_K$ partners. Given $K$, a placement $u$ with partner $Q$ has probability
+$a_K(u)=1/(T_K U_{KQ})$ for its $U_{KQ}$ placements. Draw $\omega,R$ independently at $K$ with bins $z,\zeta$. Draw $\widetilde R$ independently of their details given $K,\zeta$ from that bin. Write $p_K(\zeta)=\Pr(\operatorname{bin}(R)=\zeta\mid K)$. The mass of a compatible triple at $K$, including the key, is
+\begin{equation}
+ \frac{T_K}{n}\,a_K(\omega)\,
+       \frac{a_K(R)a_K(\widetilde R)}{p_K(\zeta)} .
+ \label{mass}
+\end{equation}
+
+\newpage
+\section{Which ranks count?}\label{tests}
+The first base $B$ gives $K$, the shared six, $P$, changes, slots, family, direction and bin. For the first pivot $i$ with $3\nmid v_i$, write $\sigma_j=\tau_j(P_i)$ and $\tau_j=\tau_j(Y_i)$. At $0\le j<r$, in $\tr$ put
+\[
+ s_j=(-1)^{\sigma_j}/v_i,\quad O_j=(2^{\tau_j}-2^{\sigma_j})/v_i,\quad
+ d_j=\operatorname{trit}_j([Ag]_G),\quad c_j=d_j-O_j .
+\]
+The lower link terms determine $c_j$ from $B,u$ with $u=\tau_{<j}$. The digit choice is $O_j=0$ or $s_j$. Write $\pi=\Pr(O_j=s_j\mid B,u)$, $H_j=\ent(\pi)$. For prescribed $L=L(m)\ge1$ put $a=\max(0,j-L+1)$, $x=(B,\tau_{<a})$ and
+\[
+ D_c=\E[\pi(1-\pi)\ind_{\{c_j=c\}}\mid x],\qquad D_x=\sum_cD_c.
+\]
+At target $(s,c)=(s_j,c_j)$, a hit means the reference cell $(O'_j,d'_j)$ belongs to $\{(0,c+s),(s,c)\}$. The first cell always misses its own target. With $y_i=(O',d')_{<i}$, denote by $b(y_i),b_\zeta,b_\zeta(y_i)$ the miss probabilities given respectively the prefix, the bin or both, at fixed $K,j,s,c$. Use $b_z$ for the first bin evaluated under the same reference law.
+
+\topic{The common rank tests at threshold $t$ and error $\epsilon$}
+\begin{enumerate}
+\item Require $\min(\pi,1-\pi)\ge t$, $D_x\ge t$, $D_c\ge(1-\epsilon)D_x$ and $b_z\ge t$.
+\item Require $R$ to hit, $b(y_a)\le\epsilon$ and $\max_{a\le i\le j} b_\zeta(y_i)\le\epsilon$.
+\end{enumerate}
+In addition, on the entire draw require distinct reference partner labels and
+\[
+  \min_{0\le i\le r}\frac{p_K(\zeta\mid y_i)}{p_K(\zeta)}\ge t
+\]
+on \emph{both} reference paths, using $\tilde y_i$ for the second. Call this the path test. All probabilities are computed under the original law.
+
+\newpage
+\section{Quantifiers and simultaneous returns}\label{events}
+Take $0<t\le1/4$, $0<\beta\le.1$. Require the path test and at least $\ceil{\beta M}$ ranks on the same three draws. Four versions use the common rank tests of page~\pageref{tests} with the following additional requirements at each counted rank.
+\begin{center}
+\begin{tabular}{@{}lp{.75\linewidth}@{}}
+\toprule
+Version & Additional requirements\\\midrule
+Common & None.\\
+Type I & $b_\zeta\le\epsilon$ and $\widetilde R$ hits.\\
+Type II & $b_\zeta\ge t$, $\widetilde R$ misses and
+$\min_{0\le i\le j}b_\zeta(\tilde y_i)\ge t$.\\
+Both predict & $\widetilde R$ satisfies item 2 on page~\pageref{tests} with its own prefixes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two successful predictions leave the rest of the bin unrestricted. Type I controls that rest but asks only for an actual second hit.
+
+For each version $i$ let $\sig_i$ impose also the simultaneous families of [1, Theorem~9] on a selected $\ceil{\beta M}$ of these ranks. Page~\pageref{returns} explains the extension. Define, with zero for an empty population class,
+\begin{align}
+ P_i(t,\beta)&=\limsup_{\epsilon\downarrow0}\limall
+      \Pr(\sig_i(t,\beta,\epsilon)),&
+ P_i^*&=\sup_{t,\beta}P_i(t,\beta),\label{prob}\\
+ \cost&=\lim_{\delta\downarrow0}\limall\frac{\Tot(L,\delta)}M .
+ \label{cost}
+\end{align}
+The same allowed sequences and withholding rule enter both limits. The cost limit follows from [2, Theorem~2]. A positive $P_i$ yields a sequence with $\epsilon_m\to0$ and probability at least any smaller positive constant. Conversely such a sequence works for every fixed larger error eventually.
+
+\callout{Equation (32) of [1] is $P_{\typ}^*=P_{\tyq}^*=0$. Its failure is equivalent to $\cost>0$. The bounds below show that either $P_{\cmt}^*>0$ or $P_{\two}^*>0$ also suffices, and each is necessary.}
+
+\newpage
+\section{Why imposing the families costs little}\label{returns}
+For each version the probability lost in adding the returns is $2^{-\Omega(m)}$. For I and II this is [1, Theorem~9]. Here is why its proof works unchanged for the other two tests.
+
+Record the selected ranks, their targets and all three actual cells at those ranks. The number of such records per version is at most $2^{4M}$ since
+\[
+  10^6\{\ent(10^{-7})+10^{-7}\log(6\cdot9^3)\}<4 .
+\]
+For a fixed record test these ranks without enforcing any rule for choosing them. At $K$ every test separates into tests on the three placements, with the two references in the same bin. The target is fixed by the record. The probability tests are frozen, including the extra prediction test on $\widetilde R$. Conditional on the three bases the partner choices are independent. Distinctness can be imposed after sampling.
+
+In detail, write $p_i$ for the three conditional success probabilities. Their product bounds the conditional contribution. Exclude small bases and bad keys as in [1, pp.~13, 16]. A $p_i<2^{-5M}$ costs at most $3\cdot2^{-5M}$ per record. Draw $\ceil{2^{17M}}$ successful partner choices in each role, including the actual one. The product pays for one conditional denominator per role. The union bound for collisions costs $2^{(4+34-40.77)M+o(m)}$. The remaining list charges of [1, pp.~21--22] depend only on the fixed record and the number of positions. They give all of the following outside exponentially small mass.
+\begin{itemize}
+\item Every combination from the three disjoint sets works at the starting bases. Each first choice returns in more than $2^{42500M}$ first bins. Each reference pair returns together in more than $2^{800M}$ bins, or $2^{69000M}$ at loss $\Lambda\le2100M$.
+\item At that smaller loss, any 32 first choices return together in over $2^{17000M}$ bins. Any 16 per reference return jointly in over $2^{1800M}$ bins. The lists can depend on the subset. Use the fixed data in [1, p.~19].
+\end{itemize}
+
+\newpage
+\section{From probability to matching cost}\label{lower}
+For clarity recall the comparison from [2, pp.~3--7]. Let $\mu_3,\mu_p$ be the digit laws given all three pasts and just the pivot past. On eligible pivot nodes $\Tot$ sums the expected divergence $D_2(\mu_3\Vert\mu_p)$. It adds the residual entropy of $\mu_3$ on nodes also jointly eligible. Use exactly the eligibility tests there, including diffuseness.
+
+At $x$ let $m_c=\E[\min(\pi,1-\pi)\ind_{\{c_j=c\}}\mid x]$, $m_*=\sum_c m_c$ and $q_c=1-b(y_a)$ for $(s_j,c)$. Put
+\[
+ \Pi=\sum_c(m_c/m_*)q_c,\quad
+ E(\theta)=\E\sum_{j<r}H_j\ind_{\{\Pi\ge1-\theta\}},
+\]
+with $\Pi=0$ when $m_*=0$. For $0<\theta\le\delta<1/3$, [2, Theorems~1--2] give
+\begin{align}
+ E(\theta)-r\,e(\theta,\delta)
+ &\le\Tot(L,\delta)
+ \le \E\sum_{j<r}H_j\ind_{\{\Pi\ge1-\delta,\ R\ \mathrm{hits}\}}
+ \le E(\delta), \label{sand}\\
+ e(\theta,\delta)&=2\ent(\theta/(2\delta))+\ent(\theta/2)+\ent(\delta).\nonumber
+\end{align}
+The hit in the middle refers to the actual first target. For the upper bound, drop the nonnegative entropy loss in [2, Theorem~1]. Taking $\theta=\delta^2$ gives the same limiting upper cost for $E(\delta)/M$ as in (\ref{cost}).
+
+\topic{Proposition 1. The cost of any substantial family}
+For each of the four events,
+\begin{equation}
+            \boxed{\cost\ge\beta\ent(t)\,P_i(t,\beta).}\label{lowerbd}
+\end{equation}
+Indeed $D_c\le m_c\le2D_c$. At a counted rank, $m_*-m_c\le2\epsilon m_*$ and $q_c\ge1-\epsilon$. Hence $\Pi\ge1-3\epsilon$ and $H_j\ge\ent(t)$. Apply (\ref{sand}) with $\theta=3\epsilon$, then take the upper length limit, $\epsilon\downarrow0$ and finally $\delta\downarrow0$. This argument preserves the order in (\ref{prob}). \hfill$\square$
+
+\newpage
+\section{An entropy bound on arbitrary events}\label{cap}
+The coefficient $31576$ from counting all ranks can be replaced by $125.15$ when charging the entropy of a selected set of paths. The selection may use future digits and both references.
+
+\topic{Lemma 2. A bound after selection}
+Write $\bcap=125.15$ and $W=\sum_{j<r} H_j$. For any event $F$ under (\ref{mass}),
+\begin{equation}
+             \E[W\ind_F]\le\bcap M\Pr(F)+o(m),\label{capbd}
+\end{equation}
+uniformly in $F$ and the allowed population.
+
+\textbf{Proof.} Given $B$, reveal successive pivot times. Let $I_j$ be minus the log probability of the realized $O_j$ given $B,\tau_{<j}$. Its conditional expectation is $H_j$. The differences $I_j-H_j$ are orthogonal with uniformly bounded second moments since $u\log^2u$ is bounded on $[0,1]$. Thus $\E|\sum_j I_j-W|=O(\sqrt m)$.
+
+The probability of each detailed time at its past is at most the probability of its digit choice. Consequently $\sum I_j$ is bounded above by the surprise of the entire time sequence given $B$. This is at most the surprise of the placement. At $B$ each of its $N_B$ placements has conditional probability at least $2^{-o(m)}/N_B$, since the $U_{KQ}$ are comparable and the partner prior is uniform. A single private partner word fixes the gap and has at most $2^{\bcap M+o(m)}$ choices in this bin. The remaining ambiguity is polynomial [3, pp.~3, 5]. Thus $\sum I_j\le\bcap M+o(m)$ pointwise, proving (\ref{capbd}). \hfill$\square$
+
+Let $W_i$ sum $H_j$ on the ranks for version $i$, zero if its path test fails, before adding the returns. With fewer than $\ceil{\beta M}$ counted ranks it is at most $\beta M$. Applying (\ref{capbd}) on the complementary event and page~\pageref{returns} gives
+\begin{equation}
+ \frac{\E W_i}M\le\beta+(\bcap-\beta)\Pr(\sig_i)+o(1).
+ \label{tails}
+\end{equation}
+In particular $\cost\le\bcap$. No independence between ranks was used.
+
+\newpage
+\section{Where the cost occurs}\label{measure}
+Suppose $\cost>0$. Choose lengths, populations and $\delta_m\downarrow0$ along a sequence realizing (\ref{cost}), with $\Tot(L,\delta_m)/M\to\cost$. By (\ref{sand}) and monotonicity of $E$, $E(\delta_m)/M\to\cost$ too.
+
+Keep a rank if $\Pi\ge1-\delta_m$ and the actual first carry equals the common maximizing coordinate of $q_c$ and $m_c/m_*$. For fixed $s_j$ the target pairs are disjoint, so $\sum q_c\le1$. Each maximum must be at least $1-\delta_m$, and different maximizers give $\Pi\le2\delta_m$. At a different actual carry an actual hit has probability at most $\delta_m$ given the first placement and $y_a$. This loses at most $r\delta_m$ in the middle upper bound of (\ref{sand}). Thus the retained entropy divided by $M$ still tends in mean to $\cost$. At a kept rank
+\[
+       D_x-D_c\le 2\delta_m D_x,\qquad b(y_a)\le\delta_m.
+\]
+Define a finite measure on $[0,1]$ by
+\begin{equation}
+  \mu_m(I)=M^{-1}\E\sum_{j\ \mathrm{kept}}H_j\ind_{\{b_\zeta\in I\}} .
+  \label{measuredef}
+\end{equation}
+After passing to a subsequence take a weak limit $\mu$ of mass $\cost$. This measure records how the entropy cost is distributed by the \emph{whole-bin} miss probability of the sampled reference. No uniqueness of $\mu$ is needed.
+
+\topic{A bound on the cost from incompatible predictions}
+At fixed $K,j$ let $h_j=\E(H_j\mid K)$. If a prefix predicts any one of the six targets to error $\delta_m$, the conditional mean of the reference's own $H_j$ there is at most $\ent(\delta_m)$. Indeed its detailed past refines that prefix, and at most one of its two cells can hit a fixed target, since their carries agree and the target cells have different carries. Use concavity on the smaller digit mass, choosing one target per prefix. Such prefixes therefore have probability at most $1-h_j+\ent(\delta_m)$ under the common marginal.
+
+\newpage
+\section{A uniform estimate for the discarded part}\label{trim}
+Independence of the first placement and $R$ given $K$ bounds the mean kept entropy at $K,j$ by $h_j(1-h_j+\ent(\delta_m))$. Write $w_m=\E W/M$. Sum and use Cauchy--Schwarz on the $h_j$, then (\ref{capbd}) and $r/M\le\RR$, to get
+\begin{equation}
+ \cost\le\limsup_m(w_m-w_m^2/\RR)
+ \le\bcap(1-\bcap/\RR)<124.654 .
+ \label{costcap}
+\end{equation}
+This upper bound still allows positive cost. The possible first choices and possible predictors use the same marginal law.
+
+\topic{Lemma 3. Keeping one predicting path}
+Use $\epsilon_m=2\sqrt{\delta_m}$. Let $W_{\one}$ count the entropy on the common ranks with the reach test only on $R$, ignoring $\widetilde R$ and ignoring label distinctness. Define
+\begin{equation}
+ d(t)=\RR\big(\Phi(2t)+6t\big)+\bcap t,\qquad
+ \Phi(u)=\ent\!\left(\frac{1-\sqrt{1-4u}}2\right)
+ \label{error}
+\end{equation}
+with $\Phi=1$ past $1/4$. Restricting the sum for $W_{\one}$ to $b_\zeta\in I$ gives, uniformly over Borel sets $I$,
+\begin{equation}
+         \E W_{\one}(I)/M\ \ge\ \mu_m(I)-d(t)-o(1).
+ \label{onelower}
+\end{equation}
+
+\textbf{Proof.} At a given rank the part with smaller digit mass below $t$ or $D_x<t$ contributes at most $2t$ to the unconditioned mean of $\pi(1-\pi)$, by conditioning on $x$ for the second part. Apply Jensen to this variable set to zero outside that part. Since $\Phi$ is increasing and concave [1, p.~24], the entropy cost is at most $\Phi(2t)$. At $b_z<t$ the first placement misses its own target in a bin with little missed mass. For each of six possible targets this costs at most $t$ by conditioning on $K,z$ under the common marginal law.
+
+\newpage
+\section{Two references in the same bin}\label{double}
+For the actual hit and refinements, fix the first placement. When $b(y_a)\le\delta_m$, actual misses cost at most $\delta_m$ per rank. Disclose $\zeta$ and successive prefixes from $a$ up to $j$. At the first conditional miss probability above $\epsilon_m$, charge that cylinder against its missed mass. This costs at most $\delta_m/\epsilon_m$ per rank. These errors tend to zero after division by $M$.
+
+Finally, the ratio in the path test is the likelihood ratio for the joint bin and prefix law against their independent product given $K$. Summing at disjoint first crossings below $t$ costs probability at most $t$ [1, Lemma~6]. Equation (\ref{capbd}) charges $\bcap t+o(1)$ in units of $M$, completing the proof of Lemma~3. \hfill$\square$
+
+\topic{Theorem 4. Probability forced by a cost in bits}
+Write $B_i=\beta+(\bcap-\beta)P_i(t,\beta)$. Then
+\begin{equation}
+ \boxed{B_{\cmt}\ge\cost-d(t)-\bcap t,\qquad
+        B_{\two}\ge\frac{(\cost-d(t))_+^2}{\bcap}.}
+ \label{two}
+\end{equation}
+The first bound charges the second path's reach failure once more. Equality of the two reference labels has exponentially small probability by [1, p.~13], since each has the original marginal and the law conditional on the bin is a mixture of base laws with small atoms.
+
+For the second, let $a_j$ be the conditional probability of success of the single predicting reference at $j$, including reach, given $K,\omega,\zeta$. Conditional on these data both references are independent with this same probability. Thus
+\[
+  \E W_{\two}=\E\sum_j H_j a_j^2-o(m)
+          \ \ge\ \frac{(\E W_{\one})^2}{\E W}-o(m)
+\]
+by weighted Cauchy--Schwarz, with zero for a vanishing denominator. The subtraction pays for equal labels. Use (\ref{capbd}), (\ref{onelower}) and (\ref{tails}), then bound the diagonal upper probabilities by (\ref{prob}) using any larger fixed error. This proves (\ref{two}). \hfill$\square$
+
+\newpage
+\section{Numerical interpretation}\label{numbers}
+Letting $t$ and $\beta$ decrease to zero \emph{after} the limits in (\ref{prob}) gives
+\begin{equation}
+     P_{\cmt}^*\ge\cost/\bcap,\qquad
+     P_{\two}^*\ge(\cost/\bcap)^2 .
+     \label{opt}
+\end{equation}
+These are lower bounds for suprema. For a strictly smaller probability one can fix positive $t,\beta$ and then choose a sequence. One may require multiple hits without assuming any independence over ranks.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Assumed cost at least & Common tests & Both predict\\
+(bits per million) & (probability) & (probability)\\\midrule
+$0.1$   & $.00079904$ & $.00000063846$\\
+$1$     & $.00799041$ & $.000063846$\\
+$10$    & $.0799041$  & $.00638466$\\
+$28.27$ & $.225888$   & $.0510258$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A fixed choice of thresholds}
+Suppose $\cost\ge1$. Take $t=10^{-8}$, $\beta=.001$, so $\gamma=10^{-9}$. Then $d(t)<.01896$. For instance the argument of $\ent$ in $\Phi(2t)$ is at most $2t/(1-4t)$. Using (\ref{two}) directly gives
+\[
+       P_{\cmt}(t,\beta)>.00783,\qquad
+       P_{\two}(t,\beta)>.00005345 .
+\]
+The latter exceeds 53 per million draws. Neither number is an estimate from a finite data set.
+
+\topic{When does 28.27 enter?}
+For the selected class in [4, p.~33], assume a probability bounded below by $p_*>0$, the stated regime for the key count, $o(m)$ mean simultaneous disagreements under selection, pivot half variation at most $M$ and the prescribed sublinear withholding. Its lower bound gives $\cost\ge28.27p_*$ by (\ref{sand}) and monotonicity of $E$. Thus (\ref{opt}) gives $.225888p_*$ and $.0510258p_*^2$ respectively. The last row alone would use $p_*=1$ or an independent cost bound of that size.
+
+\newpage
+\section{Separating the two original types}\label{types}
+For a number $w\in(t,1)$ let $P_{\typ}^{\,w}(t,\beta)$ relax only $b_\zeta\le\epsilon$ to $b_\zeta\le w$. In particular the prefix error still tends to zero. Set $B_{\typ}^{\,w}=\beta+(\bcap-\beta)P_{\typ}^{\,w}(t,\beta)$.
+
+\topic{Theorem 5. The distribution of whole-bin misses}
+For every limiting measure on page~\pageref{measure},
+\begin{equation}
+ \boxed{\bcap P_{\typ}^*\ge\mu(\{0\}),\qquad
+        \bcap P_{\tyq}^*\ge\int_0^1 u\,d\mu(u).}
+ \label{separate}
+\end{equation}
+In particular, either a positive atom at zero forces Type I or a positive mass away from zero forces Type II. Both can be forced by the same distribution.
+
+\textbf{Proof.} On ranks counted by $W_{\one}$ with $b_\zeta<w$, condition on $K,\omega,R$. The second reference hits with probability at least $1-w$. Charge its reach failure by (\ref{capbd}) and any label collision as before. Since $[0,w)$ is relatively open in $[0,1]$, (\ref{onelower}) and weak convergence give
+\[
+ B_{\typ}^{\,w}\ge(1-w)(\mu([0,w))-d(t))-\bcap t.
+\]
+As $w\downarrow0$ the relaxed probability tends to $P_{\typ}(t,\beta)$. Indeed it dominates this probability and, for any fixed larger error $e>w$, is bounded by the upper probability with all errors set to $e$. Now decrease $t,\beta$ to obtain the first assertion.
+
+For Type II, condition as above, writing $u=b_\zeta$. The actual miss on $\widetilde R$ has probability $u$. At first crossings of $b_\zeta(\tilde y_i)<t$ charge the actual missed mass, at most $t$ in total, starting inside the given bin. Thus at least $(u-t)_+$ is available, including the whole-bin condition. Integrating (\ref{onelower}) over level sets of $(u-t)_+$ and using continuity of this function gives
+\[
+ B_{\tyq}\ge\int(u-t)_+\,d\mu(u)-d(t)-\bcap t .
+\]
+Decrease $t,\beta$ to finish. \hfill$\square$
+
+\newpage
+\section{What can escape both numerical tests?}\label{bands}
+The converse calculation for the two original types is sensitive to the scale of a small but positive miss probability. For example, if $\mu((0,w))\le a$ then
+\begin{equation}
+      \max(P_{\typ}^*,P_{\tyq}^*)\ge
+        \frac{w(\cost-a)_+}{(1+w)\bcap}.
+ \label{smallinterval}
+\end{equation}
+Indeed $\mu([w,1])\le w^{-1}\int u\,d\mu$. If $\cost\ge1$ and at most half the cost lies strictly between 0 and .1, some original type has probability supremum at least $1/(22\cdot125.15)>.000363$. If $P_{\tyq}^*=0$, then $\mu$ is supported at zero, giving $P_{\typ}^*\ge\cost/\bcap$.
+
+\topic{A bound with no assumption on the distribution}
+For fixed $0<t<w\le1/2$ one has
+\begin{equation}
+ \cost\le d(t)+\frac{\bcap t}{w-t}
+             +\frac{B_{\typ}^{\,w}}{1-w}+\frac{B_{\tyq}}{w-t}.
+ \label{band}
+\end{equation}
+Split $W_{\one}$ at $b_\zeta\le w$. The lower part converts to relaxed Type I with probability at least $1-w$. The upper converts to Type II with probability at least $w-t$ by the preceding stopping argument. Divide the two contributions by those probabilities. Failure of reach on the second path is charged at most once per rank, at the larger price $1/(w-t)$. Use (\ref{capbd}), (\ref{onelower}) and (\ref{tails}). For the fixed thresholds on page~\pageref{numbers}, $w=.1$ and $\cost\ge1$, the larger of $P_{\typ}^{\,w}$ and $P_{\tyq}$ exceeds $.0006975$. This figure uses \emph{relaxed} Type I.
+
+A single positive missed atom gives little control over this interval. At $K,\zeta$ one can specify an anchor, changes and one partner word at cost at most $(2\bcap+100)M+o(m)$ bits by [3, p.~3]. Comparable placement weights give $b_\zeta\ge2^{-350.30M-o(m)}$ when positive. This bound decays with length. It provides no fixed positive $w$ for (\ref{smallinterval}).
+
+\newpage
+\section{How large must the support be?}\label{support}
+The next bounds use genuine Collatz counting inputs. Keep the assumptions of [1, pp.~6, 16--17]. The profile sum $S$, family log size $\ell$, change cost $C_*$ and loss $\Lambda$ obey, up to $o(m)$ in the exponents,
+\begin{align*}
+ & S>103739M,\qquad h-S\ge8J-O(1),\qquad \Lambda\le46863M,\\
+ &40.77M\le\ell\le\bcap M+o(m),\qquad C_*\le100M+o(m),\\
+ &\log U_{KQ}=S+1276M+C_*-\Lambda+o(m),\\
+ &\log n\ge h-S+\ell+\Lambda-552M-o(m),\qquad
+   \log\#\{K\}\le h-S-274.8M+o(m).
+\end{align*}
+Also $T_K\le2^{\Lambda+\ell+o(m)}$. Each of at most $2^{S+1276M+C_*+o(m)}$ initial roots has at most $2^{\ell+o(m)}$ partners by the disjoint family convention. Divide by the lower placement count per partner.
+
+\topic{Proposition 6. A lower bound for any positive share}
+Any subset of triples of fixed positive probability eventually meets more than $2^{.399803m}$ first keys and more than $2^{1.054358m}$ ordered pairs $(z,\zeta)$. The event $z=\zeta$ is exponentially small, even though both references always share $\zeta$.
+
+\textbf{Proof.} A key has probability at most $2^{-h+S+552M+o(m)}$. A first bin has probability at most $2^{-h+(84.3705+\bcap)M+o(m)}$ by the anchor bound [3, Lemma~1] and its word count. For any one bin per key there are at most $2^{\bcap M+C_*+\ell+o(m)}$ placements per key there, by the anchor, changes and family. Using $nU_{KQ}\ge2^{h+\ell+C_*+724M-o(m)}$ gives
+\[
+ \E_K\max_\zeta p_K(\zeta)
+ \le 2^{-S-(274.8+724-\bcap)M+o(m)}.
+\]
+Hence outside exponentially small key mass $\max_\zeta p_K(\zeta)\le2^{-104612M}$. Given $K$, the bins $z,\zeta$ are independent. Multiply the first-bin bound by this last cap. Since $10^6d-84.3705-\bcap>949746$, this proves both pair assertions. \hfill$\square$
+
+\newpage
+\section{The law inside an arithmetic list}\label{classes}
+The number of possible bins alone does not give their probability. Here is a way to reduce the weighted population to densities on lists. Remove small bases $N_B<2^{40.77M}$ and exceptional keys and ends as in [1, pp.~13, 16], at exponentially small cost on the three original draws. These restrictions are separate on the first and reference sides. The probabilities defining the tests remain unchanged.
+
+\topic{Proposition 7. Product classes with controlled weights}
+Condition on $K$ and the following records separately on the two sides of (\ref{mass}). Use fixed order conventions throughout.
+\begin{enumerate}
+\item On the first side fix the partner label, anchor front and tail, original and replacement change data and orders.
+\item On the reference side fix both partner labels, orders, both sets of change data, the first reference anchor tail and the ordinal of \emph{each} anchor within its bin, using a fixed list of available words in that bin.
+\item For $\Lambda\le36000M$ we may instead use both reference exteriors (front and tail) and the relative local histories of the two anchors, keeping labels, orders and change data.
+\end{enumerate}
+Include the dyadic band of $p_K(\zeta)$ in the reference record. The records partition the surviving triples into product classes. In a class the first bin is uniform on its list $Z$. Independently, the reference bin on its list $Z'$ has probabilities
+\begin{equation}
+             \lambda_\zeta=\frac{1/p_K(\zeta)}
+                {\sum_{\xi\in Z'}1/p_K(\xi)} .
+             \label{inverse}
+\end{equation}
+Thus within the band, ordinary fractions on $Z'$ estimate probabilities to a factor of two in either direction.
+
+\textbf{Proof.} For fixed orders the keys determine the slots relative to the anchor. A bin and the specified ordinal fix the anchor. With fixed exterior, the tail fixes the remainder since it contains the last $r$ ones. Equal bin gives link difference divisible by $D$, and equal front gives divisibility by $2^f$ for front length $f=J+O(\sqrt m)$. Survival bounds the link by $mD$, and $2^f>m$ eventually. Equal links determine the word by successive binary valuations.
+
+\newpage
+\section{Excluding short arithmetic lists}\label{lengths}
+Use the front through the last fine cut at or before $J$ and the tail from the last cut with at least $r$ ones left. Include any residual order or polynomial ambiguity by an ordinal in the record. Thus one surviving bin gives one first placement or one reference pair. Both label weights and their placement denominators are constant on each side. Formula (\ref{mass}) now factors, giving (\ref{inverse}). There are only $O(m)$ dyadic bands since every positive bin probability is at least $2^{-O(m)}$. \hfill$\square$
+
+\topic{Proposition 8. Large lists are compulsory}
+Outside exponentially small probability the classes of Proposition~7 satisfy the following lower bounds.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Record & Upper $\Lambda/M$ & Strict lower bound on log size\\\midrule
+First & 46863 & $42949M$\\
+References, ordinals & 46863 & $1122M$\\
+References, both exteriors & 36000 & $1906M$\\
+References, both exteriors & 2100 & $69706M$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.} Use the recorded case first. At a good key the anchor ends cost at most $15102M$ bits, the tail alone $9532M$, and the relative histories of the anchors with both ends given cost at most $520M$, all up to $o(m)$ [1, pp.~16--18]. Count the first side at fixed $K,Q_\omega$ under its original law. Each bin in a specified record costs probability $1/U_{KQ_\omega}$. Summing over records costs at most $15102M+2C_*+o(m)$ bits. The margin for the log list length in units of $M$ is at least
+\[
+            103739+1276-46863-15102-100-o(1)=42950-o(1).
+\]
+Here and below sum the conditional estimates over primary labels with their original probabilities. We do not divide by the probability of retaining good records.
+
+\newpage
+\section{Counting both references}\label{refcount}
+For the reference side fix $K,Q_R$. At fixed record a bin specifies a pair. Its probability is at most
+\[
+   U_{KQ_R}^{-1}2^{-40.77M+o(m)} .
+\]
+Indeed the conditional probability of a particular second placement given $K,\zeta$ is the probability of its base times its atom given that base. The base is large, and $K,\zeta$ are included in the base. This bound uses the actual sampling law and avoids charging a second independent bin.
+
+The additional partner label costs at most $\Lambda+\bcap M+o(m)$ by page~\pageref{support}. In the ordinal record charge the first tail, two anchor ordinals, changes at cost $4C_*+o(m)$ and the dyadic band. The resulting margin in units of $M$ is at least
+\[
+     105015-2\cdot46863-9532-3\bcap-300+40.77-o(1)>1122.
+\]
+For the two exteriors the corresponding expression is
+\[
+     105015-2\Lambda/M-2\cdot15102-\bcap-300-520+40.77-o(1).
+\]
+It exceeds $1906$ or $69706$ in the indicated loss ranges. Without records $S$ gains $441700M$ in its lower bound, paying the possible extra $21100M$ per tail or $43588M$ per pair of ends [1, p.~16]. The strict slack proves the exclusions by summing over short records. \hfill$\square$
+
+\topic{Keeping a common set of successful ranks}
+For any specified $\ceil{\beta M}$ ranks, targets and cells of page~\pageref{returns}, impose those tests on the lists. They separate on the two sides. The same counting argument applies to the shortened lists since it only charges successful bins. Summing over at most $2^{4M}$ specifications shows that, off exponentially small mass, every specification passed by the actual triple still admits more than $2^{42945M}$ first bins and $2^{1118M}$ reference bins in the ordinal version. Both lists can depend on the specification. There is no implication that a fixed specification occupies a positive fraction of either list.
+
+\newpage
+\section{A density test at entropy depth}\label{density}
+For one of the four versions, fix a class of Proposition~7. The first labels, orders and tail determine the sequence of targets. Indeed the local link differences and anchor tail fix the literal tail at every slot, hence the pivot times through rank $r-1$. For rank $j$ let $f_j$ be the fraction of $Z$ passing the first tests, $g_j$ the $\lambda$-mass of $Z'$ passing the reference and path tests for that target. Include distinctness on the reference side. Use the original probabilities throughout. If $N$ counts successful ranks before the family requirement, then
+\begin{equation}
+       \E[N/r\mid\text{class}]=\frac1r\sum_{j<r}f_jg_j.
+ \label{dense}
+\end{equation}
+There is no product over ranks. The conditional probability of success is the mass of \emph{pairs} whose two sets of passing ranks intersect in at least $\ceil{\beta M}$ places.
+
+\topic{Theorem 9. A criterion using ordinary fractions}
+A version has $P_i^*>0$ precisely when for some fixed $t,\xi>0$, along allowed populations with lengths increasing and $\epsilon_m\to0$, classes of total original probability at least $\xi$ have the following property. At least $\xi r$ ranks per class have both the first and the \emph{unweighted} reference fractions at least $\xi$. One can restrict to the long lists on page~\pageref{lengths}.
+
+\textbf{Proof.} Necessity follows from (\ref{dense}). Probability at least $\eta$ for $\beta M$ ranks gives mean $N/r$ at least $\eta\beta/\RR$, up to exponentially small losses. Assign zero to discarded classes. A variable in $[0,1]$ with mean at least $u$ is at least $u/2$ on mass at least $u/(2-u)$. Apply this first to the class averages and then to ranks within a class. A product bounded below bounds both factors below. Use the factor of two in (\ref{inverse}).
+
+Conversely these fractions give mean at least $\xi^4/2$. The same bounded-variable estimate gives positive probability for $N/r\ge\xi^4/4$. Since $r/M$ has a positive limit one can choose a sufficiently small fixed $\beta>0$. Page~\pageref{returns} restores the simultaneous returns. \hfill$\square$
+
+\newpage
+\section{What a search must measure}\label{search}
+\topic{A bound at the original rank threshold}
+If the family event has probability at least $\eta$, then classes of weight at least $\eta/(2-\eta)-o(1)$ must have at least an $\eta/4$ fraction of their \emph{ordered bin pairs} passing the requisite number of ranks. Indeed use the bounded-variable estimate directly on the conditional probability of the rank event. Equation (\ref{inverse}) converts it to a fraction. Conversely that fraction in classes of weight $\kappa>0$ guarantees probability at least $\kappa\eta/8-o(1)$ after the returns are restored.
+
+For example, at one percent probability, a share approaching at least $1/199$ of the class weight must have at least one in 400 bin pairs passing. In each such class use the same partner labels, the same records and the same three placements throughout each rank count. An unweighted tally of successful classes could select classes carrying negligible probability.
+
+\topic{The outstanding arithmetic estimate}
+With short lists discarded, write $F_j,G_j$ for the two ordinary fractions in Theorem~9. A sufficient and necessary estimate for the common tests is
+\begin{equation}
+ \limsup_{\epsilon\downarrow0}\limall
+    \sum_{\mathcal A}\Pr(\mathcal A)\,
+       \frac1r\sum_{j<r} F_j(\mathcal A)G_j(\mathcal A)=0
+ \label{last}
+\end{equation}
+for every fixed $t>0$, where $\mathcal A$ ranges over the retained product classes. It would suffice to prove this for the both-predict version alone by (\ref{opt}) and Proposition~1. Each product concerns the same key and the same first target. Computing the probabilities in the tests still requires the competing placements outside the class.
+
+\callout{The exact terminal arithmetic gives large lists and a specific probability law on them. It has yet to force the two fractions in (\ref{last}) to be small on average, or to furnish a genuine entropy-depth family with positive limiting weight. Neither $\Tot=o(m)$ nor the uniform ATG bound is established. The other population estimates identified in [4, p.~33] would still be needed for that bound.}
+
+\newpage
+\section{Larger simultaneous families}\label{larger}
+The compulsory sizes on page~\pageref{returns} can be increased substantially without changing the probability limits. Put
+\[
+   \chi(\beta)=\RR\ent(\beta/\RR)+\beta\log(6\cdot9^3).
+\]
+The count of rank records in that proof is at most $2^{\chi(\beta)M+o(m)}$ since only $r\le\RR M$ ranks are available. In particular $\chi(.1)<3.181$ and $\chi(.001)<.039$.
+
+\topic{Theorem 10. Almost the large-base exponent}
+For any fixed $0<\kappa<40.77-\chi(\beta)$ one can require three sets of $\ceil{2^{\kappa M}}$ partner labels with \emph{all} the simultaneous returns on page~\pageref{returns}, at a cost of exponentially small probability. This works for every version on page~\pageref{events}. In particular $\kappa=37.58$ works throughout, and $\kappa=40.73$ works at $\beta=.001$.
+
+\textbf{Proof.} Fix a record and condition on the three bases as on page~\pageref{returns}. Discard small bases and exceptional keys before summing over records. Discard $p_i<2^{-5M}$ on the product event as there. Take $N=2\ceil{2^{\kappa M}}$ independent successful samples per role, counting the original draw first. Work on the product event before any selection rule for the record or distinctness.
+
+\topic{A small fraction of repeats is affordable}
+Write $Z$ for the number of pairs of equal partner labels among the $3N$ positions. Multiplying by $p_0p_1p_2$, the expected contribution of each pair is at most $2^{-40.77M+o(m)}$. Indeed, hold one sample fixed and use the conditional label atom bound $2^{-40.77M+o(m)}/p_i$ for the other. By Markov, the total probability charged for $Z\ge N/2$ over all records is at most
+\[
+      2^{(\chi(\beta)+\kappa-40.77)M+o(m)} .
+\]
+Collisions among the three original positions cost exponentially little separately. Retain these originals and delete repeats. At most $Z$ deletions in total leave at least $N/2$ different choices in each role.
+
+\newpage
+\section{Keeping every return after deletion}\label{largerproof}
+Before deleting any repeats, control specified positions with distinct labels. For $q$ choices in $u$ roles, use the unconditioned list count of [1, pp.~20--22]. The product $p_0p_1p_2$ pays for one conditioning in each role used. The others cost at most $5(q-u)M$ bits.
+
+\topic{Credit for the additional prescribed choices}
+The earlier count fixed all $q$ labels but charged the probability of only one placement. Once the first placement in a role is given, the base is known and each further prescribed label at that base has probability at most $2^{-40.77M+o(m)}$ before conditioning on the tests. For the second reference use its prescribed \emph{label}. Given $K,\zeta$, sum over its possible large bases. At each, the prescribed labels cost at most $2^{-40.77M+o(m)}$ per choice by conditional independence, and the base weights sum to at most one. This also covers the record leaving the second anchor unspecified. Thus all $q-1$ additional factors earn this credit. Only starting bases need be large.
+
+Take a union over records and sample positions. If $X$ is the earlier margin in units of $M$ and $b$ the desired log list length in those units, the remaining margin over $b$ is at least
+\[
+ X+(q-1)40.77-4-40.77q-5(q-u)-b-o(1),
+\]
+using $\kappa<40.77$ and $\chi(\beta)<4$. The constants before $o(1)$ are positive even in the second row.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Roles & Max $\Lambda/M$ & $q$ & $u$ & $X$ & $b$ & Slack\\\midrule
+First &46863&1&1&42588&42500&43.23\\
+Both references &46863&2&2&845&800&.23\\
+Both exteriors &36000&2&2&1504&800&659.23\\
+Both exteriors &2100&2&2&69304&69000&259.23\\
+32 first &2100&32&1&18371&17000&1171.23\\
+16 per reference &2100&32&2&2549&1800&554.23\\\bottomrule
+\end{tabular}
+\end{center}
+Every surviving subset was among the positions checked. If no extension exists every sampling must fail, so the probability bounds prove Theorem~10. \hfill$\square$
+
+\newpage
+\section{A test using the actual parity words}\label{depth}
+At a common cut after $a$ positions write $X=UT$, with $q\ge r$ ones in the suffix $T$ and $k-q$ in the prefix $U$. This $a$ is a time cut, independent of the earlier rank cutoff. Write
+\[
+ [A^{-1}2^a C(T)]_D=3^q h_T+l_T,\qquad 0\le l_T<3^q ,
+ \qquad u_U=[A^{-1}C(U)]_{3^{k-q}} .
+\]
+Since $C(X)=3^qC(U)+2^a C(T)$, division gives
+\begin{equation}
+ z(X)=\floor{l_T/G}+3^{q-r}[u_U+h_T]_{3^{k-q}},\qquad
+ \nu(X)=[l_T]_G .
+ \label{cut}
+\end{equation}
+At any prescribed $z$ count suffixes with $\floor{l_T/G}=[z]_{3^{q-r}}$. For each one add the prefix multiplicity at
+$[\floor{z/3^{q-r}}-h_T]_{3^{k-q}}$. For independent piece lists the answer is exact. Allowing all piecewise possibilities gives an upper bound with extra filters. In particular a bin contains at most the largest low suffix count times the largest prefix multiplicity.
+
+\topic{Consequence for the growing families}
+At each of the three starting bases of Theorem~10 the chosen labels give at least $2^{\kappa M-o(m)}$ different gaps, by fixed-base uniqueness up to polynomial multiplicity. For each private slot, $\nu(Y_i)=\nu(P_i)+v_i g$ with $v_i\ne0$. Thus \emph{each} of the three suffix lists in (\ref{cut}) must support that many distinct low remainders, with prefixes available at the indicated translates, at the same bin. The sets of gaps obtained by subtracting $\nu(P_i)$ and dividing by $v_i$ must intersect in at least $2^{\kappa M-o(m)}$ integers simultaneously over all slots and cuts at that base. The same gaps must reproduce the selected cells.
+
+This condition uses no assumption about how likely a bin is. If it fails on all but a vanishing mass of starting bases in any role, the event has vanishing probability. Passing it alone does not supply the required keys or returns.
+
+\newpage
+\section{Restoring entropy depth at length 52}\label{fullcheck}
+At $m=52$ the full formulas give $k=33$, $h=49$, $V=9$, $r=2$, $G=9$. Take $a=31$, $q=13$ in (\ref{cut}). No other cut is needed.
+
+\topic{Proposition 11. An exact finite exclusion}
+Among \emph{all} surviving words with $W_X(31)=20$ and $W_X(52)=33$, a bin holds at most three words. In the five-piece profile of the four reduced graphs it holds at most one. Thus neither class admits a twelve-word placement at this depth.
+
+\textbf{Certificate.} Start the prefix at $(0,0)$ and the suffix at $(31,20)$, where the coordinates are elapsed time and weight. At each step branch on zero and one, rejecting $3^{W_X(i)}<2^i$ at every time $i$. Update the local link $c$ at a one in local position $j$ by $c\gets3c+2^j$. Require the stated final weights. The prefix and suffix sets combine freely.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Count & Only the cut and survival & Five pieces\\\midrule
+Prefixes &5,936,673&160,062\\
+Distinct $u_U$ &5,936,673&160,062\\
+Suffixes &18,848&900\\
+Low classes of sizes 1, 2, 3 &17,135 / 816 / 27&900 / 0 / 0\\
+Total words &111,894,412,704&144,055,800\\\bottomrule
+\end{tabular}
+\end{center}
+The five pieces have lengths $(4,7,20,11,10)$, weights $(3,5,12,7,6)$ and local first minima $(0,0,20,0,10)$. The enumeration on page~\pageref{checks} gives the table. Equation (\ref{cut}) then gives both upper bounds. The larger class attains three. The shortcut trajectories starting at
+\[
+ 1489857367698343,\quad3314123299038875,\quad2858056816203743
+\]
+give quotient $530811401600430$ and remainders $1,5,4$ respectively. This is an exclusion at one length and cut. It supplies no bound uniform in $m$. \hfill$\square$
+
+\newpage
+\section{Finite checks at reduced depth}\label{finite}
+The four reduced graphs of [1, pp.~31--33] have $m=52$, $k=33$, $h=4$, $G=3^{31}$ and nine possible bins. Entropy depth would give $h=49$. The 115 initial keys have 3,036 directed edges. A placement is a common face of an edge, with four corners and a quotient read at the designated corner. The signed tests and twelve distinct words are enforced as in [1]. The first base also records the side of the initial layer.
+
+We use ranks 13 through 24, removing 13 common times and constant initial cells as in [1]. The same triple of draws is used throughout. Here $\epsilon=0$ and $t=.01$. We check the local rank and path events \emph{before} imposing the large-population returns. The upper limits in (\ref{prob}) are not estimated by these numbers.
+
+\topic{At least one successful rank, percent of draws}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Graph & $L$ & Common & Type I & Type II & Both predict\\\midrule
+1&1&15.3817&0&11.9313&3.1276\\
+2&1&3.7037&0&3.7037&0\\
+3&1&8.0748&0&5.9459&1.5769\\
+4&1&18.2810&0&14.0089&3.2401\\\midrule
+1&4&.8119&0&.6144&.0451\\
+2&4&0&0&0&0\\
+3&4&.6508&0&.4697&.0699\\
+4&4&.4887&0&.3689&.0209\\\bottomrule
+\end{tabular}
+\end{center}
+All Type I entries vanish in all 60 rows. The two-prediction probabilities can be positive even then. At $L=8$ or $12$ no graph passes the common tests even once. These are exact zeros. In graph 1 at $L=1$, the expected number of Type II ranks is $.130750748541$ rounded. The probability of at least one is $.119313047892$. Counting all witness ranks as disjoint would overstate the mass.
+
+\newpage
+\section{How often does it happen twice?}\label{graph}
+\topic{Same three draws, $L=1$, $t=.01$ and zero error}
+\includegraphics[width=\linewidth]{build/mass-profiles.pdf}
+{\small\color{slate}Each bar is a probability under (\ref{mass}). The two panels use different scales. Type I is identically zero. A draw can pass different versions at different ranks.}
+
+In graph 1 the probability of at least two Type II ranks is $1.1079\%$. In graph 4 it is $1.7430\%$ at $L=1$ and $.01099\%$ at $L=4$. The double-prediction probability at two or more ranks in graph 4 drops from $.127565\%$ to $.0001226\%$. Conditioning on the shared bin is essential to all these probabilities.
+
+\topic{Checking the weights by hand}
+Let $e$ be the number of directed edges in one graph and $d_K$ the initial degree. Give each neighbor $i$ integer weight $w_i=D_K/n_i$ per face, with $n_i$ faces and common multiple $D_K$. In bin $\zeta$ let $a_i$ be $w_i$ times its face count and $A_\zeta=\sum_i a_i$. The contribution of a particular first face at neighbor $h$ and two distinct reference neighbors $i,l$ in that bin, summing their faces, is
+\[
+          \frac{w_h\,a_i a_l}{e\,d_K D_K^2 A_\zeta}.
+\]
+Apply the path and rank tests to these choices. Using independent unconditional draws for the two references would change the denominator.
+
+\newpage
+\section{Reproduction and references}\label{checks}
+Use \texttt{make reproduce-aggregate-mass} to regenerate the table, compare it byte for byte and check the results independently. Use \texttt{make aggregate-mass} to render the figure and compile this note.
+
+\topic{What is checked}
+\begin{itemize}
+\item \texttt{src/aggregate\_mass.py} uses integer face counts and rational split probabilities. It intersects masks for 12 ranks, two signs and three carries, then counts ranks on the three actual paths. The first path selects at most one target at a rank.
+\item \texttt{src/check\_aggregate\_mass.py} reconstructs whole words and uses explicit sets and counts. It checks every rounded entry and every zero, as well as numerical margins in the asymptotic estimates. The proofs for growing lengths are analytic.
+\item \texttt{src/check\_aggregate\_depth.py} checks every prefix residue and suffix class on page~\pageref{fullcheck}, compares the totals with a separate recurrence for the number of paths and replays the three integer trajectories.
+\item \texttt{data/aggregate\_mass.csv} has one row per graph, withheld length and inverse threshold. The values $20,100,0$ mean $t=.05,.01,0^+$ at fixed size. All results are rounded in trillionths. The first nine report, for common, I and II, probabilities of at least one rank, probabilities of at least two and expected counts. The next gives the joint probability of a common success and $z=\zeta$. The last three give the two probabilities and expected count for both predictions.
+\end{itemize}
+
+\topic{Sources in this repository}
+\begin{enumerate}[label={[\arabic*]},itemsep=3pt]
+\item \old{reference-ratios}{Two ratios at one reference quotient}, especially Theorems~7--9 and equation (32).
+\item \old{matched-carries}{Matching the auxiliary histories}, definitions on pp.~3--4 and Theorems~1--2.
+\item \old{quotient-grids}{Recurrence at the exact quotient}, population on p.~3 and Lemmas~1, 6--7.
+\item \old{triple-carries}{Three readings of one terminal gap}, Corollary~13 and the selection on p.~33.
+\item \old{global-compatibility}{Global arithmetic compatibility}, Proposition~14 and Corollary~15. In the long withholding range $(r-L)_+=o(m)$ the cost already vanishes. The question here concerns shorter withholding.
+\end{enumerate}
+\end{document}

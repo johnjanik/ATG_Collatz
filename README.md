@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[How much probability must recur? (PDF)](output/pdf/aggregate-mass.pdf) · [LaTeX source](note/aggregate-mass.tex) · [Three-path probabilities](data/aggregate_mass.csv) · [Entropy-depth certificate](src/check_aggregate_depth.py)
+
 [Two ratios at one reference quotient (PDF)](output/pdf/reference-ratios.pdf) · [LaTeX source](note/reference-ratios.tex) · [Reference ratio data](data/reference_ratios.csv)
 
 [Global arithmetic compatibility (PDF)](output/pdf/global-compatibility.pdf) · [LaTeX source](note/global-compatibility.tex) · [Quotient precision](data/quotient_precision.csv) · [Weighted tests](data/quotient_compatibility.csv) · [Hidden mass](data/quotient_deficit.csv)
@@ -127,6 +129,16 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### How much probability must recur at entropy depth?
+
+[How much probability must recur?](output/pdf/aggregate-mass.pdf) quantifies [equation (32) of the preceding note](output/pdf/reference-ratios.pdf#page=23). Substantial means any fixed positive probability along a subsequence, with fixed positive split threshold and rank density, one fixed type and error tending to zero. Each draw counts once however many families witness it. Whether this occurs for the allowed entropy-depth populations remains open.
+
+* [Proposition 1 and Theorems 4–5, pages 6–13](output/pdf/aggregate-mass.pdf#page=6) relate the probability to the limiting upper cost $\mathcal C$ in bits per million positions. With $M=m/10^6$, a probability $\eta$ on $\beta M$ ranks at threshold $t$ forces $\mathcal C\ge\eta\beta H_2(t)$. Optimizing the thresholds gives a probability of at least $(\mathcal C/125.15)^2$ for both references to predict hits on the same ranks. The whole-bin miss distribution separates the two original types.
+* [Pages 14–19](output/pdf/aggregate-mass.pdf#page=14) require any fixed positive mass to meet more than $2^{1.054358m}$ ordered pairs of bins. With both labels and the placement records fixed, the two references give each available bin a weight proportional to the reciprocal of its original probability. Theorem 9 gives a density criterion on lists with comparable weights.
+* [Theorem 10, pages 20–21](output/pdf/aggregate-mass.pdf#page=20) increases the required sets of simultaneous alternatives from $2^{17M}$ to $2^{37.58M}$ partner labels per role while preserving all subset returns. [Page 22](output/pdf/aggregate-mass.pdf#page=22) gives the resulting common gap test at every cut.
+* [Proposition 11, page 23](output/pdf/aggregate-mass.pdf#page=23) gives an exact entropy-depth exclusion at $m=52$, $h=49$. Among 111,894,412,704 surviving words with 20 ones in the first 31 positions and 33 overall, a bin holds at most three. Three explicit trajectories attain this maximum. A twelve-word placement is impossible there.
+* [Pages 24–25](output/pdf/aggregate-mass.pdf#page=24) measure the local tests on the same three draws at all twelve tested ranks in the four reduced graphs at $h=4$. The positive results at this depth do not transfer to the entropy-depth population.
 
 ### Do both ratios hold on the same reference quotients?
 
@@ -681,7 +693,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-five PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-six PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -700,6 +712,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make aggregate-mass` | Render the probability chart and compile the note on simultaneous families. |
+| `make reproduce-aggregate-mass` | Regenerate the three-path probabilities, check all 60 rows and certify both entropy-depth bin maxima. |
 | `make reference-ratios` | Compile the note on joint likelihood ratios and simultaneous returns. |
 | `make reproduce-reference-ratios` | Regenerate the reference ratio table and check the graph weights, exponents and restricted constructions. |
 | `make global-compatibility` | Compile the note on simultaneous returns and terminal quotient precision. |
@@ -789,7 +803,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 123 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 124 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -797,7 +811,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all fifty-five PDFs. |
+| `make note` | Render the thirty-six vector figures and compile all fifty-six PDFs. |
+
+### How much probability must recur?
+
+* [The calculation](src/aggregate_mass.py) intersects masks of eligible targets and sums the conditional law of two references at the same quotient. The [60 rows](data/aggregate_mass.csv) give probabilities and expected rank counts in trillionths, with inverse threshold zero for the positive-side limit.
+* [The independent check](src/check_aggregate_mass.py) uses whole words, explicit sets and ordered reference partners. It verifies all 780 entries after the indices and the numerical margins in the note.
+* [The entropy-depth check](src/check_aggregate_depth.py) exhausts the prefix residues and suffix classes at the 31-position cut, counts the paths separately by height and checks the three witnesses by iterating the shortcut Collatz map. Factoring at the cut avoids storing the Cartesian product.
 
 ### Two ratios at one reference quotient
 
