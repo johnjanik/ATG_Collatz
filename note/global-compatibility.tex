@@ -1,0 +1,922 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Global compatibility},pdfsubject={Genuine Collatz middle words, quotient precision and the vanishing criterion}}
+\setlength{\parindent}{0pt}
+\linespread{1.115}
+\setlength{\parskip}{6.4pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Global compatibility}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Collatz differences at rank two}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{f3fcae5401c439b812e5804b9c943d0ced95143e}{#1}{#2}}
+\newcommand{\ent}{\mathsf H_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\pair}{\mathbb P_2}
+\newcommand{\pv}{\star}
+\newcommand{\core}{\mathcal C_a}
+\newcommand{\ev}{E_a}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fro}{\mathsf F}
+\newcommand{\Tle}{\mathsf T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\divg}{D_2}
+\newcommand{\law}{\mathcal L}
+\newcommand{\MI}{\mathsf I}
+\newcommand{\powt}{\mathcal P_t}
+\newcommand{\msc}{\mathcal S}
+\newcommand{\Tot}{\mathcal T}
+\newcommand{\ang}[1]{\left\langle #1\right\rangle}
+\newcommand{\fiber}{\mathcal F}
+\newcommand{\limall}{\limsup_{m\to\infty}\ \sup_{\rm allowed}}
+\newcommand{\Ta}{\boldsymbol\tau}
+\newcommand{\tr}{\mathbb F_3}
+\newcommand{\sig}{\mathcal E}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Global arithmetic compatibility\par}
+{\sffamily\large\color{sea}Which terminal quotient data decide the vanishing test?\par}
+
+\section{Three questions about the same quotient}
+At rank two the two grids in [1] can use different partners. A more direct test keeps the first base fixed while drawing many opposite pairs. Their actual completions must agree on the quotient, meet one shortened history and predict the same incoming carry against a common reference prefix.
+
+\callout{\textbf{Main result.} Theorem~12 shows that $\Tot=o(m)$ in the threshold limit precisely when every collection of exact quotients supporting substantial split weight also carries substantial weight in competing carries or missed reference hits. Theorem~13 identifies exactly what a partial disclosure can miss. Both use all the original placement weights.}
+
+\begin{itemize}
+\item \textbf{Which quotients are possible?} Pages~\pageref{data}--\pageref{lists} give an exact test by signed local links, a terminal interval and a single anchor congruence. The original table and multiplicity restrictions remain in force.
+\item \textbf{What weight matters?} Theorem~2 on pages~\pageref{law}--\pageref{bounds} gives a repeated probability test. Pages~\pageref{projections}--\pageref{obstruction} show why success must persist under simultaneous returns to many different bins.
+\item \textbf{Which digits are needed?} Pages~\pageref{hiding}--\pageref{sharp} give a stability bound and a sharp rate for recovering a single anchor. Pages~\pageref{cover}--\pageref{precision} give a separate minimum for the weighted comparison. See in particular (\ref{allsets}) and (\ref{qtest}).
+\end{itemize}
+
+Pages~\pageref{reference}--\pageref{coexist} give a sufficient condition on reference quotients. The finite calculations on pages~\pageref{numbers}--\pageref{check} illustrate how the two precision requirements differ. We do not prove that the remaining probability vanishes at entropy depth. The uniform ATG price bound also remains open.
+
+\newpage
+\section{Genuine parity words and terminal data}\label{data}
+Use the rank-two population of [1--3], all its actual placements and its prescribed withholding length $L=L(m)\ge1$. Logs are binary. Let
+\begin{align*}
+ \alpha&=\log 3,\quad p=1/\alpha,\quad d=\ent(p),\quad M=10^{-6}m,\\
+ k&=\ceil{pm},\quad h=\floor{m\ent(k/m)},\quad D=3^k,\quad A=2^{m+h},\\
+ V&=\floor{(D+\floor{kD/(3\cdot2^m)})/2^h},\quad
+ r=\floor{\log_3(2V+1)},\quad G=3^r,\\
+ H&=k-r,\qquad R_z=3^H,\qquad J=\log G .
+\end{align*}
+Thus $\log R_z=h+O(1)$, $J=(1-d)m+O(1)$ and $r=\Theta(m)$. Write $[u]_b$ for a least nonnegative residue.
+
+A word $X$ prescribes the successive parities of the shortcut Collatz map, using $x/2$ or $(3x+1)/2$ according to parity. Require $W_X(t)$ ones strictly before $t$, $W_X(m)=k$ and $e_t=\alpha W_X(t)-t\ge0$. Its link and label are
+\begin{equation}
+ C(X)=\sum_{i:X_i=1}2^i3^{k-W_X(i+1)},\qquad
+ [A^{-1}C(X)]_D=Gz(X)+\nu(X),\quad 0\le\nu(X)<G .\label{div}
+\end{equation}
+The quotient $z$ has $H$ trits numbered from zero at the low end. Survival gives $0\le C(X)\le mD/3$. At fixed length and weight the integer link determines all parities by the input residue $[-C(X)/D]_{2^m}$.
+
+A common fine profile specifies piece lengths, weights and first height minima. Let $t_i$ be the cut times, $W(t_i)$ the common counts and $P_{ia}$ the local link in slot $a$ on piece $i$, computed with local times and weight. Then $C_a=\sum_i F_iP_{ia}$ where $F_i=2^{t_i}3^{k-W(t_{i+1})}$. Each key of an ordered nine records eight signed local differences from its anchor and optionally the renewal record of [2, p.~14].
+
+\newpage
+\section{An exact test for a proposed collection}\label{terminal}
+Fix a common anchor (slot zero), an initial key and any finite list of putative partner keys. They must agree on the six shared words and their ordering conventions. Write $\delta_{ia}=P_{ia}-P_{i0}$ on the union of the slots, including zeros in slot zero. A label shared across comparisons has to specify the same differences in all of them.
+
+\topic{Proposition 1. Simultaneous terminal compatibility}
+At the original corner, the following tests are necessary and sufficient for the prescribed local histories and a common exact quotient $z_*$.
+\begin{enumerate}
+\item On each piece choose one anchor link $P_{i0}$ for which all $P_{i0}+\delta_{ia}$ are genuine local links in the profile. Check the entire recorded data, prescribed exteriors and common slots.
+\item For each slot take $g_a$ in $(-G,G)$ representing
+\[
+                         A^{-1}\sum_i F_i\delta_{ia}\pmod D .
+\]
+Reject if there is none. For large $m$ it is unique since $2G<D$. Include $g_0=0$. Test the common remainder interval
+\begin{equation}
+             -\min_a g_a\ \le\ \nu_0\ \le\ G-1-\max_a g_a .
+             \label{terminalint}
+\end{equation}
+\item Require $\sum_i F_iP_{i0}\equiv A(Gz_*+\nu_0)\pmod D$. For an unspecified quotient take $z_*$ from (\ref{div}) on the chosen anchor.
+\end{enumerate}
+Here $\nu_0$ is the anchor remainder from its tail. At a changed corner recompute the anchor residue and check the required translations and interval there. If the change is common to all slots and precedes the tail, the differences are unchanged and the low residue is unchanged. The new quotient follows from the anchor alone.
+
+\textbf{Proof.} Subtraction of the labels gives the signed representatives. Conversely the proposed labels $Gz_*+\nu_0+g_a$ lie in the same bin by (\ref{terminalint}) and have the required residues. Local recovery and concatenation give the genuine words. \hfill$\square$
+
+\newpage
+\section{The arithmetic set of possible quotients}\label{lists}
+Use the front ending at the last fine cut $f\le J$ and the tail starting at the last cut $b$ with $s=k-W(b)\ge r$. Thus $f=J+O(\sqrt m)$ and $\gamma=s-r=O(\sqrt m)$. The ends are disjoint eventually. Pieces before the tail contribute zero modulo $G$. For fixed ends let $C_{\rm out}$ be the two ends' contribution to $C_0$ in whole-word units. Write
+\[
+ [A^{-1} C_{\rm out}]_D=Gz_{\rm out}+\nu_0,\qquad
+ \beta=2^f A^{-1}\bmod R_z .
+\]
+For a middle word $U$ the exact remaining equation is
+\begin{equation}
+               z=[z_{\rm out}+3^\gamma\beta C(U)]_{R_z}.
+               \label{mid}
+\end{equation}
+For each middle piece let $\mathcal L_i$ be the intersection of its local anchor list with the translated lists of \emph{all} the other slots, using the same differences $\delta_{ia}$. Fix the original and replacement pieces on both change axes. With $I$ the middle pieces, the candidate quotient set is
+\begin{equation}
+ \left[z_{\rm out}+3^\gamma\beta
+     \sum_{i\in I} 2^{t_i-f}3^{W(b)-W(t_{i+1})}\mathcal L_i
+                   \right]_{R_z} .\label{sumset}
+\end{equation}
+The sum is a sum of sets, after imposing (\ref{terminalint}). Apply all remaining restrictions to the same choices, including any crossing record constraints, signed tests, families, degree pruning, selected bins and the allowed directed pairs. Membership in this filtered set is exact. Dropping filters gives an upper bound.
+
+At fixed ends distinct anchors have distinct $z$ for large $m$. Indeed equal quotients and tails force $D\mid C_0-C'_0$. The fixed front gives $2^f\mid C_0-C'_0$, and $2^fD>mD$. Thus the links agree. In particular the unfiltered size in (\ref{sumset}) is the product of the local list sizes when all remaining conditions are local. Several separate witnesses for different subsets of slots do not certify a common choice.
+
+\newpage
+\section{One sample and two kinds of history}\label{law}
+Choose an initial key $K$ with probability $T_K/n$ for its $T_K$ neighbors among $n$ directed pairs. At $K$ choose a uniform partner key $Q$ and one of the $U_{KQ}$ actual placements uniformly. Denote this draw by $\omega$. Take a reference draw $R$ independently at $K$ by the same rule.
+
+The base $B$ of $\omega$ includes $K$, the six shared words, initial private triple $P$, slot conventions, two changes, bin, family and oriented primitive direction $v$ as in [2, p.~3]. A label specifies the partner key and necessary orders. The partner triple $Y$ satisfies
+\begin{equation}
+           \nu(Y_i)-\nu(P_i)=v_i g,\qquad 0<g<G,\qquad v_i\ne0 .
+           \label{ranktwo}
+\end{equation}
+Let $\sig$ give $K$, order and direction data, anchor front and tail, both choices on the change axes and any required base conventions. Given the root the initial triple fixes its disjoint family. By page~\pageref{lists}, $(\sig,z)$ recovers $B$ and conversely. At this base a placement has conditional weight proportional to $1/U_{KQ}$. Always count actual placements using the original convention.
+
+Take $j$ uniform in $0,\ldots,r-1$. At the first $3\nmid v_i$ use the pivot slot $i=\star$. Let $\tau_j$ be the time of the $(j+1)$st one of $Y_\star$ from the right and $\sigma_j$ the corresponding time of $P_\star$. In $\tr$ write
+\[
+ s_j=(-1)^{\sigma_j}/v_\star,\qquad O_j=(2^{\tau_j}-2^{\sigma_j})/v_\star,
+ \qquad d_j=\operatorname{trit}_j([Ag]_G),\qquad c_j=d_j-O_j .
+\]
+We have $O_j\in\{0,s_j\}$. Both $s_j$ and $c_j$ are known given $\sig$ and the detailed past $u=\tau_{<j}$. Indeed the tail fixes the initial pivot times. Subtracting the pivot links in (\ref{ranktwo}) gives the lower trits from $u$, and at trit $j$ the only new contribution is $O_j$. Put $a=\max(0,j-L+1)$ and $x=(B,\tau_{<a})$. The reference history $y$ gives its own cells $(O',d')$ before $a$.
+
+\newpage
+\section{A probability of repeated agreement}\label{repeat}
+At given $x$, let $w_b(u)$ be the conditional probability of the detailed past $u$ and sign $O_j=b s_j$, $b\in\{0,1\}$. Include the probability of reaching that past. Define
+\begin{align}
+ D_c(x)&=\sum_{u:c_j(u)=c}
+           \frac{w_0(u)w_1(u)}{w_0(u)+w_1(u)},\qquad D_x=\sum_cD_c(x),
+                 \label{mass}\\
+ q_c&=\Pr\big((O'_j,d'_j)\in\{(0,c+s_j),(s_j,c)\}\mid K,y\big).
+                 \label{ref}
+\end{align}
+Here $s_j$ is supplied by the first base. Use zero for undefined terms. For integer $t\ge1$ put
+\begin{equation}
+ \boxed{\displaystyle
+  \powt=\E_{j,K,x,y}\sum_{c\in\tr}D_c(x)
+                        \left(\frac{D_c(x)}{D_x}\,q_c\right)^t .}
+ \label{moment}
+\end{equation}
+At fixed $j,K$, the histories $x,y$ are independent. In particular the reference prefix need not be supported in the first bin.
+
+\topic{An experiment with probability (\ref{moment})}
+\begin{enumerate}
+\item At $x$ draw the detailed past and two continuations independently conditional on that past and $B$. Require their signs in order to be $0,s_j$. This succeeds with probability $D_x$. Remember the carry of that past.
+\item Draw $t$ further ordered pairs from the same experiment at $x$ conditional on success. They have their own detailed pasts and must all have the remembered carry. All $2t+2$ partners must be available at the \emph{same} first base.
+\item Use $t$ independent reference continuations given the same $K,y$. Require all $t$ to hit the complementary pair in (\ref{ref}).
+\end{enumerate}
+The first successful carry has distribution $D_c/D_x$. Multiplying the conditional probabilities proves the formula, including the first success factor. Conditioning the first pair on success without that factor would bias the answer.
+
+\newpage
+\section{Necessary and sufficient global compatibility}\label{equiv}
+The object $\Tot$ in [3, p.~4] is the expected sum over eligible ranks of the information revealed by the other two private histories and the eligible entropy left after that disclosure. We use its threshold-limit form
+\begin{equation}
+       \lim_{\delta\downarrow0}\ \limall\frac{\Tot(L,\delta)}m=0 .
+       \label{goal}
+\end{equation}
+The supremum is over the same full-depth rank-two populations as in [1--3]. The conclusions concern the prescribed $L(m)$. In particular this is the meaning of vanishing throughout this note.
+
+\topic{Theorem 2. Global criterion without gate thresholds}
+Condition (\ref{goal}) holds if and only if
+\begin{equation}
+                \boxed{\displaystyle
+                 \lim_{t\to\infty}\ \limall\powt=0 .}
+                \label{iff}
+\end{equation}
+Thus survival is equivalent to the following obstruction. Some $\eta>0$ works for arbitrarily large fixed $t$ and then arbitrarily large $m$, with a population for which the entire experiment on page~\pageref{repeat} has probability at least $\eta$. The population can depend on $t,m$.
+
+\topic{Starting point of the proof}
+Use the original six-product criterion [3, Theorems~2--3]. Let $m_c(x)$ be (\ref{mass}) with the fraction replaced by $\min(w_0,w_1)$, and $m_x=\sum_c m_c$. Its normalized sum is
+\begin{equation}
+ S(\epsilon)=\E\sum_c m_c(x)
+       \ind_{\{m_c(x)\ge(1-\epsilon)m_x\}}
+       \ind_{\{q_c\ge1-\epsilon\}} .
+       \label{old}
+\end{equation}
+This is $\msc(L,\epsilon)/r$ in [3]. There are two signs and three carries inside the expectation. Since $r/m\to(1-d)/\alpha>0$, (\ref{goal}) is equivalent to vanishing of (\ref{old}) in the same limits as $\epsilon\downarrow0$. This input is also what connects (\ref{iff}) to the four-bin test of [1] via [2, pp.~21--25].
+
+\newpage
+\section{Finite comparisons and a quotient sum}\label{bounds}
+\topic{Completion of Theorem 2}
+For any carry, $m_c/2\le D_c\le m_c$ and $D_x\le1/4$. If $m_c/m_x\ge1-\epsilon$ then $D_c/D_x\ge1-2\epsilon$, by bounding the other two terms. The converse holds with $m,D$ exchanged. Thus, for $0<\epsilon<1/6$,
+\begin{equation}
+ \frac12\big[(1-2\epsilon)(1-\epsilon)\big]^t S(\epsilon)
+ \ \le\ \powt\ \le\ S(2\epsilon)+\frac14(1-\epsilon)^t .
+ \label{sandwich}
+\end{equation}
+For the upper bound, on every term where either factor inside the power is below $1-\epsilon$ pay the last term in total. The remaining terms meet both tests at $2\epsilon$. For the implication from (\ref{goal}) fix $\epsilon$ and take $t\to\infty$ after $m$. For the reverse implication fix $t$, take the threshold limit after $m$, then let $t$ grow. \hfill$\square$
+
+\topic{Summing directly over genuine quotients}
+At $\sig,j$ and a detailed past $u$ let $W_b(z,u)$ sum $1/U_{KQ}$ on all placements of that sign and past supported at $z$. Each is a weighted indicator of the \emph{filtered} set (\ref{sumset}). For shortened times $v_0$ put
+\[
+ A_c(z,v_0)=\sum_{\substack{u_{<a}=v_0\\c_j(u)=c}}
+        \frac{W_0(z,u)W_1(z,u)}{W_0(z,u)+W_1(z,u)},\qquad A_*=\sum_c A_c .
+\]
+With $\E_y$ taken at $K,j$, the exact answer is
+\begin{equation}
+ \powt=\frac1{nr}\sum_{\sig,j,z,v_0,c} A_c(z,v_0)
+               \left(\frac{A_c(z,v_0)}{A_*}\right)^t \E_y q_c^t .
+ \label{arithmetic}
+\end{equation}
+Indeed the total weight reaching $v_0$ divides every $A_c$ when conditioning, then cancels against the probability of $x$. Formula (\ref{arithmetic}) retains the true denominators. Separate counts of the two signs or of possible quotients are insufficient to evaluate it.
+
+\newpage
+\section{How much can the quotient be hidden?}\label{hiding}
+A disclosure $Z$ is any function of $\sig,z$ fixed before choosing $j$. For example, give a subset of quotient trits. Let $\powt[Z]$ be computed by merging first bases having equal $(\sig,Z)$ \emph{before} forming (\ref{mass}). In (\ref{arithmetic}) this sums the $W_b$ within each class first. Keep the original reference law. Throughout, the underlying occurrences still satisfy the full terminal constraints.
+
+\topic{Theorem 3. A sufficient precision test}
+Let $\Ta=(\tau_0,\ldots,\tau_{r-1})$ under the original first law. Set
+\[
+              I_Z=\MI(\Ta;z\mid\sig,Z).
+\]
+For each $t\ge1$,
+\begin{equation}
+ \left|\powt[Z]-\powt\right|
+       \le(t+1)\sqrt{\frac{2\ln(2)\min(L,r)}{r}I_Z}.
+ \label{coarse}
+\end{equation}
+In particular, if $\min(L,r)I_Z=o(m)$ uniformly, the criterion (\ref{iff}) may use only $Z$. One may replace $I_Z$ by $\HH(z\mid\sig,Z)$ or by the log of the maximum number of exact quotients in any class.
+
+\textbf{Proof.} At fixed $j,\sig,\tau_{<a}$ compare the law of the next time block $\tau_{a},\ldots,\tau_j$ at an exact $z$ with its conditional mixture at $Z$. All detailed pasts, carries and signs used in (\ref{mass}) are functions of this block and the fixed data. For $x,y\ge0$, $xy/(x+y)$ is 1-Lipschitz for the sum norm, including at the origin. Hence the two resulting three-vectors of masses differ in sum norm by at most twice the total variation of the block laws.
+
+For fixed $q=(q_c)$ define the function
+\begin{equation}
+             \Phi_t(d;q)=\frac{\sum_c q_c^t d_c^{t+1}}{(\sum_c d_c)^t},
+             \qquad \Phi_t(0;q)=0 .
+             \label{persp}
+\end{equation}
+Its partial derivatives lie in $[-t,t+1]$ by differentiation. Thus it is $(t+1)$-Lipschitz in the same norm.
+
+\newpage
+\section{What is lost by merging bins?}\label{loss}
+Pinsker's inequality in bits and Jensen bound the mean distance at rank $j$ by $(t+1)\sqrt{2\ln(2) I_j}$, where
+\[
+ I_j=\MI(\tau_{a:j};z\mid\sig,Z,\tau_{<a})
+      =\sum_{i=a}^j \MI(\tau_i;z\mid\sig,Z,\tau_{<i}) .
+\]
+The notation $a{:}j$ includes both endpoints. Each increment occurs at most $\min(L,r)$ times. Average over $j$ and apply Jensen again to obtain (\ref{coarse}). \hfill$\square$
+
+\topic{An exact diagnostic for any disclosure}
+At the merged observation let $\bar D$ denote the conditional mean of the full vector $(D_c)_c$ and let $\widetilde D$ be the recomputed vector. Concavity gives $\widetilde D_c\ge\bar D_c$ coordinatewise. In fact at a given detailed past the binary fraction is the reach probability times $\pi(1-\pi)$, with $\pi$ the chance of digit one. Therefore
+\begin{equation}
+ \E\sum_c(\widetilde D_c-\bar D_c)=
+   \E\operatorname{Var}\big(\Pr(O_j=s_j\mid B,\tau_{<j})
+                              \mid\sig,Z,j,\tau_{<j}\big).
+ \label{var}
+\end{equation}
+The expectations include the uniform rank. The reach probabilities are incorporated by the outer average over pasts. Conditional probabilities at a particular rank always include its index.
+
+By convexity of the perspective (\ref{persp}),
+\begin{align}
+ \powt &=\E\Phi_t(\bar D;q)+\mathcal J_t,\nonumber\\
+ \mathcal J_t&=\E[\Phi_t(D;q)-\Phi_t(\bar D;q)]\ge0 .\label{jensen}
+\end{align}
+The vector $q$ is known given the merged data and the reference prefix. Here and in (\ref{var}) we average the full vector at the shortened past. The exact test is equivalent to vanishing of \emph{both} nonnegative terms in (\ref{jensen}) in the limits of (\ref{iff}), using upper limits if needed. The first term can be replaced by $\powt[Z]$ when $I_Z=o(m)$, as shown next.
+
+\newpage
+\section{Which omitted trits matter?}\label{reveal}
+The right side of (\ref{var}) is at most $(\ln 2)I_Z/(2r)$ by applying Pinsker to the conditional binary probabilities and using the chain rule on the detailed times. Thus
+\begin{equation}
+   |\powt[Z]-\E\Phi_t(\bar D;q)|\le
+                        (t+1)(\ln 2)I_Z/(2r).
+   \label{small}
+\end{equation}
+This estimate needs no factor $L$. For $I_Z=o(m)$ the test at the merged resolution is necessary, and is sufficient together with control of $\mathcal J_t$. Formula (\ref{coarse}) already gives sufficiency by itself when $\min(L,r) I_Z=o(m)$.
+
+\topic{A nonnegative sum over actual trit disclosures}
+Reveal the remaining trits in any fixed order, keeping $\sig,j,\tau_{<a},y$ known. Write $d^{(i)}$ for the conditional mean of the \emph{full} vector at stage $i$. Then
+\begin{equation}
+ \mathcal J_t=\sum_i \E\left[
+          \Phi_t(d^{(i+1)};q)-\Phi_t(d^{(i)};q)\right].
+ \label{chain}
+\end{equation}
+Every term is nonnegative by conditional Jensen. This computes a precise obstruction to dropping further quotient data. A trit can reveal which carry dominates even when the conditional digit probabilities at the detailed times hardly move. Recomputing the binary fractions at each stage instead changes the vector by (\ref{var}) and need not give a monotone test.
+
+\topic{A regime requiring no quotient digits in the test}
+Let $Q'$ be the partner label and use the list size $D(K,\tau)$ of [1, Lemma~2] for the anchor tail $\tau$. For constant $Z$ we have
+\[
+ I_Z\le\MI(Q';z\mid\sig)\le \E\log D(K,\tau)-\HH(Q'\mid B)=:\Delta .
+\]
+Indeed $Q'$ and $\sig$ give $\Ta$, and $(\sig,z)$ gives $B$. Thus $\min(L,r)\Delta=o(m)$ suffices. The label entropy is at least $\E\log N_B-o(m)$. Jensen and that lemma give $\Delta\le y_0+o(m)$ for the early placement loss of [1]. In particular bounded $L$ and $y_0=o(m)$ suffice. The placements themselves must still obey the exact quotient.
+
+
+\newpage
+\section{Exact recovery from low trits}\label{decode}
+Here we ask for the entire base, a stronger requirement than preserving (\ref{iff}). Fix $\sig$ and the set $\mathcal U$ of distinct supported anchor middles. Use $\operatorname{ord}_3(n)$ for the exponent of three dividing a nonzero integer.
+
+\topic{Theorem 4. The minimum length of a low-trit read}
+If $|\mathcal U|\le1$ no trits are needed. Otherwise the smallest $q$ such that $z\bmod 3^q$ determines the base is exactly
+\begin{equation}
+    q_{\min}=\gamma+1+\max_{U\ne U'\in\mathcal U}
+                              \operatorname{ord}_3(C(U)-C(U')) .
+    \label{qmin}
+\end{equation}
+Let $e_{\min}$ be the minimum height from $f$ through $b$. Uniformly,
+\begin{equation}
+                 \alpha q_{\min}\le \alpha H-f-e_{\min}+O(\log m).
+                 \label{qsuf}
+\end{equation}
+In particular $(2d-1)m+o(m)$ bits of low quotient precision suffice, rounding upward with the indicated errors. Here $2d-1\simeq .899911$.
+
+\textbf{Proof.} Equation (\ref{mid}) gives the order of the difference of the two quotients, since $\beta$ is a unit at three and the full map is injective. Equality of the first $q$ trits means that order is at least $q$. This proves (\ref{qmin}). For middle weight $w=W(b)-W(f)$ every local link is at most $m3^w 2^{e_f-e_{\min}}$ by the formula in (\ref{div}). Use $\alpha(\gamma+w)=\alpha H-\alpha W(f)$ and $\alpha W(f)=f+e_f$ to get (\ref{qsuf}). \hfill$\square$
+
+\topic{For arbitrary specified trits}
+A mask identifies every base precisely when it meets the set of differing trit positions of every pair of supported quotients. The same test restricted to pairs with different conditional laws of $\Ta$ is necessary and sufficient for $I_Z=0$. Indeed on each disclosed class zero conditional information means equality of these laws at all its positive-mass members. This also identifies the split probabilities at all detailed times.
+
+\newpage
+\section{Erasing several intervals of trits}\label{holes}
+\topic{Theorem 5. A uniform bound across all placements}
+In the full-depth model fix a bound on the number of intervals of erased trits. Write $b_{\rm er}$ for their total length in bits, namely $\alpha$ times the number of trits. Given both ends of the anchor, the number of distinct compatible quotients after the disclosure is at most
+\begin{equation}
+                       2^{(b_{\rm er}-f)_++o(m)} .
+                       \label{fib}
+\end{equation}
+For $b_{\rm er}\le f-\delta m$ with any fixed $\delta>0$ the number is at most one eventually. These assertions hold even on the entire set of genuine anchor words with the prescribed profile and ends.
+
+\textbf{Proof.} Suppose there is a sequence violating uniqueness with this slack. Compare the two words at each length. Put $V=C(X)-C(X')\ne0$. Their common tail gives $G\mid V$ and their front gives $2^f\mid V$. Write their quotient difference in the erased intervals $[a_i,a_i+l_i)$ as
+\[
+         z-z'=\sum_i3^{a_i}n_i,\quad |n_i|<3^{l_i},\qquad
+         X_i=AG\,3^{a_i}n_i,\quad Y=V-\sum_i X_i .
+\]
+Then $D\mid Y$, $|V|\le mD$. The number of coordinates is bounded. Take a subsequence with fixed dimension and a rational subspace of smallest dimension containing infinitely many vectors $(V,(X_i)_i)$.
+
+On this subspace take a basis for the coordinate forms among the $X_i$, indexed by $I'$. The form $V$ is independent of them. Otherwise a fixed positive integer multiple of $V$ would be divisible by $AG$, impossible by size. Replacing $V$ by $Y$ retains independence. Use the first basis at infinity and two, and the second at three. With $|p|_p=1/p$ the product is bounded by
+\[
+ |V|\,|V|_2\,|Y|_3\prod_{i\in I'} |X_i|\,|X_i|_2\,|X_i|_3
+        \le m\,2^{-f}\prod_{i\in I'} |n_i|
+        \le m\,2^{b_{\rm er}-f} .
+\]
+
+\newpage
+\section{Consequences for precision}\label{holesend}
+In fixed integral coordinates of the subspace the height is at most $2^{O(m)}$. The subspace theorem at $\infty,2,3$ [6] confines such points to finitely many proper rational subspaces, contrary to minimality. Equivalently this is the argument of [3, pp.~27--28] applied to the missing quotient intervals. It gives no effective threshold. For a general mask reveal enough further trits from the interval ends to leave fewer than $f-\delta m$ erased bits. Count their values, then let $\delta\downarrow0$. This proves (\ref{fib}). \hfill$\square$
+
+\topic{An application to the probability criterion}
+With a fixed positive slack, any such mask gives exactly (\ref{arithmetic}) for all sufficiently large lengths. With $b_{\rm er}\le f+o(m)$ we have $I_Z=o(m)$, so (\ref{small}) applies, and (\ref{coarse}) suffices for bounded $L$. For growing $L$ one must check the rate or the remaining term in (\ref{jensen}).
+
+\topic{Reading individual pieces instead}
+Even for many intervals there is a direct decoder on suitable lists. Let $\rho_i$ be the least exponent distinguishing the allowed anchor links of piece $i$ modulo $3^{\rho_i}$, with $\rho_i=0$ for a singleton. Suppose $\rho_i\le w_i=W(t_{i+1})-W(t_i)$. Read just trits
+\begin{equation}
+        [k-r-W(t_{i+1}),\ k-r-W(t_{i+1})+\rho_i)
+        \label{little}
+\end{equation}
+of $z$ for each middle piece, moving from right to left. The tail and all pieces already decoded fix the contribution of the suffix, including the carry from lower trits. All earlier terms vanish through this interval. Subtract the known contribution there and divide by the unit $2^{t_i}A^{-1}$ modulo $3^{\rho_i}$. The local list yields the piece. In particular no undisclosed lower digit has to be guessed.
+
+This decoder also works on a refinement used only for the computation. Local injectivity is sufficient for the decoder. It is not required for the global tests (\ref{qmin}) and (\ref{fib}).
+
+\newpage
+\section{Sharpness for genuine single anchors}\label{sharp}
+\topic{Corollary 6. Worst-case rate for a consecutive read}
+If $\alpha q\le(2d-1-\delta)m$ for fixed $\delta>0$, some families of genuine surviving words at entropy depth have the same profile, front, tail and low $q$ quotient trits but $2^{\Omega_\delta(m)}$ different exact quotients. Thus the leading rate in (\ref{qsuf}) is sharp even for recovery up to a subexponential list. This is a statement about anchor recovery only.
+
+\textbf{Proof.} Set $f=\floor{\log G}$ and $b=\floor{\alpha H}$. At these cuts use $W(t)=\ceil{pt}$, so $W(b)=H$. Take length-eight blocks starting at $f$ up to $b$, with the same count rule at boundaries. The last incomplete piece is fixed. The weight of each full block is five or six. Use all blocks with first height minimum at their end for five ones and at zero for six. In particular two choices are obtained by putting the ones first and either keeping or delaying the final one by one time. In the fixed stretches put the ones first on short pieces of the required counts.
+
+All cut heights are nonnegative. Minima on each block are endpoints, so the full words survive. Group whole blocks into fine pieces of length at most $\ceil{\sqrt m}$, preserving the two ends. The first minima remain fixed. The summed height allowance is $O(\sqrt m)$, and the optional record is omitted.
+
+Vary only full blocks ending at $t$ such that $W(t)\le H-q$. Their contributions to (\ref{div}) are multiples of $3^{r+q}$ before and after multiplication by the unit. Since $\alpha H-f=(2d-1)m+O(1)$, a positive linear number of blocks can vary. Every choice has the same low $q$ trits and remainder. They all have distinct quotients by page~\pageref{lists}. \hfill$\square$
+
+The different anchors need not carry any partner keys. This lower bound does not assert that the same number of trits must be disclosed to decide (\ref{goal}). The distinction is visible even in the examples on page~\pageref{numbers}.
+
+
+\newpage
+\section{Global restrictions on the contributing bins}\label{projections}
+We return to the exact experiment of page~\pageref{repeat}. A positive moment might appear to use a small number of scattered quotients for each set of labels. We bound this possibility under the full comparison budgets, keeping the conditional weights of opposite pairs.
+
+Draw $j,K$ as before and retain the actual reference tuple $\mathbf R$ of $t$ draws sharing $y$. Its law is normalized given $K,j$. For each of the following records use the indicated probability measure $\Pi_i$ before testing the signs.
+\begin{center}
+\small
+\begin{tabular}{@{}cllr@{}}
+\toprule
+$i$ & Record $\pi_i$ includes & Draw after $K,j,\mathbf R$ & $b_i$\\
+\midrule
+0 & $\sig,j,\mathbf R$ & One original draw & 89000\\
+1 & Also one partner label & One original draw & 40700\\
+2 & Both labels and three counts & One draw, then same past & 480\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third line draws the second partner under the original law at the same $B$ conditional on the \emph{detailed} past $u$ of the first. The three counts are the total $N_B$, the size $N_{B,u}$ at that past and
+\[
+ n_B(g_0-g_1)=\#\{(\omega,\omega')\text{ at }B:
+                           g(\omega)-g(\omega')=g_0-g_1\}.
+\]
+All three use every original placement. Labels and ends determine the corresponding private fronts and tails. They also determine $u$ when one or both labels are retained.
+
+\topic{Theorem 7. Lists after fixing zero, one or both labels}
+For each line choose arbitrarily up to $2^{b_i M}$ quotients depending on the displayed record. Uniformly,
+\begin{equation}
+         \Pi_i\{z\text{ belongs to its prescribed list}\}
+                                      \le 2^{-\Omega(m)} .
+         \label{rare}
+\end{equation}
+The projections of the successful experiment onto any designated pair or either member are dominated by these laws. In particular the same bounds hold for any subset of successes, in original probability.
+
+\newpage
+\section{Counting with both ends fixed}\label{price}
+\topic{Proof of Theorem 7}
+We state explicitly the inputs from [1, pp.~14--16] and [2, pp.~2--5, 13--17]. The constants apply to the rank-two comparison regime there. For the common placement scale $U_*$, change cost $C_*$ and size band $\ell$,
+\begin{align*}
+ & U_{KQ}=U_*2^{o(m)},\quad
+ nU_*\ge 2^{h+C_*+\ell+724M-o(m)},\\
+ & C_*\le100M+o(m),\quad \ell\ge40.77M,\quad
+ N_B\le 2^{125.15M+o(m)} .
+\end{align*}
+An original placement has probability $1/(nU_{KQ})$. For a given initial key the original and replacement choices on the two change axes together cost $2C_*+o(m)$. The reference tuple can be summed out after counting separately for each value at that key. Use the polynomially many ranks the same way.
+
+For piece lengths $B_i$, weights $w_i$, heights above local minima $d_i$ at their ends and record costs $a_i$ as in [2], put
+\[
+ l_i=-w_i\log p-(B_i-w_i)\log(1-p),\quad
+ S_i=9l_i-8(B_i+d_i)-a_i,\qquad S=\sum_i S_i .
+\]
+Use subscripts for sums and $*$ for the whole profile. We have $d_*\le520M+o(m)$, $a_*\le441700M+o(m)$, $h-S=8(J+d_*)+a_*+O(1)$. Outside exponentially small probability on the first key, the two ends of the anchor together cost at most $S_{\Fro}+S_{\Tle}+1106M+o(m)$ at fixed $K$. With records the sum $S_{\Fro}+S_{\Tle}$ is at most
+\[
+      2(9d-8)J+(9\cdot1.439-8-.4)520M-43380M+o(m).
+\]
+Here $\Fro,\Tle$ denote the front and tail. Without records this bound increases by at most $(43380+.4\cdot520)M$, while the lower bound on $S$ increases by $441700M$. All three projection laws have the original first marginal.
+
+\newpage
+\section{The first key and a single partner}\label{one}
+For line 0 give one of at most $2^{h-S+o(m)}$ initial keys and the two ends just counted. Root and slot conventions cost $o(m)$ once the anchor and changes are known, since the initial triple fixes its disjoint family and line, up to orientation. Reserve $6M$ more bits for direction. At a given quotient the anchor is unique. Allow $N_B$ partners. The budget therefore leaves the following margin in bits before paying for the list.
+\begin{align*}
+ X_0&\ge S-S_{\Fro}-S_{\Tle}+(724+40.77-1106-100-125.15-6)M-o(m)\\
+    &>89171M\qquad\text{eventually}.
+\end{align*}
+Before the separate direction charge the margin is above $89177M$.
+
+For line 1 count literal fronts first. Give the direction at cost $6M+o(m)$ and ten fronts, namely the initial nine and one partner coordinate with $v_i$ odd. Each costs at most $dJ+o(m)$ by survival. For $D_l=C(Y_l)-C(P_l)$,
+\[
+            v_i D_l-v_l D_i\ \in D\mathbb Z
+\]
+by (\ref{ranktwo}). The two integer multiples cost $4M+o(m)$ in total since $|v_l|\le 2^{2M+1}$ and links are $O(mD)$. Modulo $2^f$ this gives the other two front inputs by division by the odd $v_i$ and the odd $D$. Thus all twelve fronts are determined.
+
+By [2, Lemma~4] those fronts leave only $2^{o(m)}$ full signed link differences per slot. Recovering all local histories costs at most $11d_*+o(m)$ by peeling local differences from the right. To finish a key after giving the front, the remaining record and the anchor tail cost together at most
+\begin{align*}
+ T_*&=(441700-43380+553)M+(9d-8)J\\
+    &\hspace{12mm}{}+(9\cdot1.439-8-.4)520M+o(m).
+\end{align*}
+This is the joint end estimate of [2, p.~17]. The tail is paid for just once since all local translations are fixed.
+
+\newpage
+\section{Both partners drawn through one past}\label{both}
+Consequently
+\[
+ X_1\ge h+(724+40.77-100-6-4)M-10dJ-11\cdot520M-T_*-o(m)
+         >40746M
+\]
+eventually. A fixed bin now recovers all retained words.
+
+For line 2 we use the eight-bit count in [2, Theorem~5] for two partners. At fixed direction the literal fifteen fronts cost at most $513854M+o(m)$ bits. Equivalently the certified margin is at least $436901M-o(m)$ including direction and the $40.77M$ from the conditional atom of an independent second draw. All fourteen histories cost a further $14\cdot520M+o(m)$ and the remaining record and tail cost $T_*$. Thus the margin before fixing changes and counts is at least
+\[
+                      429621M-T_*-o(m)>877M
+\]
+in the original independent count.
+
+\topic{Why the extra conditioning is affordable}
+Drop the $40.77M$ credit. The new conditional second atom at $u$ is at most $2^{o(m)}/N_{B,u}$. For $2^l\le N_{B,u}<2^{l+1}$ the integer $N_{B,u}$ costs at most $l+1$ bits. The conditional atom pays this charge up to $o(m)$. There are only $O(m)$ choices of $l$. This argument uses the same past in the numerator and denominator.
+
+The other two counts each cost at most $125.15M+o(m)$, since a first placement and the signed difference determine the second shift up to polynomial ambiguity in the placement. Hence
+\[
+ X_2\ge 429621M-T_*-(40.77+100+2\cdot125.15)M-o(m)>485M
+\]
+eventually. Paying for the list in each line leaves linear slack.
+
+At fixed $x$ the first success factor $D_x$ cancels the conditioning for any one of the $t+1$ pairs. Its unnormalized projection before the remaining tests is exactly the same-past pair law restricted to signs $0,s_j$. Either endpoint separately is dominated by the original draw. The statements remain true jointly with the independent reference tuple before testing hits. This completes the proof. \hfill$\square$
+
+\newpage
+\section{A consequence for the signs in each grid}\label{distinct}
+\topic{Lemma 8. Distinctness can be imposed in the moment}
+For each fixed $t$, one may require all $2t+2$ shifts to be distinct, every ordered difference between distinct members to be unique, and the partner triples to have disjoint words. This costs $o(1)$ in $\powt$.
+
+\textbf{Proof.} For one designated pair, charge successes through a detailed past with $N_{B,u}<2^{\xi M}$. At each $B$ stop when the conditional support first drops below this threshold. From then on the expected sum of entropies of the successive times is at most $\xi M$ by the chain rule. Each ordered split has probability $\pi(1-\pi)\le \ent(\pi)/2$ given its past. The sign is determined by the next time. Thus the charge at a uniform rank is at most $\xi M/(2r)$ by Theorem~7's marginal domination. Sum over the $t+1$ pairs.
+
+Discard also $D_x<\eta$ at cost at most $\eta$. Generate the ordered pairs successively at $x$. Before imposing the two signs in a fresh pair we sample an original detailed past and two independent labels there. On a large past any prescribed shift or word has probability at most $2^{-\xi M+o(m)}$ by (\ref{ranktwo}) and the original atom bound. Conditional on earlier choices only $O_t(1)$ shifts or words give a collision. This includes solutions of $g-g_1=g_2-g_3$ and $2g=g_1+g_2$. The second label can be tested after seeing the first. Conditioning each pair on ordered success multiplies its bad probability by at most $1/\eta$. Take $m$ large before letting $\eta,\xi$ decrease. \hfill$\square$
+
+\topic{Two consequences}
+Each of the paired middle translations now has a genuinely different signed difference. At a given first base, grouping all digit-zero endpoints as rows and all digit-one endpoints as columns also gives every cross-choice of labels. The detailed past is required to agree within each sampled pair. The different pairs share the shortened past and the carry. We impose no assertion of detailed agreement across pairs.
+
+\newpage
+\section{Returning inside the surviving population}\label{pruning}
+\topic{Theorem 9. A criterion with simultaneous returns}
+For fixed $t$ start with successes of page~\pageref{repeat} satisfying Lemma~8. Denote their original subprobability measure by $\mu$. For each result take line 0 of Theorem~7, line 1 for every endpoint and line 2 for every designated pair. There are $3t+4$ projections. For each projection require both
+\begin{align}
+  \mu(\pi_i=\sigma)&\ge 2\theta_t\,\Pi_i(\pi_i=\sigma),\nonumber\\
+  \mu(\pi_i=\sigma,z=z_0)&\ge 2\theta_t\,\Pi_i(\pi_i=\sigma,z=z_0),
+     \qquad\theta_t=(t+2)^{-4} .\label{ratios}
+\end{align}
+Here the records and bin are those of the result. Iterate deletion on the remaining measure until stable. One may also impose the following requirement for any fixed number of erased intervals.
+
+At every retained record $\sigma$, choose any mask as on page~\pageref{holes}. For
+\[
+           \lambda_i=b_iM-(b_{\rm er}-f)_+\ge0
+\]
+exclude any list of at most $\floor{2^{\lambda_i}}$ visible trit strings. The surviving mass at $\sigma$ outside that list must be at least $\theta_t\Pi_i(\pi_i=\sigma)$. This holds for every mask simultaneously, including the empty erasure. The other labels may change during such a return.
+
+If $P_t^{\rm ret}$ is the remaining total mass, then
+\begin{equation}
+ 0\le \powt-P_t^{\rm ret}\le 4(3t+4)\theta_t+o_{m\to\infty}(1).
+ \label{peel}
+\end{equation}
+Thus (\ref{iff}) is equivalent to the same test restricted to these returns. This assertion imposes no common choice of replacement labels across the different projections.
+
+\newpage
+\section{Why all rounds can be charged at once}\label{rounds}
+\topic{Proof of Theorem 9}
+First fix one projection. At each $\sigma$ take the largest conditional probability of a list in the assertion, allowing the mask to depend on $\sigma$. By Theorem~5 a list covers at most $2^{b_iM+o(m)}$ actual quotients at the fixed ends. The full margins in the proof of Theorem~7 absorb the $o(m)$ uniformly. Therefore the average maximum is exponentially small. Discard all records whose maximum exceeds $\theta_t$. By Markov and domination this costs $o(1)$ at fixed $t$. The discarded exceptional records for all projections together still have vanishing mass.
+
+Next enforce (\ref{ratios}). Each fixed record can be charged only at its first removal. All mass then lost is below $2\theta_t$ times its original comparison mass. The same holds separately with the exact quotient also fixed. The records partition the comparison law for either charge, so the two charges sum to at most $4\theta_t$ per projection over all rounds. Termination holds by finiteness. Since the mass of every forbidden list is bounded by $\theta_t\Pi_i(\pi_i=\sigma)$ even before the removals, the first inequality of (\ref{ratios}) supplies the required outside mass. Summing proves (\ref{peel}). \hfill$\square$
+
+\topic{Separation with both keys of the split fixed}
+In particular for every retained ordered split, more than $2^{480M}$ bins must support completions with both partner keys, the common detailed past, both ends of the fifteen words, all three counts, both changes and the actual reference tuple fixed. The other $t$ pairs must still pass jointly in each completion.
+
+One may avoid all bins within $2^{475M}$ of the original quotient and require each of the fifteen corresponding words to change in more than $28M$ bits. The intervals and Hamming balls together give a permissible list since $10^6\ent(28\cdot10^{-6})<480$. Each word identifies its bin. On any middle piece the same integer translates the local links of all fifteen words, and the translation of the total quotient is exactly (\ref{mid}) applied to the difference of anchor links.
+
+
+\newpage
+\section{More quotients at the later ranks}\label{late}
+\topic{Corollary 10. A rank-dependent strengthening}
+Let $F_j=\alpha(r-j)/M$. In line 2 of Theorem~7 and throughout Theorem~9, one may increase $b_2$ to
+\begin{equation}
+                  b_2(j)=\max\{480,\ 38900-F_j\}.
+                  \label{later}
+\end{equation}
+The cutoff exceeds $13800$ at $j\ge r/2$ for large $m$ and exceeds $33800$ at $j\ge .9r$. This holds for each designated pair, regardless of the withholding length.
+
+\textbf{Proof.} Start with the first-label count on page~\pageref{one}. The two pivot words have the same last $j$ one times. Hence $3^j$ divides the difference of their links. By (\ref{ranktwo}) and the common quotient,
+\[
+               g_1\equiv g_0\pmod{3^j}
+\]
+since the pivot component and $A$ are units at three. There are at most $3^{r-j}$ second shifts given the first.
+
+Each chosen shift gives three full signed link differences from the initial triple modulo $D$. The integer lifts cost $O(\log m)$ bits by the link bound. Given a full difference, peel the pieces from the left. After subtracting earlier pieces and dividing out $2^{t_i}$, the difference on piece $i$ is known modulo $2^{B_i}$ because the remaining ternary coefficient is odd. Its magnitude is $O(m2^{B_i+d_i})$, by the local height minimum. This costs $d_i+O(\log m)$ bits per piece. Thus all three added histories cost at most $1560M+o(m)$.
+
+The anchor already carries the optional record. Again the conditional atom pays for $N_{B,u}$. The other two counts cost $250.30M+o(m)$. The remaining margin in units of $M$ is at least
+\[
+         40746-F_j-1560-250.30-o(1)>38900-F_j
+\]
+eventually. The same projection and deletion argument applies with the rank in the record. \hfill$\square$
+
+\newpage
+\section{When six labels have to move together}\label{six}
+The different sampled pairs need not have the same detailed past. They always share the shortened past. This permits a simultaneous estimate even when the early loss parameter of [1, Theorem~6] is large.
+
+\topic{Proposition 11. Retaining several complete keys}
+Fix any $q$ distinct positions among the $2t+2$ labels, keeping the first of the chosen positions as a distinguished endpoint. Set
+\[
+           B_q(a)=40700-(q-1)(1560+F_a),\qquad F_a=\alpha(r-a)/M .
+\]
+When $B_q(a)>0$, prescribing at most $2^{B_q(a)M}$ bins from $\sig,j,\mathbf R$ and the $q$ full labels costs exponentially small original success probability. In every bin the $9+3q$ words keep both ends and the same signed local differences. No additional counts are charged in this assertion.
+
+\textbf{Proof.} At fixed first-label record all remaining $g$ values have that label's residue modulo $3^a$, by the same argument as in Corollary~10. Thus a list using the additional labels is contained in a list at the first label of size at most
+\[
+             2^{B_q(a)M+(q-1)(1560+F_a)M+o(m)} .
+\]
+The margin $40746M$ on page~\pageref{both} absorbs this union. The actual endpoint projection is dominated by the single-label law, with no independence needed. \hfill$\square$
+
+For instance, take three pairs and $a\ge .9r$. Since $J/M<50044.48$ eventually, $B_6(a)>7800$. Both signs have three representatives and all 27 slots must then return together in over $2^{7800M}$ bins outside exponentially small probability. This is a late-rank statement. It does not force the original mass to occur late.
+
+These tests can be imposed in the same deletion procedure as Theorem~9 at no additional limiting cost. Delete through a chosen projection whenever the projected support has at most the stated number of bins. At its first failure charge the whole remaining list once. For each fixed $t$ the number of projections is constant in $m$.
+
+\newpage
+\section{A concrete obstruction to vanishing}\label{obstruction}
+Define an arithmetic test using the middle lists and the surviving placement weights.
+\begin{enumerate}
+\item Evaluate (\ref{sumset}) with its filters and the exact terminal interval for all label choices. Group the actual placements by the base and shortened past. Within this group evaluate all opposite pairs at a common detailed past with their original denominators.
+\item Form the experiment of page~\pageref{repeat}. Keep only its distinct configurations and apply Theorem~9 with Corollary~10 and Proposition~11. Call the remaining mass $P_t^*$.
+\end{enumerate}
+By (\ref{sandwich}) and (\ref{peel}), failure of (\ref{goal}) is equivalent to
+\begin{equation}
+              \limsup_{t\to\infty}\ \limall P_t^*>0 .
+              \label{open}
+\end{equation}
+The same conclusion holds if the erasure tests of Theorem~9 use any prescribed fixed bound on the number of intervals. Thus a proof of vanishing can concentrate on families passing all the return tests at once.
+
+\topic{One sufficient arithmetic inequality}
+For one proposed split $\pi_2$ let $c_i^{(15)}$ count the common translations of its fifteen slots on piece $i$ in (\ref{sumset}), before the nonlocal filters. A surviving configuration must satisfy for every one of its designated splits
+\begin{equation}
+                \sum_{i\in I}\log c_i^{(15)}>b_2(j)M .
+                \label{capacity}
+\end{equation}
+This follows since each middle vector gives only one bin. There is a corresponding $9+3q$ inequality at $B_q(a)>0$. It would suffice to show vanishing of the unpruned experiment restricted to these inequalities. They are only upper estimates for actual compatibility. A large product can include different anchors from those supporting the needed additional pairs.
+
+\callout{\textbf{Unresolved.} We can rule out rare quotient lists and small sets of common translations. We cannot bound the total probability of the families in (\ref{open}) by a quantity tending to zero. The logarithmic-depth example in [1, pp.~23--28] moves the front and does not meet these full-depth hypotheses.}
+
+
+\newpage
+\section{An inequality on sets of exact quotients}\label{cover}
+We now give a second criterion. It tests the original weights by a linear inequality on arbitrary sets of terminal quotients, including sets chosen separately for each history. It does not require finding the returning configurations on page~\pageref{obstruction}.
+
+Fix the context $h_0=(\sig,j,v_0,c,y)$ of (\ref{arithmetic}), including the reference prefix. Here $v_0$ is the shortened list of pivot times. At each possible quotient $z$ write
+\begin{align}
+        a_z&=A_c(z,v_0),\quad T_z=A_*(z,v_0),\nonumber\\
+        b_z&=T_z-q_c a_z
+             =\sum_{c'\ne c}A_{c'}(z,v_0)+(1-q_c)a_z .\label{penalty}
+\end{align}
+The first term in $b_z$ counts splits with competing carries at the same base. The second counts missed reference hits for this carry. Write $\int$ for the sum over contexts with measure $(nr)^{-1}\Pr(y\mid K,j)$, with all other fields summed once. For a price $\lambda\ge0$ set
+\begin{equation}
+     R_\lambda=\int\sum_z(a_z-\lambda b_z)_+,\qquad
+          u_+=\max(u,0).
+     \label{deficit}
+\end{equation}
+
+\topic{Theorem 12. Necessary and sufficient weighted comparison}
+The following statements are equivalent.
+\begin{enumerate}
+\item The uniform estimate (\ref{goal}) holds.
+\item $\displaystyle\lim_{\lambda\to\infty}\ \limall R_\lambda=0$.
+\item For every $\varepsilon>0$ there is a finite $\lambda$ independent of $m$ such that for every sufficiently large length, every allowed population and every choice of quotient sets $S(h_0)$,
+\begin{equation}
+        \boxed{\displaystyle
+        \int\sum_{z\in S(h_0)} a_z
+               \ \le\ \lambda\int\sum_{z\in S(h_0)} b_z+\varepsilon .}
+        \label{allsets}
+\end{equation}
+\end{enumerate}
+One set may contain widely separated quotients. The two sums must use \emph{the same sets} in every context.
+
+\newpage
+\section{Why the comparison is sharp}\label{coverproof}
+\topic{Proof of Theorem 12}
+Maximizing the left side of (\ref{allsets}) minus its weighted comparison term gives (\ref{deficit}) exactly. Select every positive difference. This proves the equivalence of the last two assertions since $R_\lambda$ decreases with $\lambda$.
+
+For $T_z>0$ put $u_z=b_z/T_z\in[0,1]$. The moment contribution is $a_z(1-u_z)^t$ by (\ref{arithmetic}). Consequently, for $\lambda>1$,
+\begin{equation}
+        (1-1/\lambda)^t R_\lambda\le \powt
+                          \le R_\lambda+\frac{3\lambda}{4(t+1)} .
+        \label{pricecomp}
+\end{equation}
+Indeed a positive difference requires $u_z<1/\lambda$. For the upper bound write $a_z\le(a_z-\lambda b_z)_++\lambda b_z$ and use $u(1-u)^t\le1/(t+1)$. Summing $T_z$ costs at most $3/4$ since the three contexts for $c$ each count the entire first split and $D_x\le1/4$. Zero terms give no contribution. Take the uniform upper length limit. For necessity first let $\lambda$ grow at fixed $t$, then let $t$ grow. For sufficiency reverse those two steps. Apply Theorem~2. \hfill$\square$
+
+\topic{What a counterexample must concentrate on}
+Equivalently, failure means that along some unbounded sequence of lengths one can choose populations and sets with
+\begin{equation}
+         \int\sum_{z\in S(h_0)} a_z\ge\eta>0,\qquad
+         \int\sum_{z\in S(h_0)} b_z\longrightarrow0 .
+         \label{escape}
+\end{equation}
+Indeed choose $\lambda\to\infty$ and the positive sets above. The second sum is at most $1/(4\lambda)$ because the total of $a_z$ over all contexts and bins is at most $1/4$. Conversely (\ref{escape}) violates (\ref{allsets}) at every fixed price.
+
+For example, showing that each such collection of splits has comparable total weight in alternate carries or misses, allowing an arbitrarily small uniform additive error, would settle (\ref{goal}). A comparison solely of total masses over the entire quotient range does not check (\ref{escape}).
+
+\newpage
+\section{Which quotients must be distinguished?}\label{visible}
+Retain the exact split weights of (\ref{penalty}). Suppose a test can use only a disclosure $Z=Z(\sig,z)$ when choosing the sets in (\ref{allsets}). In each context let $C$ run over the classes of identical disclosures. Put
+\[
+  e_z=a_z-\lambda b_z,\qquad
+  E_C^+=\sum_{z\in C}(e_z)_+,\qquad E_C^-=\sum_{z\in C}(-e_z)_+ .
+\]
+The worst visible violation and the weight hidden by the disclosure are
+\begin{align}
+ V_\lambda(Z)&=\int\sum_C(E_C^+-E_C^-)_+ ,\nonumber\\
+ H_\lambda(Z)&=\int\sum_C\min(E_C^+,E_C^-) .\label{hidden}
+\end{align}
+Here $H_\lambda$ denotes a mass, separate from the trit length $H$.
+
+\topic{Theorem 13. Exact criterion for a partial disclosure}
+For any such disclosure
+\begin{equation}
+                 R_\lambda=V_\lambda(Z)+H_\lambda(Z).
+                 \label{revealed}
+\end{equation}
+Thus (\ref{goal}) is equivalent to the two estimates
+\begin{equation}
+ \lim_{\lambda\to\infty}\limall V_\lambda(Z)=0,\qquad
+ \limsup_{\lambda\to\infty}\limall H_\lambda(Z)=0 .
+ \label{two}
+\end{equation}
+At fixed length and price the disclosure loses nothing if and only if it separates every pair of quotients with \emph{strictly opposite} signs of $e_z$ in some common context of positive weight.
+
+\textbf{Proof.} The positive part of the sum of the differences in a class is exactly the best choice if that entire class must be included or omitted. Now $E_C^+=(E_C^+-E_C^-)_++\min(E_C^+,E_C^-)$. Sum and use nonnegativity and Theorem~12. The hidden term vanishes precisely when each class has only one strict sign or none. \hfill$\square$
+
+The visible quantity increases under refinement while the hidden one decreases. These statements concern a disclosure \emph{after} forming the true split weights. Pairing labels at different quotients earlier would change the underlying observations.
+
+\newpage
+\section{Minimum precision for the weighted test}\label{precision}
+For fixed $\sig$ form a set $\mathcal D_\lambda$ of pairs $(z,z')$ with $e_ze_{z'}<0$ at some common context of positive weight. By Theorem~13 the exact minimum low-trit length for computing $R_\lambda$ without loss on this record is
+\begin{equation}
+  q_{\rm test}(\lambda)=
+   \begin{cases}
+    0,&\mathcal D_\lambda=\varnothing,\\
+    1+\max_{(z,z')\in\mathcal D_\lambda}
+                    \operatorname{ord}_3(z-z'),&\text{otherwise}.
+   \end{cases}\label{qtest}
+\end{equation}
+For a single length used on all records take their maximum. For a scattered mask one must hit the differing positions for each such pair. Under (\ref{mid}) their orders are exactly $\gamma+\operatorname{ord}_3(C(U)-C(U'))$. This can require fewer trits than distinguishing all anchors as in (\ref{qmin}).
+
+\topic{A simultaneous rule for every price}
+For all prices together take only pairs with $T_z,T_{z'}>0$ and $a_z/T_z\ne a_{z'}/T_{z'}$ in some common context. Indeed the sign at a positive denominator is the sign of
+\[
+            a_z/T_z-\lambda/(1+\lambda q_c).
+\]
+As $\lambda$ varies, this threshold visits every point strictly between zero and one. This proves the pair rule in both directions.
+
+\topic{If the quotient is hidden before forming pairs}
+To preserve the comparison for \emph{all} prices including zero under this earlier merging, add pairs where at a common detailed past of positive mass the split probabilities $\Pr(O_j=s_j\mid B,\tau_{<j})$ differ. This is necessary since at price zero the increase in total split mass is exactly (\ref{var}). When these pairs are separated the recomputed split weights simply add within each class. The preceding rule is then necessary and sufficient.
+
+These are finite exact tests. The limiting criterion is (\ref{two}), which allows small nonzero errors. For example at $L=1$ the detailed past fixes the carry, so the positive-denominator shares are identical at all quotients of a context. No quotient digits need be disclosed \emph{after} forming the splits. The genuine placement and same-base requirements still apply.
+
+
+\newpage
+\section{A comparison using the reference alone}\label{reference}
+The reference has its own terminal quotient. One can exploit this without sampling any additional pairs. Keep $K,j$ fixed and let $s\in\{1,2\}$, $c\in\tr$. Write $F_{s,c}$ for the event that the reference cell misses $\{(0,c+s),(s,c)\}$. Put
+\[
+      b(y)=\Pr(F_{s,c}\mid K,j,y),\qquad
+      \bar b=\Pr(F_{s,c}\mid K,j).
+\]
+The dependence on $s,c,K,j$ is suppressed. Both probabilities sum the actual reference weights, including the exact terminal constraints.
+
+\topic{Proposition 14. Suppression of missed hits}
+For every $\lambda>0$,
+\begin{equation}
+          R_\lambda\le\frac14\,\E_{K,j}
+            \sum_{s,c}\bar b\;\Pr_y\{b(y)<1/\lambda\}.
+          \label{miss}
+\end{equation}
+In particular if $b(y)\ge\kappa\bar b$ uniformly for some constant $\kappa>0$, then $R_\lambda\le3/(2\kappa\lambda)$ and (\ref{goal}) holds.
+
+\textbf{Proof.} Positive scores in (\ref{deficit}) require $b(y)<1/\lambda$ by (\ref{penalty}). At fixed $K,j,s,c$ consider the first draw with its own detailed past. Where $s_j=s$ and the carry is $c$, the only cells are $(0,c)$ and $(s,c+s)$. Both miss the indicated pair. The first draw and reference have the same law at $K$. Thus these pasts have total first probability at most $\bar b$, and their ordered split probability is at most $\bar b/4$. The reference prefix is independent at this key. Multiplying and summing proves (\ref{miss}). Under the lower bound, every contributing term has $\bar b<1/(\kappa\lambda)$. There are six terms. \hfill$\square$
+
+\topic{One unconditional regime}
+If $j<L$, the reference prefix is empty and the lower bound holds with $\kappa=1$. Charging the other ranks their entire split weights gives
+\[
+             R_\lambda\le \frac{3}{2\lambda}+\frac{(r-L)_+}{4r}.
+\]
+This proves (\ref{goal}) when $(r-L)_+=o(m)$. This long withholding regime leaves the short withholding problem open.
+
+\newpage
+\section{What must fail across reference quotients?}\label{coexist}
+Let $\zeta$ be the exact quotient of the reference or any grouping of its values. On bins with positive missed weight define
+\begin{align*}
+ w(\zeta)&=\Pr(\zeta\mid F_{s,c},K,j),\\
+ L_1(\zeta,y)&=\frac{\Pr(\zeta\mid K,j,y)}{\Pr(\zeta\mid K,j)},&
+ L_2(\zeta,y)&=\frac{\Pr(F_{s,c}\mid\zeta,K,j,y)}
+                         {\Pr(F_{s,c}\mid\zeta,K,j)} .
+\end{align*}
+Put $L_2=0$ where $L_1=0$ and omit $\bar b=0$. The first ratio tests whether the prefix still reaches the quotient. The second tests whether the misses persist there. Direct multiplication gives
+\begin{equation}
+       \frac{b(y)}{\bar b}=\sum_\zeta w(\zeta)L_1(\zeta,y)L_2(\zeta,y).
+       \label{ratio}
+\end{equation}
+
+\topic{Corollary 15. A sufficient global arithmetic condition}
+For $0<\rho<1$ let $G_\rho$ be the $w$-mass of bins on which \emph{both} ratios are at least $\rho$. Then
+\begin{equation}
+ R_\lambda\le
+ \frac14\,\E_{K,j,y}\sum_{s,c}\bar b\,\ind_{\{G_\rho<\rho\}}
+                         +\frac{3}{2\lambda\rho^3} .
+ \label{refbound}
+\end{equation}
+In particular, vanishing of the expectation as $\rho\downarrow0$ after the uniform upper length limit suffices for (\ref{goal}).
+
+\textbf{Proof.} If $G_\rho\ge\rho$ then $b(y)\ge\rho^3\bar b$ by (\ref{ratio}). Split (\ref{miss}) accordingly. \hfill$\square$
+
+If (\ref{goal}) fails, take the positive sets in (\ref{escape}) along $\lambda\to\infty$. Dropping the contexts with $\bar b<\eta$ costs at most $6\eta/4$ in first split mass by the proof of (\ref{miss}). Take $\eta>0$ small enough to retain substantial mass. On \emph{those same sets}, $b(y)<1/\lambda$ so for each fixed $\rho$ we have $G_\rho\le1/(\lambda\rho^2\eta)\to0$, simultaneously for every grouping of reference quotients. This necessary condition alone does not ensure the first-side carry concentration in (\ref{escape}).
+
+\newpage
+\section{Precision on genuine anchor families}\label{numbers}
+Use the full $h$ of page~\pageref{data} and the eight-bit construction on page~\pageref{sharp}. In this calculation the front, last incomplete block and final tail each have their ones first. The cuts $f,b$ and all block boundaries have $W(t)=\ceil{pt}$. The seven local choices of weight five need $\rho=4$ trits to distinguish their links. The twelve choices of weight six need $\rho=5$. These small numbers follow by testing the 256 masks.
+
+For a block ending at time $u$ let $o=H-W(u)$. The first different block from the right determines the order of a nonzero quotient difference. Indeed its order is $o$ plus the order of the local link difference, strictly less than $o+w$ for block weight $w$. All earlier terms vanish to at least $o+w$. In these products the sharp consecutive length is therefore $\max(o+\rho)$, and the scattered read of (\ref{little}) uses $\sum \rho$ positions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $h$ & Blocks & All trits $H$ & Low $q_{\min}$ & Scattered\\
+\midrule
+52&49&5&31&28&21\\
+60&56&6&35&31&24\\
+76&72&8&45&41&32\\
+100&94&10&59&53&40\\
+220&208&24&131&122&97\\
+440&417&49&263&247&198\\
+880&835&98&527&497&397\\
+1760&1671&197&1054&996&798\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At a read of $q=\floor{H/2}$ low trits, group each block's choices by residue modulo $3^{\min(w,(q-o)_+)}$. The number of quotient classes is the product of the local class counts and the largest class size is the product of local maxima. This follows from the same rightmost difference rule. For $m=220$ there are $83{,}047{,}723{,}206$ classes and the largest contains $6{,}779{,}405{,}976$ anchors.
+
+The whole-word check covers all $28{,}812$ and $117{,}649$ anchors in the first two rows. The scattered read is sufficient. We make no minimality claim for arbitrary masks, and these rows test single anchors only.
+
+\newpage
+\section{A weighted test with two quotient trits}\label{finite}
+Use the fourth graph of [1, pp.~19--22] at $m=52$, $k=33$, $h=4$ and $G=3^{31}$. Thus $z$ ranges from 0 to 8. Here the experiment is conditional on the initial layer zero. Its 50 neighbors, on both sides together, have equal probability. Given the neighbor use its uniform common face with layer zero. Draw references from all 50 neighbors and use a uniform rank from 13 through 24, with the first 13 shared terminal times suppressed. Their cell prefix is constant.
+
+\topic{How to hide the quotient on this graph}
+The first two pieces have two and seven choices respectively. Each face uses both first choices, an unordered pair of second choices and a fixed final cell of 21 bits. The middle words of layer zero are fixed. At the corner with the smaller local links compute $z$ for the anchor. For each final cell sort the 21 pairs lexicographically by indices in increasing order of local link. Within each quotient number the pairs in that order, starting at zero. Count even the pairs not used by any surviving neighbor.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[draw=slate,rounded corners,minimum width=3.1cm,minimum height=1.17cm,align=center] (a) at (0,0) {Side and final cell\\Tie index};
+\node[draw=sea,fill=mist,rounded corners,minimum width=3.3cm,minimum height=1.17cm,align=center] (b) at (4.32,0) {Visible part of $z$\\$z_1\quad z_0$};
+\node[draw=slate,rounded corners,minimum width=3.3cm,minimum height=1.17cm,align=center] (c) at (8.92,0) {Pool weights\\by detailed past};
+\draw[->,thick,slate] (a)--(b);
+\draw[->,thick,slate] (b)--(c);
+\end{tikzpicture}
+\end{center}
+
+Condition on the side, final cell and tie index, then give neither trit, the low trit, the high trit or both. With both trits this recovers the entire face. With a partial disclosure add the original weights of the merged choices. In every case each actual occurrence still has to pass the four genuine quotient tests and pruning. The reference law is unchanged.
+
+The tie index gives a specified way to merge faces. It can be correlated with $z$. The reduced observation differs from the full $\sig$ in (\ref{arithmetic}), in particular because the changing first pieces are hidden. The calculation omits the asymptotic score and population conditions.
+
+\newpage
+\section{Two effects of revealing the quotient}\label{effects}
+The table gives probabilities in millionths, rounded to three decimals. $D$ denotes the first ordered success probability $\E D_x$. The last column takes $t\to\infty$ in this one finite graph. The withheld lengths $L$ refer to the 12 middle ranks. The first draws use the same original law throughout.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+$L$ & Visible & $10^6D$ & $10^6\mathcal P_1$ & $10^6\mathcal P_4$ & $10^6\mathcal P_\infty$\\
+\midrule
+1&Neither&50927.581&6964.399&4419.608&3938.835\\
+1&Both&49673.413&6733.083&4270.359&3806.970\\
+\addlinespace
+2&Neither&50927.581&6640.373&1656.379&1329.587\\
+2&Both&49673.413&6409.346&1582.109&1269.135\\
+\addlinespace
+4&Neither&50927.581&5652.346&122.570&34.145\\
+4&Low&49969.240&5577.413&127.188&33.890\\
+4&High&50056.524&5573.387&126.099&33.926\\
+4&Both&49673.413&5542.514&127.811&33.781\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $L=4$ the full disclosure \emph{decreases} the probability of an initial split and \emph{increases} the probability with four repetitions. The two effects on pages~\pageref{loss}--\pageref{reveal} can therefore matter even in a genuine finite table. A calculation that merges bins before evaluating the weights has no general monotonicity justification from concavity of the first split.
+
+At fixed finite size the limiting column counts exactly the terms with $D_c=D_x>0$ and $q_c=1$. Replacing the harmonic weight by the minimum at those terms gives (\ref{old}) at zero tolerance. For $L=4$ with both trits this gives $47.419$ millionths, between the limiting value and twice that value.
+
+\callout{The order of limits matters. At a fixed length, a factor just below one eventually disappears. It can contribute throughout the inner large-length limit in (\ref{iff}). No row here establishes or contradicts the desired uniform estimate.}
+
+\newpage
+\section{Which trit matters in the finite graph?}\label{example}
+Use the very same faces, weights and disclosures as on page~\pageref{finite}. Here we first form the ordered pairs at their true bases. We then give the chosen trits when deciding whether to include a class in (\ref{allsets}). This order of operations allows the exact separation test (\ref{qtest}).
+
+The table gives the hidden mass $10^6 H_\lambda$ at $L=4$ with the full deficit $10^6R_\lambda$ for comparison. The units are millionths. Both trits together always give zero hidden mass. All displayed zeros are exact.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & &\multicolumn{3}{c}{Hidden mass by visible trits} &\\
+\cmidrule(lr){3-5}
+$\lambda$ & Full deficit & Neither & Low only & High only & $q_{\rm test}$\\
+\midrule
+1 & 4281.334 & 98.670 & 17.657 & 31.103 & 2\\
+2 & 57.538 & 3.665 & 0.144 & 1.263 & 2\\
+4 & 39.400 & 2.038 & 0 & 0.679 & 1\\
+8 & 33.781 & 0 & 0 & 0 & 0\\
+16 & 33.781 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A difference between the two positions}
+At price four the low trit alone suffices. Keeping only the high trit misses about $0.679$ millionths of probability. At price two each single trit leaves a conflict and the full read is necessary. At price eight the full deficit is still positive although every disclosure recovers it.
+
+For $L=1,2$ the hidden mass vanishes at all five tested prices. At $L=1$ this is forced for every price by the fixed detailed past. The observation for $L=2$ is specific to this calculation.
+
+\callout{The read needed to detect a deficit depends on the weights and the price. The exact terminal quotient is always enforced in forming a genuine pair. Losing no mass at one price does not establish the limiting comparison.}
+
+
+\newpage
+\section{Verification and sources}\label{check}
+Run the following commands from the repository root with Python 3.10 or later, GNU Make and pdf\LaTeX.
+\begin{quote}\ttfamily\small
+make reproduce-global-compatibility\\
+make global-compatibility
+\end{quote}
+\begin{itemize}
+\item \texttt{data/quotient\_precision.csv} gives the counts of page~\pageref{numbers}, including class and peak sizes. Its check enumerates the local choices by positions, compares pairs of whole-word contributions, tests the first two rows directly and verifies the list margins against the earlier eight-bit certificate.
+\item \texttt{data/quotient\_compatibility.csv} gives all 12 rows including $t=2,8,16$ and the minimum weights. The columns after $L$ and mask are in trillionths. Masks 0 to 3 give neither, low, high and both trits. Two calculations bound rounding error using rational arithmetic. The second rebuilds whole links and sums ordered pairs.
+\item \texttt{data/quotient\_deficit.csv} gives 60 comparisons in trillionths. The generator sums by disclosed class. The whole-word check separately adds positive and negative scores, verifying even the exact zeros.
+\end{itemize}
+The generators in \texttt{src/} have the corresponding names with extension \texttt{.py}. The verifiers add the prefix \texttt{check\_}. These numerical checks do not certify the asymptotic arguments.
+
+\topic{Earlier inputs}
+\begingroup\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.8em,itemsep=5pt]
+\item \old{varying-partners}{Partner choices across bins}, pp.~3--7, 14--28. The comparison budgets, projection loss, four-bin test and reduced graph.
+\item \old{quotient-grids}{Recurrence at the exact quotient}, pp.~2--25. The rank-two population, front count, record bound and return argument.
+\item \old{matched-carries}{Matching the auxiliary histories}, pp.~2--10, 27--28. The threshold comparison, six products and subspace argument.
+\item \old{tree-differences}{Differences of packed trees}, pp.~19--20, 29. Fine histories and earlier recurrence tests.
+\item \old{stable-bands}{Counting stable pairs by their projections}, pp.~3--5. The projection bands of the original key table.
+\item H. P. Schlickewei, The $p$-adic Thue--Siegel--Roth--Schmidt theorem, \emph{Archiv der Mathematik} \textbf{29} (1977), 267--270.
+\end{enumerate}
+\endgroup
+\end{document}

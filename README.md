@@ -1,5 +1,7 @@
 # Arithmetic tensor geometry and Collatz
 
+[Global arithmetic compatibility (PDF)](output/pdf/global-compatibility.pdf) · [LaTeX source](note/global-compatibility.tex) · [Quotient precision](data/quotient_precision.csv) · [Weighted tests](data/quotient_compatibility.csv) · [Hidden mass](data/quotient_deficit.csv)
+
 [Partner choices across bins (PDF)](output/pdf/varying-partners.pdf) · [LaTeX source](note/varying-partners.tex) · [Partner switches](data/varying_partners.csv) · [Two complete grids](data/partner_witness.csv)
 
 [Recurrence at the exact quotient (PDF)](output/pdf/quotient-grids.pdf) · [LaTeX source](note/quotient-grids.tex) · [Block bounds](data/quotient_grids.csv) · [Cross-bin probabilities](data/quotient_faces.csv)
@@ -123,6 +125,17 @@ $$
 $$
 
 would imply the proposed cost bound $45m+o(m)$. Each rank counts distinct matching endpoints for one weight. The original note's moment of $h_u$ counts starts with multiplicity across all weights.
+
+### Which terminal quotients matter for vanishing?
+
+[Global arithmetic compatibility](output/pdf/global-compatibility.pdf) gives necessary and sufficient conditions for the uniform threshold-limit estimate for $\mathcal T$ at rank two. All sampled placements retain the exact quotient. The reference can have its own bin. The proof leaves open the short withholding regime at entropy depth and the uniform ATG bound.
+
+* [Proposition 1 and Theorem 2, pages 3–8](output/pdf/global-compatibility.pdf#page=3) require a single middle anchor that realizes every signed translation and the common remainder interval. A repeated experiment at one base gives an equivalent probability criterion with the original placement weights.
+* [Theorems 3–5 and Corollary 6, pages 9–15](output/pdf/global-compatibility.pdf#page=9) treat partial disclosures. The worst-case low-trit precision to recover a single surviving anchor with fixed ends has leading cost $(2H_2(1/\log_2 3)-1)m$ bits. The example for sharpness does not supply partner keys.
+* [Theorems 7 and 9 and the later ranks, pages 16–25](output/pdf/global-compatibility.pdf#page=16) restrict the test to a common surviving population. With $M=10^{-6}m$ each retained split must recur in more than $2^{480M}$ bins with its two labels, ends, changes, reference tuple and three counts fixed. The cutoff exceeds $2^{13800M}$ for $j\ge r/2$.
+* [Theorems 12–13, pages 26–29](output/pdf/global-compatibility.pdf#page=26) give a weighted inequality for every choice of quotient sets. Failure requires substantial weight of splits with vanishing weight of competing carries and missed reference hits on those same sets. Equation (38) gives the minimum consecutive low-trit read for the comparison at a fixed price.
+* [Proposition 14 and Corollary 15, pages 30–31](output/pdf/global-compatibility.pdf#page=30) prove vanishing for $(r-L)_+=o(m)$. For general $L$ a counterexample must suppress reference misses across almost all the quotients that usually supply them, in the same contexts where the competing carry weight disappears.
+* [Pages 32–35](output/pdf/global-compatibility.pdf#page=32) distinguish single-anchor precision at entropy depth from weighted tests in the reduced fourth graph. At $L=4$ the exact comparison needs both trits at price two, only the low trit at price four, and neither trit at price eight.
 
 ### Can different bins support different alternative partners?
 
@@ -656,7 +669,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-three PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, and Partner choices across bins use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. All fifty-four PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, and Global arithmetic compatibility use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -675,6 +688,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make global-compatibility` | Compile the note on simultaneous returns and terminal quotient precision. |
+| `make reproduce-global-compatibility` | Regenerate the three quotient tables and run the whole-word and margin checks. |
 | `make varying-partners` | Compile the note on joint grids, forced changes and the logarithmic-depth construction. |
 | `make reproduce-varying-partners` | Regenerate both tables, check the four graphs with whole links and verify the rate and construction bounds. |
 | `make quotient-grids` | Compile the note on local differences and recurrence across bins. |
@@ -760,7 +775,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift-ranks` | Draw the cycle comparison and compile the PDF on the nine lifts. |
 | `make carries` | Draw the terminal quotient comparison and compile the carry signs PDF. |
 | `make shared` | Plot the effect of centering and compile the shared digits PDF. |
-| `make reproduce` | Regenerate and compare the 119 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
+| `make reproduce` | Regenerate and compare the 122 computed tables, including the full profiles, then run the checks. The block orders, tilts and linear multipliers are fixed inputs. |
 | `make increments` | Plot the contribution of new frequencies and compile the joint increments PDF. |
 | `make common` | Plot the binary increments and compile the common-remainder PDF. |
 | `make ninth` | Plot the collision counts and compile the ninth-moment PDF. |
@@ -768,7 +783,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the thirty-five vector figures and compile all fifty-three PDFs. |
+| `make note` | Render the thirty-five vector figures and compile all fifty-four PDFs. |
+
+### Global arithmetic compatibility
+
+* [Single-anchor precision](src/quotient_precision.py) computes [eight families](data/quotient_precision.csv). The [check](src/check_quotient_precision.py) verifies the local arithmetic, margins and whole-word disclosures for all 146,461 anchors in the first two rows.
+* [Repeated splits](src/quotient_compatibility.py) give [12 rows](data/quotient_compatibility.csv) conditional on layer zero of the reduced fourth graph. The [whole-word check](src/check_quotient_compatibility.py) uses ordered pairs and exact reference counts.
+* [Quotient comparisons](src/quotient_deficit.py) give [60 rows](data/quotient_deficit.csv) in trillionths. The [second calculation](src/check_quotient_deficit.py) runs with the whole-word check and sums positive and negative scores separately. The comparison uses the original pairs before hiding any trits. The repeated split table merges observations before drawing the pairs.
 
 ### Partner choices across bins
 
