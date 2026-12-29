@@ -1,0 +1,453 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The four-block count},pdfsubject={An absolute exponential saving on the exact Collatz shell}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}The four-block count}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Parity words and the integer quotient}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/four-block-figures.pdf}\par}
+\newcommand{\old}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/628cb2b4e6293aec52a61427f0fdb17b42e953e2/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\spc}{c_{\mathrm{sp}}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\res}[2]{[#1]_{#2}}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{30}\selectfont\color{ink}The four-block count\par}
+{\sffamily\large\color{sea}An exponential saving with the integer quotient fixed\par}
+
+\callout{\textbf{Theorem 1.} On the dyadic shell $2^m\le n<2^{m+1}$ the count $B_m$ of \eqref{eq:B}, proposed in Section~2 of the review, satisfies for all sufficiently large $m$
+\[
+    B_m\le 2^{0.933472m}
+        =2^{(0.93350281-0.00003081)m} .
+\]
+The same bound holds for the number of starts surviving two blocks and hence for the number surviving four. Each block here has $m$ steps.}
+
+\topic{Why an earlier test suffices}
+For the count $B_m$, a start must survive every prefix through $2m$, have fewer than $1.4m$ odd inputs there and meet a final weight threshold over the next $2m$ steps. We prove the requested absolute bound by counting a larger set of starts. Four short intervals of parities in the first $m+\floor{m/3}$ steps suffice. The address in the specified shell fixes a unique positive integer and its entire continuation. Dropping a later test costs at most one count for that start.
+
+\topic{Where the gain comes from}
+First, once the earlier gaps are fixed, the low ternary digits at a cut use only the parity of the last gap. Averaging the remaining even part of the gap reduces a fourth moment. Second, the height above the minimum of a word gives two competing bounds on the same sum. Taking the smaller one before summing the classes gives a further saving. Either improvement alone beats the earlier exponent before rounding.
+
+\topic{What is still open}
+An exponential bound on $B_m/|S|$, the fraction passing the final test among eligible starts, would describe the next two blocks. Theorem~1 leaves that question open. Pages~\pageref{sec:future}--\pageref{sec:data} give an exact signed criterion for that stronger assertion and measurements through $m=34$. No iteration or proof of the Collatz conjecture follows.
+
+{\small\color{slate}The original question is in \href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/four-block-review.md}{the review excerpt}. The definitions are on p.~\pageref{sec:def}. The fourth moments begin on p.~\pageref{sec:law}, the shell estimate ends on p.~\pageref{sec:rate} and the reproduction instructions are on p.~\pageref{sec:check}.}
+
+\next{The integer event}\label{sec:def}
+All logs are binary. Write $\alpha=\log 3$, $p=1/\alpha$, $d=h(p)$, with
+$h(x)=-x\log x-(1-x)\log(1-x)$. Use the shortcut
+\[
+ T(n)=\begin{cases}n/2& n\text{ even},\\(3n+1)/2& n\text{ odd}.\end{cases}
+\]
+Count odd inputs at times $0,\ldots,t-1$ by $W_t(n)$. Use $T$ even after a visit to 1. The parity height is $s_t=\alpha W_t-t$. Survival means $s_i\ge0$ at every tested prefix $1\le i\le t$. It refers to the multiplicative part of the map.
+
+\topic{One shell and two tests}
+Let $Q=2^m$, $S_t=\{Q\le n<2Q:s_i(n)\ge0,\ 1\le i\le t\}$ and $H_{m,L}=|S_{Lm}|$, with integer starts understood. Set
+\[
+ U=\{n\in S_{2m}:5W_{2m}(n)\ge7m\},\quad S=S_{2m}\setminus U,
+ \quad \theta=2p-7/10 .
+\]
+For a binary word $w$ of length $t$ with ones at $0\le i_1<\cdots<i_r<t$, let
+\[
+ C(w)=\sum_{a=1}^r 3^{r-a}2^{i_a},\qquad
+ 2^tT^t(n)=3^r n+C(w)
+\]
+when $w$ is the parity word of $n$. The identity follows by composition. Each word specifies exactly one input residue
+$x_w=\res{-3^{-r}C(w)}{2^t}$, using least nonnegative residues. Indeed the two lifts of an input at depth $t$ change the endpoint by $3^r$, giving opposite next parities. Induction proves the bijection.
+
+For the length-$2m$ parity word $w$ of $n$ put $Y_n=(3^{W_{2m}(n)}n+C(w))/2^{2m}$, with the division in the integers. The count in the review is exactly
+\begin{equation}
+ B_m=\sum_{n\in S}\mathbf 1\{W_{2m}(Y_n)\ge k_m\},\qquad
+ k_m=\ceil{2m\theta}.                                      \label{eq:B}
+\end{equation}
+Different starts with the same quotient each contribute their own term. If $n\in S_{4m}\setminus U$, then $W_{4m}\ge4pm$ and $W_{2m}<7m/5$. Hence $H_{m,4}\le |U|+B_m$. Only the final weight of the continuation is tested in \eqref{eq:B}.
+
+\topic{A start counted only by the final-weight test after the cut}
+At $m=9$, $n=795$ has $W_{18}=12$ and $Y_n=(3^{12}\cdot795+866965)/2^{18}=1615$. The next 18 steps have 13 odd inputs, above the required 11. This start enters $B_9$ even though its first negative parity height occurs at time 27.
+
+\next{A bound uniform in the upper digits}\label{sec:early}
+Put $b=\floor{m/3}$, $\ell=m+b$, $a_0=m-3b$. Test the parity height only at $a_0+ib$, $1\le i\le4$. Let $N_m(u)$ count the length-$\ell$ words passing those four tests with
+\[
+              uQ\le x_w<(u+1)Q,\qquad 0\le u<2^b .
+\]
+For $m\ge3$ the shell in \eqref{eq:B} is the choice $u=1$. Even though $w$ ends early, its input in this interval is exactly $x_w$. For each word counted by $N_m(1)$ define
+\[
+  z_w=\frac{3^{\wt(w)}x_w+C(w)}{2^\ell},\qquad
+  y_w=T^{2m-\ell}(z_w).
+\]
+Then $y_w=Y_{x_w}$ as integers. With the sum over exactly those words,
+\[
+ B_m=\sum_w\mathbf 1\{x_w\in S\}\,\mathbf 1\{W_{2m}(y_w)\ge k_m\}.
+\]
+Each summand is at most one, regardless of the continuation. This gives
+\begin{equation}
+       B_m\le |S|\le H_{m,2}\le N_m(1).
+                                                        \label{eq:inclusion}
+\end{equation}
+The same argument bounds $H_{m,4}$ directly. No new lift of $Y_n$ is sampled. More generally, let $h_u$ count two-block survivors starting in $[uQ,(u+1)Q)$ for $0\le u<Q$, as in [1]. Reduction modulo $2^\ell$ is injective on this interval and preserves the first $\ell$ parities. Thus $h_u\le N_m(u\bmod 2^b)$.
+
+\callout{\textbf{Theorem 2.} Uniformly in $0\le u<2^b$,
+\[
+             \limsup_{m\to\infty}m^{-1}\log\max_u N_m(u)
+                  \le \Gamma < 0.93347167 .
+\]
+We prove this on pp.~\pageref{sec:law}--\pageref{sec:rate}. Theorem~1 then follows from \eqref{eq:inclusion}.}
+
+\topic{The high group in the original split}
+For completeness, $|U|\le2^{0.91492638m+o(m)}$. If $r=W_m>.67m$, the first $m$ parities determine the start and the binomial tail costs $2^{h(.67)m+o(m)}$. Otherwise the next $m$ parities have weight at least $.73m$, giving at most $2^{h(.73)m+o(m)}$ residues of $y=T^m n$ modulo $Q$.
+
+For a surviving first word $i_j\le\alpha(j-1)$, so $0\le C/3^r\le r/3$. Thus $3^r\le y<3^r(2+r/(3Q))$. Each residue has $O(1+3^r/Q)$ lifts, and each lift leaves an interval of length $r/3$ for $n$. Summing over $r$ gives the maximum of $h(.67)$ and $h(.73)+.67\alpha-1$, as claimed.
+
+\next{What the last gap leaves undetermined}\label{sec:law}
+Write $\ee(x)=\exp(2\pi\mathrm i x)$. For a consistent law $X_l$ modulo $P^l$ define $f_l(\xi)=\E\ee(\xi X_l/P^l)$ and the unnormalized sums
+\[
+ A_l=\sum_{\xi\bmod P^l}|f_l(\xi)|^4,\qquad
+ D_l=A_l-A_{l-1}=\sum_{P\nmid \xi}|f_l(\xi)|^4,\qquad A_0=1.
+\]
+We use $P=2$ for the input address under independent parities of parameter $\lambda=0.6309297$. For $P=3$ set $\tau=1295/2048$, $q=1-\tau$, $r=q^2$ and use
+\begin{equation}
+ X_l=\sum_{i=1}^l3^{i-1}2^{-(G_1+\cdots+G_i)}\pmod{3^l},
+ \quad \Prb(G_i=g)=\tau q^{g-1}\quad(g\ge1) .              \label{eq:gaps}
+\end{equation}
+The gaps are independent. These two auxiliary laws will bound congruence counts. No such distribution is assumed for $Y_n$.
+
+\topic{Lemma 3 \quad Conditioning on the parity of a gap}
+On ternary residues let $R(x)=(x-1)/4$, $Z_l=R^J(X_l)$ where $J$ is independent with $\Prb(J=j)=(1-r)r^j$ for $j\ge0$. Write $h_l$ for its transform and $E_l=\sum_{3\nmid\xi}|h_l(\xi)|^4$. For $s,l\ge1$,
+\begin{equation}
+                        D_{s+l}\le A_s E_l .              \label{eq:mix}
+\end{equation}
+
+\textbf{Proof.} Reveal $G_1,\ldots,G_{s-1}$ and whether $G_s$ is odd or even. Then $G_s=e+2J$ with $e=1$ or $2$. The conditional law of $J$ is the one above in both cases. Since $4^{-J}(1+3x)=1+3R^J(x)$, the conditional residue is
+\[
+                    a+3^s u Z_l \pmod{3^{s+l}} .
+\]
+Here $a$ is the sum of the first $s$ terms with $G_s$ replaced by $e$, evaluated at full precision, and $u=2^{-(G_1+\cdots+G_{s-1}+e)}$ is a known unit. In particular $a\bmod 3^s$ has law $X_s$. This retains the translation due to the unrevealed part of the gap.
+
+\callout{\textbf{Example at depth two.} For $s=l=1$ take the independent tail residue $X_1=1$. The first gaps 1 and 3 give $2^{-1}(1+3)=2$ and $2^{-3}(1+3)=5$ modulo 9. The low trit is 2 in both cases. The two high trits differ. The conditional law averages over this freedom before taking absolute values.}
+
+\next{The cubic terms on a triple of frequencies}\label{sec:cubic}
+Take four independent copies with signs $+,+,-,-$. For a unit $\xi$ modulo $3^l$, sum over its $3^s$ lifts. Orthogonality gives a factor $3^s$ times the indicator of $a_1+a_2\equiv a_3+a_4\bmod 3^s$. Its expectation is $A_s$. For each accepted tuple the remaining phases have modulus one and the four high factors have absolute values $|h_l(u_i\xi)|$. H\"older over the units bounds their product sum by $E_l$, proving \eqref{eq:mix}. \done
+
+\topic{Lemma 4 \quad A uniform loss under the affine shift}
+Let $Vf(\xi)=\ee(-4^{-1}\xi/3^l)f(4^{-1}\xi)$ with inverses taken modulo $3^l$. This is the transform of pushforward by $R$, an isometry in the fourth norm on units. For $l\ge2$ and $f=f_l$,
+\begin{equation}
+  \left|\sum_{3\nmid\xi}|f|^2 f\,\overline{V^{\pm1}f}\right|
+                              \le \tfrac58 D_l .           \label{eq:cubic}
+\end{equation}
+
+\textbf{Proof.} Group units into triples $\xi+j3^{l-1}$ over the units modulo $3^{l-1}$ and write $\omega=\ee(1/3)$. The low trit of $X_l$ is 1 for an even first gap, 2 for an odd one. On each triple
+\[
+      f=A_\xi\omega^j+B_\xi\omega^{2j},\qquad
+      Vf=C_\xi+D_\xi\omega^j .
+\]
+The map $R$ sends trits $1,2$ to $0,1$. The norms over the base units satisfy
+\[
+  \|A\|_4=\|C\|_4=qL,\qquad \|B\|_4=\|D\|_4=L .
+\]
+Indeed the trit probabilities are $q/(1+q)$ and $1/(1+q)$. Given either trit the remaining digits have the law of a translate of a unit times $Z_{l-1}$ by Lemma~3 with $s=1$. The same holds after applying $R$. Translation changes only phase and the unit permutes the base frequencies.
+
+If $L=0$ the result is immediate. Otherwise set $z=\|AB\|_2/(qL^2)\in[0,1]$. Summing $|f^2|^2$ on each triple gives
+\begin{equation}
+                 D_l=3L^4(1+q^4+4q^2 z^2).                \label{eq:z}
+\end{equation}
+
+\next{A strict reduction on unit frequencies}
+In $|f|^2 f$ the coefficients of $1$ and $\omega^j$ are, suppressing $\xi$,
+\[
+       A^2\overline B+B^2\overline A,\qquad A(|A|^2+2|B|^2).
+\]
+Only these pair with $Vf$. For $V^{-1}f$, trits $1,2$ go to $2,0$. Interchange $A,B$ and replace $\omega$ by $\overline\omega$ to obtain the same calculation. Let $(a,b')=(q,1)$ in the forward case and $(1,q)$ in the inverse case. Write $I$ for the sum on the left of \eqref{eq:cubic} before taking its modulus. Then
+\begin{equation}
+ \frac{|I|}{3L^4}\le a^3 b'
+     +z\big(a^3 b'+a^2(b')^2+2a(b')^3\big).                 \label{eq:poly}
+\end{equation}
+Indeed, use H\"older for the term with $|A|^3|D|$. In the other three terms take $|AB|$ in the second norm, and the two remaining factors in fourth norms. The interchange leaves $\|AB\|_2$ unchanged.
+
+To compare with \eqref{eq:z}, subtract the right side of \eqref{eq:poly} from $\tfrac58(1+q^4+4q^2z^2)$. The quadratic $u z^2-vz+w$ has $u=5q^2/2$ and $v$ the parenthesis in \eqref{eq:poly}. The constant term is $w=\tfrac58(1+q^4)-a^3b'$. Direct rational substitution of $q=753/2048$ at the minimizing point $z_*=\min(1,v/(2u))$ gives
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$(a,b')$ & $z_*$ & Lower bound on $u z_*^2-vz_*+w$ \\
+\midrule
+$(q,1)$ & $1$ & $0.004439$\\
+$(1,q)$ & $(0.89102,0.89103)$ & $0.000426$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both differences are positive, proving Lemma~4. \done
+
+\topic{Corollary 5 \quad The remaining even part of the gap}
+For $l\ge2$,
+\begin{equation}
+ E_l\le \rho D_l,\qquad
+ \rho=1-\frac{4(1-5/8)r(1+r^2)}{(1+r)^4}<0.876 .         \label{eq:rho}
+\end{equation}
+Indeed $h_l=(1-r)\sum_{j\ge0}r^jV^j f_l$. Pair the even and odd indices and use the isometry to get $\|h_l\|_4\le\|f_l+rVf_l\|_4/(1+r)$. In the fourth power the constant and fourth-order terms give $(1+r^4)D_l$. Cauchy--Schwarz bounds the quadratic term by $6r^2D_l$. The linear and cubic terms cost at most $4(r+r^3)(5/8)D_l$ by Lemma~4. For the cubic term apply $V^{-1}$ to both factors, which preserves the pairing. Division by $(1+r)^4$ gives \eqref{eq:rho}. \done
+
+\next{From finite inputs to every depth}\label{sec:pressure}
+\topic{Proposition 6 \quad Two fourth-moment rates}
+For the binary and ternary laws of p.~\pageref{sec:law}, respectively,
+\begin{equation}
+    A_l^{(2)}\ll 2^{c_2 l},\quad A_l^{(3)}\ll 2^{c_3 l},
+    \qquad c_2=0.000005324,\quad c_3=0.001238 .             \label{eq:rates}
+\end{equation}
+We specify the two computer-assisted inputs here. Page~\pageref{sec:check} gives the sources, error controls and replay commands.
+
+\topic{Binary input}
+For the binary law the usual conditioning gives $D_{s+l}\le A_sD_l$ for $s\ge0$. On a fixed parity prefix the address of the next $l$ bits is pulled back by the inverse of an odd multiplier and a translation on the high digits. The four-copy argument on p.~\pageref{sec:cubic} applies. The rounded fourth sum at depth 23 is $N_2/2^{136}$ with
+\[
+  N_2=309532693983986541194675551226539751 .
+\]
+Rounding the input density on a $2^{-17}$ grid changes each coefficient by at most $2^{-17}$. There are $2^{22}<54^4$ odd frequencies. Thus
+\[
+ D_{23}\le ((N_2/2^{136})^{1/4}+54\cdot2^{-17})^4<2^{c_2}-1 .
+\]
+Use $A_n\le (1+D_{23})A_{n-1}$ for $n\ge23$, since $A_{n-23}\le A_{n-1}$.
+
+\topic{Ternary input}
+In [3] the coefficient error is below $2\cdot10^{-11}$ and the number of unit frequencies is $2\cdot3^{22}<501^4$. Minkowski gives
+\[
+ N_3=331809851345108431085018990726954,\quad
+ D_{23}\le B_*=\big((N_3/2^{118})^{1/4}+1002\cdot10^{-11}\big)^4 .
+\]
+By \eqref{eq:mix} and \eqref{eq:rho}, for $n\ge24$ the sharper recurrence is
+\[
+             A_n\le A_{n-1}+0.876 B_* A_{n-23}.
+\]
+For $\zeta=1.0008584$ we have $0.876 B_*<(\zeta-1)\zeta^{22}$ and $\log\zeta<c_3$. Thus $A_n\ll\zeta^n$ by induction with initial constant $\max_{0\le i\le23} A_i\zeta^{-i}$. The recurrence starts at 24 because Lemma~3 needs a gap before the high part. \done
+
+\next{Two bounds for the same link equality}\label{sec:links}
+For words $B$ of length $b$ with weight $w$ write $\pi_\lambda(B)=\lambda^w(1-\lambda)^{b-w}$. The local Fourier polynomial is
+\[
+ G_w(x)=\sum_{\wt(B)=w}\pi_\lambda(B)\ee(x C(B)).
+\]
+On the complete grid $x=j/2^b$, orthogonality counts equality of two sums of two links modulo $2^b$, with factor $2^b$. Multiply all four links by the common unit $-3^{-w}$ to get input addresses. We may now drop the weight restrictions because every term counted is nonnegative. Thus
+\begin{equation}
+          \sum_{j<2^b,\ j\ge0}|G_w(j/2^b)|^4
+                 \le A_b^{(2)}\ll 2^{c_2 b}.               \label{eq:grid}
+\end{equation}
+
+\topic{The height above the minimum}
+For each word let $w_j$ count ones in its first $j$ bits. Split into classes by the first index $t$ maximizing $j+\alpha(w-w_j)$ for $0\le j\le b$, and by $a=w-w_t$. Write $L=b-t$. The rise of the parity height from its minimum is $\alpha v$ with
+\[
+ v=a-pL\ge0,\qquad M=2^t3^a=2^{b+\alpha v},\qquad C(B)\le bM/3.
+\]
+Indeed the maximum dominates the value $b$ at the right endpoint. At each one in position $i_j$ it bounds $2^{i_j}3^{w-j+1}$ by $M$.
+
+For the part $G$ in one class put $J=\int_0^1 |G(x)|^4\,dx$. This counts \emph{exact} link equalities with product weights. The binary congruence used for \eqref{eq:grid} is necessary. We obtain the first estimate
+\begin{equation}
+                      M J\ll 2^{c_2 b+\alpha v}.           \label{eq:all}
+\end{equation}
+
+\topic{Splitting the same equality}
+Writing $P,S'$ for the links of the prefix and suffix gives $C=3^aP+2^t S'$. Exact equality forces the prefix congruence modulo $2^t$ and the suffix congruence modulo $3^a$. Drop the maximum condition, keeping the two weights fixed. The resulting two counts factor. The prefix costs at most $2^{-t}A_t^{(2)}$ by \eqref{eq:grid}.
+
+\next{Combining the bounds before summing}\label{sec:combine}
+Read each suffix backwards under a Bernoulli law of parameter $\tau$. On weight $a$, the residue $2^{-L}S'\bmod 3^a$ is exactly \eqref{eq:gaps} for the gaps to the first $a$ ones. Extend the auxiliary bit stream beyond $L$ so the gaps are always defined. Removing the weight condition after changing the law costs at most $3^{-a}A_a^{(3)}$ for the congruence. This extension only bounds a local integral.
+
+Write $\kappa_x=p\log(p/x)+(1-p)\log((1-p)/(1-x))$ and $\ell_x=\log(x/(1-x))$. The change from the original mass to the auxiliary count multiplies each copy by
+\[
+ (\lambda/\tau)^a((1-\lambda)/(1-\tau))^{L-a}
+     =2^{L(\kappa_\tau-\kappa_\lambda)+v(\ell_\lambda-\ell_\tau)} .
+\]
+Thus with $C_*=pc_3+4(\kappa_\tau-\kappa_\lambda)>c_2$ and $g=4(\ell_\tau-\ell_\lambda)-c_3>0$ the second estimate is
+\begin{equation}
+        M J\ll 2^{c_2 t+C_*L-gv}\le 2^{C_* b-gv}.          \label{eq:split}
+\end{equation}
+Empty pieces contribute one. For small $v$ use \eqref{eq:all}, and for larger $v$ use \eqref{eq:split}. The maximum of the smaller exponent occurs at $v/b=(C_*-c_2)/(\alpha+g)$. Consequently
+\begin{equation}
+  M J\ll 2^{\spc b},\qquad
+  \spc=\frac{\alpha C_*+g c_2}{\alpha+g}<0.000788729 .     \label{eq:sp}
+\end{equation}
+\fig{1}
+{\small\color{slate}Both panels plot the rates per bit of the short block. The right panel magnifies the intersection. Keeping only the split estimate would give the larger intercept $C_*$.}
+
+\next{From individual words to a frequency interval}\label{sec:strip}
+\topic{Lemma 7 \quad Sparse samples}
+Suppose a list on the circle has at most $2^{o(m)}$ entries in any arc of length $2^{-b}$. Then
+\begin{equation}
+                  \sum_{\xi}|G_w(x_\xi)|^4
+                        \le 2^{\spc b+o(m)} .              \label{eq:samples}
+\end{equation}
+\textbf{Proof.} On the arc of length $2^{-b}$ about a sample, $|G|^4$ at the sample is bounded by its average plus the integral of its absolute derivative. For $F=G^2$, Cauchy--Schwarz and Parseval give
+\[
+ \int_0^1 |(|F|^2)'|\le 2\|F\|_2\|F'\|_2\le 4\pi\deg(F)J .
+\]
+The degree is at most $2bM/3$. Arc overlap therefore costs at most $2^{o(m)}(2^b+O(bM))J$. Apply \eqref{eq:sp} and sum over the $O(b^2)$ classes in the fourth norm. \done
+
+\topic{The four polynomials}
+Give mass $\pi_\lambda(w)$ to $x_w$ for each length-$\ell$ word passing the four tests on p.~\pageref{sec:early}. Denote this measure by $\mu$ and write
+$\widehat\mu(\xi)=\sum_x\mu(x)\ee(\xi x/2^\ell)$. Fix the first $a_0$ bits and the four block weights. These choices determine acceptance. For a block starting at $s$ with cumulative weight $W$ at its \emph{end}, its contribution to $C(w)$ is the local link times $2^s3^{\wt(w)-W}$. Hence the transform for this choice factors into a scalar of modulus at most one and four polynomials $G_w$ at the phases
+\begin{equation}
+  x_\xi=\frac{\res{-3^{-W}\xi}{2^{\ell-s}}}{2^{\ell-s}},
+                       \qquad 3^W\ge2^{s+b}.               \label{eq:phases}
+\end{equation}
+Here the subscript $w$ of each $G_w$ is the weight of its own block.
+
+\topic{Lemma 8 \quad Spacing}
+On every interval of $2^b$ consecutive integer frequencies the last list in \eqref{eq:phases} permutes the binary grid. Each of the first three lists satisfies the hypothesis of Lemma~7, uniformly in the choices above.
+
+\next{Spacing and the fixed interval}\label{sec:spacing}
+\textbf{Proof of Lemma~8.} The final denominator is $2^b$, and the multiplier is odd. For the other lists let $h_0=\ell-s\ge2b$. If two phases were closer than $2^{-b-\delta m}$ on the circle, for fixed $\delta>0$, we would have
+\begin{equation}
+  3^W y-2^{h_0}z=x,\qquad 0<|x|<2^b,\qquad
+                      |y|\le 2^{h_0-b-\delta m}.          \label{eq:sep}
+\end{equation}
+Here $x$ is a signed frequency difference. Neither $y$ nor $z$ can vanish by the size bounds and $3^W\ge2^b$.
+
+We recall the spacing argument of [2]. Put $U'=3^Wy$, $V'=2^{h_0}z$. Use the forms $U',U'-V'$ at infinity and the two coordinates at each of 2 and 3. With $|P|_P=P^{-1}$, the product of the six absolute values is at most
+\[
+             \frac{|U'x|}{2^{h_0}3^W}
+             =\frac{|yx|}{2^{h_0}}\le2^{-\delta m}.
+\]
+The height is at most $2^{O(m)}$, uniformly. The $p$-adic Subspace Theorem [5] puts the solutions in finitely many rational lines. In its primitive version divide out the common divisor first, which can only decrease this product. On any fixed line write $(U',V')=d'(a',b')$ with fixed coprime coordinates. Since $b'\ne0$, $2^{h_0-\nu_2(b')}$ divides $d'$ for large $m$. Thus the nonzero $x=d'(a'-b')$ cannot have $|x|<2^b$. This contradiction proves separation for every fixed $\delta>0$ at large $m$. An arc of length $2^{-b}$ contains at most $1+2^{\delta m}$ points, proving the assertion. \done
+
+\topic{H\"older on one interval}
+For each interval $I$ of $2^b$ frequencies apply H\"older with four equal exponents to the factorization on p.~\pageref{sec:strip}. Use \eqref{eq:samples} three times and \eqref{eq:grid} once. Summing over at most $4(b+1)^4$ choices gives
+\begin{equation}
+             \sum_{\xi\in I}|\widehat\mu(\xi)|
+             \le 2^{(3\spc+c_2)b/4+o(m)} .                 \label{eq:strip}
+\end{equation}
+The use of the Subspace Theorem here yields no practical starting value for the asymptotic estimate.
+
+\next{The improved exponent}\label{sec:rate}
+Use Fourier inversion for the interval $I_u=[uQ,(u+1)Q)$ modulo $2^\ell$. The normalized transform of its indicator is bounded in modulus by
+\[
+             \min(2^{-b},1/|\xi|)
+\]
+on least absolute frequencies, using $2^{-b}$ at zero. This follows by summing a geometric progression. Group frequencies on each side of zero into strips of length $2^b$. The sum of the maxima of this bound is $O(m)2^{-b}$ by the harmonic sum. With \eqref{eq:strip},
+\[
+             \mu(I_u)\le 2^{-b+(3\spc+c_2)b/4+o(m)} .
+\]
+Every selected word has final weight at least $p\ell$. Since $\lambda>1/2$, it carries mass at least $\lambda^{p\ell}(1-\lambda)^{(1-p)\ell}=2^{-(d+\kappa_\lambda)\ell}$. As $\ell=4b+O(1)$, we have proved Theorem~2 with
+\begin{equation}
+ \boxed{\displaystyle\Gamma=
+       \frac{4(d+\kappa_\lambda)-1+(3\spc+c_2)/4}{3}
+                   <0.93347167 .}                          \label{eq:gamma}
+\end{equation}
+Indeed $C_*<0.000805212$, $g>0.03334883$, and $\spc<0.000788729$. These inequalities and \eqref{eq:gamma} use outward bounds for logs. Equations \eqref{eq:inclusion} and \eqref{eq:gamma} finish the proof of Theorem~1. \done
+
+\topic{How much each argument contributes}
+The earlier recurrence [4] gives $c_3=0.001409223$. Replacing $\spc$ by $C_*$ uses only \eqref{eq:split}. Keeping the other inputs fixed gives these upper bounds.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Ternary recurrence & Split only & Both estimates\\
+\midrule
+Previous & $0.93350280$ & $0.93349814$ \\
+With the last gap averaged & $0.93347579$ & $0.93347167$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The old expression lies strictly between $0.93350278$ and $0.93350280$. Thus the saving relative to the published $0.93350281$ in [1] persists before rounding. The entry $0.93349814$ uses no part of Lemma~4. Since $0.93347167<0.933472$, the $o(m)$ term can be absorbed for all sufficiently large $m$.
+
+\next{A signed test on the genuine continuation}\label{sec:future}
+Assume $S\ne\varnothing$, put $L=2m$, $k=k_m$, and let $a_j(n)=W_j(Y_n)$ and $d_j(n)=T^j(Y_n)\bmod 2$. On $0\le j\le L$ define the forecast count
+\[
+ K_j=\sum_{n\in S}\Prb\{\operatorname{Bin}(L-j,1/2)\ge k-a_j(n)\}.
+\]
+This binomial tail is a test function on actual prefixes. At the two ends we have $K_0=|S|P_m$ for the fair tail $P_m$ and $K_L=B_m$.
+
+\topic{Proposition 9 \quad Exact change at one step}
+With a binomial coefficient zero outside its range,
+\begin{equation}
+ K_{j+1}-K_j=2^{-(L-j)}\sum_{n\in S}
+     (2d_j(n)-1)\binom{L-j-1}{k-1-a_j(n)} .                 \label{eq:sign}
+\end{equation}
+Indeed the fair count averages the two possible next bits. The difference between their continuation probabilities is the fair probability of exactly $k-1-a_j$ successes in $L-j-1$ trials. Choosing the actual bit gives \eqref{eq:sign}. In particular $0\le K_{j+1}\le2K_j$.
+
+For $B_m>0$ all $K_j$ are positive. Put $e_j=\log(K_{j+1}/K_j)\le1$. Stirling's formula at the rounded threshold gives
+\begin{equation}
+ \log(B_m/|S|)=-\eta m+O(\log m)+\sum_{j<L}e_j,
+ \qquad \eta=2(1-h(\theta))>0.02213914 .                   \label{eq:forecast}
+\end{equation}
+In the next criterion restrict to shells with $B_m>0$, with an empty limsup taken as $-\infty$.
+
+\callout{\textbf{Corollary 10.} Exponential decay of $B_m/|S|$ is equivalent to $\limsup m^{-1}\sum e_j<\eta$. It suffices to have at most $0.012m$ indices with $e_j>0.005$ for all sufficiently large $m$. Indeed then the sum is at most $(0.01+0.995\cdot0.012)m=0.02194m$. Failure of exponential decay requires more such indices along a subsequence.}
+
+\topic{Why a global density comparison loses too much}
+Let $D$ be the density of the actual length-$L$ continuation word for a uniform start in $S$, relative to the uniform word law. Its support has uniform probability at most $|S|/2^L$. For conjugate exponents $u,u'$ with $1<u<\infty$, H\"older on that support gives $\|D\|_u\ge (2^L/|S|)^{1/u'}$. Thus the direct H\"older upper bound on the tail satisfies
+\[
+   \|D\|_u P_m^{1/u'}\ge (2^L P_m/|S|)^{1/u'}>1
+\]
+for large $m$ since $\eta<0.02214$ and $|S|\le 2^{0.933472m}$. Equation~\eqref{eq:sign} also uses the positions of the actual words relative to the threshold.
+
+\next{What can be read from the exact counts}\label{sec:data}
+Generate all first words that survive, lift each to its unique input in the shell and run the shortcut with integer arithmetic. Continue to $4m$ even when a prefix fails after $2m$. In the last two columns, $F_m=\sum_{j<L} e_j$ and $F_m^+=\sum_{j<L}\max(e_j,0)$ are in bits. The counts in the table are exact.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $|S|$ & $k_m$ & $B_m$ & $F_m$ & $F_m^+$\\
+\midrule
+20 & 3,497 & 23 & 739 & $-0.023506$ & 0.103576\\
+24 & 45,121 & 27 & 10,864 & $+0.032328$ & 0.048343\\
+28 & 532,610 & 32 & 93,273 & $+0.002337$ & 0.013897\\
+30 & 1,681,042 & 34 & 308,320 & $+0.002071$ & 0.007735\\
+32 & 5,494,465 & 36 & 1,051,249 & $+0.003490$ & 0.005424\\
+34 & 19,003,889 & 39 & 2,608,705 & $-0.002342$ & 0.001847\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{2}
+At $m=34$ the observed fraction is $13.7272\%$ and the fair tail is $13.7495\%$. Of the starts counted by $B_{34}$, only $456{,}299$ survive every prefix to time 136. Another $383{,}192$ survivors come from $U$. Exactly 28 of the 68 changes in \eqref{eq:sign} are positive. Every $e_j$ is below $0.005$ bits. At $j=13$ there are 1,151 more odd than even inputs, but the weighted change is negative. The position relative to the threshold matters.
+
+\callout{These measurements do not enter Theorem~1. The next question is whether the signed log changes in \eqref{eq:forecast} can reach rate $\eta$ on the same integer population. Theorem~2 alone would still hold if every eligible start passed the last weight test.}
+
+\next{Reproduction and sources}\label{sec:check}
+\topic{The two numerical inputs}
+For $N_2$ in Proposition~6 round the density $2^{23}\pi_\lambda$ on input residues upwards in units of $2^{-17}$. If $C(t)$ is the mean of the product of this rounded density with its translate by $t$, Parseval gives $N_2/2^{136}$ as the mean square of $(C(t)-C(t+2^{22}))/2$. The code in [1] uses exact cyclic convolution.
+
+For $N_3$ the recurrence from [3] is
+\[
+ f_l(2^{i+1})=\tau\ee(2^i/3^l)f_{l-1}(2^i)+q f_l(2^i).
+\]
+Powers of two traverse the units, with conjugate second half. Use fixed point with scale $D=2^{59}$ and twice the sum of $(\floor{D|\widetilde f_{23}|^2}+1)^2$ over the first half. The three tables of 8192 powers in [3] give phase error $<124000/D$. With 64 warmup steps per level the retained error is at most $23(q^{64}+248004/(\tau D))<2\cdot10^{-11}$. The checker verifies the seed bounds and uses rational log enclosures and upper fourth roots. Small depths also admit direct integer convolution, including the two mixed cubic terms.
+
+\topic{Commands from the repository root}
+{\small
+\texttt{make check-four-block} checks the constants, both congruence bounds through length ten, the small gap laws, and direct shell scans through $m=15$.
+
+\texttt{make reproduce-four-block} recomputes $N_2$ and all three tables through $m=34$. The steps table holds $2^{L-j}K_j$ and $2^{L-j}(K_{j+1}-K_j)$ as integers.
+
+\texttt{make replay-four-block-ternary} regenerates the full depth-23 orbit. Use \texttt{make four-block} to build this note.}
+
+\topic{References}
+{\small
+[1] \old{pair-transfer}{Pair transfer}, pp.~27--28, and \old{synthesis}{Arithmetic Tensor Geometry and the Collatz Map}, Step~20. Repository links use revision \texttt{628cb2b}.
+
+[2] \old{carry-signs}{Carry signs}, Lemmas~9--11, fourth sums and spacing.
+
+[3] \old{link-windows}{Link windows}, Lemma~12 and the ternary calculation at depth 23.
+
+[4] \old{terminal-cores}{Terminal cores}, p.~26, the recurrence with the lag retained.
+
+[5] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.}
+\end{document}
