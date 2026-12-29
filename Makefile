@@ -18,6 +18,7 @@ QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
 RETURNS := output/pdf/returns.pdf
+PHASES := output/pdf/phases.pdf
 SOLENOID := output/pdf/solenoid.pdf
 SCALES := output/pdf/scales.pdf
 PRECISION := output/pdf/precision.pdf
@@ -68,6 +69,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
+.PHONY: phases check-phases reproduce-phases
 .PHONY: returns check-returns reproduce-returns
 .PHONY: solenoid check-solenoid
 .PHONY: scales reproduce-scales cross-check-scales check-scales
@@ -149,6 +151,7 @@ check:
 	$(PYTHON) src/check_scales.py
 	$(PYTHON) src/check_solenoid.py
 	$(PYTHON) src/check_returns.py
+	$(PYTHON) src/check_phases.py
 
 $(BUILD):
 	mkdir -p $@
@@ -437,6 +440,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-precision
 	$(MAKE) reproduce-scales
 	$(MAKE) reproduce-returns
+	$(MAKE) reproduce-phases
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -445,9 +449,29 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
+
+check-phases: $(BUILD)/phase_lifts
+	$(PYTHON) src/check_phases.py --compiled
+
+reproduce-phases: check-phases
+	$(BUILD)/phase_lifts > $(BUILD)/phase_lifts.csv
+	cmp data/phase_lifts.csv $(BUILD)/phase_lifts.csv
+	$(PYTHON) src/phase_targets.py > $(BUILD)/phase_targets.csv
+	cmp data/phase_targets.csv $(BUILD)/phase_targets.csv
+
+$(BUILD)/phases-figures.pdf: src/plot_phases.py data/phase_lifts.csv data/phase_targets.csv | $(BUILD)
+	$(PYTHON) src/plot_phases.py
+
+phases: $(PHASES)
+
+$(PHASES): note/phases.tex $(BUILD)/phases-figures.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/phases.pdf $@
 
 check-returns: $(BUILD)/return_sieve
 	OMP_NUM_THREADS=2 $(PYTHON) src/check_returns.py --compiled
