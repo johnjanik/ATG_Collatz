@@ -1,0 +1,821 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={How much of the scale interval survives?},pdfsubject={Marked Collatz words and exceptional scales}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}How much of the scale interval survives?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Marked words and first-wrap vanishing}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{f8fdf8e85e33d6f31ada9201039a5f798b55a20c}{#1}{#2}}
+\newcommand{\fig}[1]{\par\medskip\noindent\includegraphics[page=#1,width=\linewidth]{build/scales-figures.pdf}\par}
+\newcommand{\Rnote}{\old{recovery}{Descent and recovery}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\filelink}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/#1}{#2}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Anote}{\old{average}{Averaging the same suffixes}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\VR}{\mathsf V}
+\newcommand{\done}{\hfill$\square$}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\newcommand{\Bad}{\mathcal E}
+\newcommand{\Good}{\mathcal G}
+\newcommand{\Tree}{\mathcal U}
+\newcommand{\Clock}{\mathcal I_\delta}
+\newcommand{\Bs}{\mathcal B}
+\newcommand{\Ts}{\mathcal T}
+\newcommand{\pr}{\old{precision}{What the Collatz tensors measure}}
+\newcommand{\echar}{\mathrm e}
+{\sffamily\bfseries\fontsize{22.5}{27}\selectfont\color{ink}How much of the scale interval survives?\par}
+{\sffamily\large\color{sea}Marked Collatz words, merging paths and the first wrap\par}
+
+\callout{\textbf{Question.} Equation (41) on p.~27 of \pr\ asks for at least $2^{-0.04M}$ of ordinary length in $[Y,2Y]$ where the missed fraction is at least $2^{-0.04M}$. The scale $Y$ stays fixed as depth $M$ increases. We bound the complementary length. The unrestricted vanishing problem remains open.}
+
+\topic{One interval per connected component}
+For each integer start the exceptional scales form at most one interval. Link a start to the actual integer at its next minimum of multiplicative gain. At fixed $Y$ each connected component contributes just one interval to an upper bound on the union. The error eventually falls below the requested length. A single component covering the whole range at arbitrarily late depths is the decisive case.
+
+\topic{Two measurements of the same integer}
+The binary and ternary addresses give two signed Fourier sums that each bound the exceptional length. A cycle through $-5$ produces genuine positive words that fool a periodic binary test. The preceding quotient removes this ambiguity. On the ternary side the odd endpoint removes it directly.
+
+\topic{Two different answers when the scale is allowed to grow}
+For $3Y\le 2^{40}$ the computed exceptional length is zero at every admissible depth and tolerance in Equation (41). For scales with $\log_2 H/M$ in a closed subinterval of $(a,b)$, we prove that \emph{every} such $H$ is exceptional at all sufficiently large depths for sufficiently small fixed tolerance. The number of starts at one prescribed division count attains the full binomial exponent.
+
+{\small\color{slate}Theorems 2--3 give the length bound and the remaining fixed-scale test. Theorem 7 gives the growing-scale construction. Theorems 9--10 isolate the odd frequencies of a signed sum over \emph{all} parity words with the given counts. Theorem 12 bounds how often a positive excess must recur under a hypothetical exception.}
+
+\next{Which scales are exceptional?}\label{sec:setting}
+Take a uniform starting integer from $1$ to $N$. On its ordinary Collatz trajectory, before 1 or a repeat, let $E$ count divisions and $O$ count odd steps. For $k\sim20\log_2 N$ let $b_k$ be nearest $k/\alpha$, where $\alpha=\log_2 3$. Write $\VR$ for the assertion that for every such rule the probability of any visit with
+\[
+                   k\le E<2k,\qquad -30\le O-b_k E/k<0
+\]
+tends to zero. The speed interval in divisions per odd step is
+\begin{equation}
+ c_0=\frac2{2-\alpha},\qquad
+ a=\frac{\alpha}{1+1/(20-c_0)},\quad
+ b=\frac{\alpha}{1+1/(40-c_0)},\quad
+ \Clock=[a-\delta,b+\delta].                                 \label{eq:clock}
+\end{equation}
+Here $a=1.487011\ldots$, $b=1.541156\ldots$ and $\alpha-b=0.043806\ldots$.
+
+Unless specified otherwise, take $0<\delta<0.003$, $n=\floor{\delta M}\ge1$, $D=M+n-1$, $\dd=\{M,\ldots,D\}$ and $T=2^{-0.04M}$. Fix $Y\ge1$. Let $\loss(H,M,\delta)$ be the missed fraction defined on the next page. Put
+\begin{align}
+ \Bad&=\{H\in[Y,2Y]:\loss(H,M,\delta)<T\},\nonumber\\
+ \Good&=[Y,2Y]\setminus\Bad .                                 \label{eq:sets}
+\end{align}
+Bars on sets of scales denote ordinary length. Our question is whether
+\begin{equation}
+                   |\Bad|\le Y-T                              \label{eq:target}
+\end{equation}
+holds for arbitrarily large fixed $Y$, with one fixed $\delta$ as above for each $Y$, and all sufficiently large $M$. This is equivalent to $\VR$ by [1, Corollary 11].
+
+\topic{An earlier input used below}
+By [2,3], failure of $\VR$ is equivalent to the existence of a fixed positive odd start with all nonempty gain prefixes above one and a limit point of its division rates in $[a,b]$. We use both directions. This equivalence uses the timing and predecessor estimates of [4].
+
+\next{The same labels at every depth}\label{sec:measure}
+From an odd $x=x_0>0$ take $v_i=\nu_2(3x_i+1)$, $x_{i+1}=(3x_i+1)/2^{v_i}$, and put $s_j=\sum_{i<j}v_i$. Use the gain $P_j=3^j/2^{s_j}$ and corrected height
+\begin{equation}
+ A_j(x)=\frac{x_j}{P_j}=x+\frac13\sum_{t<j}P_t^{-1}.
+                                                               \label{eq:height}
+\end{equation}
+Call $x$ active if $P_t>1$ for $1\le t\le D$ and, for every $d\in\dd$,
+\begin{equation}
+              s_d/d\in\Clock,\qquad x_d<3^d .                 \label{eq:active}
+\end{equation}
+For now take $2^{rM}>3/2$, where $r=\alpha-b-\delta$. Write $j(x)$ for the unique index attaining $R_x=\min_{1\le t\le M}P_t$. The first step gives $1<R_x\le3/2$ and (\ref{eq:active}) gives $P_d\ge2^{rd}$, so the minimum is unchanged through $D$. Write
+\[
+       b_x^d=A_d(x),\quad c_x^d=R_x b_x^d,\quad
+       I_x^d=[b_x^d,c_x^d),\quad h=3H/2 .
+\]
+
+A crossing at $x$ requires activity and $h\in I_x^d$ for every $d$. This implies $x\le h$ and $b_x^d>H$. Keep the offsets $0\le i\le M$ for which $x_i$ is active with $b_{x_i}^d>H$ throughout. The mean missed fraction at this crossing is
+\begin{equation}
+ L_x(h)=\frac1n\sum_{d=M}^D 2h
+        \int_{[h,2h]\setminus\bigcup_{i\ {\rm kept}} I_{x_i}^d}
+                  \frac{du}{u^2}.                            \label{eq:loss}
+\end{equation}
+The entire slice has mass one. The minimum over crossings is $\loss$, with empty minimum one. The identity $A_d(x_i)=P_i A_{d+i}(x)$ recovers the intervals in [1] exactly.
+
+For active offsets $i<j\le M$ we have $c_{x_i}^d\le P_j A_{d+i}(x)<b_{x_j}^d$. Consequently every later active offset automatically passes the cut at a crossing. Only labels with $b_x^M<6Y$ can contribute positive length since $2h\le6Y$.
+
+\next{One interval for each starting integer}\label{sec:interval}
+Work in the $h$ coordinate, so the range is $J=[h_0,h_1]=[3Y/2,3Y]$. List all vertices
+\[
+        V=\{x\text{ active}: b_x^M<6Y\},\qquad K=|V|.
+\]
+These are actual odd inputs below $6Y$. A vertex $x$ can anchor a crossing precisely on $J\cap[b_x^D,c_x^M)$. Let $S_x$ denote the later offsets $1\le i\le M$ with $x_i\in V$.
+
+\topic{Proposition 1 \quad An exact interval algorithm}
+On this domain the mean missed fraction is continuous, piecewise affine and strictly increasing. Its sublevel $L_x(h)<T$ is an initial interval. With $[u]_+=\max(u,0)$,
+\begin{equation}
+ nL_x(h)=\sum_{d=M}^{D}\left[
+   \frac{2h}{c_x^d}-1
+   -\sum_{i\in S_x}
+    \left\{\left[\frac{2h}{b_{x_i}^d}-1\right]_+
+              -\left[\frac{2h}{c_{x_i}^d}-1\right]_+\right\}\right].
+                                                               \label{eq:piece}
+\end{equation}
+
+\textbf{Proof.} The first interval covers the left edge and ends before $2h$. The mass left uncovered by this interval is $2h/c_x^d-1$. Each later interval starts above $h$. Integrating its clipped part gives the difference of positive parts. The intervals are disjoint, proving the formula.
+
+As $h$ increases inside the domain, everything dropped at the left was covered by the first interval. The uncovered integral before multiplication by $2h$ can only increase. It is positive since a single interval has ratio at most $3/2$ and consecutive intervals have strictly positive gaps. This proves strict increase. \done
+
+Sort the breakpoints in (\ref{eq:piece}), solve one linear equation for a cut inside a piece, and take the union over anchors. Multiply its length by $2/3$ to obtain $|\Bad|$. Sampling a grid of $H$ values could miss a short interval at a switch.
+
+\next{A graph from the two marked trees}\label{sec:graph}
+A shortcut takes $u$ to $u/2$ if even and $(3u+1)/2$ if odd. For a word $w$ of $s$ shortcut parities containing $d$ ones, its integer affine matrix is
+\[
+  M_w=\begin{pmatrix}3^d&C_w\\0&2^s\end{pmatrix},\qquad
+  C_{we}=3^e C_w+e2^s,\qquad C_\varnothing=0 .
+\]
+The two rooted trees recovered by the rank comparisons of [1, Theorem 1] have addresses
+\begin{equation}
+ \xi_w=-3^{-d} C_w\bmod 2^s,\qquad
+ \zeta_w=2^{-s} C_w\bmod 3^d .                               \label{eq:addresses}
+\end{equation}
+For a word at odd depth $d$ with $x_d<3^d$, both least nonnegative addresses are the actual integers $x,x_d$. Indeed $2^s x_d=3^d x+C_w$ gives $x<2^s$. In the binary rank test against the reference label $x$, the extra price $s-\min(s,\nu_2(\xi_w-x))$ is zero. Requiring the least output and an odd endpoint fixes the other end.
+
+\topic{The next minimum defines an edge}
+For $x\in V$ put $y=x_{j(x)}$. This short word need not have a least output, so use the full equality $2^{s_j}y=3^j x+C_{w|s_j}$. Make the edge $x\to y$ exactly when $y\in V$. The label $y$ is larger than $x$ since $P_j>1$. Each vertex has at most one outgoing edge. The graph is a forest directed to sinks.
+
+For such an edge and $d\in\dd$,
+\begin{equation}
+        c_x^d=A_{d-j(x)}(y)<A_d(y)=b_y^d .                   \label{eq:edge}
+\end{equation}
+Indeed $P_j A_d(x)=A_{d-j}(y)$ for $d\ge j$. This identity gives the gap between vertices using the \emph{same} future integer. Two histories reaching the same label have identical later words, regardless of how they reached it. The forest uses this fact to combine their lengths.
+
+\next{A bound for total exceptional length}\label{sec:forest}
+For a component $C$ of the forest write $z$ for its sink and put
+\[
+ l_C=\min_{x\in C} b_x^D,\qquad
+ u_C=\frac{1+T}{2}\left(\frac1n\sum_{d=M}^D \frac1{c_z^d}\right)^{-1}.
+\]
+Let $J_C=J\cap[l_C,u_C)$, empty if $l_C\ge u_C$. Define
+\begin{equation}
+ \Tree=\frac23\left|\bigcup_C J_C\right|,\qquad
+ e_M=\frac{2^{-rM}}{3(1-2^{-r})}.                            \label{eq:union}
+\end{equation}
+The harmonic mean in $u_C$ uses the reciprocal measure of the slice. Length is taken after merging all overlaps.
+
+\topic{Theorem 2 \quad One interval per component}
+For fixed $0<\delta<0.003$ and all sufficiently large $M$,
+\begin{equation}
+      |\Bad|\le\Tree\le \frac23\sum_C |J_C|                  \label{eq:upper}
+\end{equation}
+uniformly in $Y\ge1$. For each component choose a path from a minimizer of $b_x^D$ to the sink. If each chosen path has total delay $\sum j(x)\le M$ over its edges and every individual delay is less than $n$, then
+\begin{equation}
+                \boxed{\quad 0\le\Tree-|\Bad|\le12 K e_M .\quad}
+                                                               \label{eq:near}
+\end{equation}
+For every fixed $Y$ the two path conditions hold eventually. In particular the error is $o(T)$ at fixed $Y$.
+
+\topic{A consequence of the earlier two-block count}
+All $K$ inputs survive at least $M$ shortcuts. If $2\ceil{\log_2(6Y)}\le M$, the upper-address-zero estimate in [2, Theorem 9] gives $K\ll Y^{0.93350281}$. When the path conditions also hold, the right side of (\ref{eq:near}) is $O(Y^{0.93350281}2^{-rM})$. The main term still depends on the span of the components.
+
+\newpage
+\topic{Proof of the upper bound}
+Suppose $L_x(h)<T$. At each $d$ the missed fraction is below $nT$. List the visible offsets beginning at 0, taking those with $b_{x_i}^d<2h$. If $i<j$ are successive, set $m_i=\min_{i<t\le i+d}P_t$. Then $m_i\le P_j$ and the gap inside the slice has mass at least
+\begin{equation}
+ 2h\left(\frac1{m_i A_{d+i}}-\frac1{P_j A_{d+j}}\right)
+              \ \ge\ P_j/m_i-1 .                             \label{eq:miss}
+\end{equation}
+Here $P_j A_{d+j}\le2h$ and $A_{d+i}\le A_{d+j}$.
+
+If $P_j>m_i$ then $P_j/m_i-1\gg M^{-C}$ for an absolute $C$. Indeed the ratio is $3^u2^{-v}$ with $0<|u|\le D$, and when the ratio is in $(1,2]$ we also have $|v|=O(M)$. Use the fixed two-logarithm estimate [1, Lemma 5]. A finite substitute is the minimum positive distance above 1 among $3^u2^{-v}$ for $0<|u|\le D$, found by comparing adjacent powers of 2. For (\ref{eq:upper}) it suffices that this distance exceed $nT$.
+
+It follows that $P_j=m_i$, so $x_i\to x_j$ is the precise next-minimum edge. All visible vertices lie on the path from $x$ to the sink $z$, including when only 0 is visible. By (\ref{eq:edge}) the last visible right end is at most $c_z^d$. The missed fraction is at least $2h/c_z^d-1$. Average this inequality to obtain $h<u_C$. Also $h\ge b_x^D\ge l_C$. This proves (\ref{eq:upper}).
+
+\topic{Uniform motion on active vertices}
+For any $x\in V$ one has $P_t\ge 2^{rt}$ on $[M,D]$. Hence
+\begin{equation}
+ b_x^D-b_x^M\le e_M,\qquad c_x^D-c_x^M\le\tfrac32 e_M .
+                                                               \label{eq:motion}
+\end{equation}
+For an edge $x\to y$ with $j=j(x)<n$ we have $b_y^M=R_x A_{M+j}(x)$. Thus $b_y^M-c_x^M\le(3/2)e_M$ as well.
+
+\newpage
+\topic{Proof of the error bound}
+Choose the indicated path in $C$ with $k_C$ vertices. Remove the strips $[c_x^M,b_y^D)$ for all edges on it. Their summed length in $h$ is
+\begin{equation}
+          W_C=\sum_{x\to y}(b_y^D-c_x^M)
+                  \le \tfrac52(k_C-1)e_M .                  \label{eq:strips}
+\end{equation}
+Since $K\le 4Y$ and $e_M=o(T)$, for large $M$ we have $2W_C/h_0<T$. Reduce the upper endpoint $u_C$ to
+\[
+                 u'_C=\frac{c_z^M}{2}(1+T-2W_C/h_0).
+\]
+For $l_C\le h<u'_C$ outside the strips, take the last path vertex $x$ with $b_x^D\le h$. Then $h<c_x^M$, also if $x=z$. This is a crossing. Its remaining path vertices are retained offsets since their total delay is at most $M$. Their gaps in the slice have total mass at most $2W_C/h_0$, since $2h/u^2\le2/h_0$ for $u\ge h$. The final missing part is at most $[2h/c_z^M-1]_+$. These two bounds give $L_x(h)<T$.
+
+The cap satisfies $c_z^M\le9Y$. By (\ref{eq:motion}),
+\[
+ W_C+u_C-u'_C\le7W_C+\tfrac32 e_M\le18 k_C e_M .
+\]
+Every point in the union missed by the construction belongs to at least one of these discarded portions. Sum their lengths and multiply by $2/3$ to obtain (\ref{eq:near}).
+
+For fixed $Y$ only finitely many $x<6Y$ can occur. Each either fails a gain prefix eventually, or is a permanent record. For a permanent record $P_t\to\infty$ and $A_t(x)$ has a finite limit [3, p.~4]. Its positive-time minimum is attained at a fixed index. Thus all possible edge delays and their sums along simple paths are bounded in terms of $Y$ alone. This proves the last assertion. \done
+
+{\small\color{slate}This argument gives no effective depth after which the two delay conditions hold for an arbitrary fixed $Y$. The upper bound has no delay condition.}
+
+\next{How many components must be excluded?}\label{sec:single}
+At a finite depth overlaps may involve many components. A hypothetical failure has a stronger implication for one component.
+
+\topic{Theorem 3 \quad An equivalent obstruction on one path}
+The assertion $\VR$ is equivalent to the following statement. For arbitrarily large fixed $Y$, there is a fixed $0<\delta<0.003$ for which every sufficiently late forest has
+\begin{equation}
+            \text{no component with }\quad
+                      l_C\le3Y/2,\qquad u_C>3Y .              \label{eq:single}
+\end{equation}
+In fact if $\VR$ fails, for every sufficiently large fixed $Y$ and \emph{every} such $\delta$, a component with these inequalities occurs at arbitrarily late depths. Its spanning path can then be chosen from one orbit with fixed integer labels.
+
+\textbf{Proof.} Under $\VR$, use the finite list $x<6Y$. The surviving permanent records all have clock limit sets disjoint from $[a,b]$. For a sufficiently small common $\delta$ no vertex remains at late depths.
+
+Conversely take an exceptional permanent record $x$ as on p.~\pageref{sec:setting}. Let $A=\lim A_t(x)$. From 0 take successive indices of the least later $P_t$ on the infinite orbit. Their limiting corrected labels $A P_i$ increase strictly to infinity, with ratios at most $3/2$. For $Y>A$ take the finite path through the last label at most $6Y$. Its successor has limiting label strictly above $6Y$.
+
+By the synchronization argument of [1, Theorem 10], all these fixed shifts pass the clock tests together on arbitrarily late runs. They are permanent records. Their least-endpoint tests hold eventually because the corrected labels stay bounded and the division counts grow. Each included label has $b_{x_i}^M<6Y$ even at limiting equality, by strict increase of $A_t$. The next label stays outside $V$. Thus the path ends at a sink whose $c_z^M$ tends to a value strictly above $6Y$, while $l_C\le A_D(x)<Y$. This gives the claimed span. \done
+
+Theorem 2 bounds the error from merging. Theorem 3 isolates the unresolved part of its main term. A count of components alone cannot exclude a single long path.
+
+\next{A periodic test that gives the wrong answer}\label{sec:seam}
+There is an arithmetic way of bounding the total length without locating the graph components. We first identify a trap in applying periodic tests to the two addresses.
+
+At one odd depth $M$ let $\Omega_s$ consist of all parity words of length $s$ and weight $M$ with $s/M\in\Clock$, arising from positive odd inputs that have $P_i>1$ through $M$ and $y=x_M<3^M$. Thus $s=s_M$ and $y$ is odd. There is one input per word and different words across \emph{all} $s$ have different inputs. Equivalently, test the gain prefixes of the word and the odd least positive ternary output. Backwards iteration then gives a positive odd input [2]. Put $B=2^s$, $P=3^M$.
+
+\topic{The two normalized labels are close}
+For $w\in\Omega_s$ the exact lift gives
+\begin{equation}
+ \frac{y}{P}-\frac{x}{B}=\frac{A_M(x)-x}{B}
+            =\frac{C_w}{BP}\ \in\ (0,M/(3B)] .                \label{eq:diagonal}
+\end{equation}
+Thus coarsely resolved addresses cannot be treated as two independent draws. There is an additional ambiguity near the ends if one works modulo one.
+
+\topic{A genuine family from the opposite end}
+Take $M=2j$, $s=3j-1$, and $x=B-5$ for $j\ge2$. The shortcuts on the signed input $-5$ repeat
+\[
+                      -5\longmapsto-7\longmapsto-10
+                         \longmapsto-5 .
+\]
+The first $s$ bits agree for $x$ and $-5$. The positive word has $j-1$ pairs of valuations $(1,2)$ followed by $(1,1)$. The gain prefixes are strictly positive in logarithms and
+\begin{equation}
+             x=B-5,\qquad y=P-10,\qquad s/M\to 3/2 .         \label{eq:minus}
+\end{equation}
+The endpoint is positive, odd and least. This is a genuine positive word in the required band for large $j$. Its starting integer grows with $j$. Both normalized addresses approach zero on the circle, from below.
+
+\next{Keeping the side of the integer interval}\label{sec:kernel}
+Write $\echar(t)=\exp(2\pi\mathrm i t)$. Use the normalized Fej\'er kernel of order $q$,
+\begin{equation}
+ F_q(t)=\left|\frac1q\sum_{i=0}^{q-1}\echar(it)\right|^2
+       =\frac1q\sum_{|h|<q}(1-|h|/q)\echar(ht)
+       =\frac{\sin^2(\pi q t)}{q^2\sin^2(\pi t)}.              \label{eq:fejer}
+\end{equation}
+Its value at an integer is one. On the family (\ref{eq:minus}) the natural binary test $F_{B/2}(x/B)$ tends to $4/(25\pi^2)$. Even a single such word prevents decay of the uncorrected sum.
+
+\topic{The binary correction}
+Let $\Omega_s^*$ require in addition $x_{M-1}<3^{M-1}$. Then $x<2^{s_{M-1}}\le B/2$ by the earlier exact quotient. The word in (\ref{eq:minus}) fails this extra test for large $j$. For retained words the odd input gives
+\begin{equation}
+ \frac{4}{\pi^2 x^2}\le F_{B/2}(x/B)
+       =\frac4{B^2\sin^2(\pi x/B)}\le\frac1{x^2}.             \label{eq:binary}
+\end{equation}
+
+\topic{The ternary correction}
+There is no need for the preceding quotient on the ternary side. Put $q=(P+1)/2$ and keep all of $\Omega_s$. Since $y$ is odd,
+\begin{equation}
+ \left(\frac{P+1}{B}\right)^2 F_q(y/P)
+     =\frac{1}{B^2\sin^2(\pi y/(2P))}.                        \label{eq:ternary}
+\end{equation}
+Indeed the numerator in (\ref{eq:fejer}) is $\cos^2(\pi y/(2P))$, which cancels the corresponding factor of the squared double-angle sine. With $A_M=yB/P$ this gives
+\begin{equation}
+ \frac4{\pi^2 A_M^2}\ \le\ \left(\frac{P+1}{B}\right)^2 F_q(y/P)
+                    \ \le\ \frac1{A_M^2}<\frac1{x^2}.          \label{eq:ternbound}
+\end{equation}
+At $y=P-10$ the cost is $O(B^{-2})$. Terminal parity has suppressed the spurious contribution at the opposite end.
+
+\next{Two signed estimates for total length}\label{sec:price}
+Use the corresponding sums over actual marked words, with $B=2^s$ inside each sum.
+\begin{equation}
+ \begin{aligned}
+ \Bs(M,\delta)&=\sum_s\sum_{w\in\Omega_s^*}F_{B/2}(\xi_w/B),\\
+ \Ts(M,\delta)&=\sum_s\sum_{w\in\Omega_s}
+          \left(\frac{P+1}{B}\right)^2 F_{(P+1)/2}(\zeta_w/P).
+ \end{aligned}                                               \label{eq:sums}
+\end{equation}
+These are nonnegative quantities with signed Fourier expansions. They use one depth. They do not require testing the whole run.
+
+\topic{Theorem 4 \quad An arithmetic upper bound}
+For $3Y\le2^{M-1}$,
+\begin{equation}
+  \boxed{\displaystyle
+   \frac{|\Bad|}{Y}\le
+   \min\!\left(1,\frac{9\pi^2}{4}Y^2\min(\Bs,\Ts)\right).}     \label{eq:length}
+\end{equation}
+The ternary bound alone holds without the size restriction. Moreover $\VR$ is equivalent to either one of
+\begin{equation}
+ \limsup_{\delta\downarrow0}\limsup_{M\to\infty}\Bs(M,\delta)=0,\qquad
+ \limsup_{\delta\downarrow0}\limsup_{M\to\infty}\Ts(M,\delta)=0.
+                                                               \label{eq:zero}
+\end{equation}
+
+\textbf{Proof.} At a crossing $x<A_M(x)\le h\le3Y$. Under the size restriction $A_{M-1}<3Y\le2^{M-1}\le2^{s_{M-1}}$, so the preceding quotient passes. Each distinct anchor contributes at least $4/(9\pi^2 Y^2)$ to either applicable sum. Its exceptional interval has length at most $Y$ in $H$ coordinates. This proves (\ref{eq:length}). One may instead weight each anchor by its exact crossing length from Proposition 1.
+
+The bounds (\ref{eq:binary}) and (\ref{eq:ternbound}) give a summable common majorant over integer labels. If $\VR$ holds, the terms on every fixed finite set of labels vanish eventually for sufficiently small fixed tolerance, as in Theorem 3. The tail is at most $\sum_{x>X}1/x^2$ uniformly. This proves both limits.
+
+\newpage
+If $\VR$ fails, a fixed exceptional record has $A_M(x)$ bounded and passes both quotient tests for all large $M$. For every small fixed tolerance it meets the clock test at arbitrarily large $M$. Equations (\ref{eq:binary}) and (\ref{eq:ternbound}) give a positive lower bound there in both sums. \done
+
+\topic{How many frequencies can be removed?}
+Write $Z_s(h)=\sum_{w\in\Omega_s}\echar(h\zeta_w/P)$ and $q=(P+1)/2$. The exact signed sum remaining on the ternary side is
+\begin{equation}
+   \Ts=\sum_{s/M\in\Clock}\frac{2(P+1)}{4^s}
+        \sum_{|h|<q}\left(1-\frac{|h|}{q}\right)
+                       \operatorname{Re}Z_s(h).               \label{eq:signed}
+\end{equation}
+It suffices to estimate the inner part with $|h|>2^{0.03M}$. In fact \emph{any} selection of at most $O(2^{0.03M})$ frequencies per $s$ contributes $o(1)$ in absolute total. For the analogous binary expansion one may discard $O(2^{0.09M})$ frequencies per $s$.
+
+To see this, put $v=s/M$ and $f(v)=v\log_2 v-(v-1)\log_2(v-1)$. There are at most $\binom{s}{M}\le2^{M f(v)}$ words. On $1.484\le v\le1.545$,
+\begin{equation}
+           2v-\alpha-f(v)>0.031,\qquad v-f(v)>0.098.         \label{eq:margins}
+\end{equation}
+Indeed $f'(v)=\log_2(v/(v-1))$ lies between 1 and 2, so check the left and right endpoints respectively. Each ternary frequency costs at most $4\cdot2^{-0.031M}$ and each binary one at most $2\cdot2^{-0.098M}$. Sum over $O(M)$ lengths.
+
+\callout{The uniform tail bound on p.~\pageref{sec:finite} makes both sums small. Equation (\ref{eq:zero}) needs decay to zero. The present argument controls the low frequencies, including the mean, and leaves the signed total over the remaining frequencies in (\ref{eq:signed}).}
+
+\next{Can exceptional scales fill an entire band?}\label{sec:move}
+In this section $H$ may depend on $M$. We prove that a whole interval can be exceptional with no holes at all. The proof needs two different facts about the same word. Its marked input must lie in a prescribed real interval, and its actual continuation must supply enough odd steps.
+
+Use an arbitrary initial parity word beginning with 1, followed by $m$ tiles drawn independently and uniformly from a fixed alphabet of $K\ge2$ distinct words of length $S$ and weight $D_0$. Write
+\[
+       A=3^{D_0}>B_0=2^S .
+\]
+Here $A$ denotes an integer multiplier, while $A_j(x)$ denotes corrected height. Denote by $R$ the total length after the tiles. Append a specified string of $u$ further parities, with $u$ fixed. Let $X$ be the unique integer in $[0,2^{R+u})$ having the full word. It is positive since the first bit is 1.
+
+\topic{Theorem 5 \quad Distribution of the marked inputs}
+For any interval $I\subset[0,1]$,
+\begin{equation}
+        \Prb\{X/2^{R+u}\in I\}=|I|+o(1)\quad(m\to\infty),
+                                                               \label{eq:equidist}
+\end{equation}
+uniformly in $I$ and in the initial word, even if its length grows. The conclusion also holds if the alphabet is chosen from a fixed finite list satisfying the hypotheses.
+
+\textbf{Proof.} Fix a nonzero integer frequency $h$. By (\ref{eq:addresses}), for fixed counts the binary address is an additive combination of the translations of the tiles modulo $2^{R+u}$. Its phase therefore factors as a constant times a product of $m$ independent phases. Select two distinct translations whose difference is $\Delta\ne0$. Distinct words with the same counts cannot have the same translation, by binary parity uniqueness.
+
+Write $r_0,k_0$ for the length and weight of the initial word. At position $j=0,\ldots,m-1$ the two choices differ in phase, measured in turns modulo one, by
+\begin{equation}
+ t_j=\frac{-h\Delta\,3^{-k_0} A^{-j-1}}{2^u B_0^{m-j}}
+                          \pmod1.                             \label{eq:phase}
+\end{equation}
+The inverses in the numerator are taken modulo the denominator. The odd multiplier of the appended string cancels, and the factor $2^{r_0} B_0^j$ cancels from the original modulus.
+
+\newpage
+\topic{A fixed fraction of the remaining positions}
+The turns satisfy $A t_{j+1}=B_0 t_j\bmod1$. Let $w=\nu_2(h\Delta)$, and truncate the list to its first $N=m-O_h(1)$ places, ending just before the first zero turn if any. For $j<N$ the denominator after reduction is $2^{u+S(m-j)-w}$. In particular, with $\|\cdot\|$ denoting distance to an integer,
+\[
+             \|t_j\|\ge 2^{-u}B_0^{-(m-j)} .
+\]
+Call a place small if $\|t_j\|<1/(A+B_0)$. During any consecutive run of small places from $j$ to $i$, the signed representatives in $[-1/2,1/2)$ obey the equality over the reals. Indeed the discrepancy between the two sides of the modular relation is an integer of magnitude below one. Hence
+\[
+       2^{-u}B_0^{-(m-i)}\le\|t_i\|
+                        \le(B_0/A)^{i-j}.
+\]
+Taking logs gives
+\begin{equation}
+     m-i\ \ge\ \left(1-\frac{\log B_0}{\log A}\right)(m-j)
+                      -\frac{u}{\log_2 A}.                   \label{eq:remain}
+\end{equation}
+Thus there must be unboundedly many nonsmall places as $m$ grows. More explicitly, if there were at most $L$ such places, there would be at most $L+1$ small runs. Applying (\ref{eq:remain}) to each and allowing one step to leave each run and one per exceptional place would leave at least $\kappa^{L+1}m-O_L(1)$ positions, where $\kappa=1-\log B_0/\log A>0$. Only $O_h(1)$ places were truncated.
+
+At a nonsmall place the squared modulus of the mean phase is at most $1-4K^{-2}\sin^2(\pi/(A+B_0))$, by using the two chosen letters in the squared sum. All other factors have modulus at most one. Thus each fixed nonzero Fourier coefficient vanishes uniformly in the initial word. Approximate intervals with endpoints on a fixed fine grid from above and below by continuous functions and then by trigonometric polynomials. Bracketing arbitrary endpoints by the grid and refining it proves (\ref{eq:equidist}). \done
+
+\next{The actual bits beyond the tiles}\label{sec:column}
+Return to the word before the appended string. Write $x_w$ for its canonical input in $[0,2^R)$ and $y_w$ for the state after $R$ shortcuts. We will impose a condition on $y_w\bmod 2^L$ with $L$ proportional to the length. The following is the integer-lift estimate of [1, Theorem 8].
+
+\topic{Lemma 6 \quad A uniform column bound}
+Put $Q=\max C/(A-B_0)$ over tile translations. If $1\le l\le m$ and
+\begin{equation}
+          (A+B_0)Q A^l<2^L,\qquad B_0^m Q A^{2l}<A^m ,
+                                                               \label{eq:rank}
+\end{equation}
+then the fraction of choices with any prescribed $y_w\bmod 2^L$ is at most $K^{-l}$. In fact, one position of $l$ successive tiles gives distinct outputs for all its $K^l$ choices in every outside context. The graph matrix of the outputs has two-site ATG price at least $l\log_2 K$.
+
+\textbf{Proof.} If each starting position $j=0,\ldots,m-l$ admitted a collision in some context, write $\Delta_j$ for the difference of the two block translations and $e_j$ for the input difference divided by $2^{r_0}B_0^j$. The division is integral by the common parity prefix. We have $0<|\Delta_j|\le Q A^l$ by geometric summation and $0<|e_j|<B_0^{m-j}$. With $k$ the full odd count,
+\[
+       3^k e_j+A^{m-l-j}\Delta_j=0\bmod B_0^{m-j}2^L .
+\]
+Elimination at adjacent positions gives $A\Delta_j e_{j+1}-\Delta_{j+1}e_j=0\bmod B_0^{m-j-1}2^L$. The first inequality in (\ref{eq:rank}) forces an integer equality by size. Multiplication and cancellation give
+\[
+           A^{m-l}\Delta_0 e_{m-l}=\Delta_{m-l}e_0 ,
+\]
+contradicting the second inequality by size. The injective position gives $K^l$ distinct unit rows, and in each context at most one row can hit a given residue. \done
+
+We apply the lemma before fixing any continuation. It bounds the total number of bad continuations even when we later restrict to a short real input interval.
+
+\next{Every scale in an exponential range is exceptional}\label{sec:entropy}
+Put $v=(\log_2 H)/M$, $R=\ceil{\log_2(2H)}$ and $s=R+10$. Let $N_M(H,\delta)$ count distinct positive odd anchors $x$ with
+\begin{equation}
+  1.42H\le x\le1.44H,\qquad s_M(x)=s,\qquad
+  x\text{ a crossing},\qquad nH L_x(3H/2)<2^{-0.04M}.
+                                                               \label{eq:count}
+\end{equation}
+
+\topic{Theorem 7 \quad Full leading exponent at the prescribed clock}
+For $0<\eps<(b-a)/2$ and every sufficiently small fixed $\delta>0$ depending on $\eps$, uniformly for $a+\eps\le v\le b-\eps$,
+\begin{equation}
+       \boxed{\quad \log_2 N_M(H,\delta)=M f(v)+o(M),\qquad
+       f(v)=v\log_2 v-(v-1)\log_2(v-1).\quad}                  \label{eq:entropy}
+\end{equation}
+Consequently whenever
+\[
+        [Y,2Y]\subset[2^{(a+\eps)M},\,2^{(b-\eps)M}],
+\]
+for all sufficiently large $M$ we have $|\Bad|=Y$ and $\Good=\varnothing$. This holds at every scale including the endpoints. It strengthens the common-bin existence statement of [1, Theorem 9].
+
+\textbf{Upper bound.} A parity word of length $s$ fixes the input modulo $2^s$, and $1.44H<2^s$. Thus $N_M\le\binom{s}{M}$. Stirling's formula gives the asserted upper exponent.
+
+\topic{Building an alphabet with almost the full entropy}
+Take $\eta=\min(\eps/4,0.002)$, $0<\delta<\eta/40$. Fix a sufficiently large integer $D_0$ for the number of ones in a tile. It can be made arbitrarily large after the depth limit. Choose $J$ fixed, large enough that
+\[
+              (9/8)^J 2^{-2D_0}>(9/8)^7.
+\]
+Start with $J$ copies of the string $110$, in chronological order. Set $k=M-10$. Append $t$ ones with $0\le t<D_0$ such that $m_*=(k-2J-t)/D_0$ is integral. For large $M$ this is positive.
+
+\newpage
+\topic{Filling the remaining length exactly}
+Use $m_*$ tiles with $D_0$ ones each. Their lengths are the floor and ceiling of $(R-3J-t)/m_*$, in the multiplicities that sum to $R-3J-t$. Put the more numerous length last, so the final homogeneous block has $m\ge m_*/2$ tiles of length $S$. Both lengths $S'$ satisfy
+\[
+         S'/D_0=v+O(1/D_0)+O_{D_0,J}(1/M).
+\]
+Use all $\binom{S'}{D_0}$ arrangements in each tile. For large $D_0$ and sufficiently large $M$ both lengths have $\alpha-S'/D_0>0.04$. Each complete tile raises the gain. During a partial tile the gain can drop by at most $2^{2D_0}$. Thus after the initial pairs the gain stays above $(9/8)^7$ through time $R$. The total number of words has binary logarithm
+\begin{equation}
+         M f(v)+O(M\log D_0/D_0)+O_{D_0,J}(1)                \label{eq:alphabet}
+\end{equation}
+by Stirling and the bounded derivative of $f$ on the indicated range.
+
+\topic{Requiring the first eleven extra bits}
+For each fixing of the tiles before the final block, apply Theorem 5 with $u=11$ appended ones. Ask that the resulting integer $X$ be in $[1.42H,1.44H]$. In units of $2^{R+11}$ this interval has length at least $0.005/2^{11}$, since $2^R<4H$. A fixed positive fraction of the choices pass, uniformly in the prefix and $H$ for large $M$. As $X<2^R$, this integer already equals the canonical input $x_w$ of the length-$R$ word. Its continuation is genuine. The odd input at shortcut time $R$ has odd index $k$, counted from zero. The eleven ones give $s_M=R+10$ exactly.
+
+\topic{Leaving enough further odd steps}
+Take $L=\floor{\eta M}$ and $l=\floor{L/(2\alpha D_0)}$. Lemma 6 applies to the last homogeneous block. Indeed $\log_2(A^l)\le L/2$, while
+\[
+       m\log_2(A/B_0)>0.04mD_0\ge0.02M-O_{D_0,J}(1).
+\]
+This exceeds $2\log_2(A^l)+\log_2 Q$ for large $M$. All constants from the finite alphabet are fixed before $M$ grows.
+
+\newpage
+By parity uniqueness the number of residues of $y_w$ for which the next $L$ shortcuts have fewer than $L/20$ odd inputs is at most $2^{L h_2(1/20)}$, where $h_2$ is binary entropy. Thus the fraction lost, before imposing the eleven bits or the real interval, is at most
+\begin{equation}
+        2^{L h_2(1/20)}\binom{S}{D_0}^{-l}=2^{-\Omega(M)} .
+                                                               \label{eq:sparse}
+\end{equation}
+Indeed $h_2(1/20)<0.287$ while $\log_2\binom{S}{D_0}/(2\alpha D_0)>0.4$ for all sufficiently large $D_0$, by $f(v)>1.35$. We may therefore keep a positive fraction passing all the requirements. They give distinct inputs. Since $L/20\ge n+22$ eventually, every odd state needed through index $D+12$ occurs within the available continuation.
+
+\topic{The seven suffixes and their terminal quotients}
+Use offsets $i=0,2,\ldots,12$. They satisfy $s_i=3i/2$, $P_i=(9/8)^{i/2}$. The next minimum is always at $i+2$. Indeed the early pairs have valuations $1,2$, the later tiles stay above $(9/8)^7$, and after time $R$ the gain throughout the next $L$ bits is at least
+\begin{equation}
+            3^k2^{-R-L}=2^{(\alpha-v-\eta)M-O(1)} .         \label{eq:big}
+\end{equation}
+For $d\in\dd$, $R+10+i\le s_{d+i}\le R+L$. Hence $s_{d+i}-s_i\ge R+4$. The shifted rates are between $v/(1+\delta)+o(1)$ and $v+\eta+o(1)$, inside $[a,b]$. Since $A_j(x)\le x+j/3$ through the required indices,
+\[
+   H<P_i A_{d+i}(x)\le(9/8)^6(x+O(M))<2^{R+4}
+                                         \le2^{s_{d+i}-s_i}.
+\]
+This gives $x_{d+i}<3^d$ at every shifted depth. The first interval covers $h$ and the last covers $2h$ for large $M$, since
+\[
+  1.44<1.5<1.42(9/8),\qquad 1.44(9/8)^6<3<1.42(9/8)^7 .
+\]
+
+\newpage
+\topic{Finishing the count}
+For consecutive offsets $i,i+2$ the gap at depth $d$ has mass
+\[
+      \frac{2h}{P_{i+2}}\left(\frac1{A_{d+i}}-\frac1{A_{d+i+2}}\right).
+\]
+Use $A_{t+1}/A_t=1+1/(3x_t)$ and the fact that the endpoints lie in the slice. Summing gives the bound of [1, Corollary 4],
+\begin{equation}
+      L_x(h)\le\frac{2}{3n}\sum_{d=M}^D
+                            \sum_{t=0}^{11}\frac1{x_{d+t}}.   \label{eq:tail}
+\end{equation}
+By (\ref{eq:big}), $x_{d+t}\ge x\,2^{(\alpha-v-\eta)M-O(1)}$. Therefore $nH L_x(h)\ll n 2^{-(\alpha-v-\eta)M}<2^{-0.04M}$ for sufficiently large $M$. The strict exponent margin is uniform since $\alpha-b>0.0438$ and $\eta\le0.002$. Now (\ref{eq:alphabet}) and the retained positive fraction give the lower exponent after increasing $D_0$. This proves Theorem 7. \done
+
+\topic{Why the quantifiers matter}
+The equality in (\ref{eq:entropy}) says that imposing all the small-gap tests on this family leaves the leading binomial exponent unchanged. The real input interval in the proof has fixed positive relative length in the normalized binary address. For $x$ bounded as $M$ grows, the relevant interval instead has length $O_Y(2^{-s})$. Theorem 5 supplies no such precision.
+
+One can also bound the other end of the possible scale range. At a crossing $x_M<3^M$ gives $A_M<2^{s_M}$. Since $h<R_x A_M\le(3/2)A_M$,
+\begin{equation}
+                H<2^{s_M}\le 2^{(b+\delta)M}.               \label{eq:cap}
+\end{equation}
+Thus as $\delta\downarrow0$ the largest possible exponential rate of an exceptional scale is exactly $b$. There is a wide range between the growing-scale construction and the bounded-label problem in (\ref{eq:target}).
+
+\next{A finite certificate for bounded starts}\label{sec:finite}
+\topic{Proposition 8 \quad No exceptional scale in the finite range}
+For $0<\delta<0.003$ and $n=\floor{\delta M}\ge1$ we obtain
+\begin{align}
+       3Y\le2^{40}&\quad\Longrightarrow\quad
+           \loss=1\ \text{throughout }[Y,2Y],\quad |\Bad|=0,
+                                                                \label{eq:finite}\\
+       \max(\Bs,\Ts)&<1.06\cdot10^{-14}.                      \label{eq:tiny}
+\end{align}
+The second conclusion does not require a bound on $Y$. The proof uses exhaustive integer computations and the elementary tail estimate below.
+
+\textbf{Finite part.} The condition on $n$ forces $M\ge334$. Among the positive odd starts through $2^{40}$ exactly 15 pass every gain prefix through 334. Replaying all of them up to their first failed prefix gives the minimum
+\[
+        \min_{x,\,d\ge334\ {\rm surviving}}\frac{s_d(x)}d
+           =\frac{521}{335}=1.55522388\ldots>b+0.003 .
+\]
+The minimum is attained at $14{,}500{,}812{,}391$. Thus there is no word in any $\Omega_s$ from this range. Since a crossing requires $x\le3Y$, this proves (\ref{eq:finite}).
+
+\textbf{Tail.} Every remaining word has $x>2^{40}$ and survives the gain test at all of the first 40 shortcuts. Between odd states the gain rises on the odd shortcut and drops on the following even steps. Thus the odd-time test implies the full prefix test. The number of allowed residues modulo $2^{40}$ is $6{,}402{,}835{,}000$. Indeed from $p_{0,0}=1$ use
+\[
+     p_{j,k}=\ind_{\{3^k>2^j\}}(p_{j-1,k-1}+p_{j-1,k})
+\]
+for $j>0$, with missing indices zero, and sum $p_{40,k}$. Each residue contributes at most $\sum_{i\ge1}(i\,2^{40})^{-2}<2/2^{80}$ to either sum by input uniqueness. Multiplication gives (\ref{eq:tiny}). \done
+
+\newpage
+\topic{How much signal comes from the opposite endpoint?}
+For a \emph{fixed} $M,s$ in the stated range, consider the uncorrected sum
+\[
+               U_{M,s}=\sum_{w\in\Omega_s}F_{B/2}(\xi_w/B).
+\]
+The exact periodic contribution satisfies
+\begin{equation}
+ 0\ \le\ U_{M,s}-
+    \ind_{\{M\ {\rm even},\,s=3M/2-1\}}
+                   \frac{4}{B^2\sin^2(5\pi/B)}
+       <2.12\cdot10^{-14}.                                   \label{eq:spur}
+\end{equation}
+
+\textbf{Verification.} For an address $x=B-z$ with $0<z\le2^{40}$ its shortcut word agrees with that of $-z$. The positive endpoint is $3^M$ plus the negative shortcut state. For the endpoint to be odd and least, the negative state must be even. Hence the clock $s$ lies strictly between the previous and the next odd-state times on the negative trajectory.
+
+Apply the scan to magnitudes using $3z-1$ through 333 odd steps. There are 14 surviving magnitudes. Apart from $1,5,17$, direct replay up to the first failed prefix gives division rate at least $524/334$ at all possible intermediate even stops of odd count $M\ge334$. For the last possibly incomplete step the earliest clock tested is $s_{M-1}+1$ if the step has at least two divisions.
+
+The three periodic valuation lists are $(1)$, $(1,2)$ and $(1,1,1,2,1,1,4)$. The first has no intermediate stop, the second gives exactly (\ref{eq:minus}), and the third has $s\ge11M/7-4$ even at the earliest possible stop, above the band. Both signs were checked with two binary splits.
+
+For the remaining terms $x$ and $B-x$ both exceed $2^{40}$. The periodic kernel is bounded by $1/\min(x,B-x)^2$. On either side the first 40 parity bits must survive. The same residue count works for the minus rule by the parity bijection, since the multiplier is still odd. At fixed $s$ each label on either side occurs at most once. The two tail bounds prove (\ref{eq:spur}). Fixing $s$ matters for the opposite side, where one even run can allow multiple stops.
+
+\next{A measured change in the total length}\label{sec:experiment}
+As a check on the geometry of overlapping intervals, take $Y=16\cdot10^9$ and the wider tolerances $1/50$ and $1/100$. These finite examples exercise the length calculation at depths below 334. The exclusion (\ref{eq:finite}) concerns the smaller tolerances in Equation (41).
+
+\fig{1}
+{\small\color{slate}\textbf{Figure 1.} Each bar measures the fraction of $[Y,2Y]$ covered at that depth. Pale extensions include all crossings. The darker part requires mean loss below $2^{-0.04M}$. The lengths come from the exact breakpoints in Proposition 1.}
+
+At depth 250 both tolerances allow a crossing everywhere, while only $34.5269\%$ and $25.0371\%$ of the interval respectively are exceptional. At 275 the exceptional fraction is $21.2145\%$ in both calculations. At 300 neither calculation gives positive exceptional length.
+
+All possible contributors satisfy $x<6Y=96\cdot10^9$. We reused the complete list at depth 150 from [3]. Across the 18 windows the checker evaluated 22,494 cuts by integrating the clipped intervals directly. It then recomputed both unions by sorting their ends. The component estimate and the direct exceptional length agree within $10^{-12}Y$ in these examples. We do not assume the asymptotic hypotheses of Theorem 2 at these depths.
+
+\next{A closed interval with no surviving scale}\label{sec:cover}
+Now take $\delta=0.002$, $M=2100$ and $n=4$. There are eight explicit marked starting integers whose crossings suffice to give
+\begin{equation}
+                 \Good=\varnothing
+           \quad\text{on }[2^{3133},\,2^{3134}].              \label{eq:cover}
+\end{equation}
+The inputs are included in hexadecimal in the \filelink{data/scale_cover.csv}{witness table}. This finite example uses a direct search with the seven offsets of Theorem 7. It does not need its extra prescribed division count.
+
+\fig{2}
+{\small\color{slate}\textbf{Figure 2.} Each row shows a closed subinterval certified by one start, clipped to the tested band. Overlaps ensure the endpoints of the bands are covered too. Row labels give the stream indices used to build the integer witnesses.}
+
+For each $x$ the checker follows the actual odd map. On $1.01x\le h\le1.12x$ the first interval crosses $h$. The last reaches $2h$ since $(9/8)^7>2.24$. Even if the last interval starts past $2h$, the sum of the full interior gaps is an upper bound. All tests of activity hold at all seven offsets. The minimum height in (\ref{eq:tail}) has at least 3,297 bits, giving loss below $2^{-84}$. The check of coverage uses only integer comparisons of $101x,112x$ with each other and with $150\cdot2^{3133},300\cdot2^{3133}$.
+
+\next{Removing the restrictions on the words}\label{sec:complete}
+The signed test on p.~\pageref{sec:price} still selects special words. We can eliminate \emph{all} of those restrictions if we change the kernel and take a maximum over division counts. This includes the conditions on the first bit, the intermediate gains and parity of the final state.
+
+Take $1\le M\le s$, $B=2^s$ and $P=3^M$. Sum over all $\binom{s}{M}$ words with $M$ ones. Write $x_w=\xi_w$ and $y_w=\zeta_w$ for the two least addresses in (\ref{eq:addresses}).
+
+\topic{The exact lift still holds}
+For every such word
+\begin{equation}
+       1\le x_w<B,\qquad 1\le y_w<P,\qquad
+                 B y_w=P x_w+C_w .                          \label{eq:alllift}
+\end{equation}
+Indeed $C_w$ is nonzero modulo 3 by the last one. Starting at $y_w$, reverse the shortcuts. When the final bit is zero, double the state. When it is one, the congruence gives $2y_w\equiv1\bmod 3$ and we take $(2y_w-1)/3$, a positive odd integer. In either case the remaining congruence holds for the shorter word by the recursion for $C_w$. The result $x$ is positive and smaller than $B$ by the lift equation. This identifies both addresses. In particular,
+\[
+                     B y_w/P=x_w+C_w/P>x_w.
+\]
+
+\topic{A one-sided weight with no cutoff}
+For $Q\ge1$ and a residue $t$ use
+\begin{equation}
+  g_Q(t)=\sum_{\substack{j\ge1\\ j\equiv t\bmod Q}}\frac1{j^2},
+  \qquad
+  \Phi(u)=\sum_{j\ge1}\frac{\echar(-ju)}{j^2},\qquad
+  \sigma=\sum_{j\ge1}j^{-2}=\pi^2/6.                         \label{eq:weight}
+\end{equation}
+For $1\le t<Q$ we have $t^{-2}\le g_Q(t)\le\sigma t^{-2}$. The Fourier transform at $h$ is $\Phi(h/Q)$, independent of $Q$ at a common frequency. This compatibility will give an exact averaging identity.
+
+\newpage
+\topic{Theorem 9 \quad Two complete sums}
+Write $X_{s,M}(h)=\sum_w\echar(hx_w/B)$ and $Y_{s,M}(h)=\sum_w\echar(hy_w/P)$, both over the full set. Define
+\begin{equation}
+\begin{aligned}
+ U_{s,M}&=\sum_w g_B(x_w)=\frac1B\sum_{h=0}^{B-1}\Phi(h/B)X_{s,M}(h),\\
+ V_{s,M}&=\frac{P^2}{B^2}\sum_w g_P(y_w)
+           =\frac P{B^2}\sum_{h=0}^{P-1}\Phi(h/P)Y_{s,M}(h).
+\end{aligned}                                                \label{eq:all}
+\end{equation}
+Write $\|F\|_{M,\delta}=\max_{s/M\in\Clock}|F_{s,M}|$. Then
+\begin{equation}
+ \frac{|\Bad|}{Y}\le9Y^2\min(\|U\|_{M,\delta},\|V\|_{M,\delta}).
+                                                               \label{eq:completebound}
+\end{equation}
+Either norm tending to zero, in the successive upper limits $M\to\infty$ and then $\delta\downarrow0$, is equivalent to $\VR$.
+
+\textbf{Proof.} Fourier inversion gives (\ref{eq:all}). At a crossing we have $x_w<B y_w/P\le3Y$ at depth $M$, giving at least $1/(9Y^2)$ in each sum for that $s$. This proves (\ref{eq:completebound}). Conversely, if either norm stays bounded away from zero along some $\delta_i\to0$ and $M_i\to\infty$, there is a fixed positive integer $x$ occurring infinitely often. Indeed at each $(s,M)$ the inputs are distinct and both weights are at most $\sigma/x_w^2$ by (\ref{eq:alllift}).
+
+Pass to $s_i/M_i\to v\in[a,b]$. At time $s_i$ the shortcut orbit of $x$ has height at least $3^{M_i}x/2^{s_i}$, so it is unbounded and has no repeats. For the shortcut map $T_{\rm c}$ the uniform correction bound [4, p.~3] gives
+\[
+ \frac{\log_2 T_{\rm c}^{s_i}(x)}{s_i}
+  =\frac{\alpha M_i}{s_i}-1+O_x(1/s_i)\longrightarrow
+  \frac{\alpha}{v}-1\ \in\ [1/(40-c_0),1/(20-c_0)] .
+\]
+This contradicts $\VR$ by [4, Theorem 7]. If $\VR$ fails, the fixed record from p.~\pageref{sec:setting} has bounded $B y_w/P=A_M$ on its selected subsequence, so both norms stay bounded below there. \done
+
+\newpage
+\topic{Theorem 10 \quad Only a positive excess at odd frequencies matters}
+Use $U_{s,M}$ also for $M=0$, with the all-zero word and $x_w=0$, and set $U_{s,M}$ and $X_{s,M}$ to zero outside $0\le M\le s$. For $s\ge1$ put
+\begin{equation}
+ J^+_{s,M}=\frac1{2^s}\!\!\sum_{\substack{0<h<2^s\\ h\ {\rm odd}}}
+                   \Phi(h/2^s)X_{s,M}(h) .                       \label{eq:odd}
+\end{equation}
+The sum is real by conjugation. For $s/M\in\Clock$ and fixed $L\ge1$ with $s,M>L$,
+\begin{equation}
+ U_{s,M}\le
+  \frac{\sigma}{2^L}\binom{L}{\floor{L/2}}
+     +L\max_{0\le j\le i<L}[J^+_{s-i,M-j}]_+.                 \label{eq:iterate}
+\end{equation}
+Thus $\VR$ is equivalent to $\limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+\|[J^+]_+\|_{M,\delta}=0$.
+
+\textbf{Proof.} Split (\ref{eq:all}) by parity of $h$. At $h=2t$ the phase only uses the first $s-1$ bits. The last bit can be either zero or one, giving the exact identity
+\begin{equation}
+ U_{s,M}=\tfrac12(U_{s-1,M}+U_{s-1,M-1})+J^+_{s,M}.           \label{eq:pascal}
+\end{equation}
+Indeed $\Phi(2t/2^s)=\Phi(t/2^{s-1})$. After $L$ iterations, the first term is a binomial average of $U_{s-L,M-j}$. These entries are nonnegative and their sum over all weights is $\sigma$ by the parity bijection. Bound the binomial probabilities by their maximum and each of the $L$ remaining averages by the largest positive part. This gives (\ref{eq:iterate}).
+
+For fixed $L$, the shifted ratios are in $\mathcal I_{2\delta}$ for large $M$ at each fixed $\delta$. Take the upper limits at $\delta<0.0015$, then let $L\to\infty$ since the first term is $O(L^{-1/2})$. The reverse implication follows from $[J^+_{s,M}]_+\le U_{s,M}$. \done
+
+The binary sums require only the two inverse branches. For $\bar3=3^{-1}\bmod 2^s$, splitting at the \emph{first} bit gives
+\[
+ X_{s,M}(h)=X_{s-1,M}(h)+\echar(-h\bar3/2^s)X_{s-1,M-1}(h\bar3).
+\]
+
+\next{A cancellation that must persist}\label{sec:quadrature}
+Write $J^+=R-S$ in (\ref{eq:odd}), with $R$ the average of $\operatorname{Re}\Phi\operatorname{Re}X$ and $S$ that of $\operatorname{Im}\Phi\operatorname{Im}X$, each with factor $1/B$. Put $J^-=R+S$, which conjugates the weight in (\ref{eq:odd}). Let $W_s(x)$ be the number of odd inputs in $s$ shortcuts, now also for signed $x$. Fourier inversion or (\ref{eq:pascal}) gives
+\begin{equation}
+ J^\pm_{s,M}=\sum_{x\ge1}
+ \frac{2\ind_{\{W_s(\pm x)=M\}}-
+       \ind_{\{W_{s-1}(\pm x)\in\{M-1,M\}\}}}{2x^2}.
+                                                               \label{eq:signs}
+\end{equation}
+In fact, a parity word depends only on the residue of its input modulo $B$ and the negative labels reverse the phase in $\Phi$. The numerator is always $0$ or $\pm1$.
+
+\topic{Proposition 11 \quad Both terms stay large at a ratio of three to two}
+At $s=3j$, $M=2j$ for every $j\ge200$, the following bounds hold.
+\begin{equation}
+    0.0169<R,S<0.019,\qquad |R-S|<1/1024 .                   \label{eq:both}
+\end{equation}
+\textbf{Verification.} For $1\le x\le512$ all positive inputs reach 1 in at most 91 shortcuts. The negative inputs reach $-1,-5$ or $-17$ in at most 66. Their cycles have odd densities $1,2/3,7/11$, respectively. At $j=200$ the only nonzero numerators in (\ref{eq:signs}) in this finite list are at negative inputs. Their magnitudes are $5,7,9,10$ with sign $+1$, and $13,14$ with sign $-1$. The checker verifies persistence on each cycle by advancing $j$ through a whole period and checking the direction of change of $W_{3j-1}-2j$ from period to period.
+
+Thus $|J^+|<1/1024$ and $|J^--d|<1/1024$ by the integral tail bound, where
+\[
+ d=\tfrac12(5^{-2}+7^{-2}+9^{-2}+10^{-2}-13^{-2}-14^{-2})
+    =0.03586732\ldots .
+\]
+Taking half the sum and difference proves (\ref{eq:both}). Even at the odd frequencies alone, separate decay of the two real sums is impossible. The small quantity is their signed difference.
+
+
+\next{A finite gap that excludes every crossing}\label{sec:block}
+For a fixed band we can retain integrality instead of weighting all labels by $1/x^2$. This gives a shorter test. It suffices to find \emph{one block of bounded length} in each late run with no positive excess. The block may move with $M$.
+
+Put $q_Y=2\ceil{\log_2(3Y)}$. Form the fixed set $F$ of positive odd $x\le3Y$ surviving the strict gain test for the first $q_Y$ shortcuts. One may also impose any fixed number of additional prefix tests, since we take $M$ large at fixed $Y$. The earlier two-block count [2, Theorem 9] gives
+\begin{equation}
+           K_F=|F|\ll Y^{0.93350281},\qquad
+           L_F=K_F+\nu_2(K_F!)<2K_F                          \label{eq:fixedsize}
+\end{equation}
+when $K_F>0$. Set $L_F=1$ for the empty set. For the same $F$ at every depth define
+\begin{align}
+ C_{s,d}&=\#\{x\in F:W_s(x)=d\},\nonumber\\
+ B_{s,d}(F)&=2C_{s,d}-C_{s-1,d}-C_{s-1,d-1}\nonumber\\
+    &=2^{1-s}\!\!\!\sum_{\substack{0<h<2^s\\h\ {\rm odd}}}
+        X_{s,d}(h)\sum_{x\in F}\echar(-hx/2^s).               \label{eq:integer}
+\end{align}
+The last line follows by the same parity split as (\ref{eq:pascal}). All possible parity words occur in $X$. Only the weight on the input labels has changed.
+
+\topic{Theorem 12 \quad Recurrence forced by one crossing}
+Fix $Y$ and $0<\delta<0.0015$. For all sufficiently large $M$, if there is any crossing anywhere in $[Y,2Y]$, then every consecutive block $I$ of $L_F$ odd depths in $\dd$ satisfies
+\begin{equation}
+       \max_{d\in I}\ \max_{s/d\in\mathcal I_{2\delta}}
+                        B_{s,d}(F)\ \ge1 .                   \label{eq:recur}
+\end{equation}
+At least $\floor{n/L_F}$ distinct depths must therefore have a positive excess. This conclusion requires no estimate of the gaps along the crossing. In particular a single block violating (\ref{eq:recur}) gives $\loss=1$ throughout the band.
+
+\newpage
+\topic{Proof by following integer counts backwards}
+Suppose $C_{s,d}>0$. Look at layers $i=0,\ldots,L_F$ of cells $(s-i,d-j)$ with $0\le j\le i$, taking $s>L_F$. Suppose every excess at layers $i<L_F$ is nonpositive. Denote the entries in layer $i$ by $a_j$, those in the next by $b_j$, and the layer sums by $m_i$. Then
+\[
+         2a_j\le b_j+b_{j+1},\qquad
+         2m_i\le2m_{i+1}-b_0-b_{i+1}.
+\]
+Every layer counts disjoint subsets of the same $F$. Thus $1\le m_0\le\cdots\le m_{L_F}\le K_F$.
+
+Whenever two successive masses agree, both outer entries in the next layer vanish and all the averaging inequalities are equalities. For the polynomials $A_i(z)=\sum_{j=0}^i a_j z^j$ this gives
+\[
+                 2z A_i(z)=(1+z)A_{i+1}(z).
+\]
+If a mass $r$ persists for $t+1$ layers starting at $i$, then
+\[
+              2^t z^t A_i(z)=(1+z)^t A_{i+t}(z).
+\]
+Thus every coefficient of $A_{i+t}$ is divisible by $2^t$, by successively comparing coefficients from the constant term up. In particular $2^t$ divides $r$. The total possible number of layers is at most
+\begin{equation}
+             \sum_{r=1}^{K_F}(1+\nu_2(r))=L_F ,             \label{eq:layers}
+\end{equation}
+a contradiction. The strict bound in (\ref{eq:fixedsize}) follows by summing $\floor{K_F/2^j}$ for $j\ge1$.
+
+Now take $d$ at the right end of $I$ and $s=s_d(x)$ at the crossing. The anchor lies in $F$ for all sufficiently large $M$, so $C_{s,d}>0$. Some excess is positive with $0\le j\le i<L_F$. Its odd depth $d-j$ is in $I$, and
+\[
+ \left|\frac{s-i}{d-j}-\frac{s}{d}\right|
+                 \le\frac{(1+b+\delta)L_F}{M-L_F}<\delta
+\]
+for large $M$. The excess is integral, proving (\ref{eq:recur}). Conversely under $\VR$, for each fixed $F$ and sufficiently small fixed $\delta$, no $C_{s,d}$ in the expanded range stays positive at late depths, by the fixed-label argument of Theorem 9. \done
+
+
+\next{What still has to be proved}\label{sec:open}
+Each of the following estimates would prove unrestricted first-wrap vanishing.
+
+\topic{1 \quad Control the length at fixed scales}
+Use the component union $\Tree$ of (\ref{eq:union}). For arbitrarily large fixed $Y$, seek one fixed $0<\delta<0.003$ for which all sufficiently late $M$ satisfy
+\begin{equation}
+                         \Tree\le Y-2^{-0.04M}.                \label{eq:remaining}
+\end{equation}
+Theorem 2 proves the transfer to Equation (41). The error at fixed $Y$ is asymptotically smaller than the desired margin. The leading union itself remains uncontrolled for unbounded $Y$.
+
+\topic{2 \quad Find one block with no positive excess}
+Equivalently, for arbitrarily large fixed $Y$ seek a fixed $0<\delta<0.0015$ such that every sufficiently late run contains a block of $L_F$ consecutive depths violating (\ref{eq:recur}). By Theorem 12 this excludes all crossings. Theorem 3 gives an alternative using a single path in the forest.
+
+\topic{3 \quad Control the signed ternary sum}
+On the exact odd endpoint set of p.~\pageref{sec:seam} it suffices to prove
+\begin{equation}
+ \limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+ \sum_{s/M\in\Clock}\frac{2(P+1)}{4^s}
+ \sum_{2^{0.03M}<|h|<q}\!
+       (1-|h|/q)\operatorname{Re}Z_s(h)=0,\quad q=(P+1)/2 .
+                                                               \label{eq:final}
+\end{equation}
+The coefficient count removes the smaller frequencies. The uniform bound (\ref{eq:tiny}) alone does not give this limit.
+
+\topic{4 \quad Sum over all words using only odd frequencies}
+With the explicit weight $\Phi$ in (\ref{eq:weight}) and the two-branch recursion on p.~\pageref{eq:odd}, the remaining estimate can instead be written
+\begin{equation}
+ \boxed{\displaystyle
+ \limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+ \max_{s/M\in\Clock}\left[
+   2^{-s}\!\!\!\sum_{\substack{0<h<2^s\\h\ {\rm odd}}}
+       \Phi(h/2^s)X_{s,M}(h)\right]_+=0 .}                   \label{eq:finalodd}
+\end{equation}
+Take the positive part after summing. Proposition 11 shows that discarding the imaginary factors would make the estimate false.
+
+\callout{The growing-scale theorem shows that replacing fixed $Y$ by a uniform estimate over all $Y$ would give a false assertion. The missing step concerns persistence of a bounded integer label.}
+
+\next{Reproduction and sources}\label{sec:references}
+\topic{Integer verification}
+The \filelink{src/scale_scan.cpp}{scanner} splits by 27 or 28 shortcut bits. At each node the two input lifts have next states differing by a power of 3. Each excluded prefix removes a whole residue class. A surviving residue $a\bmod 2^s$ with $d$ odd shortcuts gives the progression $T^s(a)+3^d t$ on inputs $a+2^s t$. Here $T$ denotes the shortcut map for the chosen sign.
+
+A 12-bit lookup table stores the number of odd steps, final state at the low residue and position of the smallest multiplicative prefix gain including the empty prefix. Testing that minimum checks all twelve steps. The program switches to scalar arithmetic before the final odd step or when 64-bit bounds require it. Scalar continuation uses checked 128-bit arithmetic. The \filelink{src/check_scales.py}{checker} verifies the gain cutoffs by integer powers, replays both survivor lists and compares small compiled scans with direct enumeration.
+
+\topic{Commands}
+Run \texttt{make scales} to build the figures and this paper. Run \texttt{make reproduce-scales} to regenerate the tables with the first split, and \texttt{make cross-check-scales} for the second. Both splits use the same scanner. The older input table can be regenerated by \texttt{make reproduce-average}. The \filelink{src/scales.py}{interval calculation} records bounds on the lengths in units of $2^{-64}$, rounding only after merging the intervals. Checks on small Fourier sums use floating point. The cycle and sign checks in Proposition 11 and the small integer tests of Theorem 12 use exact arithmetic. All acceptance decisions for the reported intervals and searches use integers or rational numbers. These computations have not been formally verified.
+
+\topic{Sources}
+{\small
+[1] \pr, Theorems 1, 2, 8--10 and Corollary 11. Equation (41) on p.~27 is the starting question.
+
+[2] \old{suffix}{One integer in every row}, Theorems 8--9 and Corollary 11. Reduction to marked words and control of large labels.
+
+[3] \Anote, pp.~4--6 and Theorem 7. Permanent records, classes of paths that meet and the deficit exponent.
+
+[4] \Rnote, Theorem 7 and the estimates for timing and predecessors.
+
+[5] \old{island}{Where the Collatz island goes}, especially the two-block visit bound.}
+\end{document}
