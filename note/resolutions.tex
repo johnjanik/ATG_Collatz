@@ -1,0 +1,1083 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Recurrence across resolutions},pdfsubject={Common witnesses and the size of the surviving population}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Recurrence across resolutions}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Separated powers and the first wrap}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/resolutions-figures.pdf}\par}
+\newcommand{\old}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/52900127ce272a75bbd6310010f77fb5c7f9c3ff/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\done}{\hfill$\square$}
+
+\newcommand{\vv}{\mathsf V}
+\newcommand{\height}{\mathcal H}
+\newcommand{\rank}{\operatorname{pack}}
+\newcommand{\Run}{\mathcal S}
+\newcommand{\val}{\mathcal N}
+\newcommand{\area}{\mathcal U}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\eqn}[1]{(\ref{#1})}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Recurrence across resolutions\par}
+{\sffamily\large\color{sea}When can the same Collatz targets persist near separated powers of three?\par}
+
+\callout{\textbf{Result.} In Equation (56) of [1], repeatedly choosing new targets and new starts as the resolution changes gives no essential advantage. A fixed choice of separated targets suffices, with the same successful blocks throughout each target's interval. We can also classify the length of that interval. The estimates still allow a positive population on an escaping orbit. Unrestricted first-wrap vanishing remains open.}
+
+\topic{What averaging removes}
+We show that either edge of the first wrap contributes a vanishing normalized error. An ordered selection loses at most one target per resolution. For the vanishing test, all the remaining recurrences can be replaced by a fixed finite number of families, each supplying its own consecutive run of resolutions. See pp.~\pageref{sec:static}--\pageref{sec:lifetime}. This argument uses the preceding repository results and allows a small margin in the mass threshold.
+
+\topic{How much mass can recur}
+Using the clock law of Leen [4] as an additional input, we remove the margin, reduce the count to the vertical ranges of a finite number of orbits and obtain a sharp threshold. For time windows of half-width $\sqrt k$, the threshold is $0.369730\ldots$ times the largest exceptional component density. That density is unknown. The threshold is a deduction from a preprint, independent of our finite computation.
+
+\topic{Where integer arithmetic still matters}
+A counterexample needs many targets on one orbit. They must come from at most an $O(2^{-.086\alpha j})$ fraction of each band near $3^j$, with $\alpha=\log_2 3$. We find the sharp exponent before the arrival mass test. We also compute the largest primary arrival ratio through $16y\le 2^{28}$.
+
+{\small\color{slate}The main threshold is on p.~\pageref{sec:cutoff}, the full-height test on p.~\pageref{sec:full} and the remaining estimate on p.~\pageref{sec:last}.}
+
+\next{The population in Equation (56)}\label{sec:setup}
+Use $\log=\log_2$, $\alpha=\log 3$, $c=(1-\alpha/2)^{-1}$. The shortcut is $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Let $W_E$ count odd inputs in $E$ shortcuts. In the ordinary record stop before 1 or the first repeated state. With $E$ divisions and $O$ odd steps so far, and $b_k$ nearest to $k/\alpha$, the strip is
+\begin{equation}
+              k\le E<2k,\qquad -30\le O-b_k E/k<0 .           \label{eq:strip}
+\end{equation}
+Write $\vv$ for the assertion that the probability of any such hit, including intermediate ordinary states, tends to zero among starts through $N$ for every integer rule $k\sim20\log N$. A primary visit at $E$ has state $T^E n$ and $O=W_E(n)$.
+
+\topic{The time window and the minimum over progressions}
+For $y\ge2$ integral set $m_y=\log(16y)$ and $A_y=cm_y+z$. Fix a real center $z$ and $D>0$. In each of the following tests choose $n$ uniformly among integers in $a\bmod Q$ with the entire block $n,n+Q,\ldots,n+(r-1)Q$ in $(8y,16y]$,
+\begin{equation}
+  1\le Q\le2^{\sqrt{m_y}},\qquad 1\le a\le Q,\qquad
+                             1\le r\le m_y^{1/5}.             \label{eq:ap}
+\end{equation}
+Let $M^{z,D}(y,k)$ be the minimum over the tests of the fraction of blocks making recorded primary visits to $y$ at a common pair $E,O$ in \eqn{eq:strip} with
+\begin{equation}
+                           |E-A_y|\le D\sqrt k .              \label{eq:clock}
+\end{equation}
+The pair may depend on the block. Give an empty test mass zero. By [2, Corollary 16], for all sufficiently large $y$ the discrepancy condition in \eqn{eq:strip} is automatic at any such recorded primary visit once $k\le E<2k$.
+
+\topic{The height interval}
+For $0<\eta\le1$ and a large integer $K$, the eligible resolutions for height $y$ are
+\begin{equation}
+      \height_y=[K,2K)\cap [(20-\eta)m_y,(20+\eta)m_y]\cap\Z .
+                                                               \label{eq:height}
+\end{equation}
+We use a single center $z$ throughout $K\le k<2K$.
+
+\next{Choosing separated powers}\label{sec:criterion}
+As in [1, (32)--(33)], set $R=\floor{K^{.49}}$ and
+\begin{equation}
+ \begin{gathered}
+ q=q_K=\min\{d\ge1:\|d/\alpha\|_{\R/\Z}\le1/R\},\\
+ a=\operatorname{round}(q/\alpha),\qquad
+ pa\equiv6\pmod q,\quad 1\le p<q .
+ \end{gathered}                           \label{eq:q}
+\end{equation}
+For large $K$, $q\to\infty$, $q\le R=o(\sqrt K)$ and $(a,q)=1$. Put $w=\{p/\alpha\}\in[5/q,7/q]$, using fractional part, and $j_y=\floor{\log_3 y}$. Every target must satisfy
+\begin{equation}
+                         3^{j_y}\le y<3^{j_y+w}.              \label{eq:arc}
+\end{equation}
+
+For a set of targets $Y$, let $\rank_h(Y)$ be the maximum size of a subset with $|j_y-j_{y'}|\ge h$ for every two distinct members. We allow integer gaps
+\begin{equation}
+                     q\le h=h_K=o(\sqrt K).                   \label{eq:h}
+\end{equation}
+The original problem has $h=q$. A larger gap such as $h=\ceil{\sqrt{q\sqrt K}}$ will give an exact formula in terms of height ranges.
+
+\topic{The sum allowing fresh choices}
+Suppress $\eta,\delta,D,K$ when unambiguous. For $\delta>0$ write
+\begin{align}
+  C_h(k,z)&=\rank_h\{y:\eqn{eq:arc},\ k\in\height_y,\
+                                      M^{z,D}(y,k)\ge\delta\},\nonumber\\
+  S_h(K,z)&=\sum_{K\le k<2K}C_h(k,z),\qquad
+  N_h(K,z)=\frac{h}{\eta K^{3/2}} S_h(K,z).                 \label{eq:N}
+\end{align}
+Define
+\begin{equation}
+  \val_h(\delta,D)=
+  \limsup_{\eta\downarrow0}\limsup_{K\to\infty}\sup_z N_h(K,z).
+                                                               \label{eq:lim}
+\end{equation}
+Equation (56) of [1] says exactly that $\vv$ holds if and only if $\val_q(\delta,D)=0$ for every $\delta,D>0$. The subscript $q$ means the sequence $q_K$. First we will replace the independent choices inside the sum by a single ordered selection.
+
+\next{The interval of an actual arrival}\label{sec:interval}
+Fix $y,z$ and one successful block, initially requiring only a common recorded primary visit with equal $E,O$. The stop rule makes the visit unique. In the height interval the exact set of resolutions at which this block qualifies is
+\begin{equation}
+ \boxed{\displaystyle
+ \height_y\cap\left[
+    \max\left(\floor{E/2}+1,\ceil{(E-A_y)^2/D^2}\right),\,E\right].}
+                                                               \label{eq:one}
+\end{equation}
+Indeed the lower time boundary is inclusive and the upper one is strict, while \eqn{eq:clock} gives a lower bound on $k$. This observation uses the automatic discrepancy on p.~\pageref{sec:setup}. The minimum over tests could still have a complicated set of qualifying resolutions.
+
+\topic{Freezing the successful blocks}
+Write $G_y(L)$ for the minimum over \eqn{eq:ap} of the fraction of blocks having such a visit with $|E-A_y|\le L$ and no restriction on the wrap. Set
+\begin{align}
+ B&=D\sqrt{2K},\qquad G_y^\pm=G_y(D\sqrt{(20\pm\eta)m_y}),\nonumber\\
+ I_y^-&=\{k\in\height_y:k\le A_y-B,\quad A_y+B<2k\},\nonumber\\
+ I_y^+&=\{k\in\height_y:k\le A_y+B,\quad A_y-B<2k\}.
+                                                               \label{eq:core}
+\end{align}
+If $G_y^-\ge\delta$, every block counted in that minimum's tests works at \emph{every} resolution in $I_y^-$. More precisely, keep in each test all the blocks counted at its smaller radius. Each has the same $E,O$ throughout and the retained fraction is at least $\delta$ in each test. Conversely, eligibility at even one $k$ implies $G_y^+\ge\delta$ and $k\in I_y^+$.
+
+The intervals have nondecreasing left and right cutoffs as functions of $y$. Raising the upper time cutoff by $2B$ and lowering the lower one by $2B$ gives
+\begin{equation}
+                     |I_y^+\setminus I_y^-|\le 3B+2 .         \label{eq:edge}
+\end{equation}
+This includes cases with an empty inner interval. The strict inequalities in \eqn{eq:core} affect the additive constant only.
+
+\next{How many boundaries matter?}\label{sec:list}
+\topic{Lemma 1 \quad The union over all resolutions}
+Fix $\delta,D>0$. Uniformly in $z$ and $0<\eta\le1$, among all targets satisfying \eqn{eq:arc} with $I_y^+\ne\varnothing$ and $G_y^+\ge\delta$,
+\begin{enumerate}
+ \item there are $O_{\delta,D}(\sqrt K/q)$ targets in total,
+ \item the union of their $I_y^+$ has $O_{\delta,D}(\eta K+\sqrt K)$ integers,
+ \item their exponents lie in $O_{\delta,D}(1)$ intervals of length $O_{\delta,D}(\sqrt K)$, uniformly over the whole grid range.
+\end{enumerate}
+
+\textbf{Proof.} Use the single-start test $Q=r=1$. At least $\delta/2$ of the starts through $16y$ supply a visit in the larger time window. By [1, (16) and Lemma 4], outside an exceptional fraction less than $\delta/2$ a start reaches a fixed finite set by a time $\tau=cm_y+O_\delta(\sqrt{m_y})$. Here $m_y\asymp K$. The tested times are at least $K-O_D(\sqrt K)$ by \eqn{eq:core}, so $\tau$ precedes the visit. Thus each target can be written
+\begin{equation}
+ y=y_s=T^s b,\qquad |s-z|\le C_{\delta,D}\sqrt K               \label{eq:list}
+\end{equation}
+on one of finitely many fixed positive orbits. Bounded orbits supply no large $y$. An unbounded orbit escapes to infinity by integrality and absence of repetitions. Finitely many orbits which meet can be replaced by a single representative, shifting indices by bounded amounts and discarding bounded initial pieces.
+
+On a representative, $m_s=\log(16y_s)$ changes by at most one per step. Thus the possible log heights, hence also the exponents, are in an interval of length $O_{\delta,D}(\sqrt K)$. This gives the last two assertions by \eqn{eq:height}.
+
+In any $q$ high consecutive positions the log phases are within $1/R+o(1/q)$ of a translated grid of mesh $1/q$ by [1, p.~19]. Thus there are $O(1)$ hits of \eqn{eq:arc}. Every position within $O_{\delta,D}(\sqrt K)$ of a candidate is high, since $m_y\ge K/21$. Divide each list into such runs to prove the first assertion. \done
+
+\next{One selection for all the resolutions}\label{sec:static}
+At gap $h$ one can also cover the targets on each list by $O_{\delta,D}(\sqrt K/h)$ exponent bins of width $h$. We use an elementary fact which preserves the leading constant when passing to a common selection.
+
+\topic{Lemma 2 \quad Greedy selection on consecutive sublists}
+Order a finite target list by increasing $y$, so its exponents are nondecreasing. Select its first element, then the first subsequent element whose exponent exceeds the last selected exponent by at least $h$, and continue. The resulting set $P$ has maximum possible size. For any consecutive sublist $J$,
+\begin{equation}
+             |P\cap J|\le\rank_h(J)\le |P\cap J|+1 .          \label{eq:greedy}
+\end{equation}
+
+\textbf{Proof.} Partition the list into groups, each starting at a selected element and ending immediately before the next selection or at the end. Each group has exponent diameter less than $h$, so any packing takes at most one member. All groups meeting $J$ begin in $J$ except possibly its first group. \done
+
+For any fixed list, the sublist with $k\in I_y^-$ is consecutive by the ordering of both cutoffs. An empty interval causes no problem, since the two inequalities defining membership must both hold between any two qualifying indices. Thus one greedy selection loses at most one per occupied resolution.
+
+\fig{1}
+{\small\color{slate}\textbf{Figure 1.} Illustrative ordered intervals with gap $h=4$. The thick rows are selected once. A vertical line cuts out a consecutive sublist. At the marked resolution, reselecting within the sublist gives exactly one extra target.}
+
+\next{Removing the boundary contributions}\label{sec:remove}
+For fixed $K,z,\eta,D$ let
+\begin{equation}
+ \Run_h(\delta)=\max_P\sum_{y\in P}|I_y^-|,                    \label{eq:static}
+\end{equation}
+where $P$ is one $h$-separated selection satisfying \eqn{eq:arc}, $I_y^-\ne\varnothing$, $G_y^-\ge\delta$. A selection is fixed throughout the sum. Empty maxima of counts are zero. Define $\Run_h^+(\delta)$ by changing only the mass test to $G_y^+\ge\delta$.
+
+\topic{Theorem 3 \quad Removing fresh choices}
+For fixed $\delta,D>0$, uniformly in $z$ and $0<\eta\le1$,
+\begin{equation}
+ \Run_h(\delta)\le S_h(K,z)\le\Run_h^+(\delta)
+                 +O_{\delta,D}(K/h+\eta K+\sqrt K).           \label{eq:static-sand}
+\end{equation}
+In particular the normalized error tends to zero for fixed $\eta$ and even for $\eta\sqrt K\to\infty$.
+
+\textbf{Proof.} The lower bound uses the same successful blocks on each $I_y^-$. For the upper bound first enlarge to $I_y^+$ and $G_y^+\ge\delta$. On one of the lists in Lemma 1 the values $A_y$ differ by $O_{\delta,D}(\sqrt K)$. Any $k\in I_y^+\setminus I_y^-$ has $|k-A_y|\le B$ or $|2k-A_y|\le B$. Thus all the edge losses occur at just $O_{\delta,D}(\sqrt K)$ resolutions per list. Each resolution has capacity $O_{\delta,D}(\sqrt K/h)$ by the exponent range in Lemma 1. This costs $O_{\delta,D}(K/h)$, including both sides of the wrap.
+
+The remaining active sets are consecutive sublists of the list with $G_y^+\ge\delta$ and $I_y^-\ne\varnothing$. Apply Lemma 2 and sum over occupied resolutions using Lemma 1. This gives the other two error terms. \done
+
+\callout{\textbf{Why the estimate matters.} At $h=q$ the discarded edge contribution divided by $\eta K^{3/2}/q$ is $O_{\delta,D}(1/(\eta\sqrt K))$. Repeated hits close to a timing boundary cannot account for the obstruction in Equation (56).}
+
+\next{Common witnesses at a fixed threshold}\label{sec:slack}
+\topic{Lemma 4 \quad Changing the radius}
+On the candidates of Lemma 1,
+\begin{equation}
+             0\le G_y^+-G_y^-\ll_D \sqrt\eta+K^{-1/20}.
+                                                               \label{eq:small}
+\end{equation}
+In particular for each fixed $\delta,D$ and all sufficiently small $\eta$ and large $K$, $\Run_h^+(\delta)\le\Run_h(\delta/2)$.
+
+\textbf{Proof.} The extra times lie in two intervals containing $O_D(\eta\sqrt K+1)$ integers altogether. For one progression write $Q=2^l Q'$ with $Q'$ odd, $v=W_l(a)$, $m=m_y$. Use the comparison of [2, Lemma 4] as in [1, pp.~8--9]. Except with probability
+\[
+ O\big(r\sqrt{(1+\log Q)/m}\big)=O(K^{-1/20}),
+\]
+all members agree after a prefix of length $l$ and a common comparison segment with a single start in the upper half through $Y=16y\,3^v/2^l$, up to a negligible rounding error in that law. The arrival times on this latter start are shifted by $-l$. Since the target escapes by Lemma 1, a visit is unique. The common comparison precedes the extra times, which even after the shift are greater than $\log Y$.
+
+The sparse time estimate [2, Theorem 8] gives an upper bound $O(\sqrt{a'/\sqrt{\log Y}})$ on the chance to visit at any $a'$ such times. Since $\log Y=m+O(\sqrt m)$, this gives \eqn{eq:small} uniformly on the tests. Taking minima preserves the bound. \done
+
+\topic{Consequence for Equation (56)}
+Without a Gaussian assumption, \eqn{eq:static-sand} and \eqn{eq:small} prove
+\begin{equation}
+ \boxed{\displaystyle
+ \vv\ \Longleftrightarrow\
+ \forall\delta,D>0,\quad\limsup_{\eta\downarrow0}\limsup_{K\to\infty}
+  \frac{q}{\eta K^{3/2}}\sup_z\Run_q(\delta)=0.}               \label{eq:first}
+\end{equation}
+The change from $\delta$ to $\delta/2$ is permitted by the quantifier over all fixed positive thresholds. We will remove that change for individual thresholds on p.~\pageref{sec:freeze}.
+
+\next{Consecutive runs on each orbit}\label{sec:rect}
+Keep one representative $b_C$ in each relevant component $C$ of the shortcut map, where two starts are equivalent if they eventually meet, allowing different times. Write
+\[
+       y_{C,s}=T^s b_C,\qquad m_{C,s}=\log(16y_{C,s}).
+\]
+Omit the component subscript when it is clear. For a nonempty list \eqn{eq:list}, $s\asymp K$. Indeed $A_y\in[K-O_D(\sqrt K),4K+O_D(\sqrt K)]$, $m_y\le 2K/19$ and $2c/19<1$. Thus $s_0=\operatorname{round}(z)$ is positive, and
+\begin{equation}
+       m=m_{C,s_0}=m_y+O_{\delta,D}(\sqrt K),\quad A=s_0+cm,
+                     \qquad A_y=A+O_{\delta,D}(\sqrt K).      \label{eq:align}
+\end{equation}
+Define the real interval
+\begin{equation}
+       I_C=[K,2K]\cap[(20-\eta)m,(20+\eta)m]\cap[A/2,A] .     \label{eq:I}
+\end{equation}
+For real intervals $|I|$ denotes length, and for integer intervals it denotes cardinality.
+
+\topic{Corollary 5 \quad Freezing a whole component}
+Any one selection in \eqn{eq:static} can be restricted on each of finitely many components to one common integer interval, at a total cost $O_{\delta,D}(K/h)$ in the sum. The retained blocks and their $E,O$ may be fixed separately for each target and test throughout that interval.
+
+\textbf{Proof.} On one component every left cutoff of $I_y^-$ is within $O_{\delta,D}(\sqrt K)$ of the left cutoff of \eqn{eq:I}, and likewise for the right cutoff. Intersect the $I_y^-$ on that component. Each selected target loses at most $O_{\delta,D}(\sqrt K)$ integers, also when the intersection is empty. Multiply by the packing bound $O_{\delta,D}(\sqrt K/h)$. The witness assertion follows from \eqn{eq:core}. \done
+
+The proof does not claim a single starting integer across disjoint input intervals. The witnesses are common across \emph{resolutions}. The requirement across different targets in [1, Theorem 14] is a separate assertion.
+
+\next{How long can one family last?}\label{sec:lifetime}
+On an escaping component let $V_C$ be the set of limit points of $m_{C,s}/s$ as $s\to\infty$. Define
+\begin{equation}
+ v_-=\frac1{40-c},\qquad v_+=\frac1{20-c},\qquad
+ \mathcal I=[v_-,v_+] .                                    \label{eq:V}
+\end{equation}
+By [3, Theorem 7(i)], $\vv$ fails exactly when $V_C\cap\mathcal I\ne\varnothing$ on some escaping component. Call these components exceptional.
+
+For fixed $\delta,D$ maximize the number of consecutive eligible resolutions for a single target in \eqn{eq:arc}, divided by $2\eta m_y$. Allow any $z$, require $M^{z,D}(y,k)\ge\delta$ throughout, and take zero for an empty list. Take the same ordered upper limits as in \eqn{eq:lim}, then the supremum over $\delta,D>0$. Call the result $\mathcal L$.
+
+\topic{Theorem 6 \quad Three possible lifetimes}
+\begin{equation}
+ \mathcal L=
+ \begin{cases}
+  1 & \text{some $V_C$ meets the interior of $\mathcal I$,}\\
+  1/2 & \text{there is an exceptional component but no interior meeting,}\\
+  0 & \text{there is no exceptional component.}
+ \end{cases}                                                 \label{eq:lifetime}
+\end{equation}
+The lower bounds still hold if the successful blocks must be fixed throughout the interval.
+
+\topic{Upper bound}
+The height constraint alone gives at most $1+o(1)$ after division. By Lemma 1 and \eqn{eq:align}, at fixed small $\eta$ every sequence of contributions can be reduced to a fixed orbit and a limiting speed $v>0$. Removing the grid cutoff can only increase the limiting ratio, leaving at most
+\begin{equation}
+  \frac{1}{2\eta}
+   \left|[20-\eta,20+\eta]\cap[(c+1/v)/2,c+1/v]\right|.       \label{eq:length}
+\end{equation}
+Outside the open speed interval this is at most $1/2$. If there is no exceptional component, the finitely many relevant compact speed sets avoid the closed interval, so no targets contribute for small enough $\eta$ and large $K$.
+
+\newpage
+\topic{Lower bound and the endpoint convention}
+Fix $v\in V_C\cap\mathcal I$ and take $s\to\infty$ with $m_s/s\to v$. Choose $K=\floor{16m_s}$. By the $q$-position argument of [1, p.~19], there is $s'\in[s,s+q)$ with $y_{s'}$ satisfying \eqn{eq:arc}. The change to $m_s$ is $o(\sqrt K)$. Take $z=s'$.
+
+By [1, (18)] and positivity of the component density $d_C$ in [2, Theorem 1], each test has fraction at least $d_C/2$ arriving at $y_{s'}$ within $O_C(\sqrt{m_{s'}})$ of $s'+cm_{s'}$, with a common pair of counts within each block. Choose fixed $D$ large enough for $G_{y_{s'}}^-\ge d_C/2$. This assertion is before imposing the wrap. The choice of $K$ leaves the whole height interval on the grid for large $s$. The losses from $I^-_{y_{s'}}$ relative to the real intersection are $O_D(\sqrt K+1)$ plus the error from the convergence of the speed.
+
+At fixed $\eta$ the limiting fraction is therefore \eqn{eq:length}. It equals one for small $\eta$ at interior $v$, and exactly half at either endpoint. This proves \eqn{eq:lifetime}. \done
+
+\fig{2}
+{\small\color{slate}\textbf{Figure 2.} Length of the overlap in \eqn{eq:length}, divided by $2\eta$, as a function of $A/m=c+1/v$. The two halves arise from different wrap boundaries.}
+
+\callout{\textbf{Order of limits.} A speed can approach an endpoint from outside at an arbitrarily slow rate. The argument takes the large-height limit first. It does not exclude such a trajectory by requiring $k=20m_y+O(\sqrt{m_y})$.}
+
+\next{An additional input on the descent time}\label{sec:law}
+We now derive a same-threshold formula for the sum and determine which mass levels can contribute. We state the extra input explicitly so the earlier reduction does not depend on it.
+
+\topic{Input G \quad Leen's joint limit at the minimum}
+For a uniform integer $n$ through $X$ write $b(n)$ for the least shortcut state and $\tau_*(n)$ for the first time there, continuing the orbit if needed. Put
+\begin{equation}
+       \sigma=\frac{\alpha c^{3/2}}2=8.383067\ldots,\qquad
+       \beta=c\alpha/2=c-1=3.818841\ldots .
+\end{equation}
+Let $\Phi$ denote the standard normal distribution function. By Theorem 1 and Corollary 1.1 of the preprint [4],
+\begin{equation}
+   \Prob\{b(n)=u,\ \tau_*(n)\le c\log X+t\sigma\sqrt{\log X}\}
+           \longrightarrow p_u\Phi(t),\qquad \sum_u p_u=1 .  \tag{G}\label{eq:G}
+\end{equation}
+Leen uses natural logarithms and centers at the sampled integer. Multiplying his variance coefficient $2(\ln3)^2/\ln^3(4/3)$ by $\ln2$ gives $\sigma^2$. The centering change is $O_{\Prob}(1)$ since $\log(X/n)$ is tight. Subtracting the counts at $X$ and $X/2$ gives the identical law in the upper half.
+
+\topic{Lemma 7 \quad A moving target on an escaping orbit}
+Fix $y_s=T^s b_C$ in an escaping component $C$. If $s,X\to\infty$, then among upper-half starts the distribution of the visit time $E$ satisfies
+\begin{equation}
+   \Prob\{T^E n=y_s\text{ for some } E\le s+c\log X+t\sigma\sqrt{\log X}\}
+                    =d_C\Phi(t)+o(1)                         \label{eq:move}
+\end{equation}
+uniformly in real $t$. There is no comparison of the growth rates of $s$ and $X$ in this statement.
+
+\textbf{Proof.} Discard minima $u>B$ at arbitrarily small cost by \eqn{eq:G}. For each of the finitely many $u\in C$ fix $i_u,j_u$ with $T^{i_u}u=T^{j_u}b_C$. Eventually $E=\tau_*+i_u+s-j_u$ is the unique visit. Other components never visit. Sum \eqn{eq:G}, using $\sum_{u\in C}p_u=d_C$ by the same truncation. Uniformity follows by monotonicity, continuity and the two tails. \done
+
+\next{The two extreme binary prefixes}\label{sec:transfer}
+Use $m=m_s$, $a_s=s+cm$. Let $J$ be an interval of allowable integer times in a range that begins after $2m$, for example the time window on the lists of Lemma 1. Denote its endpoints in the variable $(E-a_s)/\sqrt m$ by $l_0,u_0$. Open or closed endpoints make an $o(1)$ difference. Use zero for an empty interval.
+
+\topic{Theorem 8 \quad Minimum over all tests}
+Under \eqn{eq:G}, the minimum fraction of blocks making a common recorded primary visit to $y_s$ with equal odd counts and visit time in $J$ is
+\begin{equation}
+   d_C\min_{\varepsilon=\pm1}
+      \left[\Phi\left(\frac{u_0-\varepsilon\beta}{\sigma}\right)
+       -\Phi\left(\frac{l_0-\varepsilon\beta}{\sigma}\right)\right]
+       +o(1) .                                              \label{eq:clocklaw}
+\end{equation}
+The error is uniform in such intervals and over finitely many fixed escaping components as $s\to\infty$.
+
+\textbf{Proof.} Apply the comparison in Lemma 4 for a fixed test and then \eqn{eq:move} with $\log Y=m-l+\alpha v$ up to a negligible error. In the comparison the original clock has an extra $l$ steps. Its center thus changes by
+\[
+   l+c\log Y-cm=c\alpha(v-l/2)+o(1).
+\]
+The scale $\sqrt{\log Y}/\sqrt m$ tends to one uniformly. In the normalized time variable the possible shifts are in $[-\beta,\beta]+o(1)$. Agreement before the interval gives both directions of the comparison. If either path reaches $y_s$ in the shared part, all the block members do so with the required common counts. There is no stopped path reaching this escaping target.
+
+With $l=\floor{\sqrt m}$ and $Q=2^l$, the all-even and all-odd prefixes of length $l$ realize $v=0$ and $v=l$ by the parity bijection, giving both extreme shifts to $o(1)$. A normal interval probability is smallest for the mean farthest from its midpoint, by symmetry and strict decrease of the normal density on the positive half-line. Its minimum is therefore attained at one of the extremes. Uniform CDF convergence in Lemma 7 justifies the minimization, even when the endpoints vary. \done
+
+Taking $J$ to be the intersection of \eqn{eq:clock} with $[k,2k)$ gives the mass including clipping at either boundary.
+
+\next{The profile and its peak}\label{sec:peak}
+For $x\ge0$ set
+\begin{equation}
+ P_D(x)=
+ \Phi\left(\frac{D\sqrt{20}-\beta-x}{\sigma}\right)
+ -\Phi\left(\frac{-D\sqrt{20}-\beta-x}{\sigma}\right),
+                   \qquad F(D)=P_D(0) .                      \label{eq:P}
+\end{equation}
+Theorem 8 applied at the two frozen radii gives on the lists of Lemma 1
+\begin{equation}
+      G_y^\pm=d_C P_D(|s-z|/\sqrt{m_s})+O_D(\eta)+o(1).       \label{eq:Gpm}
+\end{equation}
+Indeed the half-width in units of $\sqrt{m_s}$ is $D\sqrt{20\pm\eta}$. The normal density is bounded. Both errors are uniform on the lists.
+
+\fig{3}
+{\small\color{slate}\textbf{Figure 3.} Model fractions of one component from \eqn{eq:clocklaw} at $D=1$. The unconstrained single-start test uses $\beta=0$. The minimum over progressions uses the farther of two shifts. The plot concerns the interior of the wrap.}
+
+\topic{Why the decline at the peak is linear}
+Let $\varphi=\Phi'$. The right-hand loss per unit displacement is
+\begin{equation}
+   -P_D'(0)=
+    \frac{\varphi((D\sqrt{20}-\beta)/\sigma)
+          -\varphi((D\sqrt{20}+\beta)/\sigma)}{\sigma}>0 .   \label{eq:cusp}
+\end{equation}
+More generally replace $\beta$ by $\beta+x$ to get $-P_D'(x)>0$ for every $x\ge0$. The absolute value in \eqn{eq:Gpm} creates a corner at $s=z$. For $Q=r=1$ alone the first derivative there vanishes. This difference determines the size of the population near the cutoff.
+
+\next{A fixed selection at exactly the same mass}\label{sec:freeze}
+\topic{Theorem 9 \quad The cost of changing the selection}
+Under \eqn{eq:G}, for fixed $\delta,D>0$, uniformly in $z$, as $K\to\infty$ and $\eta\downarrow0$ with $\eta\sqrt K\to\infty$,
+\begin{equation}
+        0\le N_h(K,z)-\frac{h}{\eta K^{3/2}}\Run_h(\delta)
+      \ll_{\delta,D}\eta+\frac{1}{\eta\sqrt K}
+                       +\frac{h}{\sqrt K}+o(1).               \label{eq:same}
+\end{equation}
+In particular the two ordered upper limits agree. No convergence rate for the $o(1)$ from \eqn{eq:G} is asserted.
+
+\textbf{Proof.} In Theorem 3 it remains to delete targets with $G_y^-\!<\delta\le G_y^+$. For each representative in Lemma 1 put $s_0=\operatorname{round}(z)$, $m=m_{C,s_0}$. On its list, replacing $\sqrt{m_s}$ by $\sqrt m$ in \eqn{eq:Gpm} changes the argument by $O_{\delta,D}(K^{-1/2})$. A deleted target satisfies
+\[
+           |d_C P_D(|s-z|/\sqrt m)-\delta|
+                         \le O_D(\eta)+o(1).
+\]
+Since $|s-z|/\sqrt m$ is bounded, the derivative in \eqn{eq:cusp} is bounded away from zero on the required compact range. Only finitely many components are involved. The deleted indices are contained in at most two intervals per component, each of length $O_{\delta,D}((\eta+o(1))\sqrt K)$, including when the cutoff is exactly the peak.
+
+The heights vary by at most one bit per step. Each such interval therefore supplies at most
+\[
+                     O_{\delta,D}\left(1+
+                         \frac{(\eta+o(1))\sqrt K}{h}\right)
+\]
+members of a fixed $h$-separated selection. Each costs $O(\eta K+1)$ resolutions. Use this bound for a maximizing selection for $\Run_h^+(\delta)$, then apply \eqn{eq:static-sand}. This proves \eqn{eq:same}. The same bounds, first for small fixed $\eta$ then as $\eta\downarrow0$, prove the ordered-limit statement. \done
+
+\topic{What is controlled}
+Corollary 5 still applies to this selection. Thus rearrangements affecting the threshold, the selected powers, the individual successful blocks or the common resolution interval within each component account for a vanishing normalized error.
+
+\next{From separated exponents to vertical ranges}\label{sec:area}
+We can now remove the probability and the angular sampling from the test. This and the next three sections use \eqn{eq:G}. Fix $\delta,D$. Use only escaping components and assign each a radius
+\begin{equation}
+ r_C=
+ \begin{cases}
+  P_D^{-1}(\delta/d_C)& d_C F(D)>\delta,\\
+  0& d_C F(D)\le\delta .
+ \end{cases}                                                 \label{eq:r}
+\end{equation}
+There are finitely many positive radii since the component masses sum to one. Keep a fixed representative for each. Set $s_0=\operatorname{round}(z)$ and discard all components if $s_0<0$. For each remaining one, write $m=m_{C,s_0}$ and retain only $K/24\le m\le K/8$ and $I_C\ne\varnothing$ in \eqn{eq:I}.
+
+Define the real interval of log heights
+\begin{align}
+ J_C&=\{s\in\Z_{\ge0}:|s-s_0|\le r_C\sqrt m\},\nonumber\\
+ H_C&=[\min_{s\in J_C}m_{C,s},\max_{s\in J_C}m_{C,s}] .
+\end{align}
+Use the ordinary planar area of a union of rectangles
+\begin{equation}
+ U(K,z)=\left|\bigcup_{C:r_C>0} I_C\times H_C\right|,
+ \qquad \area(K,z)=\frac{U(K,z)}{\alpha\eta K^{3/2}} .        \label{eq:U}
+\end{equation}
+Overlapping height intervals at the same resolution are counted once.
+
+\topic{Theorem 10 \quad An area formula}
+For the ordered limits of \eqn{eq:lim}, uniformly in the common center $z$,
+\begin{equation}
+   \boxed{\displaystyle
+     \frac{\area(K,z)}{1+q/(\alpha h)}-o(1)
+           \le N_h(K,z)\le\area(K,z)+o(1).}                 \label{eq:area}
+\end{equation}
+Here and below an ordered error has absolute upper limit zero as $K\to\infty$ then $\eta\downarrow0$. For $h=q$ this determines the count within a factor $1+1/\alpha$. For $h=\ceil{\sqrt{q\sqrt K}}$, the two sides agree up to $o(1)$ and vanishing is equivalent to the original test.
+
+\newpage
+\topic{Proof \quad Replacing the lists}
+Enlarge the fixed finite list of Lemma 1 to include all positive-radius components. A representative in that lemma for which $d_CF(D)<\delta$ contributes nothing eventually for sufficiently small $\eta$ by \eqn{eq:Gpm}. At equality it contributes only the short intervals of indices in the proof of Theorem 9, hence a negligible amount. All possibly contributing representatives satisfy the log height bounds of p.~\pageref{sec:area} by \eqn{eq:height} and \eqn{eq:align}.
+
+On the remaining components replace eligibility at a given $k$ by the following simple rules,
+\begin{equation}
+             k\in I_C,\qquad s\in J_C,\qquad
+                 y_{C,s}\text{ satisfies }\eqn{eq:arc}.       \label{eq:replace}
+\end{equation}
+We justify this replacement on the sum of packing numbers. If $k$ is within $O_{\delta,D}(\sqrt K)$ of either cutoff of $I_C$ we can discard it on this component at cost $O_{\delta,D}(K/h)$ in total. The same argument applies if the cutoffs cross and the real interval is empty, using the two raw cutoffs before intersection. For indices in either list the endpoint comparison \eqn{eq:align} holds. Away from these cutoffs, the height and wrap tests are either impossible or satisfied for the entire time window.
+
+In the latter case \eqn{eq:clocklaw} applies at $D\sqrt k$, giving \eqn{eq:Gpm} with the same error. The normalized displacement can again be taken with $m$ and $s_0$. The threshold and the index restriction in \eqn{eq:replace} can disagree only on the two short intervals of indices from Theorem 9. Their packing bound applies at each of the $O_{\delta,D}(\eta K+\sqrt K)$ relevant resolutions. The difference of two packing numbers is bounded in magnitude by the packing number of the symmetric difference. This proves the replacement with an ordered $o(1)$ after normalization. In particular no regularity of the order in which the orbit traverses its height range has been assumed.
+
+\topic{Converting length units}
+For an integer $k$, let $L(k)$ be the length of the union of $H_C$ over $C$ with $k\in I_C$. This is a piecewise constant function of the real variable $k$, with a bounded number of jumps of size $O_{\delta,D}(\sqrt K)$. Hence
+\[
+           \sum_{K\le k<2K} L(k)=U(K,z)+O_{\delta,D}(\sqrt K).
+\]
+
+\newpage
+\topic{Proof \quad The cost of the gaps}
+At a fixed $k$, change coordinates to $(m_s-4)/\alpha=\log_3 y_s$. The interval union now has length $L(k)/\alpha$. The set of allowable exponents consists of the integer parts at sampled points in this union. Thus for a fixed number of intervals the packing number is at most
+\begin{equation}
+                         \frac{L(k)}{\alpha h}+O_{\delta,D}(1).
+\end{equation}
+
+For a lower bound consider each active component. Each full run of $q$ indices in $J_C$ contains an index satisfying \eqn{eq:arc}. Its length in indices tends to infinity relative to $q$ since $r_C$ is fixed positive and $q=o(\sqrt K)$. Consecutive sampled indices are at most $q$ steps apart, and the two end pieces have length at most $q$. Their log heights change by at most $q$ bits in such a gap.
+
+It follows that the sampled exponents, \emph{when sorted}, have gaps at most $q/\alpha+1$ between their own minimum and maximum on each component. In fact the time-ordered sequence must cross every such gap. At most $O(q+1)$ length per component is lost near the ends of the full height range, even when the extrema occur in the middle of the time interval.
+
+For a direct packing argument let $g=q/\alpha+1$ and replace each sampled exponent $j$ by $[j,j+g]$. Their union covers the transformed intervals except for $O_{\delta,D}(q+1)$ length in total. Greedy selection at gap $h$ assigns every exponent to a selected $j_0$ with $j_0\le j< j_0+h$. The corresponding intervals fit in $[j_0,j_0+h+g]$. Thus the count is at least
+\begin{equation}
+                 \frac{L(k)}{\alpha(h+q/\alpha+1)}-O_{\delta,D}(1).
+\end{equation}
+Sum over the $O_{\delta,D}(\eta K+1)$ resolutions in the real intervals. After normalizing, the additive errors vanish by $h=o(\sqrt K)$. Also $\area(K,z)\ll_{\delta,D}1$ since each side length is $O(\eta K)$ or $O_{\delta,D}(\sqrt K)$. This proves \eqn{eq:area}. \done
+
+\callout{\textbf{Interpretation.} Within each active time window, the relevant measure of one orbit is its range of log heights. Multiple traversals of a small range do not sustain a large separated count.}
+
+\next{How much range does a limiting speed force?}\label{sec:range}
+We give a deterministic bound for the rectangles. For an escaping component and $v\in V_C\cap\mathcal I$, define for $r>0$
+\begin{align}
+ L_C(s,r)&=\frac{1}{\sqrt{m_s}}\,
+     \osc_{\substack{i\ge0\\|i-s|\le r\sqrt{m_s}}} m_i,\nonumber\\
+ \omega_C(v,r)&=\lim_{\epsilon\downarrow0}
+       \limsup_{\substack{s\to\infty\\|m_s/s-v|<\epsilon}} L_C(s,r).
+                                                               \label{eq:omega}
+\end{align}
+Oscillation means maximum minus minimum. Set $\omega_C(v,0)=0$. A fixed change of representative alters the index by a bounded amount on the common tail, hence leaves this quantity unchanged.
+
+\topic{Lemma 11 \quad A lower bound at every window width}
+For every such speed and radius,
+\begin{equation}
+                   2rv\le\omega_C(v,r)\le 2r .               \label{eq:osc}
+\end{equation}
+The lower bound can use net \emph{increase} between the two ends of the window. No convergence of the full sequence of speeds is required.
+
+\textbf{Proof.} The upper bound follows from $|m_{i+1}-m_i|\le1$. Write $u_i=m_i/i$. For arbitrary small $\epsilon,\xi>0$ we first find arbitrarily late intervals $[a,b]$ with
+\begin{equation}
+ \begin{gathered}
+    b-a\gg_{\epsilon,\xi,C} b,\qquad
+    |u_i-v|<\epsilon\quad(a\le i\le b),\\
+             m_b-m_a\ge(v-\xi)(b-a).
+ \end{gathered}                                               \label{eq:long}
+\end{equation}
+
+If $\liminf u_i<v$, take small $d>0$ with $3d<\min(\epsilon,\xi,v-\liminf u_i)$. Consider successive upcrossings from $v-2d$ to $v-d$. Take $b$ to be the first index at or above the upper level after a low point, and $a$ the last index at or below the lower level before $b$. The speeds change by $O(1/i)$ per step. Both endpoint overshoots are $o(1)$, and $b-a\gg_d b$ by the step bound on $m_i$. Since $u_b\ge u_a$ the gain is at least $(v-d)(b-a)$.
+
+\newpage
+\topic{An orbit that approaches the speed from above}
+If $\liminf u_i=v$, take arbitrarily large $a$ with $|u_a-v|<d$ after which $u_i\ge v-d$. Put $b=a+\floor{\epsilon a/10}$. All speeds on this interval lie within $\epsilon$ of $v$ by the step bound, for $d$ sufficiently small. The gain is at least
+\[
+                     (v-d)(b-a)-2da .
+\]
+Taking $d$ small compared with $\epsilon\xi$ proves \eqn{eq:long} in this case as well.
+
+\topic{Subdividing the interval}
+Starting at its left endpoint $t$, take blocks of length $2\floor{r\sqrt{m_t}}$, each starting where the preceding one ends. The lengths are comparable to $\sqrt b$ on these intervals, taking $\epsilon<v/2$ and the intervals above with $a\asymp b$. In the upcrossing case one can use just the last $\min(b-a,\floor{b/2})$ steps if necessary. On that shortened piece the starting speed is at most $v-d$ and the final speed is at least $v-d$. Discard a last piece of $O_r(\sqrt b)$ steps. Some full block has gain per step at least $v-2\xi$ for all sufficiently large $b$.
+
+At its midpoint $s$, $\sqrt{m_t}=\sqrt{m_s}+O_r(1)$ by the step bound. Adjusting both ends to the window of \eqn{eq:omega} thus changes the net gain by $O_r(1)$. Sending the two tolerances to zero proves \eqn{eq:osc}. \done
+
+\topic{Consequences for a family of targets}
+For a fixed positive radius, a range comparable to $\sqrt{m_s}$ contains $\gg\sqrt{m_s}/h$ sampled separated exponents on these blocks by the proof of Theorem 10. This also strengthens the lower statement of Theorem 6 without using \eqn{eq:G}. Fix a short window around these centers and take $D$ large enough to apply [1, (18)] throughout. The common intersection of the height and wrap intervals loses only $O_D(\sqrt{m_s})$ resolutions. Hence the limiting lifetime fractions in Theorem 6 hold simultaneously for a family of order $\sqrt K/q$ targets, allowing constants depending on the component.
+
+\next{Bounds on the normalized population}\label{sec:size}
+Put $a(v)=2$ for $v$ interior to $\mathcal I$ and $a(v)=1$ at its endpoints. With the radii of \eqn{eq:r}, define
+\begin{equation}
+       Z_C=\sup_{v\in V_C\cap\mathcal I} a(v)\omega_C(v,r_C),
+                  \qquad \sup\varnothing=0 .                \label{eq:Z}
+\end{equation}
+Only finitely many of these numbers can be positive at fixed $\delta,D$. All maxima or sums here are over escaping components. Take zero in the absence of any such component.
+
+\topic{Theorem 12 \quad Component bounds}
+Assume \eqn{eq:G}. At the original gap $q=q_K$ we have
+\begin{equation}
+  \boxed{\displaystyle
+   \frac{\max_C Z_C}{(\alpha+1)10^{3/2}}
+       \le\val_q(\delta,D)\le
+           \frac{\sum_C Z_C}{\alpha\,10^{3/2}} .}              \label{eq:mass}
+\end{equation}
+For $q=o(h)$ the same inequalities hold with $\alpha+1$ replaced by $\alpha$. In particular, with this larger spacing and only one contributing component they give an exact value.
+
+\textbf{Proof of the lower bound.} Use the orbit and a sequence approaching $v$ and realizing \eqn{eq:omega}. At fixed $\eta$ choose $z=s$, $m=m_s$ and
+\[
+                        K=\ceil{(10+\eta)m}.
+\]
+The grid $[K,2K]$ contains the entire height interval for large $m$. Hence
+\[
+  \frac{|I_C|}{\eta m}\ \longrightarrow\
+  f_\eta(v)=\frac{1}{\eta}
+       \left| [20-\eta,20+\eta]\cap
+           \left[\frac{c+1/v}{2},c+1/v\right]\right|.
+\]
+This tends to $a(v)$ as $\eta\downarrow0$. The area from this single component divided by $\eta K^{3/2}$ has ordered upper limit at least $a(v)\omega_C(v,r_C)/10^{3/2}$. Use \eqn{eq:area} and take the supremum over $v$ and the maximum over components.
+
+\newpage
+\topic{Upper bound including tangencies}
+By subadditivity consider one component at a time. At fixed $\eta$ take any sequence of centers and resolutions with nonempty interval in \eqn{eq:I}. After passage to a subsequence, $v'= \lim m_{s_0}/s_0$ exists and is bounded away from zero. The grid forces $m_{s_0}/K\le 2/(20-\eta)$. The normalized area contribution, before division by $\alpha$, is at most in the limit
+\begin{equation}
+       \left(\frac{2}{20-\eta}\right)^{3/2}
+                 f_\eta(v')\,\omega_C(v',r_C),              \label{eq:oneupper}
+\end{equation}
+where \eqn{eq:omega} also defines the oscillation at nearby positive speeds outside $\mathcal I$.
+
+For $v'$ interior to $\mathcal I$, $f_\eta(v')\le2$, so the product is at most $Z_C$. In all other cases $f_\eta(v')\le1$. If this factor stays positive as $\eta\downarrow0$ along such choices, a subsequence of those speeds must tend to an endpoint of $\mathcal I$. The function $v\mapsto\omega_C(v,r)$ is upper semicontinuous on the limit set. Indeed any fixed neighborhood of the limit contains sufficiently small neighborhoods of all nearby points. Take the upper limits there and shrink the fixed neighborhood. This gives the endpoint bound $Z_C$ as well.
+
+Now sum the finitely many contributions, take $\eta\downarrow0$ and use \eqn{eq:area}. This proves \eqn{eq:mass}. \done
+
+\topic{What has been removed}
+The unknown order of visits within an interval of log heights enters these bounds only through its range. All realizable speeds in the closed interval contribute a positive range by Lemma 11. Even a component with just one speed at an endpoint would therefore suffice. Oscillations faster than a limiting speed may increase the upper estimate, but no lower bound on such fluctuations is needed.
+
+The factor $10^{-3/2}$ reflects the choice of grid origin in \eqn{eq:lim}. It comes from placing the heights close to the large end of the interval $[K,2K]$. Taking only dyadic $K$ in the lower construction would require an additional argument.
+
+\next{A sharp cutoff for recurrence}\label{sec:cutoff}
+Let $d_*=\max\{d_C:V_C\cap\mathcal I\ne\varnothing,\ C\text{ escaping}\}$, with value zero if there are no such components. This is the same number as in [2, Theorem 1]. Positive component densities summing to one ensure the maximum is attained whenever it is positive.
+
+\topic{Corollary 13 \quad Exactly which thresholds can contribute}
+With \eqn{eq:G}, for every fixed $D,\delta>0$,
+\begin{equation}
+    \boxed{\displaystyle
+       \val_q(\delta,D)>0\quad\Longleftrightarrow\quad
+                             \delta<d_* F(D).}               \label{eq:threshold}
+\end{equation}
+The same holds for the larger gap of Theorem 10. When $d_*>0$, as $\delta$ increases to $\delta_*=d_* F(D)$ from below,
+\begin{equation}
+                   \val_q(\delta,D)\asymp_{D,d_*}
+                                      \delta_*-\delta .      \label{eq:linear}
+\end{equation}
+
+\textbf{Proof.} By \eqn{eq:osc}, $Z_C>0$ exactly when the component is exceptional and $r_C>0$. This and Theorem 12 give \eqn{eq:threshold} including equality. By \eqn{eq:cusp}, a component attaining $d_*$ has radius asymptotic to $(\delta_*-\delta)/(d_*|P_D'(0)|)$. All other exceptional components have zero radius sufficiently close to the peak since only finitely many have mass at least $d_*/2$. Apply \eqn{eq:osc} and \eqn{eq:mass} once more. \done
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$D$ & Single-start peak & $F(D)$ & $-P_D'(0)$\\
+\midrule
+0.5 & .210328 & .190061 & .010086\\
+1   & .406293 & .369730 & .018263\\
+2   & .714003 & .665590 & .024542\\
+3   & .890494 & .853976 & .018961\\
+4   & .967148 & .948554 & .009972\\
+\bottomrule
+\end{tabular}
+\end{center}
+These fractions are per unit of component mass. For example, $D=1$ excludes all $\delta\ge F(1)$ even with no estimate for $d_*$ beyond $d_*\le1$. At smaller thresholds the unknown $d_*$ is essential. Proving \eqn{eq:threshold} does not prove $d_*=0$.
+
+\next{A two-sided integer test}\label{sec:arithmetic}
+We now return to the original inputs of [1--3]. The rest of the paper does not require the Gaussian law \eqn{eq:G}. We impose a further restriction directly on the integer $y$ and show that a counterexample must survive it with the same orders of magnitude.
+
+\topic{A cut with many odd steps on both sides}
+Fix a length $H$ and a split $u+l=H$ with $u,l\ge1$. We ask for a positive $x$ with $T^u x=y$. Put $a=W_u(x)$ and $b=W_l(y)$. Impose all three inequalities
+\begin{equation}
+  \begin{aligned}
+       \alpha a&\ge1.01u+.003H,\\
+       \alpha b&\ge1.01l+.003H,\\
+       \alpha(a+b)&\ge1.02H-.4 .
+  \end{aligned}                                             \label{eq:test}
+\end{equation}
+Let $Y_H$ contain all $y$ passing for at least one split. Membership can be decided without knowing an escaping trajectory. Put
+\begin{equation}
+   \mathcal B_{\eta,K}=\bigcup_{10^{-9}\eta K\le H\le K/1000} Y_H ,
+                                                               \label{eq:B}
+\end{equation}
+over integer lengths. Write $\Run_q^{\mathcal B}(\delta)$ for \eqn{eq:static} restricted to targets in \eqn{eq:B}.
+
+\topic{Theorem 14 \quad The additional tests preserve the obstruction}
+If $\vv$ fails there are fixed $\delta,D,\lambda>0$ such that for every fixed $0<\eta\le1$ there are arbitrarily large $K$ for which
+\begin{equation}
+              \sup_z\Run_q^{\mathcal B}(\delta)
+                        \ge\lambda\,\eta K^{3/2}/q .          \label{eq:Bpop}
+\end{equation}
+One can use one length $H$ and one common interval of at least $\lambda\eta K$ resolutions. In fact the cuts $u$ can all be taken along the same segment from one $x$ to $T^H x$ on one fixed positive orbit. The powers are separated even across at least $\lambda\eta\sqrt K$ disjoint time windows with at least $\lambda\sqrt K/q$ targets each. The starting point of the segment can vary with $K$.
+
+\newpage
+\topic{Proof \quad Choose levels below the final gain}\label{sec:levels}
+Use the net gain and common grids of [1, (36) and pp.~19--20]. We detail the constants needed here. On one fixed escaping orbit there is a segment from $x$ of length $H$ in \eqn{eq:B}. Write $y_i=T^i x$ and $g_i=\log(16y_i)$ for $0\le i\le H$. Then
+\begin{equation}
+                         g_H-g_0\ge .02H .                   \label{eq:gain}
+\end{equation}
+In [1] the choices are $K=\floor{16m}$ and either $H=\floor{\eta m/100}$ or $H=\floor{10^{-7}\eta m}$ for the log height $m$ at one endpoint. Both fit \eqn{eq:B} eventually at fixed $\eta$. There are $H$ consecutive resolutions in $[K,2K)$ for which all heights are eligible and the times $s_i+cg_i$ have margin at least $2H$ in the wrap. Here $s_i$ is the index of $y_i$ on the fixed orbit, so $s_i=s_0+i$ with the appropriate starting index for this segment.
+
+Set $f_i=g_i-.01i$. We have $f_H-f_0\ge.01H$ and $f_{i+1}-f_i\le1$. Take levels
+\begin{equation}
+             t=f_0+.004H+6qj\le f_0+.006H,\qquad j\ge0
+                                                               \label{eq:records}
+\end{equation}
+with $j$ integral. At the first crossing $i$ of each level, $t\le f_i\le t+1$. Since $i\ge.004H$, the preceding $q$ positions including $i$ are available. Take any one of them, $u$, satisfying the phase condition \eqn{eq:arc}. This uses the high segment estimate of Lemma 1. Then
+\[
+                  t-q\le f_u\le t+1 .
+\]
+For successive levels the first crossing times differ by at least $6q-1$, so the chosen indices increase. Their log heights differ by at least $5q-1$ and their exponents by at least $q$ for large $K$. The number chosen is $\gg H/q$.
+
+The index $u$ is strictly between $0$ and $H$ since both $f_u-f_0$ and $f_H-f_u$ exceed $.003H$ for large $K$. These bounds have slack because $q=o(H)$ at fixed $\eta$.
+
+\newpage
+\topic{Checking both sides on the same trajectory}\label{sec:recordend}
+The identity
+\[
+ \log(T^t n/n)=\alpha W_t(n)-t+
+         R_t(n),\qquad
+ R_t(n)=\sum_{\substack{i<t\\T^i n\ {\rm odd}}}
+                 \log\big(1+1/(3T^i n)\big)
+\]
+has $0\le R_t(n)<.4$ on the chosen orbit by [2, Theorem 15]. Hence
+\begin{align*}
+ \alpha a-u &\ge .01u+.004H-q-.4,\\
+ \alpha b-l &\ge .01l+.004H-1-.4,\\
+ \alpha(a+b)-H&\ge .02H-.4 .
+\end{align*}
+In the last line the total correction occurs only once. This proves \eqn{eq:test} simultaneously at every chosen cut. There is also a restriction on all suffixes ending at the cut. The first crossing property implies $f_j\le t+1$ at every $0\le j\le u$, so
+\begin{equation}
+         \alpha W_d(y_{u-d})\ge 1.01d-q-1.4
+                           \quad(1\le d\le u).               \label{eq:allsuffix}
+\end{equation}
+
+\topic{Common blocks throughout the resolution interval}
+Divide the segment into pieces of $\floor{\sqrt K}$ positions and a possible remainder. Each contains $O(\sqrt K/q)$ selected targets by separation and the step bound. Since altogether there are $\gg H/q$, at least $\gg H/\sqrt K$ pieces contain $\gg\sqrt K/q$ selected targets. This follows by bounding the total in pieces below a sufficiently small fixed fraction of $\sqrt K/q$.
+
+Use the midpoint of the original orbit indices in each such piece as $z$. The times from [1, (18)] are within $O_C(\sqrt K)$ of $A_y$ on fractions at least $d_C/2$ in every test. Choose $D$ large enough for $G_y^-\ge d_C/2$. The margin $2H$ exceeds $D\sqrt{2K}+\sqrt K$ eventually. Thus $I_y^-$ contains the entire common interval of $H$ resolutions. Keep centers spaced by more than $2D\sqrt{2K}$, losing only a bounded factor. This proves \eqn{eq:Bpop}. \done
+
+The same proof permits requiring \eqn{eq:allsuffix} on the selected inverse paths. We use only \eqn{eq:test} for the following upper bound.
+
+\next{A bound over all splits of the same integer}\label{sec:crt}
+Let $h_2(p)=-p\log p-(1-p)\log(1-p)$ and define
+\begin{equation}
+     p=\frac{1.02}{\alpha}=.643548\ldots,\qquad
+     \kappa=1.003-h_2(p)=.06330168\ldots .                   \label{eq:kappa}
+\end{equation}
+For relevant exponents $j$ write $B_j=[3^j,3^{j+w})\cap\Z$. We require the band to contain at least one height with $\height_y\ne\varnothing$.
+
+\topic{Theorem 15 \quad Exponential sparsity in every power band}
+For all such bands, uniformly for $2\le H\le K/1000$,
+\begin{equation}
+  \frac{|Y_H\cap B_j|}{|B_j|}\ll 2^{-\kappa H},
+  \qquad
+  \frac{|\mathcal B_{\eta,K}\cap B_j|}{|B_j|}
+                       \ll 2^{-\kappa\,10^{-9}\eta K} .       \label{eq:thin}
+\end{equation}
+These bounds already take the union over all possible cuts, all inverse words, and all forward continuations of the required lengths.
+
+\textbf{Proof.} For an inverse word with odd positions $i_1<\cdots<i_a$ starting at zero, put $B=\sum_{r=1}^a 3^{a-r}2^{i_r}$. The exact terminal equality is
+\begin{equation}
+       2^u y=3^a x+B,\qquad y\equiv 2^{-u}B \pmod{3^a}.       \label{eq:past}
+\end{equation}
+The congruence reconstructs an integer $x$. In these bands $2^u y>B$ since $B\le3^u-2^u$, $u\le K/1000$ and $y\ge2^{K/22}$ eventually. The reconstructed $x$ has the stated parity word. Indeed $3^a x+B\equiv0\bmod 2^u$ determines one residue, the unique input class of this word by the parity bijection.
+
+A specified forward word of length $l$ fixes one residue of $y\bmod 2^l$. Thus for a fixed pair of words the two conditions on the \emph{same} $y$ give one residue modulo $3^a2^l$ by the Chinese remainder theorem. This is the only independence used.
+
+\newpage
+\topic{Counting the mixed classes}
+For each fixed pair, the fraction in $B_j$ is at most $2/(3^a2^l)$ eventually. Indeed $|B_j|\gg 3^j/q$ is exponentially larger than $6^H$ uniformly in this range. By the first inequality of \eqn{eq:test},
+\[
+         (3^a2^l)^{-1}\le 2^{-H-.003H-.01u}.
+\]
+By the third inequality, the concatenated binary word must have at least $pH-.4/\alpha$ ones. Hence for each split the number of word pairs is at most
+\[
+            \sum_{d\ge pH-.4/\alpha}\binom Hd
+                     \ll 2^{Hh_2(p)} .
+\]
+For example weight the terms with $p^d(1-p)^{H-d}$, whose minimum on the allowed range is at least a constant times $2^{-Hh_2(p)}$. The actual second inequality in \eqn{eq:test} can only decrease the count. Sum the factor $2^{-.01u}$ as a geometric series. This proves the first bound in \eqn{eq:thin} with no factor $H$. A second geometric sum proves the bound over lengths. \done
+
+\topic{What this gain controls}
+A uniform integer in any relevant band has exponentially small probability of supporting the two parts of the trajectory. At any single chosen split we have also retained the exact positive quotient in \eqn{eq:past}. Overlapping words for different pasts or different splits can only reduce the union measure.
+
+\topic{Why there is still room for all the required targets}
+The size of $B_j$ is itself exponential in $K$, and the tested lengths satisfy $H\le K/1000$. The numerical upper allowance $|B_j|2^{-\kappa H}$ is still exponentially large. In contrast, a fixed mass threshold has only $O_{\delta,D}(\sqrt K/q)$ candidates across the entire grid at one center. More importantly, their law is concentrated on finitely many forward orbits by Lemma 1. Uniform counting in $B_j$ gives no transfer to that law.
+
+\callout{\textbf{The missing compatibility.} When the successful cuts are listed in order, the quotients $x$ in \eqn{eq:past} must all be the same integer at the start of the segment. They must also lie on the future of one bounded entrance. Summing separate CRT classes does not enforce this last condition.}
+
+\next{The sharp order of the local count}\label{sec:sharp}
+We can determine the true order of the union in \eqn{eq:thin}. This gives a way to assess how much is lost when counting isolated cuts. The main contribution comes from an asymmetric split.
+
+\topic{The optimizing slope}
+Set $\rho=1.01/\alpha$, $\gamma=.003/\alpha$, $\theta=.007/\alpha$. Thus $p=\rho+\gamma+\theta$. For $\gamma/(1-\rho)<t\le .3$ put
+\[
+  r(t)=\rho+\gamma/t,\qquad s(t)=\rho+\theta/(1-t).
+\]
+Write $D_2(v\Vert w)=v\log(v/w)+(1-v)\log((1-v)/(1-w))$. Choose $t$ to solve
+\begin{equation}
+              D_2(\rho\Vert r(t))-D_2(\rho\Vert s(t))=.01 .
+                                                               \label{eq:root}
+\end{equation}
+There is a unique solution. The left side decreases strictly from infinity to zero, since $D_2(\rho\Vert x)$ increases for $x>\rho$. Fix $r=r(t)$ and $s=s(t)$. Numerically $t=.03420730\ldots$, $r=.69257195\ldots$ and $s=.64181198\ldots$. Set
+\begin{equation}
+ \Lambda=1.003+.01t-t h_2(r)-(1-t)h_2(s)=.063917369\ldots .
+                                                               \label{eq:rate}
+\end{equation}
+
+\topic{Theorem 16 \quad Matching bounds including the overlap}
+Uniformly on the bands of Theorem 15, as $H\to\infty$ with $H\le K/1000$,
+\begin{equation}
+             \boxed{\displaystyle
+       \frac{|Y_H\cap B_j|}{|B_j|}
+                    \asymp H^{-1/2}\,2^{-\Lambda H}.}         \label{eq:sharp}
+\end{equation}
+The same bounds hold if we include \eqn{eq:allsuffix} and require the actual gain \eqn{eq:gain}. For the union over lengths in \eqn{eq:B}, at fixed $\eta$ use $H=\ceil{10^{-9}\eta K}$ in the right side, by a geometric sum and the first term alone.
+
+\callout{\textbf{Recurrence on one segment.} In bands with $.06K\le 4+\alpha j\le .09K$ the lower bound still holds for targets belonging to a family of $\gg\sqrt K/q$ targets on the same segment and a common interval of $\gg\eta K$ resolutions. Here we fix $\eta,D>0$ with $\eta\le1$, take $H$ in \eqn{eq:B}, and use items 1--2 and the interval in item 3 on p.~\pageref{sec:last}, before the mass and full-height tests. See p.~\pageref{sec:families}.}
+
+\newpage
+\topic{Proof \quad An exact change of weights}
+For each split $u+l=H$ put
+\[
+      a_0=\rho u+\gamma H,\quad b_0=\rho l+\theta H,\quad
+      i=a-a_0,\quad e=a+b-pH .
+\]
+The first and third requirements in \eqn{eq:test} give $i\ge0$ and $e\ge-.4/\alpha$. Let $\pi_{n,v}(d)=\binom nd v^d(1-v)^{n-d}$ and $L(v)=\log(v/(1-v))$. The sum over word pairs for these weights, as a fraction of one full period, is exactly
+\begin{equation}
+ \frac{\binom ua\binom lb}{3^a 2^l}
+   =2^{-\Lambda H-A_1i-A_2e}\,\pi_{u,r}(a)\pi_{l,s}(b),\quad
+ \begin{cases}
+ A_1=\alpha+L(r)-L(s),\\
+ A_2=L(s).
+ \end{cases}                                                  \label{eq:tilt}
+\end{equation}
+Both coefficients are positive. Indeed the negative log of the factor multiplying the two probabilities is affine in $u,a,b$. Along $(a_0,b_0)$ its slope in $u$ is $.01-D_2(\rho\Vert r)+D_2(\rho\Vert s)=0$. Evaluate at $u=tH$, where the weights are $ru,sl$, and then vary $i,e$ to prove the identity.
+
+For fixed $0<v<1$ Stirling's formula gives, with $c_v>0$,
+\[
+ \pi_{n,v}(d)\ll_v n^{-1/2}\exp(-c_v(d-nv)^2/n).
+\]
+On a compact interior range of $d/n$ this follows from the quadratic lower bound for $D_2(d/n\Vert v)$. Away from that range the exponential tail absorbs the square root after decreasing $c_v$. Within $O(\sqrt n)$ of the mean the probabilities are also $\gg_v n^{-1/2}$ for a fixed window constant.
+
+Both $u,l\gg H$ by \eqn{eq:test} and $a\le u$, $b\le l$. Group $i$ and $e$ into intervals of length one, starting at their lower bounds. For given intervals and $u$ there is at most one choice of $a,b$ with half-open endpoints. If the first interval begins at $i_0$, then
+\[
+      a-ru=(r-\rho)(tH-u)+i_0+O(1).
+\]
+The sum over $u$ of the two binomial probabilities multiplied together is $O(H^{-1/2})$. The second is $O(H^{-1/2})$ and the first sums to $O(1)$ by the displayed Gaussian bound, uniformly in $i_0$. The two slack sums are geometric by \eqn{eq:tilt}. The band fractions differ from full-period fractions by relative $o(1)$ since $|B_j|\gg 6^H$ with exponentially growing ratio. This proves the upper bound.
+
+\newpage
+\topic{Proof \quad Word families with bounded multiplicity}
+Use the integers $u$ within $\sqrt H$ of $tH$ and take
+\[
+                  a=\ceil{a_0},\qquad b=\ceil{pH}-a .
+\]
+Then $i,e\in[0,1)$ and $b=\rho l+\theta H+O(1)$ exceeds the second threshold in \eqn{eq:test} for large $H$. Each term in \eqn{eq:tilt} is $\asymp 2^{-\Lambda H}/H$ by the two local lower bounds. We show that a fixed fraction survives and that we can add these contributions over order $\sqrt H$ different splits.
+
+Fix $\rho'=(\rho+s)/2$. For both words retain only those whose every prefix and suffix of length $d$ has weight at least $\rho'd-C$, with a fixed sufficiently large $C$. At least half the words of each length and prescribed weight survive for large $H$. To see this, use independent bits with mean $v$ equal to the prescribed weight divided by the length $n$. This stays uniformly above $\rho'$ and away from one. Condition on the exact total. For $d\ge1$ the conditional probability of a bad prefix is at most
+\[
+ \frac{\sup_k\pi_{n-d,v}(k)}{\pi_{n,v}(nv)}
+       \Pr\{\operatorname{Bin}(d,v)<\rho'd-C\}
+        \ll\sqrt{\frac{n}{n-d+1}}\,\exp(-c_0d)
+\]
+by the binomial tail bound, with $c_0>0$ uniform. Here $\pi_{0,v}(0)=1$. The square root is at most $\sqrt{d+1}$ and a violation requires $d>C/\rho'$. Sum this bound and the same one for suffixes.
+
+For a retained past word the numerator $B$ of \eqn{eq:past} satisfies
+\[
+        B/3^a=\sum_{h=1}^a 2^{i_h}3^{-h}
+           \le 3^{C-1}\sum_{i\ge0} 2^{(1-\alpha\rho')i}\ll 1 .
+\]
+Indeed the first $i_h$ bits contain $h-1$ ones. Distinct past words with the same $u,a$ have different $B$, since $B\bmod 2^u$ specifies the input parity class via \eqn{eq:past}. Thus each residue of $B\bmod 3^a$ occurs only a bounded number of times. The forward words have distinct binary residues. By CRT the fraction of integers retained at this split is $\gg 2^{-\Lambda H}/H$.
+
+\newpage
+\topic{Proof \quad Disjoint families and repeated cuts}\label{sec:families}
+Keep lengths $l$ spaced by a fixed integer larger than $(C+2)/(\rho'-\rho)$. If the same target passed two chosen lengths $l>l'$, the last $d=l-l'$ bits of its longer forward word would have weight
+\[
+     b(l)-b(l')=\ceil{\rho(H-l')+\gamma H}
+                     -\ceil{\rho(H-l)+\gamma H}\le\rho d+1.
+\]
+This contradicts the suffix restriction $\rho'd-C$. Hence these families are disjoint. There are $\gg\sqrt H$ lengths left. Each reconstructed start is positive by Theorem 15, the gain follows from $a+b\ge pH$, and \eqn{eq:allsuffix} follows from the past suffix restriction as $q\to\infty$. This proves \eqn{eq:sharp}.
+
+\topic{Requiring a whole family containing the target}
+Use the interior bands and lengths of the callout on p.~\pageref{sec:sharp}. For each retained $y=T^u x$, write $f_i=\log(16T^i x)-.01i$ as on p.~\pageref{sec:levels}. Let $L=\floor{\sqrt K}$, so $L<l$ eventually. The forward prefix restriction gives
+\[
+      f_{u+d}-f_u\ge (\alpha\rho'-1.01)d-\alpha C,\qquad 0\le d\le L .
+\]
+Set $\xi=\alpha\rho'-1.01>0$. As on p.~\pageref{sec:levels}, take first crossings after $u$ of levels spaced by $6q$ between $f_u+\xi L/3$ and $f_u+2\xi L/3$. In the preceding $q$ positions including each crossing choose an arc hit. Together with $y$ these give $\gg\sqrt K/q$ separated targets. At each new cut the past excess $\alpha a-1.01u$ has increased by a positive amount, since the tilted height has gained $\gg L$ and the log correction is $o(1)$ throughout this high segment. The future excess was $.007H+O(1)$ and changes by only $O(L)$. The total weight is unchanged. Suffixes beginning after $u$ satisfy \eqn{eq:allsuffix} by first crossing. For earlier suffixes add the positive excess since $u$ to the original suffix bound.
+
+Finally take $m_0=4+\alpha j$, $z=(30-c)m_0$. All the log heights differ from $m_0$ by $O(\sqrt K)$. Every integer $|k-20m_0|\le\eta K/100$ is on the grid and belongs to every $I_y^-$ for large $K$ by \eqn{eq:core}. This proves the family assertion. No large value of $G_y^-$ has been obtained. \done
+
+
+\next{Measuring overlap between cuts}\label{sec:cuts}
+For fixed $H$, the modular test in \eqn{eq:test} and \eqn{eq:past} is periodic modulo $6^H$ if the positivity check is omitted. Equivalently we can use sufficiently large positive representatives. Count three quantities on this period,
+\begin{enumerate}
+\item the number of classes passing at least one cut,
+\item the sum of the class counts over the cuts,
+\item the sum with each admissible inverse word counted separately.
+\end{enumerate}
+Only the first counts the actual union. The last is the upper bound obtained by summing the individual classes before the entropy estimate.
+
+\fig{4}
+{\small\color{slate}\textbf{Figure 4.} Fractions of all $6^H$ classes. A word or cut sum can count a class multiple times. The integer ceilings in \eqn{eq:test} change at different depths, producing visible steps at these short lengths.}
+
+\topic{Exact enumeration without running through the period}
+Insert every past word into the tree of ternary cylinders using \eqn{eq:past}. At an occupied node of depth $a$ record the possible past lengths $u$. In a terminal cell keep for each $u$ the largest available $a$ among the nodes traversed. This minimizes the required forward weight at length $H-u$. The entire future word is uniform on binary words of length $H$ independently of the ternary cell.
+
+Starting with one empty binary word, extend the surviving counts by Pascal addition. At step $l$ remove all words reaching the required weight for that cut. The complement at the end counts the union, allowing the unused final bit freely. Weight each cell by its ternary multiplicity. At $H=18$ the union is $12{,}183{,}086{,}787{,}174$ out of $101{,}559{,}956{,}668{,}416$ classes. A direct inverse-tree and forward-orbit check covers every joint residue through $H=7$.
+
+\next{Counting whole segments from a common start}\label{sec:common}
+The previous bound samples an integer at a cut. We can also count the integers $x$ at the start of a segment. This enforces every selected quotient simultaneously. We leave out the arrival mass and state exactly what that omission costs.
+
+\topic{Proposition 17 \quad A sharp count before the arrival test}
+Fix $0<\eta\le1$ and $D>0$, put $L=\floor{K/16}$, $H=\floor{10^{-4}\eta K}$ and choose $x$ uniformly on $[2^L,2^{L+1})\cap\Z$. For all sufficiently large $K$, the exact fraction satisfying \eqn{eq:gain} is
+\begin{equation}
+  2^{-H}\sum_{a\ge\ceil{pH}}\binom Ha
+       \asymp H^{-1/2}2^{-(1-h_2(p))H},
+                     \qquad p=1.02/\alpha .                 \label{eq:population}
+\end{equation}
+Each of these starts supplies $\gg H/q$ separated targets satisfying \eqn{eq:arc}, \eqn{eq:test} and \eqn{eq:allsuffix} on the same segment. For $z=(30-c)K/16$ all of their intervals $I_y^-$ contain every integer in
+\begin{equation}
+                          [5K/4-H,5K/4+H].                   \label{eq:realgrid}
+\end{equation}
+There is no assertion about $G_y^-$ at this center.
+
+\textbf{Proof.} All heights along the segment are at least $2^{L-H}$. The correction is $O(H2^{H-L})$. By the two-logarithm estimate in [1, p.~6], $|\alpha a-1.02H|\gg H^{-7.616}$ for $0\le a\le H$ after clearing the denominator 50. Thus the gain test is exactly $W_H(x)\ge\ceil{pH}$. The sample contains complete residue systems modulo $2^H$, giving the binomial count. Stirling's formula bounds the first term and the remaining ratios are bounded away from one.
+
+The selection on pp.~\pageref{sec:arithmetic}--\pageref{sec:recordend} uses only the net gain and high states to produce the cuts. For \eqn{eq:realgrid}, $|m_y-K/16|\le H+5$ so $|k-20m_y|\le21H+100<\eta m_y$ eventually. Also $A_y=30K/16+O(c(H+5))$ has linear margin inside the wrap. This proves the claim. \done
+
+The exact fraction counts the total-gain condition. Requiring the resulting family of compatible cuts in addition does not reduce it. Enforcing a large arrival mass from the specified starts remains a separate arithmetic problem.
+
+
+\next{The largest ratio through a finite cutoff}\label{sec:scan}
+To check what the resolution intervals look like on positive trajectories, discard the phase filter, separation, minimum mass and centered window. Keep only the recorded primary visit with $8y<n\le16y$, $y\ge2$. Removing these restrictions gives an upper bound for all the original targets in this range.
+
+\topic{Computation 18 \quad The maximum for $16y\le 2^{28}$}
+Among these visits the largest possible $k/\log(16y)$, requiring just \eqn{eq:strip}, is
+\begin{equation}
+        \boxed{\displaystyle
+           \frac{446}{\log(16\cdot4{,}589{,}716)}
+                         =17.068520975\ldots\ .}             \label{eq:finite}
+\end{equation}
+The start is $63{,}728{,}127$ and $E=446$, $W_E=279$. The maximizing resolution is $k=446$. Before the height and window cuts this arrival alone supports every resolution from 224 through 446.
+
+In particular no target from Equation (56) can qualify at $k\le532$ with $0<\eta\le1$. Indeed eligibility forces $m_y\le k/19\le28$, while the maximum in \eqn{eq:finite} is below 19. This is a finite statement about the target test.
+
+\topic{Only five candidates require a ratio comparison}
+Use $m=\ceil{\log(16y)}$ for the integer shell on this page and the next. All visits with $E<17(m-1)$ have $k/\log(16y)<17$. The complete remaining list is
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & Start & Target & $E$ & $W_E$\\
+\midrule
+5 & 27 & 2 & 69 & 41\\
+26 & 63,728,127 & 4,079,747 & 443 & 277\\
+27 & 63,728,127 & 6,119,621 & 444 & 278\\
+27 & 63,728,127 & 4,589,716 & 446 & 279\\
+27 & 95,592,191 & 6,119,621 & 443 & 277\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $y_*=4{,}589{,}716$ one has $2^{446}>(16y_*)^{17}$. The comparison $(16y_*)^E\le(16y)^{446}$ holds on every row. These tests use integers throughout.
+
+\newpage
+\topic{How the scan is certified}
+The code scans every $17\le n\le2^{28}$ and tests each successive shortcut state for
+\[
+          \ceil{n/16}\le y\le\min(\floor{(n-1)/8},2^{24}).
+\]
+It first computes exact time and maximum through the first visit to 1 for starts through $2^{20}$. This uses induction by following each trajectory to its first smaller state. Once a scanned path has a cached maximum below $\ceil{n/16}$, no remaining visit can count. The stored length still certifies convergence for that start. The program aborts on overflow risk or a length above 4096. The completed scan therefore has no earlier ordinary repeats.
+
+For these finite records the correction is less than $5$ bits. Indeed the odd inputs are distinct, so $R_E\le(1+\ln4096)/(3\ln2)<5$. Hence $3<E-\alpha W_E<9$ on a tested arrival. Slope rounding costs less than one in the odd count. Every integer $\floor{E/2}<k\le E$ satisfies the discrepancy condition. Summing $\ceil{E/2}$ gives $14{,}823{,}013{,}375$ resolution incidences from $933{,}126{,}742$ visits. Just 20 visits have $E\ge15m$.
+
+\fig{5}
+{\small\color{slate}\textbf{Figure 5.} The largest observed arrival time per shell and the conservative lower bound $19(m-1)$ for the scale test. The denominator in \eqn{eq:finite} uses the actual target, so the latest time alone need not maximize the ratio.}
+
+The independent checker follows every row attaining the latest time and repeats the entire scan without caching through $2^{16}$. Small cutoffs with five different cache settings check the induction and the cutoff rule.
+
+\next{Restrictions at the full height of the target}\label{sec:full}
+The local loss in \eqn{eq:sharp} is exponential in $H$, which can be as small as a constant times $\eta K$. We can force a loss exponential in the log height itself, uniformly as $\eta$ decreases. The new test need only hold on the families constructed on failure.
+
+For $y\in B_j$ put $M=\alpha j$, so $M\le\log y<M+\alpha w$. Define
+\[
+ \omega=.0635,\qquad p_F=1.0634/\alpha,\qquad
+ \lambda_F=1-h_2(p_F)=.0860273461\ldots .
+\]
+Use one of the following three tests. All pasts must be genuine, with a positive starting integer and the exact quotient \eqn{eq:past}.
+\begin{enumerate}[label=\textbf{\sffamily\Alph*.}]
+ \item \textbf{Forward.} The next $d=\floor M$ steps from $y$ contain at least $p_F d$ odd inputs.
+ \item \textbf{Full ternary depth.} Some past of length $1\le d\le M/1.028$ ends at $y$ with exactly $j$ odd inputs.
+ \item \textbf{Shorter ternary depth.} Some past of length $d\ge1$ ends at $y$ with $a<j$ odd inputs and
+ \begin{equation}
+             \alpha a-(1+\omega)d\ge .035 M .                \label{eq:short}
+ \end{equation}
+\end{enumerate}
+Denote the union of these tests by $F_j$ within $B_j$.
+
+\topic{Theorem 19 \quad One test throughout a recurrent family}
+Uniformly over the relevant bands of Theorem 15,
+\begin{equation}
+ \boxed{\displaystyle
+   \frac{|F_j|}{|B_j|}\ll
+          \frac{q}{\sqrt M}2^{-\lambda_F M}\ll 2^{-.086M}.}   \label{eq:full}
+\end{equation}
+If $\vv$ fails, the conclusion of Theorem 14 holds with the additional requirement that \emph{one and the same} test A, B or C holds at all the selected targets, including across the disjoint windows. The past or future used in that test is part of the same orbit, possibly extending beyond the segment of length $H$.
+
+The proof uses the two extremes of the set of limiting speeds. It does not assume convergence of those speeds or a Gaussian law.
+
+\newpage
+\topic{Proof \quad Count the three kinds of integer}
+We have $|B_j|\asymp 2^M/q$ and $M\asymp K$. For A the interval is shorter than $2^{\floor M}$ for large $K$. A parity word of that length can therefore occur at most once. For a fixed $p>1/2$ the binomial sum over weights at least $pd$ is $O_p(2^{d h_2(p)}/\sqrt d)$ by Stirling and the consecutive ratios. This gives the first bound in \eqn{eq:full} for A.
+
+For B an inverse word specifies the residue of $y$ modulo $3^j$, hence at most one integer in the band. In fact $y$ is $3^j$ plus its least nonnegative residue. With $n=\floor{M/1.028}$ and $p_B=1.028/\alpha$, summing over all permitted lengths gives
+\[
+        \sum_{d=j}^{n}\binom dj=\binom{n+1}{j+1}
+                        \ll 2^{M h_2(p_B)/1.028}/\sqrt M .
+\]
+The loss exponent is $1-h_2(p_B)/1.028=.09015964\ldots>\lambda_F$.
+
+For C one word with $a$ odd inputs contributes a fraction at most $3^{-a}+1/|B_j|\ll q3^{-a}$, since $a<j$. Multiply by $2^{(5/2)(\alpha a-(1+\omega)d-.035M)}\ge1$ on the allowed pairs. Summing freely over the words gives an upper bound
+\begin{equation}
+ \ll q\,2^{-.0875M}
+       \sum_{d\ge1}\left(\frac{1+3^{3/2}}{2^{(5/2)(1+\omega)}}\right)^d
+            \ll q\,2^{-.0875M}.                              \label{eq:geo}
+\end{equation}
+The ratio is $.98120237\ldots$. Both past costs are absorbed by the bound for A. Finally $q\le K^{.49}$, so $q/\sqrt M=o(1)$.
+
+\callout{\textbf{Why the exact quotient matters here.} In B a word can use only one integer beside the power of three. In C more than one lift is possible. The net growth required in \eqn{eq:short} pays for the additional choices, even after summing over all possible lengths.}
+
+\newpage
+\topic{Proof \quad Choose the correct side of the target}
+Assume failure and fix one exceptional positive orbit. Write $m_i=\log(16T^i b)$ on it. Put
+\[
+             l_*=\liminf m_i/i,\qquad u_*=\limsup m_i/i .
+\]
+Then $u_*\ge v_-$, $l_*\le v_+$ by \eqn{eq:V}. We find arbitrarily large $s$ with $m=m_s$, $m/s\to v\in\mathcal I$, and use
+\[
+                   K=\floor{16m},\qquad H=\floor{10^{-6}\eta m}.
+\]
+Throughout we take $K\to\infty$ at fixed $0<\eta\le1$. On an adjacent segment of length $H$ the log heights differ from $m$ by at most $H$ and $M=m+O(H+1)$, more precisely $|M-m|\le H+6$. All errors $o(s)$ are $o(H)$ in this limit.
+
+\topic{Case 1 \quad The upper speed is at most $v_+$}
+Choose $s$ approaching $v=u_*$. For $s-H\le i\le s$ and $0\le d\le 2m$ we have
+\begin{equation}
+           m_i-m_{i-d}\ge v d-2H-o(s).                       \label{eq:back}
+\end{equation}
+Indeed $m_{i-d}\le v(i-d)+o(s)$ uniformly since the indices are comparable to $s$, and $m_i\ge vs-H-o(s)$. At $i=s$ there is no $2H$ loss. Hence the last $H$ steps gain at least $.02H$ eventually.
+
+At each arc hit $i$ in this segment there are at least $j$ odd inputs in the last $\floor{2m}$ steps by \eqn{eq:back} and the correction bound $.4$. Take the shortest suffix with exactly $j$ of them. Its length $d$ satisfies
+\[
+           M=\alpha j\ge(1+v)d-2H-o(s)-.4.
+\]
+Since $v\ge v_->.02842$ and $H\le10^{-6}m$, this gives $d\le M/1.028$ eventually. Thus B holds.
+
+\topic{Case 2 \quad The lower speed is at least $\omega$}
+If Case 1 does not apply, choose $s$ approaching $v=l_*\in[\omega,v_+]$. The next $H$ steps have gain at least $vH-o(s)\ge .02H$. Use $s\le i\le s+H$ and $d=\floor M$. Here $m_{i+d}\ge v(i+d)-o(s)$ while $m_i\le vs+H+o(s)$. Thus $\alpha W_d(T^i b)\ge(1+v)d-H-o(s)-.4\ge1.0634d$ for large $s$. This proves A.
+
+\newpage
+\topic{Case 3 \quad The orbit crosses the interval from $\omega$ to $v_+$}
+Otherwise $l_*<\omega<v_+<u_*$. Take arbitrarily late upcrossings. Let $s$ be the first index at or above $v_+$ in speed after a low point, and $a_0$ the last index at or below $\omega$ before $s$. We have $m_s=v_+s+O(1)$ by the step bound. In particular
+\begin{equation}
+   \begin{aligned}
+       m_s-m_{a_0}-\omega(s-a_0)&\ge (v_+-\omega)s\\
+         &=(1-\omega/v_+)m+O(1),\\
+                 1-\omega/v_+&=.0359964\ldots .
+   \end{aligned}                   \label{eq:cross}
+\end{equation}
+Thus $s-a_0>H$. The last $H$ steps gain at least $v_+H$ because the earlier speeds on the crossing are below $v_+$.
+
+Fix an arc hit $i\in[s-H,s]$. For $d\le i-a_0$ the argument of \eqn{eq:back} works with $v=v_+$ since every earlier speed back to $a_0$ is at most $v_+$. If at least $j$ odd inputs have occurred since $a_0$, stop backwards at the $j$th. Exactly as in Case 1 its distance is at most $M/1.028$. This proves B. If $i-a_0>2m$, the last $\floor{2m}$ steps already suffice.
+
+If there are fewer than $j$ odd inputs since $a_0$, use the entire past from $a_0$ to $i$, of length $d=i-a_0$, with $a<j$ odd inputs. By \eqn{eq:cross},
+\[
+    \alpha a-(1+\omega)d
+       \ge (1-\omega/v_+)m-2H-O(1) \ge .035 M .
+\]
+This is C, with the very same earlier integer $T^{a_0}b$ for all such cuts.
+
+\topic{Retaining a common interval}
+In each case $H$ lies in \eqn{eq:B} eventually and the segment has gain at least $.02H$. For $A_s=s+cm$ we have $\operatorname{dist}(A_s/m,[20,40])\to0$. Take $H$ consecutive integers nearest $20m$ in $[(A_s+8H)/2+1,A_s-8H]$. Their distances from $20m$ are at most $9H+o(m)$. All heights qualify and the wrap margins are at least $2H$ as on p.~\pageref{sec:levels}.
+
+Repeat the selection on pp.~\pageref{sec:levels}--\pageref{sec:recordend}. Among the $\gg H/q$ chosen cuts first keep a most frequent type, then group into time windows. Only a constant factor is lost. The same blocks work throughout the common resolution interval. This completes Theorem 19. \done
+
+
+\next{How sharp is the full-height restriction?}\label{sec:heightsharp}
+\topic{Proposition 20 \quad A matching exponent without the arrival mass}
+For each band count those $y$ that can be included in a family of at least $\epsilon_0\sqrt K/q$ targets satisfying all conditions on p.~\pageref{sec:last} \emph{except} $G_y^-\ge\delta$ and its witnesses, with one test type throughout. Allow the family to vary with $y$. For some absolute $\epsilon_0>0$ and fixed $D>0$, the smallest loss exponent over the relevant bands tends to $\lambda_F$ in the following sense. Write $f_j$ for the fraction of $B_j$ counted. Then
+\begin{equation}
+       \lim_{\eta\downarrow0}\liminf_{K\to\infty}
+                \min_j\frac{-\log f_j}{\alpha j}=\lambda_F,
+                            \qquad -\log0=+\infty .           \label{eq:optimal}
+\end{equation}
+
+\textbf{Proof.} The lower bound on loss is \eqn{eq:full}. For the other direction use $K=16L$ and $H=\floor{10^{-6}\eta L}$. Choose $x\in[2^L,2^{L+1})$ with the first $H$ inputs odd and exactly $\ceil{p_F L+3H}$ odd inputs in the first $L$ steps. There are exactly
+\[
+                      \binom{L-H}{\ceil{p_F L+3H}-H}
+\]
+choices by the parity bijection. For every arc hit at a cut $u\le H$, $L-2\le\floor M\le L+H+1$. The forward count is at least $p_F L+3H-H-2\ge p_F\floor M$ eventually. This gives A.
+
+All the cuts in $[H/3,2H/3]$ satisfy \eqn{eq:test} and \eqn{eq:allsuffix}. The log height increases by at least $\alpha-1$ per step. In any $\floor{\sqrt K}$ consecutive central positions one can take one arc hit per $q$ positions and keep every sixth hit, giving the required separation and size. Use $z=(30-c)L$ and $|k-20L|\le\eta L/10$. Then $|m_y-L|\le H+5$ gives the height and wrap margins in \eqn{eq:core} throughout.
+
+Pick one such target for each $x$. For fixed $u$ the all-odd branch is injective. Thus at most $H$ choices give the same target, and there are $O(H+1)$ possible bands. Some band therefore receives at least a constant times the displayed count divided by $H^2$ in distinct targets. Since $|B_j|\le 2^{L+H+2}$ and $M=L+O(H+1)$, Stirling gives a loss at most $\lambda_F+O(\eta)+o(1)$. This proves \eqn{eq:optimal}. \done
+
+
+\next{The remaining common quotient}\label{sec:last}
+One can state the open problem using a single interval of resolutions, one segment, and a common start for every inverse word. No Gaussian input is needed.
+
+Let $P_{\eta,\delta,D}(K)$ be the largest number of targets obtained with the following common choices.
+\begin{enumerate}
+\item Choose $z\in\R$, a positive integer $x$, and one integer $10^{-9}\eta K\le H\le K/1000$. Choose an interval $J$ of at least $10^{-9}\eta K$ consecutive integers in $[K,2K)$.
+\item At selected cuts $1\le u<H$ use $y=T^u x$. Require \eqn{eq:test} with this $x$ and \eqn{eq:allsuffix} on the same segment. Require \eqn{eq:arc} and pairwise exponent gaps at least $q$.
+\item For each selected $y$, require $G_y^-\ge\delta$ and $J\subseteq I_y^-$. Keep the same successful blocks throughout $J$.
+\item Require a common type A, B or C on p.~\pageref{sec:full}. All pasts must lie on one extension of the segment backwards. In C use one common earlier state at a common index.
+\end{enumerate}
+Theorem 19 yields $\gg\sqrt K/q$ targets on failure. Conversely a maximizing family contributes at least $|J|P_{\eta,\delta,D}(K)$ to the sum at its center. Thus $\vv$ is equivalent to
+\begin{equation}
+ \boxed{\displaystyle
+ \forall\delta,D>0,\qquad
+ \limsup_{\eta\downarrow0}\limsup_{K\to\infty}
+                   \frac{q_K}{\sqrt K}\,P_{\eta,\delta,D}(K)=0 .}
+                                                               \label{eq:last}
+\end{equation}
+
+The count between successive cuts is also forced. For $u<u'$, subtract the two height identities. The change of phase is at most $w$ and the correction over $u'-u$ steps is $O(2^H/y)=o(1)$, since $T^i y\ge y/2^i$. Thus
+\begin{equation}
+ W_{u'-u}(T^u x)=j_{T^{u'}x}-j_{T^u x}+
+                           \operatorname{round}((u'-u)/\alpha).
+                                                               \label{eq:forced}
+\end{equation}
+Theorem 14 permits omitting item 4 for equivalence. With it, \eqn{eq:full} excludes all but an exponentially small fraction of each band. Proposition 20 still allows many targets at this smaller scale if we drop the arrival mass in item 3.
+
+\callout{\textbf{Status.} Lemma 1 gives $O_{\delta,D}(1)$ for the normalized count in \eqn{eq:last}. The little-$o$ estimate and unrestricted vanishing at $k\sim20\log_2 N$ remain open.}
+
+\next{Sources and reproduction}\label{sec:sources}
+\small
+[1] \old{phases}{Targets near powers of three}, especially Lemmas 3--4, the timing comparison (18), Theorem 10 and Equation (56), p.~33.
+
+[2] \old{returns}{Positive returns to the Collatz solenoid}, Theorem 1, Lemma 4, Theorems 8 and 15 and Corollary 16. We use the progression comparison and sparse time estimate proved there. The numerical correction bound is based on its finite verification and reciprocal sum.
+
+[3] \old{recovery}{Descent and recovery}, Theorem 1, Lemma 2 and Theorem 7(i). The links [1--3] pin the repository revision used for the earlier proofs. Those arguments use T.~Tao, \href{https://doi.org/10.1017/fmp.2022.8}{\emph{Almost all orbits of the Collatz map attain almost bounded values}}, Forum of Mathematics, Pi \textbf{10} (2022), e12.
+
+[4] D.~Leen, \href{https://doi.org/10.5281/zenodo.23269488}{\emph{Brownian motion in Collatz orbits}}, preprint, version 2, October 2026, pp.~1--2. We invoke Theorem 1 at its endpoint and Corollary 1.1. The paper's time is the shortcut time and its logarithms are natural. The results here that use \eqn{eq:G} are Lemma 7, Theorems 8--10, Theorem 12 and Corollary 13. The selection test \eqn{eq:first}, Theorem 6, Lemma 11 and all results from p.~\pageref{sec:arithmetic} onward, including \eqn{eq:last}, do not need it.
+
+\topic{Reproduction from the repository root}
+\begin{itemize}
+ \item \texttt{make check-resolutions} checks the interval formula, packing lemma and profile calculations. It checks both entropy estimates and 32,766 actual growth segments, verifies the union counts on 335,916 joint residue classes and compares the compiled scan to small direct enumerations.
+ \item \texttt{make reproduce-resolutions} also rebuilds the four tables using \texttt{src/resolution\_profiles.py}, \texttt{src/resolution\_cuts.py} and \texttt{src/resolution\_scan.cpp}. It compares the results byte for byte. The full integer scan is single threaded and uses about 12 MiB for its two cache arrays.
+ \item \texttt{make resolutions} renders all five figures with \texttt{src/plot\_resolutions.py} and builds this paper twice. The independent checks are in \texttt{src/check\_resolutions.py}.
+\end{itemize}
+
+The clock profiles are analytic predictions per unit mass under \eqn{eq:G}. The other tables give exact finite counts. None of the computations estimates an unknown density of escaping components.
+\end{document}

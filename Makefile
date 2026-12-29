@@ -19,6 +19,7 @@ HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
 RETURNS := output/pdf/returns.pdf
 PHASES := output/pdf/phases.pdf
+RESOLUTIONS := output/pdf/resolutions.pdf
 SOLENOID := output/pdf/solenoid.pdf
 SCALES := output/pdf/scales.pdf
 PRECISION := output/pdf/precision.pdf
@@ -69,6 +70,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
+.PHONY: resolutions check-resolutions reproduce-resolutions
 .PHONY: phases check-phases reproduce-phases
 .PHONY: returns check-returns reproduce-returns
 .PHONY: solenoid check-solenoid
@@ -152,6 +154,7 @@ check:
 	$(PYTHON) src/check_solenoid.py
 	$(PYTHON) src/check_returns.py
 	$(PYTHON) src/check_phases.py
+	$(PYTHON) src/check_resolutions.py
 
 $(BUILD):
 	mkdir -p $@
@@ -441,6 +444,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-scales
 	$(MAKE) reproduce-returns
 	$(MAKE) reproduce-phases
+	$(MAKE) reproduce-resolutions
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -449,9 +453,32 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
+
+check-resolutions: $(BUILD)/resolution_scan
+	$(PYTHON) src/check_resolutions.py --compiled
+
+reproduce-resolutions: check-resolutions
+	$(PYTHON) src/resolution_profiles.py > $(BUILD)/resolution_profiles.csv
+	cmp data/resolution_profiles.csv $(BUILD)/resolution_profiles.csv
+	$(PYTHON) src/resolution_cuts.py > $(BUILD)/resolution_cuts.csv
+	cmp data/resolution_cuts.csv $(BUILD)/resolution_cuts.csv
+	$(BUILD)/resolution_scan 28 20 $(BUILD)/resolution_late.csv > $(BUILD)/resolution_scan.csv
+	cmp data/resolution_scan.csv $(BUILD)/resolution_scan.csv
+	cmp data/resolution_late.csv $(BUILD)/resolution_late.csv
+
+$(BUILD)/resolutions-figures.pdf: src/plot_resolutions.py src/resolution_profiles.py data/resolution_cuts.csv data/resolution_scan.csv | $(BUILD)
+	$(PYTHON) src/plot_resolutions.py
+
+resolutions: $(RESOLUTIONS)
+
+$(RESOLUTIONS): note/resolutions.tex $(BUILD)/resolutions-figures.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/resolutions.pdf $@
 
 check-phases: $(BUILD)/phase_lifts
 	$(PYTHON) src/check_phases.py --compiled
