@@ -155,6 +155,7 @@ check:
 	$(PYTHON) src/check_returns.py
 	$(PYTHON) src/check_phases.py
 	$(PYTHON) src/check_resolutions.py
+	$(PYTHON) src/check_four_block.py
 
 $(BUILD):
 	mkdir -p $@
@@ -453,7 +454,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1460,22 +1461,30 @@ output/pdf/synthesis.pdf: note/synthesis.tex note/synthesis-guide.tex $(BUILD)/s
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/synthesis.pdf $@
 
-.PHONY: critique proposal check-critique
-critique: output/pdf/critique.pdf
+.PHONY: four-block check-four-block reproduce-four-block replay-four-block-ternary
+four-block: output/pdf/four-block.pdf
 
-check-critique:
-	$(PYTHON) src/check_critique.py
+check-four-block: $(BUILD)/four_block
+	$(PYTHON) src/check_four_block.py
+	$(PYTHON) src/four_block.py --max-m 18 --out $(BUILD)/four-block-small
 
-output/pdf/critique.pdf: note/critique.tex | $(BUILD)
+reproduce-four-block: $(BUILD)/four_block $(BUILD)/carry_pairs
+	$(PYTHON) src/check_four_block.py --binary
+	$(PYTHON) src/four_block.py
+	cmp data/four_block_shells.csv $(BUILD)/four_block_shells.csv
+	cmp data/four_block_groups.csv $(BUILD)/four_block_groups.csv
+	cmp data/four_block_steps.csv $(BUILD)/four_block_steps.csv
+
+replay-four-block-ternary: $(BUILD)/link_orbit
+	mkdir -p $(BUILD)/four-block
+	$(PYTHON) src/link_ternary.py > $(BUILD)/four-block/link_ternary.csv
+	cmp data/link_ternary.csv $(BUILD)/four-block/link_ternary.csv
+
+$(BUILD)/four-block-figures.pdf: src/plot_four_block.py data/four_block_steps.csv data/four_block_shells.csv | $(BUILD)
+	$(PYTHON) src/plot_four_block.py
+
+output/pdf/four-block.pdf: note/four-block.tex $(BUILD)/four-block-figures.pdf | $(BUILD)
 	mkdir -p output/pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
-	cp $(BUILD)/critique.pdf $@
-
-proposal: output/pdf/proposal.pdf
-
-output/pdf/proposal.pdf: note/proposal.tex | $(BUILD)
-	mkdir -p output/pdf
-	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
-	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
-	cp $(BUILD)/proposal.pdf $@
+	cp $(BUILD)/four-block.pdf $@
