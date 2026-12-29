@@ -1,5 +1,13 @@
 # Arithmetic tensor geometry and Collatz
 
+## Summary after Claude's critique and proposal
+
+[**What survives the next two blocks?** · Nine-page PDF](output/pdf/continuation-summary.pdf) · [LaTeX](note/continuation-summary.tex) · [Figures](src/plot_continuation_summary.py) · [Checks](src/check_continuation_summary.py)
+
+This companion to the [original synthesis](output/pdf/synthesis.pdf) follows the [critique](output/pdf/critique.pdf), [proposal](output/pdf/proposal.pdf) and four subsequent papers. The absolute bound improved from exponent $0.93350281$ to $0.933472$. **Exponential decay of the conditional fraction $B_m/|S|$ remains open.** The summary explains why the improved count alone cannot be iterated and what the exact integer histories would have to do if decay failed.
+
+[Geometry and the integer label, p. 2](output/pdf/continuation-summary.pdf#page=2) · [Four-block bound, p. 3](output/pdf/continuation-summary.pdf#page=3) · [Signed changes and paired histories, pp. 4–6](output/pdf/continuation-summary.pdf#page=4) · [Open estimate, p. 7](output/pdf/continuation-summary.pdf#page=7) · [Exact counts and samples, p. 8](output/pdf/continuation-summary.pdf#page=8) · [Where the proposals stand, p. 9](output/pdf/continuation-summary.pdf#page=9)
+
 ## Scattered runs on one integer pair
 
 [**Scattered runs on one integer pair** · PDF](output/pdf/scatter.pdf) · [LaTeX](note/scatter.tex) · [Checks](src/check_scatter.py) · [Shells](data/scatter_shells.csv) · [Runs hit](data/scatter_runs.csv) · [Rotations](data/scatter_splits.csv)
@@ -912,7 +920,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve, continuation pair counts and run counts also use OpenMP. The seventy-one research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve, continuation pair counts and run counts also use OpenMP. The seventy-one research notes, the synthesis and the continuation summary use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -931,6 +939,8 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make continuation-summary` | Render the three figures and the nine-page companion to the synthesis. |
+| `make check-continuation-summary` | Check the PDF links, figures and reported comparisons against the source tables. Requires PyMuPDF 1.24 or later. |
 | `make scatter` | Render the three figures and the 21-page paper on scattered runs. |
 | `make check-scatter` | Check the bounds, eight-row count, reference law, exact scans and cross-checks at 126 letters. |
 | `make reproduce-scatter` | Regenerate all three tables and compare byte for byte. |
@@ -1075,7 +1085,7 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make followup` | Compile the follow-up PDF. |
 | `make synthesis` | Render the nine vector illustrations and compile the single-volume PDF using ReportLab and pdfLaTeX. |
 | `make check-synthesis` | Build the volume, check source locators and PDF links, compare selected tables and replay the 140 strip contributors. This additional check needs PyMuPDF 1.24 or later and the archived source PDFs. |
-| `make note` | Render the figures and compile all seventy-one research notes and the synthesis. |
+| `make note` | Render the figures and compile all seventy-one research notes, the synthesis and the continuation summary. |
 
 ### Scattered runs and the sampling procedure
 

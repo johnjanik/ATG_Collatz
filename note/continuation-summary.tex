@@ -1,0 +1,315 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.97in,right=.97in,top=.99in,bottom=.96in,headheight=23pt,headsep=16pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,graphicx,array,booktabs,xcolor}
+\usepackage{fix-cm}\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{fancyhdr,hyperref,bookmark}
+\definecolor{ink}{HTML}{132F44}
+\definecolor{teal}{HTML}{006C65}
+\definecolor{rust}{HTML}{A44424}
+\definecolor{slate}{HTML}{435D70}
+\definecolor{hair}{HTML}{B4C6C9}
+\definecolor{pale}{HTML}{E9F5F2}
+\definecolor{sand}{HTML}{FBF1E9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdfstartview=FitH,
+ pdftitle={What survives the next two blocks?},
+ pdfsubject={Arithmetic Tensor Geometry and Collatz after the compatibility critique}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.3pt}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.115}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}ATG\quad\textcolor{rust}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\small\color{slate}Research summary\quad\textcolor{hair}{/}\quad The four-block problem}
+\fancyfoot[L]{\sffamily\footnotesize\hyperlink{overview}{Overview}\quad\textcolor{hair}{/}\quad\hyperlink{criterion}{Open estimate}\quad\textcolor{hair}{/}\quad\hyperlink{sources}{Sources}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\newcommand{\rev}{374490914bbc80fc845dc2544a6494ead47a341c}
+\newcommand{\base}{https://github.com/johnjanik/ATG_Collatz/blob/\rev}
+\newcommand{\paper}[3]{\href{\base/output/pdf/#1.pdf\#page=#2}{#3}}
+\newcommand{\dataref}[2]{\href{\base/data/#1.csv}{#2}}
+\newcommand{\review}{\href{\base/note/four-block-review.md}{four-block review}}
+\newcommand{\sheet}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[0]{#2}{toc-#1}%
+{\sffamily\bfseries\fontsize{19.5}{23}\selectfont\color{ink}#2\par}%
+{\sffamily\small\color{slate}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\take}[1]{\boxtext{pale}{#1}}
+\newcommand{\openq}[1]{\boxtext{sand}{#1}}
+\newcommand{\fig}[2]{\par\smallskip\includegraphics[page=#1,width=\linewidth]{build/continuation-summary-figures.pdf}\par{\small\color{slate}#2\par}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\wh}{\widehat M}
+\begin{document}
+\hypertarget{overview}{}\pdfbookmark[0]{What survives the next two blocks?}{toc-overview}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}What survives the next two blocks?\par}
+{\sffamily\large\color{teal}Arithmetic Tensor Geometry and Collatz after Claude's critique\par}
+
+Suppose we know how many positive integers can keep a Collatz trajectory above a growth threshold for a long time. Can we apply the same estimate again to the survivors? Claude's proposal made this the central question. Each block has $m$ steps. The four papers summarized here follow the survivors themselves, keeping every integer quotient.
+
+\take{\textbf{The absolute bound improved.} For large $m$, at most $2^{0.933472m}$ starts in $[2^m,2^{m+1})$ survive the first $2m$ steps, improving the previous exponent $0.93350281$. This bounds the four-block count too. The proof uses only early steps, so it gives no additional loss for the next two blocks.}
+
+\sub{Why the composition question matters}
+At $m=34$, sort the survivors after 68 steps by how often their input was odd. Keep those same group labels for another 68 steps. The group with at least 48 odd inputs accounts for about a tenth of the initial survivors and almost half of those left at the end.
+
+\fig{1}{Exact \dataref{four_block_shells}{shell counts}. Each bar totals 100\% of the survivors at that time. Both colors use the odd count in the \emph{first} 68 steps. Survival tests the multiplicative gain at every prefix, as defined on \hyperlink{shell}{p.~3}.}
+
+Over the next 68 steps, $2.40\%$ of the first group survived, compared with $17.41\%$ of the second. The accumulated gain at the cut changes how much a trajectory can afford to lose.
+
+\sub{What remains open}
+The papers isolate the fraction $B_m/|S|$ of eligible survivors that pass a weaker final weight test. Exponential decay of this fraction would give a further four-block saving. The latest result reduces the task to bounding how often the same pairs of positive starts agree at many separate times. That population bound, a rule for iterating it, and the exclusion of positive cycles other than the cycle through 1 all remain open.
+
+{\small\sffamily\color{slate}\hyperlink{critique}{Critique and geometry, p.~2}\quad/\quad
+\hyperlink{shell}{The argument, pp.~3--7}\quad/\quad
+\hyperlink{evidence}{Evidence, p.~8}\quad/\quad
+\hyperlink{sources}{Outlook, p.~9}}
+
+\sheet{critique}{What the geometry can tell us}{\paper{critique}{2}{Claude's critique, pp.~2--5}\quad/\quad
+\paper{proposal}{1}{Claude's proposal, pp.~1--4}\quad/\quad
+\paper{synthesis}{34}{Earlier synthesis, pp.~34--35}}
+
+Use the shortcut map $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$. A step records the parity of its input. For a word $w$ of $t$ steps with ones at $i_1<\cdots<i_v$, indexed from zero, put
+\[
+ c(w)=\sum_{a=1}^{v}3^{v-a}2^{i_a},\qquad
+                 2^tT^t(n)=3^v n+c(w).
+\]
+The word fixes one input residue modulo $2^t$ and one output residue modulo $3^v$. If $n$ realizes the word, then $n+2^tu$ has the same word and ends at $T^t(n)+3^vu$. The integer $u$ can change the very next parity.
+
+\sub{Two tests for a proposed descent argument}
+\textbf{Changing the start with the depth.} For every $t$, the positive start $2^t-1$ takes $t$ odd steps, reaching $3^t-1$. All the binary addresses are compatible. Their common $2$-adic solution is $-1$, a fixed point. No single positive integer realizes this entire infinite word.
+
+\textbf{Losing the sign.} The negative cycle $-5\to-7\to-10\to-5$ also satisfies the integer quotient identities. At every finite depth a positive representative of its binary address shares its parities and corresponding ternary residue. These two witnesses explain why a proof needs to use the chosen positive integer and its actual size.
+
+\sub{The role of the real coordinate}
+The $(2,3)$-adic solenoid $\Sigma=(\mathbb R\times\mathbb Z_2\times\mathbb Z_3)/\mathbb Z$ organizes the two residue trees and a real direction. At finite depths $k,j$ the corresponding circle has period $2^k3^j$. The positive starts select particular returns of the leaf through zero. Counting these returns requires knowing the integer label.
+
+A branch of slope $3^v/2^t$ has absolute values $2^t$, $3^{-v}$ and $3^v/2^t$ at the three places. Their product is one. For positive $n$, binary logarithms give the more specific identity
+\[
+ \log\frac{T^t(n)}{n}=
+ \underbrace{(\log 3)W_t(n)-t}_{s_t(n)}
+ +\sum_{\substack{i<t\\ T^i(n)\ {\rm odd}}}
+                  \log\!\left(1+\frac{1}{3T^i(n)}\right),
+\]
+where $W_t$ counts odd inputs. The later proofs use real size bounds, the height $s_t$ and integer spacing alongside the residue tests.
+
+\take{The question became quantitative. Among compatible finite words, how many are realized by a positive start in a specified interval, with the same high digits at every cut?}
+
+\sheet{shell}{The absolute bound and the fraction}{\review, Section 2\quad/\quad
+\paper{four-block}{1}{The four-block count, Theorems 1--2 and p.~12}}
+
+Put $\alpha=\log_2 3$, $p=1/\alpha$, and take all logarithms in base two. The shell $2^m\le n<2^{m+1}$ has $2^m$ starts. A start \emph{survives} through $t$ if $s_i(n)=\alpha W_i(n)-i\ge0$ at every $1\le i\le t$. Let $H_{m,L}$ count survivors through $Lm$ steps. The positive correction on p.~2 explains the distinction between this test and actual height.
+
+\sub{Separate the starts with a large initial gain}
+Split the $H_{m,2}$ survivors into $U$, with $W_{2m}\ge1.4m$, and the eligible set $S$, with $W_{2m}<1.4m$. Write $N=|S|$. For $n\in S$ keep the integer $Y_n=T^{2m}(n)$ and set
+\[
+ \theta=2p-0.7=0.5618595\ldots,\qquad k=\ceil{2m\theta},\qquad
+ \bb=\{n\in S:W_{2m}(Y_n)\ge k\},\qquad B_m=|\bb|.
+\]
+A four-block survivor needs $W_{4m}\ge4pm$. Subtracting its initial weight shows that every such start in $S$ belongs to $\bb$. A member of $\bb$ may fail intermediate tests. To bound $U$, the review splits at $W_m=0.67m$. Above this cut the first $m$ bits alone are rare. Below or at it, the next $m$ bits need at least $0.73m$ ones. Counting those words and their possible integer lifts gives
+\[
+           H_{m,4}\le |U|+B_m\le 2^{0.914927m+o(m)}+N\cdot(B_m/N).
+\]
+
+\sub{Where the proved improvement comes from}
+The first paper tests only four prefix heights through $m+\floor{m/3}$ steps. It bounds the number of passing words uniformly over the prescribed high input digits. Two refinements tighten the Fourier fourth moments. Averaging the remaining even part of the final geometric gap improves the ternary bound. Grouping words by the rise from their minimum lets the proof take the better of two bounds on the same integer equality before summing.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Upper exponent for the early count & One bound & Better of both\\
+\midrule
+Earlier ternary estimate & 0.93350280 & 0.93349814\\
+After averaging the gap & 0.93347579 & \textbf{0.93347167}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For large $m$ this gives $B_m\le N\le H_{m,2}\le2^{0.933472m}$ and the same upper bound on $H_{m,4}$. It proves the absolute saving proposed in the review.
+
+\openq{\textbf{Why the fraction matters.} Even $B_m=N$ would obey the absolute bound. A proof that $B_m/N\le 2^{-\varepsilon m+o(m)}$ for a fixed $\varepsilon>0$ would lower the four-block exponent to at most $\max(0.914927,0.933472-\varepsilon)$.}
+
+\sheet{forecast}{A fair comparison on an exact trajectory}{\paper{four-block}{13}{The four-block count, Corollary 10}\quad/\quad
+\paper{continuation}{6}{Signed changes on one history, Theorems 4--5 and Proposition 14}}
+
+After $m$ steps, the first $m$ parities already identify a unique start in this shell. Replacing the next block by fresh random bits would erase the condition we need to study. The four-block paper introduced a binomial tail to score actual continuations. The next paper used it to prove a result for a subset of starts.
+
+\sub{Reveal one genuine bit at a time}
+Write $Z_j=T^j(Y_n)$, $d_j=Z_j\bmod2$ and $a_j=W_j(Y_n)$. After observing $j$ continuation bits, score each start by the chance that fair bits in the remaining slots would reach the threshold. The total score is
+\[
+ K_j=\sum_{n\in S}\Prob\{\operatorname{Bin}(2m-j,1/2)\ge k-a_j(n)\}.
+\]
+It begins at $NP_m$, with $P_m$ the fair tail for $2m$ trials, and ends at $B_m$. The next bit contributes a signed amount weighted by proximity to the threshold,
+\[
+ K_{j+1}-K_j=2^{j-2m}\sum_{n\in S}(2d_j(n)-1)
+                      \binom{2m-j-1}{k-1-a_j(n)}.
+\]
+Write $h(x)=-x\log x-(1-x)\log(1-x)$. On shells with $B_m>0$, telescoping the ratios gives
+\[
+ \log(B_m/N)=-\eta m+\sum_{j<2m}\log(K_{j+1}/K_j)+O(\log m),
+ \qquad \eta=2(1-h(\theta))=0.02213914\ldots
+\]
+Thus exponential decay is \emph{equivalent} to the signed sum divided by $m$ having limit superior below $\eta$. Shells with $B_m=0$ already pass.
+
+\sub{What has been proved for a subset}
+The denominator satisfies $N\ge2^{0.79193428m-o(m)}$. For surviving prefixes of length $0.65m\le t\le0.90m$ with
+$(2p-1-0.0004)m\le W_t-t/2\le0.30m$, \paper{continuation}{7}{Theorem 5} proves a uniform bound of $2^{-0.0000035m+o(m)}$ on every forecast divided by the eligible count in that prefix. The union over these prefixes contains at least $2^{0.7654m}$ eligible starts eventually. Its share of $S$ is at most $2^{-0.02547m+o(m)}$.
+
+The proof uses the $m-t$ input bits still free after that prefix. For a fixed residue $x$ the lifts $x+2^tv$ give a progression of endpoints with step $3^{W_t}$. Once the full shell address is fixed, this averaging argument loses its free parameter.
+
+\openq{\textbf{Why the whole past matters.} Keep the last $\floor{0.12m}$ steps into the quotient exact, retain its size restrictions and follow the genuine continuation. Relaxing the earlier link to the start as in \paper{continuation}{16}{Proposition 14} admits $\floor{2^{0.8m}}$ distinct quotients that all pass. This example concerns the relaxed population.}
+
+\sheet{pairs}{How agreement between two starts helps}{\paper{continuation}{11}{Signed changes, Theorems 9 and 11}\quad/\quad
+\paper{run-agreements}{3}{Runs on two integer histories, Lemma 1 and Theorems 3--4}}
+
+The signed sum can be hard to estimate directly. If many continuations have high odd counts, their biases force some of the same positions to agree. To quantify this, retain the starts
+\[
+ G=\{n\in S:\min_{0\le j\le 2m}s_{2m+j}(n)\ge-0.74m\}.
+\]
+The removed starts contribute at most $2^{-0.00877m+o(m)}$ to $B_m/N$. We count each original start, even when trajectories merge.
+
+\sub{First count bits, then pairs of bits}
+For an ordered pair from $G^2$ let $A$ be the number of equal continuation bits. The product
+\[
+ E=\frac{1}{N^2}\sum_{G^2}(41/40)^A(39/40)^{2m-A}
+\]
+uses the same pair at every step. Expanding in the signs $2d_j-1$ gives a sum of squares. Cauchy--Schwarz bounds $|G\cap\bb|/N$ by $2^{-gm/2}\sqrt E$, with $g>0.00107734$. After the proved exclusions, the difficult contribution has distinct terminal integers and $0.513<A/(2m)<0.915$.
+
+Group continuation bits into $m$ letters $u_i=(d_{2i},d_{2i+1})$. Equality of letter $i$ means exactly $Z_{2i}(n)\equiv Z_{2i}(n')\pmod4$. Let $C$ count these agreements.
+
+\fig{2}{Two actual starts at $m=18$. The shaded letters give $C=13$ agreements in three runs. Their quotients at time 36 are $435650$ and $1452593$. At time 72 the states are $5371499$ and $221114$.}
+
+\sub{The direct collision test}
+Sample $b=\ceil{m/20}$ positions without replacement. The probability of matching all $b$ on a given pair is $\binom Cb/\binom mb$. The third paper proves
+\[
+ D_b=\frac{4^b}{N^2}\sum_{G^2}\frac{\binom Cb}{\binom mb},
+ \qquad
+ \frac{B_m}{N}\le2^{-0.00877m+o(m)}+2^{-0.001m+o(m)}\sqrt{D_b}.
+\]
+The factor $4^b$ compensates for the chance of agreement under uniform independent letters. A growth rate $\limsup m^{-1}\log D_b<0.002$ suffices for decay. The direct test gives more room than bounding $E$ first.
+
+\sheet{runs}{How many separate runs must agree?}{\paper{run-agreements}{9}{Runs, Theorems 7--8 and 13}\quad/\quad
+\paper{scatter}{5}{Scattered runs on one integer pair, Lemmas 1--8 and Theorem 9}}
+
+A stretch of $a$ matching bits forces a state difference divisible by $2^a$. At a disagreement orient the odd state as $x$ and the even one as $y$. Their next difference is $(3x+1-y)/2$, so the next run has length $\nu_2(3x+1-y)-1$, truncated to the available bits. Here $\nu_2$ counts factors of two and $\nu_2(0)=\infty$.
+
+\sub{Why long runs were easier}
+For a fixed number of prescribed intervals the $p$-adic Subspace Theorem gives separation of possible starts, subject to weight and height constraints. A linear dependence among the differences can force a longer agreement across a gap. The proof fixes its dimension first. Sampling $b$ letters may touch a number of distinct runs growing linearly with $m$.
+
+\sub{The eight-history argument}
+The latest paper uses extra histories to count how many \emph{pairs} must have many runs. Put $f=\ceil{0.61m}$. The first $f$ letters determine $Y_n$ modulo $2^{2f}$. Prefix survival gives $Y_n<2^{(1.4\alpha-1)m+3}$, so these letters identify the integer for large $m$, up to polynomially many choices for its start.
+
+In eight rows there are 28 pairwise agreement patterns. If each has at most $0.007m$ runs in the first $f$ letters, it needs at most $0.014m$ run endpoints. Those patterns determine the equality classes at each position. At most $4!=24$ letter assignments remain per position. The upper exponent for all eight rows is therefore
+\[
+  0.61\bigl(\log 24+28h(0.014/0.61)\bigr)<5.491.
+\]
+A group of $2^{0.69m}$ starts agreeing on selected positions supplies $2^{5.52m}$ ordered eight-tuples. The gap and a Ramsey argument yield many pairs with more than $0.007m$ runs while enforcing local agreement tests simultaneously.
+
+\take{\textbf{The observations themselves can be spread out.} For one explicit order and almost every random order, the upper comparison can require the selected letters to hit at least $m/50000$ distinct maximal runs of 2 to 4000 agreeing bits. The price is a subexponential factor and an exponentially small additive error.}
+
+In the random part of the test, the proof samples among a pair's matches. In the fixed part, covering spread-out positions by too few intervals determines enough bits of the second quotient to limit the partner count.
+
+\sub{Two restrictions that work together}
+At cuts about $2(\log m)^3$ steps apart, the count can retain pairs with the same odd counts and states congruent modulo $6^{\floor{(\log m)^2}}$. If $D_t=T^t(n')-T^t(n)$, then between successive cuts with common intervening weight $v$ the exact relation is
+\[
+  2^{t'-t}D_{t'}=3^vD_t+c(w')-c(w).
+\]
+The two intervening words $w,w'$ still control the offset. Congruence at the cuts does not determine how often large families can satisfy all these equations.
+
+\sheet{criterion}{The remaining population estimate}{\paper{run-agreements}{17}{Runs, Corollary 14}\quad/\quad
+\paper{scatter}{15}{Scattered runs, Theorem 11, Corollary 12 and Proposition 13}}
+
+Fix $r$ of the $b$ positions in advance, writing $J$ for that set. Complete it uniformly to a $b$-set $I$. Let $A_{n,n'}$ be the set of matching letter positions for one pair. The full mixed count is
+\[
+ M_J=\frac{4^b}{N^2}\sum_{(n,n')\in G^2}\Prob_{I\supseteq J}\{I\subseteq A_{n,n'}\}.
+\]
+At $r=0$ this is $D_b$. At $r=b$ it counts pairs in the same cell of a fixed projection. In between, one pair must pass both parts of the test.
+
+\sub{What remains after the exclusions}
+Write $\wh_J$ for the restricted count in \paper{scatter}{11}{Scattered runs, Eq.~(19)}. It imposes the short-run requirement, different terminal states, $0.287<C/m<0.87$, and the spacing and local tests in \paper{scatter}{7}{Eqs.~(12)--(17)} for a fixed interval budget. All the cut conditions on p.~6 hold on each pair.
+
+For any ordering of the $m$ positions, \paper{run-agreements}{16}{Theorem 13 of Runs} supplies a cyclic starting point such that at every split $r$ the first $r$ positions form a $J$ with
+\[
+ M_J\ \ge\ \left(\frac{|G\cap\bb|}{N}\right)^2
+               2^{0.002m-0.018r-o(m)}.
+\]
+The exponent rewards agreement less as more positions are fixed in advance.
+
+\openq{\textbf{A sufficient bound, still open.} Write $\log^+ x=\log\max(1,x)$. For some fixed $\varepsilon>0$ and every sufficiently large $m$, find one $0\le r\le b$ such that
+\[
+ \boxed{\displaystyle
+ \frac{1}{\binom mr}\sum_{|J|=r}\log^+\wh_J
+       \le 0.002m-0.018r-\varepsilon m .}
+\]
+This is \paper{scatter}{21}{Equation (39), p.~21}. It implies
+$B_m/N\le 2^{-0.00225m+o(m)}+2^{-\varepsilon m/2+o(m)}$.}
+
+\sub{Why one average would suffice}
+Swapping one fixed position changes $\log^+ M_J$ by at most two bits. Each added letter splits a cell into at most four cells. Concentration allows a single order to work at all rotations. The full and restricted mean logarithms differ by $o(m)$, so the displayed test also works with $M_J$. Even a fraction $2^{-o(m)}$ of sets $J$ beating the same threshold by a fixed linear margin would suffice.
+
+\textbf{If decay fails,} along a subsequence almost every order must sustain large counts at every rotation and split on the same passing population. At $r=b$, for any fixed $0<\delta<0.0011$, each such selection requires at least $N^2 2^{-(0.0989+\delta)m-O(1)}$ passing pairs. The contributing partners may vary between splits.
+
+
+\sheet{evidence}{What the computations show}{\dataref{four_block_shells}{Shell counts}\quad/\quad
+\dataref{run_moments}{Collision moments}\quad/\quad
+\dataref{scatter_shells}{Larger samples}\quad/\quad
+\dataref{scatter_runs}{Run counts}}
+
+\sub{Exact enumeration through $m=34$}
+At $m=34$ there are $19{,}003{,}889$ eligible starts. Of these, $2{,}608{,}705$ have at least 39 odd inputs in the next 68 steps. The observed fraction is $13.7272\%$, close to the fair binomial tail $13.7495\%$. Only $456{,}299$ of those passing starts survive every prefix through step 136. The additional $383{,}192$ survivors from $U$ bring the total to $839{,}491$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $H_{m,3}$ & Address mean & $H_{m,4}$ & Address mean\\
+\midrule
+20 & 1,922 & 2,015.56 & 620 & 696.67\\
+26 & 47,361 & 47,475.25 & 14,277 & 14,289.01\\
+30 & 441,114 & 441,070.85 & 105,965 & 106,080.20\\
+34 & 3,852,599 & 3,849,295.74 & 839,491 & 839,726.71\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison averages over all high binary addresses. It divides the exact number of surviving words of length $Lm$ by $2^{(L-1)m}$. This differs from the binomial test above. At $m=34$ the prescribed pair sample still uses just $b=2$ letters.
+
+\sub{Six larger shells, each with 4096 sampled eligible starts}
+\fig{3}{The cut is the required odd count in the next $2m$ steps. Each point divides the sampled pass fraction by the exact fair tail. Bars give pointwise 95\% Wilson intervals for the start-level fraction, scaled by the same tail. The vertical line denotes equality.}
+
+Each sample uses uniform surviving length-$m$ words with replacement, the prescribed shell bit and rejection of ineligible starts. At $m=126$, seven selected letters hit seven distinct runs in $62.71\%$ of retained matching selections. Independent uniform letters give $62.70\%$. This comparison uses the full continuation before the restrictions on p.~7. Pairs share starts, so the intervals above do not apply to this statistic. These samples cannot rule out rare groups with unusually large collision counts.
+
+\sheet{sources}{What a proof would still need}{A guide to the proposals, their status and the source papers}
+
+\sub{The next estimate concerns uneven completion counts}
+For $V_J=1+\wh_J$, specifying a uniformly chosen unused position preserves the mean of $V_J$ over completions. Its mean logarithm can fall. Write $L_r$ for the average of $\log V_J$ over $r$-sets and $k_r=L_r-L_{r+1}\ge0$. The exact identity in \paper{scatter}{17}{Scattered runs, Eq.~(36)} expresses each drop as an average relative entropy.
+
+\take{Using $\log(1+x)$ in place of $\log^+ x$ costs at most one bit. For some fixed $\varepsilon>0$ the sufficient test becomes
+\[
+     L_0-\max_{0\le r\le b}\sum_{j<r}(k_j-0.018)
+            \le (0.002-\varepsilon)m .
+\]
+One could bound the initial mass directly or show that a large initial mass forces enough unevenness as more positions are fixed. The open issue is how often all the exact integer transitions can support large matching groups at once.}
+
+\sub{Where Claude's proposals stand}
+\textbf{P1. Composition.} The four papers improved the initial count and isolated a conditional test. Even proving that test once would leave the iteration to justify. For illustration, if a factor $2^{-(1-0.933472)m+o(m)}$ held on each successive block of $2m$ steps, then after 16 whole blocks the exponent would be $1-16(1-0.933472)<0$. Integrality would force eventual zero. An escaping orbit has \paper{synthesis}{9}{arbitrarily late future minima} of $s_t$, which would supply survivors at arbitrarily large scales. The proposed $31m$ horizon would also need a rate for a final block of $m$ steps.
+
+\textbf{P2. Real height.} The proofs now use real height and spacing with the two residue trees. A general three-site tensor inequality and the earlier uniform price target of $45m+o(m)$ remain open.
+
+\textbf{P3 and P4. Escape and cycles.} Extending the \paper{proposal}{5}{first-wrap experiment} across time scales remains a separate route. Excluding divergence would still leave nontrivial positive cycles to exclude.
+
+\textbf{P5. Experiments.} The direct comparison now includes three and four blocks. The proposed transfer matrix, wider wrap tests and three-site price calculation remain distinct projects.
+
+\sub{Reading order}
+{\small
+\paper{synthesis}{85}{Original synthesis, p.~85} \quad/\quad
+\paper{critique}{1}{Claude's critique} \quad/\quad
+\paper{proposal}{1}{Claude's proposal} \quad/\quad
+\review
+
+\paper{four-block}{1}{1. The four-block count} \quad/\quad
+\paper{continuation}{1}{2. Signed changes on one history}\\
+\paper{run-agreements}{1}{3. Runs on two integer histories} \quad/\quad
+\paper{scatter}{1}{4. Scattered runs on one integer pair}
+
+\color{slate}Links point to the \href{\base/README.md}{repository at revision \texttt{3744909}}. The new comparison intervals on p.~8 use the archived counts. This summary states the results and outlines their proofs.}
+\end{document}
