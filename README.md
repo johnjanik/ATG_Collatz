@@ -1,5 +1,19 @@
 # Arithmetic tensor geometry and Collatz
 
+## Read the complete argument
+
+[**Arithmetic Tensor Geometry and the Collatz Map** · one PDF](output/pdf/synthesis.pdf) · [LaTeX](note/synthesis.tex) · [Theorem guide](note/synthesis-guide.tex) · [Figures](src/plot_synthesis.py) · [Checks](src/check_synthesis.py)
+
+This volume follows the original valuation and information-loss questions through the tensor construction, the marked $(2,3)$-adic solenoid and the first-wrap experiment. Its 86 steps include proof sketches and numerical examples. The guide locates 704 mathematical results and one reading note in the 67 source papers at [revision e520d60](https://github.com/johnjanik/ATG_Collatz/tree/e520d6070e05427e42a00d8140bc9231da90a74b).
+
+* [Pages 4–16](output/pdf/synthesis.pdf#page=4) define the three clocks and the 48-row tensor, then separate the uniform price estimate from the direct address count.
+* [Pages 17–31](output/pdf/synthesis.pdf#page=17) trace the collision, quotient, carry and matching arguments to the weighted occupancy problem.
+* [Pages 32–37](output/pdf/synthesis.pdf#page=32) recover the two residue trees and explain the extra markings that select the solenoid.
+* [Pages 38–57](output/pdf/synthesis.pdf#page=38) follow the experiment at resolution 729 to the [common-segment estimate](output/pdf/synthesis.pdf#page=57). The uniform price target and unrestricted first-wrap vanishing both remain open.
+* [Numerical summary](output/pdf/synthesis.pdf#page=60) · [Theorem guide](output/pdf/synthesis.pdf#page=61) · [Open problems](output/pdf/synthesis.pdf#page=85)
+
+## Individual research notes
+
 [Recurrence across resolutions (PDF)](output/pdf/resolutions.pdf) · [LaTeX source](note/resolutions.tex) · [Arithmetic checks](src/check_resolutions.py) · [Two-sided counts](data/resolution_cuts.csv) · [Arrival scan](data/resolution_scan.csv)
 
 [Targets near powers of three (PDF)](output/pdf/phases.pdf) · [LaTeX source](note/phases.tex) · [Arithmetic checks](src/check_phases.py) · [Ternary counts](data/phase_lifts.csv) · [Early arrivals](data/phase_targets.csv)
@@ -832,7 +846,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan and positive return sieve also use OpenMP. All sixty-five PDFs use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan and positive return sieve also use OpenMP. The sixty-seven research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -980,7 +994,9 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make lift` | Render the two panels of signed norms and compile the lifted path PDF. |
 | `make cancellation` | Render the signed profile figure and compile the winding geometry PDF. |
 | `make followup` | Compile the follow-up PDF. |
-| `make note` | Render the sixty-four vector figures and compile all sixty-seven PDFs. |
+| `make synthesis` | Render the nine vector illustrations and compile the single-volume PDF using ReportLab and pdfLaTeX. |
+| `make check-synthesis` | Build the volume, check source locators and PDF links, compare selected tables and replay the 140 strip contributors. This additional check needs PyMuPDF 1.24 or later and the archived source PDFs. |
+| `make note` | Render the figures and compile all sixty-seven research notes and the synthesis. |
 
 ### Recurrence across resolutions
 

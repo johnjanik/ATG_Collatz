@@ -453,7 +453,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1444,3 +1444,18 @@ $(PDF): note/atg-collatz.tex $(BUILD)/addresses.pdf | $(BUILD)
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/atg-collatz.pdf $@
+
+.PHONY: synthesis check-synthesis
+synthesis: output/pdf/synthesis.pdf
+
+check-synthesis: synthesis
+	$(PYTHON) src/check_synthesis.py
+
+$(BUILD)/synthesis-art.pdf: src/plot_synthesis.py data/address_counts.csv data/recurring_scores.csv data/island_cells.csv data/island_scales.csv data/resolution_scan.csv | $(BUILD)
+	$(PYTHON) src/plot_synthesis.py
+
+output/pdf/synthesis.pdf: note/synthesis.tex note/synthesis-guide.tex $(BUILD)/synthesis-art.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/synthesis.pdf $@

@@ -1,0 +1,1369 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=.97in,right=.97in,top=1.05in,bottom=1.00in,headheight=23pt,headsep=18pt,footskip=33pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,graphicx,array,booktabs,xcolor}
+\usepackage{fix-cm}\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{fancyhdr,enumitem,eso-pic,hyperref,bookmark}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{rust}{HTML}{A44424}
+\definecolor{slate}{HTML}{455F72}
+\definecolor{hair}{HTML}{B4C6C9}
+\definecolor{pale}{HTML}{EBF5F2}
+\definecolor{sand}{HTML}{FBF1E9}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,bookmarksopen=true,bookmarksopenlevel=0,pdfstartview=FitH,pdftitle={Arithmetic Tensor Geometry and the Collatz Map},pdfsubject={From parity words to the first-wrap obstruction}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.2pt}
+\linespread{1.14}
+\setlist{leftmargin=1.52em,topsep=3pt,itemsep=3pt,parsep=1pt}
+\raggedbottom
+\renewcommand{\familydefault}{\rmdefault}
+\newcommand{\partnamehere}{Orientation}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}ATG\quad\textcolor{rust}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\small\color{slate}\partnamehere}
+\fancyfoot[L]{\sffamily\footnotesize\hyperlink{contents}{Contents}\quad\textcolor{hair}{/}\quad\hyperlink{guide}{Theorem guide}}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height .45pt\hfill}}
+\newcommand{\partstart}[2]{\clearpage\renewcommand{\partnamehere}{#2}\pdfbookmark[0]{#1. #2}{part#1}}
+\newcommand{\sheet}[3]{\clearpage\hypertarget{#1}{}\label{#1}\pdfbookmark[1]{#2}{s#1}%
+{\sffamily\bfseries\fontsize{20.2}{23.2}\selectfont\color{ink}#2\par}%
+{\sffamily\small\color{slate}#3\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\take}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup}
+\newcommand{\gapbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\par\endgroup}
+\newcounter{stepno}
+\newcommand{\step}[2]{\refstepcounter{stepno}\label{st:#1}\par\smallskip{\sffamily\bfseries\color{teal}Step \thestepno\quad #2}\par\nobreak}
+\newcommand{\src}[1]{\hyperlink{n#1}{\textsf{N#1}}}
+\newcommand{\pg}[1]{\hyperlink{#1}{p.~\pageref*{#1}}}
+\newcommand{\go}[2]{\hyperlink{#1}{#2}}
+\newcommand{\fig}[2]{\par\smallskip\includegraphics[page=#1,width=\linewidth]{build/synthesis-art.pdf}\par{\small\color{slate}#2\par}}
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz}
+\newcommand{\rev}{e520d6070e05427e42a00d8140bc9231da90a74b}
+\newcommand{\dataref}[2]{\href{\repo/blob/\rev/data/#1.csv}{#2}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\cost}{\mathcal T}
+\newcommand{\VV}{\mathsf V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\II}{\mathcal I}
+\newcommand{\K}{\mathcal K}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\route}[3]{\par\noindent\makebox[.052\linewidth][l]{\sffamily\bfseries\color{rust}#1}\parbox[t]{.855\linewidth}{\raggedright #3}\hfill\hyperlink{#2}{\sffamily\bfseries\pageref*{#2}}\par}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}
+\pdfbookmark[0]{Arithmetic Tensor Geometry and the Collatz Map}{cover}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[page=1,width=\paperwidth]{build/synthesis-art.pdf}}}
+\null\vspace{1mm}\par
+{\sffamily\bfseries\large\color{teal}RESEARCH SYNTHESIS\quad\textcolor{rust}{/}\quad 01--67\par}
+\vspace{20pt}
+{\sffamily\bfseries\fontsize{33}{38}\selectfont Arithmetic Tensor Geometry\\and the Collatz Map\par}
+\vspace{7pt}
+{\fontsize{17}{22}\selectfont\color{slate}From parity words to the first-wrap obstruction\par}
+\vfill
+{\color{white}\sffamily\large\bfseries John A. Janik's Collatz program\par}
+{\color{white}\sffamily\small Synthesis of the manuscripts and the ATG\_Collatz research notes\\
+Source revision \texttt{e520d60}\quad/\quad Definitions, proof sketches, computations and open estimates\par}
+\vspace*{-4pt}
+
+\partstart{00}{Orientation}
+\sheet{contents}{How to read this volume}{A linked account of 67 notes and their manuscript background}
+The Collatz conjecture asks whether every positive integer reaches 1. Our latest question is narrower. Can many targets on a single orbit, each close to a different power of three, attract a positive fraction of starts throughout one common interval of resolutions? To see why we ask this, follow the two counts below. The first counts parity words and the second counts visits by actual integers.
+
+\route{I}{maps}{\textbf{The integer problem.} Three clocks, residue coding, a fixed character, occupation of a shell and the reduction to a single infinite word.}
+\route{II}{site}{\textbf{The tensor construction.} What sites measure, why one block is sharp, and why the second block uses 48 rows and a common shift.}
+\route{III}{signed}{\textbf{The price and the collision problem.} How cancellation, lifts, nine words, signed carries and matching lead to a weighted population question.}
+\route{IV}{probes}{\textbf{The geometry recovered from the probes.} Two residue trees, their marked solenoid, its affine branches and the limits of a manifold interpretation.}
+\route{V}{island}{\textbf{The island and the exceptional speeds.} The original 729 plot, different limits of the sample, recovery, suffixes, scales and the exceptional fractal.}
+\route{VI}{density}{\textbf{Positive returns and recurrence.} Arrival mass at one integer, phases near powers of three, intervals of resolutions, arithmetic restrictions and the last estimate.}
+\route{A}{sources}{\textbf{Sources and checks.} Manuscripts, external inputs, numerical provenance and reproducibility.}
+\route{B}{guide}{\textbf{Theorem guide.} The numbered results of each paper, in source order, with page locators and links to the full arguments.}
+\route{C}{last}{\textbf{What remains open.} The price question, first-wrap vanishing and the full integer problem, side by side.}
+
+\take{This is a mathematical synthesis with proof sketches. Step numbers are local to this volume. The small \src{01}--\src{67} links lead to the original result numbers and source pages. The guide lists 704 mathematical results and one reading note. Each title links to its paper and each discussion link returns to the corresponding argument here. Source links are pinned to the version used here. The specialized estimates retain the hypotheses of the cited results.}
+
+\sub{Three useful entry points}
+The reconstruction of the original strip is on \pg{island}. The numerical summary is on \pg{evidence}. For the exact remaining estimate start on \pg{remaining} and follow its linked definitions back through Part VI.
+
+\sheet{logical}{Which conclusions imply which others?}{Logical dependencies \quad / \quad The three questions have different quantifiers}
+\fig{2}{A solid arrow means an established implication in the cited notes. The dotted connection indicates how an estimate motivated a question. It carries no logical implication.}
+\sub{What is wrapping?}
+Mark each ordinary step by the counts of divisions and odd updates so far. Plot both counts modulo $k$. The first wrap is the time between divisions $k$ and $2k-1$. Near the original scale $729/\log_2(10^{11})\simeq19.95$, the question is whether the fraction of starts visiting a certain 30-row strip during that time tends to zero. This motivates $k\sim20\log_2 N$.
+\sub{The common issue}
+Fixing the first parity word determines low bits of an integer. Following the actual integer for longer requires its \emph{same} high bits. A free choice of high bits at every cut counts incompatible paths. The same hazard recurs when one chooses different partners, different quotients, or different successful starts at every resolution.
+
+\sub{How to interpret the evidence}
+A finite certificate can prove an asymptotic bound if an inequality propagates the verified seed to every larger depth. A table of trajectories has no such consequence by itself. A conditional deduction can be exact even when an input, such as the density of an exceptional component, is unknown.
+
+\gapbox{\textbf{Main distinction.} The best proved price coefficient here is $45.609576$ against a target of $45$. The independently proved exponent $0.93350281$ counts starts. It is the latter estimate that enters the island analysis. The final recurrence question on \pg{remaining} concerns a probability on actual positive orbits.}
+
+\partstart{I}{The integer problem}
+\sheet{maps}{Three clocks for one positive trajectory}{\src{01}, pp. 1--4\quad / \quad Janik's reduction and confinement manuscripts}
+All logarithms are to base two unless marked $\ln$ or $\log_3$. Set
+\[
+ \alpha=\log 3=1.58496250\ldots,\qquad
+ p=1/\alpha,\qquad
+ h(t)=-t\log t-(1-t)\log(1-t),\qquad d=h(p).
+\]
+Use $0\log0=0$. The entropy exponent is $d=0.9499555271\ldots$ and the critical odd frequency is $p=0.6309297535\ldots$.
+
+\sub{What counts as a step?}
+\begin{description}[leftmargin=0pt,labelsep=0pt,style=nextline]
+\item[Ordinary map] Send an even $x$ to $x/2$ and an odd $x$ to $3x+1$. At a recorded state, $E$ counts divisions already performed and $O$ counts odd updates. The island record stops before 1 or the first repeated ordinary state.
+\item[Shortcut map] Put $T(x)=x/2$ on evens and $T(x)=(3x+1)/2$ on odds. Write $W_t(x)$ for the number of odd inputs to its first $t$ steps. Primary states are $T^E x$, with $O=W_E(x)$. An odd ordinary step also gives an intermediate state before the forced division.
+\item[Syracuse map] From an odd $x_0$, write $b_j=v_2(3x_j+1)$, $B_n=\sum_{j<n} b_j$ and $x_{j+1}=(3x_j+1)2^{-b_j}$. Then $x_n=T^{B_n}x_0$. For identities concerning infinite orbits, continue even after reaching 1.
+\end{description}
+
+\step{log}{The exact height identity}
+Taking logarithms of each odd-to-odd ratio gives
+\[
+ \log(x_n/x_0)=n\alpha-B_n+R_n,\qquad
+ R_n=\sum_{j<n}\log\left(1+\frac1{3x_j}\right).
+\]
+At shortcut time $t$ the multiplicative term becomes $\alpha W_t-t$, with the same correction over the odd inputs. This separation is used throughout.
+
+\take{After $n$ odd-to-odd steps the old ordinary deficit $3O-(E+O)$ equals $2n-B_n$. The valuation excess is $B_n-n\alpha$. On the cycle through 1 the former is zero and the latter grows as $(2-\alpha)n$. A bounded two-sided discrepancy around $n\alpha$ would fail even there.}
+
+\textbf{Notation by part.} In Parts II--III, $m$ is a word length and $k$ counts its ones. Part IV uses $k$ for the binary depth. In Parts V--VI, $k$ is the grid resolution and $m=\log N$ is the log size of the sample.
+
+\sheet{word}{One word, two addresses and a quotient}{\src{01}, §§4--5\quad / \quad \src{19} on integer links\quad / \quad \src{64}, pp. 4--6}
+\step{affine}{A parity prefix is a complete binary address}
+Let $w$ be a length-$m$ binary word with ones at $0\le i_1<\cdots<i_k<m$. Its entries are the parities of the successive inputs, least time first. Define
+\[
+ Q=2^m,\quad D=3^k,\quad C(w)=\sum_{r=1}^k3^{k-r}2^{i_r},
+ \qquad Q T^m(x)=Dx+C(w).
+\]
+Composition proves the equality. Appending a zero keeps $C$ fixed. Appending a one replaces it by $3C+2^m$. In particular the word determines the residue $a_w=[-D^{-1}C(w)]_Q$, where brackets indicate the least nonnegative residue. Conversely, changing the input by $2^j$ preserves $j$ steps and changes the next state by $3^{W_j}$, an odd number. Induction proves bijectivity.
+
+\step{lift}{The exact lift keeps the same high integer}
+Set $t_w=T^m(a_w)$, with $T(0)=0$ for this calculation. Then
+\[
+   T^m(a_w+Qu)=t_w+Du,\qquad
+   t_w\equiv Q^{-1}C(w)\pmod D .
+\]
+The two addresses control entry and exit. The integer $u$ locates the actual lift. For concatenation $w=UV$ with $U$ of length $a$ and $V$ of weight $l$,
+\[
+               C(UV)=3^l C(U)+2^a C(V).
+\]
+This is the identity used later to join prefixes, middle words and tails.
+
+\sub{A running example}
+The prefix $111$ has $(Q,D,C)=(8,27,19)$ and $a_w=7$. It gives $8t_w=27\cdot7+19$, hence $t_w=26$. Its positive lifts start
+\[
+\begin{array}{r|rrrr|c}
+u& x&T x&T^2x&T^3x&\text{next word}\\\hline
+0&7&11&17&26&010\\
+1&15&23&35&53&100\\
+2&23&35&53&80&000
+\end{array}
+\]
+All three endpoints equal $26\bmod27$. Their next binary addresses differ. Keeping just one of these two labels loses information needed by the next block.
+
+\sheet{early}{What survived the first reductions}{February reduction and confinement manuscripts\quad / \quad Collected work, pp. 7--14}
+\step{peel}{A branch consumes one bit of input precision}
+The map on residues modulo $2^j$ needs $j+1$ input bits. On a given parity branch two inputs differing by $2^j$ have images differing by $2^{j-1}$ times an odd factor. Thus the lost bit is exact. In the direction of consecutive odd steps,
+\[
+       T^d(x)+1=(3/2)^d(x+1)
+\]
+as long as the $d$ inputs are odd. The run occurs precisely when $2^d\mid x+1$. Its density among integers is $2^{-d}$. This controls a single run. The harder question is how many allowed runs can concatenate at the same positive start.
+
+\sub{What the display originally suggested}
+The February work associated repeated occupation of the same finite cells with a possible information bound. Its computation through $10^{11}$ was strikingly stable. The terminating witnesses on \pg{support} show why that sample cannot certify saturation on all starts. Every fixed grid eventually fills. The moving-grid question must specify the population and how mass is measured.
+
+\step{rotation}{Remove a phase that carries no orbit information}
+In ordinary time $t$ the phase in the early condition P3 is
+\[
+             \theta_t(n)=\{t\alpha-E_t(n)\}=\{t\alpha\}.
+\]
+Since $\alpha$ is irrational, every nonzero Fourier mode has a bounded geometric partial sum. Division by the length gives equidistribution for every $n$. The orbit-dependent part of P3 is the desired deficit bound itself. The trefoil revision, Theorem 6.3, makes this explicit.
+
+\sub{The proposed operator route}
+The June dependency chart asked for a gap in a residue operator, equidistribution jointly with height, control of the law conditioned on survival, a logarithmic bound on depth, and finally extinction of stabilized residue clusters. Several arrows were sketches or open assumptions. Even the proposed passage from the valuation statement to bounded deficit used a separate exit inequality. The shell argument on \pg{shell} later shortened that route.
+
+\sheet{shadows}{From finite shadows to one fixed character}{Collected manuscripts, pp. 7--14\quad / \quad Finite Spectral Shadows, §11\quad / \quad \src{01}, §1}
+The finite spectral manuscript studies a transition operator on residue and height states. It keeps each branch synchronized with its valuation and twists the weights by a character. A coboundary twist can be removed by changing coordinates, so it must be separated before seeking decay. The manuscript reports a reduction of each surviving sector to its conductor and an untilted finite gap. The step from that gap to the empirical law of every integer is still missing.
+
+\step{tern}{Only recent valuations enter a finite ternary residue}
+Expanding $x_{j+1}=(3x_j+1)2^{-b_j}$ backwards gives, for $n\ge r$,
+\[
+ x_n\equiv\sum_{h=1}^r3^{h-1}2^{-(b_{n-1}+\cdots+b_{n-h})}\pmod{3^r}.
+\]
+In particular the quadratic character at the next odd state is $(-1)^{b_j}$. The spectral manuscript identifies this parity direction as a coboundary in the synchronized system. The quadratic sector therefore shares the principal magnitude. Its rotation is compatible with a gap in every other sector outside the principal one.
+
+\step{character}{A modulus-nine statistic with a uniform margin}
+Choose $\chi(2)=e^{-\pi i/3}$ on the units modulo 9. Along each odd step the product $\chi(x_{j+1})\overline{\chi(3x_j+1)}$ is $e^{\pi i b_j/3}$. Project it to
+\[
+ f(b)=2-\cos(\pi b/3)-\sin(\pi b/3)/\sqrt3 .
+\]
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$b\bmod6$ &1&2&3&4&5&0\\\midrule
+$f(b)$ &1&2&3&3&2&1\\
+$63$ times geometric mass &32&16&8&4&2&1\\\bottomrule
+\end{tabular}
+\end{center}
+For $\Pr(b=j)=2^{-j}$ the mean is $5/3$. Since $f(b)\le b$ and all odd states of an orbit avoiding 1 are at least 7, multiplication of the step ratios gives
+\[
+ \limsup_n n^{-1}\sum_{j<n}f(b_j)\le\log(22/7)<5/3.
+\]
+The margin is $0.01458997\ldots$. On reaching 1 the mean tends to 2. This is an exact detector. To prove convergence by it, one must still rule out the lower average on every positive orbit.
+
+\sheet{shell}{A deterministic count on one orbit}{\src{01}, Proposition 2 and Corollary 3\quad / \quad \src{65}, Theorem 15}
+\step{shell}{Occupancy of a dyadic shell}
+On an infinite shortcut orbit $(y_i)$ with no repetitions, or one minimal cycle, let $N_m$ count visits to $[2^{m-1},2^m)$. Then
+\[
+ N_m\le\sum_{3^k+(3/2)^m>2^{m-1}}\binom mk
+       \ll \frac{2^{dm}}{\sqrt m},\qquad 0\le k\le m.
+\]
+Indeed take all indices below $2^m$. Those whose $m$-step image is below $2^{m-1}$ inject into all visits below that smaller threshold. Subtraction leaves at least $N_m$ starts with a large image. The shift is a permutation on a cycle. A finite segment incurs at most $m$ end indices.
+
+For the remaining starts, the additive term after division by $2^m$ is bounded by $(3/2)^m-1$ by iterating the larger branch. Each start below $2^m$ gives a different word. Thus its weight must satisfy the displayed inequality. The threshold is $pm-O(1)$, above $m/2$. A geometric tail comparison and Stirling's formula give the estimate.
+
+\step{correction}{The correction on every nonrepeating orbit is summable}
+For $s>d$ the shell estimate implies $\sum_i y_i^{-s}<\infty$. In particular
+\[
+       R_\infty\le(3\ln 2)^{-1}\sum_j x_j^{-1}<\infty .
+\]
+Distinct positive integers leave every bounded set. Step~\ref{st:log} gives $B_n-n\alpha\to-\infty$ on a nonperiodic orbit. On a cycle of $P$ odd steps the period excess is
+\[
+          B_P-P\alpha=\sum_{j<P}\log(1+1/(3x_j))>0,
+\]
+so the cumulative excess tends to $+\infty$ after eventual entry into a cycle.
+
+\take{The original drift argument needed control of the additive correction on an individual path. Counting actual distinct states supplies it. No law of independent valuations has been assumed. Both a very slow escape and an escape with positive linear log gain are consistent with this estimate.}
+
+\sheet{srce}{Real convergence and binary realization}{\src{01}, §§3--4 and 9\quad / \quad Collected manuscripts, paper 5, Problem 1}
+\step{srce}{Qualitative stabilized residue cluster extinction}
+For an infinite word $b_j\ge1$ let
+\[
+ A_n=\sum_{j<n}3^{n-1-j}2^{B_j},\qquad
+ S_n=A_n/3^n,\qquad
+ a_n=[3^{-n}(2^{B_n}-A_n)]_{2^{B_n+1}}.
+\]
+The congruence $3^nx_0+A_n\equiv2^{B_n}\bmod 2^{B_n+1}$ expresses oddness at the $n$th exit. The compatible least residues stabilize at a positive integer precisely when this integer realizes the word.
+
+Qualitative SRCE forbids such stabilization with $\sup_n(B_n-n\alpha)<\infty$. By Step~\ref{st:correction} this is equivalent to eventual periodicity for every positive start. For this implication one no longer needs the old exit hypothesis. Excluding other positive cycles is a separate condition for Collatz.
+
+\step{series}{The same series at two places}
+A positive nonperiodic orbit exists if and only if a valuation word makes
+\[
+                 \sum_{j\ge0}2^{B_j}/3^{j+1}
+\]
+converge over $\R$ and have $2$-adic sum $-x_0$ for some positive integer $x_0$. In the forward direction,
+$x_0+S_n=2^{B_n}x_n/3^n=x_0\,2^{R_n}$.
+The real sequence converges and the binary one tends to zero. Conversely the first omitted term of the binary sum forces $v_2(x_0+S_n)=B_n$. The reconstructed $x_n$ are positive odd integers. A positive cycle would force real divergence by the period excess.
+
+\sub{The counting formulation}
+Put $s_t=\alpha W_t-t$. On an escaping orbit $s_t\to+\infty$, including between odd states. Start at a future minimum. Every prefix there has nonnegative gain, and arbitrarily large starts of this kind exist. Conversely a positive integer with all these prefix gains nonnegative cannot enter a cycle.
+
+\gapbox{The infinite question is whether a nested sequence of surviving words can belong to the same ordinary positive integer. Realization of each finite word separately is automatic.}
+
+
+\partstart{II}{The tensor construction}
+\sheet{site}{What a site measures}{Arithmetic Tensor Geometry, §§6--20 and 24--28\quad / \quad \src{01}, §§5--7}
+A tensor is an array with a choice of vector space for each index. The choice of \emph{site} specifies which indices can be acted on together. Factors at one site may be combined. A restriction applies one linear map at each site. It can rename, select or combine local labels without sending a remote label for free.
+
+\step{price}{Calibrate geometry with a shared label}
+A wire of size $r$ is $I_r^{AB}=\sum_{i=1}^r e_i^A\otimes e_i^B$. A compatible functional $\mathsf H$ assigns it $d(A,B)\log r$ bits. In particular $\mathsf H(I_2^{AB})$ measures the distance. Functionals decrease under local restriction and add on products. We use the ATG rules of the supplied exposition and take $\calP$ to be the supremum of the compatible values at the stated placement.
+
+At two unit-separated sites the value is log rank, since row and column operations turn a matrix into an identity on its support. At the vertices of a unit equilateral triangle the width $\Delta$ is half the perimeter, $3/2$. A label shared by all three sites has value $\Delta\log r$. For alternative constructions on the same three sites,
+\[
+ \calP\left(\sum_i Z_i\right)
+       \le \Delta\log\sum_i 2^{\calP(Z_i)/\Delta}.
+\]
+First use the direct-sum rule for one functional. Identifying the blocks by local maps gives the sum. Taking the supremum gives the displayed upper bound. Different summands need not maximize the same functional.
+
+\sub{Where arithmetic enters}
+We can work with exact integer arrays or compare an integral lift modulo two. A minor that is an identity modulo two has odd determinant and full ordinary rank. In the approximate version, suppose the selected identity is $I=Z^\prime+G+L$, the approximant has dyadic denominator $2^b$, $G$ is divisible entrywise by $2^q$, $b/q=o(1)$, and $\|L\|_F=o(\|I\|_F)$ in Frobenius norm. The two-error comparison of \src{01}, p. 8, then loses $o(m)$ bits at the formats here. All three controls must hold after selection. A small error on the full tensor could erase the entire $u=1$ slice.
+
+\take{The placement of the three tensor factors is an experimental choice. Later, a different family of two-site probes will measure the geometry of the affine branches themselves.}
+
+\sheet{oneblock}{The first block saturates the entropy bound}{\src{01}, Proposition 4\quad / \quad First block length $m$, weight $k$}
+Write $W_w(i)$ for the number of ones among the first $i$ letters. A word survives if every multiplicative prefix gain is nonnegative. Set
+\[
+ \WW_m=\{w:\alpha W_w(i)\ge i\ (1\le i\le m)\},\qquad
+ A_k=\{a_w:w\in\WW_m,\ W_w(m)=k\}.
+\]
+Survival guarantees that every primary state in the block is at least the start. To prove the converse one must control the positive correction.
+
+\step{rotate}{Upper and lower counts have the same exponent}
+The final weight gives $|\WW_m|\le\sum_{k\ge pm}\binom mk$. At $k=\ceil{pm}$ rotate a word to begin at a minimum of the partial sums of $\alpha w_i-1$. Its total is nonnegative, so every prefix of this rotation survives. At most $m$ original words give any one rotation. Consequently
+\[
+                \binom m{\ceil{pm}}/m\le|\WW_m|=2^{dm+O(\log m)} .
+\]
+
+\step{three}{The arithmetic labels can be read at three sites}
+Just before the $r$th one, $i_r\le\alpha(r-1)$. Therefore $C(w)/D=\sum_r2^{i_r}3^{-r}\le k/3$. At fixed weight different words have different $C(w)$, since $C(w)\bmod Q$ determines the initial residue. Fixing $t_w\bmod D$ fixes $C(w)\bmod D$, leaving at most $1+\floor{k/3}$ possibilities.
+
+Form the three-site array
+\[
+ L_{m,k}=\sum_{w\in\WW_m,\ |w|_1=k}
+       e_{a_w}\otimes e_w\otimes e_{[t_w]_D}.
+\]
+Selecting one word per exit label by its word index gives a diagonal tensor with $2^{dm-O(\log m)}$ entries at critical weight. The sum of the original simple tensors gives the reverse estimate. Hence
+\[
+                \calP(L_{m,\ceil{pm}})=\tfrac32 dm+O(\log m).
+\]
+Every selected word occurs at the ordinary positive integer $Q+a_w$. Any further saving has to use information beyond that single block.
+
+\sheet{tensor}{The same address in all 48 rows}{\src{01}, §6\quad / \quad \src{02}, Proposition 1}
+\step{construction}{Build the two-block tensor}
+Let $Y$ be the residues $v\in[0,Q)$ satisfying $\alpha(k+W_j(v))\ge m+j$ for every $1\le j\le m$. These are continuations allowed by the first weight, including any surplus it supplies. Put
+\[
+ M_u(a,v)=\ind\{v\equiv T^m(a)+3^ku\pmod Q\},\qquad a\in A_k,\quad v\in Y .
+\]
+Let $h_{u,k}$ count its ones and put $h_u=\sum_k h_{u,k}$. Each $2m$-letter surviving word has one starting residue modulo $2^{2m}$, so $\sum_u h_u=|\WW_{2m}|$. The actual shell $[Q,2Q)$ prescribes $u=1$.
+
+On one unit equilateral triangle group all row indices at the first site, all column indices at the second, and the address at the third. The resulting tensor is
+\[
+                \mathcal{A}_{m,k}=\sum_{u=0}^{Q-1} M_u^{\otimes48}\otimes e_u .
+\]
+The choices within a slice are a Cartesian power. They use a single upper address. Giving each row its own address would change the tensor.
+
+\sub{Remove the repeated endpoints}
+Rows with the same $x=[T^m(a)]_Q$ agree for every $u$. One can select a single representative or restore the duplicates by a local linear map. Set $X$ equal to the distinct such endpoints and relabel $s=[3^ku]_Q$, a permutation of the shift labels. Then
+\[
+ R_s=X\cap(Y-s),\qquad r_s=|R_s|,\qquad
+ \mathcal{A}_{m,k}\ \simeq\
+ \sum_s\sum_{\mathbf x\in R_s^{48}}
+ e_{\mathbf x}\otimes e_{\mathbf x+s}\otimes e_s .
+\]
+Here $\mathbf x+s$ adds $s$ to every coordinate modulo $Q$. For each $s$ the compressed matrix is a partial permutation of rank $r_s$.
+
+\gapbox{\textbf{Uniform price problem.} Is $\calP(\mathcal{A}_{m,k})\le45m+o(m)$ for all $p\le k/m\le .636$, with a single sublinear error independent of the weight?}
+
+\sheet{moment}{Why the numbers are 48, 32 and 45}{\src{01}, Propositions 5--6\quad / \quad \src{02}, §§2--6}
+\step{mom}{An upper bound and a necessary slice bound}
+Project onto one shift to recover an identity of rank $r_s^{48}$. Applying the sum rule in the other direction gives
+\[
+  48\log\max_s r_s
+    \ \le\ \calP(\mathcal{A}_{m,k})\
+    \le\ \tfrac32\log\mathcal U,\qquad \mathcal U=\sum_s r_s^{32}.
+\]
+The exponent $32=48/(3/2)$ comes from the width. The sufficient sum exponent is $30=45/(3/2)$. At the critical weight the mean rank is $2^{(2d-1)m+o(m)}$ by endpoint multiplicity. Convexity therefore costs at least $1+32(2d-1)=29.79715\ldots$ in the log sum per $m$. There is little room for concentration.
+
+\step{address}{What a price of 45 would imply}
+A fixed column at a shift fixes $t_a\bmod Q$. The range $0\le t_a\le2D$ and the bound on $C(w)/D$ show that at most $(1+k/3)(1+2D/Q)$ rows can share that column. For $\sigma=k/m$ in the stated interval the price target would give
+\[
+       m^{-1}\log h_{u,k}\le45/48+\alpha\sigma-1+o(1)<.946+o(1).
+\]
+For larger weights $h(\sigma)\le h(.636)<.945954$. Sum over weights. This proves the proposed implication for $\max_u h_u$. The direct count on \pg{address} has since surpassed that consequence.
+
+\sub{An exact failed construction}
+The integral replacement $\binom{t_a+Du-v+Q-1}{Q-1}$ has the required parity by the binary digit criterion. At $u=1$ a minor of size $2^{dm-O(\log m)}$ has positive determinant by ordered disjoint lattice paths. Thus the lifted tensor costs at least $48dm-O(\log m)$, too much. Correct congruences alone do not control the geometric price.
+
+\take{Shift ranks lose the overlap between different row and column sets. The comparison tensors of \src{02} have identical slice ranks and prices on opposite sides of $45m$. They are general shift tensors, outside the genuine Collatz construction.}
+
+\sheet{group}{Paying once for overlapping shifts}{\src{02}, Theorem 9\quad / \quad \src{03}, Theorems 4--5 and Corollary 6}
+\step{overlap}{Optimize groups of shifts across tensor powers}
+Let $C_s=R_s+s$. Choose nonnegative weights $b_s$. For every row set $A$ and every column set $B$ require
+\[
+    \sum_{s:R_s\subseteq A} b_s\le |A|^{96},
+    \qquad \sum_{s:C_s\subseteq B} b_s\le |B|^{96}.
+\]
+Write $\Lambda=\max\sum_s b_s^{1/3}$. Singleton restrictions give $\Lambda\le\mathcal U$. For the grouping method of \src{02} the optimized price is $\tfrac32\log\Lambda+O(\log(m+1))$. The exponent 96 reflects two copies of the 48-row budget in that construction.
+
+Define $E_m=\log\mathcal U-30m$ and $\mathcal O=\log(\mathcal U/\Lambda)$. The grouping estimate succeeds precisely when $E_m-\mathcal O\le o(m)$ uniformly. This can hold even if the rank moment alone exceeds its target.
+
+\step{decode}{A different bound measures what one side can decode}
+Draw $S$ with probability $r_s^{32}/\mathcal U$. Conditional on it, take a uniform tuple $A\in R_S^{48}$ and let $B=A+S$. Write $\mathcal L_{\rm dec}=\max\{H(S\mid A),H(S\mid B)\}$ in bits. The decoding argument gives the lower side of
+\[
+ E_m-\mathcal L_{\rm dec}
+      \le \tfrac23\calP-30m
+      \le E_m-\mathcal O+O(\log(m+1)).
+\]
+Small conditional uncertainty allows many disjoint restrictions even under integral lifting. An upper bound on $\mathcal L_{\rm dec}$ serves a different purpose from a lower bound on grouping savings.
+
+For a quick interpretation, a deterministic row tuple revealing $S$ gives $H(S\mid A)=0$. If the column tuple also reveals it, the lower estimate already reaches the rank moment. Overlap can only help the upper estimate when some ambiguity survives.
+
+\sub{A resolved finite example}
+At $(m,k)=(19,12)$ enumeration of shifts and their intersections gives
+\[
+  336.1898<\calP\le P_{\rm grp}<336.2243,\qquad
+                   336.2229<P_{\rm grp}.
+\]
+This brackets an actual price at one finite size. Its ratio to $m$ need not be representative at large $m$.
+
+\sheet{address}{A direct bound for prescribed upper bits}{\src{08}, Corollary 7\quad / \quad \src{19}, Theorem 14\quad / \quad \src{29}, p. 28}
+\step{direct}{A count that does not need the conjectured price}
+At every upper address, including 1, and summing across weights, the repository proves
+\[
+         \limsup_{m\to\infty}\frac1m\log\max_u h_u
+                 <\beta,\qquad \beta=.93350281 .
+\]
+The proof separates the first endpoint and continuation distributions. It bounds the cost of conditioning on a critical weight by a change of Bernoulli bias, and controls the remaining convolution by binary and ternary fourth moments. This estimates a fixed translate directly. The exponent does not follow by inserting the present price into Step~\ref{st:address}.
+
+For the numerical substitution set $c_0=.6309297$, $\tau=1295/2048$, $\kappa_t=D_2(p\Vert t)$, where $D_2$ is binary relative entropy in bits. Use $c_3=.001409223$ and $c_2(c_0)=.000005324$ from the ternary and binary estimates. With $\beta_{c_0}=pc_3+4(\kappa_\tau-\kappa_{c_0})$ the certified upper exponent is
+\[
+     \frac{4(d+\kappa_{c_0})-1+(3\beta_{c_0}+c_2(c_0))/4}{3}<\beta .
+\]
+The fourth-moment argument and the bias ranges are in \src{19} and \src{29}.
+
+\fig{3}{Exact counts from the \dataref{address_counts}{address table}. Each plotted quantity is normalized by $|\WW_{2m}|/2^m$. At $m=22$ the $2^{22}$ addresses have between 19,364 and 20,399 starts. The normalized 32nd root is $1.000455\ldots$. Finite near-uniformity supplies no bound on every later address.}
+
+\sheet{pricebound}{The best uniform price in the notes}{\src{34}, Theorem 10\quad / \quad \src{39}, Theorem 7\quad / \quad \src{57}, Theorem 15}
+\step{certificate}{A verified increment that propagates to all depths}
+At bias $.59805$ let $f_j$ be the density relative to uniform of the input residue induced by independent parity bits. Put $K_j(y)=\E_x f_j(x)f_j(x+y)$ and $M_j=\E_y K_j(y)^{18}$ modulo $2^j$. For opposite shifts take the mean $a$ and the absolute half-difference $b$ of their correlations. Sort the two lists separately within each binary valuation. The average increment is majorized using
+\[
+          \Phi(a,b)=\tfrac12((a+b)^{18}+(a-b)^{18})-a^{18}.
+\]
+All coefficients are nonnegative. The renewal inequality bounds $M_{s+j}-M_{s+j-1}$ by $M_s B_j^*$, with $B_j^*$ the paired average. If $B_j^*\le(\xi-1)\xi^{j-1}$, induction gives $M_l\ll\xi^l$ for every $l$.
+
+The exact circular correlation of an upward-rounded density at $2^{26}$ inputs gives $B_{26}^*<.16670257485$. Seven-level propagation to 257 gives $b_{257}<.01116755529$ with $\xi=1.00400943346$. The resulting $\log\xi<.0057728247$ enters the high-digit estimate.
+
+\step{uniform}{Combine unions and an eighteenth moment}
+Let $U$ bound the log rate of the sum of 96th powers of the row unions at the cut $\floor{\alpha\floor{k/3}}$, and $v_{18}$ that of $\sum_s r_s^{18}$. The interpolated grouping estimate is
+\[
+ \frac{\calP}{m}\le\frac32\frac{14U+64v_{18}}{78}+o(1)
+                \le 45.609576+o(1).
+\]
+The certified expression increases in $\sigma$ and is below $45.60957593$ at $.636$. The exact substitutions are on pp. 20--23 of \src{57}. The finite certificate propagates through inequalities that hold at every later depth.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Source&\src{29}&\src{32}&\src{33}&\src{34}&\src{39}&\src{57}\\
+Upper coefficient&45.61559&45.612513&45.611168&45.609595&45.609590&45.609576\\\bottomrule
+\end{tabular}
+\end{center}
+\gapbox{The target is still $45$. A separate prefix certificate gives the strict inequality $\calP<45m$ at all 444 admissible pairs through $m=419$ (\src{05}, Theorem 8). Fixing that prefix length permanently cannot give the desired uniform bound.}
+
+
+\partstart{III}{The collision and matching estimates}
+\sheet{signed}{What the next binary digit changes}{\src{02}, Eq. (8)\quad / \quad \src{03}, Theorem 3\quad / \quad \src{04}, Theorems 3--5}
+\step{signed}{A signed martingale on the shifts}
+Under a uniform shift write $F_j(z)=\E(r_s\mid s\equiv z\bmod 2^j)$. Thus $F_0=|X||Y|/Q$, $F_m=r$ and the two child values are $F_j\pm D_j$, where
+\[
+ D_j(z)=\tfrac12(F_{j+1}(z)-F_{j+1}(z+2^j)).
+\]
+For a viable continuation prefix of weight $w$ let $W(j,w)$ count its legal completions, zero after failure. The recursion adds the two child counts. Put $\Delta_{j,w}=W(j+1,w+1)-W(j+1,w)$. Toggling the next input bit flips the next parity. Hence
+\[
+ D_j(z)=2^{j-m}\!\!\sum_{x\in X,\ x+z\ {\rm viable\ to}\ j}
+        (-1)^{T^j(x+z)+1}\Delta_{j,W_j(x+z)} .
+\]
+Conditional expectation contracts $L^{32}$. Conversely, sum the signed increments and use the triangle inequality. The rank-moment target is therefore equivalent to $\max_j\|D_j\|_{32}\le2^{29m/32+o(m)}$ under uniform probability. The initial mean fits the same budget in this weight range.
+
+\step{residual}{Averaging controls a projection, leaving a signed residual}
+The early range advances from $.0214m$ to $.0453m$. Averaging endpoint mass along ternary progressions extends the estimate when $j-i\alpha\le .0453m$, at the cost of averaging $i$ ternary digits. Subtract this prediction and treat words with large intermediate growth separately. Write $Z_j$ for the remaining signed increment.
+
+The grouping question reduces to sets $S$ where $Z_j\ge2^L$ and every subset $U$ uses at least $2^L|U|^{1/96}$ rows and as many columns. The needed bound is $2^{32L}|S|\le2^{30m+o(m)}$. A failure would require repeated positive gains on the same shifts. At $(19,12)$ and level 15, averaging nine trits leaves relative norm $.091269$ out of an original $.091389$. The projected norm alone can hide nearly all the imbalance.
+
+\sheet{ninth}{From 32 powers to nine endpoints}{\src{05}, Theorems 1, 4--5 and Corollary 6\quad / \quad \src{06}, Theorems 1, 2 and 4}
+\step{ninth}{A sufficient collision estimate}
+Use $a_*=h(k/m)$, $h_*=\floor{a_*m}$ and let $n_b(c)$ count distinct $x$ in $X$ congruent to $c\bmod 2^b$. For this section $h_*$ is called entropy depth. Define
+\[
+ T_9(b)=\sum_{c\bmod 2^b} n_b(c)^9 .
+\]
+This counts ordered choices, including repetitions. The moment comparison of \src{05} gives the following \emph{sufficient} chain, uniformly over the weight range,
+\[
+ \begin{aligned}
+ T_9(h_*)&\le 2^{(a_*+.001)m+o(m)}
+   &&\Longrightarrow\ \mathcal U\le 2^{29.99984m+o(m)}\\
+   &&&\Longrightarrow\ \calP\le45m+o(m).
+ \end{aligned}
+\]
+The comparison groups shifts with common low bits and bounds the union of their rows using class occupancies. One can charge the first crossing of a rank level only once. Repeated large relative jumps cost additional mass. A long series of smaller gains motivates counting collisions directly.
+
+\step{psi}{Remove the tightly related pairs}
+For a nonzero integer $n$ set $\operatorname{sm}(n)=2^{v_2(n)}3^{v_3(n)}$ and $\operatorname{core}(n)=|n|/\operatorname{sm}(n)$. Choose one input per distinct row, with integer endpoint $t$. For pairwise differences use
+\[
+ \Psi=\frac{\operatorname{core}(\Delta t)\,|\Delta C|}
+                 {D\,\operatorname{sm}(\Delta x)}.
+\]
+The subspace theorem at the real, binary and ternary places gives $\Psi\ge2^{-o(m)}$. For $G_9$ counting distinct ordered nine-tuples with $\Psi>2^{m/8000}$ on all 36 pairs, the stronger counting argument gives
+\[
+ G_9(b)\le T_9(b)\le2G_9(b)+|X|\,2^{.001m+o(m)} .
+\]
+At critical weight the basic upper exponent $1.330276$ still exceeds the sufficient $.950956$ approximately. The subspace argument supplies no practical onset length. The finite exclusions are separate calculations.
+
+\sheet{common}{The remainder all nine lifts must share}{\src{06}, Proposition 8\quad / \quad \src{07}--\src{11}}
+\step{common}{Restore the dropped remainder}
+Put $H=2^{h_*}$, $A=QH$ and write $t=c+Hv$, $0\le c<H$. Compute
+\[
+ Qc=Da_0+\phi,\qquad Av=Dz_v+r_v,\qquad 0\le\phi,r_v<D .
+\]
+Since $Qt=Dx+C$, for an integer $j$,
+\[
+              x=a_0+z_v-j,\qquad C=\phi+r_v+Dj.
+\]
+A tuple of nine in one class has a single pair $(a_0,\phi)$. The lift indices are distinct modulo $Q/H$ when the rows are distinct. Assigning different remainders after an intermediate cut changes the search.
+
+At critical slope one relaxation loses only $2^{o(m)}$. Near $\sigma=.636$, dropping the remainder in that same search gives an excess exponent of at least $.0248624$ over $a_*$, against a budget of $.001$. The repair retains leading bits of $\phi/D$ together with a quotient interval.
+
+\step{shared}{Condition on one common digit}
+At a given low residue each lift specifies a prefix and a translate of a suffix set. Center the nine indicators at their own means, then sum their product over the \emph{same} high digits. A fresh bit offers a column of parity outcomes or its complement. If one choice has $w$ ones, either choice gives $w(9-w)$ disagreeing pairs. The signs still depend on the incoming carries.
+
+\src{09} controls the part with at least 17.98 disagreements per step on average out of 36. Its critical ninth-moment exponent falls below $1.275996$. \src{10} keeps signed additions in short windows and the true last quotient, lowering the exponent below $1.25812$. \src{11} tests all lift indices across those windows. A product of separate local upper bounds can still discard digits of the path.
+
+\gapbox{The finite searches in \src{06} give at most eight distinct rows per entropy-depth class through $m=84$, and no nine passing all 36 pair tests through $m=114$. Neither statement says that the ordinary ninth moment is zero.}
+
+\sheet{quotient}{Why the quotient must survive every cut}{\src{12}, Theorems 2--4 and Proposition 5\quad / \quad \src{13}--\src{16}}
+\step{product}{A failed sufficient inequality}
+Let a profile $\pi$ specify the cut positions $s_i$ and cumulative weights $W_i$. For nine fixed lift indices $\mathbf v$, write $K_i(\mathbf v)$ for the count satisfying the local tests of block $i$ in \src{11}. The proposed estimate on $\sum_{\mathbf v}\prod_i K_i(\mathbf v)$ fails even with the same nine lifts throughout. At minimum weight a midpoint cut admits profiles of size at least $N2^{.3561m-o(m)}$ in that product, compared with $N2^{.289m+o(m)}$ for the exact count and a target of $N2^{.001m+o(m)}$. Here $N$ is the least power of two above $(1+k/3)D$.
+
+\step{transition}{An exact scalar transition replaces local agreement}
+Define
+\[
+ V=\floor{\frac{D+\floor{kD/(3Q)}}{H}},\quad R_v=[Av]_D,\quad |v|\le V.
+\]
+Let $Z(t)$ count the pairs $(w,v)$ at profile $\pi$ with integer $C(w)-R_v=t$. Then
+\[
+       \sum_t Z(t)^9=\sum_{w,v} Z(C(w)-R_v)^8 .
+\]
+Anchor one pair and choose eight ordered partners. For each proposed partner $(w',v')$, start $q_0=R_{v'}-R_v$. Let $P_i$ be the link of the local word with positions restarted at zero, $B_i=s_{i+1}-s_i$. At each block require
+\[
+      q_i=3^{k-W_{i+1}}(P_i'-P_i)+2^{B_i}q_{i+1},
+           \qquad q_{\rm end}=0 .
+\]
+The incoming quotient fixes the partner link modulo $2^{B_i}$, hence at most one admissible block. Division determines the next integer. Telescoping proves exact equivalence to $C(w')-C(w)=q_0$.
+
+\sub{Survival changes the prediction}
+All lifts still alive at a prefix and those that reach the terminal equality have different conditional laws. \src{14}--\src{16} compare those laws, restart sign predictions and require overlapping suffixes to come from one word. Counting a positive increment supported by lifts that later disappear overstates their contribution.
+
+\sheet{bin}{From a translated tail to a bin}{\src{16}--\src{21}\quad / \quad \src{57}, pp. 2--3}
+At a middle cut, the fixed prefix supplies an offset. A success is membership in a translate of the set of permitted completions. The anchor must meet many such tests at once. The high multiplicity levels admit entropy bounds. Scattered levels require keeping the exact end condition.
+
+\step{bin}{An exact division of the link}
+For the following critical-weight problem take $k=\ceil{pm}$,
+$r=\floor{\log_3(2V+1)}$, $G=3^r$, $R=D/G$ and $J=\log G$. Divide
+\[
+        [A^{-1}C(w)]_D=Gz(w)+\nu(w),\qquad 0\le\nu<G.
+\]
+The integer $z$ is the bin and $\nu$ the remainder. Here $\log R=h_*+O(1)$ and $J=(1-d)m+O(1)$. A set of $R2^{-b}$ bins containing at least $2^s$ words each contributes at least $R2^{9s-b}$ ordered nine-tuples. This explains the test $9s-b\le .001m+o(m)$ in the normalized count.
+
+\step{convolution}{How a prefix meets a suffix}
+Split $w=UT$ after $a$ steps, with weights $w_0$ and $q'=k-w_0\ge r$. Put $P=3^{w_0}$, $B=3^{q'-r}$ and
+\[
+ \begin{aligned}
+ {}[A^{-1}2^a C(T)]_D&=3^{q'}h_T+l_T,\qquad 0\le l_T<3^{q'},\\
+ u_U&=[A^{-1}C(U)]_P,\qquad c_T=\floor{l_T/G}.
+ \end{aligned}
+\]
+The concatenation rule gives $z=c_T+B[u_U+h_T]_P$. When fixed boundary data allow the two lists to combine freely, $f(u)=\#\{U:u_U=u\}$ yields
+\[
+                F_{c+Bv}=\sum_{T:c_T=c} f([v-h_T]_P).
+\]
+The count depends on simultaneous alignments of shifts. At $a=\floor{\lambda m}$, $0<\lambda<d$, critical prefix weight, the mean suffix population per low class is already $2^{(1-d)a+O(\log m)}$. A bound using the product of two separate maxima misses that alignment.
+
+\sheet{kink}{Repeated patterns and the apparent bend}{\src{21}--\src{23}\quad / \quad The finite experiment revisited}
+\step{differences}{Record eight signed differences}
+For a tuple of nine words in one bin, choose slot zero as anchor. Record the differences $C(w_i)-C(w_0)$, or their finer piecewise versions when the profile specifies them. A second tuple has the same eight integer differences exactly when one common translation sends all nine links of the first to the second. The number of such pairs is a sum of squares of pattern multiplicities.
+
+A useful weight must also ask how often the anchor gives all nine prescribed weights, every prefix-survival test and the exact terminal quotient. A large unrestricted count can come from words of the wrong weight. This distinction explains a conspicuous feature of the finite data.
+
+\fig{4}{The \dataref{recurring_scores}{220 sorted pattern ratios} from \src{22}. The last five ranks are enlarged at right. Each rank denotes a different pattern at the same length and parameter.}
+
+\sub{What caused the jump?}
+The ratios at ranks 216, 217 and 218 are about 6.101, 6.513 and 6.920 million. One anchor at 218 contributes 1.183 million. Every one of its nine odd counts exceeds 14. Imposing the exact weight 14 makes all eight highest ratios equal to 2 in the controlled comparison in \src{23}.
+
+The tilt sweep changes the maximizing pattern near $.50160879$ and $.63465199$. Those are finite switches. The experiment has no length limit that establishes a phase transition. In the reduced example all 935 survivors pass the terminal equality. Across these patterns the joint probability including survival and the terminal test ranges from $1.902\cdot10^{-7}$ to $7.387\cdot10^{-7}$ at the original tilt. A different example in the same paper retains four of eight at that equality and three after the bin test.
+
+\sheet{renew}{What a common translation must preserve}{\src{24}--\src{29}\quad / \quad Higher energies, carries and renewal positions}
+\step{energy}{Count common translations with their multiplicities}
+For finite $A$ let $r_A(t)=|A\cap(A-t)|$. If $N_A(\mathbf d)$ counts ordered nine-tuples with their eight differences fixed, then
+\[
+             \sum_{\mathbf d}N_A(\mathbf d)^2=\sum_t r_A(t)^9.
+\]
+Both sides count the same two translated nine-tuples. For selected arithmetic tuples the left side retains their actual weights and restrictions. Replacing the right side by an unrestricted convolution can give only a comparison. This is the higher-energy viewpoint of Schoen and Shkredov.
+
+\step{renew}{Condition on a common sequence of cuts}
+Group the odd positions by fours. In the biased model with odd probability $p$ the length $b$ to four successes has mass $\binom{b-1}{3}p^4(1-p)^{b-4}$. Recording the corresponding positions fixes genuine cut boundaries, while leaving several possible interiors. The model bounds the number of possible records. It gives no independence assertion for the selected integers.
+
+Following the carry through the cut restricts which translations can join two interiors. On the retained lifts of \src{25}, a lift with $n$ copies has modular additive energy at most $n^3 2^{-.000016m}$. Very short translation lists then carry negligible mass. At intermediate scales an inverse theorem for convolution applies only after verifying its near-equality hypothesis.
+
+\sub{Twenty thousand windows still share one history}
+Under the additional high-bin hypothesis of \src{26}, Theorem 13 supplies 20,000 disjoint windows of selected alternatives. \src{27}--\src{28} keep a common translation and require the same signed differences and terminal compatibility in each interval. Replacing one piece may preserve its arithmetic while failing the global selection. The probabilities of surviving different windows cannot simply be multiplied.
+
+\gapbox{At an excess of $.001276m$ above nominal log size, \src{29} gives a whole-population saving of $.00009056m$ up to sublinear errors. The proposed transfer would need $.000552m$. The stronger capped estimate applies to a restricted population.}
+
+\sheet{keytable}{From a word to a table of completions}{\src{27}--\src{33}\quad / \quad Exact tables of \src{33}, pp. 2--4}
+\step{keytable}{Keep the original arithmetic while varying a piece}
+A bin tuple consists here of nine distinct surviving words of critical weight in one bin. Slot zero is the anchor. A fine profile fixes $O(\sqrt m)$ pieces of lengths $B_i\le\ceil{\sqrt m}$, boundary weights and the first minimum of $e_t=\alpha W_t-t$ on each piece. With local links $P_i$ at cuts $t_i$ the global link is
+\[
+          C(X)=\sum_i 2^{t_i}3^{k-W_X(t_{i+1})}P_i(X).
+\]
+A key fixes all eight vectors of local link differences from slot zero and the anchor's record of the internal four-odd groups on \pg{renew}. Thus a key and a literal anchor determine every word, by reading the binary digits of each local link. A common change adds one integer to all nine local links on a changed piece. It must still yield allowed links.
+
+\sub{Nominal size and the exact tail}
+Let $v_i$ be the piece weight and $a_i$ its record cost, the integer part of the sum of negative log probabilities of internal group lengths. Put
+\[
+ \begin{aligned}
+ l_i&=-v_i\log p-(B_i-v_i)\log(1-p),\\
+ d_i&=e_{t_{i+1}}-\min_{[t_i,t_{i+1}]}e_t,\qquad A_i=B_i+d_i-l_i,\\
+ S_{j,i}&=l_i-(j-1)A_i-a_i,\qquad S=\sum_i S_{9,i}.
+ \end{aligned}
+\]
+The nominal log size $S$ is a comparison value. Let $t_f$ be the last cut with $3^{k-W(t_f)}\ge G$. Earlier common changes shift all labels by the same multiple of $G$ modulo $D$, so they preserve equality of the bin indices. On the remaining pieces impose the exact terminal quotient first.
+
+\step{prune}{Require many alternatives even after other entries are fixed}
+For every subset $I$ of tail pieces, delete classes agreeing off $I$ with fewer than $2^{\sum_{i\in I} S_{9,i}-u}$ assignments, for the stated allowance $u$. Repeat until stable. The remaining size including the early product is $n_K(u)$. A large $\log n_K(u)-S$ must now be accompanied by many alternatives in each relevant projection.
+
+\sheet{rectangle}{What survives after fixing six words?}{\src{29}--\src{41}\quad / \quad The minimum-weight comparison}
+\step{keys}{Pairs, grids and a rectangle of completions}
+A fine profile fixes the pieces, their weights and the locations of the first height minima. A pair history records the difference of the two local links on every piece. Eight edge histories on a spanning tree recover the differences on all 36 pairs by addition. A key keeps the prescribed histories and the local placement records required by the relevant test.
+
+If $P(H)$ is the number of pair placements for history $H$ and $N(H)$ the number of retained nine-tuples using it at a given edge, $N(H)/P(H)$ is the average number of completions. This improves on a maximum over all pairs. Repeated deletion leaves large averages that must recur in bins of comparable size. A complete grid requires every chosen row to work with every chosen column.
+
+Fix seven words and test two extension slots together. Then retain six, including the anchor. The other three form a private triple. On two rows and two columns there are four corners. Their completions can share words or use disjoint triples. There are $\binom85=56$ choices of the shared six containing the anchor. Requiring all projections restricts options even if a different completion realizes each one.
+
+\step{forms}{Conserved forms reduce the dimension}
+In the arithmetic families of \src{34}, classify a triple by the number of independent conserved linear forms of its three relative remainders. Rank zero leaves three coordinates, rank one a plane and rank two a line. This rank is unrelated to the matrix rank $r_s$. Frequency and joint-support estimates in \src{35}--\src{38} count how many keys can pay for both ends, with the same terminal and early losses.
+
+\sub{Why three repeated histories can coexist at rank two}
+There are six matchings between two private triples. The signed differences in a fixed matching allow a collision-energy test. \src{39}--\src{41} require recurrence of all three histories on one remaining set of pairs. A contradiction that assumes one literal root realizes every alternative uses a stronger quantifier. The permitted witnesses can be different roots.
+
+\take{The new question is how much probability belongs to pairs that can afford all these alternatives, counted once per draw.}
+
+\sheet{ranktwo}{What simultaneous recurrence forces}{\src{40}, Corollary 6\quad / \quad \src{41}, Theorems 1--2 and Propositions 7--9}
+\step{root}{Keep the three differences and distinguish the roots}
+A root specifies a literal anchor and two nonzero changes on the prescribed early axes. Each endpoint key must pass its own pruned terminal table and the common rectangle tests at this root. At rank two the conserved equations have normals of height at most $2^{M_0}$, where $M_0=m/10^6$. Their span contains no coordinate vector. Fixing any private remainder therefore determines the other two in that family.
+
+The simultaneous recurrence statement fixes the three signed matching histories and counts pairs in a remaining collection. A new choice in that collection can be witnessed at another root. Imposing one root on every alternative would fix the words once the key is known. That would change the counting problem.
+
+\sub{Size of the surviving lists}
+In the comparison of \src{41}, let $L_0$ be the sum of the directed projection losses and let $C_0$ be the two-axis change cost. The root count for one selected pair is $2^{S+w+C_0-L_0+o(m)}$, $w=1276M_0+O(1)$. If the proposed pair budget is exceeded exponentially, repeated deletion forces the following simultaneous lower bounds, fixing all other entries.
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Private histories allowed to vary & Log number of choices exceeds\\\midrule
+Any one & $1063M_0+L_0$\\
+Any two & $49009M_0+L_0$\\
+All three & $99573M_0+L_0$\\\bottomrule
+\end{tabular}
+\end{center}
+These are three of the 255 nonempty subsets of eight coordinates. Each single private position still needs more than $2^{543M_0+L_0}$ distinct gaps after merging lifts. Theorem 2 resolves the range $L_0\ge46863M_0$ in this comparison.
+
+\gapbox{The reduced-depth example contains 87,808 genuine directed pairs. An artificial-link comparison can even exceed the prescribed-depth budget, while dropping local parity. Both examples explain the turn to the actual digits of a variable step.}
+
+\sheet{carry}{Three readings of one integer gap}{\src{42}--\src{48}\quad / \quad \src{49}, pp. 2--4}
+\step{gap}{A line gives one common divisor}
+In the rank-two class take an oriented primitive direction $v\in\Z^3$ with nonzero entries. For the private words $P_i,Y_i$ of a directed pair,
+\[
+ \nu(Y_i)-\nu(P_i)=v_i g,\quad 0<g<G,\quad
+ C(Y_i)-C(P_i)\equiv A v_i g\bmod D .
+\]
+Thus $g$ is the gcd of the absolute remainder gaps. For a fixed base the first $r$ trits of $Ag$ determine $g$, since $A$ is a unit modulo $G$. They determine every partner up to the polynomial number of allowed lifts of its link. Across bins, however, the step sizes can vary. \src{42}--\src{44} replace a single step test by lists of divisors and probabilities of proximity.
+
+\step{trit}{Retain the signs created by the lower ranks}
+Write $v_i=3^{b_i}u_i$ with $3\nmid u_i$. Denote by $a_l(X)$ the time of the $l$th one counted from the right, starting at zero. Set $l_i=j+b_i$ and $\Delta_{i,l}=2^{a_l(Y_i)}-2^{a_l(P_i)}$. In $\Z/3$ the $j$th trit $d_j$ of $Ag$ satisfies
+\[
+ \begin{aligned}
+ c_i&=u_i^{-1}\frac{\sum_{l<l_i}3^l\Delta_{i,l}-v_i[Ag]_{3^j}}{3^{l_i}},\\
+ s_i&=u_i^{-1}(-1)^{a_{l_i}(P_i)},\qquad
+ O_i=u_i^{-1}\Delta_{i,l_i}\in\{0,s_i\},\qquad d_j=c_i+O_i .
+ \end{aligned}
+\]
+The quotient in the first line is taken in the integers before reduction. The two possible signs use $2^a\equiv(-1)^a\bmod3$. Each coordinate therefore excludes one trit. All three must report the same digit.
+
+\sub{Why marginal changes can mislead}
+Comparing two partners, a changed sign can be canceled by a changed carry. A carry can also change a digit while the sign stays fixed. The two behaviors can occur at separate ranks of one history. Counting sign changes alone cannot settle their joint cost.
+
+\sheet{match}{How the matching cost is defined}{\src{48}--\src{52}\quad / \quad Entropy and relative entropy are in bits}
+\step{law}{Use the original placement law}
+Take the surviving directed key pairs in the rank-two comparison. If there are $n$ pairs, with $T_K$ partners at first key $K$ and $U_{KQ}$ original placements for pair $(K,Q)$, draw $K$ with probability $T_K/n$. Given it, sample the partner uniformly, then its placement uniformly. A placement has conditional probability $a_K(u)=1/(T_K U_{KQ})$. Draw a first placement and a reference independently given $K$.
+
+Use the first unit coordinate as pivot. At rank $j$ the pivot base and previous odd times give the conditional digit law $\nu_j$. Adding the other two pasts up to ranks $j+b_i$ gives $\mu_j$. These laws use the original sample. At the pivot the cells $(O,d)$ are $(0,c)$ or $(s,c+s)$. Both avoid simultaneous sign and digit disagreement with the reference precisely when its cell belongs to
+\[
+                          \{(0,c+s),(s,c)\}.
+\]
+Call that event $A_p$. For $A_3$ also require the three excluded trits to agree.
+
+\step{cost}{Charge only a split that is hard to predict}
+For $i=p,3$ let $t_i$ be the smaller possible digit mass under the corresponding law. Withhold the last $L$ ranks by keeping the first past and reference history strictly before $a=\max(0,j-L+1)$, a disclosure $\mathcal G_i$. Put
+\[
+ \Pi_i=\frac{\E[t_i\ind_{A_i}\mid\mathcal G_i]}{\E[t_i\mid\mathcal G_i]},
+\]
+with zero for a zero denominator. Include $j$ in $U_i$ when $t_i>0$, $A_i$ occurs, $\Pi_i\ge1-\delta$, and the first key and its own prefix before $a$ put less than $1-\delta$ on every value of $O+d$. The cost is
+\[
+ \cost(L,\delta)=\E\sum_{j\in U_p}
+       \big[D_2(\mu_j\Vert\nu_j)+\ind_{j\in U_3}H(\mu_j)\big].
+\]
+One term charges what the two added pasts reveal. The other charges what is still uncertain on a joint hit.
+
+\sheet{weight}{Why matching requires a probability bound}{\src{49}, Theorem 1\quad / \quad \src{50}--\src{56}}
+\step{match}{The two contributions share one budget}
+The chain rule for conditional entropy gives exactly
+\[
+ \cost=\E\sum_{j\in U_p}H(\nu_j)-
+            \E\sum_{j\in U_p\setminus U_3} H(\mu_j).
+\]
+A perfect match of the additional pasts can remove the information term and leave the whole joint entropy. The second sum vanishes at exact concentration or $L=1$. Trees taking both digit choices on common ranks, then differences of two such trees, bound how much mass can fit in a list. Alternative partners can change from bin to bin.
+
+\step{ref}{Test both references on one reached quotient}
+Let the first draw be $\omega$, the reference $R$ with bin $\zeta$, and $\widetilde R$ a new reference sampled at the same $K$ conditional on that bin. Write $p_K$ for the reference bin law. The probability of one compatible triple, including the key, is
+\[
+ \frac{T_K}{n}\,a_K(\omega)\,
+                  \frac{a_K(R)a_K(\widetilde R)}{p_K(\zeta)} .
+\]
+The two alternatives are a reference bin that almost never misses, or a bin in which different prefixes separate hits from misses. In either case the first split must have nonnegligible weight and almost all its weighted carries must agree. The same references must work on a positive density of ranks. The exact thresholds, path tests and partner requirements are on pp. 2--5 of \src{56}.
+
+\sub{Quantifying substantial mass}
+Write $M_0=m/10^6$. In the limit of \src{56}, a fixed probability $\eta$ on $\beta_0 M_0$ ranks at fixed split threshold $t$ forces at least $\eta\beta_0 h(t)$ bits per million positions. Conversely, positive limiting cost forces positive aggregate probability. Count the draw once, however many families witness it. The case $(r-L)_+=o(m)$ is controlled. The regime $L=o(m)$ remains open.
+
+\gapbox{A low miss probability in an unvisited bin says nothing about this law. In a reduced graph the two separate tests cover 55.3\% and 77.2\% of missed mass. Their intersection covers only 32.5\% (\src{55}, pp. 31--34).}
+
+\sheet{twotypes}{Which events have to become rare?}{\src{55}, Theorem 9\quad / \quad \src{56}, pp. 2--6\quad / \quad \src{57}, Corollary 17}
+\step{events}{Define a hit and a miss under a fixed reference law}
+For a pivot target $(s,c)$ on \pg{match}, a reference hits in the two indicated cells and misses elsewhere. Write $b_\zeta$ for its miss probability in bin $\zeta$, $b(y_i)$ for that given the prefix $y_i=(O',d')_{<i}$, and $b_\zeta(y_i)$ given both. Write $b_z$ for the miss probability in the first bin. All condition on the first key.
+
+For the first pivot let $\pi$ be the conditional probability of $O=s$ given its base and complete past. Let $x$ denote its base and past before $a=\max(0,j-L+1)$. Define $D_c=\E[\pi(1-\pi)\ind_{\{c_j=c\}}\mid x]$ and $D_x=\sum_c D_c$. For $0<t\le1/4$, small $\epsilon>0$, require at a counted rank
+\[
+ \begin{gathered}
+ \min(\pi,1-\pi),\ D_x,\ b_z\ \ge t,\qquad D_c\ge(1-\epsilon)D_x,\\
+ R\text{ hits},\qquad b(y_a)\le\epsilon,\qquad
+        \max_{a\le i\le j} b_\zeta(y_i)\le\epsilon .
+ \end{gathered}
+\]
+The two references have distinct partner labels. On both reference paths the posterior probability of $\zeta$ divided by its prior stays at least $t$ at every prefix. Keep the simultaneous families of \src{55} on the same $\ceil{\beta_0 M_0}$ ranks for fixed $0<\beta_0\le.1$.
+\begin{description}
+\item[Type I] $b_\zeta\le\epsilon$ and $\widetilde R$ hits.
+\item[Type II] $b_\zeta\ge t$, $\widetilde R$ misses, and $b_\zeta(\widetilde y_i)\ge t$ for every $0\le i\le j$.
+\end{description}
+
+\sub{Order of limits}
+Let $\mathcal E_i(t,\beta_0,\epsilon)$ include all these requirements for type $i$. For each fixed withholding rule, vanishing of both probabilities in the order $\limsup_{\epsilon\downarrow0}\limsup_{m\to\infty}\sup_{\rm allowed}$, at all fixed thresholds, is equivalent to zero limiting matching cost per bit. Choosing a new uniform law on the surviving population would invalidate this equivalence.
+
+\sheet{occupancy}{The arithmetic population still needed}{\src{56}, pp. 14--23\quad / \quad \src{57}, Lemma 2 and results 5--16}
+\step{occupancy}{Seven words pay for a placement}
+Let $F_z$ count all profile words in a bin before key selection. For the allowed populations of \src{57}, six shared words and one specified private word bound the placement probability of a set $E$ of selected bins by
+\[
+     \Prob(z\in E)\le
+       2^{-h_* -666.5295 M_0+o(m)}\sum_{z\in E} F_z^7 .
+\]
+The remaining records, changes, choices of slots and families are included in the exponent. Since $\sum_z F_z\le2^{h_*+o(m)}$, restricting to $F_z\le 2^{bM_0}$ costs at most $2^{(6b-666.5295)M_0+o(m)}$. Thus positive limiting mass requires, up to $o(m)$,
+\[
+                  111.08825M_0\le\log F_z\le125.15M_0
+\]
+on the surviving part. The upper cutoff is part of the selected population.
+
+Conditional second moments must accumulate at least $40.7795M_0-o(m)$ bits on one quotient under every grouping. Keeping the same seven words, the product of their common block-translation counts must exceed $2^{.61260m}$ outside exponentially small probability. These requirements survive removal of frequent remainders.
+
+\sub{What finite occupancy settles}
+At $(m,k,h_*)=(52,33,49)$ the full list contains $1{,}857{,}112{,}329{,}035$ surviving words. The maximum bin size is three, even without fixing an intermediate weight. The restricted cut at position 31 and weight 20 admits $111{,}894{,}412{,}704$ words and the same maximum. At critical weights through length 88 no bin admits twelve distinct words. The threshold search does not assert a maximum of three at all those lengths.
+
+Write $H_\epsilon$ for the bins passing the full list in \src{57}, p. 26, with slack $\epsilon$. A stronger sufficient target there is $\#H_\epsilon\le 2^{h_*-(209.5205+\gamma)M_0}$ for some $\gamma>0$ with sufficiently small slack. Its exponent combines the seventh-power probability bound with the upper occupancy cutoff.
+
+\gapbox{\textbf{Open tensor subproblem.} For each withholding rule, do both weighted event probabilities vanish when both reached bins pass every test of \src{57}, Corollary 17? This is equivalent there to vanishing of the matching cost per bit in the threshold limit. It is an auxiliary problem on the route to the uniform price.}
+
+
+\partstart{IV}{The geometry of the integer labels}
+\sheet{probes}{Two-site ranks recover two trees}{\src{62}, Theorem 1\quad / \quad \src{64}, Theorems 3--4}
+For this part write $k$ for shortcuts and $a$ for odd inputs, with $B=2^k$, $P=3^a$. Multiply the matrices of the bits in chronological order, the last acting on the left,
+\[
+ M_e=\begin{pmatrix}3^e&e\\0&2\end{pmatrix},\qquad
+ M_w=\begin{pmatrix}P&C\\0&B\end{pmatrix}.
+\]
+In $G=(\Z/L\Z)^2$, choose $L$ divisible by all determinants in the comparison. Use $U^+_w=\operatorname{im}M_w$ and $U^-_w=\operatorname{im}\operatorname{adj}M_w$. Each is measured by the two-site matrix $J_U(z,z')=\ind_{z-z'\in U}$. A coset gives one independent row, so the price at unit distance is $\log[G:U]$. Keeping identical labels on the two copies realizes $J_U\odot J_V=J_{U\cap V}$.
+
+\step{trees}{Recover shared depths from the joint indices}
+Put $\xi=[-C/P]_B$ and $\zeta=[C/B]_P$, with division by a unit in each residue ring. Let $r_2,r_3$ count shared initial digits of the respective addresses, least significant first, through the shorter address. Twice the joint price less the two single prices gives
+\[
+\begin{split}
+ D^+&=|k-k'|+\alpha(a+a'-2r_3),\\
+ D^-&=k+k'-2r_2+\alpha|a-a'|.
+\end{split}
+\]
+For example, in the forward image the second coordinate must be divisible by $B$ and the first must agree with $\zeta$ times the second modulo $P$. Imposing both slopes costs the extra trits past their common prefix. The adjugate reverses the roles. Each single index $BP$ gives both depths by prime factorization. Recovering common prefixes recovers the occupied parts of both rooted trees up to permutations of children.
+
+\take{The real displacement $\log(P/B)=\alpha a-k$ is already fixed. Reference probes at integer labels orient the addresses. Then $C=[B\zeta-P\xi]_{BP}$ since $0\le C/(BP)\le 2^{-a}-3^{-a}<1$ for $a>0$, and $C=0$ for $a=0$.}
+
+\sheet{trefoil}{What the trefoil test actually measures}{Trefoil revision, §7\quad / \quad \src{03}, §§1--2\quad / \quad \src{62}, pp. 5--8}
+\step{winding}{Compare information at a fixed time}
+In the shortcut clock the winding label $L_i=2i-3W_i$ and $W_i$ determine each other at known $i$. In particular
+\[
+ i-\alpha W_i=\tfrac12 L_i+(\tfrac32-\alpha)W_i .
+\]
+Even the exact winding leaves a correction when used as the logarithmic deficit. Any $ai-bW_i$ with $b\ne0$ gives the same relabeling test. Transporting auxiliary data between sites can have a cost. For a meaningful comparison keep the output tensor and its sites fixed and charge for that transport.
+
+\sub{Two metric obstructions}
+A shared binary label reads the distance between two sites. The CAT(0) squared quadrilateral inequality bounds the sum of squared diagonals by the sum of squared sides. Four equally spaced points on a closed curve of intrinsic circumference four give $8>4$. A shortest lattice direction on a flat torus gives the same failure. An embedded trefoil measured by ambient Euclidean chords escapes this test.
+
+For a single additive tree the two largest quartet sums must agree. At starts $63,71,223,303$, length nine and weight six, the three pair sums of the half-distances $(9-r_2,6-r_3)$ are
+\[
+                       (11,10),\quad (10,10),\quad(11,7).
+\]
+Every strictly positive linear combination has a unique largest sum. Both branching structures matter.
+
+\step{marks}{Why a reference integer is indispensable}
+Replacing $3x+1$ by $3x+5$ multiplies the constants by 5, a unit at both primes. It preserves both shared depths. The substituted address for $111$ is $5\cdot7\bmod 8=3$, which the reference at 7 distinguishes immediately.
+
+\gapbox{The measurements determine relative precision. The next construction also fixes simultaneous integer addition, an oriented real direction and the time between consecutive returns. These are additional data.}
+
+\sheet{solenoid}{One circle at each pair of precisions}{\src{64}, Proposition 1 and Theorem 2\quad / \quad The marked suspension proposed by John Janik}
+Put $\K=\Z_2\times\Z_3$ and $N=2^k3^j$. Glue the real direction to the two finite residue rings by simultaneous integer addition. A coordinate on the resulting circle is
+\[
+ p_N[r,b,z]=\operatorname{CRT}_N(b,z)-r\pmod N,
+\]
+where the integer has the indicated bit and trit residues. One more input bit gives a double cover and one more trit a triple cover. Passing to the limit yields
+\[
+ \Sigma=\varprojlim_{k,j}\R/(2^k3^j\Z)
+ \ \simeq\ \frac{\R\times\Z_2\times\Z_3}{\Delta\Z}
+ \ \simeq\ \frac{\R\times\Q_2\times\Q_3}{\Delta\Z[1/6]} .
+\]
+Here $\Delta$ denotes the diagonal. Clear the two nonintegral local parts by one diagonal rational to pass from the last model to the middle one. Any two choices differ by an integer.
+
+\fig{9}{One integer, four circles. Follow the orange mark $26$ from period 36 to periods 12 and 18. Both routes give $2$ modulo 6. Ticks start at the top and run clockwise.}
+\step{return}{The real leaf and its positive returns}
+The transversal is $[0,\K]$. The dense injective leaf $\ell(t)=[-t,0,0]$ meets it precisely at $\ell(n)=[0,n,n]$. After one unit, the return map adds $(1,1)$. The inverse limit is compact, connected and one-dimensional. Small neighborhoods are products of an interval and a Cantor set. Failure of local connectedness rules out a manifold with this local topology.
+
+\step{unique}{What makes this choice unique}
+Suppose a compact group has a dense continuous real homomorphism $L$ and an injected copy $\iota\K$ agreeing on integer labels. Its return subgroup is closed, contains $\Z$, and cannot be $\R$. Thus it is $q^{-1}\Z$. Dividing $(1,1)$ by $q$ requires $(q,6)=1$. The map $[r,b,z]\mapsto\iota(b,z)-L(r)$ has kernel the $q$-torsion and induces an isomorphism after multiplication by $q$.
+
+\take{In suitable coordinates $L(t)=\ell(qt)$ and $\iota(b,z)=[0,qb,qz]$. Requiring the first return at time one sets $q=1$. This is the precise sense in which the marked data select the solenoid.}
+
+\sheet{exchange}{A branch consumes bits and supplies trits}{\src{64}, pp. 4--8\quad / \quad Example continued from \pg{word}}
+\step{afflift}{Lift the entire affine branch}
+For $f(t)=ut+v$ with $u=P/B$ and $v=C/B$, density gives a unique continuous extension along the leaf. In localized coordinates it is
+\[
+ F_f(q)=uq+\ell(v),\qquad F_f[r,b,z]=[ur,ub+v,uz+v]=[ur-v,ub,uz].
+\]
+Adding $v$ in all three coordinates would erase it in the quotient. At level $N$,
+\[
+                  p_{PN}F_f(q)=\frac{Pp_{BN}(q)+C}{B}\pmod{PN}.
+\]
+The map between these two circles has degree one. The coverings are the projections between successive precisions. Intersecting source and target with $\K$ gives the exact exchange
+\[
+             (\xi+B\Z_2)\times\Z_3\ \longrightarrow\
+                \Z_2\times(\zeta+P\Z_3).
+\]
+\fig{5}{For $111$ the permitted input ends in binary $111$. The output ends in ternary $222$. The branch maps one of eight input classes onto all binary outputs and pins the ternary output to one of 27 classes. The high integer is still the same $u$ of \pg{word}.}
+\sub{The volume balance}
+The absolute values of $P/B$ at $2,3,\infty$ are respectively $B,1/P,P/B$ and have product one. Haar volume on the product is preserved by each full affine branch. Selecting the branch according to the input changes the distribution on the transversal. The real direction can expand or contract.
+
+\sheet{actions}{Tree displacements and the selected map}{\src{64}, Theorems 4, 7 and 8\quad / \quad The geometry before quotienting}
+Take vertices of the Bruhat--Tits tree $T_p$ to be balls $b+p^h\Z_p$, with parent at $h-1$ and edges of length $\log p$. For $o=(\Z_2,\Z_3)$, let $g$ act by the branch in both fields. Then
+\[
+  go=(2^{-k}\Z_2,\zeta+3^a\Z_3),\qquad
+  g^{-1}o=(\xi+2^k\Z_2,3^{-a}\Z_3).
+\]
+Distances between forward images and between inverse images in the sum metric are exactly $D^+$ and $D^-$ on \pg{probes}. One factor in each pair lies on the ancestor chain and the other carries the residue.
+
+\sub{The real coordinate}
+Represent a point of the hyperbolic upper half-plane by center and positive scale. Positive affine maps act by isometries. In $\mathbb H^2\times T_2\times T_3$ the sum of log scales is unchanged by the product formula. The zero level is a three-dimensional branched space. At each pair of vertex levels, dividing by simultaneous translations gives the corresponding circle. The tree product retains distances between levels while the inverse limit organizes compatible addresses.
+
+\step{continuous}{A global continuity obstruction}
+The selected shortcut is continuous on $\K$, whose parity domains are clopen. Any one continuous self-map of $\Sigma$ agrees with $k$ shortcuts on upper density at most
+\[
+                      2^{-k}\binom{k}{\floor{k/2}}
+\]
+of the positive integers. Indeed a continuous map has one linear part plus a translation and a bounded real leaf correction. It can agree infinitely often on a branch only at that slope. At weight $a$ there are $\binom{k}{a}$ words. Interpolating their offsets at the integral ticks of the input circle realizes all of them. Exactly $k+1$ maps cover all the labels.
+
+\take{The geometric object includes the rule selecting the admissible domain for each affine map. Omitting that rule would lose the distinction between possible itineraries and the orbit of one integer.}
+
+\sheet{haar}{The stationary law and its time range}{\src{64}, pp. 12--15\quad / \quad The Syracuse random variable in the ternary coordinate}
+\step{stationary}{An exact stationary lift above binary Haar measure}
+Let $m_2$ be normalized Haar measure on $\Z_2$. Parity coding gives independent fair bits. The next binary state after conditioning on either bit is again Haar. Each bit $e$ updates the ternary coordinate by $z\mapsto(3^ez+e)/2$. Looking backwards through a fair past gives the unique stationary lift $m_2\times\nu$, where $\nu$ is the law of
+\[
+             \sum_{r\ge1}3^{r-1}2^{-(G_1+\cdots+G_r)}\in\Z_3,
+             \qquad \Prob(G_i=t)=2^{-t}\quad(t=1,2,\ldots)
+\]
+with independent $G_i$. Couple two laws by sharing the binary input. After $s$ steps the difference in their ternary coordinates is divisible by $3^{W_s}$. The chance of fewer than $j$ ones tends to zero for fixed $j$, proving uniqueness.
+
+\step{finite}{The cost of using a finite integer sample}
+Continue the shortcut after 1. For a uniform start through $N$, set $D=2^{s+i}$ and $r=N\bmod D$. The total variation distance of the output on $i$ bits and $j$ trits from the stationary marginal is bounded by
+\[
+          \frac{r(D-r)}{ND}+\Prob\{\operatorname{Bin}(s,1/2)<j\}.
+\]
+The first term is the exact residue error on the initial $D$ classes. The second pays for the missing odd steps. For fixed $i,j$ this proves convergence when $s\to\infty$ and $2^s=o(N)$.
+
+\gapbox{When $s\sim20\log N$ the first term tends to one. Moreover, every finite simultaneous cell contains a positive label reaching 1 and a negative label reaching the cycle through $-5$. The issue is which compatible infinite paths arise from the distinguished positive returns.}
+
+
+\partstart{V}{From the island to an exceptional speed}
+\sheet{island}{The island in the original experiment}{\src{58}, Lemma 1 and Result 2\quad / \quad \src{59}, pp. 18--19}
+Return to the ordinary record. Start the counters $(E,O)$ at zero and record states before the first 1 or repeated state. Each division adds one to $E$ and each $3x+1$ adds one to $O$. Use the square $([E]_k,[O]_k)=(r_2,r_3)$ with $b_k$ nearest to $k/\alpha$. The continuation of the original 30-row strip is
+\[
+             b_k-30\ \le\ [r_3-b_kr_2/k]_k\ <\ b_k .
+\]
+\step{wrap}{Lift before interpreting a small cluster}
+On the first wrap $k\le E<2k$, for $n\le2^k$ and the large grids here, the test is exactly $-30\le O-b_kE/k<0$. Indeed the bounds $(E-\log n)/2\le O\le E+1$ exclude adjacent translates by $k$. Rounding gives $-31<O-E/\alpha<1$. On the first contributing path, from $12{,}235{,}060{,}455$, one sees
+\[
+ (E,O,x)=(728,441,23)\ \longrightarrow\ (728,442,70)\
+                 \longrightarrow\ (729,442,35).
+\]
+The last division moves the displayed point from the right edge to the left.
+\fig{6}{Left, the \dataref{island_cells}{251 cells} at $k=729$, $b_k=460$. Right, the \dataref{island_scales}{same sample} through $10^{11}$ as the wrap moves. At $767$ the last point has left the strip. The underlying trajectory remains in the sample.}
+
+\sheet{support}{How much of the square is occupied?}{\src{58}, results 2--14\quad / \quad \src{59}, Theorems 5--6}
+The original manuscript reports 23,268 occupied cells, 21,632 mixed, in the full $729^2$ square. The separate strip reconstruction gives a much smaller population.
+\begin{center}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+Starts in strip&140&Recorded visits&3,233\\
+Cells&251&Mixed parity cells&161\\
+Even only&87&Odd only&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+One source produces 17 starts visiting 196 of these cells. Six sources cover the whole footprint and five cover at most 250. Counting different plot points as independent trials would greatly overstate the evidence.
+
+\step{area}{Distinguish the order of the limits}
+\begin{itemize}
+\item \textbf{Fixed sample through $10^{11}$.} The full area fraction is $23{,}268/k^2$ for $k\ge729$ using the original total. The strip empties sooner. At $k=731$ there are 135 contributing starts. Of those, 120 exceed an earlier minimum in the strip but remain below $1.5\cdot10^{-6}$ times their starts there.
+\item \textbf{Fixed resolution.} Reverse admissible finite words and lift to terminating inputs. Both parities can occur at every cell. Thirty tailored terminating paths can already cover the whole strip on the first wrap.
+\item \textbf{Joint limit $k\sim20m$, $m=\log N$.} Among completed paths, a smallest collection of cells containing any fixed fraction strictly between zero and one of the paths has area of order $m^{-1/2}$. Yet the full support of mixed cells alone has lower limiting area at least $0.30117\%$. Rare terminating constructions supply a large support.
+\end{itemize}
+
+\take{The strip has exactly $30k$ cells, hence area fraction $30/k$ by definition. Its shrinking area supplies no estimate of the probability of entering it. That probability is the observable pursued below.}
+
+\sheet{occupation}{From two-block counts to occupation}{\src{58}, Theorems 5--8 and 10\quad / \quad Direct address bound on \pg{address}}
+\step{visit}{Transfer an address estimate to a distinct path}
+Write $\beta=.93350281$. Let $F(m)$ be the supremum, over finite segments of distinct shortcut states, of the count below $Q=2^m$. Set $L=\ceil{3\log m}$. Ignore the last $2m$ indices. If a start below $Q$ drops below $2^{m-L}$ in the next $2m$ steps, charge it to that lower visit. There are at most $2m+1$ possible offsets, each injective. Otherwise the correction over those steps is less than one and all prefix gains are at least $-L-1$.
+
+To pay this deficit prepend $t=\ceil{(L+1)/(\alpha-1)}$ odd steps. Given $x<Q$, choose $0\le v<3^t$ so $3^t$ divides $x+1+vQ^2$. Then $y=2^t(x+1+vQ^2)/3^t-1$ satisfies $T^t y=x+vQ^2$ and survives $2m$ steps. For fixed $v$ these $y$ are distinct and lie in at most two aligned blocks modulo $Q^2$. The polynomial cost of $3^t$ is absorbed by the strict margin on \pg{address}. Thus
+\[
+            F(m)\le2m+(2m+1)F(m-L)+O(2^{\beta m}).
+\]
+Since $(2m+1)2^{-\beta L}\to0$, induction gives $F(m)=O(2^{\beta m})$. Inserting intermediate ordinary states preserves the exponent.
+
+\sub{Two consequences}
+For a strip hit, the height identity and $-31<O-E/\alpha<1$ put the height within constant multiples of its start. Thus a record from $n\le N$ has $O(N^\beta)$ first-wrap visits. A record reaching that wrap has at least $k$ steps. The individual time fraction vanishes uniformly for $N=o(k^{1/\beta})$. For all wraps the notes add the hypothesis that the peak has $o(k)$ bits. With common sampling weights a pair count bounds the number of resolutions carrying a prescribed fraction of time even without that peak hypothesis.
+
+For paths of peak at most $P$ the division count ranges over $O(P^{\beta_*})$ values for some $\beta_*<\beta$, allowing for a logarithmic factor in the choice of exponent. At each $E$ the height formula permits $O(1+\log P)$ odd counts. The area bound is $O(P^\beta/k^2)$.
+
+All 140 original contributors stay above $n/16$ for their first 74 divisions. Yet at most $O(N^\beta)$ starts stay above that fraction through $2\ceil{\log N}$ divisions, by the same prepending argument. For the lower threshold $n2^{-.02\ceil{\log N}}$, \src{58}, Proposition 11, gives $O(N^{.987694})$. A positive hitting fraction would therefore require many deep drops followed by recovery.
+
+\gapbox{With $k\sim20\log N$ the uniform occupation estimate is too large. The next move is to restart at a bounded state and keep the time already spent reaching it.}
+
+\sheet{descent}{The descent clock and the completed sample}{\src{59}, Theorem 1, Lemma 2 and pp. 20--33\quad / \quad $m=\log N$}
+Define the first shortcut entry $\tau_B$ into $[1,B]$, and $\sigma(n)$ as the first time of the global minimum. Even a divergent positive orbit attains its minimum. Put
+\[
+                      c=(1-\alpha/2)^{-1}=4.81884\ldots .
+\]
+\step{clock}{Reach a bounded range at the usual time}
+For every $\varepsilon>0$ one can fix $B,D$ so that, for all sufficiently large $N$, outside a fraction $\varepsilon$ of starts uniform through $N$, entry occurs and
+\[
+        \max_{i\le\tau_B}|W_i-i/2|\le D\sqrt m .
+\]
+The proof in \src{59} uses Tao's first-passage and mixing estimates, a transfer from logarithmic sampling, and a bound on parity fluctuations through descent. This input is stronger than a direct appeal to the almost-all conclusion. The log identity gives $\tau_B=cm+O_{\Prob}(\sqrt m)$ in the sense of the preceding choice of $B$. From finitely many entry points the additional time to the global minimum is bounded, giving $\sigma=cm+O_{\Prob}(\sqrt m)$.
+
+\step{completed}{A first-wrap result without a conjecture}
+Every fixed $b$ prime to 3 has at least $\delta_b N$ shortcut predecessors through $N$ for all large $N$. The inverse count in \src{59} proves this separately. In particular a positive fraction reach 1. On paths eventually repeating, the first repeat after entry costs at most a bounded extra time for fixed $B$. A deep fall followed by recovery to a fixed fraction of the start is rare up to the minimum and, on those paths, through the first repeat.
+
+\take{Among starts reaching 1, the fraction hitting the strip and the pooled time fraction supplied by first-wrap hits both vanish. The latter uses at most $2k$ first-wrap states per hitting record and a total completed length $\gg Nm$. The remaining possibility is growth after the minimum on an unbounded tail.}
+
+\sheet{speed}{The exact obstruction on one fixed orbit}{\src{59}, Theorem 7 and pp. 12--17\quad / \quad All starts through $N$}
+Let $A_N(k)$ be the probability of at least one recorded first-wrap strip hit. Define $\VV$ by $A_N(k(N))\to0$ for \emph{every} integer sequence $k(N)\sim20\log N$. For a fixed positive divergent shortcut tail starting at $b$, put $g_s=\log T^s(b)$. Set
+\[
+ I_v=[v_-,v_+]=\left[\frac1{40-c},\frac1{20-c}\right]
+                       =[.028424\ldots,.065871\ldots].
+\]
+\step{speed}{Vanishing is equivalent to avoiding an interval}
+$\VV$ holds if and only if no such tail has a subsequential limit of $g_s/s$ in $I_v$.
+
+\textbf{Necessity of an exceptional speed for failure.} If a positive fraction hit, discard small starts and those missing the entry bound. One bounded entry state recurs. From it the primary height at the hit is comparable to $N$. The same tail is unbounded and cannot repeat. At hit time $E=t+s$, with $t=cm+O(\sqrt m)$, we have $g_s=m+O(1)$ and $k\le t+s<2k$. Taking a subsequence gives the two endpoints.
+
+\textbf{Converse.} Move the base past an odd step to make it prime to 3. A high point $y$ at an exceptional speed then has many predecessors through the base. Choose the cutoff comparable to $y$ and shift the resolution by $o(m)$ to include the descent-time window even at an endpoint. The height identity places a positive fraction in the strip. The stronger version on \pg{density} fixes the interval of starts as well.
+
+\sub{Two quantifier changes}
+For a prescribed rounding $k=20m+O(\sqrt m)$, the criterion becomes
+\[
+ \dist\big(s,[(20-c)g_s,(40-c)g_s]\big)/\sqrt{g_s}\to\infty .
+\]
+Many visits require more than one hit. Failure for normalized visits requires a fixed tail spending a positive fraction of the indicated time span within bounded log distance of the target height infinitely often. Only boundedly many dyadic cutoff exponents per dyadic range can carry a fixed positive visit fraction.
+
+\sheet{suffix}{What a single high point forces}{\src{60}, Theorems 1, 5, 6, 8 and Corollary 11\quad / \quad Going backwards from an odd endpoint}
+\step{rows}{One integer in all thirty rows}
+On failure, one terminal integer can have at least $a_\varepsilon N/\sqrt m$ distinct starts per cell in all 30 rows, in all but $\varepsilon\sqrt m$ columns of a run of $\floor{\sqrt m}$ columns. Conversely $o(\sqrt m)$ cells at a fixed integer carry $o(N)$ starts. There is also a longer run of order $m$ with the weaker lower count $N^{1-\varepsilon}$ per eligible cell. A finite construction fills 750 cells at another resolution ratio. The time and size constraints matter.
+
+\step{inverse}{Reverse the odd steps without releasing the origin}
+For odd $x=x_0$, use valuations $b_i$, cumulative divisions $s_d=B_d$ and
+\[
+ P_d=3^d2^{-s_d},\qquad
+ A_d=x_d/P_d=x+\tfrac13\sum_{i<d}P_i^{-1}.
+\]
+In reverse order $u_i=b_{d-i}$, $t_i=\sum_{j=1}^i u_j$, the endpoint residue is $\sum_{i=1}^d3^{i-1}2^{-t_i}\bmod 3^d$. Require the least nonnegative representative $Y$ to be odd. Each inverse step $(2^{u_i}Y-1)/3$ is then integral and positive, updating $Y$ at each step. The original normalized residue is $b'=x_d2^{s_d}/3^d=A_d$.
+
+Set $a=\alpha/(1+v_+)$ and $b'_{\rm rate}=\alpha/(1+v_-)$. Retain $x$ at depth $d$ if all $P_i>1$ for $1\le i\le d$, $x_d<3^d$, $s_d/d$ lies in the $\delta$-enlargement of $[a,b'_{\rm rate}]$, and $A_d>H$. The sum of $1/A_d$ over these origins equals the reverse-word weight exactly.
+
+\gapbox{The limiting tail weight is $O(H^{-0.06649719})$ by occupation. An equivalent sufficient and necessary test in \src{60}, Eq. (34), needs a limiting consecutive-depth average strictly below $2/H$ at arbitrarily large fixed $H$. The depth limit comes first.}
+
+\sheet{gaps}{Why a strict finite gap can disappear}{\src{61}, Theorem 4, Proposition 5 and Theorems 6--7\quad / \quad \src{62}, Corollary 7}
+\step{gaps}{The interval of one suffix}
+Follow one odd path and retain offsets $0\le i\le M$ qualifying on the preceding page at every $M\le d<M+n$, $n=\floor{\delta M}\ge1$. Write
+\[
+ B_{i,d}=P_i A_{i+d},\qquad R_{i,d}=\min_{i<j\le i+d} P_j/P_i,
+ \qquad I_{i,d}=[B_{i,d},B_{i,d}R_{i,d}).
+\]
+Then $1<R_{i,d}\le3/2$. The intervals at one depth are strictly separated by the additive 1. Integrating $3\,du/u^2$ over them pays a portion of each weight and gives a strict bound $2/H$ above $H$ on that path. The raw weights can be larger.
+
+Let $h_0=3H/2$. A crossing starts at odd $x\le h_0$, with offset zero retained and $h_0\in I_{0,d}$ throughout. For the retained set $S$ define the missed fraction
+\[
+ \mathcal L=1-\max_x\frac{3H}{n}\sum_{d=M}^{M+n-1}
+                 \sum_{i\in S}\int_{I_{i,d}\cap[h_0,2h_0]}u^{-2}\,du .
+\]
+An empty maximum gives zero coverage. Every finite run has $\mathcal L>0$.
+
+\step{boundary}{The internal gaps telescope}
+For a chain covering both edges with successive offsets $i,j$ satisfying $R_{i,d}=P_j/P_i$ and joins inside the slice, its mean missed fraction is
+\[
+     \frac{3H}{n}\sum_{i,j\ {\rm successive}}\frac1{P_j}
+          \sum_{t=i}^{j-1}(A_{M+t}^{-1}-A_{M+n+t}^{-1}).
+\]
+This follows by integrating between $P_j A_{d+i}$ and $P_j A_{d+j}$, then summing in $d$. At fixed $H$ the upper decay exponent of the deficit is zero or lies in $[.043806\ldots,.097951\ldots]$. A strictly positive gap at finite depth does not decide which occurs.
+
+\sheet{scales}{The order of the scale and depth limits}{\src{61}, pp. 17--20\quad / \quad \src{62}, Corollary 11\quad / \quad \src{63}, results 2--9}
+\step{scale}{A fixed band of scales suffices}
+Set $\tau_M=2^{-.04M}$ and $\mathcal E=\{H\in[Y,2Y]:\mathcal L(H,M,\delta)<\tau_M\}$. The equivalent goal is
+\[
+       |\mathcal E|\le Y-\tau_M .
+\]
+For arbitrarily large \emph{fixed} $Y$ one fixed $0<\delta<.003$ must work at every sufficiently late $M$. Even a total length $\tau_M$ of successful scales suffices. A crossing at one depth gives an interval of scales. Link an active origin to the next minimum of multiplicative gain on its actual path. At fixed $Y$ the union of the component intervals overestimates the exceptional length by $o(\tau_M)$. Failure would require one path to span the band at arbitrarily late depths.
+
+\sub{Why uniformity in growing scales is false}
+If $(\log H)/M$ stays inside a compact subinterval of the admissible division rates and the fixed tolerance is small enough, every scale is eventually exceptional. The number of qualifying starts has the full composition exponent $v\log v-(v-1)\log(v-1)$ for $v=(\log H)/M$ at the prescribed division count of \src{63}. This construction shows exactly which exchange of limits loses the statement.
+
+\sub{Three numerical tests}
+\begin{itemize}
+\item Through $10^{11}$ the last exact speed match in the closed multiplicative interval occurs at 300 odd steps from $83{,}987{,}887{,}551$. This start reaches 1 in 737 divisions.
+\item At $H=3\cdot10^{10}$, $\delta=1/40$, the smallest mean deficit in the scan is about $3.16\cdot10^{-18}$ over four depths. The start $43{,}006{,}996{,}479$ reaches 1 after 603 divisions.
+\item For $3Y\le2^{40}$, $0<\delta<.003$ and $\floor{\delta M}\ge1$ there is no crossing. At the moving band $[2^{3133},2^{3134}]$, eight starts cover the whole band at $M=2100$ and $\delta=.002$.
+\end{itemize}
+
+\sheet{fractal}{A signed test on the solenoid}{\src{63}, Eq. (54)\quad / \quad \src{64}, Proposition 12 and Theorems 13--14}
+\step{antipode}{Take the difference at opposite points of a circle}
+Translate a fixed nonempty finite set $F$ of integer marks by the same $q\in\K$ at all depths. With $C_{s,d}(q)=\#\{x\in F:W_s(q+\ell(x))=d\}$, put
+\[
+\begin{split}
+ B_{s,d}(q)&=2C_{s,d}(q)-C_{s-1,d}(q)-C_{s-1,d-1}(q)\\
+            &=C_{s,d}(q)-C_{s,d}(q+\ell(2^{s-1}3^j)).
+\end{split}
+\]
+The half-period preserves $j$ trits and flips the last tested parity. The difference removes all even Fourier frequencies. Estimating sine and cosine parts separately can destroy the needed cancellation.
+
+\step{block}{Replace a long run by repeated positive excess}
+Let $\rho_\pm=(1+v_\pm)/\alpha$, $I_\rho=[\rho_-,\rho_+]=[.648863\ldots,.672489\ldots]$ and $L=|F|+v_2(|F|!)$. For every $0<\delta<.0015$ ask for arbitrarily large $M$ such that every block of $L$ consecutive depths in $[M,M+\floor{\delta M})$ contains some $d$ and some $s$ with
+\[
+          s/d\in [1/\rho_+-2\delta,1/\rho_-+2\delta],
+                   \qquad B_{s,d}(q)>0 .
+\]
+This is equivalent to a frequency limit point in $I_\rho$ for one translated mark. Positive excess implies an occupied cell, and there are finitely many marks. Conversely, a limit point supplies an occupied path on a long run. If all excesses failed, list $C_{s-i,d-j}$ for $0\le j\le i$ in row $i$ of a backwards triangle. Row sums are nondecreasing integers at most $|F|$. While the sum stays at $n$, the row polynomials satisfy $2zA_i=(1+z)A_{i+1}$. A run of $t$ equalities makes $A_i$ divisible by $(1+z)^t$, so $2^t$ divides $A_i(1)=n$. There can be at most $\sum_{n\le|F|}v_2(n)=v_2(|F|!)$ equalities and $|F|-1$ strict increases.
+
+\gapbox{Passing translations are dense and Haar null. Their binary Hausdorff dimension is $h(\rho_-)=.93507895\ldots$ by parity isometry and frequency counting. The ternary coordinate is free. For positive $F$, the decisive translation is the specific $q=0$. Neither density nor Haar nullity settles its membership.}
+
+
+\partstart{VI}{From positive returns to common resolutions}
+\sheet{density}{If one positive return is exceptional}{\src{65}, Theorems 1--2\quad / \quad Frequencies, densities and a common target}
+Let $\mathcal X$ be the positive starts for which $W_s/s$ has a limit point in $I_\rho$. Such a limit gives exponential height on a subsequence, so the path never repeats. The log correction divided by $s$ vanishes. Hence $g_s/s$ has the corresponding limit $\alpha\rho-1$. The converse follows by the same identity. Thus
+\[
+                         \VV\quad\Longleftrightarrow\quad\mathcal X=\varnothing .
+\]
+The negative cycle $-5,-7,-10$ has frequency $2/3$. Restricting to the positive ray is essential.
+
+\step{component}{Component sampling on actual integers}
+Two positive starts are equivalent if their shortcut paths meet, possibly at different times. Call a class $C$ a component. A finite initial segment does not change frequency limit points. Every component has natural density $d_C>0$ and the densities sum to one. The descent estimate makes the laws tight on a finite set of entry points up to any prescribed error. A predecessor estimate gives positivity. A harmonic comparison using Tao's first-passage result, then a transfer to interval samples, gives existence of the limits.
+
+Put $d_{\mathcal X}=\sum_{C\subseteq\mathcal X}d_C$ and $d_*=\max_{C\subseteq\mathcal X}d_C$ with empty maximum zero. A single intersection would imply
+\[
+                        0<d_*\le d_{\mathcal X}<1
+\]
+since the component of 1 has positive density. For any fixed finite set of shifts, the limiting fraction with \emph{all} shifts exceptional equals that for \emph{some} shift, namely $d_{\mathcal X}$. The paths typically meet.
+
+\take{The maximum limiting fraction arriving at one prescribed high target in the tests of \src{65}, Eq. (8), is $d_*$. The ambient Haar measure zero and the unknown density along integer marks answer different questions.}
+
+\sheet{progressions}{How to weigh the arrivals at one integer}{\src{65}, Theorems 2 and 8\quad / \quad \src{66}, pp. 2--5\quad / \quad \src{67}, p. 2}
+Fix an integer target $y\ge2$ and write $m_y=\log(16y)$. Sample a block
+\[
+ n,n+Q,\ldots,n+(r-1)Q\quad\text{in }(8y,16y],\qquad n\equiv a\pmod Q ,
+\]
+uniformly over its possible initial $n$. The tests range over
+\[
+   1\le Q\le2^{\sqrt{m_y}},\qquad 1\le a\le Q,\qquad 1\le r\le m_y^{1/5}.
+\]
+Fix $D>0$, center $z\in\R$ and put $A_y=cm_y+z$. Let $M^{z,D}(y,k)$ be the minimum over tests of the fraction of blocks whose members all make a recorded primary strip visit to $y$ at one common pair $(E,O)$ with $|E-A_y|\le D\sqrt k$. The pair can depend on the block. Empty tests have zero mass.
+
+\step{ap}{Why a minimum over so many tests is possible}
+A progression comparison replaces the initial portion by a common future with controlled time and weight offsets. The initial blocks normally coalesce. Starting with an exceptional component, the descent clock can therefore put a positive fraction in \emph{every} test at one common grid and center. Conversely even the single unrestricted test $Q=r=1$ at such mass forces an unrestricted hit fraction.
+
+\step{sparse}{A single arrival time is insufficient}
+For a uniform start through $N$, any target and any set of $a_0$ times $E\ge\log N$, the probability of a primary visit at one of them is
+\[
+              O\!\left(\min\{1,\sqrt{a_0/\sqrt{\log N}}\}\right).
+\]
+Randomize a short prefix length in $[L,2L]$. After a successful comparison a first recorded visit fixes that length for each proposed time. The cost $O(\sqrt{L/m}+a_0/\sqrt L)$ balances at $L$ of order $a_0\sqrt m$. Positive mass in a window of order $\sqrt{m_y}$ requires order $\sqrt{m_y}$ distinct times carrying order $y/\sqrt{m_y}$ starts each, as lower bounds.
+
+\sheet{arc}{Two different circles of phases}{\src{65}, Theorem 15 and Corollary 16\quad / \quad \src{66}, Theorems 5 and 8}
+\step{arc}{An arithmetic restriction on arrival times}
+An independent finite sieve in \src{65} verifies convergence through $2^{43}$. Integrating a sharpened shell bound, using the missing multiples of 3 after an odd step, bounds the relevant reciprocal sum by $1.10$. For the odd part $S_o$ of the sum $S$, telescoping reciprocals gives
+\[
+             R_E\le\frac{S_o}{3\ln2}\le\frac{S+1/n}{4\ln2}<.4 .
+\]
+The application is to escaping paths and to distinct prefixes reaching a sufficiently large $y$ from $(8y,16y]$. Such a prefix cannot pass through the finite verified range once $y$ exceeds all its subsequent peaks.
+
+For a recorded primary visit,
+\[
+          3<E-\alpha W_E=\log(n/y)+R_E<4.4 .
+\]
+The interval has width less than $\alpha$. At fixed $E$ there is at most one $W_E$ across the sample. Rounding $b_k$ makes the discrepancy part of the strip test automatic when $k\le E<2k$. Narrowing the initial interval to $(8y,129y/16]$ forces distinct times to differ by at least three.
+
+\step{phase}{Compare one target with many targets}
+Modulo $\alpha$ the log height evolves by steps $-1$ plus the small correction. This is a rotation of log heights. The solenoid's finite circles instead use residues of the integers themselves. At a fixed target the first arrival harmonic on the broad sample has magnitude at least $.335884\ldots$ times the mass up to $o(1)$. Across many targets an arc in $\{\log_3 y\}$ captures its width's share of a continuously weighted population up to an additive error.
+
+\gapbox{Cancellation across targets does not imply cancellation at one target. Conversely, near-powers of three can have many genuine early arrivals. The 15 constructed families of \src{66}, pp. 29--32, each have at least $2^{162}$ starts, all too early for this test.}
+
+\sheet{phases}{Equation (56) and separated powers}{\src{66}, Theorem 10, Corollary 11 and p. 33\quad / \quad \src{67}, pp. 2--3}
+For $0<\eta\le1$ and a large integer $K$ let
+\[
+ \HH_y=[K,2K)\cap[(20-\eta)m_y,(20+\eta)m_y]\cap\Z .
+\]
+The fixed window center $z$ is shared by all $k\in[K,2K)$. To choose a thin arc put $R=\floor{K^{.49}}$ and take the first good return of a rotation,
+\[
+ q=q_K=\min\{d\ge1:\|d/\alpha\|_{\R/\Z}\le1/R\}.
+\]
+For large $K$ put $a=\operatorname{round}(q/\alpha)$ and $1\le p'<q$ with $p'a\equiv6\bmod q$. Minimality gives $(a,q)=1$, and $q\to\infty$, $q\le R=o(\sqrt K)$. The fractional part $w=\{p'/\alpha\}$ lies in $[5/q,7/q]$. Require
+\[
+      y\in B_j=[3^j,3^{j+w})\cap\Z,\qquad j=j_y=\floor{\log_3 y}.
+\]
+\step{pack}{How many separated powers can one center support?}
+Let $C_q(k,z)$ be the maximum number of targets with $k\in\HH_y$, $M^{z,D}(y,k)\ge\delta$, and pairwise exponent gaps at least $q$. Then $\VV$ is equivalent to the following for all fixed $\delta,D>0$,
+\[
+       \limsup_{\eta\downarrow0}\limsup_{K\to\infty}
+           \sup_z\ \frac{q}{\eta K^{3/2}}\sum_{K\le k<2K}C_q(k,z)=0 .
+\]
+
+\sub{Where the normalization comes from}
+At positive mass only a bounded list of representative tails is needed. Their relevant indices $s$ satisfy $|s-z|=O_{\delta,D}(\sqrt K)$, so the exponent range fits $O_{\delta,D}(\sqrt K/q)$ separated targets. The eligible resolutions occupy $O_{\delta,D}(\eta K+\sqrt K)$ slots. This gives boundedness. The rotation argument on a growing segment would supply the same orders on failure.
+
+\sheet{intervals}{One selection across consecutive grids}{\src{67}, pp. 4--11\quad / \quad Theorem 3 and Eq. (18)}
+\step{interval}{Exact lifetime of a recorded arrival}
+A recorded primary visit at time $E$ for a sufficiently large $y$ works precisely on
+\[
+  \HH_y\cap
+  \left[\max\{\floor{E/2}+1,\ceil{(E-A_y)^2/D^2}\},\ E\right].
+\]
+The two lower bounds are the strict upper wrap edge and the timing window. For each $y$ let $G_y(L)$ be the same minimum block fraction with common $(E,O)$ and $|E-A_y|\le L$, imposing no wrap. Set
+\[
+ \begin{split}
+   B&=D\sqrt{2K},\qquad G_y^\pm=G_y(D\sqrt{(20\pm\eta)m_y}),\\
+   I_y^-&=\{k\in\HH_y:k\le A_y-B,\ A_y+B<2k\},\\
+   I_y^+&=\{k\in\HH_y:k\le A_y+B,\ A_y-B<2k\}.
+ \end{split}
+\]
+If $G_y^-\ge\delta$, keep the successful blocks in each test and their arrival times throughout $I_y^-$. Conversely a hit at mass $\delta$ needs $G_y^+\ge\delta$ and $k\in I_y^+$. The sparse-time estimate gives $G_y^+-G_y^-\ll_D\sqrt\eta+K^{-1/20}$.
+
+\step{greedy}{Pay only for the two edges and one lost target}
+Within a representative list the centers vary by $O(\sqrt K)$. The two wrap edges therefore cost $O(K/q)$ in the unnormalized sum. In height order, the active sublist is consecutive. Greedily taking the first exponent and then the first at distance at least $q$ is optimal on the full list and loses at most one on a consecutive sublist. Summing costs another $O(\eta K+\sqrt K)$.
+
+\take{With all positive thresholds available, replace $\sum_k C_q$ by $\max_P\sum_{y\in P}|I_y^-|$ for a single separated selection $P$ with $G_y^-\ge\delta$. The upper comparison can halve $\delta$. Both losses vanish after normalization in the stated order.}
+
+\sheet{lifetime}{How long can the targets persist?}{\src{67}, Theorem 6 and pp. 12--23\quad / \quad The optional Gaussian input}
+\step{lifetime}{An unconditional trichotomy}
+Maximize the number of consecutive qualifying resolutions of one target divided by $2\eta m_y$. Take the upper limits in $K$ then $\eta\downarrow0$ and then the supremum over fixed $\delta,D>0$. The value is one for an interior exceptional speed, one half if there are exceptional components but only boundary speeds, and zero otherwise. An endpoint cuts the eligible height interval in half. The lower bounds permit the same blocks throughout.
+
+\step{profile}{A conditional refinement at fixed mass}
+Use Input G of \src{67}, the joint Gaussian limit at the minimum attributed there to Leen's preprint. Set $\sigma=\alpha c^{3/2}/2$, $\beta_0=c-1$, and let $\Phi$ denote the standard normal distribution function. At $y=T^s(b_C)$ on a relevant escaping component put $x=|s-z|/\sqrt{m_y}$. The minimum over progression shifts gives
+\[
+ G_y^\pm=d_C P_D(x)+O_D(\eta)+o(1),\qquad
+ P_D(x)=\Phi\!\left(\frac{D\sqrt{20}-\beta_0-x}{\sigma}\right)
+          -\Phi\!\left(\frac{-D\sqrt{20}-\beta_0-x}{\sigma}\right).
+\]
+\fig{7}{The predicted fraction per unit component mass at $D=1$, compared with sampling without a progression shift. This is an analytic profile under Input G. No escaping component was observed or fitted.}
+
+
+\sheet{areaformula}{The mass threshold under Input G}{\src{67}, Theorems 8--10, 12 and Corollary 13\quad / \quad Conditional analysis only}
+\step{densitycut}{The maximum possible fraction in a fixed window}
+The function $P_D$ is strictly decreasing for $x\ge0$. At the center write $F(D)=P_D(0)$. For each escaping component $C$ the allowed radius in units of $\sqrt{m_y}$ is $r_C=P_D^{-1}(\delta/d_C)$ if $d_C F(D)>\delta$, and zero otherwise. Only finitely many components have positive radius. At equality the short window that survives the approximation contributes zero in the ordered limits.
+\begin{center}
+\begin{tabular}{rrr}\toprule
+$D$ & Single start, no shift & Minimum over progressions $F(D)$\\\midrule
+$0.25$&.106098&.095700\\
+$0.50$&.210328&.190061\\
+$1.00$&.406293&.369730\\
+$1.50$&.576410&.530224\\\bottomrule
+\end{tabular}
+\end{center}
+For each contributing component take its range of log heights over the window about the common center. Pair that range with its eligible interval of resolutions. Let $U$ be the area of the union of these rectangles, counting overlaps once, with the endpoint conventions of \src{67}, p. 16. For $\mathcal A=U/(\alpha\eta K^{3/2})$ the normalized separated sum $N_q$ at that center satisfies
+\[
+             \frac{\mathcal A}{1+1/\alpha}-o(1)
+                    \ \le\ N_q\ \le\ \mathcal A+o(1).
+\]
+Taking the ordered upper limits and the supremum over centers as in \pg{phases}, the normalized population is positive exactly when $\delta<d_*F(D)$.
+
+\gapbox{At $D=1$ the threshold is $.369730250545\ldots$ times an unknown density. Proving that every fixed $\delta$ above this threshold fails leaves open whether $d_*=0$. The remaining integer arguments use no Gaussian limit.}
+
+\sheet{cuts}{The past and future must fit at the same cut}{\src{67}, Theorems 14--16\quad / \quad Integer tests independent of Input G}
+\step{cuts}{A common segment supplies many admissible cuts}
+Take one integer length $10^{-9}\eta K\le H\le K/1000$ and one positive $x$. Write $y_i=T^i x$. At $u+l=H$ with $u,l\ge1$, put $y=y_u$, $a=W_u(x)$ and $b=W_l(y)$. Failure forces many cuts on one such segment satisfying
+\[
+ \begin{split}
+ \alpha a&\ge1.01u+.003H,\qquad \alpha b\ge1.01l+.003H,\\
+ \alpha(a+b)&\ge1.02H-.4,\\
+ \alpha W_d(y_{u-d})&\ge1.01d-q-1.4\quad (1\le d\le u).
+ \end{split}
+\]
+Indeed one can arrange a total log gain at least $.02H$. Take first crossings of levels of $\log(16y_i)-.01i$ between $.004H$ and $.006H$ above its initial value, separated by $6q$. In the preceding $q$ positions one can choose a target in the required phase arc. The first crossing controls every earlier suffix. The $.4$ correction is paid once for the whole segment.
+
+\step{crt}{A sharp local count over every split}
+For a past word $U$ the exact inverse requires $2^u y=3^a x+C(U)$. It pins $y$ modulo $3^a$. A forward word of length $l$ pins $y$ modulo $2^l$. These conditions combine by the Chinese remainder theorem. Let $Y_H$ use the first three scalar bounds above, allowing a choice of split and positive origin for every candidate. In the relevant power bands the sharp order is
+\[
+ \frac{|Y_H\cap B_j|}{|B_j|}\asymp
+                H^{-1/2}2^{-\Lambda H},\qquad \Lambda=.063917369\ldots .
+\]
+The optimizing split is asymmetric, $u/H\simeq.03420730$. Stirling's formula at the active constraints gives the exponent. Controlling overlaps of nearby cuts gives the prefactor. This is a fraction of \emph{integers in a band}.
+
+\sheet{scan}{What the finite arrival search excludes}{\src{67}, Computation 18\quad / \quad \dataref{resolution_scan}{Primary arrival counts by height}}
+Discard angular selection, spacing, minimum mass and the centered timing window. Keep recorded primary visits to an integer $y\ge2$ from $8y<n\le16y\le2^{28}$. This enlarged population contains every potential target in range. It has 933,126,742 visits.
+
+\fig{8}{Each dot gives the largest observed division count in a shell $b=\ceil{\log(16y)}$. Eligibility at $0<\eta\le1$ requires $E\ge k\ge19\log(16y)>19(b-1)$. The line uses the weaker lower edge of each shell.}
+\step{scan}{The exact maximizing trajectory}
+The maximum feasible ratio is attained at
+\[
+ n=63{,}728{,}127,\ y=4{,}589{,}716,\ E=446,\ W_E=279,\quad
+ \frac{446}{\log(16\cdot4{,}589{,}716)}=17.068520975\ldots .
+\]
+The time itself permits $224\le k\le446$. The height requirement eliminates the entire interval. Only five arrivals need a direct ratio comparison after screening by the shell's lower edge.
+
+\take{No target of \src{66}, Eq. (56), can qualify through $k=532$ with $0<\eta\le1$. Indeed $m_y\le532/19=28$. This excludes the specified target test at those resolutions. It makes no claim about all ordinary strip visits.}
+
+\sheet{fullheight}{A restriction at the full target height}{\src{67}, Theorem 19 and Proposition 20\quad / \quad The exponent no longer shrinks with $\eta$}
+\step{full}{One of three tests throughout the family}
+For $y\in B_j$ put $M=\alpha j$. Under failure the cuts can be chosen so that one of the following holds for \emph{every} selected target. Each past has its exact positive quotient on one extension of the same trajectory.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+\item \textbf{Forward.} The next $\floor M$ steps contain at least $(1.0634/\alpha)\floor M$ odd inputs.
+\item \textbf{Full ternary depth.} A past of length $1\le d\le M/1.028$ ends at $y$ with exactly $j$ odd inputs.
+\item \textbf{Shorter ternary depth.} From a common earlier state at a common index, the past to $y$ has $a<j$ odd inputs in $d\ge1$ steps, with $\alpha a-1.0635d\ge.035M$.
+\end{enumerate}
+The proof distinguishes an upper limiting speed at most $v_+$, a lower limiting speed at least $.0635$, and upcrossings in between. A frequent type can be retained across the disjoint time windows with only a constant loss.
+
+\sub{Counting the union $F_j$ inside $B_j$}
+For A each word occurs at most once because $|B_j|<2^{\floor M}$. A binomial tail supplies the exponent $\lambda_F=1-h(1.0634/\alpha)$. For B each word specifies a single ternary residue at full height. The hockey-stick identity gives an exponent loss $.09015964\ldots$. For C multiply each allowed weight by $2^{(5/2)(\alpha a-1.0635d-.035M)}\ge1$. The word sum is geometric with ratio $(1+3^{3/2})/2^{(5/2)1.0635}<1$. Combining the three bounds yields
+\[
+ \boxed{\displaystyle\frac{|F_j|}{|B_j|}
+     \ll \frac{q}{\sqrt M}\,2^{-.0860273461\ldots M}.}
+\]
+
+\gapbox{Without the arrival mass, a construction using initial odd steps and prescribed remaining weight matches this exponential rate in the ordered limit. A sharper local count alone cannot supply the missing estimate.}
+
+\sheet{remaining}{The current obstruction at one quotient}{\src{67}, Eqs. (68)--(69), p. 42\quad / \quad Independent of Input G}
+\step{recurrence}{A necessary and sufficient population estimate for $\VV$}
+Define $P_{\eta,\delta,D}(K)$ as the maximum number of targets with \emph{all} the following data. The choices in the first item are made once.
+\begin{enumerate}
+\item Fix $z\in\R$, $x\in\Z_{>0}$, $10^{-9}\eta K\le H\le K/1000$ integral and an interval $J$ of at least $10^{-9}\eta K$ consecutive integers in $[K,2K)$.
+\item At distinct cuts $1\le u<H$ use $y=T^u x$. Impose the two-sided and every-suffix tests of \pg{cuts}. Take $y\in B_{j_y}$ with pairwise exponent gaps at least $q_K$ as on \pg{phases}.
+\item At every selected target require $G_y^-\ge\delta$ and $J\subseteq I_y^-$ from \pg{intervals}. Keep the same successful blocks and arrival pairs for that target throughout $J$.
+\item Use one common type A, B or C on \pg{fullheight}. All pasts lie on a single backward extension. Type C uses the same earlier state at the same index.
+\end{enumerate}
+Then the desired estimate is
+\[
+ \boxed{\displaystyle
+ \forall\delta,D>0,\qquad\limsup_{\eta\downarrow0}\limsup_{K\to\infty}
+                 \frac{q_K}{\sqrt K}\,P_{\eta,\delta,D}(K)=0 .}
+\]
+Failure of $\VV$ supplies $\gg\sqrt K/q_K$ cuts with these data. Conversely a maximizing family contributes at least $|J|P_{\eta,\delta,D}(K)$ to the separated sum on \pg{phases}. These give both implications.
+
+For $u<u'$ the near-power condition and the vanishing height correction over that segment even force
+\[
+ W_{u'-u}(T^u x)=j_{T^{u'}x}-j_{T^u x}
+                         +\operatorname{round}((u'-u)/\alpha).
+\]
+\gapbox{Known control is $O_{\delta,D}(1)$ after normalization. The required limit is zero. The missing step is to bound how often one genuine segment visits the sparse candidates \emph{and} receives the stated mass from the sampling intervals.}
+
+
+\partstart{A}{Sources and verification}
+\sheet{sources}{Manuscripts and mathematical inputs}{Bibliographic guide\quad / \quad The original manuscripts supplied for this project}
+\sub{The reduction program}
+\begin{itemize}
+\item J. A. Janik, \emph{Combinatorial Saturation and Machine-Checked Reduction of the Collatz Conjecture} and \emph{Diophantine Confinement in Syracuse Dynamics}, February 21, 2026. For the correction to the drift argument see the collected work, paper 3, Remark 4.2.
+\item J. Janik, \emph{A Reduction Program for the Collatz Conjecture}, June 8, 2026. See the dependency document and papers 4--6, especially PDF p. 102 for qualitative SRCE.
+\item J. A. Janik, \emph{Finite Spectral Shadows for the Collatz Valuation Cocycle}, June 12, 2026, §11. See also \emph{Syracuse Dynamics on the Trefoil Knot}, revision 3, §§3, 6--8 and 11.2, for the winding interpretation and the original occupation experiment.
+\item M. Trümper, \href{https://doi.org/10.1155/2014/756917}{\emph{The Collatz Problem in the Light of an Infinite Free Semigroup}}, Chinese Journal of Mathematics (2014), 756917. Compare the finite-word arithmetic with the link calculation in \src{19}.
+\end{itemize}
+\sub{The tensor and counting methods}
+The supplied \emph{Arithmetic Tensor Geometry} exposition and the \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{OpenAI preprint cited in \src{03}} provide the spectral and geometric rules. Their use in this project begins with \src{01}. For the detailed reading route see \src{24}.
+\begin{itemize}
+\item I. D. Shkredov, \href{https://doi.org/10.1090/S0077-1554-2014-00212-0}{\emph{Some new results on higher energies}}, and T. Schoen and I. D. Shkredov, \href{https://doi.org/10.1016/j.jnt.2012.10.010}{\emph{Higher moments of convolutions}}. These motivate counting repeated patterns through common translations.
+\item L. Spiegelhofer, \href{https://doi.org/10.1007/s11856-023-2478-8}{\emph{Collisions of digit sums in bases 2 and 3}}, §2.4, and P. Shmerkin, \href{https://doi.org/10.4007/annals.2019.189.2.1}{\emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}}, Theorem 2.1. They suggest carry and concentration tests. Applying these directly to the weighted Collatz law would need additional hypotheses.
+\end{itemize}
+
+\sheet{checks}{How to check the evidence}{\href{\repo/tree/\rev}{Source snapshot e520d60}\quad / \quad The guide uses the printed pages of those PDFs}
+\sub{Inputs for descent and recurrence}
+T. Tao, \href{https://doi.org/10.1017/fmp.2022.8}{\emph{Almost all orbits of the Collatz map attain almost bounded values}}, Forum of Mathematics, Pi 10 (2022), e12, supplies first-passage, mixing and comparison results. The specific transfer and predecessor arguments used here appear in \src{59}, pp. 20--33, and \src{65}, pp. 5--16. The uniform positive-integer conjecture is outside the scope of the almost-all result.
+
+D. Leen, \href{https://doi.org/10.5281/zenodo.23269488}{\emph{Brownian motion in Collatz orbits}}, preprint v2 as cited by \src{67}, supplies the additional joint limit used on \pg{lifetime} and \pg{areaformula}. The fixed-block test, trichotomy and final obstruction can be read without assuming that limit.
+
+\sub{Selected reproducibility checks}
+From the repository root, the commands below verify distinct parts of the chain. See the \href{\repo/blob/\rev/README.md}{research notes and build instructions} for the full ranges, separate reproduction commands, resource requirements and data formats.
+
+{\small
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}\toprule
+\textsf{Command}&\textsf{Purpose}\\\midrule
+\texttt{make check}&Run the repository's standard arithmetic checks.\\
+\texttt{make check-solenoid}&Check tree ranks, affine lifts, stationary marginals and antipodal differences.\\
+\texttt{make check-returns}&Check component comparisons and the small sieve cases.\\
+\texttt{make check-phases}&Check the angular estimates and inverse lift examples.\\
+\texttt{make check-resolutions}&Check intervals, packing, entropy rates and small scans.\\
+\texttt{make check-synthesis}&Build this volume, verify source locators and compare the numerical highlights with the tables.\\\bottomrule
+\end{tabular}\par}
+
+\take{The large scans and finite certificates come from the project. The guide locates their proofs and checks. This volume does not claim an independent replay of every enumeration, a Lean verification, or a proof of any of the final open statements.}
+
+\sheet{evidence}{Numerical evidence at a glance}{Selected observations\quad / \quad Links in the first column open the original tables}
+Each experiment changes a different parameter. The first column names the measured quantity. The last column states how it enters the argument.\par\medskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.224\linewidth}>{\raggedright\arraybackslash}p{.348\linewidth}>{\raggedright\arraybackslash}p{.364\linewidth}@{}}
+\toprule
+\textsf{Data}&\textsf{Calculation}&\textsf{Interpretation}\\\midrule
+\dataref{address_counts}{Address counts}&$m=22$. Maximum divided by mean $1.025877\ldots$.&Near-uniformity at finite length. No iteration principle.\\
+\dataref{remainder_cuts}{Ninth moments}&$(m,k)=(19,12)$, cut 9. Counts $679{,}583$, $82{,}844$, $82{,}735$, $12{,}342$.&Interval, ternary, quotient band and exact tests successively reduce the population.\\
+\dataref{joint_profiles}{Joint counts}&At cut 10 and weight 9 the product is $1{,}670{,}295{,}680$. The exact count is $2{,}000$.&A bound that separates the blocks can lose most of the information.\\
+\dataref{recurring_scores}{Pattern ranks}&220 patterns. Rank 218 has a ratio of $6.920$ million, rounded.&An overweight anchor inflates the numerator. See \pg{kink}.\\
+\dataref{occupancy_seed}{Price certificate}&Correlation at depth 26, propagated through depth 257.&A finite seed enters a uniform proof. See \pg{pricebound}.\\
+\dataref{bin_occupancy}{Bin search}&Critical lengths through 88. No twelve distinct words in one bin.&A threshold exclusion for the searched lengths.\\
+\dataref{island_scales}{Wrapped cells}&251 at 729, one at 766 and zero at 767.&Sample fixed at $10^{11}$. This is a moving grid.\\
+\dataref{average_windows}{Suffix deficit}&A deficit near $3.16\cdot10^{-18}$ on four depths.&The orbit still reaches 1.\\
+\dataref{return_sieve}{Positive sieve}&Convergence verified in the notes through $2^{43}$.&Enters the correction bound of \src{65}.\\
+\dataref{resolution_profiles}{Window profile}&$F(1)=.369730\ldots$ per unit component mass.&Calculated under Input G.\\
+\dataref{resolution_scan}{Primary visits}&933,126,742 through $16y\le2^{28}$.&No eligible target through $k=532$ for $0<\eta\le1$.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\partstart{B}{Theorem guide}
+\begingroup
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1}
+\newcommand{\guideslug}{}
+\newcommand{\guidepage}[2]{\clearpage\pdfbookmark[1]{Notes #1 to #2}{group#1}%
+\ifnum#1=1\hypertarget{guide}{}\label{guide}\fi
+{\sffamily\bfseries\fontsize{15}{17}\selectfont\color{ink}Notes #1--#2\hfill
+\small\color{slate}Original result numbers\quad/\quad Source pages\par}\vspace{1pt}}
+\newcommand{\guidehead}[5]{\par\vspace{10pt}\hypertarget{n#1}{}\renewcommand{\guideslug}{#2}%
+{\sffamily\bfseries\fontsize{12}{14}\selectfont\color{rust}N#1\quad\href{\repo/blob/\rev/output/pdf/#2.pdf}{#3}\hfill{\sffamily\mdseries\fontsize{8.7}{10}\selectfont\hyperlink{#5}{Discussion on p.~\pageref*{#5}}}\par}
+\vspace{1.7pt}{\small\itshape\color{slate}#4\par}\vspace{3pt}}
+\newcommand{\noteitem}[4]{\noindent\makebox[79pt][l]{\sffamily\fontsize{9}{10}\selectfont\color{slate}#1\ifnum\pdfstrcmp{#2}{-}=0\else~#2\fi}%
+#3\hfill\href{\repo/blob/\rev/output/pdf/\guideslug.pdf\#page=#4}{\sffamily\fontsize{9}{10}\selectfont p.~#4}\par}
+\fontsize{10.3}{12.35}\selectfont
+\input{note/synthesis-guide.tex}
+\clearpage
+\endgroup
+\partstart{C}{What remains open}
+\sheet{last}{Three questions with different endpoints}{Conclusion\quad / \quad Return to the \go{logical}{logical map} or the \go{guide}{theorem guide}}
+\sub{1\quad Can the tensor price reach 45?}
+The construction on \pg{tensor} asks for a uniform price of at most $45m+o(m)$. The bound proved in the notes is $45.609576m+o(m)$. The ninth-moment inequality on \pg{ninth} is sufficient. The matching approach on \pg{occupancy} must control the probability of simultaneous recurrence at both reached bins under the original population law. Even a successful two-block argument would leave the issue of retaining the same integer through longer continuations.
+
+\sub{2\quad Does the first-wrap hitting probability vanish?}
+The precise target is $\VV$ on \pg{speed}. Its equivalent formulations include avoidance of the exceptional speed interval by every positive tail, $d_*=0$, and the normalized population limit on \pg{remaining}. The known bound is
+\[
+           P_{\eta,\delta,D}(K)=O_{\delta,D}(\sqrt K/q_K).
+\]
+The open estimate saves a factor tending to zero in the ordered limits. The relevant probability is that of arrivals from all the prescribed progression tests. A tiny fraction of candidate integers in each band is compatible with concentration along one tail.
+
+\sub{3\quad What would settle the original integer problem?}
+For $L$ fixed let $H_{m,L}$ count $x\in[2^m,2^{m+1})$ with first $Lm$ parities in $\WW_{Lm}$. One strong sufficient condition for excluding divergence, from \src{01}, p. 10, is
+\[
+             H_{m,L}\le 2^{o(m)}|\WW_{Lm}|/2^{(L-1)m}.
+\]
+At $L=21$ the exponent $1-L(1-d)$ is negative. Integrality would force eventual zero, contradicting the arbitrarily late future minima on any escaping path. Specifying the high bits of the shell is essential since the all-ones word survives at other addresses.
+
+\gapbox{\textbf{Status.} The solenoid records the coupled precisions and the integer marking. The remaining estimate concerns those particular returns. Proving $\VV$ would exclude the indicated speeds. Slower or faster escape and nontrivial positive cycles would still require separate arguments.}
+\end{document}
