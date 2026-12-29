@@ -1,0 +1,700 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={One integer in every row},pdfsubject={Suffix multiplicities and the exceptional speed interval}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}One integer in every row}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Collatz suffixes at logarithmic resolution}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{d7dc368560873a2f548000668799706e89c4eae4}{#1}{#2}}
+\newcommand{\fig}[1]{\par\medskip\noindent\includegraphics[page=#1,width=\linewidth]{build/suffix-figures.pdf}\par}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rnote}{\old{recovery}{Descent and recovery}}
+\newcommand{\Inote}{\old{island}{Where the Collatz island goes}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\band}{\mathcal I}
+\newcommand{\cell}{\mathcal R}
+\newcommand{\capped}{\mathcal Q}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\filelink}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/#1}{#2}}
+\begin{document}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}One integer in every row\par}
+{\sffamily\large\color{sea}Can the suffix construction exclude exceptional Collatz speeds?\par}
+
+\callout{\textbf{The suffix construction amplifies a possible exception.} If first-wrap hitting probabilities fail to vanish at logarithmic resolution, one terminal integer must be reached by many distinct starts in all 30 rows of many consecutive columns, with a small proportion of columns allowed as exceptions. The number of starts per cell can be taken proportional to $N/\sqrt{\log_2 N}$. We prove a converse with the same normalization.}
+
+\topic{The size of the effect}
+Write $m=\log_2 N$. The critical count involves order $\sqrt m$ columns. A second consequence holds across much wider intervals. For any $\varepsilon>0$, an exceptional speed forces $N^{1-\varepsilon}$ starts \emph{per cell} in every row of a positive fraction of consecutive columns, on entire intervals of cutoffs. This includes both boundary speeds. The wider conclusion alone need not account for a positive fraction of starts.
+
+\topic{Where the argument stops}
+Summing over distinct inputs at one integer gives an upper bound $N$. The first count can attain that order without exceeding it. We use the earlier ATG exponent to control the large starting integers in a reverse count. The remaining test is whether a specific least positive residue, divided by the multiplicative gain of its word, must tend to infinity. The unrestricted vanishing statement remains open.
+
+\topic{A threshold forced by the growing orbit}
+Theorems 8--10 turn one exceptional orbit into a family of suffixes. At large scales $H$ the family forces a weight of at least $2/H$ in an upper limit. Corollary 11 shows that the same origins must sustain this weight, up to arbitrarily small relative loss, on whole runs of depths. The available bound is $O(H^{-0.06649719})$. The remaining averaged test is (\ref{eq:remaining}) on p.~\pageref{eq:remaining}.
+
+\topic{A finite witness from the original island}
+We searched the odd starts through $10^{11}$ with an exact prefix restriction. The last multiplicative gain in the closed speed interval occurs at 300 odd steps from $83{,}987{,}887{,}551$. This same input contributes to the original 729 island and reaches 1. Nine of its suffixes pass the tests simultaneously at depth 265.
+
+{\small\color{slate}This note follows Theorem 7 on p.~9 and the construction on pp.~13--14 of \Rnote. The new results use the timing, predecessor and coalescence estimates proved there.}
+
+\next{The strip and the earlier inputs}
+The shortcut map is $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. At division count $E=i$ the primary state is $T^i(n)$ and the odd count $O=W_i(n)$ is the number of odd inputs to the first $i$ shortcuts. On an odd input also record $3T^i(n)+1$ with $O=W_i(n)+1$ before division. Stop before 1 or the first repeated ordinary state.
+
+Put $\alpha=\log_2 3$, $p=1/\alpha$, $c=2/(2-\alpha)$ and $\mu=c/2=1/(2-\alpha)$. For $k\sim20m$ and $b_k$ nearest to $pk$, the first-wrap row lifts are
+\begin{equation}
+ k\le E<2k,\qquad
+ \cell_k(E)=\{O\in\mathbb Z:-30\le O-(b_k/k)E<0\}.
+ \label{eq:rows}
+\end{equation}
+These are exactly 30 different rows modulo $k$. Write $A_{N,k}$ for the fraction of starts $1\le n\le N$ hitting the strip on this wrap in either kind of state. Put
+\[
+ L=1/(40-c),\quad U=1/(20-c),\quad I=[L,U],\qquad
+ J(g)=[(20-c)g,(40-c)g].
+\]
+
+\topic{Inputs from \Rnote\ (R)}
+For a fixed divergent orbit write $g_j=\log_2 T^j(b)$. R, Theorem 7, gives
+\begin{equation}
+ \begin{split}
+ A_{N,k}\to0\text{ for every }k\sim20m\quad\Longleftrightarrow\quad
+ \text{no such }g_j/j\\
+ \text{has a subsequential limit in }I .
+ \end{split}\label{eq:R}
+\end{equation}
+For any rule $k=20m+O(\sqrt m)$ the equivalent test is that $\dist(j,J(g_j))/\sqrt{g_j}\to\infty$ on each divergent orbit. Here divergence means escape to infinity. A nonrepeating integer orbit necessarily escapes.
+
+We also use R, Theorem 1, Lemmas 2 and 11 and the height formula
+\begin{equation}
+ \log_2(x/n)=\alpha O-E+R_0,\quad
+ R_0=\sum_{\text{prior odd }z}\log_2(1+1/(3z))\in[0,C_0] .
+ \label{eq:height}
+\end{equation}
+The uniform correction bound uses distinct states. For any lift in (\ref{eq:rows}) we have $-31<O-pE<1$. Thus a hit requires $x$ comparable to $n$. To see that no other lift of the strip enters, use $(E-m)/2\le O\le E+1$ as on p.~3 of R. On the first wrap these inequalities keep $O-(b_k/k)E$ strictly between $-.77k$ and $.75k$ for large $N$.
+
+\next{A count with the terminal integer fixed}\label{sec:criterion}
+For $O\in\cell_k(E)$ write
+\[
+ M_N(y,E,O)=\#\{n\le N:T^E(n)=y,\ W_E(n)=O,\
+                \text{primary state recorded at }E\}.
+\]
+In a column take the \emph{least} of the 30 counts at one $y$. Define
+\begin{equation}
+ \capped_{N,k}=\frac1N\max_{y\ge2}
+ \sum_{E=k}^{2k-1}\min\left\{N/\sqrt m,\
+                       \min_{O\in\cell_k(E)}M_N(y,E,O)\right\}.
+ \label{eq:Q}
+\end{equation}
+This count uses the same actual state throughout the sum. Intermediate even states are still included in $A_{N,k}$.
+
+\topic{Theorem 1 \quad Equivalent test for vanishing}
+The following assertions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $A_{N,k}\to0$ for every $k\sim20m$.
+\item $\capped_{N,k}\to0$ for every $k\sim20m$.
+\end{enumerate}
+For each fixed rule $k=20m+O(\sqrt m)$ the two limits are also equivalent for that rule alone. In the reverse implication, failure may be witnessed at a different sequence of cutoffs.
+
+More precisely, if (i) fails, then for each fixed $\varepsilon>0$ there are cutoffs, one resolution per cutoff and a common $y$ per cutoff with the following property. In a run of $\floor{\sqrt m}$ consecutive first-wrap columns, all but at most $\varepsilon\sqrt m$ columns satisfy
+\begin{equation}
+              M_N(y,E,O)\ge a_\varepsilon N/\sqrt m
+              \quad\text{for every }O\in\cell_k(E)             \label{eq:critical}
+\end{equation}
+for a fixed $a_\varepsilon>0$. The starts witnessing these lower bounds can be chosen to pass through a single fixed $b$ independent of the cutoff. The same conclusion holds in the fixed-rule case when its limit fails.
+
+\textbf{Easy direction.} Since a recorded trajectory cannot visit $y$ twice, different cells at that integer require distinct starts. Hence
+\[
+      30\capped_{N,k}\le A_{N,k}\le1 .
+\]
+The hard direction requires distributing the arrivals over exact integer counts of odd steps.
+
+\next{Stopping the prefix at a prescribed drop}\label{sec:cut}
+Let $D_b(n)$ be the number of odd inputs before the first shortcut arrival at $b$, with value $\infty$ on a miss. For this auxiliary count continue the shortcut orbit. Use $X=2^M$ with integer $M$, fix small $\theta>0$ and put $l=\floor{\theta M}$. Stop the parity prefix at the first $\ell$ for which
+\[
+                      \ell-\alpha W_\ell\ge l .
+\]
+For $w=W_\ell$ the length is exactly
+\begin{equation}
+ \ell_w=\ceil{l+\alpha w},\qquad
+ Y_0=2^{M-l-1},\qquad Y_0<Y_w=3^w2^{M-\ell_w}\le 2Y_0 .
+ \label{eq:match}
+\end{equation}
+The last increment at passage is $+1$. Hence the overshoot lies in $[0,1)$. Different $w$ now lead to comparison intervals with a large common part.
+
+\topic{Lemma 2 \quad Probability of a stopped weight}
+Under independent fair shortcut bits let $p_w$ be the probability of stopping with weight $w$. For each fixed $\theta$ and $K$,
+\begin{equation}
+ p_w\asymp_{\theta,K} M^{-1/2}
+                 \quad (|w-\mu l|\le K\sqrt M).               \label{eq:ballot}
+\end{equation}
+For $\ell_w\le 2cl$ the upper bound holds without the central restriction. The probability of no passage by $\floor{2cl}$ is exponentially small in $l$ by the binomial tail bound since the mean drop per step is $1/c$.
+
+\textbf{Proof.} The upper bound follows from $\binom{\ell_w}w2^{-\ell_w}$. In the central range $w-\ell_w/2=O_K(\sqrt M)$, so Stirling's bounds give a matching lower bound for this unrestricted probability.
+
+Reverse a word of the indicated length and weight. Require its first reversed bit to be zero, an event of probability bounded below. Require all remaining reversed partial sums of the increments $1-\alpha u$ to be strictly positive. Then every nonempty reversed sum exceeds the overshoot, so the original crossing was the first. The remaining total is at least $l-1$. In a list of length $r$ with increments at most 1 and positive total $t$, at least $\floor t$ of the $r$ cyclic shifts have strictly positive partial sums. Indeed start after the last partial sum at or below each of the levels $\min S+j$, $0\le j<\floor t$. The indices are distinct since rises are at most one. After wrapping, the minimum rises by $t$. Averaging shifts gives a positive fraction here. \hfill$\square$
+
+\next{Comparing the exact arrival levels}\label{sec:levels}
+\topic{Theorem 3 \quad A local estimate for odd counts}
+For fixed $3\nmid b$, $K>0$ and $\varepsilon>0$ there exist $a,\sigma>0$ such that, for all sufficiently large $M$, all but $\varepsilon\sqrt M$ integers $D$ in $|D-\mu M|\le K\sqrt M$ satisfy
+\begin{equation}
+ \#\{\sigma X\le n<X:D_b(n)=D\}\ \ge\ a X/\sqrt M.
+ \label{eq:many}
+\end{equation}
+Conversely, for any fixed finite set of targets, after discarding at most $\varepsilon X$ starts, each finite level of each target has at most $C_\varepsilon X/\sqrt M$ remaining starts. Constants may depend on the targets. This is a size estimate with exceptional levels. It does not assert a pointwise local central limit theorem.
+
+\topic{Coupling one stopped prefix}
+Use uniform $0\le n<X$ and discard 0. A length-$\ell$ parity word specifies a residue $a\bmod 2^\ell$, since lifting a length-$i$ word changes the next state by $3^{W_i}$, which is odd. Conditional on the word,
+\[
+ n=a+2^\ell u,\quad T^\ell n=T^\ell a+3^w u,\quad
+ z=3^w u+v+1 ,
+\]
+where $u$ is uniform on $0,\ldots,2^{M-\ell}-1$ and $v$ is independently uniform on $0,\ldots,3^w-1$. Thus $z$ is uniform through $Y_w$. Conditional also on $v$, the pair differs by the fixed shift $T^\ell a-v-1$, of log size at most $\alpha\ell+O(\log M)$ by the affine formula. Its low $\floor{M/4}$ bits on the $z$ side are uniform since $3^w$ is odd and $\ell\le 2cl$.
+
+By R, Lemma 11, for any $\eta>0$ we can take $\theta$ sufficiently small that for every such word the two paths meet with equal odd counts by $\floor{M/4}$ steps, except with probability at most $\eta$ for large $M$. Include the chance of early visits to the fixed targets in this error, by starting with a smaller tolerance. Indeed $u>\max b\cdot2^{\floor{M/4}}$ excludes such visits, since one step can decrease height by at most a factor of two. On success,
+\begin{equation}
+                   D_b(n)=w+D_b(z).                         \label{eq:add}
+\end{equation}
+Only equality of states and odd counts at the same shortcut time justifies this identity.
+
+\newpage
+\topic{Retaining the same comparison inputs at different weights}
+R, Theorem 1 and Lemma 2 give constants $\gamma,\sigma_0,H>0$ and a common set $\mathcal Z\subset[\sigma_0Y_0,Y_0]$ of at least $\gamma Y_0$ inputs with
+\[
+             |D_b(z)-\mu(M-l-1)|\le H\sqrt M .
+\]
+Indeed a positive fraction reach $b$ and, outside an arbitrarily small fraction, their first arrival time is $c\log_2Y_0+O(\sqrt M)$ with odd count equal to half the time up to $O(\sqrt M)$. The constants work for every sufficiently small $\theta$. For $z\in\mathcal Z$ we also have $n\ge\sigma_0 X/4$ for large $M$ by (\ref{eq:match}) and the formula for $u$.
+
+For each requested $D$ and each $z\in\mathcal Z$, set $w=D-D_b(z)$. All such $w$ belong to the band $\mathcal W$ of radius $(K+H+4)\sqrt M$ about $\mu l$. This band contains at most $C_{K,H}\sqrt M$ integers, independently of $\theta$. All its lengths are at most $2cl$ for large $M$.
+
+Let $e_w(z)$ be the conditional probability of failure given the stopped weight and the comparison integer, averaging over the stopped words. For each $w\in\mathcal W$,
+\[
+ \sum_{z\in\mathcal Z}e_w(z)\le \eta Y_w\le2\eta Y_0.
+\]
+The total error $\sum_D\sum_{z\in\mathcal Z}e_{D-D_b(z)}(z)$ is at most $2\eta Y_0|\mathcal W|$ by summing first over $z$. Thus all but $4\eta|\mathcal W|/\gamma$ levels retain mass at least $\gamma Y_0/2$ in the inner count. Choose $\eta$ first, then $\theta$. Each retained pair has probability factor $p_w/Y_w\gg1/(\sqrt M\,Y_0)$ before the success factor. This proves (\ref{eq:many}) by (\ref{eq:add}). Each input has conditional success probability at most one, so this lower bound for the randomized count remains valid for the count of inputs.
+
+\topic{Upper bound}
+On success, the probability at any finite $D$ is at most
+\[
+ \frac{\max_{\ell_w\le2cl}p_w}{Y_0}
+ \sum_w\#\{z\le2Y_0:D_b(z)=D-w\}\ll_\theta M^{-1/2}.
+\]
+Each $z$ occurs at most once. Discard starts whose conditional failure probability exceeds $1/2$, including late cuts as failures. Their fraction is at most $2\eta+o(1)$. The other starts cost at most twice the successful count. Take $\eta$ small for the finite list of targets. \hfill$\square$
+
+\next{Putting the counts in all 30 rows}\label{sec:put}
+Fix a divergent $b$ prime to 3, let $y=T^j(b)$, $g=\log_2 y$, $r=\floor g$ and $w_j=W_j(b)$. Use one cutoff $N=2^{r+51}$ and the first-wrap lift at any $k\sim20m$. For a requested $(E,O)$ an arriving path from $n$ must supply
+\[
+                    D=O-w_j
+\]
+odd inputs before first reaching $b$. If it reaches $b$ at time $t$, prepend $d=E-j-t$ halvings. At the new start $n'=2^dn$ the same integer $y$ occurs in the requested cell. By (\ref{eq:height}),
+\begin{equation}
+ d=g-\log_2 n-R_0+(E-\alpha O),\qquad
+ -\alpha<E-\alpha O<31\alpha.                              \label{eq:pad}
+\end{equation}
+Take $X=2^M$, $M=r-F$ for fixed integer $F>C_0+3$. On $\sigma X\le n<X$ the padding is nonnegative and bounded by a constant. Also $\log_2 n'\le g+31\alpha<r+51$. Every new trajectory diverges through $b$, so no record can have stopped. For one cell the number of representations per $n'$ is bounded by the number of possible $d$.
+
+\topic{The exact center and the loss in columns}
+Equation (\ref{eq:height}) at $b$ gives $\alpha w_j=j+g+O_b(1)$. Therefore
+\begin{equation}
+ D-\mu M=p(E-j-cg)+O_{b,F}(1)                              \label{eq:center}
+\end{equation}
+using $1+\alpha\mu=c$. All rows in columns with $|E-j-cg|\le K\sqrt m$ are covered by the central range in Theorem 3 after increasing its constant. A missing $D$ affects at most 50 columns since $O=w_j+D$ is fixed and the test (\ref{eq:rows}) has width $30k/b_k<50$ in $E$.
+
+Thus within the first wrap and this window, all but at most $\varepsilon\sqrt m$ columns satisfy (\ref{eq:critical}) by applying Theorem 3 with a smaller tolerance. Each row is achieved by a separate collection of starts at one and the same $y$. All comparisons between $X$ and $N$ cost fixed constants.
+
+\next{Including the boundary speeds}\label{sec:edge}
+\topic{Completion of Theorem 1}
+If the universal assertion fails, R, Theorem 7 gives a fixed divergent $b$ and a sequence with $g_j/j\to v\in I$. Moving to a fixed forward state prime to 3 changes times by a constant and preserves the limit. At $N=2^{r+51}$ the center $E_*=j+cg$ satisfies
+\[
+                       E_*/m\to 1/v+c\in[20,40].
+\]
+Choose $k$ nearest $20m$ subject to the first wrap containing the integer interval $[E_*-2\sqrt m,E_*+2\sqrt m]$. This is possible since the interval has length $o(m)$ and center of order $m$. The adjustment is $o(m)$ even at the endpoints. Pass to increasing cutoffs and complete the rule at the other cutoffs arbitrarily with $k\sim20m$. Section~\ref{sec:put} gives the desired run and hence $\limsup\capped_{N,k}>0$.
+
+For a fixed rule $k=20m+O(\sqrt m)$, failure instead gives $\dist(j,J(g))=O(\sqrt g)$ along a subsequence. Thus $E_*$ is within $O(\sqrt m)$ of $[k,2k-1]$, allowing it to be inside the interval as well. A run of $\floor{\sqrt m}$ consecutive columns inside the wrap is then within $K\sqrt m$ of $E_*$ for fixed $K$. Section~\ref{sec:put} applies again. \hfill$\square$
+
+\topic{Corollary 4 \quad No smaller set of cells carries positive mass at one integer}
+Uniformly in $y$, any $o(\sqrt m)$ selected cells at that $y$ on the first wrap receive only $o(N)$ starts, for arbitrary $k\sim20m$.
+
+\textbf{Proof.} Discard an arbitrarily small fraction. By R, Theorem 1 the remaining paths enter a fixed $[1,B]$ before $k$, and eventually periodic records reaching $k$ cost only $o(N)$ starts. After each possible entry $b\le B$ a divergent path contains $y$ at most once. Hence a prescribed primary cell at $y$ requires just one $D_b(n)$ for that entry. Apply the upper bound of Theorem 3 for the finite list of entries, using the next power of two above $N$. Each cell costs $O_B(N/\sqrt m)$ with a constant also depending on the discarded fraction. Sum and let that fraction tend to zero. Intermediate hits work by using the preceding odd state $(y-1)/3$ when it exists. \hfill$\square$
+
+\next{Every cell in a wider interval}\label{sec:wider}
+The stopped-prefix comparison gives a constant proportion at the natural fluctuation scale. The following use of suffixes fills in every missing column and extends the interval. The price is a smaller count per cell.
+
+\topic{Theorem 5 \quad Many suffixes at an exact offset}
+Keep $b,y,j,g,r$ as in Section~\ref{sec:put}. There are $\lambda_b,C_b>0$ such that for large $r$, $N\in[2^{r+51},2^{r+52})$ and any first-wrap column with $|E-j-cg|\le\lambda_b r$, every eligible row satisfies
+\begin{equation}
+ \log_2 M_N(y,E,O)\ \ge\
+ r-C_b\left(\sqrt r+\frac{(E-j-cg)^2}{r}\right).
+ \label{eq:linear}
+\end{equation}
+All starts counted in this lower bound pass through the same $b$. Only the first-wrap row test and $k$ sufficiently large are needed here.
+
+\textbf{Proof.} Use a fixed prefix length $h=\floor{\theta M}$, with $\theta$ small, $M=r-\ceil{P\sqrt r}$ and $X=2^M$. We choose the constant $P$ below. For a prescribed word of weight $w$, the comparison of Section~\ref{sec:levels} works with uniform $z$ through $Y=3^w2^{M-h}$, irrespective of the particular word. Here $M/2<\log_2 Y<2M$. Conditional on \emph{each} word, a fixed positive fraction of starts $n$ first reach $b$ with
+\begin{equation}
+ n\ge\sigma X,\qquad
+ |D_b(n)-(\mu M+c(w-h/2))|\le H\sqrt r.                  \label{eq:pred}
+\end{equation}
+Indeed the earlier clock and positive predecessor density give such a fraction for $z$ with $|D_b(z)-\mu\log_2Y|\le H\sqrt r$. Choose $\theta$ so the meeting error costs less than half this fraction. Use $w+\mu\log_2Y=\mu M+c(w-h/2)$ and discard the smallest $u$ as before. Constants can be chosen before $P$ since $M/r\to1$.
+
+\topic{Prescribing enough removable odd steps}
+For the desired $D=O-w_j$ choose $w$ nearest the solution of
+\[
+              \mu M+c(w-h/2)=D+(H+2)\sqrt r.
+\]
+
+\newpage
+Set $q=\ceil{(2H+4)\sqrt r}$ and force the first $q$ bits of the word to be odd. For every retained start the excess $e=D_b(n)-D$ is between 0 and $q$. Delete these $e$ odd shortcuts. Its suffix from $z'=T^e(n)$ now has exactly $D$ odd steps to $b$, regardless of the sign of the clock error in (\ref{eq:pred}).
+
+\topic{Cost of the restriction}
+By (\ref{eq:center}) with the allowance $P\sqrt r$ in place of fixed $F$,
+\[
+              |w-h/2|\ll_b |E-j-cg|+O_{b,P}(\sqrt r).
+\]
+First fix $P>2H+10$. Then take $\lambda_b$ small so $(w-q)/(h-q)$ is between $1/4$ and $3/4$ for large $r$. The number of allowed words is $\binom{h-q}{w-q}$. Stirling's bounds and $1-H_2(1/2+u)\ll u^2$ for $|u|\le1/4$ give
+\[
+ \log_2\binom{h-q}{w-q}
+       \ge h-O_b\left(\sqrt r+(E-j-cg)^2/r\right).
+\]
+Each word has at least a fixed fraction of its $2^{M-h}$ lifts available by (\ref{eq:pred}). All these starts are different by the parity bijection.
+
+\topic{Returning to the requested cell}
+Along the removed odd run the shortcut values increase by factors at most two, so $\sigma X\le z'\le 2^q X$. Formula (\ref{eq:pad}) applied at $z'$ gives nonnegative padding $d=O_b(\sqrt r)$ by the choice of $P$. The start $2^d z'$ is below $2^{r+51}$ as before. Given $(d,e)$ and the padded start, the original $n$ is determined since $T$ on odd inputs is injective. At most $O_b(r)$ choices of the pair are possible. Subtracting the logarithm of this factor proves (\ref{eq:linear}). \hfill$\square$
+
+\callout{The ability to delete odd steps in one direction and prepend divisions in the other controls the exact row and the exact column simultaneously. The two operations preserve the specified terminal integer.}
+
+\next{An exception would persist over entire size ranges}\label{sec:blocks}
+\topic{Theorem 6 \quad A necessary condition, including both endpoints}
+Suppose the universal vanishing assertion fails. For every $0<\varepsilon<1$ there is $\delta>0$ and there are arbitrarily large integers $R$ such that for \emph{every} integer $r\in[R,(1+\delta)R]$ the following holds. There is one integer $y_r\in[2^r,2^{r+1})$ such that for all
+\[
+        2^{r+51}\le N<2^{r+52},\qquad |k/m-20|\le\delta,
+\]
+some run of at least $\delta m$ consecutive first-wrap columns satisfies
+\begin{equation}
+       M_N(y_r,E,O)\ge N^{1-\varepsilon}
+                 \quad\text{in all 30 rows of every column}.    \label{eq:thick}
+\end{equation}
+The same fixed orbit supplies all these $y_r$.
+
+\topic{A fact about successive heights}
+If $g_j/j$ accumulates at $v>0$, then for every $\tau>0$ there are arbitrarily large blocks of consecutive integer heights $r$ of length at least a positive constant times the first height, each with
+\begin{equation}
+             r\le g_j<r+1,\qquad |j/r-1/v|<\tau              \label{eq:speeds}
+\end{equation}
+for some $j=j(r)$ in the block of times under consideration.
+
+\textbf{Proof.} Put $z_i=g_i/i$. Since $|g_{i+1}-g_i|\le1$ and $g_i=O_b(i)$, we have $|z_{i+1}-z_i|\le C_b/i$. Choose a small neighborhood of $v$ such that for large $i$ all its speeds give (\ref{eq:speeds}) with $r=\floor{g_i}$. We exhibit arbitrarily large intervals of times in this neighborhood where the net gain in height is proportional to their starting time.
+
+If $v=\limsup z_i$, take $n$ with $z_n\to v$. For small fixed $\rho>0$ the interval from $l=\floor{(1-\rho)n}$ through $n$ stays in the neighborhood. Here $g_n-g_l\ge v\rho n-o(n)$. If $v=\liminf z_i$, take the interval from $n$ to $\ceil{(1+\rho)n}$ instead, obtaining the same lower bound on gain.
+
+\newpage
+If $v$ is strictly interior, take arbitrarily late upcrossings from below $v-\eta$ to at least $v$, for fixed small $\eta>0$. Let $n$ be the first time reaching $v$ after the lower value. The increment bound ensures that the last $\rho n$ times before $n$ occur after that lower value for sufficiently small $\rho$. They are in the neighborhood of $v$ and have speed below $v$. The net gain is at least $v\rho n-O(1)$. In each case every intervening integer height is crossed with overshoot less than one, proving (\ref{eq:speeds}). \hfill$\square$
+
+\topic{From a block of heights to a block of grids}
+Take $v\in I$ from R, Theorem 7. Move to an orbit starting at a unit modulo 3. Choose a small fixed $\lambda<\min(\lambda_b,1)$ with $C_b\lambda^2<\varepsilon/4$ in (\ref{eq:linear}). Take $\tau<\lambda/10$ in (\ref{eq:speeds}). At the specified cutoffs $m=r+O(1)$, so
+\[
+              (j+cg_j)/r\in [20-\tau-o(1),40+\tau+o(1)].
+\]
+For small enough $\delta$, the interval of radius $\lambda r$ about $j+cg_j$ therefore meets $[k,2k)$ in at least $\lambda r/2$ consecutive integers. This estimate still holds when $1/v+c$ equals 20 or 40. Formula (\ref{eq:linear}) gives (\ref{eq:thick}) throughout this intersection. Reduce $\delta$ to fit both the height block and this column count. \hfill$\square$
+
+\topic{A sufficient averaged test at just one resolution rule}
+For each exponent $h$ take $N=2^h$ and $k$ nearest $20h$. Let $P_\varepsilon(h)$ be the longest run satisfying (\ref{eq:thick}) at a common integer, divided by $k$, maximizing over the integer. It suffices to prove, for even one fixed $\varepsilon>0$ less than one,
+\begin{equation}
+       \lim_{M\to\infty}\frac1M\sum_{M\le h<2M}P_\varepsilon(h)=0 .
+       \label{eq:average}
+\end{equation}
+Indeed take $M=R+51$ in Theorem 6. The displayed mean would stay bounded below along a subsequence. This would settle \emph{all} rules $k\sim20m$. A bound on the fraction of visits alone cannot be substituted here, since $mN^{1-\varepsilon}=o(N)$.
+
+\next{Why coverage does not itself give a contradiction}\label{sec:example}
+The mass from Theorem 1 is of order $N$. Only order $N$ distinct starts are available. Theorem 5 gives a lower bound in a different range whose dependence on the square of the displacement is compatible with a concentration of arrivals near the central time. Summing these lower bounds does not force more than $N$ inputs. A finite construction demonstrates the freedom left by the row equations.
+
+\topic{Proposition 7 \quad A common integer for 750 cells}
+At $k=729$, $N=2^{718}$, take $L_0=421$, $b=2^{L_0}-1$ and $y=3^{L_0}-1$. Every column $729\le E\le753$ has at least $2^{O-L_0}$ distinct starts reaching $y$ in each of its 30 eligible rows $O$. In total this gives at least $84{,}839{,}966{,}387{,}624{,}448$ starts.
+
+\textbf{Proof.} The run from $b$ has $L_0$ odd shortcuts since $T^i(b)=3^i2^{L_0-i}-1$ through $L_0$. For a desired row take $d=O-L_0$ inverse odd steps before $b$. At each odd unit $x$ there are two choices of $a\in\{1,\dots,6\}$ with $2^a x\equiv4,7\bmod9$. Then $(2^a x-1)/3$ is again an odd unit. The $2^d$ histories have distinct odd starts because forward valuations are unique. The row inequalities give $9\le d\le54$ and $E-L_0-6d\ge8$, so prepend divisions to attain $E$ exactly.
+
+All these starts are at most $2^{E-\alpha O}y<2^{718}$. No visit to 1 can precede $y$. Also $y$ has not occurred earlier. On the inverse blocks even the intermediate heights are bounded by $4(64/3)^{54}b<y$. In the padding $y$ could occur only with odd part $y/2$, since $y\equiv2\bmod4$ and this odd part is too large. On the final run the primary values increase to $y$. Equality at an intermediate state would require $3^i2^{L_0-i}-1=(3^{L_0}-1)/2$ for $i\ge1$, impossible modulo 3. Any earlier repetition would force $y$ to have occurred earlier. The odd part of a padded start determines its inverse word, and different cells require different starts. Summing the distinct cell counts proves the claim. \hfill$\square$
+
+\newpage
+\topic{The change of scale matters}
+Proposition 7 uses $k/\log_2 N=729/718$ and a rapidly growing choice of $b$. It is a check on what the suffix arithmetic permits. It is outside the regime $k/\log_2 N\to20$ and does not give a divergent orbit.
+
+The construction also works at arbitrarily large $k$. Let $L_0$ be an odd integer nearest $.58k$ and take $N=2^{\ceil{\alpha L_0}+50}$. Over $k\le E\le1.03k$ every eligible row gives
+\[
+        .05 k\le d=O-L_0\le .07 k
+\]
+eventually, since $p-.58>.05$ and $1.03p-.58<.07$. The upper inequality has a strict linear margin, so $6d+L_0\le E$. The bound on the inverse heights follows from
+\[
+       .07(6-\alpha)<.58(\alpha-1).
+\]
+Thus every eligible row across a positive fraction of columns can receive exponentially many starts at a common integer. These witnesses are valid through the hit. No assertion about their subsequent convergence is needed.
+
+\topic{What changes at the requested scale}
+For $k\sim20m$ the timing estimate forces a positive fraction of contributing starts, if there is such a fraction, through a bounded set long before reaching the strip. In the example, the prescribed high-growth segment starts at $2^{L_0}-1$. Its size is essential. A contradiction at the requested resolution must control the smaller state from which growth begins.
+
+The next argument discounts large initial states in a reverse count using the ATG two-block upper bound. It yields an exact arithmetic criterion on the remaining states, and explains why the size of the smallest positive representative matters more than the number of admissible words.
+
+\callout{Two kinds of input occur in the argument. The grid samples starts $n$ up to $N$. The reverse count below concerns possible fixed origins $x$ for the growing part of an orbit. Many grid starts may share a single such $x$.}
+
+\next{The reverse count for an exceptional speed}\label{sec:reverse}
+Measure time at odd shortcut states. A forward odd-to-odd step uses $a=\nu_2(3x+1)\ge1$ divisions. Read a word of $d$ such steps \emph{backwards}, with entries $a_1,\ldots,a_d$. Put
+\[
+ S_i=\sum_{t=1}^i a_t,\qquad s=S_d,\qquad w_i=3^i2^{-S_i},\quad w_0=1.
+\]
+For this section the letter $w$ denotes a multiplier. Keep only words satisfying $w_i\le w_d$ for $0\le i\le d$. We call these record words. They have $d\le s\le\alpha d$. Define
+\begin{equation}
+ Y=\left[\sum_{i=1}^d 3^{i-1}2^{-S_i}\right]_{3^d},\qquad
+ Z_d(F)=\sum_{\substack{\text{record words}\\ s/d\in F,\ Y\ \text{odd}}}
+                       \frac{3^d}{2^sY}.                       \label{eq:Z}
+\end{equation}
+Here the powers of two are inverted modulo $3^d$, and brackets mean the least nonnegative representative. The residue is prime to 3. Requiring it to be odd selects an actual odd endpoint below $3^d$.
+
+\topic{The interval in the new units}
+A log gain of $\alpha d-s$ in $s$ divisions gives speed $\alpha d/s-1$. Write
+\[
+ \band=[\alpha/(1+U),\alpha/(1+L)]
+       =\left[\alpha-\frac{\alpha}{21-c},\ \alpha-\frac{\alpha}{41-c}\right]
+       \simeq[1.48701139,1.54115621],
+\]
+and let $\band_\delta$ denote its closed $\delta$-neighborhood. The variable $s/d$ counts divisions per odd step.
+
+\topic{Theorem 8 \quad A weighted test with no grid parameter}
+The unrestricted probability in (\ref{eq:R}) vanishes for every $k\sim20m$ if and only if
+\begin{equation}
+       \lim_{\delta\downarrow0}\limsup_{d\to\infty}
+                        Z_d(\band_\delta)=0 .                  \label{eq:weighted}
+\end{equation}
+For any fixed $k=20m+O(\sqrt m)$, the equivalent test is
+\begin{equation}
+       Z_d(\band_{K/\sqrt d})\longrightarrow0
+                    \quad\text{for each fixed }K>0.             \label{eq:weighted2}
+\end{equation}
+
+\next{The exact endpoint and a uniform tail bound}\label{sec:tail}
+Start at $x_0=Y$ and take $x_i=(2^{a_i}x_{i-1}-1)/3$. The residue in (\ref{eq:Z}) is exactly the congruence that makes $x_d$ integral. Reducing the same congruence modulo $3^i$ ensures every earlier $x_i$ is integral as well. Positivity and oddness follow by induction. With $x=x_d$,
+\begin{equation}
+ Y=w_d x+\frac13\sum_{i=1}^d w_i,\qquad
+ x< 2^s,\qquad 0< w_d/Y\le1/x .                            \label{eq:inverse}
+\end{equation}
+The forward valuation list from $x$ is unique since every successive endpoint is odd. Hence at fixed $d$ distinct words counted anywhere in (\ref{eq:Z}) have distinct $x$, even across different $s$.
+
+The condition $w_i\le w_d$ says the forward gain from $x$ to $x_i$ is $w_d/w_i\ge1$. Between successive odd states the multiplicative gain is smallest at the end of the block, since all steps following its initial odd shortcut are halvings. Thus
+\begin{equation}
+             \alpha W_t(x)-t\ge0\quad(0\le t\le s).             \label{eq:survive}
+\end{equation}
+
+\topic{Theorem 9 \quad Large inverse endpoints have vanishing weight}
+Put $\beta=0.93350281$. Uniformly in $F$ and $B\ge1$, the contribution to $Z_d(F)$ from $x>B$ satisfies
+\begin{equation}
+          Z_{d,x>B}(F)\ll B^{\beta-1}+2^{-.025d}.             \label{eq:tail}
+\end{equation}
+In particular $Z_d(F)\ll1$.
+
+\textbf{Proof.} On $2^{r-1}\le x<2^r$ one has $r\le s$. If $2r\le d$, (\ref{eq:survive}) includes the first $2r$ shortcuts. Apply the two-block count at upper address zero from \Inote, p.~7. There are $O(2^{\beta r})$ such inputs. If $2r>d$, use the first $r$ bits. Their weight is at least $pr$, and each word occurs at most once, so the count is $O(2^{H_2(p)r})$ by the binomial bound. Since $H_2(p)<.95$, summing both bounds with weight $2^{1-r}$ gives (\ref{eq:tail}). \hfill$\square$
+
+\newpage
+\topic{What a lower bound on the normalized residue would buy}
+Let
+\[
+ B_d(F)=\min_{\substack{\text{record words}\\s/d\in F,\ Y\ \mathrm{odd}}}
+                 \frac{Y2^s}{3^d}
+\]
+with minimum $+\infty$ for the empty set. For $B_d(F)<\infty$, putting $B=B_d(F)$ in the splitting argument gives
+\begin{equation}
+ \frac1{B_d(F)}\le Z_d(F)
+       \ll B_d(F)^{\beta-1}+2^{-.025d}.                       \label{eq:min}
+\end{equation}
+Indeed in the early shells $2r\le d$ and $x\le B$, each summand is at most $1/B$ and there are $O(B^\beta)$ choices. The later shells are already covered by the second term of (\ref{eq:tail}).
+
+\topic{A probability interpretation}
+Give the $a_i$ independent probabilities $\Prb(a_i=a)=2^{-a}$ for $a=1,2,\ldots$. The sum in (\ref{eq:Z}) is the expected value of $3^d/Y$ on the selected event, assigning zero elsewhere. For example for fixed $s$ and $1\le H\le2^{d/2-1}$ one has
+\begin{equation}
+ \Prb\{\text{record},\ S_d=s,\ Y\ \text{odd},\ Y\le H3^d2^{-s}\}
+                           \ll H^\beta 2^{-s}.                \label{eq:prob}
+\end{equation}
+In fact $x<H$ by (\ref{eq:inverse}), so there are at most $O(H^\beta)$ distinct words by the two-block estimate. Each has probability $2^{-s}$.
+
+For fixed $H$ this leaves the mass of a bounded number of individual words. One such word already contributes at least $1/H$ to the harmonic count. Consequently the exponential smallness in (\ref{eq:prob}) cannot alone yield (\ref{eq:weighted}). At fixed $H$ a uniform little-$o(2^{-s})$ bound would force absence.
+
+\callout{The issue is whether the least odd representative can stay within a fixed multiple of $3^d/2^s$ along record words with $s/d$ approaching $\band$. The ATG exponent controls the tails of this test. It permits a surviving term of fixed size.}
+
+\next{Why this test is equivalent}\label{sec:proof}
+\topic{From a divergent orbit to record words}
+By (\ref{eq:height}) on a divergent orbit, $S(t)=\alpha W_t-t$ tends to infinity. Shift the origin to a time where $S(t)$ attains its global minimum. The new origin $x$ is odd, since an even input would give a smaller value next. From $x$ every multiplicative prefix gain is at least one. Such a fixed shift changes heights at matched times by zero and the times by a bounded amount. It preserves both tests in R, Theorem 7.
+
+Let $s_d$ be the time of the $d$th subsequent odd state $y_d$. Then $d\le s_d\le\alpha d$ and the reversed valuation list is a record word. For all sufficiently large $d$,
+\[
+  0<y_d\le 3^d2^{-s_d}(x+d/3)<3^d
+\]
+by (\ref{eq:inverse}) before reduction, using the record restriction. Hence $Y=y_d$ exactly. Its contribution is $2^{-R_0}/x\ge2^{-C_0}/x$ by (\ref{eq:height}).
+
+\topic{The speed test at odd times}
+For $v=L$ or $U$ the identity is
+\begin{equation}
+ \log_2 y_d-vs_d=(1+v)\left(\frac{\alpha d}{1+v}-s_d\right)+O_x(1).
+ \label{eq:clock}
+\end{equation}
+Thus odd times with $s_d/d$ approaching $\band$ give subsequential speeds in $I$. The distance $O(1/\sqrt d)$ gives the corresponding $O(\sqrt{\log_2 y_d})$ time tolerance for the fixed rounding rule.
+
+Conversely suppose the odd times stay outside a fixed neighborhood of $\band$ eventually, or in the rounded case their distances multiplied by $\sqrt d$ tend to infinity. They must eventually stay on one side. Indeed $s_{d+1}\ge s_d+1$ implies $s_{d+1}/(d+1)$ can decrease by only $O(1/d)$ from $s_d/d$. Infinitely many changes of side would require infinitely many decreases across the whole interval.
+
+\newpage
+Between two odd times the log height differs from its linear interpolation by at most 2 bits. There is a single odd shortcut followed by unit drops, and the excess of the first increment over $-1$ is at most 2. Also $s_{d+1}/s_d\le\alpha(d+1)/d$. Therefore a one-sided separation of order $d$ at both endpoints persists at all intervening times. So does a separation growing faster than $\sqrt d$. This excludes a missed cluster speed or a missed rounded-rule violation between successive odd times. Here a time within $O(\sqrt{g_j})$ of $J(g_j)$ necessarily has $g_j\asymp j$, so the square-root scales agree.
+
+It follows that failure of either assertion in R, Theorem 7 gives record words as above in the corresponding ranges, with weight bounded below along a sequence. This violates (\ref{eq:weighted}) or (\ref{eq:weighted2}).
+
+\topic{From nonvanishing weight to one fixed orbit}
+If (\ref{eq:weighted}) fails, choose $d_i\to\infty$ and $\delta_i\downarrow0$ so the corresponding weights stay above some $\eta>0$. For failure of (\ref{eq:weighted2}) use $\delta_i=K/\sqrt{d_i}$ for a fixed $K$. Theorem 9 gives a fixed $B$ for which the words with $x>B$ carry less than $\eta/2$ for large $i$. Some fixed $x\le B$ must recur along a subsequence.
+
+The record property (\ref{eq:survive}) now holds at every time from this $x$, by uniqueness of the forward orbit. Its states cannot be eventually periodic. In a positive period the log height change is zero and the correction strictly positive, forcing a strictly negative multiplicative log change on each circuit. This would eventually violate (\ref{eq:survive}). Thus $x$ diverges and (\ref{eq:clock}) supplies the required exception. This proves Theorem 8. \hfill$\square$
+
+\topic{The remaining separation problem}
+Combining Theorems 1, 8 and 9, a necessary and sufficient target for universal vanishing is
+\begin{equation}
+ \boxed{\displaystyle\lim_{\delta\downarrow0}\liminf_{d\to\infty}
+                       B_d(\band_\delta)=+\infty .}           \label{eq:gap}
+\end{equation}
+The closed interval alone would omit sequences approaching an endpoint from outside. A finite computation at one cutoff cannot establish (\ref{eq:gap}).
+
+\next{What one exception would force at all larger sizes}\label{sec:shells}
+One small inverse origin would force a whole family of larger ones. This uses suffixes of the \emph{growing} orbit, in addition to the suffixes of incoming paths used in Sections~\ref{sec:put}--\ref{sec:blocks}. We can synchronize the odd-step depth of the family.
+
+For a word in (\ref{eq:Z}) write $b'=Y2^s/3^d$ for its normalized residue. Define
+\[
+ Z_d^{>H}(F)=\sum_{\substack{\text{terms in }Z_d(F)\\ b'>H}}\frac1{b'},
+ \qquad
+ D(H)=\lim_{\delta\downarrow0}\limsup_{d\to\infty}
+                   Z_d^{>H}(\band_\delta).
+\]
+The cut is on $b'$, which exceeds the integer origin $x$. The proof of (\ref{eq:min}) applies also to any subcollection, so $D(H)\ll H^{\beta-1}$.
+
+\topic{Theorem 10 \quad A threshold for simultaneous suffixes}
+If vanishing for all $k\sim20m$ fails, there exists $H_0<\infty$ such that for every real $H\ge H_0$ and every positive integer $l$, arbitrarily large \emph{common} depths $d$ admit words in (\ref{eq:Z}) with $s/d$ arbitrarily close to $\band$ and with a normalized residue in each of the disjoint intervals
+\begin{equation}
+             ((3/2)^i H,(3/2)^{i+1}H),\quad 0\le i<l .
+             \label{eq:shell}
+\end{equation}
+In fact the words can be taken along a single orbit, from fixed origins for this $H,l$. Their endpoints can differ. In particular
+\begin{equation}
+             D(H)\ge 2/H\qquad(H\ge H_0).                   \label{eq:two}
+\end{equation}
+If a rounded rule fails, the conclusion holds with $s/d\in\band_{K/\sqrt d}$ for a fixed $K$ independent of $H,l$, and with $\limsup_d Z_d^{>H}(\band_{K/\sqrt d})$ in (\ref{eq:two}).
+
+\callout{Consequently vanishing for every $k\sim20m$ is equivalent to $H D(H)<2$ for arbitrarily large $H$. It would also suffice to exclude a single interval $(H,3H/2)$ at arbitrarily large fixed scales, with some positive tolerance about $\band$ at each such scale and all sufficiently large depths.}
+
+\newpage
+\topic{Choosing simultaneous depths}
+Take the origin of Section~\ref{sec:proof}, with odd states $x_i=T^{s_i}x$, $s_0=0$. Put $a(d)=s_d/d$ for $d>0$, and write $\band=[A,B]$. There are depths with distance to $\band$ tending to zero, or at most $K_0/\sqrt d$ for the rounded test. We first obtain $d_n\to\infty$ such that, for every fixed $q\ge0$,
+\begin{equation}
+ \dist(a(d_n+q),\band)=o(1)
+ \quad\text{or, respectively,}\quad
+ \dist(a(d_n+q),\band)\le(K_0+1)/\sqrt{d_n}                 \label{eq:syn}
+\end{equation}
+eventually. No bound on upward jumps is assumed.
+
+Indeed $a(d+1)\ge a(d)-(\alpha-1)/(d+1)$. If $a(d)<B$ eventually, take a visiting depth $t$ and the next $\floor{t^{1/3}}$ places. Throughout this interval the lower endpoint can be missed by at most the original error plus $O(t^{-2/3})$. Take $d_n=t$. If $a(d)>A$ eventually, instead take the preceding $\floor{t^{1/3}}$ places and use the same bound backwards at the upper endpoint. Now $d_n=t-\floor{t^{1/3}}$.
+
+Otherwise $a(d)\ge B$ and $a(d)\le A$ both occur infinitely often. On a downcrossing let $j$ be the last index at or above $B$ before the first subsequent index at or below $A$. The next $\floor{j^{1/3}}$ places all lie in $\band$ for large $j$, by the same one-sided bound. Take $d_n=j+1$. This proves (\ref{eq:syn}).
+
+\topic{Moving the beginning of the orbit}
+For any fixed $q$, reading exactly $d_n$ odd steps from $x_q$ gives $s=s_{d_n+q}-s_q$. Thus
+\[
+      \left|\frac{s_{d_n+q}-s_q}{d_n}-a(d_n+q)\right|
+              \le \frac{2\alpha q}{d_n}.
+\]
+The same depths work simultaneously for any finite list of these shifts, with $K=K_0+2$ in the rounded case. It remains to select shifts that preserve every prefix inequality and place the residues in (\ref{eq:shell}).
+
+\newpage
+\topic{The last crossing of a rescaled height}
+Put $P_i=3^i2^{-s_i}$. We have $P_0=1$, $P_i\to\infty$ by (\ref{eq:height}), and $P_{i+1}/P_i\le3/2$. Also
+\begin{equation}
+     A_i=x_i/P_i=x+\frac13\sum_{t=0}^{i-1}P_t^{-1}
+                          \nearrow A_\infty<\infty .          \label{eq:scale}
+\end{equation}
+Indeed each forward step between odd states adds $1/(3P_t)$ in these units. The uniform correction bound gives $A_i\le 2^{C_0}x$. We may take $H_0=A_\infty$.
+
+For any desired interval $(h,3h/2)$ of (\ref{eq:shell}) choose
+\[
+              q=\max\{i:A_\infty P_i\le3h/2\}.
+\]
+The set contains 0 and is finite. By the step bound and the strict crossing at $q+1$,
+\[
+               h<A_\infty P_q\le3h/2,\qquad
+               P_t>P_q\quad(t>q).
+\]
+Hence every forward word from $x_q$ has the required record property. At depth $d$ its actual endpoint is odd and eventually below $3^d$ by the height estimate in Section~\ref{sec:proof} applied at $x_q$. The normalized residue is exactly
+\begin{equation}
+              b'=\frac{x_{q+d}P_q}{P_{q+d}}
+                 =A_{q+d}P_q\ \nearrow\ A_\infty P_q .       \label{eq:shiftres}
+\end{equation}
+The increase is strict, so $b'\in(h,3h/2)$ eventually even if the limit is the upper endpoint. Apply this to the finite list and use (\ref{eq:syn}). At these common depths the sum of their contributions is greater than
+\[
+          \frac1H\sum_{i=1}^l(2/3)^i
+                  =\frac2H\bigl(1-(2/3)^l\bigr).
+\]
+First take the depth limit superior for a fixed tolerance, then send $l$ to infinity and shrink the tolerance. This proves (\ref{eq:two}) and the rounded version. Conversely vanishing implies $D(H)=0$ by Theorem 8. \hfill$\square$
+
+\textbf{What remains.} The unconditional upper bound decays as $H^{-0.06649719}$. The lower bound forced by suffixes decays as $2H^{-1}$. They are compatible. To exclude the forced weight we need a sharper estimate.
+
+\next{Testing a run of depths}\label{sec:runs}
+\topic{Corollary 11 \quad The same origins persist}
+Suppose universal vanishing fails. Fix $H\ge H_0$ from Theorem 10 and $0<\eta<2$. There is a finite list of odd origins such that for every sufficiently small fixed $\delta>0$ there are arbitrarily large integers $M$ with
+\begin{equation}
+   H Z_d^{>H}(\band_\delta)>2-\eta
+   \quad\text{for all }M\le d<M+\floor{\delta M}.              \label{eq:run}
+\end{equation}
+The list alone gives the bound at every depth in the run. For failure under a rounded rule the corresponding conclusion holds on $M\le d<M+\ceil{3\sqrt M}$ with $\band_{K/\sqrt d}$ for a fixed $K$.
+
+\textbf{Proof.} In (\ref{eq:shell}) take $l$ so $2(2/3)^l<\eta$. Fix the resulting finite list of shifts before choosing depths. We can strengthen the interval argument on the previous pages. Write $a(t)=s_t/t$ as there. Take $0<\delta<\min(.01,(B-A)/4)$. If eventually $a(t)<B$, take $M=t$ at a visit within $\delta/8$ of $\band$. If eventually $a(t)>A$, take $M=\ceil{t/(1+\delta)}$ at such a visit. Then the requested interval ends at or before $t$. In either case the possible loss on the controlled side is bounded by
+\[
+    (\alpha-1)(\delta M+O(1))/M\le .59\delta
+\]
+for large $M$. In the downcrossing case start at $M=j+1$ as in (\ref{eq:syn}). The same bound ensures that the run stays inside $\band$.
+
+For each $d$ in the run and each fixed shift $q$ we need the estimate at $d+q$. In the forward case just extend the run by the largest shift. In the backward case move the run earlier by that many indices. Both changes cost $O(1/M)$, as does the change from $a(d+q)$ to the rate starting at $x_q$. This proves (\ref{eq:run}) by (\ref{eq:shiftres}).
+
+For the rounded case use visits within $K_0/\sqrt t$ and the next or preceding $\ceil{4\sqrt t}$ places, choosing the direction as above. The possible loss is at most $(4(\alpha-1)+o(1))/\sqrt t$. The fixed shifts fit inside the excess length. We can use $K=K_0+4$. \hfill$\square$
+
+\newpage
+\topic{Averaging before taking the upper limit}
+Set $n=\floor{\delta M}$ with $\delta>0$ fixed when $M$ grows. Define
+\begin{equation}
+ \overline D(H)=\limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+       \frac1n\sum_{M\le d<M+n} Z_d^{>H}(\band_\delta).
+       \label{eq:mean}
+\end{equation}
+By comparison to the upper limit of the individual terms, $\overline D(H)\le D(H)$. Thus Theorem 8 forces $\overline D(H)=0$ at every fixed $H$ under universal vanishing. In the opposite direction, (\ref{eq:run}) gives $\overline D(H)\ge2/H$ for every sufficiently large $H$ by taking $\eta$ arbitrarily small. We obtain the equivalent target
+\begin{equation}
+ \boxed{\quad H\overline D(H)<2
+                   \quad\text{for arbitrarily large fixed }H .\quad}
+ \label{eq:remaining}
+\end{equation}
+The slack below 2 may depend on $H$. One can even test a subsequence of positive tolerances tending to zero for each $H$. Keeping the depth limit first matters. An estimate at one depth chosen after fixing a cutoff on the origins would give no such control.
+
+\topic{Testing only square depths}
+Each forced run contains a square, since the first square at or above $M$ differs from it by less than $2\sqrt M+1$. Consequently the criteria in Theorem 8 are unchanged if one tests only $d=j^2$ as $j\to\infty$. For example, to settle nearest-integer rounding it suffices to show
+\[
+                Z_{j^2}(\band_{K/j})\longrightarrow0
+                       \qquad\text{for each fixed }K>0.
+\]
+This follows directly by contradiction from the rounded part of Corollary 11. For the unrestricted problem the fixed-$\delta$ runs are long enough to test any prescribed increasing sequence of depths with successive ratios tending to one.
+
+\callout{A way to use the repeated tests is to bound the sum in (\ref{eq:mean}) across depths while preserving the same origins. The present upper bound treats each depth separately. Whether (\ref{eq:remaining}) holds for genuine Collatz words is unresolved.}
+
+
+\next{Checking the original island}\label{sec:cells}
+At $N=10^{11}$ the archived exhaustive search in \Inote\ supplies all 140 trajectories with division count exceeding 729. We replayed them at the three indicated resolutions. The primary count keeps $T^E(n)$ exactly once at each $E$ before stopping. The ordinary count includes the intermediate even states as well.
+
+\begin{center}
+\small
+\begin{tabular}{r r r r r r}
+\toprule
+& \multicolumn{2}{c}{Visits} & \multicolumn{3}{c}{Primary only}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+$k$ & Ordinary & Primary & Cells & Integers $y$ & Largest $M_N$\\
+\midrule
+729 & 3,233 & 2,433 & 236 & 82 & 7\\
+731 & 2,857 & 2,157 & 215 & 76 & 7\\
+740 & 1,404 & 1,098 & 131 & 49 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{1}
+{\small\color{slate}The color gives $\max_y M_N(y,E,O)$ independently for each cell. The maximizing integer can vary across the picture. Gray cells have no primary hit. The displayed range includes every recorded primary hit at $k=729$.}
+
+In the underlying table, at fixed $(y,E)$ the largest number of occupied rows is \textbf{two} for each resolution. For example, $M_N(20,742,448)=7$ at $k=729$. At all three resolutions $\capped_{N,k}=0$. This illustrates why counts after projecting away $y$ may hide the distinction in Theorem 1. No lower bound on the cutoff at which an exception must appear follows from that theorem.
+
+\next{Searching for short origins of record words}\label{sec:scan}
+The second calculation is independent of which paths appeared in the island. It tests all odd origins $x\le10^{11}$ for record words with $s/d$ in the exact closed interval $\band$ and $Y$ odd. The endpoint must be the least representative, so the forward odd state must be below $3^d$.
+
+There are $2{,}254{,}476{,}430$ matches, counted with repetition of an origin across depths. They occur in 1,579 pairs $(d,s)$ spanning 292 distinct depths. Each populated pair yields an exact global minimum of $x$ at that pair, since unsearched origins are larger. This minimizes the integer $x$, while the quantity in (\ref{eq:gap}) minimizes the slightly different value $Y2^s/3^d$.
+
+\fig{2}
+{\small\color{slate}Each light point is a minimum at a fixed pair. The darker points minimize also over $s$ at the same depth. Orange marks the last 13 depths. The horizontal line is the imposed cutoff. Blank regions beyond the last points are censored by this cutoff.}
+
+\topic{What is certified at larger depths}
+For $d>300$ no match has $x\le10^{11}$, so $B_d(\band)>10^{11}$. The prefix check in fact rules out every record of depth 512 or more in the scanned range, without a speed condition. Thus $B_d(F)>10^{11}$ there for every $F$. These are fixed finite bounds. The passage from a fixed bound to all bounds in (\ref{eq:gap}) remains essential.
+
+\next{An island input at the last matching depth}\label{sec:example2}
+At every $288\le d\le300$ exactly one start remains in the closed-interval search,
+\[
+                           x=83{,}987{,}887{,}551.
+\]
+It contributes nine ordinary visits at $k=729$. At $d=300$ the forward endpoint is $y=1{,}930{,}923{,}521{,}421{,}365$ after $s=461$ divisions.
+
+\fig{3}
+{\small\color{slate}The green line is the multiplicative log gain per division, $\alpha d/s-1$. The dark line is the actual log height $\log_2 y/s$. The shaded interval is $I=[0.0284243\ldots,0.0658711\ldots]$. The curves are sampled at odd states.}
+
+\topic{Why the two speeds differ}
+At the indicated point $\alpha d/s-1\simeq0.031429$ while $\log_2 y/s\simeq0.110148$. The gap is $(\log_2 x+R_0)/s$ by (\ref{eq:height}). It is small in the limit at fixed $x$, but large at this cutoff. At $d=301$ the next five divisions give a gain per division of about $0.023763$, below the lower endpoint.
+
+At $d=337$, $s=535$, the state is $46{,}029{,}029{,}533$ and the prefix condition fails for the first time. The input reaches 1 after 737 divisions. Thus this long prefix supplies no exceptional asymptotic speed.
+
+\next{Nine simultaneous suffixes on a terminating path}\label{sec:nine}
+The same finite path exhibits the structure of Theorem 10. Take $d=265$ and $H=80{,}000{,}000{,}000$. Begin at the $q$th subsequent odd state of the input on the previous page, and use another 265 odd steps in each case. The interval index $i$ refers to (\ref{eq:shell}). These are direct replays. Eight shifted origins exceed the search cutoff.
+
+\begin{center}
+\begin{tabular}{r r r r r}
+\toprule
+$q$ & Odd origin $x_q$ & Divisions $s$ & $b'-x_q$ & $i$\\
+\midrule
+ 0 & 83,987,887,551 & 407 & 1.517 & 0\\
+ 1 & 125,981,831,327 & 407 & 1.776 & 1\\
+ 2 & 188,972,746,991 & 407 & 2.164 & 2\\
+ 3 & 283,459,120,487 & 407 & 2.746 & 3\\
+ 4 & 425,188,680,731 & 407 & 3.619 & 4\\
+ 6 & 478,337,265,823 & 406 & 3.446 & 4\\
+ 7 & 717,505,898,735 & 406 & 4.669 & 5\\
+28 & 873,739,496,575 & 408 & 3.105 & 5\\
+29 & 1,310,609,244,863 & 408 & 4.158 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All nine words obey every prefix inequality, have $s/d\in\band$ and have the correct odd least residue. The fourth column is rounded for display. The test uses exact rational arithmetic for all comparisons. For these nine terms alone,
+\[
+                  2.91259 < H\sum 1/b' < 2.91260 .
+\]
+Thus even the coefficient 2 in (\ref{eq:two}) can be exceeded at a finite depth by shifts of one converging input. With a common length the nine suffixes have varying final states. In Theorem 1 the terminal integer is common and the incoming lengths vary.
+
+\callout{The missing estimate concerns arbitrarily large fixed scales $H$ and recurrence as $d\to\infty$. Neither a long single prefix nor several simultaneous matches at one depth can decide it.}
+
+\next{Sources and reproduction}\label{sec:refs}
+\topic{Dependencies}
+This is a research note. The asymptotic results use the earlier arguments in the repository. They have not been independently refereed.
+
+{\small
+[1] \Rnote, Theorem 7 on p.~9 and the suffix construction on pp.~13--14. We use its Theorem 1, Lemma 2 and Lemma 11 for the clock, positive predecessor density and balanced meeting. Its p.~33 describes the roles of Tao's published renewal estimates and the work of Petojevi\'c, Tamura, Leen, Mazur and others on timing and predecessor counts.
+
+[2] \Inote, pp.~2--7, for the strip from J.~A. Janik's simulations, the original exhaustive search and the two-block estimate. The latter is proved in \old{pair-transfer}{Seven remaining words}, p.~28. The sources above link to the prior revision.}
+
+\topic{The finite algorithm}
+The \filelink{src/suffix_scan.cpp}{search} splits by the first 27 bits of $x$. A failed prefix cuts an entire residue class. For $x=a+2^t u$ the state at $t$ is $T^t(a)+3^{W_t(a)}u$. Before the split only $u=0$ can give a least endpoint, since $Y<3^d$ implies $x<2^s$. At the split the program traverses the surviving lifts, strips trailing zeros and tests successive odd endpoints. Within an odd block the last division gives the smallest gain. Overflow and a surviving depth of 512 both abort the run. The thresholds through that depth are certified by integer powers and rational enclosures.
+
+\topic{From the repository root}
+{\small
+\texttt{make reproduce-suffix} regenerates the \filelink{data/suffix_scan.csv}{scan} and the \filelink{data/suffix_cells.csv}{primary counts}, compares them byte for byte and runs \filelink{src/check_suffix.py}{the checker}. It enumerates all parity words through length 15 for the passage count, compares inverse ternary enumeration through 13 odd steps and independently reconstructs all 1,579 least origins and their residues. It tests four small cutoffs by direct iteration, the nine shifts above, all 2,927 primary entries and two paths for each cell of Proposition 7.
+
+\texttt{make cross-check-suffix} repeats the full search with a 29-bit split using the same code. \texttt{make suffix} draws the three figures and builds this PDF. \texttt{make reproduce-recovery} checks the earlier recovery tables. None of the finite checks is used to infer an asymptotic limit.}
+\end{document}
