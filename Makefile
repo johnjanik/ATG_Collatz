@@ -156,6 +156,7 @@ check:
 	$(PYTHON) src/check_phases.py
 	$(PYTHON) src/check_resolutions.py
 	$(PYTHON) src/check_four_block.py
+	$(PYTHON) src/check_continuation.py
 
 $(BUILD):
 	mkdir -p $@
@@ -454,7 +455,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1488,3 +1489,28 @@ output/pdf/four-block.pdf: note/four-block.tex $(BUILD)/four-block-figures.pdf |
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/four-block.pdf $@
+
+.PHONY: continuation check-continuation reproduce-continuation
+continuation: output/pdf/continuation.pdf
+
+$(BUILD)/continuation_pairs: CXXFLAGS += -fopenmp -march=native
+
+check-continuation: $(BUILD)/continuation_pairs
+	$(PYTHON) src/check_continuation.py
+	OMP_NUM_THREADS=2 $(PYTHON) src/continuation_pairs.py --max-m 18 --out $(BUILD)/continuation-small
+
+reproduce-continuation: $(BUILD)/continuation_pairs
+	OMP_NUM_THREADS=2 $(PYTHON) src/continuation_pairs.py
+	cmp data/continuation_pairs.csv $(BUILD)/continuation_pairs.csv
+	cmp data/continuation_late.csv $(BUILD)/continuation_late.csv
+	cmp data/continuation_totals.csv $(BUILD)/continuation_totals.csv
+	$(PYTHON) src/check_continuation.py
+
+$(BUILD)/continuation-figures.pdf: src/plot_continuation.py data/continuation_pairs.csv data/continuation_totals.csv | $(BUILD)
+	$(PYTHON) src/plot_continuation.py
+
+output/pdf/continuation.pdf: note/continuation.tex $(BUILD)/continuation-figures.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/continuation.pdf $@

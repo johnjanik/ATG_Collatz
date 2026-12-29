@@ -1,0 +1,579 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Signed changes on one history},pdfsubject={Conditioning on two-block survival with the exact Collatz quotient}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Signed changes on one history}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/continuation-figures.pdf}\par}
+\newcommand{\old}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/e6c980dffd6f559c17d721cbd0d80363fe5e3723/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\dd}{\mathcal D}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}Signed changes on one history\par}
+{\sffamily\large\color{sea}How often do two Collatz continuations agree?\par}
+
+\callout{\textbf{The full conditional estimate is open.} For the positive shell of [1, Corollary~10], we prove an exponential saving within a family of fixed parity prefixes. For the whole shell we bound the signed sum by a weighted count of pairs that end at different integers. Only agreement rates between $51.3\%$ and $91.5\%$ need further control in this estimate.}
+
+\topic{A lower bound on the eligible population}
+Let $S$ be the eligible starts after two blocks and $B_m$ the number passing the next two blocks' final weight test. A spacing argument on arithmetic progressions gives
+\[
+   \liminf_{m\to\infty}\frac{\log_2 |S|}{m}
+       \ \ge\ h(2/\log_2 3-1/2)>0.79193428 .
+\]
+Here $h$ is binary entropy. The same argument controls every partial sum of the signed changes for the prefixes in Theorem~5, on the original shell. Their contribution includes at least $2^{0.7654m}$ eligible starts for all sufficiently large $m$. They nevertheless occupy an exponentially small fraction of $S$.
+
+\topic{One pair through all the cuts}
+Keep the exact quotient of each start. Weight each agreement of the next parities by $41/40$ and each disagreement by $39/40$. Multiply along the same pair of trajectories. We show why the cumulative effect of this comparison suffices and which pairs can be removed unconditionally. For the remaining agreement counts, half of the fair binomial large-deviation exponent would suffice. The finite check passes in all 303 final bins through $m=28$.
+
+\topic{The final sum and the earlier cuts}
+Equation~\eqref{eq:target} would control the final sum and every cut from $\floor{1.35m}$ onward. One additional comparison at that earlier time would cover every partial sum. This second test covers only trajectories that first fall below the chosen floor after that cut. It passes in 201 tested bins.
+
+\topic{Reading guide}
+The forecast is on p.~\pageref{sec:forecast}. The progressions and the prefix result occupy pp.~\pageref{sec:spacing}--\pageref{sec:prefixproof}. The exact pair estimate is on pp.~\pageref{sec:deep}--\pageref{sec:test}. The arithmetic of repeated agreements and the computations follow on pp.~\pageref{sec:runs}--\pageref{sec:end}.
+
+\next{The forecast and its signed changes}\label{sec:forecast}
+Use $\log=\log_2$, $\alpha=\log 3$, $p=1/\alpha$, $h(x)=-x\log x-(1-x)\log(1-x)$ and $T(x)=x/2$ on even inputs, $(3x+1)/2$ on odd inputs. Continue through 1. Write $W_j$ for the number of odd inputs before time $j$ and $s_j=\alpha W_j-j$. For $Q=2^m$ and $L=2m$ set
+\[
+ S=\{Q\le n<2Q : s_i(n)\ge0\ (1\le i\le L),\ W_L(n)<1.4m\},
+ \qquad N=|S|.
+\]
+All starts are integers. If a word $w$ has $r$ ones at positions $i_1<\cdots<i_r$ starting from zero, put $C(w)=\sum_{\ell=1}^r 3^{r-\ell}2^{i_\ell}$. For a length-$j$ word of $n$, composition gives $2^jT^j(n)=3^r n+C(w)$. Its two lifts change the endpoint by $3^r$, so induction identifies words bijectively with input residues modulo $2^j$.
+
+For $n\in S$ let $r=W_L(n)$ and, using its first word $w$ of length $L$, write
+\begin{equation}
+ Y_n=\frac{3^r n+C(w)}{2^L},\quad Z_j=T^j(Y_n),\quad
+ d_j=Z_j\bmod2,\quad a_j=W_j(Y_n).                             \label{eq:exact}
+\end{equation}
+All $Z_j$ are integers without any reduction in precision. Each $n$ counts separately, even when endpoints coincide. Put $\theta=2p-0.7$, $k=\ceil{\theta L}$ and $B_m=\#\{n\in S:a_L\ge k\}$. For $0\le j\le L$ let
+\[
+ K_j=\sum_{n\in S}\Prb\{\operatorname{Bin}(L-j,1/2)\ge k-a_j(n)\}.
+\]
+Then $K_L=B_m$ and $K_0=NP_m$ with $\log P_m=-\eta m+O(\log m)$, $\eta=2(1-h(\theta))=0.02213914\ldots$ by Stirling's formula.
+
+The fair test averages the two next bits. Choosing the actual bit gives
+\begin{equation}
+ K_{j+1}-K_j=2^{j-L}\sum_{n\in S}(2d_j-1)
+                      \binom{L-j-1}{k-1-a_j}.                 \label{eq:change}
+\end{equation}
+Use zero outside the binomial range. The cumulative signed change is
+\begin{equation}
+ F_j=\log(K_j/K_0)=\sum_{i<j}\log(K_{i+1}/K_i).
+ \qquad \log(B_m/N)=F_L+\log P_m .                            \label{eq:sum}
+\end{equation}
+The summands are the $e_i$ of [1, Corollary~10]. Once a forecast vanishes set $F_j=-\infty$ thereafter. Use the same conventions for nonempty subsets, with their own denominators.
+
+\next{Spacing on an arithmetic progression}\label{sec:spacing}
+The auxiliary starting values here are $x_v=y+3^r v>0$ for $v$ in an interval of $V$ consecutive integers. We allow $y$ and the interval location to vary. Take $r,j,b=O(m)$ nonnegative integers, $b\ge1$, and define
+\[
+ R_j(x)=s_j(x)-\min_{0\le i\le j}s_i(x).
+\]
+The additive correction at time $j$ is nonnegative and satisfies
+\begin{equation}
+       2^{-j}C(w)\le (j/3)\,2^{R_j(x)}.                       \label{eq:error}
+\end{equation}
+In fact the summand from a one in position $i$ is $2^{s_j-s_i}/3$.
+
+\topic{Lemma 1 \quad One prescribed next word}
+Suppose $V\ge 2^b$. Retain paths satisfying $R_j\le H$ and
+\[
+          \alpha(r+W_j)-j\ge H+\delta m
+\]
+for $H\ge0$ and fixed $\delta>0$. Each next word of $b$ bits occurs on at most $V2^{-b+H+o(m)}$ retained paths, uniformly in the progression.
+
+\textbf{Proof.} Fix $a=W_j$ at polynomial cost. Two occurrences with index difference $u\ne0$ have endpoint difference $2^b d$ by the parity bijection. Put
+\[
+     U=3^{r+a}u,\qquad V'=2^{j+b}d,\qquad |U-V'|\le j2^{j+H}.
+\]
+The slope condition gives $d\ne0$ for large $m$. If $0<|u|<2^{b-H-\varepsilon m}$ for fixed $\varepsilon>0$, both coordinates are $2^{O(m)}$. Use $U,U-V'$ at infinity and the coordinates at 2 and 3. The product of these six absolute values is at most
+\[
+   |U|\,|U-V'|\,3^{-r-a}2^{-j-b}\le j\,|u|\,2^{H-b}
+                                            \le j2^{-\varepsilon m}.
+\]
+The $p$-adic Subspace Theorem [2] gives finitely many rational lines. Indeed the product is below a fixed negative power of the maximum coordinate, and the two forms at each place are independent. Passing to primitive coordinates can only decrease the product and height. On each such line with $V'\ne0$, the power $2^{j+b}$ dividing $V'$ forces $2^{j+b-O(1)}$ to divide $u$, a contradiction. Counting the separated indices and letting $\varepsilon$ decrease proves the lemma. If the claimed spacing is below one, the integral spacing already suffices. \done
+
+\next{Repeated tests on the same progression}\label{sec:blocks}
+Partition $M=O(m)$ times into a fixed number $q$ of blocks of lengths $b_i$, $0\le i<q$. Write $u_i=\sum_{h<i}b_h$ and $b_{\min}=\min_i b_i$. Assume $V\ge 2^{\max_i b_i}$, with every length proportional to $m$. Fix $0<\epsilon<p-1/2$, $\chi=1-h(1/2+\epsilon)$ and $c>0$. Suppose for some fixed $\delta>0$,
+\begin{align}
+       qc m &\le \chi b_{\min}+O(1),\nonumber\\
+       \alpha r-(1-\alpha/2+\alpha\epsilon)M
+                    &\ge qc m+\delta m .                       \label{eq:margin}
+\end{align}
+
+\topic{Lemma 2 \quad Uniform block deviations}
+Except on a fraction $2^{-cm+o(m)}$ or less of the progression, every block has relative weight in $[1/2-\epsilon,1/2+\epsilon]$ and $R_{u_i}\le icm$ at every cut, including $u_q=M$.
+
+\textbf{Proof.} Count the first failure. At the start of block $i$ the earlier tests imply $W_{u_i}\ge(1/2-\epsilon)u_i$ and $R_{u_i}\le icm$. By \eqref{eq:margin} Lemma~1 applies with $H=icm$. The two binomial tails use at most $2^{(1-\chi)b_i+O(\log m)}$ words, giving an exceptional fraction at most
+\[
+             2^{icm-\chi b_i+o(m)}\le 2^{-cm+o(m)}.
+\]
+For a passing weight the total height increment in the block is negative. A new rise above $(i+1)cm$ at its end therefore needs a suffix of the block with at least that gain. For a fair word read backwards, two to the power of its current gain is a nonnegative martingale with mean one, since the two multipliers are $1/2$ and $3/2$. Its maximal inequality bounds the fraction of such words by $2^{-(i+1)cm}$. Applying Lemma~1 to these words costs $2^{icm+o(m)}$. Summing the first failures proves the assertion. \done
+
+\callout{The permitted rise increases with the cut index. A single constant threshold would spend the entire saving from the suffix test at the next application of the spacing lemma. All estimates count subsets of the original progression.}
+
+\next{What averaging the upper label proves}\label{sec:labels}
+\topic{Corollary 3 \quad A path estimate}
+If $M\asymp m$, $V\ge 2^{\gamma m}$ and $\alpha r-(1-\alpha/2)M\ge\delta m$ for fixed positive $\gamma,\delta$, then for every fixed $\varepsilon>0$
+\begin{equation}
+ \Prb_v\left\{\max_{j\le M}|W_j(x_v)-j/2|>\varepsilon m\right\}
+                       \le 2^{-c_\varepsilon m+o(m)}             \label{eq:path}
+\end{equation}
+for some $c_\varepsilon>0$. Indeed choose the block tolerance small enough to preserve half the slope margin and lose less than $\varepsilon m/2$ over completed blocks. Choose a fixed number of nearly equal blocks large enough that each has length below both $\gamma m$ and $\varepsilon m/2$. Then choose $c_\varepsilon$ small enough for \eqref{eq:margin}. An incomplete block costs at most its length.
+
+\topic{The distinguished label}
+For $n\in S$ the start $n+2^L v$ has the same first $L$ bits and actual next input $Y_n+3^{r(n)}v$. Denote the forecasts over these starts by $K_j(v)$. In particular $K_j(0)=K_j$. For any integer $v\ge0$,
+\begin{equation}
+       K_j(v)=2^{j-L}\sum_{h=0}^{2^{L-j}-1}K_L(v+2^jh).         \label{eq:lifts}
+\end{equation}
+For each $n$ the extra lift preserves the next $j$ bits, then adds $3^{r+a_j}h$ at that cut. This odd multiplier permutes all remaining input residues. The identity averages whole integer starts with multiplicities intact.
+
+For every interval $I$ of at least $2^{\gamma m}$ nonnegative labels, Corollary~3 with $M=L$ applies to each $n$, since $\alpha r\ge L$. The final tail thus has mean at most $N2^{-c m+o(m)}$ on $I$ for some $c=c(\gamma)>0$. Every translate in \eqref{eq:lifts} obeys the same bound. Consequently
+\[
+ \frac{1}{|I|}\sum_{v\in I}\max_{0\le j\le L}K_j(v)/N
+                       \le 2^{-cm+o(m)} .
+\]
+Except on an exponentially small fraction of labels, all partial signed sums are below $(\eta-c/2)m+O(\log m)$. This follows by Markov with threshold $2^{-cm/2}$ and the formula for $K_0$. A single specified label can still be exceptional. We next use free digits \emph{inside} the required shell.
+
+\next{How many starts are eligible?}\label{sec:den}
+\topic{Theorem 4 \quad An exponential lower bound}
+For the original positive shell,
+\begin{equation}
+   \liminf_{m\to\infty}\frac{\log N}{m}
+       \ge \sigma=h(2p-1/2)=0.791934285\ldots .                 \label{eq:den}
+\end{equation}
+
+\textbf{Proof.} Fix $0<\gamma<0.1$ and $0<\xi<0.01$. Take
+\[
+       t=\floor{(1-\gamma)m},\qquad
+       u=\ceil{2pm-(2m-t)/2+\xi m}.
+\]
+There are at least $\binom{t}{u}/t$ length-$t$ words of weight $u$ with every prefix height nonnegative. The total height is positive, so rotate a word just after a minimum of its height. A rotated word has at most $t$ preimages.
+
+Each selected word has a unique residue $x<2^t$. Its full set of starts inside the shell, and the corresponding states at time $t$, are exactly
+\begin{equation}
+    n=x+2^t v,\qquad T^t n=T^t x+3^u v,\qquad
+          2^{m-t}\le v<2^{m-t+1}.                             \label{eq:shell}
+\end{equation}
+Here $x$ is nonnegative. Apply \eqref{eq:path} with $r=u$ and $M=2m-t$. The margin $\alpha u-(1-\alpha/2)M$ equals $t+\alpha\xi m+O(1)$. Outside an exponentially small fraction, every additional count over $j$ steps is within $\xi m/2$ of $j/2$.
+
+The lower envelope for the full height at $t+j$ is
+\[
+      \alpha u-t-(1-\alpha/2)j-\alpha\xi m/2 .
+\]
+It decreases to a positive value at $j=M$. The final weight is at most $2pm+3\xi m/2+1<1.4m$ eventually. Thus almost all of each progression belongs to $S$. The progressions for different words are disjoint. Stirling's formula gives
+\[
+  \liminf\frac{\log N}{m}\ \ge\
+  \gamma+(1-\gamma)h\!\left(\frac12+\frac{2p-1+\xi}{1-\gamma}\right).
+\]
+Take $\xi$ and $\gamma$ down to zero after the lower limit. This order avoids any uniformity assumption on the constants in Corollary~3. \done
+
+\next{A conditional saving at label zero}\label{sec:prefix}
+Fix a length-$t$ word $w$ of weight $u$ surviving to $t$. Let $S(w)$ denote its eligible starts and $K_j(w)$ the forecasts restricted to them. These counts always refer to the actual shell $[2^m,2^{m+1})$.
+
+\topic{Theorem 5 \quad A range of surviving prefixes}
+Suppose
+\begin{equation}
+  0.65m\le t\le0.90m,\qquad
+  (2p-1-0.0004)m\le u-t/2\le0.30m .                          \label{eq:prefix}
+\end{equation}
+Uniformly over all such words,
+\begin{align}
+  |S(w)|&\ge 2^{m-t-0.0000065m-o(m)},                         \label{eq:countw}\\
+  \max_{0\le j\le L}\frac{K_j(w)}{|S(w)|}
+        &\le 2^{-0.0000035m+o(m)} .                           \label{eq:cond}
+\end{align}
+In particular the signed changes of \eqref{eq:change} on this population obey $F_j(w)\le(\eta-0.0000035)m+o(m)$ simultaneously for all $j$.
+
+\topic{Proof of the upper estimate before division}
+Consider all $2^{m-t}$ values of $v$ in \eqref{eq:shell}, even the ones that later fail eligibility. For $M=4m-t$ split the first $2m-t$ steps into 14 nearly equal blocks and the last $2m$ into 20 nearly equal blocks. Set $\epsilon=0.04$, $c=0.00001$ in Lemma~2. The longest block has length at most $\ceil{0.1m}\le m-t$. The shortest has length at least $1.1m/14-O(1)$. We have
+\[
+   (1-h(0.54))\,1.1/14>34c,\qquad
+    \alpha u-(1-0.46\alpha)(4m-t)>0.021m .
+\]
+The second inequality takes its minimum at the smallest $t,u$ allowed by \eqref{eq:prefix}. Thus \eqref{eq:margin} holds. For a path passing every block test, the last $L$ inputs have at most $0.54L<k$ ones. The exceptional fraction is at most $2^{-0.00001m+o(m)}$.
+
+The same estimate holds after shifting the entire $v$ interval by $2^{2m-t+j}h$. This is exactly the change $n\mapsto n+2^{2m+j}h$ in \eqref{eq:lifts}. Dropping the eligibility indicator in each shifted count therefore gives $K_j(w)\le2^{m-t-0.00001m+o(m)}$ for every $j$.
+
+\next{Paying for eligibility inside the prefix}\label{sec:prefixproof}
+\topic{Proof of the denominator in Theorem 5}
+Within \eqref{eq:shell} prescribe another $b=\floor{0.09m}$ bits with exactly $v_*=\ceil{0.505b}$ ones, in any order. These bits run through every word equally often. Indeed $3^u$ is odd and the remaining interval length is divisible by $2^b$. The height already exceeds $0.22m$ at time $t$ by \eqref{eq:prefix}. Even an all-zero extension of length $b$ would stay above the barrier through this cut.
+
+For each extension the remaining inputs at $t+b$ are again a progression as in \eqref{eq:shell}, now with multiplier $3^{u+v_*}$ and at least $2^{0.01m}$ indices. Put $M'=2m-t-b$. The surplus over the expected weight needed at time $2m$ satisfies
+\[
+  0.00005m-O(1)\le u+v_*+M'/2-2pm,\qquad
+             u+v_*+M'/2\le1.30045m+O(1).
+\]
+The slope margin $\alpha(u+v_*)-(1-\alpha/2)M'$ exceeds $0.7m$ for large $m$. Apply \eqref{eq:path} with tolerance $0.00002m$. As on p.~\pageref{sec:den}, the lower height envelope decreases to a positive value and the upper endpoint weight stays below $1.4m$. The fraction paid for the prescribed weight is
+\[
+      2^{-b}\binom{b}{v_*}
+       =2^{-\{0.09(1-h(0.505))+o(1)\}m},
+      \qquad 0.09(1-h(0.505))<0.0000065 .
+\]
+This proves \eqref{eq:countw}. Dividing the bound on p.~\pageref{sec:prefix} by \eqref{eq:countw} proves \eqref{eq:cond}. \done
+
+\topic{Size and limitation of the family}
+Take $t=\floor{0.90m}$, $u=\ceil{0.712m}$ and all surviving words of that weight. By rotation and \eqref{eq:countw} their union has lower exponent
+\[
+       0.1+0.9h(0.712/0.9)-0.0000065>0.7654 .
+\]
+Take the union over all allowed $t,u,w$. At most $m$ prefixes contribute for each start, so \eqref{eq:cond} holds for the union. There is also an upper bound. Write $d=2p-1-0.0004$. Even before testing survival, counting all words of weight at least $t/2+dm$ and all lifts gives upper exponent
+\[
+  \max_{0.65\le v\le0.90}\{1-v+v h(1/2+d/v)\}
+       =0.1+0.9 h(1/2+d/0.9)<0.76646 .
+\]
+Here $v=t/m$ and the maximum follows by concavity of $h$ about $1/2$. By \eqref{eq:den} the union occupies at most $2^{-0.02547m+o(m)}$ of $S$. The conditional saving within it therefore leaves the bulk of $S$ to be estimated.
+
+\next{A large drop costs an exponential factor}\label{sec:deep}
+For the rest of the argument use the full population $S$. Define
+\[
+ \GG=\{n\in S:\min_{0\le j\le L}s_{L+j}(n)\ge -0.74m\}.
+\]
+The floor refers to the height from the \emph{original} start. Write $\dd$ for the number in $S\setminus\GG$ passing the final weight test.
+
+\topic{Lemma 6 \quad Deep paths passing the test}
+We have $\dd\le 2^{0.78316m+o(m)}$, so $\dd/N\le 2^{-0.00877m+o(m)}$.
+
+\textbf{Proof.} Fix $r=W_L$, put $\Delta=\alpha r/m-2\ge0$, and recall that survival before the $\ell$th one gives $2^{i_\ell}\le3^{\ell-1}$. Thus $C(w)/3^r\le r/3$ and
+\begin{equation}
+      Y_n=2^{\Delta m}(n+C(w)/3^r),\qquad
+      0<Y_n\ll 2^{(1+\Delta)m}.                               \label{eq:range}
+\end{equation}
+Each integer $Y_n$ has $O(m)$ starts at this $r$.
+
+At a violating time $L+j$ we have $j>\alpha a_j+(0.74+\Delta)m$. If $j\le m$, put $u=j/m$ and $x=(u-0.74-\Delta)/(\alpha u)$. The number of possible first $j$ parity words is bounded by $2^{jh(x)+o(m)}$. Each fixes $Y_n$ modulo $2^j$. The resulting log rate per $m$ is at most
+\[
+      1+\Delta-u+u h(x)\le h(0.26/\alpha)<0.644 .
+\]
+Indeed $x\le0.26/\alpha$, $p h'(x)>1$, and the partial derivatives in $u,\Delta$ are $-1-\log(1-x)+p h'(x)>0$ and $1-p h'(x)<0$. Use continuity at the boundary.
+
+For $j>m$, the entire continuation has at most $(2-2\theta)m$ zeros. Then $(\alpha-1)a_j<(2-2\theta-0.74-\Delta)m$. Thus the first $m$ future bits have weight at most $m y$ for $y=(2-2\theta-0.74-\Delta)/(\alpha-1)$. Negative $y$ is impossible. The rate is at most $\Delta+h(y)$, decreasing in $\Delta$ since $y<0.233$ and $h'(y)>\alpha-1$. At zero it is below $0.78316$. Sum over $j,r$ and apply \eqref{eq:den}. \done
+
+\next{Mergers and almost identical words}\label{sec:mergers}
+Take ordered pairs from $\GG^2$, with the original multiplicities. Let $A(n,n')$ count the $L$ positions with $d_j(n)=d_j(n')$. A pair is merged if $Z_L(n)=Z_L(n')$, which includes equality at any earlier cut. The following bounds include diagonal pairs where relevant.
+
+\topic{Lemma 7 \quad A common terminal integer}
+For each fixed $z$ we have
+\begin{equation}
+            \#\{n\in\GG:Z_L(n)=z\}
+              \le 2^{0.69076928m+o(m)}.                       \label{eq:merged}
+\end{equation}
+Fix the full weight $b'=W_{4m}(n)$. In the inverse relation
+\[
+     n=\frac{2^{4m}z}{3^{b'}}-\frac{C(w_{4m})}{3^{b'}}
+\]
+the last fraction is at most $(4m/3)2^{0.74m}$, by the floor on every prefix before a one. Thus the possible $n$ lie in one interval of that length. Take $d=\ceil{0.74m+2\log m+2}\le m$ eventually. This interval lies in at most two adjacent aligned intervals of length $2^d$.
+
+All these starts survive their first $2d$ tests. Reduction modulo $2^{2d}$ preserves these tests, is injective on each aligned interval, and prescribes its upper $d$ digits. The uniform address estimate [1, Theorem~2] bounds the count on each by $2^{0.933472d+o(d)}$. Summing over $b'$ proves \eqref{eq:merged}. This is the use of the earlier absolute bound in the conditional problem. \done
+
+\topic{Lemma 8 \quad Agreement on at least $91.5\%$ of the bits}
+For any fixed continuation word, at most $2^{0.710446m+o(m)}$ starts in $S$ have such agreement with it. Indeed put $D=1.4\alpha-1$ and $b=\ceil{Dm}+3<L$ eventually. By \eqref{eq:range}, $Y_n<2^b$. The first $b$ future bits then determine $Y_n$ exactly. The allowed words differ from the reference on at most $0.17m$ of these bits. The rate, including the polynomial multiplicity across $r$, is at most
+\begin{equation}
+                     D h(0.17/D)<0.710446 .                  \label{eq:close}
+\end{equation}
+This bound does not use the floor on $\GG$. \done
+
+\next{A bound using the same pair throughout}\label{sec:kernel}
+Write $X_i(n)=2d_i(n)-1$, $\tau=1/40$, $z=3/1000$ and
+\[
+   P_j(n,n')=\prod_{i<j}(1+\tau X_i(n)X_i(n')),\qquad
+   E_j=N^{-2}\sum_{n,n'\in\GG}P_j(n,n').
+\]
+The product uses one pair all the way from time $2m$ to $2m+j$. The normalization uses $N$, even when $|\GG|<N$. For $I\subseteq\{0,\ldots,L-1\}$ define the signed moment
+\[
+     b_I=N^{-1}\sum_{n\in\GG}\prod_{i\in I} X_i(n).
+\]
+Expanding each factor gives the sum of squares
+\begin{equation}
+ E_j=\sum_{I\subseteq\{0,\ldots,j-1\}}\tau^{|I|} b_I^2 .
+                                                                \label{eq:energy}
+\end{equation}
+
+\topic{Theorem 9 \quad From signed changes to agreement}
+Define
+\begin{equation}
+ g=2\left[2\theta\log(1+z)+2(1-\theta)\log(1-z)
+               -\log(1+z^2/\tau)\right]>0.00107734 .
+                                                               \label{eq:g}
+\end{equation}
+For the actual final event,
+\begin{equation}
+ \boxed{\displaystyle\frac{B_m}{N}
+       \le 2^{-0.00877m+o(m)}+2^{-gm/2}\sqrt{E_L}.}           \label{eq:main}
+\end{equation}
+\textbf{Proof.} Use Lemma~6 for removed starts. Each remaining start passing the test contributes at least $[(1+z)^\theta(1-z)^{1-\theta}]^L$ to the sum of $\prod_{i<L}(1+zX_i)$. The other terms are positive. By Cauchy--Schwarz,
+\[
+  \left(\frac1N\sum_{n\in\GG}\prod_{i<L}(1+zX_i)\right)^2
+   =\left(\sum_I z^{|I|}b_I\right)^2
+   \le E_L\sum_I(z^2/\tau)^{|I|}
+   =E_L(1+z^2/\tau)^L .
+\]
+Taking the square root and using $L=2m$ proves \eqref{eq:main}. In particular the signed sum in \eqref{eq:sum} is bounded by $-\log P_m$ plus the log of the right side of \eqref{eq:main}. \done
+
+\next{What would have to recur}\label{sec:chron}
+\topic{Corollary 10 \quad A nonnegative statistic at each cut}
+When $\GG\ne\varnothing$ put
+\begin{equation}
+  c_j=\frac{\sum_{n,n'\in\GG}P_j(n,n')X_j(n)X_j(n')}
+             {\sum_{n,n'\in\GG}P_j(n,n')},\qquad 0\le j<L.
+                                                                \label{eq:c}
+\end{equation}
+Then $0\le c_j\le1$ and
+\begin{equation}
+     E_L=\left(\frac{|\GG|}{N}\right)^2\prod_{j<L}(1+\tau c_j).
+                                                                  \label{eq:chain}
+\end{equation}
+Indeed \eqref{eq:energy} implies $E_{j+1}\ge E_j$ and the definition gives $E_{j+1}/E_j=1+\tau c_j$. In particular the sign of an individual forecast change need not be positive for the pair statistic to increase.
+
+Let $\bar c=L^{-1}\sum_{j<L}c_j$. By concavity,
+\[
+             m^{-1}\log E_L\le 2\log(1+\tau\bar c).
+\]
+An eventual bound $\bar c\le0.0135$ would yield $m^{-1}\log E_L<0.000975$ and a strict saving in \eqref{eq:main}. Conversely, if $B_m/N=2^{-o(m)}$ on a subsequence, then there
+\[
+      E_L\ge2^{gm-o(m)},\qquad
+      \bar c\ge (2^{g/2}-1)/\tau-o(1)>0.01493
+\]
+eventually. So a positive proportion of the cuts would have a positive weighted excess of parity agreements. For example at least $0.0049L$ cuts would have $c_j>0.01$, using $c_j\le1$ on those cuts and $c_j\le0.01$ elsewhere.
+
+\topic{How to count agreements without recovering the changes}
+Let $A=A(n,n')$. The final weight is
+\begin{equation}
+ P_L=(41/40)^A(39/40)^{L-A}=2^{m f(A/L)},\qquad
+ f(x)=2x\log(41/40)+2(1-x)\log(39/40).                     \label{eq:f}
+\end{equation}
+This formula already includes the earlier agreements of each pair. Replacing the tilted law in \eqref{eq:c} by the original unweighted law would lose them.
+
+\next{The remaining agreement counts}\label{sec:middle}
+Define, without testing the final odd count of either start,
+\begin{align}
+ Q_a &=N^{-2}\#\{(n,n')\in\GG^2: Z_L(n)\ne Z_L(n'),\
+                                            A(n,n')=a\},\nonumber\\
+ \MM_m&=\sum_{0.513<a/L<0.915} Q_a\,2^{m f(a/L)}.                \label{eq:middle}
+\end{align}
+
+\topic{Theorem 11 \quad Three unconditional bounds}
+\begin{equation}
+ 0\le E_L-\MM_m
+       \le 2^{0.000974m}+2^{-0.0299m+o(m)}+2^{-0.0102m+o(m)} .
+                                                               \label{eq:outside}
+\end{equation}
+
+\textbf{Low agreement.} The increasing function $f$ has $f(0.513)<0.000974$. The fraction of pairs with this or less agreement is at most one.
+
+\textbf{Same terminal integer.} Lemma~7 gives at most $2^{0.69076928m+o(m)}$ partners per anchor, including the anchor itself. Every weight is at most $2^{0.071248m}$ by \eqref{eq:f}. Divide by $N$ and use \eqref{eq:den}. The exponent is below $0.69076928+0.071248-0.79193428=-0.029917$.
+
+\textbf{Near-perfect agreement.} Lemma~8 gives the same calculation with $0.710446$ in place of $0.69076928$. The exponent is below $-0.0102$. Adding the three bounds, allowing overcount, proves \eqref{eq:outside}. \done
+
+\callout{\textbf{A necessary population if decay fails.} If there is no exponential saving then along a subsequence $B_m/N=2^{-o(m)}$. On it, \eqref{eq:main} and \eqref{eq:outside} force $\MM_m\ge2^{gm-o(m)}$. At least one integer bin in \eqref{eq:middle} satisfies
+\[
+             Q_a\ge 2^{-m(f(a/L)-g)-o(m)} .
+\]
+Every counted pair uses two complete histories and has distinct terminal quotients.}
+
+A large $\MM_m$ alone does not imply failure of decay. Agreement can also arise between words that both have low weight. The implication from the pair count to a tail bound goes in one direction.
+
+\next{A sufficient arithmetic estimate}\label{sec:test}
+\topic{Corollary 12 \quad Half the fair rate suffices}
+It would suffice to establish
+\begin{equation}
+ \boxed{\displaystyle Q_a\le 2^{-m(1-h(a/L))+o(m)}
+                \quad (0.513<a/L<0.915)}
+                                                               \label{eq:target}
+\end{equation}
+uniformly in the indicated integers $a$. This would imply
+\begin{equation}
+        \frac{B_m}{N}\le 2^{-0.000051m+o(m)},\qquad
+        F_L\le(\eta-0.000051)m+o(m).                           \label{eq:conclusion}
+\end{equation}
+For two fair independent words, $\Prb(A=a)=2^{-L}\binom La$. Its log is $-2m(1-h(a/L))+O(\log m)$. The exponent in \eqref{eq:target} is half as large.
+
+\textbf{Proof of the implication.} The binary entropy identity
+$\sup_x[h(x)+x\log u+(1-x)\log v]=\log(u+v)$ for $u,v>0$ gives
+\begin{equation}
+   \max_{0\le x\le1} [f(x)-(1-h(x))]
+       =\log(1+\tau^2)<0.000902 .                            \label{eq:max}
+\end{equation}
+Use $u=(1+\tau)^2$ and $v=(1-\tau)^2$. Under \eqref{eq:target}, summing the $O(m)$ bins now gives $\MM_m\le 2^{0.000902m+o(m)}$. Theorem~11 gives $E_L\le2^{0.000974m+o(m)}$. Even $0.000975$ here leaves $(g-0.000975)/2>0.000051$. Apply Theorem~9 and \eqref{eq:sum}. \done
+
+\fig{1}
+{\small\color{slate}In the unshaded region the weighted exponent under \eqref{eq:target} peaks at $x=(1+\tau)^2/(2+2\tau^2)$. The plot enlarges the lower end of the range, where the comparison is tightest. The shaded region uses only the low-agreement bound.}
+
+\next{A run of agreements is a divisibility test}\label{sec:runs}
+The counts in \eqref{eq:middle} can also be specified by a sequence of exact differences. At an intermediate time put $x=Z_j(n)$, $y=Z_j(n')$. For different terminal values $x-y$ never vanishes. While their parities agree, the new difference is
+\[
+                       T(x)-T(y)=3^{x\bmod2}(x-y)/2 .
+\]
+Thus the next run of agreements has length $\min\{\nu_2(x-y),L-j\}$. After a full run of $b$ agreements with $w$ common ones, the two new states differ by $3^w(x-y)/2^b$.
+
+\topic{Proposition 13 \quad All subsequent runs}
+At a disagreement, call the odd state $u$ and the even state $v$. The length of the run immediately following it is
+\begin{equation}
+       \min\{L-j-1,\ \nu_2(3u+1-v)-1\}.                       \label{eq:run}
+\end{equation}
+Indeed the new difference up to sign is $(3u+1-v)/2$. The numerator cannot be zero because the terminal states differ. This proves the formula by the preceding observation.
+
+Start with $\min\{L,\nu_2(Y_n-Y_{n'})\}$ and add \eqref{eq:run} at each disagreement, including zero-length runs. The result is exactly $A(n,n')$. Consequently \eqref{eq:target} asks for an upper bound on pairs with a given \emph{sum} of these valuations after subtraction and truncation. The quotient after one run selects the two integers entering the next test.
+
+\topic{Why the one-step fair calculation stops}
+For independent uniform residues conditioned on one being odd and the other even, $3u+1-v$ is divisible by $2^{b+1}$ with probability $2^{-b}$, provided the precision is sufficient. This would give geometric run tails. The actual distribution after many tests is the image of a restricted set of positive pairs. The previous congruences and the two integer lifts remain fixed. Lemma~1 controls such next words for a full arithmetic progression with available input digits. We have not shown that the remaining pairs in \eqref{eq:middle} provide this freedom.
+
+\next{Why an exact suffix of the past is insufficient}\label{sec:stress}
+\topic{Proposition 14 \quad A counterexample to a relaxed test}
+Put $r=\ceil{2pm}$, $X=3^r/2^m$ and $b=\floor{0.12m}$. Suppose we require the right size for $Y$, an exact admissible last $b$ steps into $Y$ and the genuine $L$ steps out of $Y$. Relax only the earlier link to a real size bound as specified below. For all sufficiently large $m$ there is a set of $\floor{2^{0.8m}}$ distinct such $Y$ for which \emph{every} continuation passes. With this set as population, \eqref{eq:target} fails exponentially.
+
+\textbf{Proof.} Put $a=\floor{pb}$ and prescribe the suffix $s=1^a0^{b-a}$. Its entrance height $\alpha(r-a)-(L-b)$ and exit height $\alpha r-L$ are nonnegative. It rises then falls. For integers $1.1X\le Y<1.9X$ impose
+\[
+     2^bY\equiv C(s)\pmod{3^a},\qquad U=(2^bY-C(s))/3^a .
+\]
+Then $U>0$ has word $s$ by the parity bijection and $T^bU=Y$. For the earlier link we require only $U=3^{r-a}2^{b-L}(n+\rho)$ for an odd shell integer $n$ and $0\le\rho\le(r-a)/3$, as in \eqref{eq:range}. We achieve $1\le\rho<3$. Take the largest odd $n\le2^{L-b}U/3^{r-a}-1$. It lies inside the shell since $2^{L-b}U/3^{r-a}=2^LY/3^r-O(1)$, using $C(s)=3^a-2^a$. Each $n$ has bounded multiplicity since $1\le X/Q<3$.
+
+Prescribe the first $t=\floor{0.8m}$ future bits of $Y$ with $u=\ceil{0.54m}$ ones and nonnegative prefix heights. For each word, the Chinese remainder theorem leaves $2^{0.08m+O(1)}$ values of $Y$ spaced by $2^t3^a$. Thus $T^tY$ runs through a progression of step $3^{u+a}$. The margin in Corollary~3 for $M=L-t$ exceeds $0.60m$, even using just $u$. With tolerance $0.005m$, almost all have $W_L(Y)\ge1.135m-O(1)>k$ and $\min_{j\le L}s_j(Y)>-0.21m$, by the decreasing lower envelope. Rotation gives total rate at least $0.08+0.8h(0.675)>0.8077$. Thin to the claimed size, even keeping distinct $n$.
+
+The proof of Theorem~9 now gives $E_L\ge 2^{gm}$. Each terminal integer has at most $2^{0.21m+o(m)}$ preimages by the inverse interval argument of Lemma~7 from $Y$. Lemma~8 still bounds close words since $Y<2^{m+3}$. Both costs vanish after weighting and division by the set size. Low agreements cost at most $2^{0.000974m}$. Hence the middle bins exceed the bound implied by \eqref{eq:target}. \done
+
+{\small\color{slate}The missing equality is $U=T^{L-b}n$ with the required earlier weight and barrier. This example gives no counterexample on $S$.}
+
+\next{Which paths can affect earlier forecasts?}\label{sec:floor}
+Put $J=\floor{1.35m}$. In the continuation let $i$ be the first time with $s_{L+i}(n)<-0.74m$, or $\infty$ if none exists. Thus $\GG$ consists of $i=\infty$. Put
+\[
+     D_1=\{n\in S:i\le J\},\qquad D_2=\{n\in S:J<i\le L\}.
+\]
+Write $K_j[D]$ for the contribution of $D$ to $K_j$.
+
+\topic{Lemma 15 \quad A uniform bound for the discarded paths}
+\begin{equation}
+ \frac{\max_{0\le j\le L} K_j[D_1]+\max_{J\le j\le L}K_j[D_2]}{N}
+                    \le 2^{-0.000051m+o(m)}.                  \label{eq:ignored}
+\end{equation}
+
+\textbf{A dip by time $j$.} A nonzero forecast requires $j-a_j\le L-k$. If $i\le j$ then $i-a_i\le L-k$. Lemma~6 uses only this zero budget up to the dip, so at most $2^{0.78316m+o(m)}$ such starts contribute, uniformly in $j$. The same count covers $i\le m$ regardless of the forecast, by its first case.
+
+\textbf{A dip after $j\ge J$.} Then $a_j\le a_i<1.26pm$. The fair completion must exceed its mean by at least
+\[
+ k-a_j-(L-j)/2\ge(2\theta-1+0.675-1.26p)m-O(1)>0.0037m .
+\]
+For $q$ remaining fair bits the chance of excess $b>0$ is at most $\exp(-2b^2/q)$, by the exponential moment $\cosh(t/2)^q\le\exp(qt^2/8)$ and optimization. Since $q\le0.65m+1$ the rate in bits exceeds $0.000051$.
+
+\textbf{A dip with $j<i\le J$, $i>m$.} If $a_j<j/2+0.1176m$, the required excess exceeds $0.0061m$. The same bound with $q\le2m$ suffices. Otherwise $a_i<(0.61-\Delta)pm$, where $\Delta$ is from \eqref{eq:range}. This implies $j<m$. The first $m$ future bits differ from $1^j0^{m-j}$ in at most
+\[
+          j-a_j+(a_i-a_j)<(0.15-p\Delta)m
+\]
+positions. A negative budget is impossible. Counting words and the lifts of $Y_n$ in \eqref{eq:range} gives rate $\Delta+h(0.15-p\Delta)\le h(0.15)<0.61$, since $p h'(0.15)>1$. In both counting arguments sum over $r,i$ and apply Theorem~4. Combining the three cases proves \eqref{eq:ignored}. \done
+
+\next{Two comparison times control all cuts}\label{sec:both}
+For $D\subseteq S$ let $E_b[D]=N^{-2}\sum_{D^2}P_b$. Write $E'_J=E_J[D_2]$. The shorter comparison uses the first $J$ parities of the same starts whose actual first dip is later. The membership test still follows them to the end.
+
+\topic{Theorem 16 \quad All cumulative signed changes}
+Uniformly for $0\le j\le L$,
+\begin{equation}
+   \frac{K_j}{N}\le 2^{-0.000051m+o(m)}
+     +2^{-gm/2}\left(\sqrt{E_L}+\ind_{\{j<J\}}\sqrt{E'_J}\right).
+                                                               \label{eq:all}
+\end{equation}
+For the final cut the stronger error in \eqref{eq:main} applies.
+
+\textbf{Proof.} Average the positive test in Theorem~9 over the $L-j$ fair bits of the forecast. This preserves the lower bound for each passing completion. Each fair factor has expectation one. For any $b\ge j$, expanding the first $j$ factors and applying Cauchy--Schwarz as before gives
+\[
+  K_j[D]/N\le
+  \frac{\sqrt{E_j[D]}\,(1+z^2/\tau)^{j/2}}
+       {[(1+z)^\theta(1-z)^{1-\theta}]^L}
+     \le 2^{-gm/2}\sqrt{E_b[D]} .
+\]
+The last inequality uses \eqref{eq:energy} for the fixed population $D$. Use $(D,b)=(\GG,L)$ and, only for $j<J$, $(D_2,J)$. Lemma~15 bounds the remaining terms. \done
+
+\topic{The extra test for early cuts}
+Define $Q'_a$ as in \eqref{eq:middle} with $D_2$ in place of $\GG$, agreement through $J$ bits and distinct values of $Z_J$. Keep the denominator $N^2$. Suppose in addition to \eqref{eq:target} that
+\begin{equation}
+    Q'_a\le 2^{-(J/2)(1-h(a/J))+o(m)}
+             \qquad(0.513<a/J<0.915).                          \label{eq:short}
+\end{equation}
+Then $E'_J\le2^{0.000974m+o(m)}$. Indeed Lemma~7 uses the height floor only up to the comparison time. Lemma~8 still applies since $J> Dm+3$ eventually for its constant $D$, and $0.085J\le0.17m$. In the other two ranges use \eqref{eq:f} and \eqref{eq:max} with exponent multiplier $J/2\le m$. Thus \eqref{eq:all} gives $F_j\le(\eta-0.000051)m+o(m)$ simultaneously. The test \eqref{eq:target} alone gives this for $J\le j\le L$.
+
+\next{Counting the pairs at finite depth}\label{sec:data}
+For each $8\le m\le28$ we computed both terminal integers and the number of agreeing positions for every ordered pair from $\GG$. Write $R=E_L/(|\GG|/N)^2$ for the mean product per retained pair. The last column uses the original normalization $N^2$. Decimals are rounded.
+
+\begin{center}\small
+\begin{tabular}{r r r r r r r}
+\toprule
+$m$ & $N$ & $B_m$ & $|\GG|$ & $B_m/N$ & $R$ & $\MM_m$\\
+\midrule
+18 & 1,500   & 307    & 1,382   & 0.20467 & 1.001174 & 0.41869\\
+20 & 3,497   & 739    & 3,263   & 0.21132 & 1.000821 & 0.43630\\
+22 & 14,123  & 3,159  & 13,435  & 0.22368 & 1.000428 & 0.45905\\
+24 & 45,121  & 10,864 & 43,402  & 0.24077 & 1.000315 & 0.47437\\
+26 & 166,513 & 27,671 & 160,548 & 0.16618 & 1.000183 & 0.48106\\
+28 & 532,610 & 93,273 & 518,384 & 0.17512 & 1.000101 & 0.49447\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=28$, of the $268{,}721{,}971{,}456$ ordered pairs, $2{,}835{,}964$ have equal terminal integers, including the diagonal. We find $(\log R)/m<0.00000523$ and a fair tail $P_m=0.174841$ to six decimals. No path below the floor passed the final test in any of the 21 shells.
+
+\fig{2}
+{\small\color{slate}At $m=28$ the dots give $\log Q_a$ for different terminal states. The gray line is the fair binomial law. Orange shows the right side of \eqref{eq:target} on the log scale with zero error term. At $a=51$ there are eight ordered pairs with different terminal states and another 196 with equal terminal states.}
+
+\topic{An exact check of the sufficient test}
+For $x=N^2Q_a$ we checked the integer comparison
+\[
+                 x^2\,2^L a^a(L-a)^{L-a}\le N^4 L^L .
+\]
+This squares \eqref{eq:target} with zero error term. All 303 bins passed. Replacing $L,Q_a$ by $J,Q'_a$ verifies all 201 bins of \eqref{eq:short}. At $m=28$ this includes $13{,}881^2$ pairs at $J=37$. Polynomial prefactors still matter at these sizes. The tests supply no asymptotic bound.
+
+\next{Reproduction and the remaining question}\label{sec:end}
+\topic{What to prove next}
+For the actual pairs counted on p.~\pageref{sec:middle}, it is enough to prove
+\begin{equation}
+   \limsup_{m\to\infty} \frac{\log\MM_m}{m}<g ,
+   \qquad \log 0=-\infty .                                   \label{eq:goal}
+\end{equation}
+Indeed Theorem~11 then gives the same strict inequality for $E_L$ and Theorem~9 yields exponential decay. The binwise bound on p.~\pageref{sec:test} is a stronger sufficient test. The issue is the joint distribution of the run lengths on p.~\pageref{sec:runs} when both starting quotients have their full pasts. Proposition~14 shows why size and an exact final segment of the past can still admit too many pairs. Neither \eqref{eq:goal} nor exponential decay for the whole of $S$ has been proved here.
+
+\topic{Checks and data}
+Run the following commands from the repository root.
+\begin{itemize}
+\item \texttt{make check-continuation} checks rational intervals for the constants, 15 progressions from Proposition~14, lift identities, the pair product on small populations and all recorded bins. An independent enumeration scans every start for $8\le m\le15$. It verifies the run formula through $m=13$. The compiled program also runs through $m=18$.
+\item \texttt{make reproduce-continuation} recomputes all three tables through $m=28$ and compares them byte for byte. It needs a C++17 compiler with 128-bit integers, population counts and OpenMP, and Python 3.10 or later.
+\item \texttt{make continuation} builds this paper with ReportLab and pdfLaTeX.
+\end{itemize}
+
+The program \texttt{src/continuation\_pairs.cpp} lifts surviving residues up to $m$ digits, sets the shell digit to one, and iterates in integers. The driver \texttt{src/continuation\_pairs.py} supplies thresholds by comparing powers. Sorting by the integer at each comparison time separates mergers. Bitwise exclusive OR counts mismatches. We double the strict upper triangle and restore the diagonal. Under \texttt{data/}, the files \texttt{continuation\_pairs.csv}, \texttt{continuation\_late.csv} and \texttt{continuation\_totals.csv} give the two histograms and shell totals.
+
+\topic{Sources}
+{\small
+[1] \old{four-block}{The four-block count}, revision \texttt{e6c980d}, especially Theorem~2 and Corollary~10, pp.~3 and 13.
+
+[2] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270. Its use here gives no practical starting value for the asymptotic estimates.}
+
+\end{document}

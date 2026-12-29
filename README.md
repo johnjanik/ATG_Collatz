@@ -1,5 +1,20 @@
 # Arithmetic tensor geometry and Collatz
 
+## Signed changes on one history
+
+[**Signed changes on one history** · PDF](output/pdf/continuation.pdf) · [LaTeX](note/continuation.tex) · [Checks](src/check_continuation.py) · [Final comparisons](data/continuation_pairs.csv) · [Earlier comparisons](data/continuation_late.csv) · [Totals](data/continuation_totals.csv)
+
+**Exponential decay of $B_m/|S|$ on the entire shell remains open.** Starting from [Corollary 10 of the four-block paper](output/pdf/four-block.pdf#page=13), the new argument keeps each start, its exact quotient after $2m$ steps and every subsequent parity. It pairs two such histories and multiplies $41/40$ for each agreement and $39/40$ for each disagreement.
+
+* [Theorems 4–5, pp. 6–8](output/pdf/continuation.pdf#page=6) give $\liminf m^{-1}\log_2|S|>0.79193428$ and a uniform saving of $0.0000035$ bits per $m$ in every partial forecast on a specified family of prefixes. That family contains at least $2^{0.7654m}$ eligible starts eventually, yet its share of $S$ is exponentially small.
+* [Theorems 9 and 11, pp. 11–13](output/pdf/continuation.pdf#page=11) reduce the final signed sum to pairs with distinct terminal integers and agreement strictly between 51.3% and 91.5%. If $Q_a$ counts the remaining ordered pairs with $a$ agreements divided by $|S|^2$, the [sufficient estimate on p. 14](output/pdf/continuation.pdf#page=14) is
+  $$
+  Q_a\le 2^{-m(1-h(a/(2m)))+o(m)}.
+  $$
+  Here $h$ is binary entropy. Uniformly in that range, this estimate would give $B_m/|S|\le 2^{-0.000051m+o(m)}$. The weaker weighted condition is [Equation (31), p. 20](output/pdf/continuation.pdf#page=20).
+* [Propositions 13–14, pp. 15–16](output/pdf/continuation.pdf#page=15) express agreement runs by exact divisibilities and show why a partial past can give a false conclusion. Keeping the final $\lfloor0.12m\rfloor$ steps into the quotient but relaxing its earlier origin allows a population of size $\lfloor2^{0.8m}\rfloor$ in which every continuation passes.
+* [Lemma 15 and Theorem 16, pp. 17–18](output/pdf/continuation.pdf#page=17) extend the comparison to every partial signed sum. Only cuts before $\lfloor1.35m\rfloor$ require a second estimate for paths that dip later. The [finite checks on p. 19](output/pdf/continuation.pdf#page=19) pass in 303 final and 201 shorter bins for $8\le m\le28$. These checks supply no asymptotic bound.
+
 ## The four-block bound
 
 [**The four-block count** · PDF](output/pdf/four-block.pdf) · [Question and earlier comparisons](note/four-block-review.md) · [LaTeX](note/four-block.tex) · [Arithmetic checks](src/check_four_block.py) · [Shell totals](data/four_block_shells.csv) · [Odd-count groups](data/four_block_groups.csv) · [Signed increments](data/four_block_steps.csv)
@@ -870,7 +885,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan and positive return sieve also use OpenMP. The sixty-eight research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve and continuation pair counts also use OpenMP. The sixty-nine research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -889,6 +904,9 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make continuation` | Build the two vector figures and 20-page continuation paper. |
+| `make check-continuation` | Check the constants, progressions and both histograms, compare direct enumeration through $m=15$ and run the compiled counter through $m=18$. |
+| `make reproduce-continuation` | Recompute all ordered-pair counts through $m=28$, compare all three tables byte for byte and run the Python checks. |
 | `make four-block` | Render the two vector figures and the 15-page paper. |
 | `make check-four-block` | Verify the rates, small exact gap laws, congruences, forecast changes and compiled counts through $m=18$. |
 | `make reproduce-four-block` | Recompute the binary primitive sum at depth 23 and compare all three tables through $m=34$ byte for byte. |
@@ -1024,7 +1042,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make followup` | Compile the follow-up PDF. |
 | `make synthesis` | Render the nine vector illustrations and compile the single-volume PDF using ReportLab and pdfLaTeX. |
 | `make check-synthesis` | Build the volume, check source locators and PDF links, compare selected tables and replay the 140 strip contributors. This additional check needs PyMuPDF 1.24 or later and the archived source PDFs. |
-| `make note` | Render the figures and compile all sixty-eight research notes and the synthesis. |
+| `make note` | Render the figures and compile all sixty-nine research notes and the synthesis. |
+
+### Comparing the same two continuations
+
+* The [driver](src/continuation_pairs.py) sets all thresholds by integer powers. The [counter](src/continuation_pairs.cpp) partitions $S$ by the first continuation time at which the height from the original start falls below $-0.74m$. It iterates the full $4m$ steps for each eligible start.
+* The [full histogram](data/continuation_pairs.csv) compares all $2m$ continuation bits for paths that never cross the floor. The [shorter histogram](data/continuation_late.csv) compares $J=\lfloor1.35m\rfloor$ bits for paths first crossing after $J$ and by $2m$. Both include ordered pairs, with equality of the two integers at the comparison time reported separately.
+* In the [totals](data/continuation_totals.csv), `energy_per_retained_pair` averages the product over the retained pairs. Both `middle_per_eligible_pair` and `late_middle_per_eligible_pair` divide their weighted counts by $|S|^2$. The [verifier](src/check_continuation.py) uses integer comparisons for the two entropy tests. The [figures](src/plot_continuation.py) use floating point for display.
 
 ### Four-block counts and signed changes
 
