@@ -1459,3 +1459,23 @@ output/pdf/synthesis.pdf: note/synthesis.tex note/synthesis-guide.tex $(BUILD)/s
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/synthesis.pdf $@
+
+.PHONY: critique proposal check-critique
+critique: output/pdf/critique.pdf
+
+check-critique:
+	$(PYTHON) src/check_critique.py
+
+output/pdf/critique.pdf: note/critique.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/critique.pdf $@
+
+proposal: output/pdf/proposal.pdf
+
+output/pdf/proposal.pdf: note/proposal.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/proposal.pdf $@

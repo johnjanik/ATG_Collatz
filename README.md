@@ -12,6 +12,16 @@ This volume follows the original valuation and information-loss questions throug
 * [Pages 38–57](output/pdf/synthesis.pdf#page=38) follow the experiment at resolution 729 to the [common-segment estimate](output/pdf/synthesis.pdf#page=57). The uniform price target and unrestricted first-wrap vanishing both remain open.
 * [Numerical summary](output/pdf/synthesis.pdf#page=60) · [Theorem guide](output/pdf/synthesis.pdf#page=61) · [Open problems](output/pdf/synthesis.pdf#page=85)
 
+## Critique and proposal
+
+[**Compatibility does not force descent** (PDF)](output/pdf/critique.pdf) · [LaTeX source](note/critique.tex) · [Witness checks](src/check_critique.py)
+
+Why binary prefixes, ternary endpoints and exact quotients cannot settle Collatz by themselves: the all-ones tower and the negative cycle satisfy every such constraint at every scale, so any descent proof must consume the archimedean place and quantify realization. Prepared by Claude (Anthropic) at the author's request.
+
+[**A program for attacking Collatz inside ATG** (PDF)](output/pdf/proposal.pdf) · [LaTeX source](note/proposal.tex)
+
+Four coordinated lines ordered by those constraints. The headline: a renewal composition of the proved direct-count exponent $\beta = .93350281$ would give $H_{m,L} \le 2^{(1-L(1-\beta)/2)m+o(m)}$, eventually zero for $L \ge 31$, excluding all divergent trajectories; the undecided branch of synthesis Step 67 is exactly the statement to close, and the archimedean site is the proposed weapon.
+
 ## Individual research notes
 
 [Recurrence across resolutions (PDF)](output/pdf/resolutions.pdf) · [LaTeX source](note/resolutions.tex) · [Arithmetic checks](src/check_resolutions.py) · [Two-sided counts](data/resolution_cuts.csv) · [Arrival scan](data/resolution_scan.csv)

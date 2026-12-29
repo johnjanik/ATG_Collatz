@@ -1,0 +1,125 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\definecolor{sand}{HTML}{FDF0E5}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={A program for attacking Collatz inside ATG},pdfsubject={Composition of the direct count, the archimedean site, and a wrap atlas}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}A program for attacking Collatz inside ATG}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Composition, the archimedean site and a wrap atlas}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\warn}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\syn}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/628cb2b4e6293aec52a61427f0fdb17b42e953e2/output/pdf/synthesis.pdf\#page=#1}{#2}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}A program for attacking Collatz inside ATG\par}
+{\sffamily\large\color{sea}Four coordinated lines, ordered by what the compatibility critique forces\par}
+
+\callout{\textbf{The headline proposal.} Attack Problem 3 of the synthesis (\syn{85}{p.~85}) through a renewal composition of the already-proved direct-count exponent $\beta=.93350281$ (\syn{15}{Step~20}). If the per-window survival count composes across blocks of steps, with the loss per block that the single-block theorem already certifies, then the shell survivor count obeys $H_{m,L}\le 2^{(1-L(1-\beta)/2)m+o(m)}$, which is eventually zero for every $L\ge 31$. Eventual vanishing at one finite $L$ excludes all divergent trajectories by the future-minimum argument of \syn{9}{p.~9}. The composition lemma is a sharpened form of the telescoping already begun in N60 and N61, and the undecided branch of \syn{44}{Step~67} is exactly the statement to kill. The archimedean site is the proposed weapon, because the zero-decay branch is precisely the resynchronization behaviour that two- and three-adic data permit and real height does not.}
+
+\topic{Design constraints, inherited from the critique}
+The companion note (\texttt{note/critique.tex}) shows that no argument built from binary prefixes, ternary endpoints and exact quotients alone can force descent: such hypotheses are satisfied by the all-ones tower converging $2$-adically to $-1$, and by the negative cycle $-5\to-7\to-10$. Three constraints follow. (i)~Any successful route must consume the archimedean place explicitly. (ii)~It must quantify realization, bounding how often nested word data is solved by one positive integer, rather than assume it. (iii)~Cycles need a separate Diophantine argument. The four lines below are ordered by these constraints: P1 is the realization count, P2 is the archimedean input, P3 is the alternative route through Part VI with its speed caveat removed, P4 is the cycle side. P5 lists experiments that can falsify or calibrate each line with existing repository tooling.
+
+\topic{Notation}
+$T$ is the shortcut map, $\alpha=\log_23$, $p=1/\alpha$, $d=h(p)=.9499555271$, $\W_m$ the surviving words of length $m$ (every multiplicative prefix gain nonnegative, \syn{11}{Step~13}), $a_w$ the binary address of $w$ (\syn{5}{Step~2}), and $H_{m,L}=\#\{x\in[2^m,2^{m+1}):\text{first }Lm\text{ parities lie in }\W_{Lm}\}$ as on \syn{85}{p.~85}.
+
+\next{P1: Compose the direct count across blocks}\label{sec:p1}
+
+\topic{The target, restated as a window count}
+An $x\in[2^m,2^{m+1})$ is determined modulo $2^{Lm}$ by its first $Lm$ parities, and conversely realizes the word $w$ exactly when $a_w\in[2^m,2^{m+1})$. So
+\[
+H_{m,L}\;=\;\#\{\,w\in\W_{Lm}\;:\;a_w\in[2^m,2^{m+1})\,\},
+\]
+and the fair share under equidistributed addresses is $|\W_{Lm}|\,2^m/2^{Lm}=2^{(1-L(1-d))m+o(m)}$. Problem 3 asks that no dyadic window beat fair share by more than $2^{o(m)}$; at $L=21$ fair share is exponentially below one, integrality forces $H_{m,L}=0$ for large $m$, and an escaping orbit contradicts this at its arbitrarily late future minima (\syn{9}{p.~9}). Divergence dies at a single finite $L$.
+
+\topic{What is already proved at $L=2$}
+The direct-count theorem gives $\limsup_m \frac1m\log\max_u h_u<\beta=.93350281$ (\syn{15}{Step~20}), against the fair-share exponent $2d-1=.89991105$. Write
+\[
+e_2 \;=\; \beta-(2d-1)\;=\;.03359176
+\]
+for the certified excess per length-$2m$ block. The theorem is unconditional, survives conditioning on the critical weight, and its address table is empirically almost flat (max/mean $1.0259$ at $m=22$).
+
+\topic{The composition lemma}
+\emph{Proposed lemma.} There is a Markov state $\sigma$, consisting of the prefix-gain ledger in a window of size $O(\sqrt m)$, the ternary residue data of \syn{7}{Step~6} to the depth the carries require, and the mod-9 detector cell of \syn{7}{Step~7}, such that, uniformly over the state at the start of a block, the fraction of shell survivors that survive one further block of $2m$ steps is at most $2^{-(1-\beta)m+o(m)}$. Iterating from the single-block theorem then gives
+\[
+H_{m,L}\;\le\;2^{\bigl(1-\tfrac{L}{2}(1-\beta)\bigr)m+o(m)},
+\]
+negative exponent for $L>2/(1-\beta)=30.08$, so $H_{m,31}=0$ for all large $m$, and no positive orbit diverges.
+
+\topic{Why this is the right hill}
+Three reasons. First, the arithmetic is closed: any $\beta<1$ wins at a finite $L$, so the lemma does not need the open price target 45, nor any improvement of $\beta$; it needs only that the certified loss genuinely compounds. Second, the program has already built the frame: N60 telescopes one high endpoint into backward suffixes, N61 telescopes the suffix intervals, and \syn{44}{Step~67} isolates the exact dichotomy, the deficit decay exponent is either zero or lies in $[.043806,.097951]$. The composition lemma is the statement that the zero branch does not occur on the surviving population. Third, the failure mode is identified and is archimedean: the zero branch requires the surviving mass to ride states of full continuation branching block after block, the resynchronization behaviour of which the all-ones tower is the extreme case, and that behaviour is exactly what real height punishes and residue data cannot see. This is where P2 plugs in.
+
+\warn{\textbf{Difficulty, stated plainly.} Conditioning on survival couples blocks through carries and through the quotient surviving every cut; Part III documents how expensive that coupling is. The lemma is a uniform-in-state mixing claim for a survival-conditioned transfer operator, a cousin of $\times2\times3$ rigidity statements, and those are deep. The honest case for optimism is quantitative: the needed per-block loss is not a conjectural number but one the single-block theorem already proves, and the needed uniformity is over a state space of polynomial size (gain window $\times$ bounded residue data), small enough to attack with the Lasota--Yorke and renewal technology of \syn{16}{Step~21} and to test numerically first (P5a, P5c).}
+
+\next{P2: Put the archimedean place on the tensor}\label{sec:p2}
+
+\topic{The missing site}
+The ATG tensors live at two sites, binary and ternary. The critique shows the conclusion lives at the third. The product formula is already in the notes: the branch constant $P/B$ has absolute values $B,1/P,P/B$ at $2,3,\infty$ with product one (\syn{35}{p.~35}). The proposal is to make $\infty$ a site on the same footing: a third tensor factor indexed by the ledger
+\[
+s_t=\alpha W_t-t,
+\]
+carried in windows of size $O(\sqrt m)$ as in \syn{41}{Step~61}, with the exact height identity $\log(x_n/x_0)=s$-ledger plus the summable correction (\syn{4}{Step~1}) as the sum rule that replaces exactness at a finite place.
+
+\topic{What the third site buys}
+Two things the two-site theory cannot have. First, sign: negative integers carry the wrong $\infty$-data, so three-site statements are immune to the $-5$ witness, which is the structural precondition for proving descent at all. Second, a per-step charge against resynchronization: the mod-9 detector of \syn{7}{Step~7} already proves that every orbit avoiding 1 pays a uniform margin, mean $\log(22/7)$ against $5/3$, margin $.01458997$ per odd step, and that detector is a function of the step data $b_j\bmod 6$, so it embeds directly into the P1 transfer state. The zero-decay branch of Step 67 must, in particular, beat this detector forever. A three-site price inequality, with Step 16's bound as its finite-site shadow and the detector margin as its $\infty$-site contribution, is the natural form of the composition lemma's hard case.
+
+\topic{Concrete first steps}
+(i)~Reprove the resolved $(m,k)=(19,12)$ bracket $336.19<\mathcal P\le336.22$ (\syn{14}{p.~14}) with the ledger window added as a third site and measure what the bracket does. (ii)~Formulate the three-site analogue of the sum rule of \syn{10}{Step~12} with the ledger's contribution normalized by the height identity, and check it on the reduced-depth examples of N41. (iii)~Only then decide whether the 45 target is still the right two-site shadow, or whether the three-site functional has its own cleaner critical constant.
+
+\next{P3: A wrap atlas, and what Part VI still owes}\label{sec:p3}
+
+\topic{The caveat to remove}
+$\mathsf V$ excludes divergent tails only at speeds in $I_v=[1/(40-c),1/(20-c)]$, $c=(1-\alpha/2)^{-1}$, an artifact of the choice $k\sim20\log N$ (\syn{42}{p.~42}). The status box (\syn{85}{p.~85}) therefore leaves slower and faster escapes open even granting $\mathsf V$.
+
+\topic{The atlas}
+Run the first-wrap construction at $k\sim A\log N$ for a parameter $A>c$. The same height identity should produce an exceptional interval $I_A=[1/(2A-c),1/(A-c)]$; verifying this scaling in the N59 and N63 machinery is the first task of this line. Granting it, the intervals of the family $\{A_n\}$ with $A_{n+1}=2A_n$ chain end to end, the union over $A\in(c,\infty)$ covers every positive speed, and boundedly many $A$ cover any compact subinterval of $(0,\alpha-1]$. Divergence then splits cleanly: a divergent tail with a positive subsequential speed limit is killed by $\mathsf V_{A}$ for some $A$ in a countable list, and the remaining case, speed limit zero, forces odd frequency exactly critical, $W_s/s\to p$, which is precisely the critical-weight regime where P1 lives. The atlas therefore does not replace P1; it reduces everything Part VI can reach to statements of one shape, and hands the residual regime to the line that is built for it.
+
+\topic{Cost and status}
+Each $\mathsf V_A$ has the same open core as $\mathsf V$, the population estimate of \syn{57}{p.~57}, so the atlas multiplies open statements rather than closing one. Its value is architectural: it converts the status box's ``slower or faster escape'' from a different kind of gap into more instances of the same gap, each attackable by the arrival-mass machinery uniformly on compact $A$-ranges. P5d tests the scaling cheaply before any theory is written.
+
+\next{P4: Cycles are Diophantine, and should be treated as such}\label{sec:p4}
+
+A positive cycle with $P$ odd steps and $B$ total steps determines its least element as an exact rational with denominator $2^{B}-3^{P}$ and numerator built from the cycle word's $C$-value, so positivity forces $2^{B}>3^{P}$, and the period excess $B-P\alpha=\sum\log(1+1/(3x_j))$ (\syn{8}{Step~9}) forces $2^B/3^P$ exponentially close to 1 when the cycle elements are large. Lower bounds on $|B-P\alpha|$ are linear forms in logarithms, and the strong published exclusions run through exactly that input. The two- and three-adic apparatus cannot substitute, because the negative cycles satisfy all of it; this is constraint (iii). The honest division of labor: take cycle exclusion as an external input where it is needed, and contribute what ATG is actually positioned to add, namely word-level counting of cycle candidates: a cycle word is a surviving word whose address equals its own integer, so the P1 window counts bound the number of candidate words per $(P,B)$, and any improvement there tightens the search ranges of the classical method. No claim is made that this line alone closes cycles.
+
+\next{P5: Experiments, each attached to a decision}\label{sec:p5}
+
+All five fit the existing \texttt{src/} tooling style and none needs new mathematics to run.
+
+\begin{itemize}
+\item[\textbf{a.}]\textbf{Direct window count at $L=3$.} Enumerate $x\in[2^m,2^{m+1})$ for $m\le20$, test survival for $3m$ steps, compare $H_{m,3}$ with fair share $2^{(3d-2)m}$. Decides: the empirical excess slope at $L=3$; if it is near $2e_2$ rather than near $e_2$ the composition lemma is in trouble early.
+\item[\textbf{b.}]\textbf{Step 67's branch, measured.} Extend the N61 window scan to larger $H$ and fit the deficit decay exponent against the bracket $[.043806,.097951]$ versus zero. Decides: which branch of the dichotomy the data supports and at what depth the fit stabilizes.
+\item[\textbf{c.}]\textbf{Transfer-matrix pilot.} Build the block matrix on (gain window $\times$ mod-9 cell $\times$ shallow ternary residue) at $m=8,\dots,14$ and measure its spectral radius slope against $\beta$. Decides: whether the proposed state is rich enough for uniform mixing, and how much of the $.0336$ per block the finite state already certifies.
+\item[\textbf{d.}]\textbf{Atlas scaling.} Rerun the 729 experiment at $k\sim A\log N$, $A\in\{10,40,80\}$, through $10^{11}$, and locate the strip and its speed interval at each $A$. Decides: the $I_A$ scaling law before any N59 generalization is attempted.
+\item[\textbf{e.}]\textbf{Three-site bracket.} Recompute the $(19,12)$ price bracket with the ledger site added (P2, step i). Decides: whether the $\infty$ site tightens finite examples at all, which is the cheapest possible referendum on P2.
+\end{itemize}
+
+\callout{\textbf{Order of work and success criteria.} First P5a, b, c, in that order; they are days of compute and they price the composition lemma before a line of theory. If c shows the finite state capturing most of the per-block loss, P1 becomes the main effort with P2 feeding its hard case, and the concrete success criterion is explicit: a proof of the composition lemma at any $\beta'<1$ settles divergence at $L=\lceil 2/(1-\beta')\rceil$, with cycles supplied by P4's external input. If b and c come back on the zero branch, P1 as stated is dead, the failure is itself publishable as a sharpening of Step 67, and the program falls back to P3's atlas with the critical-frequency regime acknowledged as needing an idea that does not yet exist. Every claim above that is not cited to the synthesis is a conjecture, and is labeled by its test.}
+
+\medskip
+{\small\color{slate}Companion to \texttt{note/critique.tex}. Page references are to the synthesis volume at revision \texttt{628cb2b}. The derivations of the $H_{m,L}$ window form, the fair share, and the composed exponent $1-\frac L2(1-\beta)$ are elementary given Steps 2 and 20 and are restated in \texttt{src/check\_critique.py}'s comments; the composition lemma itself and the $I_A$ scaling are proposals, not results. Prepared by Claude (Anthropic) at the request of the repository's author.}
+\end{document}
