@@ -1,5 +1,21 @@
 # Arithmetic tensor geometry and Collatz
 
+## Runs on two integer histories
+
+[**Runs on two integer histories** · PDF](output/pdf/run-agreements.pdf) · [LaTeX](note/run-agreements.tex) · [Checks](src/check_run_agreements.py) · [Moments](data/run_moments.csv) · [Joint counts](data/run_joint.csv) · [Projections](data/run_projections.csv) · [Contiguous runs](data/run_windows.csv)
+
+**The full exponential decay of $B_m/|S|$ remains open.** [Proposition 13 of the preceding paper](output/pdf/continuation.pdf#page=15) gives the length of each run of matching parities by a binary valuation. For two retained starts, let $C$ count the $m$ even continuation times at which their exact integer states agree modulo four. This means two consecutive agreeing bits. With $b=\lceil m/20\rceil$, the new count is
+
+$$
+D_b=\frac{4^b}{|S|^2\binom{m}{b}}\sum_{(n,n')\in G^2}\binom{C(n,n')}{b}.
+$$
+
+* [Theorems 3–4, pp. 5–7](output/pdf/run-agreements.pdf#page=5) give two thresholds. An upper rate for $\log_2 D_b/m$ strictly below $0.00107734$ implies [Equation (31) in the preceding paper](output/pdf/continuation.pdf#page=20). A rate strictly below $0.002$ suffices directly for exponential decay of $B_m/|S|$.
+* [Theorems 7–8, pp. 9–11](output/pdf/run-agreements.pdf#page=9) prove a spacing bound for any fixed number of disjoint runs. A linear relation among the exact endpoint differences forces a longer run across a gap. A count in nested intervals handles mergers.
+* [Theorems 10–11, pp. 13–14](output/pdf/run-agreements.pdf#page=13) restrict the obstruction to pairs with distinct terminal integers and $0.287<C/m<0.87$ that pass every stated interval test. The thresholds concern matching two-bit blocks. The earlier paper used individual bits.
+* [Pages 15–17](output/pdf/run-agreements.pdf#page=15) combine a fixed run with positions sampled outside it. Failure of decay forces a common set of passing starts with many partners at every split. [Equations (35) and (36), p. 21](output/pdf/run-agreements.pdf#page=21) separate the remaining estimates for the original weighted sum and the direct decay test.
+* [Pages 18–19](output/pdf/run-agreements.pdf#page=18) report exact counts through $m=34$. For $m=34$ the count normalized by the number of retained pairs is $1.000153175$. The prescribed sample in this range uses at most two positions. The asymptotic estimate needs a growing sample.
+
 ## Signed changes on one history
 
 [**Signed changes on one history** · PDF](output/pdf/continuation.pdf) · [LaTeX](note/continuation.tex) · [Checks](src/check_continuation.py) · [Final comparisons](data/continuation_pairs.csv) · [Earlier comparisons](data/continuation_late.csv) · [Totals](data/continuation_totals.csv)
@@ -885,7 +901,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve and continuation pair counts also use OpenMP. The sixty-nine research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve, continuation pair counts and run counts also use OpenMP. The seventy research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -904,6 +920,9 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make run-agreements` | Render the figures and the 21-page paper. |
+| `make check-run-agreements` | Check the constants, direct scans, mixed tests and all tables, then compare a compiled scan through $m=18$. |
+| `make reproduce-run-agreements` | Recompute all four CSV files and compare byte for byte. The full pair histogram runs through $m=28$ and the residue tables through $m=34$. |
 | `make continuation` | Build the two vector figures and 20-page continuation paper. |
 | `make check-continuation` | Check the constants, progressions and both histograms, compare direct enumeration through $m=15$ and run the compiled counter through $m=18$. |
 | `make reproduce-continuation` | Recompute all ordered-pair counts through $m=28$, compare all three tables byte for byte and run the Python checks. |
@@ -1042,7 +1061,12 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make followup` | Compile the follow-up PDF. |
 | `make synthesis` | Render the nine vector illustrations and compile the single-volume PDF using ReportLab and pdfLaTeX. |
 | `make check-synthesis` | Build the volume, check source locators and PDF links, compare selected tables and replay the 140 strip contributors. This additional check needs PyMuPDF 1.24 or later and the archived source PDFs. |
-| `make note` | Render the figures and compile all sixty-nine research notes and the synthesis. |
+| `make note` | Render the figures and compile all seventy research notes and the synthesis. |
+
+### Agreement runs and simultaneous residue tests
+
+* The [counter](src/run_agreements.cpp) and [driver](src/run_agreements.py) retain the exact integer state at the comparison time. The [joint table](data/run_joint.csv) separates agreement counts on bits and on aligned pairs of bits by terminal equality. Missing distinct-terminal counts above $m=28$ are unmeasured. The [projection data](data/run_projections.csv) give ordered collisions on every one- and two-letter selection. Equal indices represent one letter. The [window counts](data/run_windows.csv) use all cuts of the specified width.
+* In the [moment table](data/run_moments.csv), `marked_sum` sums collisions over the selections and `marked_merged` gives the contribution of equal terminal values. `D_eligible` uses $|S|^2$ and `D_retained` uses $|G|^2$. `D_band` restricts to distinct terminals with $0.287<C/m<0.87$ and uses $|S|^2$, before applying the interval exclusions. The [checker](src/check_run_agreements.py) verifies the run formulas, exact rational margins, rotations and small scans. The [figures](src/plot_run_agreements.py) use floating point for display.
 
 ### Comparing the same two continuations
 

@@ -157,6 +157,7 @@ check:
 	$(PYTHON) src/check_resolutions.py
 	$(PYTHON) src/check_four_block.py
 	$(PYTHON) src/check_continuation.py
+	$(PYTHON) src/check_run_agreements.py
 
 $(BUILD):
 	mkdir -p $@
@@ -455,7 +456,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1514,3 +1515,30 @@ output/pdf/continuation.pdf: note/continuation.tex $(BUILD)/continuation-figures
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/continuation.pdf $@
+
+.PHONY: run-agreements check-run-agreements reproduce-run-agreements
+run-agreements: output/pdf/run-agreements.pdf
+
+$(BUILD)/run_agreements: CXXFLAGS += -fopenmp -march=native
+
+check-run-agreements: $(BUILD)/run_agreements
+	$(PYTHON) src/check_run_agreements.py
+	OMP_NUM_THREADS=2 $(PYTHON) src/run_agreements.py --max-m 18 --out $(BUILD)/runs-small
+	$(PYTHON) src/check_run_agreements.py --sample $(BUILD)/runs-small
+
+reproduce-run-agreements: $(BUILD)/run_agreements
+	OMP_NUM_THREADS=2 $(PYTHON) src/run_agreements.py
+	cmp data/run_moments.csv $(BUILD)/run_moments.csv
+	cmp data/run_joint.csv $(BUILD)/run_joint.csv
+	cmp data/run_projections.csv $(BUILD)/run_projections.csv
+	cmp data/run_windows.csv $(BUILD)/run_windows.csv
+	$(PYTHON) src/check_run_agreements.py
+
+$(BUILD)/run-figures.pdf: src/plot_run_agreements.py data/run_moments.csv data/run_joint.csv data/run_windows.csv | $(BUILD)
+	$(PYTHON) src/plot_run_agreements.py
+
+output/pdf/run-agreements.pdf: note/run-agreements.tex $(BUILD)/run-figures.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/run-agreements.pdf $@

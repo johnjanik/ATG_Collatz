@@ -1,0 +1,611 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Runs on two integer histories},pdfsubject={Simultaneous residue tests for the Collatz continuation}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Runs on two integer histories}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/run-figures.pdf}\par}
+\newcommand{\old}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/3ebd5f6ebf48834e9a05f69f4396dbc28fcac60f/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}Runs on two integer histories\par}
+{\sffamily\large\color{sea}How much repetition can the Collatz quotient support?\par}
+
+\callout{\textbf{The full decay estimate remains open.} We bound the weighted agreements of [1, Eq.~(31)] by a count of simultaneous congruences modulo four. We prove a spacing theorem for several separated runs, including the case of a linear relation among the endpoint differences. The surviving obstruction concerns many short runs on the same pair.}
+
+\topic{Two tests for the continuation}
+Use $N=|S|$ for the eligible population and $B_m$ for the number passing the next $2m$ steps' final weight test. Keep both integer trajectories, with their multiplicities. At each even time in the continuation, equality modulo four means that the next two parities agree. Choose $b=\ceil{m/20}$ such times uniformly without replacement. Write $D_b$ for the number of ordered pairs passing all selected tests, averaged over selections and multiplied by $4^b/N^2$. The precise population is on p.~\pageref{sec:notation}.
+
+\begin{center}
+\small\begin{tabular}{@{}ll@{}}
+\toprule
+Sufficient upper rate for $\log_2 D_b/m$ & Consequence\\
+\midrule
+Strictly below $0.00107734$ & Equation (31) of [1]\\
+Strictly below $0.002$ & Exponential decay of $B_m/N$\\
+At most $0.001$ & $B_m/N\le 2^{-0.0005m+o(m)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below an upper rate is a limit superior. A separate sufficient test uses just twenty individual residue tables, each with a single run of $\floor{m/10}$ bits. Neither test assumes that disjoint runs are independent.
+
+\topic{What any failure would require}
+Theorem~11 on p.~\pageref{sec:core} forces a large set of passing starts. Every member would need exponentially many partners \emph{in that same set} for each test. We remove mergers and pairs that agree too closely on a bounded number of intervals. Pages~\pageref{sec:mixed}--\pageref{sec:rotate} combine consecutive and sampled positions in a single test. Page~\pageref{sec:end} states the remaining estimates. The prescribed sample sizes through $m=34$ use at most two selected times, so they cannot establish the growing-length result.
+
+\next{The fixed integer event}\label{sec:notation}
+All logs are binary unless written $\ln$. Set $\alpha=\log 3$, $p=1/\alpha$,
+$L=2m$, $Q=2^m$, $\theta=2p-0.7$ and $k=\ceil{\theta L}$. Let $h$ be binary entropy. The map $T$ sends an even $x$ to $x/2$ and an odd $x$ to $(3x+1)/2$. Continue after a visit to 1. For integer $n$ write $W_t(n)$ for the number of odd inputs before time $t$ and $s_t=\alpha W_t-t$. Define
+\begin{align*}
+ S&=\{Q\le n<2Q:s_i(n)\ge0\ (1\le i\le L),\ W_L(n)<1.4m\},\\
+ G&=\{n\in S:\min_{0\le j\le L}s_{L+j}(n)\ge-0.74m\},\qquad N=|S|.
+\end{align*}
+For a parity word $w$ with ones at $0\le i_1<\dots<i_r$, put $C(w)=\sum_{a=1}^r3^{r-a}2^{i_a}$. At length $L$, for the actual word of $n$, use
+\begin{equation}
+ Y_n=\frac{3^r n+C(w)}{2^L},\qquad Z_j(n)=T^j(Y_n),\qquad
+ d_j(n)=Z_j(n)\bmod 2.                                      \label{eq:integer}
+\end{equation}
+Let $\bb=\{n\in S:W_L(Y_n)\ge k\}$ and $B_m=|\bb|$. There is no survival test in the definition of $\bb$ after time $L$. We use the following bounds from [1, Theorem~4 and Lemmas~6--8]:
+\begin{align}
+ N&\ge2^{0.79193428m-o(m)},& |\bb\setminus G|/N&\le2^{-0.00877m+o(m)},\nonumber\\
+ \max_z\#\{n\in G:Z_L(n)=z\}&\le2^{0.69076928m+o(m)},&
+ Y_n&<2^{dm+3},\quad d=1.4\alpha-1 .                           \label{eq:input}
+\end{align}
+Each $Y$ has polynomial multiplicity since $C(w)/3^r\le r/3$ under the prefix tests. This also gives the displayed size estimate for large $m$.
+
+\topic{The weighted count from the earlier paper}
+For $(n,n')\in G^2$ let $A$ count agreeing bits of the continuation. With $\tau=1/40$ put
+\begin{equation}
+ E=N^{-2}\sum_{G^2}(1+\tau)^A(1-\tau)^{L-A}.                     \label{eq:E}
+\end{equation}
+The quantity $\MM_m$ in [1, Eq.~(31)] restricts this sum to $Z_L(n)\ne Z_L(n')$ and $0.513<A/L<0.915$. The target is $\limsup m^{-1}\log\MM_m<g$ with $g=0.0010773499\ldots$. Hence bounding $E$ suffices. In [1, Theorem~9] the contribution of passing starts in $G$ is at most $2^{-gm/2}\sqrt E$ as a fraction of $N$.
+
+\next{From a run to a residue table}\label{sec:residues}
+\topic{Lemma 1 \quad Two readings of the same pair}
+For current states $u,v$ the number of agreeing parities before the first disagreement is $\nu_2(u-v)$, truncated at the remaining time. Set $\nu_2(0)=+\infty$. Indeed, on a match the difference becomes $3^{u\bmod 2}(u-v)/2$. At a mismatch orient $u$ odd and $v$ even. If it occurs at time $j$, the next run has length
+\begin{equation}
+        \min\{L-j-1,\ \nu_2(3u+1-v)-1\}.                        \label{eq:run}
+\end{equation}
+This is [1, Proposition~13], with the convention for mergers added. It also proves that a fixed length-$a$ word determines and is determined by the input residue modulo $2^a$.
+
+For $0\le i<m$, let $u_i(n)=(d_{2i},d_{2i+1})$, a letter in a four-element alphabet. Define
+\begin{equation}
+    C=C(n,n')=\#\{i:Z_{2i}(n)\equiv Z_{2i}(n')\pmod4\}.
+                                                               \label{eq:C}
+\end{equation}
+The letter matches precisely at these $C$ positions. Here $C$ without a word argument counts matches. A run on $[j,j+r)$ contributes the number of even indices in $[j,j+r-1)$. Moving a run can change $C$ even when $A$ stays fixed. \done
+
+\topic{Counting several tests on one pair}
+For any $H\subseteq G$ and $0\le l\le m$ put
+\begin{equation}
+    w_l(C)=4^l\frac{\binom Cl}{\binom ml},\qquad
+    D_l(H)=\frac{1}{N^2}\sum_{H^2} w_l(C),\qquad D_l=D_l(G).
+                                                               \label{eq:D}
+\end{equation}
+A binomial coefficient is zero if its lower index exceeds its upper one. For a uniform $l$-subset $I$ let $n_{I,v}$ count starts of $H$ with letter list $v$ on $I$. Double counting gives
+\begin{equation}
+             D_l(H)=\frac{4^l}{N^2}\E_I\sum_v n_{I,v}^2.          \label{eq:table}
+\end{equation}
+The denominator always uses the full $S$. Refining a cell of size $a$ into four sizes $a_j$ gives $4\sum a_j^2\ge a^2$. Adding positions in random order thus makes $D_l(H)$ nondecreasing.
+
+\topic{Two long runs on a genuine pair}
+At $m=18$, starts $(317999,353435)$ in $G\cap\bb$ give $(Y_n,Y_{n^\prime})=(435650,1452593)$. At $j=5,23$ the two values of $3u+1-v$ are $-40960,19292160$, both of valuation 13. The runs $[6,18)$ and $[24,36)$ each have length 12. The terminal integers are $5371499$ and $221114$. This pair has $A=28$ and $C=13$.
+
+\next{Comparing the two products}\label{sec:positive}
+\topic{Lemma 2 \quad A positive quadratic form}
+Define
+\begin{equation}
+ F=\frac{1}{N^2}\sum_{G^2}(1+3\tau)^C(1-\tau)^{m-C}.
+\end{equation}
+Then
+\begin{equation}
+          E\le F=\sum_{l=0}^m \binom ml\tau^l(1-\tau)^{m-l}D_l .
+                                                               \label{eq:thin}
+\end{equation}
+\textbf{Proof.} Put $X_i=2d_i-1$ and $y_i=X_i(n)X_i(n')$. On one letter, with $r=2i$, the factors for $E$ and $F$ respectively are
+\begin{align*}
+ (1+\tau y_r)(1+\tau y_{r+1})
+   &=1+\tau(y_r+y_{r+1})+\tau^2y_ry_{r+1},\\
+ 1-\tau+4\tau\ind_{\{u_i(n)=u_i(n')\}}
+   &=1+\tau(y_r+y_{r+1})+\tau y_ry_{r+1}.
+\end{align*}
+The coefficients in the second expansion dominate those in the first, also after multiplication over all letters. For every monomial the normalized sum is a square,
+\[
+       N^{-2}\sum_{G^2}\prod_{i\in I}y_i
+         =\left(N^{-1}\sum_{n\in G}\prod_{i\in I}X_i(n)\right)^2 .
+\]
+This proves the inequality. Expanding the second product by choosing either its constant $1-\tau$ or its match indicator proves the identity with \eqref{eq:D}. \done
+
+\callout{\textbf{The order matters.} The comparison holds on a full square of a population. It can fail pointwise. When both bits disagree, the binary factor is $(1-\tau)^2$ and the four-letter factor is $1-\tau$, but on a single disagreement they are $1-\tau^2$ and $1-\tau$. We make the comparison before dropping any pairs.}
+
+\topic{Why a single sample size needs proof}
+In \eqref{eq:thin}, $l$ has mean $m/40$. We want only $b=\ceil{m/20}$. Monotonicity bounds the part $l\le b$ by $D_b$. For larger $l$, a rare choice can be multiplied by a large $D_l$. We now bound this contribution using the distribution of matches on each actual pair.
+
+\next{One sample size suffices}\label{sec:one}
+Write $\rho=1/20$, $c=C/m$ and, for $c\ge\rho$,
+\begin{align}
+   f(c)&=c\log(43/40)+(1-c)\log(39/40),\nonumber\\
+   d_\rho(c)&=2\rho+c h(\rho/c)-h(\rho).
+                                                               \label{eq:rates}
+\end{align}
+The four-letter weight is $2^{mf(c)}$. For $C\ge b$, the sample weight is $w_b(C)=2^{m d_\rho(c)+O(\log m)}$ by uniform binomial bounds.
+
+\topic{Theorem 3 \quad Transfer to simultaneous congruences}
+For large $m$,
+\begin{equation}
+   \MM_m\le E\le F\le 2D_b+2^{-0.0258m+o(m)} .                 \label{eq:transfer}
+\end{equation}
+
+\textbf{Few matches, $c\le1/2$.} For an individual pair, the terms of its expansion in \eqref{eq:thin}, divided by its weight, are the probabilities of $\operatorname{Bin}(C,4/43)$. Its mean is at most $2m/43<b$. By the exponential moment, the fraction above $b$ is at most $[(1+(4/43)(\exp(t)-1))^{1/2}\exp(-t/20)]^m$ for any $t>0$. Its base is below one for small positive $t$ by the derivative at zero. Thus this range contributes at most $(1+o(1))D_b$ by positivity and monotonicity.
+
+\textbf{Intermediate matches, $1/2\le c\le0.87$.} The difference $d_\rho-f$ is concave, since $d_\rho'(c)=-\log(1-\rho/c)$ is decreasing. Its values at both ends exceed $0.0036$. The contribution is at most $2^{-0.0036m+o(m)}D_b$.
+
+\textbf{Many matches, $c\ge0.87$.} Fix the first start. The first $B=\ceil{dm/2}+2$ letters determine the second $Y$ exactly by \eqref{eq:input} and Lemma~1. There are at most $0.13m$ changes, each with three choices. Including the polynomial multiplicity, the log count per $m$ is at most
+\begin{equation}
+       (d/2)h(0.13/(d/2))+0.13\log 3+o(1)<0.66178+o(1).
+                                                               \label{eq:ball}
+\end{equation}
+The count uses $\sum_{j\le0.13m}\binom Bj3^j$ words. Multiply by $(43/40)^m$ and divide by $N$. The resulting exponent is below $-0.0258$. Combining the three estimates proves \eqref{eq:transfer}. \done
+
+\next{What a passing population forces}\label{sec:type}
+We can bypass the comparison with $E$ when only $B_m/N$ is needed. For a probability vector $q$ write $H(q)=-\sum_i q_i\log q_i$ and $\KL(v\Vert q)=\sum_i v_i\log(v_i/q_i)$ with the usual zero conventions. Let $u$ denote the uniform distribution on the four letters.
+
+\topic{Theorem 4 \quad A direct lower bound on the moment}
+Uniformly in every $H_0\subseteq G\cap\bb$,
+\begin{equation}
+          D_b(H_0)\ \ge\ (|H_0|/N)^2\,2^{0.002m-o(m)}.
+                                                               \label{eq:force}
+\end{equation}
+In particular
+\begin{equation}
+       \boxed{\displaystyle B_m/N\le 2^{-0.00877m+o(m)}
+                          +2^{-0.001m+o(m)}\sqrt{D_b}.}          \label{eq:direct}
+\end{equation}
+
+\textbf{Proof.} Suppose $H_0$ is nonempty. Restrict to the most frequent letter histogram $mq=(m q_{00},m q_{01},m q_{10},m q_{11})$. This costs a polynomial factor. Denote the resulting set by $H_1$. For any row in $H_1$, a uniform $b$-subset of positions has histogram $bv$ with probability
+\[
+       P_v=\binom mb^{-1}\prod_i\binom{m q_i}{b v_i}.
+\]
+Over all choices of positions and all lists of histogram $bv$, the total number of incidences is $\binom mb|H_1|P_v$. There are at most $\binom mb 2^{bH(v)}$ such cells. Cauchy--Schwarz in \eqref{eq:table} gives
+\[
+       D_b(H_0)\ge (|H_1|/N)^2\, 2^{b(2-H(v))}\,P_v^2 .
+\]
+Let $w=(q-\rho v)/(1-\rho)$. By the entropy formula for sampling without replacement, the exponent of the last two factors, per $m$, is
+\begin{equation}
+ \rho\{\KL(v\Vert u)-2\KL(v\Vert q)\}
+                  -2(1-\rho)\KL(w\Vert q)+o(1).               \label{eq:type}
+\end{equation}
+Indeed the log probability per $m$ is $\sum_i q_i h(\rho v_i/q_i)-h(\rho)$ up to $o(1)$. The next page chooses an admissible $v$ and accounts for rounding.
+
+\next{Paying for sampling without replacement}\label{sec:gain}
+Set $Q_2=\sum_i q_i^2$, $x=4Q_2-1$ and $v_i=q_i^2/Q_2$. For every $i$,
+\[
+   v_i/q_i\le 3/2,
+   \qquad Q_2\ge q_i^2+(1-q_i)^2/3\ge 2q_i/3 .
+\]
+Omit zero coordinates. Thus $\rho v_i\le q_i$ with slack on the support. Round $\rho m v_i$ down and distribute the remaining units among supported coordinates with capacity to reach $b$. This costs $O(1)$ units in total. The original entropy formula on p.~\pageref{sec:type} changes by $O(\log m/m)$ in rate, including cells of bounded size, by the modulus of continuity of $-t\log t$. This justifies using the unrounded vectors in \eqref{eq:type}.
+
+The expression in braces is exactly $\log(1+x)$. For the cost of the remaining positions write $w_i=q_i(1+z_i)$. Then
+\[
+ z_i=\frac{\rho}{1-\rho}(1-v_i/q_i),\qquad
+ 1+z_i\ge \frac{1-3\rho/2}{1-\rho}.
+\]
+Taylor's formula for $(1+z)\ln(1+z)$ with second derivative $1/(1+z)$ and $\sum q_i z_i=0$ yields
+\[
+  2(1-\rho)\KL(w\Vert q)
+   \le\frac{\rho^2\log\ee}{1-3\rho/2}
+                 \sum_i q_i(1-q_i/Q_2)^2 .
+\]
+Replacing the mean $Q_2$ in the squared deviations $(q_i-Q_2)^2$ by $1/4$ can only increase their $q$-weighted sum. Since $q_i\le3Q_2/2$, dividing by $Q_2^2$ bounds the last sum by $(3/2)x/(1+x)$.
+
+Every passing start satisfies $q_{11}-q_{00}\ge 2\theta-1$. Hence $x=4\sum_i(q_i-1/4)^2\ge2(2\theta-1)^2>0.0306$. The net exponent in \eqref{eq:type} before rounding is at least
+\begin{equation}
+   \rho\left[\log(1+x)-\frac{3\log\ee}{37}\frac{x}{1+x}\right]
+         >0.00200056 .                                        \label{eq:gain}
+\end{equation}
+The bracket increases for $x\ge0$. This proves \eqref{eq:force}. Use $H_0=G\cap\bb$ and \eqref{eq:input} to get \eqref{eq:direct}. \done
+
+\next{A second test using one run at a time}\label{sec:single}
+Let $h_0=\floor{m/10}$, $j_\ell=\ell h_0$ for $\ell=0,\ldots,19$. Use these definitions for large $m$. Put
+\begin{align}
+ V_\ell(n,n')&=2^{h_0}\ind_{\{2^{h_0}\mid Z_{j_\ell}(n)-Z_{j_\ell}(n')\}},\nonumber\\
+ U_\ell(H_0)&=N^{-2}\sum_{H_0^2} V_\ell(n,n'),\qquad
+ U=\max_{\ell<20} U_\ell(G).                                  \label{eq:U}
+\end{align}
+The test uses only one residue table for each $\ell$.
+
+\topic{Lemma 5 \quad A second sufficient estimate}
+A passing start has a block $[j_\ell,j_\ell+h_0)$ with at least $\theta h_0-1$ ones. Indeed fewer than twenty bits remain outside the blocks. If every member of $H_0\subseteq G$ passes this one block, then
+\begin{equation}
+ U_\ell(H_0)\ \ge\ (|H_0|/N)^2 2^{0.00110695m-o(m)}.            \label{eq:one}
+\end{equation}
+The block has at most $2^{h_0 h(\theta)+O(\log m)}$ possible words. By Lemma~1 these are residue classes. Square the cell counts and apply Cauchy--Schwarz. The gain follows from $(1-h(\theta))/10>0.00110695$. Assigning the starts to their first qualifying block proves
+\[
+  B_m/N\le 2^{-0.00877m+o(m)}+20\,2^{-0.00110695m/2+o(m)}\sqrt U .
+\]
+This route targets decay directly. \done
+
+\topic{Lemma 6 \quad A common restriction for both tests}
+For either $D_b(H_0)$ or $U_\ell(H_0)$, at least $1/1500$ of the weighted sum has $C/m>0.287$, for all large $m$ and all subsets $H_0\subseteq G$.
+
+\textbf{Proof.} Inside a collision cell the two rows are sampled independently from that cell, with replacement. For each unspecified letter their probability of agreement is at least $1/4$ by Cauchy--Schwarz. The selected tests fix $b$ whole letters, or at least $h_0/2-1$ in the contiguous case. Thus the mean of $C/m$ is at least $0.2875-O(1/m)$. Since $C/m\le1$, the fraction above $0.287$ is at least $(0.0005-O(1/m))/0.713$. Sum the cells with their squared sizes. \done
+
+\next{Spacing from several separated runs}\label{sec:space}
+We now use the arithmetic of the original shell. The times in this section are absolute. Fix any constant $q$ and disjoint intervals
+\[
+ [t_i,t_i+l_i)\subseteq[L,2L),\quad t_i+l_i\le t_{i+1},
+           \qquad 1\le i\le q,\quad l_i\ge1 .
+\]
+For a start $n$ put
+\begin{equation}
+  w_i=W_{t_i}(n),\qquad D_i^-=-\min_{a\le t_i}s_a(n),\qquad
+          R_i=s_{t_i}(n)+D_i^- .                              \label{eq:heights}
+\end{equation}
+The minimum includes time zero. Thus $D_i^-$ measures the drop and $R_i$ the rise from that minimum. Composition at time $t_i$ gives
+\begin{equation}
+   T^{t_i}n=2^{s_{t_i}} n+e_i,\qquad 0\le e_i\le(t_i/3)2^{R_i}.
+                                                               \label{eq:real}
+\end{equation}
+An odd input at time $a$ contributes $2^{s_{t_i}-s_a}/3$.
+
+\topic{Theorem 7 \quad Simultaneous spacing}
+Take two distinct starts $n,n'$ of the shell with the same $w_i$ at all chosen times and with rises bounded above by $H_i\ge0$ for both. Suppose they agree on each indicated word and have distinct states at $t_q$. Then
+\begin{equation}
+       \log |n-n'|\ \ge\ \sum_{i=1}^q(l_i-H_i)_+ -o(m) .       \label{eq:space}
+\end{equation}
+This is uniform over the intervals and bounds at fixed $q$. There is no assumption on the parities between intervals. The equality of the $w_i$ is used between two candidates for the same list of words. We will pay only a polynomial cost to impose it.
+
+\topic{The integer coordinates}
+Discard nonpositive summands. Distinctness holds at all retained cuts, since a merger persists. With $u=n-n'$, use the coordinates
+\[
+ X_0=3^{w_q}u,\qquad
+ X_i=3^{w_q-w_i}2^{t_i}(T^{t_i}n-T^{t_i}n').
+\]
+All are nonzero integers of height $2^{O(m)}$. By Lemma~1, $2^{t_i+l_i}\mid X_i$. These divisibilities retain the full integer differences.
+
+\next{What a linear relation forces}\label{sec:relation}
+\topic{Proof of Theorem 7}
+Proceed by induction on the number of intervals, allowing arbitrary locations and lengths. With no intervals the result is integral spacing. At the real place use the independent forms $X_0,X_0-X_i$ for $1\le i\le q$. At 2 and 3 use the coordinate forms. By \eqref{eq:real} one has
+\[
+ |X_0-X_i|\le (4m/3)3^{w_q-w_i}2^{t_i+H_i}.
+\]
+The product of the absolute values of the forms at the three places is at most
+\begin{equation}
+    |u|(4m/3)^q\, 2^{\sum_i (H_i-l_i)} .                       \label{eq:prod}
+\end{equation}
+In particular the powers of three cancel separately for every cut.
+
+If \eqref{eq:space} fails by $\eps m$ along a sequence, \eqref{eq:prod} is exponentially small. It is then smaller than a fixed negative power of the height. The $p$-adic Subspace Theorem [2] puts the vectors in finitely many proper rational subspaces. Dividing by a common divisor can only decrease the product and height. After passage to a subsequence there is a fixed nonzero integral relation $\sum_{i=0}^q c_i X_i=0$.
+
+If $c_0\ne0$, then $2^{2m}\mid c_0 u$, impossible since $0<|u|<2^m$. Otherwise let $i<k$ be the first two nonzero indices. There are at least two since each coordinate is nonzero. All terms from $k$ onward are divisible by $2^{t_k+l_k}$. Consequently
+\begin{equation}
+   \nu_2(T^{t_i}n-T^{t_i}n')\ge t_k+l_k-t_i-\nu_2(c_i).
+                                                               \label{eq:bridge}
+\end{equation}
+
+By the run formula this forces agreement across the gap up to a bounded loss at the far end. Replace intervals $i,\ldots,k$ by the interval at $t_i$ with length $\max(l_i,t_k+l_k-t_i-\nu_2(c_i))$. It ends no later than $t_k+l_k$. Its length is at least the sum removed minus $O(1)$ and it incurs only $H_i$. All remaining hypotheses persist. Induction with fewer intervals contradicts the deficit $\eps m$, proving \eqref{eq:space}. \done
+
+\callout{The subspace argument fixes the number of intervals first. Its exceptional relations and the starting value of $m$ need not be uniform as $q$ grows.}
+
+\next{Counting candidates even when they merge}\label{sec:cover}
+Fix the words to be read on the intervals and the $w_i,D_i^-$ of the candidate start. The data fix the $R_i$. Define
+\begin{align}
+ P_0&=0,\qquad P_i=\min\left(m,\sum_{v\le i}(l_v-R_v)_+\right),\nonumber\\
+ \Lambda&=\sum_{i=1}^q\big(P_i-\max\{P_{i-1},D_i^-\}\big)_+ .
+                                                               \label{eq:payment}
+\end{align}
+
+\topic{Theorem 8 \quad A count with the original multiplicities}
+The number of candidates on the shell is at most
+\begin{equation}
+                         2^{m-\Lambda+o(m)}.                   \label{eq:pack}
+\end{equation}
+
+\textbf{Proof.} Fix $\eps>0$ and put $a_i=\floor{(P_i-\eps m)_+}$, $a_0=0$. Use the nested dyadic partitions into intervals of sizes $2^{a_i}$. Two candidates in a common interval at level $i$ have the same state at $t_i$ for all large $m$. Otherwise Theorem~7 on the first $i$ intervals gives distance at least $2^{P_i-\eps m/2}$, which is impossible. When $a_i=0$ the cell already contains a single integer.
+
+For an equal state $z$ at $t_i$, \eqref{eq:real} in reverse gives
+\[
+            n=2^{-s_{t_i}} z-\delta_i,\qquad
+           0\le\delta_i\le (4m/3)\,2^{D_i^-}.
+\]
+Thus within a level-$i$ cell all its candidates occupy an interval of length at most $(4m/3)2^{D_i^-}$. The log number of occupied children of size $2^{a_{i-1}}$ is at most
+\[
+       \big(\min(a_i,D_i^-)-a_{i-1}\big)_+ +O(\log m).
+\]
+Start with $2^{m-a_q}$ possible largest cells and descend to single integers. At the unrounded levels the exponent is
+\[
+     m-P_q+\sum_i\big(\min(P_i,D_i^-)-P_{i-1}\big)_+=m-\Lambda.
+\]
+The errors are $O_q(\eps m+\log m)$. Letting $\eps$ decrease proves the claim. \done
+
+A pair of candidates may merge before a chosen interval. The packing charges this possibility at the corresponding level. Discarding all repetitions of a terminal state would omit some of the original starts.
+
+\next{Intervals with scattered errors}\label{sec:error}
+For a fixed pair of complete histories, let $e_i$ count the positions of disagreement on interval $i$. In \eqref{eq:payment} take the heights of the second start. Define
+\begin{equation}
+            J=\Lambda-\sum_i l_i h(e_i/l_i).                   \label{eq:score}
+\end{equation}
+This is an oriented test. In the opposite direction the heights change.
+
+\topic{Corollary 9 \quad A bound per anchor}
+For any fixed positive integer $K$ and any first start, at most $2^{0.69m+o(m)}$ partners have $J\ge0.31m$ for some family of at most $K$ disjoint intervals.
+
+\textbf{Proof.} The positions, error counts, weights and depths have $m^{O(K)}$ choices. Each depth is the difference of one time and $\alpha$ times one integer. For a fixed choice there are at most $\prod_i\binom{l_i}{e_i}$ candidate word lists since each error flips a specified bit of the anchor. Apply Theorem~8 to each list and use $\binom le\le 2^{l h(e/l)}$. The losses are uniform for fixed $K$. \done
+
+\topic{Example of how two intervals combine}
+For illustration, suppose two separated intervals each have length $0.42m+O(1)$, with rises and prior drops $o(m)$ at their starts. If the mismatch fractions are both $0.1+o(1)$, the two together yield
+\[
+       J/m=0.84(1-h(0.1))+o(1)>0.446-o(1) .
+\]
+Each interval alone gives less than $0.224m+o(m)$. The example describes the test on the stated profile. It assumes no existence claim for that profile.
+
+\topic{Where this method loses information}
+If $D_i^-\ge P_i$ the $i$th term in \eqref{eq:payment} is zero. Even at zero cost from drops and rises, a mismatch fraction near $1/2$ makes the binomial count in \eqref{eq:score} expensive. In particular an excess of isolated matches can escape every fixed number of interval tests. Prescribing each selected two-bit match separately would require up to $\ceil{m/20}$ intervals, beyond the uniformity of Theorem~7.
+
+\next{The remaining pair population}\label{sec:residual}
+Fix $K$. Let $\RR_K$ consist of ordered pairs in $G^2$ satisfying all of
+\begin{equation}
+ \begin{gathered}
+       Z_L(n)\ne Z_L(n'),\qquad 0.287<C/m<0.87,\\
+       J<0.31m\ \text{in both directions on every family of at most $K$ intervals}.
+ \end{gathered}                                                \label{eq:residual}
+\end{equation}
+For $H_0\subseteq G$, write $D_b^*(H_0)$ and $U_\ell^*(H_0)$ for the sums in \eqref{eq:D} and \eqref{eq:U} restricted to $H_0^2\cap\RR_K$, normalized by $N^2$ as before. Use $D_b^*=D_b^*(G)$ and $U^*=\max_\ell U_\ell^*(G)$.
+
+\topic{Theorem 10 \quad Quantitative removal}
+For $M$ equal to $D_b$ or any $U_\ell$ and $s=|H_0|/N$,
+\begin{equation}
+     M(H_0)\le 1500\left(M^*(H_0)+s\,2^{-0.00116m+o(m)}\right).
+                                                               \label{eq:remove}
+\end{equation}
+
+\textbf{Proof.} Lemma~6 retains a fraction at least $1/1500$ with $C/m>0.287$. Each remaining weight is at most $2^{0.1m+O(1)}$. The following upper exponents count partners before weighting.
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Reason for removal & Exponent & Justification\\
+\midrule
+Same terminal integer & 0.69076928 & \eqref{eq:input}\\
+At least $87\%$ equal letters & 0.66178 & \eqref{eq:ball}\\
+An interval test with $J\ge0.31m$ & 0.69000 & Corollary 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sum each count over the $|H_0|$ possible anchors, reversing direction also for the third row. Divide by $N^2$. The largest resulting rate after removing $s$ is at most $0.69076928+0.1-0.79193428=-0.001165$. \done
+
+\callout{In particular $\MM_m\le 3000D_b^*+2^{-0.00116m+o(m)}$ by Theorem~3. The original test follows from $\limsup m^{-1}\log D_b^*<g$. For decay of $B_m/N$ alone, either an upper rate below $0.002$ for $D_b^*$ or below $0.00110695$ for $U^*$ suffices.}
+
+\next{What failure would force at every anchor}\label{sec:core}
+\topic{Theorem 11 \quad Two kinds of recurrence inside one set}
+If $B_m/N$ has no exponential saving, there is a subsequence with $B_m/N=2^{-o(m)}$. For each fixed $K$ on that subsequence there are an index $\ell<20$ and a set $H\subseteq\bb\cap G$ of size $N2^{-o(m)}$ such that every $n\in H$ satisfies
+\begin{align}
+   \sum_{\substack{n'\in H\\(n,n')\in\RR_K}} w_b(C(n,n'))
+                  &\ \ge N\,2^{0.00199m},\nonumber\\
+   \sum_{\substack{n'\in H\\(n,n')\in\RR_K}} V_\ell(n,n')
+                  &\ \ge N\,2^{0.00110m}.                      \label{eq:two}
+\end{align}
+All members meet the same contiguous weight test. The two sums may have different contributing partners.
+
+\textbf{Proof.} By \eqref{eq:input} and Lemma~5 choose $H_1\subseteq\bb\cap G$ of size $N2^{-o(m)}$ with a common qualifying block $\ell$. Repeatedly remove a vertex failing either line of \eqref{eq:two} in the current set. Assign one failing line to each deletion. Fix a line with threshold exponent $\lambda$ and let $R$ be the vertices removed for it. Write $r=|R|/N$.
+
+The corresponding restricted sum $M^*(R)$ is at most $2r\,2^{\lambda m}$. Indeed in each unordered pair the earlier deletion counts the later vertex. Symmetry gives the factor two. By \eqref{eq:force} or \eqref{eq:one}, and then \eqref{eq:remove},
+\[
+ r^2 2^{\gamma m-o(m)}
+     \le M(R)\le 1500r\big(2\cdot 2^{\lambda m}+2^{-0.00116m+o(m)}\big),
+\]
+with $\gamma=0.002$ or $0.00110695$, respectively. Each $\gamma-\lambda$ is positive. Thus both removed sets are exponentially small relative to $N$, leaving the asserted $H$. \done
+
+Since $d_\rho(0.87)<0.08968$, the first line requires at least $N2^{-0.0877m}$ partners eventually. The second requires at least $N2^{-0.0989m}$ distinct starts agreeing on the same run. All these counts exclude the anchor and mergers with it. They count starts, allowing two partners to end at the same integer as one another.
+
+\next{Varying the number of fixed positions}\label{sec:mixed}
+The two tests in Theorem~11 have separate partner lists. We can also enforce a run and the scattered tests on a \emph{single pair} in one count.
+
+Choose any cyclic ordering $\pi$ of the $m$ letters. The natural order will make the fixed part one consecutive run, split into two intervals if it crosses the end. This cyclic ordering is only an ordering of observation times. No state is identified with a state one period later.
+
+For a starting index $a$ and $0\le r\le b$, let $I_{a,r}$ consist of the first $r$ positions from $a$ in that order. Require agreement on them and choose $b-r$ additional positions uniformly among the other $m-r$. The weight of a pair is
+\begin{equation}
+   W_{a,r}=4^b\,\ind_{\{\text{equal on } I_{a,r}\}}
+            \frac{\binom{C-r}{b-r}}{\binom{m-r}{b-r}} .         \label{eq:mixed}
+\end{equation}
+Set this to zero on failure of the fixed test. Let $M_{a,r}(H_0)$ be the sum over $H_0^2$ divided by $N^2$, and $M_{a,r}^*$ the sum restricted to $\RR_K$ with the same normalization. The dependence on $\pi$ is implicit. At $r=0$ this is the scattered test. At $r=b$ in the natural order it tests $2b$ bits at the chosen positions. Lemma~6 and Theorem~10 apply verbatim because each choice fixes exactly $b$ letters and each weight is at most $4^b$.
+
+\topic{Lemma 12 \quad A common rotation}
+Every $n\in G\cap\bb$ has some $a$ for which the first $r$ letters, for every $1\le r\le m$, have at least $2r\theta$ ones. Indeed subtract $2\theta$ from the number of ones in each letter and start just after a minimum of the partial sums in order $\pi$. The total sum is nonnegative. Starting at this point keeps all rotated sums nonnegative. \done
+
+Assign each passing start to one such $a$. There are only $m$ groups, whatever order was chosen. For any one of these groups, the next estimate holds for every subset and every $r$, with no change of rotation. This makes it possible to choose $r$ after inspecting the residue tables.
+
+\next{A uniform lower bound along the rotation}\label{sec:hybrid}
+\topic{Theorem 13 \quad Fixed and sampled positions together}
+For $H_0$ contained in a group from Lemma~12, put $\lambda=r/m$ and $\gamma(\lambda)=0.002-0.018\lambda$. Then, uniformly,
+\begin{equation}
+    M_{a,r}(H_0)\ge (|H_0|/N)^2 2^{m\gamma(\lambda)-o(m)}.       \label{eq:hybrid}
+\end{equation}
+
+\textbf{Proof.} For $r>0$, restrict to a largest class with one weight on the $r$ fixed letters and one histogram on their complement, at polynomial cost. Let $z_1,z_2$ be the number of ones per letter minus one in the two parts. Write $z_0=2\theta-1$. Then
+\[
+       z_1\ge z_0,\qquad
+       z_2\ge z_0-\frac{\lambda}{1-\lambda}(z_1-z_0)>0
+\]
+eventually. The fixed list has at most $2^{2r h((1+z_1)/2)}$ possibilities. The other $m-r$ letters have common histogram, with sampling fraction $\rho'=(b-r)/(m-r)\le 1/20+O(1/m)$.
+
+Apply the incidence argument on p.~\pageref{sec:type}, grouping cells by both the fixed list and the sampled list. The number of possible cells acquires the fixed-list factor and the normalization gains $4^r$. The calculation on p.~\pageref{sec:gain} uses $(3\rho'/2)/(1-3\rho'/2)\le3/37+O(1/m)$. Thus the exponent per $m$ is at least
+\[
+ \lambda f_1(z_1)+(b/m-\lambda)f_2(z_2)-o(1),
+\]
+where
+\begin{align*}
+ f_1(z)&=2[1-h((1+z)/2)],\\
+ f_2(z)&=\log(1+2z^2)-(3\log\ee/37)\,2z^2/(1+2z^2).
+\end{align*}
+At $r=b$ omit the sampled term. Rounding all counts costs $O(\log m)$ in the log even for small sample sizes by the same entropy calculation.
+
+For $z\ge z_0$, $f_1'(z)=\log((1+z)/(1-z))>0.35$ in the interior. The increasing function $f_2$ has derivative at most $4 z_0\log\ee<0.72$ on $[0,z_0]$. Since $0.72\rho'<0.35$, the gain from $z_1-z_0$ covers any loss from $z_2<z_0$. Now $f_1(z_0)>0.022$ and $f_2(z_0)>0.04$. This yields $\gamma(\lambda)$, also at $r=0$ by Theorem~4. \done
+
+\next{One weak count per rotation would suffice}\label{sec:rotate}
+For fixed $K$ abbreviate $M_{a,r}^*=M_{a,r}^*(G)$ and define
+\begin{equation}
+  \Xi_m(K)=\min_{\pi}\ \max_a\ \min_{0\le r\le b}
+                  2^{-m\gamma(r/m)} M_{a,r}^* .                \label{eq:Xi}
+\end{equation}
+The first minimum allows any cyclic ordering. An upper bound can simply use the natural order. All errors are uniform in the order and there is no summation over permutations. The inner minimum can use a different $r$ for each $a$.
+
+\topic{Corollary 14 \quad Transfer to the final count}
+For each fixed $K$,
+\begin{equation}
+       \boxed{\displaystyle
+       B_m/N\le 2^{-0.00225m+o(m)}+2^{o(m)}\sqrt{\Xi_m(K)} .}    \label{eq:final}
+\end{equation}
+
+\textbf{Proof.} In a minimizing order take a largest group from Lemma~12, of relative size $s$ in $S$. Use the $r$ minimizing the expression at that group's rotation. By Theorem~13 and the removal bound,
+\[
+ s^2\le 2^{o(m)}\left(\Xi_m(K)+
+                   s\,2^{-(0.00116+\gamma(r/m))m}\right).
+\]
+Since $\gamma(r/m)\ge0.0011-O(1/m)$, solving the quadratic, multiplying by at most $m$ groups and using \eqref{eq:input} proves \eqref{eq:final}. \done
+
+\topic{A stronger necessary recurrence}
+Under the failure hypothesis of Theorem~11, for \emph{any} chosen order there must be one rotation and one set $H$ as there on which, in addition to \eqref{eq:two}, every $n\in H$ satisfies simultaneously
+\begin{equation}
+     \sum_{\substack{n'\in H\\(n,n')\in\RR_K}} W_{a,r}(n,n')
+         \ \ge\ N2^{m(\gamma(r/m)-0.00001)}
+                 \qquad(0\le r\le b).                         \label{eq:core}
+\end{equation}
+Indeed first select a common qualifying block and rotation, at a cost of at most $20m$. Apply the deletion argument on p.~\pageref{sec:core} with the $b+1$ further tests. Each failed test removes an exponentially small fraction by \eqref{eq:hybrid}, uniformly. The sum of the losses is still exponentially small.
+
+The same anchors survive every test. Within each summand both histories satisfy the fixed and sampled requirements together. One partner need not supply the entire sum for different values of $r$.
+
+\next{The measured collision counts}\label{sec:data}
+For $8\le m\le34$ we enumerated all eligible starts and computed the complete integer trajectories through time $4m$. Write $g_0=|G|$. The table shows the average $D_b$ on all eligible pairs and its renormalization $\widetilde D_b=D_b N^2/g_0^2$ on the retained pairs. For comparison, $\widetilde U_{\max}$ uses the latter normalization and takes the maximum over \emph{all} possible starts of one run of length $\floor{m/10}$.
+
+\begin{center}\small
+\begin{tabular}{@{}r r r r r r@{}}
+\toprule
+$m$ & $b$ & $g_0$ & $D_b$ & $\widetilde D_b$ & $\widetilde U_{\max}$\\
+\midrule
+20 & 1 & 3,263      & 0.872069 & 1.001632 & 1.005094\\
+22 & 2 & 13,435     & 0.906977 & 1.002248 & 1.001843\\
+24 & 2 & 43,402     & 0.925549 & 1.001271 & 1.001075\\
+26 & 2 & 160,548    & 0.930225 & 1.000632 & 1.000487\\
+28 & 2 & 518,384    & 0.947595 & 1.000319 & 1.000237\\
+30 & 2 & 1,630,199  & 0.940735 & 1.000330 & 1.000315\\
+32 & 2 & 5,369,976  & 0.955392 & 1.000202 & 1.000171\\
+34 & 2 & 18,607,436 & 0.958859 & 1.000153 & 1.000131\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{1}
+{\small\color{slate}Rates of the two measured counts per retained pair. Vertical scale is logarithmic. The dashed line marks $g$ for comparison with the scattered test. The sample size $b$ increases at $m=21$ and the run length increases at $m=20,30$.}
+
+At $m=34$, $N=19{,}003{,}889$. Summing the 561 collision tables with two selected positions gives $12{,}141{,}782{,}927{,}270{,}310$ ordered coincidences, counting a pair once for each selection it satisfies. Of these, $40{,}125{,}106{,}790$ have equal terminal integers. With the retained normalization the log rate is below $0.0000065$. These are full counts before the restrictions of \eqref{eq:residual}.
+
+\next{How sample size changes the evidence}\label{sec:limits}
+Through $m=28$ we computed the joint histogram of $A$ and $C$ by comparing every pair. Thus we can vary the number $l$ of selected times in \eqref{eq:D} well beyond $b$. The plot uses the exact histogram and the retained normalization, including equal terminal integers.
+
+\fig{2}
+{\small\color{slate}Each additional selected time multiplies the diagonal contribution by four. The vertical marker gives $b=2$ at $m=28$. The dotted curve is the contribution from identical starts alone.}
+
+For $m=28$, the values of $\widetilde D_l$ at $l=2,4,6,8,10$ are respectively $1.000319$, $1.001146$, $1.009019$, $1.128219$ and $3.026221$. In fact the diagonal alone contributes $4^l/g_0$. At $l=10$ this is already above two. A high moment at a much larger sample size can therefore reflect occupancy of individual starts.
+
+\topic{The intermediate tests}
+At $m=34$ the natural ordering has $r=0,1,2$. Before removing pairs, the respective maxima over rotations of $M_{a,r}(G)N^2/g_0^2$ are
+\[
+             1.000153175,\qquad 1.000164162,\qquad 1.000175759 .
+\]
+At $r=1$ fix one time and average over the other 33. At $r=2$ take two cyclically adjacent times. The largest individual two-position value over all 561 choices is $1.000178475$, at indices 4 and 22, starting at zero.
+
+\callout{Throughout the measured range $b$ is only one or two. Even perfect control of any fixed sample size would leave the asymptotic question. Indeed $D_l\le4^l$ holds for every population, so $m^{-1}\log D_l\le o(1)$ automatically for $l=o(m)$. The target is linear in $m$.}
+
+\next{Reproduction and checks}\label{sec:checks}
+Run these commands at the repository root. The counter uses C++17 with unsigned 128-bit integers, population counts and OpenMP. The checks use the Python standard library. The figures and paper require ReportLab and pdfLaTeX.
+
+\begin{itemize}
+\item \texttt{make check-run-agreements} checks constants, direct scans and recorded data. It also recomputes all four files through $m=18$ and compares the rows.
+\item \texttt{make reproduce-run-agreements} regenerates the four tables, compares them byte for byte and repeats the Python checks. The quadratic part ends at $m=28$.
+\item \texttt{make run-agreements} rebuilds the figures and this paper.
+\end{itemize}
+
+\topic{Independent calculations}
+The driver \texttt{src/run\_agreements.py} supplies integer thresholds. The compiled counter lifts first words in the shell, sets the shell bit and iterates with exact integers. Sorting by terminal value separates mergers. For the quadratic part, exclusive OR identifies unequal bits. Combining the two bits within each letter counts unequal letters. A second calculation forms frequency tables for every one- and two-letter projection and sums squared frequencies. Agreement of these calculations checks \eqref{eq:table}.
+
+The checker \texttt{src/check\_run\_agreements.py} scans every integer independently through $m=15$. It reads actual residues at each cut and recovers matches via \eqref{eq:run} through $m=13$. It checks the product comparison on 2,516 small populations, the example on p.~\pageref{sec:residues}, the mixed test, the rational margins and the earlier bit histograms. No finite calculation is used to certify the Subspace Theorem's asymptotic error.
+
+\topic{Files in the data directory}
+\begin{itemize}
+\item \texttt{run\_moments.csv} gives counts and displayed ratios.
+\item \texttt{run\_joint.csv} records the nonempty joint bins of $A,C$. Above $m=28$ only the merger part is computed. Blank entries are unmeasured.
+\item \texttt{run\_projections.csv} records the two-position counts. Repeated indices mean one selected position.
+\item \texttt{run\_windows.csv} gives contiguous congruence counts at every cut of the indicated length, separated by terminal equality.
+\end{itemize}
+
+\next{The remaining estimate}\label{sec:end}
+\topic{For Equation (31) of the preceding paper}
+With $b=\ceil{m/20}$ and the explicitly restricted pairs of \eqref{eq:residual}, it suffices to find a fixed $K$ such that
+\begin{equation}
+ \limsup_{m\to\infty}\frac1m\log
+   \left[\frac{4^b}{N^2\binom mb}
+      \sum_{(n,n')\in\RR_K}\binom{C(n,n')}{b}\right]<g .
+                                                               \label{eq:remain}
+\end{equation}
+Each term counts simultaneous tests on the same two integer histories. Theorem~3 and Theorem~10 prove the implication. There is a further saving available for this test.
+
+\topic{A sharper exclusion for the scattered test}
+In \eqref{eq:remain} we may additionally omit every pair with $J/m\ge0.20925+d_\rho(C/m)$ in either direction on at most $K$ intervals. Indeed at fixed $C$, the proof of Corollary~9 gives partner exponent at most $1-0.20925-d_\rho(C/m)$. The weight restores only $d_\rho(C/m)+o(1)$, leaving rate below $-0.00118$ after division by $N$. Sum over the $m+1$ counts. At $C/m=0.30$ this lowers the exclusion threshold from $0.31$ to less than $0.218$.
+
+\topic{For exponential decay alone}
+There is more room. The direct argument only requires the left side of \eqref{eq:remain} to be strictly below $0.002$. Alternatively Corollary~14 needs only
+\begin{equation}
+            \limsup_{m\to\infty} m^{-1}\log\Xi_m(K)<0 .         \label{eq:last}
+\end{equation}
+In words, find an ordering for each $m$ such that at every rotation at least one choice of the fixed length $r$ beats the corresponding rate $\gamma(r/m)$ by a uniform positive margin. The sampled positions must be tested on the same pair that passes the fixed positions.
+
+\topic{Why the argument stops}
+A bounded number of intervals permits a fixed-dimensional Subspace Theorem and the reduction of a linear dependence to a longer run. A positive fraction of selected letters can instead be scattered among a growing number of short runs. Applying Theorem~7 with dimension depending on $m$ would require new uniform estimates. We have not proved \eqref{eq:remain}, \eqref{eq:last} or decay of $B_m/N$ for the full shell.
+
+\topic{Sources}
+{\small
+[1] \old{continuation}{Signed changes on one history}, revision \texttt{3ebd5f6}, especially Theorem~4, Lemmas~6--8, Theorem~9, Proposition~13 and Equation~(31), pp.~6, 9--11, 15 and 20.
+
+[2] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.}
+
+\end{document}
