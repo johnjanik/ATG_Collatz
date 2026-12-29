@@ -1,5 +1,11 @@
 # Arithmetic tensor geometry and Collatz
 
+## Conditional costs and quantized losses
+
+[**Where synchronized histories agree** · Ten-page PDF](output/pdf/collatz-synchronization.pdf) · [All 6,910 window and step combinations](experiments/sync-steps/results/H_steps.csv) · [Methods, data and replication](experiments/sync-steps/README.md)
+
+At $m=126$, the main sample contains 118,061 histories in $H$. Among the 135,542 pairs agreeing modulo six at all eight continuation cuts, the conditional cost with one test due averages 1.82043 bits. Matching the input parity and outgoing trit explains much of the deviation from a model preserving only the window weights. A further 81,920 starts were reserved for replication. [Page 7](output/pdf/collatz-synchronization.pdf#page=7) compares all seven distributions, including the predicted past. [Page 8](output/pdf/collatz-synchronization.pdf#page=8) separates the two prespecified checks on the last sample. None of the retained starts shared a residue modulo $6^{48}$ at time zero.
+
 ## Summary after Claude's critique and proposal
 
 [**What survives the next two blocks?** · Nine-page PDF](output/pdf/continuation-summary.pdf) · [LaTeX](note/continuation-summary.tex) · [Figures](src/plot_continuation_summary.py) · [Checks](src/check_continuation_summary.py)

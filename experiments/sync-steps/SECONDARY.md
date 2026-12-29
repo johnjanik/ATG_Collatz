@@ -1,0 +1,3 @@
+# Secondary test identified before evaluating F
+
+Of 59 combinations of path condition and d with corrected model share at least 0.1%, the largest absolute standardized mean residual in A–E was for equality modulo 2 at every continuation cut with 15 mismatches (three matches) out of 18. Its corrected difference was negative in all seven pooled windows. Compare this single outcome, averaged equally across the seven windows, with the boundary model on the untouched F histories. Report both directions. F is drawn independently of A–E. This is secondary to the centered-product diagnostic in HOLDOUT.md.
