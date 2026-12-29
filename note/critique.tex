@@ -1,0 +1,133 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\definecolor{sand}{HTML}{FDF0E5}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Compatibility does not force descent},pdfsubject={Why the all-scales congruence route cannot settle Collatz}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Compatibility does not force descent}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}A critique of the all-scales congruence route}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\warn}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\syn}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/628cb2b4e6293aec52a61427f0fdb17b42e953e2/output/pdf/synthesis.pdf\#page=#1}{#2}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Compatibility does not force descent\par}
+{\sffamily\large\color{sea}Why binary prefixes, ternary endpoints and exact quotients cannot settle Collatz by themselves\par}
+
+\callout{\textbf{The claim under review.} ``Simultaneous compatibility of binary parity prefixes, ternary endpoint constraints, and exact integer quotients across all successive scales forces every positive integer $n>1$ to satisfy $T^k(n)<n$ for some finite $k$, excluding divergent trajectories and nontrivial cycles.'' This note shows the claim is not provable from its stated hypotheses. Under one reading the hypothesis is vacuous and the claim restates the conjecture; under the other reading the hypothesis is satisfied by points of the solenoid that are not positive integers, so the implication is false. Two explicit witnesses, the all-ones tower and the negative cycle $-5\to-7\to-10$, make both failures concrete and machine-checkable (\texttt{src/check\_critique.py}).}
+
+\topic{Where this sits in the program}
+The synthesis volume already refuses this shortcut. Its logic chart marks first-wrap vanishing as an open hypothesis (\syn{3}{p.~3}), its verification page states that no proof of the final open statements is claimed (\syn{59}{p.~59}), and its closing status box says that even proving the vanishing statement $\mathsf V$ would leave slower and faster escapes and nontrivial positive cycles to separate arguments (\syn{85}{p.~85}). The present note gives the structural reasons why no refinement of the congruence data alone can close those gaps, and extracts three design constraints that any successful route must meet. A companion note, \emph{A program for attacking Collatz inside ATG} (\texttt{note/proposal.tex}), builds on these constraints.
+
+\topic{Notation}
+$T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$; $\alpha=\log_2 3$; $W_t(x)$ counts odd inputs among the first $t$ steps. For a length-$m$ parity word $w$ of weight $k$, the address $a_w$ is the unique residue modulo $Q=2^m$ whose first $m$ parities spell $w$ (\syn{5}{Step~2}), $D=3^k$, and the exact lift identity reads $T^m(a_w+Qu)=t_w+Du$ (\syn{5}{Step~3}). The ternary endpoint residue modulo $3^r$ depends only on the last $r$ valuations (\syn{7}{Step~6}).
+
+\next{The hypothesis admits two readings, and both fail}\label{sec:dichotomy}
+
+The phrase ``$n$ satisfies simultaneous compatibility of binary parity prefixes, ternary endpoint constraints, and exact integer quotients across all successive scales'' can be parsed in exactly two ways.
+
+\topic{Reading 1: a property of a positive integer along its own orbit}
+Every positive integer satisfies the hypothesis automatically. The parity prefix of $n$ at scale $m$ is by construction compatible with the prefix at scale $m+1$; the endpoint residues obey Step~6 identically; every quotient along the orbit of an integer is exact. These are theorems about all integers, including any hypothetical divergent one. A hypothesis that every candidate satisfies supplies no leverage: under Reading~1 the ``theorem'' is the Collatz conjecture restated behind a vacuous antecedent, and nothing in the tensor, solenoid or counting apparatus is consumed by the proof obligation.
+
+\topic{Reading 2: a constraint-satisfaction statement about nested word data}
+Fix an infinite parity word and impose, at every scale $m$, the three constraint families on the depth-$m$ truncation. Each finite system is solvable in the integers, and solvable in exactly one residue class modulo $2^m$: this is the bijectivity of Step~2, and it is what the synthesis means by ``realization of each finite word separately is automatic'' (\syn{9}{p.~9}). The nested system is therefore always solvable in the inverse limit. But the inverse limit of the residue data is a point of the solenoid
+\[
+\Sigma=\varprojlim_{k,j}\R/(2^k3^j\Z),
+\]
+and the positive integers form a dense leaf subset of Haar measure zero (\syn{34}{Step~52}; N64, Theorem~14). Compatibility across all scales selects a solenoid point. It does not select a positive integer, and the descent conclusion $T^k(n)<n$ is a statement about positive integers only. Sections~\ref{sec:tower} and \ref{sec:cycle} exhibit all-scale solutions of the full constraint system that are not positive integers and never descend.
+
+\callout{\textbf{The dichotomy.} Reading 1: the hypothesis is free, the conclusion is the conjecture, no proof is produced. Reading 2: the hypothesis has non-integer solutions, so it cannot imply a conclusion that fails at those solutions. Either way the proposed implication does not exist as a theorem. The only content the phrase can carry is the realization question itself: which nested compatible systems are solved by a positive integer. That question is Problem~3 of the synthesis (\syn{85}{p.~85}) and it is open.}
+
+\next{First witness: the all-ones tower}\label{sec:tower}
+
+For every scale $m$, the integer $x_m=2^m-1$ realizes the all-ones parity prefix of length $m$. Along the run of odd steps, $T^d(x)+1=(3/2)^d(x+1)$ (\syn{6}{Step~4}), so
+\[
+T^j(2^m-1)=3^j\,2^{-j}\,\bigl((2^m-1)+1\bigr)-1=3^j2^{m-j}-1
+\quad\text{for } 0\le j\le m .
+\]
+Each $x_m$ satisfies, at every depth up to $m$: the binary parity prefix $1^m$; the exact integer quotients at every step; the endpoint identity $T^m(x_m)=3^m-1$, whose residue modulo $3^r$ is the one Step~6 prescribes; and the exact lift identity $T^m(x_m+2^mu)=(3^m-1)+3^mu$. The script \texttt{src/check\_critique.py} verifies all four families for $1\le m\le 40$.
+
+\topic{No finite scale ever forces descent}
+The trajectory of $x_m$ is strictly increasing for $m$ consecutive steps. So for every scale $m$ there is a positive integer satisfying the entire hypothesis to depth $m$ while exhibiting no descent whatever within that depth. Compatibility to depth $m$ is compatible with monotone growth to depth $m$, at every $m$.
+
+\topic{The all-scale solution is not a positive integer}
+The nested all-ones system has exactly one solution per scale, $x\equiv 2^m-1 \equiv -1 \pmod{2^m}$, and its inverse limit is the $2$-adic integer $-1$, a fixed point of $T$. The tower of positive integers $2^m-1$ converges $2$-adically to a solenoid point off the positive ray. This is the compactness failure in its purest form: the constraint system is consistent at all scales, its all-scale solution exists, and that solution neither is a positive integer nor descends.
+
+\warn{\textbf{Consequence.} Any argument of the shape ``compatibility at all scales $\Rightarrow$ descent'' must be false for the all-ones tower, whatever auxiliary tensor estimates it invokes. An argument that concludes descent must somewhere use an input that the tower violates, and the only such inputs are archimedean: actual size, actual positivity, actual membership in $\Z_{>0}$ rather than $\Z_2$. This is the same-high-bits issue stated on \syn{3}{p.~3} of the synthesis: fixing a parity word fixes low bits, while following one integer requires the same high bits at every cut.}
+
+\next{Second witness: the negative cycle}\label{sec:cycle}
+
+The shortcut orbit of $-5$ is the cycle $-5\to-7\to-10\to-5$ with periodic parity word $(1,1,0)^\infty$. The three constraint families in the hypothesis are residue conditions at the primes $2$ and $3$ together with ring-level quotient identities, and all three are satisfied by negative integers exactly as by positive ones.
+
+\topic{Checked agreement at every scale}
+Let $w_m$ be the length-$m$ truncation of $(1,1,0)^\infty$ and $a_{w_m}$ its positive address. Then for every $m$ (verified for $m\le 96$ in \texttt{src/check\_critique.py}):
+\[
+a_{w_m}\equiv -5 \pmod{2^m},
+\qquad
+T^m(a_{w_m})\equiv T^m(-5) \pmod{3^{k_m}},
+\]
+with $k_m$ the weight of $w_m$, and with exact integer quotients along both orbits. A sample:
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$m$ & address $a_{w_m}$ & agreement \\
+\midrule
+3 & 3 & $\equiv-5 \bmod 2^3$, endpoints $\bmod\ 3^2$ \\
+12 & 4{,}091 & $\equiv-5 \bmod 2^{12}$, endpoints $\bmod\ 3^8$ \\
+48 & 281{,}474{,}976{,}710{,}651 & $\equiv-5 \bmod 2^{48}$, endpoints $\bmod\ 3^{32}$ \\
+96 & 79{,}228{,}162{,}514{,}264{,}337{,}593{,}543{,}950{,}331 & $\equiv-5 \bmod 2^{96}$, endpoints $\bmod\ 3^{64}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+So $-5$ satisfies every binary prefix compatibility, every ternary endpoint constraint and every exact quotient at every scale, shares all of this data with a positive integer at each scale, and cycles forever.
+
+\topic{Sign-blindness is structural, not accidental}
+A proof of the reviewed claim from the stated hypotheses would apply verbatim to $-5$ and derive a falsehood. The program already records the fact that forces this: the absolute values of $P/B$ at the places $2,3,\infty$ have product one (\syn{35}{p.~35}), the solenoid contains the negative orbits, restricting to the positive ray is essential (\syn{47}{p.~47}), and N64, Proposition~10 is precisely a restriction on shadowing the negative cycle. The constraint families named in the claim live entirely at the places $2$ and $3$. The place that distinguishes $17$ from $-5$, and growth from descent, is $\infty$. A hypothesis that never mentions the archimedean place cannot have an archimedean conclusion.
+
+\next{What the open statements would and would not give}\label{sec:open}
+
+The strongest statements the program has isolated do not add up to the reviewed claim, and the synthesis says so; this section collects the arithmetic of that gap in one place.
+
+\topic{$\mathsf V$ is necessary, not sufficient}
+The logic chart points from the Collatz conjecture to first-wrap vanishing (\syn{3}{p.~3}): $\mathsf V$ is a consequence of the conjecture. In the other direction, Step~63 makes $\mathsf V$ equivalent to divergent tails avoiding the speed interval $I_v=[1/(40-c),\,1/(20-c)]\approx[.028424,.065871]$, $c=(1-\alpha/2)^{-1}$ (\syn{42}{p.~42}). Divergence at speeds outside $I_v$, and all positive cycles, are untouched, as the status box states (\syn{85}{p.~85}).
+
+\topic{The quantified gaps}
+Three numbers locate the frontier. The uniform price stands at $45.609576\,m+o(m)$ proved against a $45\,m+o(m)$ target (\syn{16}{Step~22}). The population estimate behind $\mathsf V$ stands at $P_{\eta,\delta,D}(K)=O_{\delta,D}(\sqrt K/q_K)$ where the needed limit is zero, with the missing step named on \syn{57}{p.~57}: bounding how often one genuine segment both visits the sparse candidates and receives the stated mass. The integer-problem condition, Problem~3, asks for
+\[
+H_{m,L}\;\le\;2^{o(m)}\,|\mathcal W_{Lm}|\,/\,2^{(L-1)m},
+\]
+which at $L=21$ has negative exponent $1-L(1-d)$ and would exclude divergence outright; it is open at every $L\ge 2$.
+
+\topic{Cycles are outside the congruence world altogether}
+On a cycle of $P$ odd steps the period excess $B_P-P\alpha=\sum_{j<P}\log(1+1/(3x_j))$ is positive (\syn{8}{Step~9}), so an integer cycle forces $2^{B_P}$ to sit just above $3^P$. Ruling that out quantitatively is a lower bound on $|2^{B}-3^{P}|$, linear-forms-in-logarithms territory, an archimedean Diophantine input. The $-5$ witness shows no amount of two- and three-adic compatibility can substitute: the negative cycles satisfy it all.
+
+\callout{\textbf{Three design constraints.} Any route to the conjecture through this framework must (i) consume the archimedean place explicitly, since every hypothesis invariant under the negative integers is sign-blind; (ii) quantify realization, that is, bound how often nested compatible word data is solved by one positive integer, which is Problem~3 and not a consequence of compatibility; and (iii) treat cycles by a separate Diophantine argument or an external input. The companion proposal note is organized around exactly these constraints.}
+
+\medskip
+{\small\color{slate}The two witnesses are verified by \texttt{src/check\_critique.py} (\texttt{make check-critique}). Page references are to the synthesis volume at revision \texttt{628cb2b}. This note was prepared by Claude (Anthropic) at the request of the repository's author; the critique is offered as review, and the author's own open-problems list (\syn{85}{p.~85}) already states the honest position that this note argues is forced.}
+\end{document}
