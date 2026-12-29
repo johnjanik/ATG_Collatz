@@ -1,0 +1,572 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Averaging the same suffixes},pdfsubject={Persistent origins and exact gaps at consecutive odd depths}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Averaging the same suffixes}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Consecutive odd depths and first-wrap vanishing}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\refnote}[3]{\href{https://github.com/johnjanik/ATG_Collatz/blob/#1/output/pdf/#2.pdf}{\emph{#3}}}
+\newcommand{\old}[2]{\refnote{013019794648c1f500b3b248a8ed988f4bd48777}{#1}{#2}}
+\newcommand{\fig}[1]{\par\medskip\noindent\includegraphics[page=#1,width=\linewidth]{build/average-figures.pdf}\par}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rnote}{\old{recovery}{Descent and recovery}}
+\newcommand{\Inote}{\old{island}{Where the Collatz island goes}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\band}{\mathcal I}
+\newcommand{\cell}{\mathcal R}
+\newcommand{\capped}{\mathcal Q}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\filelink}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/#1}{#2}}
+\newcommand{\Snote}{\old{suffix}{One integer in every row}}
+\newcommand{\av}{\overline D}
+\newcommand{\ddelta}{\mathcal I_\delta}
+\newcommand{\rate}{\mathcal E}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Averaging the same suffixes\par}
+{\sffamily\large\color{sea}How close can a Collatz path come to filling an interval?\par}
+
+\callout{\textbf{The original average has no saving on a single exceptional family.} If the paths from several origins eventually meet, one common frequency controls their limiting contribution. If their orbit has an exceptional speed, that frequency reaches one in the upper limit. This includes the two boundary speeds.}
+
+\topic{A different way to bound the same contributions}
+We assign an interval to each qualifying suffix of a single orbit. At a fixed depth the intervals are disjoint, and their reciprocal lengths give a portion of the original weight. The total of these portions is strictly below $2/H$ at every finite depth. An exceptional speed would force the same origins to approach this bound on consecutive depths. The finite strict inequality alone does not pass to the upper limit in Equation (34) of \Snote\ (S).
+
+\topic{What cancels and what remains}
+The gaps between successive intervals telescope when summed over a run of depths. Only the two ends of the run remain. On one bounded range of heights this gives an equivalent test with an explicit rate. Either no positive contribution persists at sufficiently fine tolerance for a fixed scale, or the missing fraction can become exponentially small. The exact rate is in Theorem~7 on p.~\pageref{sec:rate}.
+
+\topic{A small gap on a terminating orbit}
+Two suffixes from $43{,}006{,}996{,}479$ leave a mean deficit of just $3.162\cdot10^{-18}$ over four depths. A separate example from the original island exceeds the old threshold using the same four origins over six depths. Both inputs reach 1.
+
+{\small\color{slate}The unrestricted first-wrap vanishing question at $k\sim20\log_2 N$ remains open. Sections~\ref{sec:raw}--\ref{sec:short} treat the original weights. Sections~\ref{sec:interval}--\ref{sec:target} give the finite bound and the remaining arithmetic problem.}
+
+\next{The average in Equation (34)}\label{sec:problem}
+Write $m=\log_2 N$, $\alpha=\log_2 3$ and $c=2/(2-\alpha)$. The sample consists of all starts $1\le n\le N$. Record the ordinary Collatz path before 1 or a repeat. Write $E$ for the division count and $O$ for the odd count. For $k\sim20m$ and $b_k$ nearest $k/\alpha$, the first-wrap event is a visit with
+\[
+             k\le E<2k,\qquad -30\le O-b_k E/k<0.
+\]
+Write $\mathsf V$ for vanishing of this probability for \emph{every} such resolution rule. The previous reduction uses
+\[
+   L=\frac1{40-c},\quad U=\frac1{20-c},\quad
+   \band=[a,b]=[\alpha/(1+U),\alpha/(1+L)],
+\]
+\begin{equation}
+   \lambda_-=\alpha-b=0.043806\ldots,\qquad
+   \lambda_+=\alpha-a=0.097951\ldots.                     \label{eq:rates}
+\end{equation}
+Here $L,U$ are log speeds per division. The $\lambda$'s are log gains per odd step. Put $\ddelta=[a-\delta,b+\delta]$.
+
+\topic{A single integer determines every later word}
+For an odd positive integer $x$, use
+\[
+ x_0=x,\quad v_i=\nu_2(3x_i+1),\quad x_{i+1}=(3x_i+1)2^{-v_i},
+ \qquad s_d=\sum_{i<d}v_i .
+\]
+Let $P_d=3^d2^{-s_d}$ and $A_d=x_d/P_d$, including $P_0=1$. The forward recursion gives the exact identity
+\begin{equation}
+              A_d=x+\frac13\sum_{i=0}^{d-1}P_i^{-1}.        \label{eq:correct}
+\end{equation}
+Thus $A_d$ increases strictly. Dependence on $x$ is understood.
+
+An origin qualifies at depth $d\ge1$ for $(H,\delta)$ if
+\begin{equation}
+ \min_{1\le j\le d}P_j>1,\quad x_d<3^d,\quad
+ s_d/d\in\ddelta,\quad A_d>H .                            \label{eq:qual}
+\end{equation}
+Write $e_d(x)$ for this indicator. The first test retains every prefix. Equality at a positive length is impossible. The second tests the exact least representative, and $A_d$ is the normalized residue $b'$ in S.
+
+\newpage
+\topic{Exact correspondence with the ternary sum}
+Read the valuations backwards as $u_1,\ldots,u_d$ and write $t_i=u_1+\cdots+u_i$. Reversing (\ref{eq:correct}) gives
+\[
+ x_d\equiv\sum_{i=1}^d 3^{i-1}2^{-t_i}\pmod {3^d}.
+\]
+The powers of two are inverted in this congruence. Conversely, starting at the odd least representative, the congruence modulo $3^j$ ensures each successive inverse step $z\mapsto(2^{u_j}z-1)/3$ is integral. It is positive and odd. Forward uniqueness gives one word per origin at fixed $d$, even across different $s_d$. This is S, Section 11. In particular
+\begin{equation}
+ Z_d^{>H}(\ddelta)=\sum_{x\ {\rm odd}}\frac{e_d(x)}{A_d(x)} .
+ \label{eq:z}
+\end{equation}
+The condition $x_d<3^d$ implies $x<2^{s_d}$, so the sum is finite.
+
+\topic{Order of limits}
+Take $H\ge1$, $0<\delta<\lambda_-/2$ for asymptotic statements and $n=\floor{\delta M}$. Use integers $M$ large enough for $n\ge1$. Define
+\begin{align}
+ W(H,M,\delta)&=\frac1n\sum_{d=M}^{M+n-1} Z_d^{>H}(\ddelta),\label{eq:W}\\
+ \av(H)&=\limsup_{\delta\downarrow0}\limsup_{M\to\infty}W(H,M,\delta).
+                                                               \label{eq:bar}
+\end{align}
+The finite expressions also make sense at larger tolerances. S, Corollary 11 and Equations (33)--(34), give
+\begin{equation}
+ \mathsf V\iff H\av(H)<2\quad\text{for arbitrarily large }H.  \label{eq:old}
+\end{equation}
+In fact $\mathsf V$ implies $\av(H)=0$ at every fixed $H$. Failure gives $\av(H)\ge2/H$ for all sufficiently large $H$. The purpose of the double upper limit is to test unbounded depths at a fixed tolerance before shrinking it.
+
+\callout{Averaging one contribution at each depth allows the origin to change. We first keep every integer label in (\ref{eq:z}). We then ask how much of the average can come from an unchanging list of labels.}
+
+\next{Separating the weights from the frequencies}\label{sec:raw}
+Call $x$ a permanent record if $P_j(x)>1$ for every $j\ge1$. Such an orbit cannot enter a cycle. The correction per circuit is strictly positive, so the gain multiplier per circuit is strictly below one. A nonrepeating integer orbit escapes to infinity. On it the uniform log correction bound of \Rnote, p.~3, gives
+\begin{equation}
+  x\le A_d(x)<A(x):=\lim_j A_j(x)\le 2^{C_0}x,\qquad
+  P_d(x)\longrightarrow\infty .                           \label{eq:fixed}
+\end{equation}
+The second conclusion follows from $P_d=x_d/A_d$. The cutoff $x_d<3^d$ becomes automatic, since $A_d\le x+d/3$ and $s_d\ge d$.
+
+For permanent records put $w_H(x)=\ind_{\{A(x)>H\}}/A(x)$, and put $w_H(x)=0$ otherwise. At $A(x)=H$ the finite $A_d(x)$ are all below the cut. Define the frequency
+\[
+     f_x(M,\delta)=\frac1n\#\{M\le d<M+n:s_d(x)/d\in\ddelta\}.
+\]
+
+\topic{Proposition 1 \quad An absolutely summable approximation}
+With $\beta=0.93350281$, uniformly for $H,B\ge1$,
+\begin{align}
+ \sum_x w_H(x)&\ll H^{\beta-1},\qquad
+ \sum_{x>B} w_H(x)\ll B^{\beta-1},\label{eq:atoms}\\
+ W(H,M,\delta)&=\sum_x w_H(x)f_x(M,\delta)+o_H(1).
+                                                               \label{eq:compact}
+\end{align}
+The error in (\ref{eq:compact}) tends to zero as $M\to\infty$ uniformly in the width for $n\ge1$.
+
+\textbf{Proof.} S, Theorem 9, bounds the part of (\ref{eq:z}) with $x>B$ by $O(B^{\beta-1}+2^{-.025d})$, even with no speed test. Passing to limits on finite subsets proves the second tail estimate. There are $O(H^\beta)$ permanent records with $x\le H$ by the two-block estimate of \Inote, p.~7, at upper address zero. Their weights are at most $1/H$, proving the first estimate. On $x\le B$ the non-rate factors converge term by term, including eventual failure of any nonpermanent record. The speed indicators are bounded by one. Truncate, let $M$ tend to infinity and then increase $B$. \hfill$\square$
+
+\next{One frequency for all paths that meet}\label{sec:class}
+Group permanent records in the same class $C$ if their forward odd-state paths meet, allowing different arrival times. For a representative $z_C$ put
+\[
+            W_C(H)=\sum_{x\in C}w_H(x),\qquad f_C=f_{z_C}.
+\]
+Call a class exceptional if the ratios $s_d/d$ on the representative have a limit point in $\band$. This is independent of the representative, since removing any fixed initial segment changes the ratio at matched times by $O(1/d)$. S, Theorem 8 and its proof give
+\begin{equation}
+          \neg\mathsf V\quad\Longleftrightarrow\quad
+          \text{there is an exceptional class}.              \label{eq:except}
+\end{equation}
+In the forward direction one shifts a divergent orbit to the global minimum of its multiplicative log gain to get a permanent record.
+
+\topic{Theorem 2 \quad Exact reduction of the original average}
+One has
+\begin{equation}
+ \av(H)=\limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+                   \sum_C W_C(H) f_C(M,\delta).              \label{eq:classes}
+\end{equation}
+In particular the contribution of a single class in this double upper limit is precisely $W_C(H)$ if exceptional and zero otherwise. Consequently
+\begin{equation}
+ \sup_{C\ {\rm exceptional}} W_C(H)
+       \le \av(H)\le \sum_{C\ {\rm exceptional}} W_C(H),     \label{eq:classbounds}
+\end{equation}
+where the empty supremum is zero. The different classes in (\ref{eq:classes}) are tested on the \emph{same} windows.
+
+\textbf{Proof of the identity.} If $x$ meets $z_C$, there exist fixed integers $q,r$ such that for all large $d$,
+\[
+              s_d(x)=s_{d+q}(z_C)+r.
+\]
+Since $s_j\le\alpha j$, the two rates at the matched depths differ by $O_x(1/d)$. Direct substitution at a hard edge of the interval could change an indicator. Instead, for fixed $\delta$, enlarge to $\delta'=\delta+\delta^2$ and let $n'=\floor{\delta'M}$. For sufficiently large $M$,
+\[
+        n f_x(M,\delta)\le n'f_C(M,\delta')+2|q|.
+\]
+
+\newpage
+The same inequality holds with the two roles interchanged. Work first with a finite list of $x$ and divide by $n$. The enlargement factor tends to $1+\delta$ and the translation cost tends to zero. Take the upper limits in order. The change $\delta\mapsto\delta+\delta^2$ covers a neighborhood of zero, and the factor tends to one. Now use (\ref{eq:atoms}) and (\ref{eq:compact}) to remove the truncation. This proves (\ref{eq:classes}).
+
+\topic{A rate can be held throughout a short interval}
+We record a strengthened form of the synchronization argument of S, Corollary 11. If $s_t/t$ has a limit point $v$, then for every sufficiently small fixed $\delta>0$ there are arbitrarily large $M$ with
+\begin{equation}
+ \left|\frac{s_{d+q}-s_q}{d}-v\right|<\delta
+ \quad(M\le d<M+\floor{\delta M})                           \label{eq:clock}
+\end{equation}
+for all $q$ from any prescribed finite set of nonnegative shifts.
+
+Indeed put $u_j=s_j/j$ and $\rho=\alpha-1<.585$. The only jump bound needed is
+\[
+                   u_{j+1}\ge u_j-\rho/(j+1).
+\]
+If eventually $u_j<v+3\delta/4$, take $M=t$ at a visit within $\delta/10$ of $v$. The downward loss over the block and the fixed shifts is at most $.59\delta$ for large $t$. If eventually $u_j>v-3\delta/4$, take the block immediately preceding such a visit, leaving room for the shifts. More precisely take $M=\floor{(t-\max q)/(1+\delta)}$. The backward upper loss has the same bound.
+
+In the remaining case there are arbitrarily late downcrossings from above $v+\delta/2$ to at most $v-3\delta/4$. Start just after the last position at or above $v$ before that lower crossing. The downward loss bound keeps the entire block, including the shifts, before the lower crossing. The difference between $u_{d+q}$ and the ratio in (\ref{eq:clock}) is $O_q(1/d)$.
+
+This proves (\ref{eq:clock}). For $v\in\band$ the representative's frequency therefore attains one on arbitrarily late blocks for each small $\delta$. A nonexceptional representative is eventually outside some fixed neighborhood. The class assertions and (\ref{eq:classbounds}) now follow by summability. \hfill$\square$
+
+\next{An upper bound using unchanged lists}\label{sec:short}
+There is a direct comparison with keeping precisely the same origins for every depth in a shorter block. It does not require deciding which orbits meet.
+
+Partition $[M,M+n)$ into $J$ consecutive integer blocks of lengths differing by at most one. For such a block $B$ let
+\[
+ F(B,\gamma)=\frac1{|B|}\sum_{d\in B}\;
+ \sum_{\substack{x\text{ satisfying }(\ref{eq:qual})\\
+                 \text{at every depth in }B\text{ with width }\gamma}}
+                   \frac1{A_d(x)}.
+\]
+Put $P_J(H)=\limsup_{\delta\downarrow0}\limsup_{M\to\infty}\max_B F(B,2\delta)$. Define $W_*(H)=\sum_{C\ {\rm exceptional}}W_C(H)$.
+
+\topic{Proposition 3 \quad Cost of retaining only whole blocks}
+For every fixed $J\ge1$,
+\begin{equation}
+             \av(H)\le P_J(H)+\frac{2}{J}W_*(H).
+             \label{eq:short}
+\end{equation}
+In particular, the additive cost is $O(H^{\beta-1}/J)$. The width in $P_J$ is twice that of the original run. For fixed $H$ one can choose $J$ as large as needed before taking the depth limit.
+
+\textbf{Proof.} Truncate to finitely many origins as in Proposition 1. Only exceptional ones need be kept for sufficiently small $\delta$ and sufficiently large $M$. At a given origin consider the first and last visits to $\ddelta$ within the run. Between them the rate is at least $a-\delta-\rho n/M$ by the forward bound. Looking back from the last visit gives an upper bound $b+\delta+\rho n/M$. The entire intervening interval is inside $\band_{2\delta}$.
+
+Every block wholly between the visits therefore retains the origin. At most two partial blocks cost anything. With weights $w_H(x)$ this costs at most $2\ceil{n/J}w_H(x)/n$. Average the whole blocks with factors $|B|/n$ and bound by the largest. On the finite list we can restore the exact weights with error $o_H(1)$ as $M\to\infty$. Remove the truncation using the summable tail. \hfill$\square$
+
+So controlling the averages of unchanged lists is sufficient. A single exceptional class can supply such lists at arbitrarily large depths, which explains why the error term alone cannot settle (\ref{eq:old}).
+
+\next{Disjoint intervals on one orbit}\label{sec:interval}
+We now work at finite depth. Follow a single odd origin $x$ and use offsets $0\le i\le M$. For a depth $d\ge M$ the suffix from $x_i$ has
+\begin{equation}
+ \begin{aligned}
+ s(i,d)&=s_{i+d}-s_i,\\
+ B_{i,d}&=x_{i+d}\,2^{s(i,d)}3^{-d}=P_i A_{i+d},\\
+ R_{i,d}&=\min_{i<j\le i+d}P_j/P_i .
+ \end{aligned}                                               \label{eq:shift}
+\end{equation}
+Thus $B_{i,d}$ is the normalized least residue when the endpoint qualifies. Keep a suffix only if it passes (\ref{eq:qual}) starting from $x_i$. In particular $1<R_{i,d}\le3/2$, by the first odd step. Give it the interval
+\begin{equation}
+             I_{i,d}=[B_{i,d},B_{i,d}R_{i,d}).              \label{eq:I}
+\end{equation}
+
+\topic{Theorem 4 \quad A finite inequality for the same suffixes}
+The intervals in (\ref{eq:I}) are strictly separated. For every subset $S$ of the qualifying offsets,
+\begin{align}
+ \sum_{i\in S}\frac{1-R_{i,d}^{-1}}{B_{i,d}}&<\frac1H,\label{eq:capacity}\\
+ 3\sum_{i\in S}\int_{I_{i,d}\cap[3H/2,\infty)}
+                   \frac{du}{u^2}
+      &<\frac2H.                                           \label{eq:two}
+\end{align}
+Each term on the left of (\ref{eq:two}) is at most the original weight $1/B_{i,d}$. Both bounds hold after averaging over any consecutive run with the same offsets qualifying throughout.
+
+\textbf{Proof.} For $i<j\le M$ one has $j\le i+d$. Hence
+\begin{equation}
+ B_{i,d}R_{i,d}\le P_j A_{i+d}
+                  <P_j A_{j+d}=B_{j,d}.                   \label{eq:separate}
+\end{equation}
+The strict step uses the additive 1 in the Collatz map through (\ref{eq:correct}). Integrate over the disjoint intervals. All are bounded, and $3(1-1/R_{i,d})\le1$. Two retained offsets cannot have the same origin since this would repeat the normalized residue at depth $d$. \hfill$\square$
+
+\newpage
+\topic{Which part of the unmodified weight is controlled?}
+When the next minimum occurs within a bounded number of odd steps, (\ref{eq:capacity}) bounds the entire corresponding raw contribution on the chosen path. Let $q_{i,d}$ be the position of the minimum in (\ref{eq:shift}) relative to $i$. It is unique since distinct powers of 3 cannot differ by a power of 2. For $Q\ge1$ set
+\[
+ r_Q=\min_{1\le q\le Q}\frac{3^q}{2^{\floor{\alpha q}}}.
+\]
+If $q_{i,d}\le Q$, then $R_{i,d}\ge r_Q>1$. Consequently the same qualifying list $S$ over a run of length $n$ satisfies
+\begin{equation}
+ \frac1n\sum_{d=M}^{M+n-1}\sum_{\substack{i\in S\\ q_{i,d}\le Q}}
+                 \frac1{B_{i,d}}
+       \le\frac{1}{H(1-1/r_Q)}.                            \label{eq:delay}
+\end{equation}
+This is an upper bound of order $1/H$ for each fixed $Q$. It is independent of the length of the run and the number of selected origins.
+
+\begin{center}
+\begin{tabular}{r r r r}
+\toprule
+$Q$ & Minimizer $q$ & $r_Q$ & Coefficient of $1/H$\\
+\midrule
+1 & 1 & 1.500000 & 3\\
+6 & 2 & 1.125000 & 9\\
+11 & 7 & 1.067871 & 15.734\\
+52 & 12 & 1.013643 & 74.296\\
+100 & 53 & 1.002090 & 479.397\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the drop in efficiency at 53 comes from $3^{53}/2^{84}$. An excess above the bound for $Q=52$ has to involve longer delays. More generally any part of the sum with $R_{i,d}\ge1+\eta$ costs at most $(1+\eta)/(\eta H)$. Neither restriction is justified for all genuine suffixes.
+
+\callout{Equation (\ref{eq:two}) gives the desired constant for a portion of the weight on one path. It is not an upper bound of $2/H$ for (\ref{eq:W}). The next step proves that this portion alone suffices for a vanishing test.}
+
+\next{A finite test for the missing fraction}\label{sec:slice}
+Measure the part of (\ref{eq:two}) on
+\[
+                   [h,2h],\qquad h=3H/2 .
+\]
+Its available weight is exactly $1/H$. For $n=\floor{\delta M}\ge1$ require the following.
+\begin{itemize}
+\item Use a single odd start $x\le h$. Keep the set $S$ of offsets $i\in[0,M]$ for which $x_i$ qualifies in (\ref{eq:qual}) at \emph{every} depth $M\le d<M+n$.
+\item Require $0\in S$ and $h\in I_{0,d}$ throughout. Call this a crossing at $x$. Use all retained intervals, with zero contribution if they miss $[h,2h]$.
+\end{itemize}
+For a crossing let
+\begin{equation}
+ C_x=\frac{3H}{n}\sum_{d=M}^{M+n-1}\sum_{i\in S}
+              \int_{I_{i,d}\cap[h,2h]}\frac{du}{u^2},
+ \quad
+ \loss(H,M,\delta)=1-\max_x C_x .                           \label{eq:loss}
+\end{equation}
+The maximum is zero if there are no crossings. This is a finite calculation. Any origin contributing positive length has $x_i<B_{i,d}<3H$.
+
+\topic{Proposition 5 \quad The unavoidable arithmetic gap}
+For every run one has $0<\loss\le1$. At any crossing the missing fraction at depth $d$ is at least $1/(3x_d)$. In particular,
+\begin{equation}
+             \loss\ \ge\ \frac{2^{-(\lambda_++\delta)M}}{3hn}.
+                                                               \label{eq:lb}
+\end{equation}
+
+\textbf{Proof.} One interval has ratio at most $3/2$, so it covers at most $2/3$ of the available weight. If another interval meets the slice in positive length, let $j$ be the first such offset after 0. Their open gap lies inside the slice. By (\ref{eq:separate}) its normalized length is at least
+\[
+ \frac{3H}{B_{j,d}}\left(\frac{A_{d+j}}{A_d}-1\right)
+       \ge \frac1{3x_d},
+\]
+using $B_{j,d}\le3H$ and $A_{d+1}/A_d=1+1/(3x_d)$. At $d=M$ the crossing gives $x_M=A_M P_M\le h\,2^{(\lambda_++\delta)M}$. This proves (\ref{eq:lb}). \hfill$\square$
+
+\next{Cancellation across the same depths}\label{sec:ends}
+\topic{Theorem 6 \quad The gap is a difference of boundary sums}
+Consider a fixed chain of offsets
+\[
+              0=i_0<i_1<\cdots<i_p=q\le M
+\]
+retained on the whole run. Suppose the first interval contains $h$, the last extends to at least $2h$, and for each pair $i,j$ of successive offsets throughout the run
+\begin{equation}
+         R_{i,d}=P_j/P_i,\qquad
+         h\le P_j A_{d+i}<P_j A_{d+j}\le2h.                 \label{eq:chain}
+\end{equation}
+Put $\psi_t=1/A_t$. The mean fraction missed by this chain is exactly
+\begin{equation}
+ \boxed{\displaystyle
+   \frac{3H}{n}\sum_{i,j\ {\rm successive}}\frac1{P_j}
+       \sum_{t=i}^{j-1}\big(\psi_{M+t}-\psi_{M+n+t}\big).}    \label{eq:boundary}
+\end{equation}
+Additional offsets can only decrease the deficit. The formula applies also when the distance $j-i$ exceeds the run length.
+
+\textbf{Proof.} Between successive intervals the normalized gap at $d$ is
+\[
+                \frac{3H}{P_j}(\psi_{d+i}-\psi_{d+j}).
+\]
+Summing this difference over $M\le d<M+n$ gives (\ref{eq:boundary}) by telescoping, or by writing it as a sum of one-step differences before summing in $d$. The first and last intervals account for the two outside edges of the slice. \hfill$\square$
+
+\topic{An upper bound as a function of the endpoint heights}
+For each adjacent pair its gap is at most
+\[
+  2\left(1-\frac{A_{d+i}}{A_{d+j}}\right)
+   \le2\log_e\frac{A_{d+j}}{A_{d+i}}.
+\]
+Summing and using (\ref{eq:correct}) bounds the fraction missed at one depth by
+\begin{equation}
+      2\log_e(A_{d+q}/A_d)
+        \le\frac23\sum_{t=0}^{q-1}x_{d+t}^{-1}.             \label{eq:tailend}
+\end{equation}
+
+\newpage
+\topic{What the boundary terms can and cannot save}
+The last origin is active throughout the run. Thus at each $d$,
+\[
+    x_{d+q}=B_{q,d}\,\frac{3^d}{2^{s(q,d)}}
+       > H\,2^{(\lambda_- -\delta)d}.
+\]
+An odd-to-odd step increases a positive integer by a factor at most two. Hence $x_{d+t}\ge2^{-(q-t)}x_{d+q}$ for $0\le t<q$. For fixed $q$, (\ref{eq:tailend}) and a geometric sum imply
+\begin{equation}
+       \loss(H,M,\delta)\le
+        \frac{C_q}{H n}\,2^{-(\lambda_- -\delta)M}
+                     \quad(0<\delta<\lambda_-/2),            \label{eq:ub}
+\end{equation}
+whenever a chain as above is present. One may use
+$C_q=2^{q+2}/[3(1-2^{-\lambda_-/2})]$.
+If every rate on the chain is within $\delta$ of a fixed $v\in\band$, replace $\lambda_-$ in the exponent by $\alpha-v$.
+
+\topic{Why this does not settle the original inequality}
+The average of the \emph{gaps} has a boundary factor $1/n$. The average of the \emph{covered} fraction is one minus that quantity. An upper estimate for the gap has the wrong direction for excluding a counterexample.
+
+The lower estimate (\ref{eq:lb}) also has the factor $1/n$. For a crossing whose first rate is $s_M/M$, the sharper form of its lower estimate is
+\begin{equation}
+           1-C_x\ \ge\ \frac1{3n x_M}
+               \ge \frac{2^{-(\alpha-s_M/M)M}}{3hn}.       \label{eq:local}
+\end{equation}
+This identifies the rate one would have to beat. The next argument shows that completeness of the chain and the use of the same offsets throughout a run are forced under failure of $\mathsf V$.
+
+\callout{The term $+1$ separates the intervals strictly. After averaging, this separation can be as small as the reciprocal height of the terminal states divided by the run length.}
+
+\next{The rate of the deficit}\label{sec:rate}
+Put
+\begin{equation}
+    \rate(H)=\limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+                    \frac{-\log_2\loss(H,M,\delta)}{M}.       \label{eq:rate}
+\end{equation}
+This is defined entirely by finite calculations. For its interpretation let $\mathcal X_H$ consist of permanent records $x$ satisfying
+\begin{equation}
+            A(x)\le h<A(x)\min_{j\ge1}P_j(x),\qquad h=3H/2 .
+                                                               \label{eq:anchor}
+\end{equation}
+There are at most $\floor h$ choices. The minimum is attained by (\ref{eq:fixed}). Let $K_x$ denote the set of accumulation points of $s_d(x)/d$.
+
+\topic{Theorem 7 \quad Exact rate and alternative}
+With the maximum of the empty set interpreted as zero,
+\begin{equation}
+ \boxed{\displaystyle \rate(H)=
+  \max\{\alpha-v:x\in\mathcal X_H,\ v\in K_x\cap\band\}.}     \label{eq:identity}
+\end{equation}
+The function $\rate(H)$ is nondecreasing. Under $\mathsf V$ it vanishes identically. Under failure of $\mathsf V$ it satisfies
+\[
+               \lambda_-\le\rate(H)\le\lambda_+
+                  \quad\text{for every sufficiently large }H.
+\]
+
+\textbf{Upper estimate.} If $\rate(H)>0$, take $\delta_i\downarrow0$ and arbitrarily late $M_i$ approaching the successive upper limits, with $M_i\to\infty$. There are crossings and we may fix a maximizing $x\le h$ along a subsequence. Every prefix from $x$ survives, so $x$ is a permanent record. The smallest positive-time gain $r$ is attained at a fixed index. Eventually the crossing at $M_i$ reads
+\[
+            A_{M_i}\le h<rA_{M_i}.
+\]
+It implies (\ref{eq:anchor}) with the stated strict right endpoint since $A_{M_i}<A(x)$. Extract $s_{M_i}/M_i\to v\in\band$. Equation (\ref{eq:local}) bounds the rate by $\alpha-v$, as $n\le M_i$. This also shows that when the set in (\ref{eq:identity}) is empty, for every sufficiently small fixed tolerance there are eventually no crossings.
+
+\newpage
+\topic{Constructing the whole chain from one crossing}
+Take $x\in\mathcal X_H$ and $v\in K_x\cap\band$. Write $A=A(x)$ and $b_i=A P_i$. Starting at $i_0=0$, recursively take
+\[
+             i_{r+1}=\arg\min_{t>i_r}P_t.
+\]
+The minimum is attained and unique. At these indices $b_i$ increases strictly to infinity, with ratios at most $3/2$ since the next odd step is an available candidate. For consecutive $i,j$ we have $P_t>P_i$ for every $t>i$ and $P_j=\min_{t>i}P_t$. In particular $b_0\le h<b_{i_1}$ and $b_0>H$.
+
+Stop at the last index $q=i_p$ of this list with $b_q\le2h$, keeping track of its successor as well. Then $p\ge1$ since $b_{i_1}\le3h/2$. For all sufficiently large $d$, each relevant minimum is attained within $d$ steps, and
+\[
+ B_{i,d}=P_i A_{d+i}\nearrow b_i,\qquad
+ B_{i,d}R_{i,d}=P_j A_{d+i}\nearrow b_j .
+\]
+The first interval contains $h$, the last extends past $2h$, and each internal join satisfies (\ref{eq:chain}). If $b_q=2h$, the last interval still starts strictly below $2h$ at finite depth. This is why the construction includes equality at that edge.
+
+All $B_{i,d}$ on the list are eventually above $H$. The endpoint test is automatic for large $d$ because $B_{i,d}$ stays bounded and $s(i,d)\ge d$. Now apply (\ref{eq:clock}) to precisely these finitely many shifts. At every small fixed $\delta$ the entire chain qualifies throughout arbitrarily late runs. By (\ref{eq:ub}) with the sharper exponent, the rate is at least $\alpha-v-\delta$. Send $\delta$ to zero to finish the lower estimate.
+
+\topic{Moving the scale upward}
+Given an eligible $x$ at $H$ and $H'>H$, take the last $i\ge0$ with $A P_i\le3H'/2$. Then $x_i$ is a permanent record with limiting normalized origin $A P_i$. Every later value is strictly above the new cut, so $x_i\in\mathcal X_{H'}$ and $K_{x_i}=K_x$. This proves monotonicity. On any exceptional class the same last crossing works as soon as $3H/2\ge A(x)$ for one of its permanent records. Apply (\ref{eq:except}) to obtain the alternative. \hfill$\square$
+
+\next{How much of a run has to be covered?}\label{sec:rigid}
+The rate in Theorem 7 distinguishes the two outcomes. There is also a restriction on intermediate values of the finite deficit.
+
+\topic{Proposition 8 \quad A missing interior interval costs a fixed amount}
+Exclude the countable set of scales $H$ with $3H=A(z)$ for some permanent record $z$. At each remaining fixed $H$ there exist $c_H,C_H>0$ giving the following alternative for all sufficiently large $M$ and all $0<\delta<\lambda_-/2$ with $n\ge1$.
+\begin{equation}
+     \loss(H,M,\delta)\ge c_H\quad\text{or}\quad
+     \loss(H,M,\delta)\le
+               \frac{C_H}{n}2^{-(\lambda_- -\delta)M}.      \label{eq:split}
+\end{equation}
+The exclusion here is only for the finite alternative. Theorem 7 holds at every scale.
+
+\textbf{Proof.} There are finitely many possible initial $x$. Nonpermanent records eventually fail the prefix condition. At a permanent record, the possible crossing at $x$ stabilizes apart from the speed test by (\ref{eq:anchor}) and the strict increase of $A_d$. If a crossing is possible, form its limiting chain exactly as in Theorem 7.
+
+Only finitely many offsets can ever contribute since $x_i<3H$ is necessary and the orbit escapes. Among them every offset that fails to be a permanent record eventually fails at all depths. The remaining offsets on the orbit are precisely the successive strict future minima selected in the chain, continued past $q$. Indeed between $i$ and its successor $j$ every intervening gain exceeds $P_j$ and thus has a smaller later gain.
+
+By the exclusion at $3H$, all limiting intervals of the chain up to $q$ overlap the slice in positive length. All later ones eventually miss it. Deleting any needed offset from the list common to the run therefore loses a fixed positive amount at every depth, by convergence and disjointness. If none is deleted, (\ref{eq:ub}) applies. The finite list of possible initial $x$ makes these alternatives uniform, including at the maximizing crossing. \hfill$\square$
+
+The proof depends on eventual behavior of finitely many integer paths. It supplies no effective stabilization time.
+
+\next{Returning to the original threshold}\label{sec:target}
+\topic{Corollary 9 \quad The bound for the retained portion is sharp}
+Let $F(H,M,\delta)$ be the largest average of the left side of (\ref{eq:two}) over single paths with a crossing at 0, using the same qualifying offsets at all depths, with zero for no crossing. Then
+\begin{equation}
+     F(H,M,\delta)<2/H,\qquad F(H,M,\delta)\le W(H,M,\delta).
+                                                               \label{eq:F}
+\end{equation}
+If $\mathsf V$ holds, its double upper limit is zero for every $H$. Otherwise this double upper limit is exactly $2/H$ for every sufficiently large fixed $H$.
+
+\textbf{Proof.} The inequalities follow from Theorem 4 and distinctness. Under failure take a crossing from Theorem 7. For any fixed $T>2h$, keep the chain through the last limiting value at most $T$ instead of $2h$. It is still finite. Apply (\ref{eq:clock}) with the same shifts throughout each run. All interior gaps tend to zero since both sides of each join converge to the same value. Thus the double upper limit is at least $3(1/h-1/T)$. Increase $T$ after the depth limit. This gives $2/H$. Under vanishing, use (\ref{eq:F}) and S, Theorem 8. \hfill$\square$
+
+\topic{A sufficient and necessary inequality}
+Combining Theorem 7 with S, Equation (34), gives the new target
+\begin{equation}
+ \boxed{\displaystyle
+  \limsup_{\delta\downarrow0}\limsup_{M\to\infty}
+       \frac{-\log_2\loss(H,M,\delta)}{M}<\alpha-b
+             \quad\text{for arbitrarily large fixed }H .}   \label{eq:target}
+\end{equation}
+For example, a lower bound $\loss\ge 2^{-.04M}$ at each of an unbounded sequence of fixed scales for all sufficiently small fixed tolerances and all sufficiently late runs would suffice. The depth threshold can depend on the scale and tolerance.
+
+\callout{The uniform lower estimate (\ref{eq:lb}) permits a deficit exponent as large as $0.097951\ldots$. The needed strict upper bound is $0.043806\ldots$. The gap formula shows why strict separation at each finite depth has not yet excluded the required recurrence.}
+
+\next{A nontrivial join from the original island}\label{sec:example}
+Start at $83{,}987{,}887{,}551$, the final match in the search in S. Use the odd states at offsets $4,6,7,28$ of that trajectory. For (\ref{eq:loss}) the origin is the state at 4 and the relative offsets are $0,2,3,24$. Set
+\[
+        H=3\cdot10^{11},\quad M=254,\quad
+        \delta=1/40,\quad n=6.
+\]
+This finite illustration uses a wider tolerance than the small-$\delta$ estimates. The selected shifted origins exceed the search cutoff in the next section.
+
+\fig{1}
+{\small\color{slate}The upper bars show the four intervals clipped to $[450,900]$ billion. The lines mark joins, with widths enlarged for visibility. The lower panels give exact gap weights multiplied by $10^{15}$ at depths 254 through 259. All panels share a vertical scale.}
+
+The three successor delays are $2,1,21$. All four origins meet the tests at all six depths. Their mean raw weight multiplied by $H$ is $2.09420845\ldots$. The fraction missed by this chain averages
+\[
+                 1.36064929214\ldots\times10^{-14}.
+\]
+The direct sum and (\ref{eq:boundary}) agree as rational numbers. Even the delay 21 causes no problem for a six-depth window. This input reaches 1 after 737 divisions.
+
+\next{The original and the persistent averages}\label{sec:search}
+At the smaller scale $H=3\cdot10^{10}$ we scanned all odd $x\le10^{11}$ with $\delta=1/40$. Exactly 64,285 pass the prefix test at depth 150, before any rate condition. Every deeper match must be among these. We evaluated all windows starting at $M=150,\dots,321$ with $n=\floor{M/40}$.
+
+\fig{2}
+{\small\color{slate}Blue gives $H W$ restricted to the scanned origins. Green counts the same weights only for origins qualifying throughout the whole window. Zero values are omitted on the logarithmic axis. The line at 2 is a reference for the asymptotic criterion.}
+
+\begin{center}
+\small
+\begin{tabular}{r r r r r}
+\toprule
+$M$ & Length & All origins, scaled & Fixed list, scaled & List size\\
+\midrule
+150 & 3 & 15,771.733 & 13,419.295 & 25,985\\
+200 & 5 & 601.373 & 446.425 & 857\\
+240 & 6 & 33.825 & 24.895 & 48\\
+277 & 6 & 5.612 & 2.921 & 5\\
+286 & 7 & 2.031 & 1.540 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last exceedance of 2 starts at 286 for the first count and 283 for the fixed list. These are truncated sums. Origins above $10^{11}$ can contribute to both. Neither number supplies an asymptotic cutoff.
+
+\next{Checking every crossing in a fixed slice}\label{sec:numeric}
+Here $3H=9\cdot10^{10}<10^{11}$. Every origin contributing positive length to (\ref{eq:loss}) is in the scan. This gives a complete finite test on this slice even though the original sums on the preceding page are truncated.
+
+\fig{3}
+{\small\color{slate}Each point gives $-\log_{10}\loss$ after maximizing covered weight over qualifying paths. At $M=247$ the deficit rises above 0.37. After $M=277$ no starting interval crosses $h$ throughout a run. The calculation checks all later depths by exhaustion of the prefix survivors.}
+
+\topic{A gap below the spacing near one in double precision}
+At $M=188$, $n=4$, the maximizing origin is $43{,}006{,}996{,}479$. Its first successor is $64{,}510{,}494{,}719$. The two contributing intervals meet the hypotheses of Theorem 6 with $i=0,j=1$. The deficit is exactly
+\[
+    \frac{3H}{4P_1}(\psi_{188}-\psi_{192})
+          =3.16194478370\ldots\times10^{-18}.
+\]
+The calculation uses rational differences. Rounding the covered fraction to a binary64 number before subtracting it from one would give zero. This start reaches 1 in 603 divisions.
+
+\textbf{Scope.} At this one $H$ the finite scan excludes any surviving crossing at later windows for this tolerance. An exceptional orbit whose first permanent record lies above the tested range would escape this calculation.
+
+\next{Verification and sources}\label{sec:refs}
+\topic{What the programs check}
+The \filelink{src/suffix_scan.cpp}{binary residue search} discards a low residue class when its parity prefix violates the gain inequality. At 27 bits each surviving class is lifted through the cutoff, with checked 128-bit arithmetic on large steps. The extra output records all odd starts surviving at depth 150 with their clocks and states. Repeating the search at 29 bits gives the same \filelink{data/average_origins.csv}{sorted list} and identical counts in the earlier closed speed band. These searches use the same program.
+
+The \filelink{src/average.py}{window calculation} replays all survivors. For the original weights it rounds each $H/B_{i,d}$ down in units of $10^{-32}$, then averages and rounds down. The total absolute error per window is below $10^{-26}$. For each crossing it calculates the clipped integrals and maximizes with exact fractions, rounding the final deficit down in the same units in the \filelink{data/average_windows.csv}{table}.
+
+The \filelink{src/check_average.py}{independent replay} uses $K_0=0$ and
+\[
+  K_d=\max(3K_{d-1},2^{s_d}),\qquad
+  K_d/3^d=\max_{1\le j\le d}1/P_j .
+\]
+It intersects lists of qualifying integers and verifies all maximizers with integer enclosures at precision $10^{-44}$. It checks both boundary examples by exact fractions. Integer threshold comparisons use the rational bounds in \filelink{src/check_suffix.py}{the previous checker}. The graphs use rounded values for display only.
+
+\topic{Reproduction}
+{\small
+From the repository root run \texttt{make reproduce-average} for the search and both tables, \texttt{make cross-check-average} for the second split, and \texttt{make average} for the three figures and this note. Run \texttt{python3 src/check\_average.py} to verify the saved results without a full search.}
+
+\topic{Mathematical dependencies}
+{\small
+[1] \Snote, Theorems 8--10, Corollary 11 and Equations (33)--(34) on p.~24. This gives the record criterion, tail bound and original target.
+
+[2] \Rnote, pp.~3 and 9--14, for bounded log correction and the exceptional speed criterion. See its sources for the timing and predecessor estimates.
+
+[3] \Inote, p.~7, and \old{pair-transfer}{Seven remaining words}, p.~28, for the two-block exponent. The new arguments rely on these earlier research notes. The finite checks cannot verify the asymptotic inputs.}
+\end{document}

@@ -2,6 +2,7 @@
 // positive ternary representatives in the closed speed interval.
 // The low-bit tree skips a whole residue class at the first failed prefix.
 #include <cstdint>
+#include <fstream>
 #include <iostream>
 #include <limits>
 #include <stdexcept>
@@ -26,6 +27,9 @@ int bound[D + 1];
 U threes[41];
 int split;
 U limit;
+// Optional replay data. This depth is beyond every allowed binary split.
+constexpr int replay_depth = 150;
+std::ofstream survivors;
 
 void odd_endpoint(U x, Wide y, int d, int s) {
   // For d>40 the height identity and survival imply
@@ -55,6 +59,8 @@ void finish(U a, U y, int d) {
     e += tail;
     z >>= tail;
     while (e <= bound[q]) {
+      if (q == replay_depth && survivors.is_open())
+        survivors << x << ',' << e << ',' << decimal(z) << '\n';
       odd_endpoint(x, z, q, e);
       if (q == D)
         throw std::overflow_error("increase the certified depth");
@@ -89,8 +95,9 @@ void tree(U a, U y, int d, int s) {
 }
 
 int main(int argc, char **argv) {
-  if (argc != 3)
-    throw std::invalid_argument("usage: suffix_scan cutoff split");
+  if (argc != 3 && argc != 4)
+    throw std::invalid_argument(
+        "usage: suffix_scan cutoff split [survivors.csv]");
   limit = std::stoull(argv[1]);
   split = std::stoi(argv[2]);
   if (limit < 1 || limit > 100000000000ULL || split < 1 || split > 30)
@@ -100,7 +107,14 @@ int main(int argc, char **argv) {
   threes[0] = 1;
   for (int d = 1; d <= 40; d++)
     threes[d] = 3 * threes[d - 1];
+  if (argc == 4) {
+    survivors.exceptions(std::ios::failbit | std::ios::badbit);
+    survivors.open(argv[3]);
+    survivors << "origin,divisions_150,odd_state_150\n";
+  }
   tree(0, 0, 0, 0);
+  if (survivors.is_open())
+    survivors.close();
   std::cout
       << "odd_steps,divisions,count,least_anchor,terminal_at_least_anchor\n";
   for (int d = 1; d <= D; d++)

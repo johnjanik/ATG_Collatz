@@ -17,6 +17,7 @@ JOINT_PRODUCT := output/pdf/joint-product.pdf
 QUOTIENTS := output/pdf/quotient-populations.pdf
 HISTORIES := output/pdf/surviving-lifts.pdf
 FORECASTS := output/pdf/quotient-forecasts.pdf
+AVERAGE := output/pdf/average.pdf
 SUFFIX := output/pdf/suffix.pdf
 RECOVERY := output/pdf/recovery.pdf
 ISLAND := output/pdf/island.pdf
@@ -63,7 +64,7 @@ COMPLETIONS := output/pdf/fixed-completions.pdf
 ANCHORS := output/pdf/anchor-translations.pdf
 COMPATIBLE := output/pdf/compatible-suffixes.pdf
 
-.PHONY: suffix reproduce-suffix cross-check-suffix recovery reproduce-recovery island reproduce-island cross-check-island bin-occupancy reproduce-bin-occupancy aggregate-mass reproduce-aggregate-mass reference-ratios reproduce-reference-ratios global-compatibility reproduce-global-compatibility varying-partners reproduce-varying-partners quotient-grids reproduce-quotient-grids tree-differences reproduce-tree-differences rank-trees reproduce-rank-trees matched-carries reproduce-matched-carries triple-carries reproduce-triple-carries separated reproduce-separated odd-queues reproduce-odd-queues carry-windows reproduce-carry-windows parity-residence reproduce-parity-residence divisor-lists reproduce-divisor-lists stride reproduce-stride recurrence reproduce-recurrence collision-energy reproduce-collision-energy cross-histories reproduce-cross-histories stable-bands reproduce-stable-bands key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
+.PHONY: average reproduce-average cross-check-average suffix reproduce-suffix cross-check-suffix recovery reproduce-recovery island reproduce-island cross-check-island bin-occupancy reproduce-bin-occupancy aggregate-mass reproduce-aggregate-mass reference-ratios reproduce-reference-ratios global-compatibility reproduce-global-compatibility varying-partners reproduce-varying-partners quotient-grids reproduce-quotient-grids tree-differences reproduce-tree-differences rank-trees reproduce-rank-trees matched-carries reproduce-matched-carries triple-carries reproduce-triple-carries separated reproduce-separated odd-queues reproduce-odd-queues carry-windows reproduce-carry-windows parity-residence reproduce-parity-residence divisor-lists reproduce-divisor-lists stride reproduce-stride recurrence reproduce-recurrence collision-energy reproduce-collision-energy cross-histories reproduce-cross-histories stable-bands reproduce-stable-bands key-lists reproduce-key-lists joint-support reproduce-joint-support family-frequency reproduce-family-frequency triple-forms reproduce-triple-forms rectangle-pairs reproduce-rectangle-pairs seven-returns reproduce-seven-returns grid-capacity reproduce-grid-capacity bin-returns reproduce-bin-returns pair-transfer reproduce-pair-transfer terminal-cores reproduce-terminal-cores window-fibers reproduce-window-fibers renewal-intervals reproduce-renewal-intervals translation reproduce-translation reading filters reproduce-filters recurring reproduce-recurring bins reproduce-bins scattered reproduce-scattered links reproduce-links completions reproduce-completions anchors reproduce-anchors compatible reproduce-compatible forecasts reproduce-balanced histories reproduce-histories quotients reproduce-quotients joint-product reproduce-height lift-ranks reproduce-lift-ranks carries reproduce-carries shared reproduce-shared check reproduce reproduce-overlap reproduce-profile reproduce-intersections reproduce-lift reproduce-endpoints reproduce-ninth reproduce-sieve reproduce-common reproduce-common-search reproduce-increments increments common ninth note followup cancellation lift endpoints all
 all: check note
 check:
 	$(PYTHON) src/check_collatz.py
@@ -136,6 +137,7 @@ check:
 	$(PYTHON) src/check_island.py
 	$(PYTHON) src/check_recovery.py
 	$(PYTHON) src/check_suffix.py
+	$(PYTHON) src/check_average.py
 
 $(BUILD):
 	mkdir -p $@
@@ -420,7 +422,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 	$(MAKE) reproduce-bin-occupancy
 	$(MAKE) reproduce-island
 	$(MAKE) reproduce-recovery
-	$(MAKE) reproduce-suffix
+	$(MAKE) reproduce-average
 	$(BUILD)/address_moments 22 > $(BUILD)/address_counts.csv
 	$(BUILD)/count_windows 34 > $(BUILD)/window_counts.csv
 	$(PYTHON) src/compare_data.py
@@ -429,17 +431,39 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average
+
+reproduce-average: reproduce-suffix
+	$(PYTHON) src/average.py $(BUILD)
+	cmp data/average_origins.csv $(BUILD)/average_origins.csv
+	cmp data/average_windows.csv $(BUILD)/average_windows.csv
+	$(PYTHON) src/check_average.py
+
+cross-check-average: cross-check-suffix
+	echo origin > $(BUILD)/average_origins_second.csv
+	tail -n +2 $(BUILD)/survivors_second.csv | cut -d, -f1 | LC_ALL=C sort -n >> $(BUILD)/average_origins_second.csv
+	cmp data/average_origins.csv $(BUILD)/average_origins_second.csv
+
+$(BUILD)/average-figures.pdf: src/plot_average.py data/average_windows.csv | $(BUILD)
+	$(PYTHON) src/plot_average.py
+
+average: $(AVERAGE)
+
+$(AVERAGE): note/average.tex $(BUILD)/average-figures.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/average.pdf $@
 
 reproduce-suffix: $(BUILD)/suffix_scan | $(BUILD)
-	$(BUILD)/suffix_scan 100000000000 27 > $(BUILD)/suffix_scan.csv
+	$(BUILD)/suffix_scan 100000000000 27 $(BUILD)/survivors.csv > $(BUILD)/suffix_scan.csv
 	cmp data/suffix_scan.csv $(BUILD)/suffix_scan.csv
 	$(PYTHON) src/suffix_cells.py $(BUILD)
 	cmp data/suffix_cells.csv $(BUILD)/suffix_cells.csv
 	$(PYTHON) src/check_suffix.py --compiled
 
 cross-check-suffix: $(BUILD)/suffix_scan | $(BUILD)
-	$(BUILD)/suffix_scan 100000000000 29 > $(BUILD)/suffix_scan_second.csv
+	$(BUILD)/suffix_scan 100000000000 29 $(BUILD)/survivors_second.csv > $(BUILD)/suffix_scan_second.csv
 	cmp data/suffix_scan.csv $(BUILD)/suffix_scan_second.csv
 
 $(BUILD)/suffix-figures.pdf: src/plot_suffix.py data/suffix_scan.csv data/suffix_cells.csv | $(BUILD)
