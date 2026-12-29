@@ -1,0 +1,483 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The Collatz solenoid and its branches},pdfsubject={Marked integers, tree distances and continuous maps}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}The Collatz solenoid and its branches}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Arithmetic geometry of the shortcut map}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/solenoid-figures.pdf}\par}
+\newcommand{\old}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/1e0292393689bead0063655b6377f4f59254d1c8/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\BT}{\mathcal T}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\done}{\hfill$\square$}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\rank}{rank}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}The Collatz solenoid and its branches\par}
+{\sffamily\large\color{sea}What the two ATG trees determine once the integers are marked\par}
+
+\callout{\textbf{The geometric claim.} Equip the binary and ternary residue trees with the same integer labels. Suspend simultaneous addition of one with return time one. The resulting space is canonically the $(2,3)$-adic solenoid. Each affine branch extends to an automorphism followed by a translation. The Collatz rule acts on a transversal by choosing a branch.}
+
+\topic{An example with three halvings}
+Use the shortcut $T(n)=n/2$ for even $n$ and $(3n+1)/2$ for odd $n$. The chronological word $110$ gives $(9n+5)/8$. This is a map between two circles. The integer inputs that land on integer outputs have a specific address on each circle.
+\fig{1}
+{\small\color{slate}\textbf{Figure 1.} Ticks mark the integers. The eight dots on the right are the images of the eight input ticks. Only the green pair meets both grids. The complete set of integer pairs is $(3+8t,4+9t)$, $t\in\Z$. The marked start 19 follows $19,29,44,22$.}
+
+\topic{A limitation with a sharp bound}
+One continuous self-map of the connected solenoid can agree with $T^k$ on at most $2^{-k}\binom{k}{\floor{k/2}}$ of the positive integers in upper density. This bound is attained. Covering every mark requires exactly $k+1$ continuous maps. The proof on pp.~\pageref{sec:rigid}--\pageref{sec:fit} uses the single real slope of a continuous map up to bounded displacement.
+
+{\small\color{slate}This note develops John Janik's proposed solenoid model. Theorem 14 computes the dimension of translations meeting the recurrence test of [2, Eq.~(54)]. Unrestricted first-wrap vanishing remains open.}
+
+\next{Why the finite spaces are circles}\label{sec:circle}
+Write $K=\Z_2\times\Z_3$, $\Lambda=\Z[1/6]$, $N=2^m3^j$ and $\TT_N=\R/N\Z$. Use the same signs for the three coordinates of a diagonal translation. If $b,z$ are residues at these depths, write $a_N(b,z)$ for their common class modulo $N$.
+
+\topic{Proposition 1 \quad The marked suspension}
+The finite quotient and its projection are
+\begin{equation}
+ \frac{\R\times\Z/2^m\Z\times\Z/3^j\Z}{\Delta\Z}
+       \ \simeq\ \TT_N,\qquad
+ [r,b,z]\longmapsto a_N(b,z)-r\bmod N .                     \label{eq:circle}
+\end{equation}
+Indeed subtracting a diagonal representative of $a_N$ leaves both residues zero. The residual ambiguity in the real coordinate is exactly $N\Z$. Increasing a depth gives a cover of degree 2 or 3. Taking the inverse limit gives
+\begin{equation}
+ \Sigma=\varprojlim_N\TT_N
+ \ \simeq\ \frac{\R\times K}{\Delta\Z}
+ \ \simeq\ \frac{\R\times\Q_2\times\Q_3}{\Delta\Lambda}.       \label{eq:model}
+\end{equation}
+For the first identification choose the real coordinate using the circle of period one. The remaining compatible residues give a unique pair in $K$ for that choice. For the second, subtract a diagonal element of $\Lambda$ to put both finite coordinates in their integer rings. Clear the two denominators and use CRT. The elements of $\Lambda$ integral at both primes form $\Z$. These continuous identifications are homeomorphisms by compactness and Hausdorffness. \done
+
+Write $p_N$ for (\ref{eq:circle}) on $\Sigma$. Identify $K$ with $\ker p_1$ via $[0,b,z]$. Orient the real leaf by
+\begin{equation}
+ \ell(t)=[-t,0,0],\qquad p_N\ell(t)=t\bmod N,\qquad
+ \ell(n)=[0,n,n]\quad(n\in\Z).                                \label{eq:leaf}
+\end{equation}
+The injective leaf $\ell(\R)$ is dense since it surjects onto every finite circle. Its intersection with $K$ is exactly $\ell(\Z)$. Positive integers are successive returns on the positive ray. The flow $q\mapsto q+\ell(t)$ has first return $z\mapsto z+(1,1)$ on $K$ after one unit of time.
+
+\next{When is the solenoid forced?}\label{sec:unique}
+Simultaneous precision tests on integer labels give the neighborhoods $2^m3^j\Z$ of zero. The completion for these tests is $K$ by CRT. What completions are possible once a real direction is added?
+
+\topic{Theorem 2 \quad Uniqueness up to the first return}
+Suppose $X$ is a compact Hausdorff group, $L:\R\to X$ a continuous homomorphism with dense image and $\iota:K\to X$ a continuous injective homomorphism with $L(n)=\iota(n,n)$ for all integers $n$. Then $X$ is isomorphic to $\Sigma$. More precisely there is a unique integer $q\ge1$, prime to 6, such that in suitable coordinates
+\begin{equation}
+         L(t)=\ell(qt),\qquad \iota(b,z)=[0,qb,qz],
+           \qquad L^{-1}(\iota K)=q^{-1}\Z.                  \label{eq:unique}
+\end{equation}
+The primitive return assumption $L^{-1}(\iota K)=\Z$ gives $q=1$ and a unique isomorphism respecting the data.
+
+\textbf{Proof.} Density of the abelian image makes $X$ abelian. The closed subgroup $L^{-1}(\iota K)$ contains $\Z$ and cannot equal $\R$, since $K$ is totally disconnected and $L(1)\ne0$. Thus it is $q^{-1}\Z$. The element $\iota^{-1}L(1/q)$ solves $qz=(1,1)$ in $K$, so $q$ is prime to 6.
+
+The map $\Psi[r,b,z]=\iota(b,z)-L(r)$ is well defined on $\Sigma$ and onto by compactness and density. Each real coordinate $r\bmod1$ from $q^{-1}\Z/\Z$ gives exactly one kernel point, so $|\ker\Psi|=q$. Multiplication by $q$ on $\Sigma$ is onto by division upstairs, and its kernel $\Delta(q^{-1}\Lambda)/\Delta\Lambda$ has order $q$ since $\Lambda/q\Lambda\simeq\Z/q\Z$. Every element of $\ker\Psi$ is killed by $q$, so the kernels coincide. Hence $X\simeq\Sigma$ by sending $\Psi(w)$ to $qw$, as claimed. Density gives uniqueness. \done
+
+The group and dense real homomorphism are hypotheses. The integer probes alone cannot rule out intermediate returns. For example, both $q=1$ and $q=5$ preserve every shared bit and trit of the marked return sequence in their respective coordinates.
+
+
+\next{A branch must retain its translation}\label{sec:lift}
+Let $B=2^k$, $P=3^a$, $u=P/B$ and $v=C/B$ with $C\in\Z$. The proposed branch on the real leaf is $f(t)=ut+v$. Since $u\Lambda=\Lambda$, multiplication by $u$ is a group automorphism of $\Sigma$.
+
+\topic{Theorem 3 \quad The unique continuous lift from the real leaf}
+The extension of $f$ is
+\begin{equation}
+ \boxed{\ F_f(q)=u q+\ell(v),\qquad
+ F_f[r,b,z]=[ur,ub+v,uz+v]=[ur-v,ub,uz].\ }                 \label{eq:lift}
+\end{equation}
+These coordinates are in the localized model in (\ref{eq:model}). The formulas differ by $\Delta v$. They give $F_f\ell(t)=\ell(f(t))$ and $F_fF_g=F_{f\circ g}$. Uniqueness follows by density. Putting $+v$ in \emph{all three} coordinates adds $\Delta v=0$ in the quotient. That operation loses the constant.
+
+At every precision $N$ the diagram is given by
+\begin{equation}
+             p_{PN}F_f(q)=\frac{P\,p_{BN}(q)+C}{B}
+                                    \pmod{PN}.               \label{eq:trade}
+\end{equation}
+Changing a representative by $BN$ changes the answer by $PN$. Equality holds on the dense leaf, hence everywhere. This is a degree-one affine map from the circle of circumference $BN$ to that of circumference $PN$. The individual refinements of either circle are the covering maps. \done
+
+\topic{The exact intersection with the transversal}
+Put $\xi=-P^{-1}C\bmod B$ and $\zeta=B^{-1}C\bmod P$, using the single zero class at modulus one. Then
+\begin{align}
+ K\cap F_f^{-1}K&=(\xi+B\Z_2)\times\Z_3,\nonumber\\
+ K\cap F_f K&=\Z_2\times(\zeta+P\Z_3).                         \label{eq:exchange}
+\end{align}
+At real coordinate zero there is no nonzero diagonal adjustment that keeps it zero. Thus the first condition is binary integrality, the second ternary integrality of the inverse. The branch maps the first box bijectively onto the second. For a general piecewise rule there can be additional restrictions on which points use the branch.
+
+\next{The ATG distances are tree displacements}\label{sec:trees}
+Use the ball model of the Bruhat--Tits tree $\BT_p$ [4]. A vertex is a ball $b+p^h\Z_p$ in $\Q_p$ for $h\in\Z$. Its parent has the same center and depth $h-1$. The subtree below $\Z_p$ is the usual residue tree. Give an edge length $\log_2 p$ and use the sum of the two tree distances. Put $o=(\Z_2,\Z_3)$ and let $g_w$ act by $t\mapsto(Pt+C)/B$ in the two fields for a branch $w$.
+
+\topic{Theorem 4 \quad The forward and inverse probes}
+For the two-site ATG probes of [1, Theorem 1],
+\begin{equation}
+ \boxed{\ D^+(w,w')=d(g_w o,g_{w'}o),\qquad
+ D^-(w,w')=d(g_w^{-1} o,g_{w'}^{-1}o).\ }                   \label{eq:trees}
+\end{equation}
+Indeed the two images are
+\begin{align}
+ g_w o&=(2^{-k}\Z_2,\ \zeta+3^a\Z_3),\nonumber\\
+ g_w^{-1} o&=(\xi+2^k\Z_2,\ 3^{-a}\Z_3).                    \label{eq:balls}
+\end{align}
+The unrestricted component in each row lies on the chain of ancestors of its root. For two words let $r_2,r_3$ count the common initial bits and trits of the respective addresses, least significant first. With $\alpha=\log_2 3$ the distances are
+\begin{align}
+ d(g_w o,g_{w'}o)&=|k-k'|+\alpha(a+a'-2r_3),\nonumber\\
+ d(g_w^{-1} o,g_{w'}^{-1}o)&=k+k'-2r_2+\alpha|a-a'|.          \label{eq:dists}
+\end{align}
+
+\topic{How the measurements are made}
+Use the matrices $M_w=\left(\begin{smallmatrix}P&C\\0&B\end{smallmatrix}\right)$ and $\adj M_w$ on $G=(\Z/L\Z)^2$, where $L$ is a common multiple of the determinants. For their respective images $U_w^+,U_w^-$ the equality matrix $J_U(s,t)=\ind_{\{s-t\in U\}}$ has rank $[G:U]$. The price is $H(U)=\log_2\rank J_U$ at two sites a unit apart. Joint measurement on the same labels gives $J_{U\cap V}$ by entrywise multiplication.
+
+\newpage
+For either sign set $D^\pm=2H(U_w^\pm\cap U_{w'}^\pm)-H(U_w^\pm)-H(U_{w'}^\pm)$. On the primary components, the conditions on $(s,t)$ are
+\[
+\begin{array}{c|cc}
+ & 2 & 3\\ \hline
+ U_w^+ & t=0\bmod B & s=\zeta t\bmod P\\
+ U_w^- & s=\xi t\bmod B & t=0\bmod P .
+\end{array}
+\]
+Two slopes at depths $m,n$ sharing $r$ digits force divisibility of $t$ by $p^{\min(m,n)-r}$ and specify $s$ modulo $p^{\max(m,n)}$. Their joint index is $p^{m+n-r}$. Two zero conditions on $t$ have index $p^{\max(m,n)}$. Each single rank is $BP$. Substituting gives (\ref{eq:dists}), proving (\ref{eq:trees}). \done
+
+\topic{What the marks add}
+For the shortcut map a word of length $k$ fixes exactly one input class modulo $2^k$. Indeed extending an input by $2^k$ changes the state after the word by $3^a$, toggling the next parity. The two extensions therefore realize different next bits. Induction proves the claim. Consequently the domain in (\ref{eq:exchange}) is exact for this map. Every word with $a>0$ has $C$ prime to 3 by its last odd step. Its output lies in the unit subtree. With unrestricted lengths all units occur [1, p.~4]. The full ternary tree is the ambient tree.
+
+The unmarked ranks fix shared depths, up to permutations of children. A reference at the integer $n$ fixes the zero of the binary price increment
+\[
+               k-\min(k,\nu_2(\xi-n)).
+\]
+There is a corresponding ternary reference. With the marked addresses one obtains $C=B\zeta-P\xi\bmod BP$. For a shortcut word with ones at $0\le t_1<\cdots<t_a<k$,
+\begin{equation}
+  \frac C{BP}=\sum_{i=1}^a 2^{t_i-k}3^{-i}
+                  \le 2^{-a}-3^{-a}<1 .                     \label{eq:constant}
+\end{equation}
+Here $t_i\le k-a+i-1$. Thus reduction to $[0,BP)$ recovers the actual translation. The synchronization of integer addition and the unit return time in Proposition 1 specify the suspension. The rank distances alone do not specify this choice.
+
+
+\topic{A single relation on the connected space}
+Let $\widehat T$ choose the shortcut branch on $K$ by binary parity. The induction above implies the exact identity
+\begin{equation}
+ \operatorname{graph}(\widehat T^k)=(K\times K)\cap
+                \bigcup_{|w|=k}\operatorname{graph}(F_w).    \label{eq:graph}
+\end{equation}
+In particular membership at the two ends already enforces every intermediate parity. This conclusion uses the shortcut branch structure. The affine form by itself need not specify the allowable words.
+
+\next{The product formula and the height slice}\label{sec:slice}
+The three absolute values of a branch multiplier satisfy
+\begin{equation}
+ |u|_\infty=\frac{3^a}{2^k},\qquad |u|_2=2^k,\qquad
+ |u|_3=3^{-a},\qquad \prod_{v=\infty,2,3}|u|_v=1.           \label{eq:product}
+\end{equation}
+The affine lift preserves product Haar measure on the three fields and normalized Haar measure on $\Sigma$. The real exponent $a\log 3-k\log 2$ is determined by the two tree depths. It can have either sign and is never zero for a nonempty shortcut word. The real direction is tangent to the leaves. It need not be dynamically neutral or even intermediate in expansion rate. For an all-even word the ternary direction is neutral.
+
+\topic{The trees with all their vertices}
+In the upper half-plane use $h_\infty(x+iy)=\log y$. Regard $x+iy$ as an interval with center $x$ and length $y$. Put $h_p(B_p)=\log\operatorname{rad}(B_p)$ and interpolate linearly on tree edges. The metric weights in (\ref{eq:trees}) use base two, a common change of units. In $\mathbb H^2\times\BT_2\times\BT_3$ use the slice
+\begin{equation}
+              \mathcal H=\{h_\infty+h_2+h_3=0\}.             \label{eq:slice}
+\end{equation}
+Positive real dilations and real translations are isometries of $\mathbb H^2$. Affine maps of $\Q_p$ preserve inclusion and adjacency of balls. The height changes are the logs in (\ref{eq:product}). The action preserves every level of the sum and hence the zero level through the basepoint. Preserving a level does not force every orbit to start on it.
+
+The height constraint determines $y$ from the two tree points. Thus $\mathcal H$ is homeomorphic to $\R\times\BT_2\times\BT_3$, a three-dimensional branched space. At root heights the real interval has length one. The input box of (\ref{eq:exchange}) has height $y=B$ and its output has $y=P$. This recovers the periods of the two circles in (\ref{eq:trade}) at $N=1$.
+
+\next{How the two geometric models fit together}\label{sec:bridge}
+\topic{Proposition 5 \quad The circle at a pair of vertex levels}
+At ball depths $m,j\ge0$ the slice has $y=2^m3^j=N$. The quotient of that level by simultaneous translations is
+\begin{equation}
+ \frac{\R\times(\Q_2/2^m\Z_2)\times(\Q_3/3^j\Z_3)}
+       {\Delta\Lambda}\ \simeq\ \TT_N .                      \label{eq:bridge}
+\end{equation}
+To see this, translate both centers into their integer rings as in Proposition 1. The residual translation group is $\Z$. The resulting quotient is precisely (\ref{eq:circle}). Passing to parent balls with the real center fixed and the height adjusted gives the reduction maps of the two towers. The inverse limit of these level quotients recovers $\Sigma$. \done
+
+There are two actions to distinguish. The diagonal affine action of $\Lambda\rtimes\langle 2,3\rangle$ preserves the slice but loses translations upon quotienting. The isometry that induces (\ref{eq:lift}) acts by $r+iy\mapsto u(r+iy)$ on the upper half-plane and $B_p\mapsto uB_p+v$ on each tree. It normalizes $\Delta\Lambda$. Its change in vertex depths is $(-k,+a)$, giving exactly (\ref{eq:trade}) from $(m+k,j)$ to $(m,j+a)$.
+
+\topic{Which manifold claim follows?}
+The space $\Sigma$ is a compact connected one-dimensional lamination. Connectedness follows from the dense real leaf. Over any small arc of $\TT_1$ the projection is a product of an interval with $K$, a Cantor space. There is no connected open neighborhood inside such a chart, so $\Sigma$ itself cannot be a manifold. This argument concerns the specified inverse limit. A manifold can contain a Cantor set or a solenoid. For example, the cofinal tower of degree-six covers has the usual realization by nested solid tori winding six times with shrinking cross sections.
+
+Replacing both trees by upper half-planes gives the smooth slice in $(\mathbb H^2)^3$ with $y_1y_2y_3=1$. It is a five-dimensional solvable Lie group $\R^3\rtimes\R^2$. A lattice quotient gives a solvmanifold, for instance from the integer ring and totally positive units of a totally real cubic field [5].
+
+\next{Why a continuous map has only one slope}\label{sec:rigid}
+The two shortcut domains are clopen in $K$, so $\widehat T$ is continuous there. We now allow an \emph{arbitrary} continuous map on the entire solenoid and ask how many labels it can get right.
+
+\topic{Lemma 6 \quad A real displacement formula}
+Every continuous map $H:\Sigma\to\Sigma$ has the form
+\begin{equation}
+             H(q)=q_0+\lambda q+\ell(h(q)),\qquad
+        \lambda\in\Lambda,\quad h:\Sigma\to\R\ \text{continuous}.
+                                                               \label{eq:rigid}
+\end{equation}
+The slope $\lambda$ is unique.
+
+\textbf{Proof.} Regard $p_1H$ as a circle-valued function. Approximate it uniformly within $1/4$ in complex absolute value by a continuous complex function factoring through some $p_N$. This follows from Stone--Weierstrass since these functions contain constants, are closed under conjugation, separate points and form an algebra by taking common refinements. Normalize the approximant to modulus one. Its ratio with the original function lies in an open semicircle and admits a continuous real argument.
+
+A map from $\TT_N$ to $\TT_1$ has the form $t\mapsto d t/N+h_0(t)\bmod1$ for an integer degree $d$ and a continuous $N$-periodic real $h_0$, by lifting to $\R$. Since $d\,p_N(q)/N=p_1((d/N)q)\bmod1$ on the dense leaf, the identity holds everywhere. Absorbing the argument into $h$ gives
+\[
+                H(q)-(d/N)q-\ell(h(q))\ \in K .
+\]
+This continuous remainder is constant because $\Sigma$ is connected and $K$ totally disconnected. Two such formulas restricted to $q=\ell(t)$, after subtracting their values at zero, give a linear function of $t$ equal to a bounded one by injectivity of $\ell$. The slopes agree. \done
+
+If $H(q)=u q+\ell(v)$ for points $q\in K$ with $u\ne\lambda$, there are only finitely many such points. Multiply the equality by an integer $D>0$ with $D(u-\lambda)$ integral. Then $D(u-\lambda)q=Dq_0+\ell(D(h(q)-v))$. Projecting by $p_1$ fixes the bounded real argument modulo one. It has finitely many choices and multiplication by a nonzero integer is injective on $K$.
+
+\topic{How many affine graphs are needed?}
+Within maps of the form $q\mapsto u q+v_0$ with $u\in\Lambda$, all $2^k$ graphs in (\ref{eq:graph}) are needed to cover all marks. Agreement on infinitely many labels of one word forces its slope by the argument above and then its translation by subtraction. At each fixed slope distinct words have distinct offsets, since the offset determines the input class.
+
+\next{A sharp obstruction to a global rule}\label{sec:fit}
+\topic{Theorem 7 \quad Optimal agreement with the marked integers}
+Fix $k\ge1$. Among continuous $H:\Sigma\to\Sigma$ the largest upper natural density of $n\ge1$ with $H(\ell(n))=\ell(T^k(n))$ is
+\begin{equation}
+           \boxed{\ 2^{-k}\binom{k}{\floor{k/2}}
+                      \ \sim\ \sqrt{2/(\pi k)}.\ }             \label{eq:sharp}
+\end{equation}
+The same optimum holds for Haar measure of agreement with $\widehat T^k$ on $K$. A family of continuous maps that covers all labels needs exactly $k+1$ members, when the member used may depend on the label.
+
+\textbf{Proof.} Each of the $2^k$ words occurs on one residue class of density $2^{-k}$ and the same Haar mass. Its slope is $3^a/2^k$. By Lemma 6 a single $H$ can agree on infinitely many points only at one value of $a$. Exactly $\binom{k}{a}$ classes have that slope. This proves the upper bound and the necessity of all $k+1$ slopes.
+
+For each $a$ define a continuous real function $h_a$ on $\TT_{2^k}$ by assigning the correct offset $C_w/2^k$ at each integral tick of weight $a$, zero at the other ticks and interpolating linearly around the circle. Then
+\[
+              H_a(q)=(3^a/2^k)q+\ell(h_a(p_{2^k}q))
+\]
+agrees on every class of that weight. This proves both sharpness claims. \done
+
+\fig{2}
+{\small\color{slate}\textbf{Figure 2.} At twelve shortcuts the best single map agrees on $924/4096$, about $22.56\%$. For one shortcut the maximum is $1/2$.}
+
+\next{Can the connected geometry tell 1 from 5?}\label{sec:class}
+For a nonzero integer $c$ consider the two \emph{ordered global branches}
+\[
+            A(q)=q/2,\qquad B_c(q)=(3/2)q+\ell(c/2).
+\]
+When $c$ is prime to 6, multiplying both coordinates of $K$ by $c$ gives a homeomorphism conjugating the transversal rules with constants 1 and $c$. It multiplies all the finite addresses by a unit. This explains the indistinguishability of the unmarked probes in [1]. On $\Sigma$ multiplication by 5 has a kernel of order five.
+
+\topic{Theorem 8 \quad Classification of the ordered lifts}
+For nonzero integers $c,d$, a homeomorphism carrying $(A,B_c)$ to $(A,B_d)$ by conjugacy exists exactly when
+\begin{equation}
+                       d/c\in\{\pm 2^r3^s:r,s\in\Z\}.        \label{eq:class}
+\end{equation}
+When it exists, it is multiplication by $d/c$.
+
+\textbf{Proof.} Write $\tau_v(q)=q+\ell(v)$. A direct multiplication gives
+\begin{equation}
+             A^{-2}(B_c A)(A B_c)^{-1} A^2=\tau_c .          \label{eq:comm}
+\end{equation}
+A conjugacy $H$ fixes zero, the sole fixed point of $A$. It intertwines translations by $c$ and $d$. By commuting with $A$, it sends $\ell(cn/2^j)$ to $\ell(dn/2^j)$ for all integers $n$ and $j\ge0$. The dyadic rationals are dense on the real line. The line is dense in $\Sigma$, so $H\circ[c]=[d]$ everywhere, where $[c]$ means multiplication by $c$.
+
+The kernel of $[c]$ in the localized quotient is $\Delta(c^{-1}\Lambda)/\Delta\Lambda$, of size the factor of $|c|$ left after removing 2 and 3. The map is onto by division on the covering space. Bijectivity of $H$ forces equality of the two kernels, giving (\ref{eq:class}). Conversely this unit acts invertibly and conjugates both branches. Surjectivity of $[c]$ proves uniqueness. \done
+
+In particular the pair for 1 and the pair for 5 are topologically distinct on the connected space. With the real unit fixed, (\ref{eq:comm}) reads off the constant itself. For $c=1$ the branches generate the unit return of Proposition 1.
+
+The factor of five has the meaning predicted by Theorem 2. Using the real parameter $L(t)=\ell(5t)$ and the marks $\iota(b,z)=[0,5b,5z]$, the lifted pair with constant 5 acts on these rescaled labels just as the pair with constant 1 acts on the primitive labels. Its flow returns to $K$ five times per unit. This explains which extra measurement distinguishes the systems.
+
+
+\next{Which probability does the rule preserve?}\label{sec:measure}
+Let $m_p$ be normalized Haar measure on $\Z_p$ and $m=m_2\times m_3$ on $K$. In the even branch, a box of mass $1/2$ maps onto all of $K$. In the odd branch the other half maps onto $\Z_2\times(2+3\Z_3)$. Each image receives uniform measure within that box. Thus
+\begin{equation}
+        \frac{d\widehat T_*m}{dm}(b,z)
+                =\tfrac12+\tfrac32\ind_{\{z\equiv2\bmod3\}} . \label{eq:haar}
+\end{equation}
+The selected rule is surjective and two-to-one on the odd image. Its measure law differs from that of each global branch.
+
+\topic{Theorem 9 \quad The stationary lift of fair binary parity}
+There is exactly one $\widehat T$-invariant probability with binary marginal $m_2$. It is $m_2\times\nu$, where $\nu$ is the law on $\Z_3$ of
+\begin{equation}
+ Z=\sum_{r\ge1}3^{r-1}2^{-(G_1+\cdots+G_r)},\qquad
+ \Prob(G_i=t)=2^{-t}\quad(t\ge1)                              \label{eq:tao}
+\end{equation}
+for independent $G_i$. Its reductions are the Syracuse random variables of Tao [6], up to choice of chronological order.
+
+\textbf{Proof.} Binary parity words have their uniform distribution at every depth under $m_2$. Conditional on either first bit $e$, the next binary state is again Haar. The ternary map is $z\mapsto(3^e z+e)/2$. In an independent fair past the distances back to successive ones are the partial sums of the $G_i$. Expanding the ternary affine composition gives (\ref{eq:tao}), converging since the $r$th term has norm $3^{1-r}$. Appending a fresh fair bit preserves this law and leaves the new binary state independent of it.
+
+Couple any initial law with binary marginal $m_2$ to this stationary law by sharing the binary coordinate and drawing the stationary ternary coordinate independently. After $s$ steps their ternary difference is divisible by $3^{W_s}$, where $W_s$ counts the ones. In particular the total variation distance on the binary coordinate together with $j$ trits is at most $\Prob(\operatorname{Bin}(s,1/2)<j)$. Let $s$ tend to infinity for each $j$ to obtain uniqueness. \done
+
+\next{From a distribution to a marked starting integer}\label{sec:finite}
+Let $n$ be uniform on $1,\ldots,N$ and continue the shortcut map even after reaching 1. Compare the first $i$ bits and $j$ trits of $T^s(n)$ with the corresponding marginal of $m_2\times\nu$. Put $D=2^{s+i}$ and $r=N\bmod D$. Their total variation distance is at most
+\begin{equation}
+              \frac{r(D-r)}{ND}
+                          +\Prob(\operatorname{Bin}(s,1/2)<j). \label{eq:tv}
+\end{equation}
+Indeed, the first term is the exact distance from uniformity of the initial binary residue modulo $D$. Couple it maximally to a Haar input. When the residues agree we have the same $s$ parity bits and the same $i$ output bits by the integer branch equation. If the Haar word has at least $j$ ones we also have the same $j$ output trits, regardless of the initial ternary coordinates. This proves (\ref{eq:tv}).
+
+This argument only pays for the input bits. For fixed $i,j$ it gives convergence if $s\to\infty$ and $2^s=o(N)$. When $s\sim20\log_2 N$ the first term tends to one. The estimate gives no mixing conclusion at the first wrap.
+
+\topic{The precise orbit question in the solenoid}
+On an ordinary orbit let $E,O$ count divisions and odd steps before 1 or a repeat. For any integer rule $k\sim20\log_2 N$, let $b_k$ be nearest $k/\log_2 3$. Unrestricted first-wrap vanishing means that the probability of any visit with
+\[
+                  k\le E<2k,\qquad -30\le O-b_k E/k<0
+\]
+tends to zero for every such rule under the uniform sample above.
+Write $\alpha=\log_2 3$, $c_0=2/(2-\alpha)$ and define
+\begin{equation}
+ I=\left[\frac{1+1/(40-c_0)}{\alpha},
+         \frac{1+1/(20-c_0)}{\alpha}\right]
+      =[0.648863\ldots,0.672489\ldots].                      \label{eq:critical}
+\end{equation}
+For a fixed positive mark $\ell(n)$ consider its empirical probabilities
+\[
+       \mu_{s,n}=\frac1s\sum_{t=0}^{s-1}
+                        \delta_{\widehat T^t\ell(n)} .
+\]
+By the first-wrap criterion [3, Theorem 7], unrestricted vanishing is equivalent to the absence, for every fixed $n>0$, of any weak limit point $\mu$ with $\mu(\{b\text{ odd}\})\in I$. Here the parity condition concerns the binary coordinate. The probabilities live on the compact transversal and all such limits are invariant.
+
+\newpage
+\topic{Why the criterion transfers}
+The clopen parity indicator integrates to $W_s(n)/s$ against $\mu_{s,n}$. Any limit in $I$ implies an unbounded orbit by $T^s(n)\ge n3^{W_s(n)}/2^s$. Thus the orbit has no repeats and tends to infinity. On such an orbit,
+\begin{equation}
+ \frac{\log_2 T^s(n)}{s}=\alpha\frac{W_s(n)}s-1+o(1).         \label{eq:slope}
+\end{equation}
+Indeed the additive correction per odd step is $\log_2(1+1/(3T^t(n)))$, tending to zero. In either direction, the interval of limiting growth rates in [3] now gives (\ref{eq:critical}) by compactness. The conversion uses the earlier reduction from positive-density hits. It does not assume typicality of a fixed mark.
+
+Invariant probabilities with these frequencies exist. In the construction of Theorem 9 choose independent bits of bias $\rho\in I$ in past and future and replace the waiting law by $\rho(1-\rho)^{t-1}$. The future specifies one binary point by parity coding. The past gives the ternary series. Their joint law is invariant and has odd mass $\rho$. The uniform probability on the negative cycle $-5,-7,-10$ also has odd mass $2/3\in I$.
+
+\topic{Proposition 10 \quad A restriction on shadowing the negative cycle}
+Suppose a positive orbit follows the same parity word as a phase of that cycle for its last $L$ shortcuts through time $s$, with $a$ ones. If $x_t=T^t(n)$ and $y_t$ labels the matching negative cycle, then
+\[
+        2^L(x_s-y_s)=3^a(x_{s-L}-y_{s-L}),\qquad
+        3^{\floor{2L/3}}\le 3^a\le x_s+10 .
+\]
+The first identity follows by cancellation of the common affine translation. Since $2^L$ is prime to 3, $3^a$ divides the nonzero terminal gap. The cycle repeats the parity word $110$ up to rotation. Along any sequence with $W_s(n)/s\to 2/3$, (\ref{eq:slope}) therefore gives
+\begin{equation}
+     \limsup \frac Ls\le 1-\frac{3}{2\log_2 3}
+                               =0.053605\ldots .             \label{eq:shadow}
+\end{equation}
+This bounds a single terminal match. It leaves open the accumulation of many shorter matches. \done
+
+\next{Both limiting behaviors in every finite cell}\label{sec:dense}
+The input $19$ in Figure 1 and the signed input $-5$ have the same location on the circle of period 24. They share three bits and one trit. The positive start reaches 1 after fourteen shortcuts. The negative start returns to itself after three. This coincidence extends to every finite precision.
+
+\topic{Theorem 11 \quad Density of marked preimages}
+Fix any binary and ternary residues at depths $m,j$. For each fixed integer $r$ prime to 3 there are infinitely many ordinary integer labels $x$ with these residues, of the sign of $r$, whose shortcut orbit reaches $r$. In particular, every open cell of $K$ contains infinitely many positive labels reaching 1 and infinitely many negative labels reaching $-5$.
+
+\textbf{Proof.} The binary class prescribes a parity word. Extend it by a one if needed so it contains an odd step. Denote the new word length by $k$, its weight by $a\ge1$ and its translation by $C$. Then $3\nmid C$. Write $z$ for the prescribed ternary residue. Choose $t\ge0$ solving
+\begin{equation}
+           2^{k+t}r\equiv3^a z+C\pmod{3^{a+j}} .             \label{eq:both}
+\end{equation}
+Both sides are units. The powers of 2 exhaust the units at every positive ternary depth. Indeed $\nu_3(4^{3^h}-1)=h+1$ follows by cubing, starting from $4-1=3$. Consequently the order modulo $3^l$ is $2\cdot3^{l-1}$. There are arbitrarily large solutions $t$. Now set
+\begin{equation}
+                   x=\frac{2^{k+t}r-C}{3^a}.                \label{eq:mark}
+\end{equation}
+This is an integer in the required ternary class. Its binary class modulo $2^k$ is $\xi_w$, so the actual first $k$ parities are those of the word. At time $k$ the value is $2^t r$ and $t$ further halvings reach $r$. The sign and distinctness follow for large $t$. \done
+
+This gives a test of the geometric claim. Even the full pair of finite addresses, with the same integer at both, admits both outcomes. The construction lets the size of the representative grow. It gives no exceptional \emph{positive} start by taking a limit through the negative examples.
+
+\next{Equation (54) as an antipodal comparison}\label{sec:antipode}
+Fix a nonempty finite set $F$ of integer labels. To quantify the role of the marking, translate \emph{all} labels by the same $q\in K$, writing $q+F=\{q+\ell(x):x\in F\}$. Keep $q$ fixed across all depths. Set
+\begin{align}
+ C_{s,d}(q)&=\#\{x\in F:W_s(q+\ell(x))=d\},\nonumber\\
+ B_{s,d}(q)&=2C_{s,d}(q)-C_{s-1,d}(q)-C_{s-1,d-1}(q).        \label{eq:excess}
+\end{align}
+At $q=0$ this is the signed excess in [2, Eq.~(53)]. Here $s$ counts shortcuts and $d$ counts odd inputs. For any $j\ge0$, put $h=2^{s-1}3^j$ for $s\ge1$.
+
+\topic{Proposition 12 \quad The last bit is a half-turn}
+On the circle of period $2^s3^j$ the translation by $\ell(h)$ is antipodal. It preserves the $j$ trits and toggles the last measured bit. Exactly,
+\begin{equation}
+           \boxed{\ B_{s,d}(q)=C_{s,d}(q)-C_{s,d}(q+\ell(h)).\ }
+                                                               \label{eq:antipode}
+\end{equation}
+Indeed, for every mark the first $s-1$ parities agree. Just before the last shortcut, the difference between the two states is the diagonal integer $3^{j+W_{s-1}}$, by the affine lift. It is odd, so the last parities are opposite. The two final weights are the previous weight and its successor, in either order. Summing their indicators proves (\ref{eq:antipode}). \done
+
+In circle coordinates the subtraction kills the even Fourier modes and doubles the odd ones. Although these points are antipodal at the tested resolution, $\ell(h)\to0$ in $K$ when both $s$ and $j$ grow. This explains why continuity of a fixed test does not bound the changing test $C_{s,d}$.
+
+\topic{The same block test as in the preceding paper}
+Write $I=[\rho_-,\rho_+]$ as in (\ref{eq:critical}), $J=[v_-,v_+]=[1/\rho_+,1/\rho_-]$, and $L=|F|+\nu_2(|F|!)$. In [2, Eq.~(54)] the test asks whether \emph{every} block of $L$ consecutive depths $d$ inside $[M,M+\floor{\delta M})$ contains some $d$ and $s$ with
+\begin{equation}
+             s/d\in [v_--2\delta,v_++2\delta],
+             \qquad B_{s,d}(q)>0 .                             \label{eq:test}
+\end{equation}
+
+\next{Which translations pass every block?}\label{sec:equiv}
+Let $\mathcal R_F$ be the set of $q\in K$ for which the block test holds at arbitrarily large $M$ for every fixed $0<\delta<0.0015$. No preliminary selection of a new $F$ is made after translation.
+
+\topic{Theorem 13 \quad An exact description}
+A translation $q$ belongs to $\mathcal R_F$ if and only if some $x\in F$ has
+\begin{equation}
+      W_s(q+\ell(x))/s\ \text{with a limit point in }I .       \label{eq:criterion}
+\end{equation}
+\textbf{Necessity.} Let $\delta$ decrease to zero and take successful runs with at least $L$ depths and $M\to\infty$. Positive excess requires $C_{s,d}(q)>0$. Pass to a subsequence using the same mark and a convergent ratio $s/d$. This gives (\ref{eq:criterion}).
+
+\textbf{Sufficiency.} Use the mark in (\ref{eq:criterion}) and write $r_s=s/W_s$ once $W_s>0$. It has a limit point $v\in J$. For each fixed $\delta$ there are arbitrarily late runs as above in which \emph{every} count $d$ is attained at a time $s$ with $|s/d-v|\le1.9\delta$.
+
+Indeed this holds if all late ratios lie in that interval since $W_s$ increases by at most one and tends to infinity. Otherwise there are arbitrarily late downward passages from $r_s\ge u$ to $r_s\le l$ for one of the pairs
+\[
+ (u,l)=(v+1.8\delta,v+0.1\delta)
+       \quad\text{or}\quad(v-0.1\delta,v-1.8\delta).
+\]
+Use the first pair for excursions above the interval and the second for excursions below, using the returns near $v$. Between the last high time $s_0$ and the first low time $s_1$ the ratios are strictly between $l$ and $u$. Since $l<1.7$,
+\[
+      W_{s_1}/W_{s_0}=(s_1/s_0)(r_{s_0}/r_{s_1})
+                       \ge u/l>1+\delta .
+\]
+For large $s_0$ this leaves room for the run starting at $M=W_{s_0}+1$, since $u/l-1-\delta>0$ is fixed. Each required count occurs at an intermediate time.
+
+\newpage
+\topic{Why a second mark cannot cancel every comparison}
+For each block take its final depth $d$ and the time $s$ just obtained. Then $C_{s,d}(q)>0$. The integer argument of [2, Theorem 12] uses only disjoint counts in the fixed list, so it applies to the translated marks. Here are the details.
+
+In layer $i$ list $C_{s-i,d-j}(q)$ for $0\le j\le i$. If all excesses at layers $0\le i<L$ are nonpositive, consecutive rows $a,b$ satisfy $2a_j\le b_j+b_{j+1}$. Consequently row sums are nondecreasing integers from 1 to $|F|$. When consecutive sums agree, both end entries of $b$ vanish and every inequality is an equality. For the row polynomials this gives $2z A_i(z)=(1+z)A_{i+1}(z)$.
+
+If a sum $m$ persists for $t+1$ rows, every coefficient of the last polynomial is divisible by $2^t$. Indeed $(1+z)^t A_{i+t}(z)=2^t z^t A_i(z)$ and one compares coefficients from the constant term up. Thus $2^t\mid m$. There can be at most $\sum_{m=1}^{|F|}(1+\nu_2(m))=L$ rows, contradicting the $L+1$ layers. A positive excess occurs at $(s-i,d-j)$ with $0\le j\le i<L$. This is within the block and changes the ratio by $O_F(1/M)<0.1\delta$ for large $M$. This proves (\ref{eq:test}) and Theorem 13. \done
+
+\topic{What is special about the original mark?}
+For a singleton $F=\{x\}$, Theorem 11 shows that both $\mathcal R_F$ and its complement contain a dense set of integer translations. The negative cycle gives frequency $2/3\in I$. Reaching 1 gives limiting frequency $1/2$ under continuation. Moreover $\mathcal R_F$ is the finite union of the corresponding singleton sets even for larger $F$, by Theorem 13.
+
+For $F$ consisting of positive integers, the question is whether $0\in\mathcal R_F$. Excluding zero for every such finite set is equivalent to unrestricted first-wrap vanishing by p.~\pageref{sec:finite}. Varying the translation tests how representative the original marking is. It does not alter the quantifier for the actual problem.
+
+\next{Size of the recurrent set on the transversal}\label{sec:size}
+Use $d((b,z),(b',z'))=\max(|b-b'|_2,|z-z'|_3)$ and write $h_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$.
+
+\topic{Theorem 14 \quad Dense, Haar null and of explicit dimension}
+For every nonempty finite $F$, $\mathcal R_F$ contains a dense $G_\delta$ subset of $K$ and has Haar measure zero. It is $E_F\times\Z_3$, where
+\begin{equation}
+       \boxed{\ \dim_H E_F=h_2(\rho_-)=0.93507895\ldots,\qquad
+                  \dim_H\mathcal R_F=1+h_2(\rho_-).\ }         \label{eq:size}
+\end{equation}
+These dimensions concern common translations that pass the recurrence test. They do not measure the set of positive Collatz counterexamples.
+
+\textbf{Proof.} Parity coding is an isometry from $\Z_2$ to binary sequences with distance $2^{-r}$ for $r$ common initial symbols. Integer translation preserves this metric. By Theorem 13 the binary set is a finite union of translates of the set with a frequency limit point in $I$. The ternary coordinate is free. Under Haar measure the frequency tends almost surely to $1/2$. In the topology of binary sequences, arbitrarily late averages within any given tolerance of $2/3$ form a dense open condition when one requires a visit past a given time. Intersect these conditions over all times and tolerances $1/l$.
+
+For $1/2<p<\rho_-$, a path in the set before translation has infinitely many prefixes with at least $ps$ ones. At depth $s$ there are at most $(s+1)2^{s h_2(p)}$ such cylinders of diameter $2^{-s}$. In the product each needs at most $3\cdot2^s$ balls at that diameter. Summing these covers over all $s$ beyond an arbitrary cutoff and taking $p\uparrow\rho_-$ proves the upper bounds.
+
+For the reverse bounds take independent parity bits of bias $\rho_-$. Almost surely the frequency tends to $\rho_-$ and the mass of the length-$s$ cylinder is $2^{-s(h_2(\rho_-)+o(1))}$. Independent ternary Haar measure contributes an additional factor comparable to $2^{-s}$. For any exponent below the stated dimension, restrict to a positive-mass set on which the corresponding ball bound holds from a common depth onwards. Summing the bound over covers proves the lower estimate. \done
+
+
+\next{The geometric conclusion and checks}\label{sec:end}
+\callout{\textbf{The object with the data retained} is the solenoid $\Sigma$ with its marked transversal $K$, its oriented unit return, and the restrictions of the affine lifts to their admissible boxes. The tree product realizes the ATG distances before taking level quotients. The selected map acts on $K$. The outstanding question is whether the untranslated positive labels can realize the recurrence in Theorem 13.}
+
+\topic{Reproducible calculations}
+The \href{https://github.com/johnjanik/ATG_Collatz/blob/main/src/check_solenoid.py}{integer checker} tests both constants 1 and 5. For all words through ten bits it checks branch lifts, input classes, multiplicities and 16,376 diagrams of the form (\ref{eq:trade}). It compares 32,512 rank distances through six bits using lattice indices from two-row minors. It verifies the translation word, five kernel points at 25 levels, stationarity through four trits, 540 samples of (\ref{eq:tv}) and 12,285 prefix matches against the negative cycle. It constructs both signs in 819 simultaneous cells, verifies 133,120 antipodal differences and checks the integer argument at 5,098 occupied cells. These are finite checks of the formulas.
+
+Run \texttt{make check-solenoid} for the checks and \texttt{make solenoid} to draw the two vector figures and build this paper.
+
+\topic{Sources and context}
+{\small
+[1] \old{precision}{What the Collatz tensors measure}, pp.~2--8. Rank probes, both trees and integer calibration.
+
+[2] \old{scales}{How much of the scale interval survives?}, pp.~10--13, 25--31. Opposite-end contributions, signed frequencies and the fixed-label question.
+
+[3] \old{recovery}{Descent and recovery}, pp.~2--3 and Theorem 7. The probability in question is that of any visit on the first wrap at $k\sim20\log_2 N$, for a uniform start through $N$, before 1 or repetition.
+
+[4] J.-P.~Serre, \emph{Trees}, Springer, 1980. Lattice and tree geometry. For the adelic dynamics of solenoids see D.~Lind and T.~Ward, \emph{Automorphisms of solenoids and $p$-adic entropy}, Ergodic Theory and Dynamical Systems \textbf{8} (1988), 411--419.
+
+[5] J.~Neukirch, \emph{Algebraic Number Theory}, Springer, 1999, Ch.~I. The smooth comparison uses the Minkowski embedding and Dirichlet's unit theorem.
+
+[6] T.~Tao, \href{https://doi.org/10.1017/fmp.2022.8}{\emph{Almost all orbits of the Collatz map attain almost bounded values}}, Forum of Mathematics, Pi \textbf{10} (2022), e12. The stationary calculation here does not supply the fine-scale mixing and renewal estimates used there.
+}
+\end{document}
