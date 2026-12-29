@@ -1,0 +1,477 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={The conditional law in H},pdfsubject={Synchronized parity words and exact integer quotients}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}The conditional law in H}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Om}{\mathcal W}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/1ae7c0d2958b6db02d00bb1e9b97ec2db895fe80/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\sm}{\smallskip}
+\newcommand{\con}{\mathcal C}
+\newcommand{\rate}{\mathcal R}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}The conditional law in $H$\par}
+{\sffamily\large\color{sea}Window weights, boundary residues and exact integer quotients\par}
+
+\callout{\textbf{At $m=126$, the full synchronization event is empty for distinct starts.} In fact the first two cuts already suffice. No different eligible starts of equal first-half weight can agree modulo $6^{31}$ both at the start and at step 252. This covers $6^{48}$ and all terminal restrictions.}
+
+\topic{Two questions about a model}
+The numerical study [1] found a repeatable change in the cost of testing a two-bit letter when the same two histories agree modulo six at every continuation cut. Much of the change was predicted by retaining the individual window weights, incoming bits and outgoing trits. Does that prescription give the distribution for actual starts? Does the prescription still have pairs to describe at much higher resolution?
+
+\begin{itemize}
+\item \textbf{Law on a nonempty class.} Theorems 1--2 give the independent window law and its exact correction. One integer at the middle cut must be produced by a surviving past and accepted by the prescribed future. Each terminal value is retained. A complete shell at $m=14$ disproves exact independence, even after removing equal terminal values from both laws.
+\item \textbf{Sharp local limit.} At equal weight and common endpoint residues modulo $6^e$, any window of at most $2e+1$ steps has only one possible parity word. Distinct words are possible at $2e+2$. The seven 36-step windows thus become rigid at $e=18$.
+\item \textbf{The wider cuts.} At $m=126$ the schedule of [2] uses just times $0,252,504$. An independent integer argument rules out distinct pairs on that schedule. The same calculation proves exclusion for fixed $e=48$ through $m=198$, and for the varying exponent of [2] through $m=270$.
+\end{itemize}
+
+\topic{Scope}
+The exclusion is a finite theorem. At large $m$ the cut spacing grows faster than the precision, and a non-negligible passing population would force many synchronized pairs. The final pages give an upper bound on the contribution of low-complexity mismatch patterns and specify the unresolved estimate. Exponential decay of $B_m/|S|$ remains open.
+
+\next{The population and the two cut schedules}\label{sec:setup}
+All logarithms are binary. Use the shortcut map
+\[
+ T(x)=\begin{cases}x/2&x\text{ even},\\(3x+1)/2&x\text{ odd}.\end{cases}
+\]
+Let $W_t$ count odd inputs in steps $0,\ldots,t-1$ and $s_t=W_t\log 3-t$. Set $L=2m$, $Q=2^m$, $V=\floor{(7m-1)/5}$ and $k=\ceil{(4/\log 3-7/5)m}$. Continue through visits to 1. In the shell of positive integers $Q\le n<2Q$, put
+\begin{align*}
+ S&=\{n:\min_{0\le t\le L}s_t\ge0,\ W_L\le V\},\\
+ G&=\{n\in S:\min_{L\le t\le2L}s_t\ge-37m/50\},\\
+ H&=\{n\in G: W_{2L}-W_L\ge k\},\quad
+ B_m=\#\{n\in S:W_{2L}-W_L\ge k\}.
+\end{align*}
+Write $Y=T^L n$ for the exact quotient feeding the continuation, and $Z=T^{2L}n$ for the final integer. At $m=126$ we have $V=176$, $k=142$. Fixing the value of $Y$ would determine the entire continuation. We keep its value for every start while counting all possible starts.
+
+\topic{What a class fixes}
+Let $M=6^e$. Take any cuts $0=t_0<\cdots<t_s=2L$ including $L$. A label $\sigma$ specifies at every cut the cumulative weight $W_{t_i}$ and least nonnegative residue $r_i=T^{t_i}n\bmod M$. Two independently drawn rows in the same class have all these labels equal. Distinct terminal values will be imposed explicitly. The same formulas work with separate labels on the two rows, or by mixing over labels for partially specified tests.
+
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Comparison at $m=126$ & Exponent & Cuts\\\midrule
+Main path experiment in [1] & 1 & $252+36j$, $0\le j\le7$\\
+Full cut test in [2, Lemma 4] & 48 & $0,252,504$\\
+Dense continuation variant & 48 & $252+36j$, $0\le j\le7$\\\bottomrule
+\end{tabular}
+\end{center}
+The first row requires common residues, with weights recorded separately on each history. In [2], $e_m=\floor{(\log m)^2}$ and $d_m=\ceil{(\log m)^3}$. The cuts in each half are $2d_m$ steps apart with both ends included. Here $d_m=340$, so neither half contains an interior cut. The two exclusion proofs below use different hypotheses.
+
+\next{The exact local distribution}\label{sec:local}
+For a word $w$ of $\ell$ parity bits, let $v$ be its weight and $i_0<\cdots<i_{v-1}$ its one positions from zero. Put
+\[
+ c(w)=\sum_{j=0}^{v-1}3^{v-1-j}2^{i_j},\qquad
+ 2^\ell T^\ell x=3^v x+c(w).
+\]
+The identity follows by composition. Integrality of the right side after division by $2^\ell$ is also sufficient for the word. Indeed its congruence modulo $2^\ell$ fixes the unique input residue $-3^{-v}c(w)$. Every word occurs, since changing an input by $2^j$ keeps its first $j$ parities and changes the next state by the odd number $3^{W_j}$.
+
+\topic{Theorem 1 \quad Integer transitions and uniform windows}
+In the interval between two cuts with prescribed residues $r,s$, keep a word precisely when its weight is the prescribed increment, every partial weight respects the relevant height bound, and
+\begin{equation}
+ A(w)=\frac{3^v r+c(w)-2^\ell s}{M}\in\Z .
+ \label{eq:A}
+\end{equation}
+Write $x=r+Mq$, $T^\ell x=s+Mq'$. All quotient transitions for that word are
+\begin{align}
+ a_w&=(-3^{-v}A(w))\bmod 2^\ell,\qquad
+ b_w=(3^v a_w+A(w))/2^\ell,\nonumber\\
+ (q,q')&=(a_w+2^\ell h,\ b_w+3^v h),\qquad h\in\Z .\label{eq:arrow}
+\end{align}
+For any consecutive set of windows of total length $D$, every tuple of allowed words occurs on exactly one incoming quotient class modulo $2^D$. Distinct tuples have distinct classes. Thus uniform incoming quotients over a complete period, conditioned on the labels, give independent uniform words in the individual allowed sets.
+
+\textbf{Proof.} Substitution gives $2^\ell q'=3^v q+A(w)$. This proves necessity and the parametrization. Conversely the integer equality realizes the parities by the preceding argument. To append a new interval of length $l$, the previous output has the form $b+3^u h$. Requiring its next class modulo $2^l$ fixes $h$ modulo $2^l$ because $3^u$ is odd. Induction gives the result. The first differing bit excludes coincident classes. Positive lifts are available by adding full periods. \done
+
+For $\ell,v\ge e$, condition \eqref{eq:A} fixes the first $e$ input parities and the outgoing trits of $2^{-\ell}c(w)$ modulo $3^e$. For $v<e$ the term $3^v r$ must remain. This is important at high precision.
+
+\next{Which quotients occur in the positive shell?}\label{sec:join}
+In each half concatenate the arrows of Theorem~1. Denote the allowed first-half tuples by $\mathcal P$ and continuation tuples by $\Om$. Write $r_0,r_*,r_f$ for the residues at $0,L,2L$. A past $p$ has address $(a_p,b_p)$ and a future $w$ has address $(a_w,b_w)$, now using length $L$ in \eqref{eq:arrow}.
+
+\topic{Theorem 2 \quad Exact conditional distribution in $H$}
+Suppose $2Q\le2^L$ and $Y<2^L$ for eligible starts. Form the integer counts
+\begin{equation}
+ g(x)=\#\{p\in\mathcal P: Q\le r_0+Ma_p<2Q,\ b_p=x\},
+ \qquad A_w=g(a_w),\quad N_\sigma=\sum_{w\in\Om} A_w .
+ \label{eq:g}
+\end{equation}
+For $N_\sigma>0$, the law of the continuation of a uniform start in $H$ with the prescribed label is
+\begin{equation}
+ \boxed{\quad\prob_\sigma(w)=A_w/N_\sigma,\qquad
+        Y_w=r_*+Ma_w,\qquad Z_w=r_f+Mb_w.\quad}\label{eq:law}
+\end{equation}
+The weights at the cuts must meet the defining end tests in $H$. If an exact final value $z$ is requested, multiply $A_w$ by $\ind_{\{Z_w=z\}}$ before normalizing.
+
+\textbf{Proof.} The incoming quotient of a shell label belongs to $[0,2^L)$. For a given past it must equal $a_p$ exactly. The middle quotient also belongs to this range, so the next input can only be $a_w=b_p$. Conversely this equality joins the two integer trajectories, and both halves already pass every floor and weight test. Formula \eqref{eq:arrow} then supplies the displayed final integer. \done
+
+\topic{Sizes and multiplicities}
+Prefix survival implies $2^{i_j}\le3^j$. For $v=W_L$ this gives
+\begin{equation}
+ Y=\frac{3^v}{2^L}(n+\epsilon_n),\qquad
+ 0\le\epsilon_n=\frac{c(p)}{3^v}\le v/3 .
+ \label{eq:height}
+\end{equation}
+Thus $Y<2^{(1.4\log 3-1)m+3}<2^L$ for $m\ge4$. Also $g(x)\le 1+\floor{v/(3M)}$, since starts for the same $Y$ lie in an interval of length $v/3$ in one residue class. For $M>v/3$, \eqref{eq:law} is uniform on the words whose middle addresses occur. This subset can be much smaller than $\Om$.
+
+\topic{A sharp distinction between words and statistics}
+In the latter regime the total variation distance from the uniform law on the \emph{whole} future word is exactly $1-N_\sigma/|\Om|$. This follows by summing the probability deficit off the subset. The distance for a statistic of that word can be much smaller. The next page quantifies the correction after grouping pairs by their loss.
+
+\next{Pair probabilities and the quantized steps}\label{sec:pairs}
+For two words $w,w'$ put $J=\ind_{\{Z_w\ne Z_{w'}\}}$. Use independent uniform draws on $\Om$ as the reference $\nu$ and set $R=A_w A_{w'}$. Under the true law, with terminal inequality imposed, every pair receives mass proportional to $JR$. For example, the denominator in count units is
+\[
+ N_\sigma^2-\sum_z\left(\sum_{w: Z_w=z}A_w\right)^2.
+\]
+An empty denominator gives no conditional probability. To pool label classes, sum the underlying numerators and denominators. If the rows have different labels, use their respective sets, multiplicities and final integers.
+
+\topic{One selection for the entire history}
+Group the $L$ continuation bits into $m$ consecutive two-bit letters. Choose $b=\ceil{m/20}$ letter positions once. At a window of aligned letters let $f$ be the number of earlier mismatches and $d$ the new number. With $K=m-f$, the entry weight and the step are
+\begin{equation}
+ B=\binom Kb,\qquad
+ \lambda=\log\left(\binom Kb\Big/\binom{K-d}b\right).\label{eq:step}
+\end{equation}
+An empty exit at positive entry gives $+\infty$, and zero-entry pairs are ignored. Thus the exact mass of any set of steps $E$ is $\E_\nu[BJR\ind_{\{\lambda\in E\}}]/\E_\nu[BJR]$. The same weighting at the first window of a comparison tracks a vector of successive counts on the same two rows.
+
+\topic{Corollary 3 \quad The correction to an independent calculation}
+Let $\nu_*$ be the reference reweighted by $BJ$, and let $D$ denote the statistic of interest. Where the denominators are positive, its true law $\mu_D$ satisfies
+\begin{align}
+ \frac{\mu_D(d)}{(\nu_*)_D(d)}
+   &=\frac{\E_{\nu_*}[R\mid D=d]}{\E_{\nu_*}R},\nonumber\\
+ \|\mu_D-(\nu_*)_D\|_{\TV}
+   &=\frac{\E_{\nu_*}\big|\E_{\nu_*}[R\mid D]-\E_{\nu_*}R\big|}
+            {2\E_{\nu_*}R}.\label{eq:tv}
+\end{align}
+Here total variation is half the sum of absolute probability differences. Both equalities follow by grouping the exact weighted sum by $D$. Equality of the two laws is equivalent to constant conditional mean multiplicity on every positive-mass bin. To omit terminal exclusion in the reference, weight by $B$ and replace $R$ by $JR$.
+
+For $a$ tests due in a window of $l$ letters, use $B=\binom{K-l}{b-a}\binom la$. Put $p=\binom{l-d}{a}/\binom la$. The true pass probability differs from the terminal-filtered prediction by $\operatorname{Cov}_{\nu_*}(R,p)/\E_{\nu_*}R$.
+
+\next{An exact failure of independence}\label{sec:example}
+Take $m=14$, $M=6$, and cuts at $0,28,42,56$. All 38 elements of $H$ can be enumerated. Only one unordered pair of distinct starts agrees in weights and residues at all four cuts. Their integer states are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Time &0&28&42&56\\\midrule
+First &17,887&77,456&10,343&37,282\\
+Second &26,863&116,318&15,527&55,966\\
+Common residue &1&2&5&4\\
+Cumulative weight &0&19&26&36\\\bottomrule
+\end{tabular}
+\end{center}
+Both continuation rows have weights $(7,10)$. The two-bit letters are shown in time order.
+\begin{center}\ttfamily
+00 00 10 11 11 01 01 \quad 11 10 11 11 01 01 10\\
+01 11 10 10 10 01 00 \quad 11 10 11 01 11 01 10
+\end{center}
+Consequently $(d_1,d_2)=(5,2)$ with probability one on the genuine class after excluding equal endpoints. The two middle quotients are $12\,909$ and $19\,386$. The terminal quotients are $6\,213$ and $9\,327$.
+
+\topic{What the window prescription predicts}
+Theorem~1 permits 1,163 first windows and 174 second windows. The number of ordered word pairs with five mismatches in the first window is 420,594. The number with two mismatches in the second is 4,246. Independent sampling gives
+\[
+ \frac{420594\cdot4246}{(1163\cdot174)^2}
+    =\frac{1785842124}{40950379044}=0.04360990\ldots .
+\]
+Even if each of the 202,362 tuples is assigned its canonical integer $Y=2+6a_w$ and propagated to its exact end, only 307,806 ordered pairs share an end. None of those has counts $(5,2)$. The terminal-filtered reference probability becomes
+\[
+     \frac{1785842124}{40950379044-307806}=0.04361023\ldots .
+\]
+
+\callout{\textbf{The missing test is the past.} The exact equality $b_p=a_w$ in Theorem~2 selects only two of these future words. This disproves a universal exact product law. The class is tiny, so the example alone says little about a large-population approximation.}
+
+\next{What happens in larger complete shells?}\label{sec:shells}
+For each even $m$ below, enumerate all of $H$ and form unordered pairs with equal residues modulo six and equal cumulative weights at $0,2m,3m,4m$. Remove pairs with equal $Z$. None of these equal-terminal pairs occurred among distinct synchronized starts in this table. Use the actual number of remaining pairs in each label as its mixture weight for both distributions.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $|H|$ & Classes & Pairs & Pass & Model pass & Joint TV\\\midrule
+14&38&1&1&0.500000&0.389368&0.956390\\
+16&109&2&2&0.250000&0.332218&0.919773\\
+18&307&7&7&0.388889&0.317601&0.795264\\
+20&739&44&52&0.327885&0.315821&0.335749\\
+22&3,159&402&689&0.096463&0.095264&0.110192\\
+24&10,864&2,208&6,095&0.092595&0.092398&0.036819\\
+26&27,671&5,974&34,172&0.092375&0.092282&0.015983\\\bottomrule
+\end{tabular}
+\end{center}
+
+Classes count only labels with a qualifying pair. Pass is the chance that all $b$ uniformly selected letters match. At $m=22$, $b$ increases from one to two. Joint TV compares the two-dimensional distribution of $(d_1,d_2)$ before selection. The reference draws the two words independently within each window under Theorem~1, including the height floors. Here the reference includes its diagonal, as in the main comparison of [1].
+
+\topic{Which mismatch counts move at $m=26$?}
+\includegraphics[width=\linewidth]{build/conditional-h-plot.pdf}
+
+\smallskip
+The second marginal conditions on entry survival, using $\binom{m-d_1}{b}$ on both laws. At ten misses it is 21.291\% against 21.636\%. The marginal TV distances are 0.00504 and 0.00564. These are exact enumerations rounded for display. The downward trend in the joint distance supplies no uniform rate as $m$ grows or the cut precision changes.
+
+\next{A sharp resolution limit for a window}\label{sec:rigid}
+\topic{Theorem 4 \quad Rigidity up to $2e+1$ steps}
+Let two integer inputs agree modulo $6^e$, let their $\ell$-step outputs also agree modulo $6^e$, and let their words have equal weight. If $\ell\le2e+1$, the two words coincide. For each $e\ge1$, at $\ell=2e+2$ there are positive inputs with distinct words and distinct outputs satisfying the same conditions.
+
+\textbf{Proof.} Input congruence forces the first $\min(e,\ell)$ bits. Suppose $\ell>e$ and remove that common prefix. The suffixes have length $r=\ell-e$ and equal weight $u$. By subtraction in \eqref{eq:A}, $3^e$ divides the difference of the two full offsets. The common prefix cancels and leaves $2^e$ times the difference of the suffix offsets. Hence the suffix offsets agree modulo $3^e$.
+
+Placing all $u$ ones first or last gives the two extremes for the suffix offset. Their difference is
+\[
+      (2^{r-u}-1)(3^u-2^u)<3^{r-1}.
+\]
+Indeed $2^j-1\le3^{j-1}$ for $j\ge1$, and $j=0$ gives zero difference. For $r\le e+1$ the two offsets must coincide. Equal offsets at fixed weight give equal input parity addresses, hence equal words.
+
+For sharpness take $w=1^e\,10\,1^e$ and $w'=1^e\,01\,1^e$. Both have weight $v=2e+1$, and $c(w')-c(w)=2^e3^e=M$. Choose a positive $x$ realizing $w$ and a positive $h$ with $3^v h\equiv-1\bmod 2^\ell$. Then $x+Mh$ realizes $w'$ and the outputs differ by $M(3^v h+1)/2^\ell>0$. These are local witnesses with unrestricted positive inputs. \done
+
+\topic{Consequences for step probabilities}
+Once the first $\max(e,\ell-e-1)$ bits are known, truncated to the window length, the rest are forced by the same suffix argument. A fixed transition thus has at most $2^{(\ell-2e-1)_+}$ words. With equal labels, a rigid window gives $d=0$ and zero loss on every live pair.
+
+At $\ell=36$ rigidity begins at $e=18$. If every continuation window is rigid, then $Y\equiv Y'\bmod 2^L$, hence $Y=Y'$ by \eqref{eq:height}. No pair survives terminal inequality. For $e=48$ even the first 36 bits are forced by the incoming binary residue alone, without a weight hypothesis.
+
+\next{A second obstruction at the wider cuts}\label{sec:strip}
+The wide schedule at $m=126$ has a single 252-step interval in each half. Theorem~4 alone cannot settle it. The following test uses only the first half and remains valid under any further terminal conditions.
+
+\topic{Theorem 5 \quad A finite arithmetic bound on prefix counts}
+Suppose a class in $S$ fixes $v=W_L$, $n\bmod M$ and $Y\bmod M$. Take $0\le t\le L$, the number of specified initial parity bits of the continuation. Write
+\[
+ H_0=\floor{(Q-1)/M},\quad a=3^v,\quad b_t=2^{L+(t-e)_+},\quad
+ T_v=\floor{v3^{v-1}/M}.
+\]
+Let $R_v(t)$ count the integer solutions
+\begin{equation}
+             1\le h\le H_0,\qquad |a h-b_t j|\le T_v,
+             \qquad j\in\Z .\label{eq:strip}
+\end{equation}
+Every fixed $t$-bit prefix has at most
+\begin{equation}
+              K_v(t)=1+\min(H_0,R_v(t))\label{eq:cap}
+\end{equation}
+genuine starts in the class, including multiplicities. In particular $R_V(0)=0$ precludes all distinct pairs in every such class.
+
+\textbf{Proof.} Take the smallest start realizing the prefix as reference. Every other start has difference $Mh$ with a different positive $h$. Since the two middle quotients agree modulo $M$ and $2^t$, their difference is $M2^{(t-e)_+}j$. Equation \eqref{eq:height} implies
+\[
+ M\big|3^v h-2^{L+(t-e)_+}j\big|
+       =|c(p')-c(p)|\le v3^{v-1}.
+\]
+This proves the bound. Multiplication by $3^{V-v}$ takes any solution to a solution for $V$ with $j$ replaced by $3^{V-v}j$. \done
+
+\topic{Exact counting without scanning the shell}
+With $b=b_t$ only in this formula, the count is
+\begin{equation}
+ R_v(t)=\sum_{h=1}^{H_0}
+ \left(\floor{\frac{ah+T_v}{b}}
+             -\floor{\frac{ah-T_v-1}{b}}\right).\label{eq:sum}
+\end{equation}
+Each sum of floors can be evaluated by Euclidean division and interchanging the two summations over integer lattice points. The bounds include negative $j$ and $j=0$, so they remain upper bounds even in the presence of mergers.
+
+\next{A short certificate at \texorpdfstring{$m=126$}{m = 126}}\label{sec:certificate}
+\topic{Corollary 6 \quad No off-diagonal population at $6^{48}$}
+At $m=126$, distinct eligible starts cannot have the same $W_{252}$ and agree modulo $6^e$ at both times 0 and 252 for any $e\ge31$.
+
+\textbf{First check at the requested precision.} Write $P=3^{176}$, $B=2^{252}$. For $M=6^{48}$, $H_0=3$. For each positive $h$ permitted by the shell the table gives the nearest $j$ to $Ph/B$. The last column is a strict lower bound obtained by integer multiplication.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$h$ & $j$ & $M|Ph-Bj|/P$ exceeds\\\midrule
+1&129,951,687&$8\cdot10^{28}$\\
+2&259,903,375&$1\cdot10^{28}$\\
+3&389,855,062&$6\cdot10^{28}$\\\bottomrule
+\end{tabular}
+\end{center}
+The permitted error is only $176/3$. This settles $6^{48}$ without any enumeration of parity words or any limiting argument.
+
+\topic{The stronger certificate at $6^{31}$}
+Now $M=6^{31}$ and $H_0=64\,134\,349\,148\,690$. Use the two vectors
+\begin{align*}
+ (a,b)&=(40\,783\,920\,503\,761,\ 5\,299\,939\,291\,003\,935\,997\,557),\\
+ (c,d)&=(34\,287\,533\,740\,759,\ 4\,455\,722\,868\,710\,324\,555\,524).
+\end{align*}
+Direct integer multiplication gives $ad-bc=1$, $a+c>H_0$ and
+\[
+   105< M(Pa-Bb)/P <106,\qquad
+   -162< M(Pc-Bd)/P <-161 .
+\]
+Write any candidate $(h,j)=x(a,b)+y(c,d)$ with $x,y\in\Z$. Both coefficients cannot be positive, and both nonpositive would give $h\le0$. With opposite signs or one coefficient zero, the absolute errors add. The normalized error exceeds $105>176/3$. Hence $R_V(0)=0$. Larger exponents imply the same congruences by reduction. \done
+
+\callout{At $e=30$ the simple count is 26. These are candidate integer differences. They do not establish the existence of synchronized Collatz pairs.}
+
+\next{A tighter computation from common parities}\label{sec:refined}
+The bound in \eqref{eq:strip} allows one offset to be as small as zero and the other as large as the whole prefix budget. The first $e$ parities actually agree. We can charge only the terms still free to differ.
+
+\topic{Proposition 7 \quad Exact offset range before the shell test}
+Take $e<L$ and a feasible weight $v$. Number the ones from zero. Write
+\[
+ U_i=\min\{L-v+i,\floor{i\log 3}\},\qquad
+ p_0=\max\{\ceil{e/\log 3},v-L+e\}.
+\]
+The largest offset difference between surviving words of weight $v$ sharing the first $e$ bits is
+\begin{equation}
+ D_{m,e,v}=\max_{p_0\le p\le\min(v,e)}
+ \sum_{i=p}^{v-1}3^{v-1-i}\big(2^{U_i}-2^{e+i-p}\big).\label{eq:radius}
+\end{equation}
+For $e\ge L$ set $D_{m,e,v}=0$. Replace $T_v$ in \eqref{eq:strip} by $\floor{D_{m,e,v}/M}$ to obtain the refined count $R'_v(t)$.
+
+\textbf{Proof.} Let $p$ count ones in the common prefix. The prefix height and remaining space give exactly the stated range. The first $p$ terms cancel. Each later one is at position at least $e+i-p$. Its latest allowable position is $U_i$ by remaining space and the height just before the step. Both extreme lists increase strictly. For each admissible $p$, take a common prefix of $p$ ones followed by zeros. Either list can then be appended. The constraints hold just before every one and at the end, which suffices on each intervening string of zeros. This attains the range prior to testing the shell. \done
+
+\topic{Integer results}
+Equation \eqref{eq:sum} with $v=V$ gives zero through $m=197$ at fixed $e=48$, and through $m=265$ at $e=e_m$. For the next cases, sum the refined counts separately over $\ceil{L/\log 3}\le v\le V$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$&198&199&266&267&268--269&270&271\\\midrule
+$e$&48&48&64&64&65&65&65\\
+$R_V(0)$&1&4&1&2&0&1&3\\
+$\sum_v R'_v(0)$&0&2&0&0&0&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+At $m=126,e=30$ the only positive refined counts are $1,1,4,13$ at $v=173,174,175,176$, respectively. Each is zero after requiring the first 36 continuation bits to agree. A positive entry throughout this page is a necessary arithmetic possibility only.
+
+\next{Upper bounds on individual step histories}\label{sec:profiles}
+\topic{Theorem 8 \quad Counting a prescribed sequence of mismatches}
+Fix an anchor in a genuine label class $\sigma$. Divide the first $t$ continuation bits, with $t$ even, into aligned windows of $w_i$ letters each. Prescribe $d_i$ mismatches against that anchor and require agreement on a set $I$ meeting window $i$ in $a_i$ letters. The number of partners with that profile and distinct terminal value is at most
+\begin{equation}
+ K_v(t)\prod_i\binom{w_i-a_i}{d_i}3^{d_i}.\label{eq:profile}
+\end{equation}
+One may use the refined count in $K_v$. For windows equal to cut intervals, one can also replace each factor by the number of actual allowed local words in Theorem~1 having the required matches and mismatches. For a truncated last window count the distinct prefixes of allowed words.
+
+\textbf{Proof.} In window $i$ choose the $d_i$ differing positions outside $I$. Each has three possible letters. Multiplication bounds the number of candidate prefixes. Theorem~5 applies separately to all partners realizing any one such prefix. Dropping a terminal or later test only enlarges this upper bound. \done
+
+\topic{From counts to probabilities}
+Let $C_\sigma$ be the size of a class and $C_\sigma(z)$ its terminal multiplicity at $z$. With anchor end $z$, divide \eqref{eq:profile} by $C_\sigma-C_\sigma(z)$ for an unweighted bound, when positive. To bound an entry-weighted step event, sum its profile bounds multiplied by \eqref{eq:step}'s entry count, and divide by the actual sum of entry counts over all allowed partners. Each trajectory uses the same initial selection. This does not require independence across cuts.
+
+\topic{How long can two starts agree?}
+The following is the first $t$ for which $R_V(t)=0$ under the simple bound. At or beyond it, no two distinct starts in a class share such a prefix.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$m=126$, exponent $e$&12&18&24&28&29&30&31\\
+First excluded length $t$&110&87&61&49&41&36&0\\\midrule
+Fixed $e=48$, shell $m$&126&198&200&220&252&300&400\\
+First excluded length $t$&0&51&51&75&114&174&298\\\bottomrule
+\end{tabular}
+\end{center}
+For $m=198$ the refined calculation already excludes pairs at $t=0$. The other positive cutoffs are upper limits too. The table does not assert existence below them.
+
+\next{A uniform bound when the shell grows}\label{sec:asymptotic}
+\topic{Theorem 9 \quad Asymptotic spacing with both residues}
+Let $e,t=O(m)$, $0\le t\le L$ and $s=v\log 3-L$. Two starts in the same class with a common $t$-bit continuation prefix and distinct $Y$ satisfy
+\begin{equation}
+ \log|n'-n|\ \ge\ 2\log M+(t-e)_+-s-o(m).\label{eq:space}
+\end{equation}
+The error is uniform in these parameters for fixed implied constants. Thus a given prefix has at most
+\begin{equation}
+  2^{\,\min\{(m-\log M)_+,\ (m+s-2\log M-(t-e)_+)_+\}+o(m)}
+  \label{eq:asymcap}
+\end{equation}
+starts, including multiplicities. A linear excess of the right side of \eqref{eq:space} over $m$ excludes distinct terminal values altogether.
+
+\textbf{Proof.} Use the notation of Theorem~5, with the smaller start first, and set $u=(t-e)_+$, $X=3^v h$, $Y'=2^{L+u}j$. Both integers are nonzero because the middle states differ. Using $X,X-Y'$ at infinity and the two coordinate forms at 2 and 3, the product of the six normalized absolute values is at most
+\[
+ |X|\,|X-Y'|\,3^{-v}2^{-L-u}
+ \ \le\ (v/3)\,h\,2^{s-u}/M .
+\]
+If \eqref{eq:space} failed by $\delta m$ for fixed $\delta>0$ along a sequence, this would be at most $(v/3)2^{-\delta m}$. The coordinates have height $2^{O(m)}$. The $p$-adic Subspace Theorem [4] therefore puts the vectors on finitely many rational lines. Dividing by a common factor can only decrease the product by the product formula. On a fixed line $cX=dY'$ with $cd\ne0$, $2^{L+u}$ divides $ch$. This is impossible for large $m$ since $0<h<2^m$. This proves \eqref{eq:space}.
+
+Choose one representative per middle value. Pack the shell by \eqref{eq:space}, restore the polynomial multiplicity from \eqref{eq:height}, and also apply the elementary start-residue bound. This gives \eqref{eq:asymcap}. \done
+
+\topic{Linear precision}
+At $t=0$, the worst eligible height is $s\le(1.4\log 3-2)m$. Hence if
+\[
+ \liminf_{m\to\infty}\frac{e}{m}>
+      \frac{1.4\log 3-1}{2\log 6}=0.23577663\ldots,
+\]
+the common labels eventually force identical starts. Indeed \eqref{eq:space} excludes distinct $Y$ and \eqref{eq:height} excludes multiplicity for the same $Y$.
+
+\callout{Theorem~9 is ineffective. All finite exclusions above use integer arithmetic independently of it. At $e=e_m$ the two-residue gain is sublinear in $m$ and can be absorbed by the $o(m)$ error. The finite count \eqref{eq:sum} retains it exactly.}
+
+\next{Which patterns can still carry weight?}\label{sec:filter}
+Take the actual schedule of [2] and $F=\ceil{0.61m}$ continuation letters. The first $2F$ bits determine $Y$ for all large $m$, since $1.4\log 3-1<1.22$. For fixed labels they determine $n$ too, by $M>V/3$. In particular the prefix capacity here is one without any asymptotic spacing theorem.
+
+\topic{Corollary 10 \quad Removing low-count profiles jointly}
+Fix one selection $I$ of $b=\ceil{m/20}$ letters. Split the first $F$ letters into the scheduled windows, truncating at $F$. For a given anchor and mismatch profile $\mathbf d$ let $P_i$ count the distinct allowed words or prefixes in the last version of Theorem~8. Write $h$ for binary entropy. In the ordered-pair count of passing starts with equal labels, distinct ends and agreement on $I$, the part with
+\begin{equation}
+                     \prod_i P_i\le2^{0.69m}\label{eq:small}
+\end{equation}
+contributes at most $(|H|/N)2^{-0.00193m+o(m)}$ after multiplication by $4^b/N^2$, where $N=|S|$. The estimate is uniform over selections, so it survives averaging over any completions of a prescribed subset.
+
+\textbf{Proof.} There are at most $(d_m+1)^{1+m/d_m}=2^{o(m)}$ profiles. Each anchor already fixes the common label. Theorem~8 with capacity one gives at most $2^{0.69m+o(m)}$ partners in the stated profiles. Sum over $|H|$ anchors, use $2b=0.1m+O(1)$ and $\log N\ge0.79193428m-o(m)$ from [3, Theorem 4]. The resulting exponent is at most $0.69+0.1-0.79193428<-0.00193$. \done
+
+\topic{A numerical consequence with no local computation}
+Even ignoring every boundary restriction, the total number of prefixes with at most $0.226F$ mismatched letters against a given anchor is at most
+\[
+  \sum_{j\le0.226F}\binom Fj 3^j
+  \ \le\ 2^{0.61m(h(0.226)+0.226\log 3)+o(m)}
+  \ <\ 2^{0.689m+o(m)},
+\]
+so these profiles satisfy \eqref{eq:small}. The product test can also discard patterns with more misses, for example when many allowable differences are ruled out by the specified weights and residues. None of these bounds resamples the partner at a later window.
+
+\next{The surviving question}\label{sec:end}
+The integer condition in \eqref{eq:law} and the no-pair theorem concern different issues. The first describes a law whenever the class exists. The second shows that at $m=126$ the proposed high-resolution comparison has zero distinct pairs in the entire eligible shell. Assigning a conditional cost to that empty event would be undefined.
+
+\topic{Why an asymptotic obstruction can remain}
+With the cuts of [2], there are $O(1+m/(\log m)^3)$ boundaries. The full list of weights and residues has at most
+\[
+       ((4m+1)6^{e_m})^{O(1+m/(\log m)^3)}=2^{o(m)}
+\]
+possible values. If $|H|/N=2^{-o(m)}$ on a subsequence, Cauchy--Schwarz gives at least $2^{-o(m)}|H|^2$ ordered pairs sharing all labels. The equal-terminal subpopulation is at most $|H|\,2^{0.69076928m+o(m)}$ by [3]. Its fraction is exponentially small on this subsequence. Thus finite emptiness cannot dispose of the large-$m$ problem.
+
+\topic{What must be controlled}
+For an observation set $I$, let $C_{\sigma,I}(u,z)$ count genuine starts of label $\sigma$, selected letter list $u$ and exact final integer $z$. Compute these counts with the multiplicities in \eqref{eq:g}. The number of same-label ordered pairs with different ends passing $I$ is exactly
+\begin{equation}
+ \sum_{\sigma,u}\left[
+      \left(\sum_z C_{\sigma,I}(u,z)\right)^2
+                -\sum_z C_{\sigma,I}(u,z)^2\right].\label{eq:population}
+\end{equation}
+This keeps the absolute frequency of the labels. A good conditional approximation inside each observed class does not determine that frequency.
+
+With the additional tests of [2, Corollary 12], failure of exponential decay would force at least $N^2 2^{-(0.0989+\eta)m-O(1)}$ such pairs at almost every full selection, for any fixed $0<\eta<0.0011$. By Corollary~10 this remains true up to a constant factor after deleting \eqref{eq:small}. What is missing is an upper bound on the surviving counts of \emph{compatible middle addresses} across the same selections. The references based on independent windows omit exactly that restriction. There is no proof here of exponential decay of $B_m/N$.
+
+\next{Verification and references}\label{sec:verify}
+\topic{Checking the small shells}
+The program enumerates the surviving first $m$ parity prefixes by integer ranks. Their residue modulo $2^m$ and the shell bit specify each start. It applies every later step in the integers. For the comparison law a two-row dynamic program tracks both odd counts, both ternary residues and the number of mismatched letters. It tests each partial height. Modulo six, the first parity bit is the incoming binary condition, and an odd step sets the ternary residue to $-1$ while an even step negates it.
+
+All reference masses are combined with rational arithmetic. The tables use the same label frequencies as the genuine pairs. At $m=14$ a separate test enumerates all $2^{14}$ starts directly and all 202,362 canonical middle addresses of the example. It checks the full terminal multiplicity table by direct iteration.
+
+\topic{Reproduction}
+Run from the repository root with Python 3.10 or later. The PDF build uses pdf\LaTeX{} and ReportLab. The checks use integer and rational arithmetic for the finite exclusions.
+\begin{quote}\small\ttfamily
+make check-conditional-h\\
+make reproduce-conditional-h\\
+make conditional-h
+\end{quote}
+The first target checks the certificates and the small example. The second regenerates all five CSVs under \texttt{data/conditional\_h\_*} and runs the checks. The table of depths covers $2\le m\le400$. A blank first-excluded length means that the elementary bound retains the possibility of equal $Y$. The terminal check on p.~\pageref{sec:example} is separate from the comparison on p.~\pageref{sec:shells}.
+
+\topic{References}
+{\small
+[1] \refp{collatz-synchronization}{Where synchronized histories agree}, pp.~1--10. Empirical path conditions and the independent sample.
+
+[2] \refp{scatter}{Scattered runs on one integer pair}, Lemma~4, Theorem~9 and Corollary~12. Cut schedules, simultaneous labels and the forced count.
+
+[3] \refp{continuation}{Signed changes on one history}, Theorem~4 and Lemmas~6--8. The eligible population, discarded paths and terminal multiplicities. See also \refp{run-agreements}{Runs on two integer histories}, Theorems~7--8, for spacing across disjoint intervals.
+
+[4] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270. Used only in Theorem~9.}
+\end{document}

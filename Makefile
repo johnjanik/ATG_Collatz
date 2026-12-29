@@ -159,6 +159,7 @@ check:
 	$(PYTHON) src/check_continuation.py
 	$(PYTHON) src/check_run_agreements.py
 	$(PYTHON) src/check_scatter.py
+	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
 	mkdir -p $@
@@ -457,7 +458,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1582,3 +1583,22 @@ output/pdf/continuation-summary.pdf: note/continuation-summary.tex $(BUILD)/cont
 
 check-continuation-summary: continuation-summary
 	$(PYTHON) src/check_continuation_summary.py
+
+.PHONY: conditional-h check-conditional-h reproduce-conditional-h
+conditional-h: output/pdf/conditional-h.pdf
+
+$(BUILD)/conditional-h-plot.pdf: src/plot_conditional_h.py src/plot_continuation_summary.py data/conditional_h_probabilities.csv | $(BUILD)
+	$(PYTHON) src/plot_conditional_h.py
+
+output/pdf/conditional-h.pdf: note/conditional-h.tex $(BUILD)/conditional-h-plot.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/conditional-h.pdf $@
+
+check-conditional-h:
+	$(PYTHON) src/check_conditional_h.py
+
+reproduce-conditional-h:
+	$(PYTHON) src/conditional_h.py
+	$(PYTHON) src/check_conditional_h.py

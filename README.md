@@ -1,5 +1,19 @@
 # Arithmetic tensor geometry and Collatz
 
+## The conditional law in H
+
+[**The conditional law in H** · 16-page PDF](output/pdf/conditional-h.pdf) · [LaTeX](note/conditional-h.tex) · [Computation](src/conditional_h.py) · [Independent checks](src/check_conditional_h.py) · [Figure](src/plot_conditional_h.py)
+
+**At $m=126$ there are no distinct eligible starts with full synchronization modulo $6^{48}$.** Equal odd counts through step 252 and common residues at times 0 and 252 already exclude every distinct pair, even modulo $6^{31}$. The conditional cost on this empty event is undefined. [Pages 9–11](output/pdf/conditional-h.pdf#page=9) give an integer certificate and extend the exclusion through $m=198$ for fixed exponent 48 and through $m=270$ for the scheduled exponent $\lfloor(\log_2 m)^2\rfloor$.
+
+* [Pages 3–5](output/pdf/conditional-h.pdf#page=3) give the exact law with window weights and boundary residues. A continuation is weighted by the number of eligible pasts reaching its exact middle quotient. The same formula retains the final integer in every pair test.
+* [Pages 6–7](output/pdf/conditional-h.pdf#page=6) exhibit a counterexample to independent sampling of the windows and compare joint mismatch counts in complete shells through $m=26$. [Page 8](output/pdf/conditional-h.pdf#page=8) proves the sharp local threshold of $2e+1$ steps for a window of fixed weight and boundary residues modulo $6^e$.
+* [Pages 12–15](output/pdf/conditional-h.pdf#page=12) bound the contribution of specified mismatch patterns on the same pair. The aggregate count of surviving pairs at growing lengths remains open, as does exponential decay of $B_m/|S|$.
+
+[Shell counts](data/conditional_h_shells.csv) · [Step probabilities](data/conditional_h_probabilities.csv) · [Depths](data/conditional_h_depths.csv) · [Refined exclusions](data/conditional_h_refined.csv) · [Prefix bounds](data/conditional_h_prefixes.csv)
+
+Run `make check-conditional-h` to check the certificates and tables, `make reproduce-conditional-h` to regenerate the data, and `make conditional-h` to build the paper.
+
 ## Conditional costs and quantized losses
 
 [**Where synchronized histories agree** · Ten-page PDF](output/pdf/collatz-synchronization.pdf) · [All 6,910 window and step combinations](experiments/sync-steps/results/H_steps.csv) · [Methods, data and replication](experiments/sync-steps/README.md)
