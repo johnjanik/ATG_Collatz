@@ -1,0 +1,581 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Scattered runs on one integer pair},pdfsubject={The mixed collision bound for Collatz continuations}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Scattered runs on one integer pair}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/scatter-figures.pdf}\par}
+\newcommand{\old}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/4443941529a6d91699bf4370bf8014eca925304e/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\wh}{\widehat M}
+\newcommand{\logp}{\log^+}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\cl}{\mathcal A}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}Scattered runs on one integer pair\par}
+{\sffamily\large\color{sea}How many separate matches must the observations hit?\par}
+
+\callout{\textbf{Exponential decay of $B_m/|S|$ remains open.} We can now require a linear number of distinct short runs on the same pair, with the selected positions themselves hitting at least $m/50000$ of them. The cost is subexponential in the upper bound for the mixed collision count, plus an exponentially small error. The remaining problem is the total weight of pairs meeting these requirements.}
+
+\topic{What changes in Equation (36) of [1]}
+A fixed part of the test selects $r$ times in a cyclic order. The other $b-r$ times are sampled without replacement, with $b=\ceil{m/20}$. The two histories must agree modulo four at all $b$ times. Counting one long run $b$ times would be very different from counting $b$ separate runs.
+
+\begin{itemize}
+\item \textbf{Eight histories.} Any group of at least $2^{0.69m}$ starts agreeing on the selected letters contains many pairs with more than $0.007m$ runs of agreeing letters in the first $\ceil{0.61m}$ positions. The count uses the size of the actual integer quotient.
+\item \textbf{One pair.} For the order on p.~\pageref{sec:orders}, or almost any order, we can require observations in at least $0.00002m$ distinct maximal bit runs of lengths $2$ to $4000$. At many intervening cuts both histories have equal weights and congruent integer states.
+\item \textbf{One split in the mean.} A bound on the mean logarithm at a single split suffices for [1, Eq.~(36)]. The split can depend on $m$. Failure of decay would force large counts at every split and rotation in almost every order.
+\end{itemize}
+
+\topic{Where to look}
+The comparison is Theorem~9 on p.~\pageref{sec:comparison}. Pages~\pageref{sec:mean}--\pageref{sec:failure} give the logarithmic criterion and the forced population. The last page states the unproved estimate. The samples on pp.~\pageref{sec:sample}--\pageref{sec:spread} reach seven selected times.
+
+\next{The integer population}\label{sec:notation}
+Write $\log=\log_2$, let $h$ be binary entropy, and set
+\[
+ \alpha=\log 3,\qquad p=1/\alpha,\qquad \theta=2p-0.7,\qquad
+ L=2m,\qquad Q=2^m .
+\]
+The shortcut map $T$ sends an even $x$ to $x/2$ and an odd $x$ to $(3x+1)/2$. Continue through visits to 1. Let $W_t(n)$ count odd inputs before time $t$ and set $s_t(n)=\alpha W_t(n)-t$. We keep the following sets of starts.
+\begin{align*}
+ S&=\{Q\le n<2Q:s_i(n)\ge0\ (1\le i\le L),\ W_L(n)<1.4m\},\\
+ G&=\{n\in S:\min_{0\le j\le L}s_{L+j}(n)\ge-0.74m\},\qquad N=|S|,\\
+ Y_n&=T^L n,\quad Z_j(n)=T^jY_n,\quad
+ \bb=\{n\in S: W_L(Y_n)\ge\ceil{\theta L}\},\quad B_m=|\bb|.
+\end{align*}
+For a word $w$ with ones at $i_1<\cdots<i_v$ indexed from zero, write $c(w)=\sum_{a=1}^v3^{v-a}2^{i_a}$. Then the first word of $n$ gives
+\begin{equation}
+             Y_n=2^{-L}\big(3^{W_L(n)}n+c(w)\big).
+             \label{eq:Y}
+\end{equation}
+Every subsequent step uses this integer. Even when endpoints coincide we count the original starts. From [2, Theorem~4 and Lemmas~6--7],
+\begin{align}
+ N&\ge 2^{0.79193428m-o(m)},&
+ |\bb\setminus G|/N&\le 2^{-0.00877m+o(m)},\nonumber\\
+ Y_n&<2^{(1.4\alpha-1)m+3},&
+ \max_z\#\{n\in G:Z_L(n)=z\}&\le2^{0.69076928m+o(m)}.\label{eq:inputs}
+\end{align}
+Each $Y$ has polynomial multiplicity. Indeed, prefix survival gives $2^{i_a}\le 3^{a-1}$ and hence $0\le c(w)/3^v\le v/3$. At each $v$ the possible $n$ for a fixed $Y$ lie in an interval of this length.
+
+\topic{The letters}
+Let $d_j=Z_j\bmod 2$, $u_i=(d_{2i},d_{2i+1})$ for $0\le i<m$. The two letters agree exactly when $Z_{2i}(n)\equiv Z_{2i}(n')\pmod 4$. On a parity match the state difference becomes $3^{d_j}/2$ times the old difference. Thus the first $a$ parities agree precisely for inputs congruent modulo $2^a$.
+
+\next{The mixed count and the previous result}\label{sec:old}
+For one ordered pair in $G^2$ put $A=\{i:u_i(n)=u_i(n')\}$ and $C=|A|$. A selection $I$ has $b=\ceil{m/20}$ positions among $0,\ldots,m-1$. For $H\subseteq G$ and a fixed $r$-set $J$ with $0\le r\le b$, put
+\begin{align}
+ X_I(H)&=\frac{4^b}{N^2}\sum_{H^2}\ind_{I\subseteq A},
+ & M_J(H)&=\E_{I\supseteq J} X_I(H),\label{eq:X}\\
+ W_J(n,n')&=4^b\ind_{J\subseteq A}
+                 \frac{\binom{C-r}{b-r}}{\binom{m-r}{b-r}},
+ & M_J(H)&=N^{-2}\sum_{H^2} W_J(n,n').\label{eq:W}
+\end{align}
+The expectation is uniform. A failed fixed test gives zero. The empty $J$ gives $D_b$ of [1]. For a cyclic order $\pi$ let $J_{a,r}$ be the $r$ positions from index $a$ in that order. The actual trajectories never wrap around.
+
+Let $M^*_J$ restrict the sum to the previous pair set $\RR_K$ for a fixed positive integer $K$, recalled on p.~\pageref{sec:oldtests}. Set $\gamma(x)=0.002-0.018x$. Equation (36) on p.~21 of [1] asks whether
+\begin{equation}
+ \limsup_m\frac{\log\Xi_m(K)}m<0,\qquad
+ \Xi_m(K)=\min_\pi\max_a\min_{0\le r\le b}
+            2^{-m\gamma(r/m)}M^*_{J_{a,r}}(G).\label{eq:Xi}
+\end{equation}
+Use $\log 0=-\infty$. Corollary~14 there gives
+\begin{equation}
+ B_m/N\le 2^{-0.00225m+o(m)}+2^{o(m)}\sqrt{\Xi_m(K)}.\label{eq:old}
+\end{equation}
+
+\topic{Theorem 13 of [1] in the form used here}
+For any order and any $H\subseteq G\cap\bb$, there is a rotation $a$ with
+\begin{equation}
+ M_{J_{a,r}}(H)\ge (|H|/N)^2\,2^{m\gamma(r/m)-o(m)}
+                 \qquad(0\le r\le b).\label{eq:lower}
+\end{equation}
+Each row can start after a minimum of the partial sums of letter weight minus $2\theta$. Take the largest of the $m$ rotation groups and apply [1, Theorem~13] to that group. The polynomial loss is uniform in the order.
+
+\next{When do two observations hit one run?}\label{sec:example}
+A \emph{bit run} is a maximal nonempty interval in $[0,L)$ on which the two parity sequences agree. A \emph{letter run} is a maximal consecutive subset of $A$. Two matching letters hit the same bit run if and only if every letter between them matches. Thus distinct letter runs hit distinct bit runs. A bit run with no aligned matching letter is invisible to this test.
+
+\fig{1}
+{\small\color{slate}The two rows are genuine starts from [1, p.~3]. The bars mark the matching letters. The dots illustrate a five-position selection, larger than the prescribed $b$ at this length.}
+
+\topic{A check on both integer histories}
+The two starts give $Y_n=435650$ and $Y_{n'}=1452593$. Their terminal states are $5371499$ and $221114$. The letter runs are
+\[
+              [3,9),\qquad [10,11),\qquad [12,18).
+\]
+Positions 3 and 7 hit one bit run, although positions 4 through 6 are unobserved. The last two observations also hit just one run. This accounts for all five observations on the original pair.
+
+\topic{What we will count}
+Put $f=\ceil{0.61m}$ and $F=[0,f)\cap\Z$, for large $m$. Let $R_F$ count runs in $A\cap F$. Let $H_I$ count distinct bit runs with length at most 4000 containing at least one matching letter selected in $I\cap F$. Measure the full bit run before any truncation to $F$. Our two cutoffs are
+\begin{equation}
+                 R_F>0.007m,\qquad H_I\ge0.00002m .
+                 \label{eq:target}
+\end{equation}
+The constant 4000 is a convenient absolute bound. It can be traded against the two densities. The first inequality alone says nothing about which runs were observed.
+
+\next{Eight histories with few changes}\label{sec:eight}
+\topic{Lemma 1 \quad Counting simultaneous equality patterns}
+The number of ordered eight-tuples in $G^8$, with repetitions allowed, such that every pair of indices has $R_F\le0.007m$ is at most
+\begin{equation}
+                       2^{5.491m+o(m)}.\label{eq:eight}
+\end{equation}
+
+\textbf{Proof.} The first $f$ letters determine $Y_n\bmod 2^{2f}$. Since $1.4\alpha-1<1.22$, they determine $Y_n$ as an integer by \eqref{eq:inputs} for all large $m$. This leaves only polynomially many starts per row.
+
+For each of the $\binom82=28$ pairs write down the binary indicator of agreement at the $f$ positions. At most $0.007m$ strings of consecutive ones require at most $0.014m$ endpoints on the $f+1$ boundaries. Thus the number of possible indicators per pair is at most
+\[
+  \sum_{j\le0.014m}\binom{f+1}j
+       \le 2^{0.61m h(0.014/0.61)+o(m)}.
+\]
+At each position these 28 answers determine the partition of the eight rows into equality classes. Inconsistent answers give zero choices. If there are $a\le4$ classes, assigning them distinct letters gives $4!/(4-a)!\le24$ possibilities. Multiply over positions and restore the polynomial multiplicities. The rate is at most
+\begin{equation}
+            0.61\big(\log 24+28h(0.014/0.61)\big)
+                    =5.4903853\ldots <5.491 .\label{eq:rate}
+\end{equation}
+This proves \eqref{eq:eight}. \done
+
+\topic{Why eight rows help}
+In a group of at least $2^{0.69m}$ starts the number of eight-tuples is at least $2^{5.52m}$. Thus a uniform independent sample of eight from that group satisfies all 28 low-run conditions with probability at most $2^{-0.029m+o(m)}$. A single pair would leave three choices for every mismatch. With eight rows there are still at most 24 assignments at one position, even if all 28 answers have to be recorded.
+
+\callout{The only use of extra histories is to prove a density statement. The weighted count in \eqref{eq:W} always evaluates two complete integer histories.}
+
+\next{Enforcing many agreements at once}\label{sec:ramsey}
+\topic{Lemma 2 \quad A simultaneous pair inside a large cell}
+Let $U\subseteq G$ have size at least $2^{0.69m}$. Attach to each row $n$ a list of $q$ vectors $v_i(n)$, one per test, in real inner product spaces, each of norm at most one. For $0<\delta<1$ assume
+\[
+           (1+q/\delta)\log(q+2)=o(m).
+\]
+At least $2^{-o(m)}|U|^2$ ordered pairs of different starts in $U$ satisfy
+\begin{equation}
+ R_F>0.007m,\qquad
+ \langle v_i(n),v_i(n')\rangle\ge-\delta\quad(1\le i\le q).
+ \label{eq:gram}
+\end{equation}
+The loss depends only on the displayed parameters and Lemma~1.
+
+\textbf{Proof.} For test $i$, a set of $t=\ceil{1/\delta}+2$ vectors cannot have every cross inner product below $-\delta$. The squared norm of the sum would be at most $t-\delta t(t-1)<0$.
+
+Color a failing pair by its first failure, taking color zero for $R_F\le0.007m$ and one color for each vector test. There exists $P=2^{o(m)}$ such that a complete graph on $P$ vertices colored this way has either a clique of size eight of color zero or a clique of size $t$ of another color. For instance take
+\[
+              P=(q+2)^{9+qt}.
+\]
+Choose a vertex, retain a largest color class of its neighbors and repeat. At each step with at least $q+2$ vertices we retain at least the previous size divided by $q+2$. Among the recorded colors, eight zeros or $t$ copies of some other color give the claimed clique by taking the vertices recorded with that color.
+
+Draw $P$ rows independently from $U$. By Lemma~1 and a union bound over the at most $P^8$ index choices, with probability $1-o(1)$ there is no clique of color zero of size eight. The other forbidden cliques are impossible. There must therefore be a pair satisfying \eqref{eq:gram}. Such a pair is distinct for large $m$, since identical rows have just one run in $F$. The union bound over $\binom P2$ index pairs gives the asserted density. \done
+
+This proof accommodates a growing number of separate tests. Merely having a positive fraction of pairs pass each test would give no lower bound for their intersection.
+
+\next{Local tests on the same pair}\label{sec:local}
+Write $l=\log m$, $d=\ceil{l^3}$, $e=\floor{l^2}$ and $\delta=l^{-1/2}$. Use these definitions for large $m$. Partition the continuation letters in natural order into consecutive blocks of $d$, discarding the last incomplete block for the local tests. For a full block $D$ and $1\le j\le j_* = \floor{(\log l)/8}$, let $P_{D,j}$ be the fraction of the $d-j+1$ length-$j$ subwords in $D$ agreeing at the same positions.
+
+\topic{Lemma 3 \quad Repeated local lower bounds}
+In a cell of size at least $2^{0.69m}$ whose rows agree on a given $I$ and have a common letter histogram $q$ on $I^c$, at least a fraction $2^{-o(m)}$ of its ordered pairs satisfy $R_F>0.007m$ and all of
+\begin{align}
+ P_{D,j}&\ge4^{-j}-\delta \qquad(D,\ 1\le j\le j_*),\label{eq:blocks}\\
+ C&\ge b+(m-b)\left(\sum_x q_x^2-\delta\right).\label{eq:global}
+\end{align}
+In particular $C/m>0.287$ eventually. If every row passes the continuation test, we can require $C/m>0.29035$.
+
+\textbf{Proof.} For a block test, write the coordinate vector of each length-$j$ word in the alphabet of size $4^j$, subtract the uniform vector, concatenate over positions and divide by $\sqrt{d-j+1}$. The squared norm is $1-4^{-j}$ and the cross inner product is $P_{D,j}-4^{-j}$. For $I^c$ use single letters centered at $q$, dividing by $\sqrt{m-b}$. The common histogram gives squared norm $1-\sum q_x^2$ and cross inner product $(C-b)/(m-b)-\sum q_x^2$. Lemma~2 applies since there are $O(1+m\log l/l^3)$ tests.
+
+Always $\sum q_x^2\ge1/4$. For passing rows put $z=2\theta-1$. Even if all selected letters are $11$, we have $q_{11}-q_{00}\ge(z-b/m)/(1-b/m)>0$ eventually. Then $\sum q_x^2\ge1/4+(q_{11}-q_{00})^2/2$. The limiting lower bound is
+\[
+             0.2875+(z-0.05)^2/1.9>0.29036 .
+\]
+This proves the two stated cutoffs. \done
+
+\next{Keeping the quotient at the intervening cuts}\label{sec:sync}
+In each of the first and second $L$ steps take cuts every $2d$ steps, including the two ends of each part. Denote the union by $\tr$. Require the following equalities at all cuts:
+\begin{equation}
+ W_t(n)=W_t(n'),\qquad T^tn\equiv T^tn'\pmod{6^e}
+                                  \qquad(t\in\tr).\label{eq:sync}
+\end{equation}
+
+\topic{Lemma 4 \quad Cost and arithmetic consequence}
+Within each selection cell it costs a factor of at most $2^{o(m)}$ in the sum of squared sizes to impose \eqref{eq:sync} and a common histogram on $I^c$. For such a pair set $D_t=T^tn'-T^tn$. If $t<t'$ are successive cuts and $w,w'$ their two intervening words of common weight $v$, then
+\begin{equation}
+  2^{t'-t}\frac{D_{t'}}{6^e}
+   =3^v\frac{D_t}{6^e}+\frac{c(w')-c(w)}{6^e}.
+   \label{eq:carry}
+\end{equation}
+All three terms are integers. In particular the term on the right remembers both full words.
+
+\textbf{Proof.} The list of labels has at most
+\[
+           (m+1)^4\big((4m+1)6^e\big)^{|\tr|}=2^{O(m/l)}
+\]
+values. Splitting a cell by these labels and applying Cauchy--Schwarz proves the cost. Subtract the two exact affine formulas between the cuts. Divisibility at both ends gives \eqref{eq:carry}. \done
+
+\topic{The real coordinate}
+We will also require $|n'-n|\ge 2^{0.740004m}$. At every cut,
+\begin{equation}
+    D_t=2^{s_t(n)}(n'-n)\big(1+O(m2^{-0.000004m})\big).
+    \label{eq:real}
+\end{equation}
+Indeed the additive correction in $2^{-s_t(n)}T^tn$ is the sum of $2^{-s_i(n)}/3$ over earlier odd inputs $i$. Both histories stay above $-0.74m$. Their weights agree at the cut, so the normalized difference has error at most $(4m/3)2^{0.74m}$. The sign of $D_t$ agrees with the sign of $n'-n$ at every cut for large $m$. The next page pays for this separation.
+
+\next{The earlier exclusions and a distance bound}\label{sec:oldtests}
+For clarity, the following gives the complete test from [1, pp.~9--13]. For either candidate take up to $K$ disjoint consecutive-time intervals $[t_i,t_i+a_i)\subseteq[L,2L)$ in increasing order. Let $b_i$ count bit differences on the interval. With $s_t$ for this candidate put
+\begin{align*}
+ D_i^-&=-\min_{0\le v\le t_i}s_v,\quad R_i=s_{t_i}+D_i^-,\qquad
+ P_i=\min\left(m,\sum_{k\le i}(a_k-R_k)_+\right),\quad P_0=0,\\
+ \mathcal J&=\sum_i\left[(P_i-\max(P_{i-1},D_i^-))_+-a_i h(b_i/a_i)\right].
+\end{align*}
+The set $\RR_K$ requires distinct terminal values $Z_L$, $0.287<C/m<0.87$ and $\mathcal J<0.31m$ in both directions for all these intervals. Here $K$ stays fixed. None of the new uses of growing families of intervals increases $K$ in the Subspace Theorem.
+
+\topic{Lemma 5 \quad The discarded terms}
+For a fixed selection $I$ and $s=|H|/N$, the contribution in \eqref{eq:X} from the union of the failures below is at most $s2^{-0.00116m+o(m)}$.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Failure & Upper rate per anchor\\\midrule
+Equal terminal integers & $0.69076928$\\
+$C/m\ge0.87$ & $0.66178$\\
+$\mathcal J\ge0.31m$ for the candidate & $0.69$\\
+$|n'-n|<2^{0.740004m}$ & $0.690774$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Proof.} The first three rates are [1, Theorem~10 and Corollary~9]. Reverse the pair for the other orientation of $\mathcal J$. For the last, put $a=\ceil{0.740004m}$. A bounded number of aligned intervals of length $2^a$ cover the range. In each interval, reduction modulo $2^{2a}$ is injective with the upper $a$ digits prescribed. All starts survive to $2a$. The uniform bound [3, Theorem~2] gives at most $2^{0.933472a+o(m)}$ starts in that interval. Since $0.933472\cdot0.740004<0.690774$, the largest rate after weighting and division is at most $0.690774+0.1-0.79193428<-0.00116$. \done
+
+\next{A comparison uniform in every selection}\label{sec:point}
+Let $\cl_K$ be the pairs in $\RR_K$ satisfying
+\begin{equation}
+ \begin{gathered}
+        R_F>0.007m,\qquad |n'-n|\ge2^{0.740004m},\\
+        \text{all the local tests }\eqref{eq:blocks}
+             \quad\text{and all the cut equalities }\eqref{eq:sync}.
+ \end{gathered}\label{eq:class}
+\end{equation}
+These tests refer only to the pair, independently of which positions were selected. Write $X_I^\circ$ and $M_J^\circ$ for the counts restricted to $\cl_K$. For $H\subseteq G\cap\bb$ a superscript $+$ will additionally require $C/m>0.29035$.
+
+\topic{Theorem 6 \quad A linear number of runs at every split}
+Uniformly in all selections $I$, all subsets $H\subseteq G$, and $s=|H|/N$,
+\begin{equation}
+    X_I(H)\le 2^{o(m)}X_I^\circ(H)+s2^{-0.00116m+o(m)}.
+    \label{eq:point}
+\end{equation}
+The same holds after averaging over completions of any $J$, or with the stronger cutoff for passing $H$.
+
+\textbf{Proof.} In each cell of equal letters on $I$, split by the labels of Lemma~4. If the resulting sizes are $a_v$, the original square is at most $2^{o(m)}\sum_v a_v^2$. Over all cells the subclasses with $a_v<2^{0.69m}$ contribute at most $2^{0.69m}|H|$ to the sum of these squares. The factor $4^b/N^2$ makes their total at most $s2^{-0.00193m+o(m)}$.
+
+Every larger subclass supplies at least $2^{-o(m)}a_v^2$ pairs satisfying Lemma~3, and these already satisfy \eqref{eq:sync}. The pairs left out of \eqref{eq:class} among them are covered by Lemma~5. The estimates are uniform in $I$ and all the classes, so the losses remain subexponential after summation. \done
+
+\callout{This is a comparison of total counts. It need not make the weight of every omitted pair exponentially small. It proves that large collision mass must also appear on pairs satisfying the simultaneous tests.}
+
+\next{When many positions are still random}\label{sec:random}
+We now require the second part of \eqref{eq:target}. Define
+\begin{equation}
+ \wh_J(H)=\frac{4^b}{N^2}\sum_{(n,n')\in H^2\cap\cl_K}
+      \Prb_{I\supseteq J}\{I\subseteq A,\ H_I\ge0.00002m\}.
+ \label{eq:hat}
+\end{equation}
+The probability is over one uniform completion to a $b$-set. Both the matching test and the run count use this selection. Write $q_0=\ceil{m/25}$.
+
+\topic{Lemma 7 \quad Small fixed part}
+For $r=|J|<q_0$,
+\begin{equation}
+              M_J^\circ(H)\le (1-\exp(-0.000007m))^{-1}\wh_J(H)
+              \label{eq:random}
+\end{equation}
+for large $m$. The proof holds for every pair in $\cl_K$ separately.
+
+\textbf{Proof.} Take a pair with positive $W_J$. Conditional on matching, the extra positions form a uniform $(b-r)$-subset of $A\setminus J$. The more than $0.007m$ runs in $F$ correspond to distinct bit runs. At most $2m/4000=0.0005m$ of them have length exceeding 4000.
+
+If the fixed positions already hit enough short runs in $F$, we are done. Otherwise take one representative matching letter in $F$ from each short run still unhit there. This gives at least
+\[
+             (0.007-0.0005-0.00002)m>0.006m
+\]
+available positions. The expected number $V$ of representatives selected is $\mu\ge (b-r)\cdot0.006\ge0.00006m$.
+
+For completeness, if $p'$ is the fraction of representatives, the mean of $\exp(-tV)$ is the normalized elementary symmetric polynomial of degree $b-r$ on entries $1$ and $\exp(-t)$. Pairwise averaging at fixed sum increases this polynomial, so the mean is at most $(1-p'+p'\exp(-t))^{b-r}$. With $t=\ln2$, Markov gives $\Prb(V\le\mu/2)\le\exp(-\mu/8)$. Since $\mu/2>0.00002m$, the missed fraction is at most $\exp(-0.000007m)$. Multiply by the probability of matching and sum. \done
+
+The sample space after conditioning is important. Drawing from all remaining times would ignore how the two integer histories have already agreed.
+
+\next{When most positions have been fixed}\label{sec:orders}
+Call a set $J$ \emph{dispersed} if every union of at most $0.0006m$ intervals of consecutive letters in $F$ covering $J\cap F$ contains at least $0.28m$ letters. This condition persists when positions are added.
+
+\topic{Lemma 8 \quad Large fixed part}
+If $J$ is dispersed, then uniformly in $H\subseteq G$,
+\begin{equation}
+          M_J^\circ(H)\le\wh_J(H)+s2^{-0.018m+o(m)},\qquad s=|H|/N.
+          \label{eq:large}
+\end{equation}
+An order with all $q_0$-position windows dispersed exists. A uniform random order has this property except with probability $\le2^{-0.0105m+o(m)}$.
+
+\textbf{Proof.} Suppose $I$ matches but hits fewer than $0.00002m$ short runs in $F$. Add the at most $0.0005m$ long bit runs. Their aligned matching letters within $F$ give a cover of $J\cap F$ by at most $0.0006m$ intervals. The possible covers number at most
+\begin{equation}
+ \sum_{j\le0.0012m}\binom{f+1}{j}\le 2^{0.01252m+o(m)},
+ \qquad 0.61 h(0.0012/0.61)<0.01252.\label{eq:covers}
+\end{equation}
+For each cover, at least $0.28m$ letters of the second quotient agree with the anchor. The remaining first $f$ letters have at most $4^{f-0.28m}$ choices. As in Lemma~1 the number of starts per word is polynomial. The rate per anchor is below $0.673$. Since $0.673+0.1-0.79193428<-0.018$, even the maximum weight pays for these pairs.
+
+\textbf{A deterministic order.} Write positions in rows of 25, then read down the columns. Any $q_0$ successive positions meet each full row. Indeed the suffix of a column starting at row $i$ leaves space for at least the first $i$ rows of the next column. A cover thus misses at most $2\cdot25$ letters per component in $F$ from partially covered rows, plus $O(1)$ at the ends. Its size is at least $(0.61-50\cdot0.0006)m-O(1)>0.28m$.
+
+\textbf{A random order.} A short cover leaves more than $0.33m$ forbidden positions in $F$. A given $q_0$-window avoids them with probability at most $0.67^{q_0}$. Sum over \eqref{eq:covers} and $m$ windows. The rate is at most $0.01252+0.04\log(0.67)<-0.0105$. \done
+
+\next{The comparison with Equation (36)}\label{sec:comparison}
+Let $\Pi_m$ consist of the orders in Lemma~8 with every $q_0$-window dispersed. The choice of this family is independent of the integers. Define
+\begin{equation}
+ \widehat\Xi_m(K)=\min_{\pi\in\Pi_m}\max_a\min_{0\le r\le b}
+            2^{-m\gamma(r/m)}\wh_{J_{a,r}}(G).
+            \label{eq:hatXi}
+\end{equation}
+
+\topic{Theorem 9 \quad A linear number of separate short runs}
+For $\pi\in\Pi_m$, all rotations $a$, all splits $r$, $J=J_{a,r}$ and $H\subseteq G$,
+\begin{equation}
+ \boxed{\displaystyle
+ \wh_J(H)\le M^*_J(H)\le M_J(H)
+   \le 2^{o(m)}\wh_J(H)+\frac{|H|}{N}2^{-0.00116m+o(m)}.}
+ \label{eq:main}
+\end{equation}
+Consequently,
+\begin{align}
+ \Xi_m(K)&\le 2^{o(m)}\widehat\Xi_m(K)+2^{-0.00225m+o(m)},\label{eq:oldnew}\\
+ B_m/N&\le 2^{-0.00225m+o(m)}+2^{o(m)}\sqrt{\widehat\Xi_m(K)}.
+ \label{eq:decay}
+\end{align}
+In \eqref{eq:decay} one can strengthen $C/m>0.287$ to $C/m>0.29035$ inside $\wh$ throughout.
+
+\textbf{Proof.} Apply Theorem~6, then Lemma~7 if $r<q_0$, Lemma~8 otherwise. The lower comparisons follow by inclusion. Minimizing over the indicated orders and using $\gamma(r/m)\ge0.0011-O(1/m)$ gives \eqref{eq:oldnew}.
+
+For \eqref{eq:decay}, apply \eqref{eq:lower} to $H=G\cap\bb$ in a minimizing order. At the supplied rotation take its minimizing split. With $s=|H|/N$ we get
+\[
+       s^2\le 2^{o(m)}\widehat\Xi_m(K)
+                        +s2^{-0.00225m+o(m)} .
+\]
+Solve the quadratic and add the discarded fraction in \eqref{eq:inputs}. Lemma~3 permits the stronger cutoff here because the lower bound uses passing rows. \done
+
+The direct quadratic keeps the full exponent in the additive error. Applying \eqref{eq:old} to \eqref{eq:oldnew} alone would halve that exponent. For a fixed dispersed order the comparison works in both directions. A minimum over all orders on the left need not be attained by a dispersed order.
+
+\next{One mean logarithm suffices}\label{sec:mean}
+Let $\logp x=\log\max(1,x)$. For a uniform $r$-subset $J$ define
+\begin{equation}
+    \mu_r(H)=\E_J\logp M_J(H),\qquad
+    \widehat\mu_r(H)=\E_J\logp\wh_J(H).
+    \label{eq:mu}
+\end{equation}
+These means are taken before choosing an order.
+
+\topic{Lemma 10 \quad Changing one position}
+For $r\ge1$ and $t>0$,
+\begin{align}
+ \Prb_J\big\{|\logp M_J(H)-\mu_r(H)|\ge t\big\}
+       &\le 2\exp(-t^2/(2r)),\label{eq:azuma}\\
+ 0\le\mu_r(H)-\widehat\mu_r(H)&=o(m).\label{eq:equiv}
+\end{align}
+Both comparisons are uniform. At $r=0$ the means are deterministic and \eqref{eq:equiv} still holds.
+
+\textbf{Proof.} For full selections differing by one swap, their unnormalized squared cell counts are each between one fourth and one times the common count on the $b-1$ positions. This follows by splitting each cell into four. The resulting $X_I$ differ by a factor of at most four, unless both vanish. For two fixed $r$-sets differing by one swap, transpose the two positions in every completion to couple the uniform laws. Thus $\logp M_J$ changes by at most two.
+
+Expose the $r$ positions in random order. At each step, any two possible choices can be coupled by this same transposition on the remaining draws. The conditional expectations of the final log lie in an interval of length at most two. The centered increment therefore has conditional exponential moment at most $\exp(t^2/2)$ at real argument $t$, by the bounded range inequality. Iteration and optimization give \eqref{eq:azuma}.
+
+For \eqref{eq:equiv}, take the first $r$ positions of a random permutation. On $\Pi_m$ apply \eqref{eq:main} and take positive logs. On the remaining orders the difference is at most $2b$, and Lemma~8 bounds their probability. \done
+
+\callout{The bounded change applies to the full square. Applying it directly after removing pairs could fail, since a single swap might remove every surviving pair.}
+
+\next{From one split to all rotations}\label{sec:concentration}
+\topic{Theorem 11 \quad A sufficient average bound}
+Set
+\begin{equation}
+  \psi_m(K)=\min_{0\le r\le b}
+       \left(\frac{\widehat\mu_r(G)}{m}-\gamma(r/m)\right).
+       \label{eq:psi}
+\end{equation}
+Then
+\begin{equation}
+   \frac1m\log\Xi_m(K)\le\psi_m(K)+o(1),\qquad
+   B_m/N\le2^{-0.00225m+o(m)}+2^{m\psi_m(K)/2+o(m)} .
+   \label{eq:psiB}
+\end{equation}
+
+\textbf{Proof.} A uniform order has a uniform $r$-set at every specified rotation. Apply \eqref{eq:azuma} with $t=m^{2/3}$ and sum the probabilities over all $m(b+1)$ choices. By Lemma~8 there is an order in $\Pi_m$ for which
+\[
+            \logp M_{J_{a,r}}(G)\le\widehat\mu_r(G)+o(m)
+                       \qquad\text{for every } a,r .
+\]
+Use the minimizing $r$ of \eqref{eq:psi} at all rotations, and $M^*_J\le M_J$. Equation \eqref{eq:old} proves the second assertion. \done
+
+\topic{A quantile version}
+Suppose for some $\eta>0$ and some $r=r(m)$ a fraction $2^{-o(m)}$ or more of the $r$-sets satisfy
+\begin{equation}
+           \logp\wh_J(G)\le m\big(\gamma(r/m)-\eta\big).
+           \label{eq:quant}
+\end{equation}
+If this holds for all large $m$, then $\limsup\psi_m(K)\le-\eta$. Indeed the exceptional orders of Lemma~8 have exponentially small probability. On the others, \eqref{eq:main} transfers \eqref{eq:quant} to the full logarithm at cost $o(m)$. Any fixed positive linear excess of its mean over that bound contradicts the lower tail in \eqref{eq:azuma}. For $r=0$ use the deterministic comparison.
+
+Thus a subexponential fraction of small counts would suffice. Exceptional large collision counts can dominate the ordinary mean without invalidating this criterion. The converse from \eqref{eq:Xi} to \eqref{eq:psi} has not been established.
+
+\next{What failure would force}\label{sec:failure}
+\topic{Corollary 12 \quad Common passing histories}
+If $B_m/N$ does not decay exponentially, take a subsequence on which $B_m/N=2^{-o(m)}$. Let $H=G\cap\bb$. For any fixed $K$ and $0<\eta<0.0011$, with probability $1-2^{-\Omega_\eta(m)}$ over the order, simultaneously at every rotation and every split we have
+\begin{equation}
+  \wh^+_{J_{a,r}}(H)\ge 2^{m(\gamma(r/m)-\eta)} .
+  \label{eq:every}
+\end{equation}
+Here $+$ imposes $C/m>0.29035$. In particular at $r=b$ each such selection has at least
+\begin{equation}
+       N^2\, 2^{-(0.0989+\eta)m-O(1)}
+       \label{eq:mass}
+\end{equation}
+ordered pairs of passing starts satisfying every test in \eqref{eq:class}, the higher $C$ cutoff and the required number of short runs hit by that very selection.
+
+\textbf{Proof.} We have $|H|/N=2^{-o(m)}$ by \eqref{eq:inputs}. Apply Lemma~10 to this $H$ with tolerance $\eta m/4$. Except for an exponentially small fraction of orders all rotations and splits are within this tolerance of their own means, and the order is in $\Pi_m$. Every order has a rotation satisfying \eqref{eq:lower}. Hence each mean is at least $m(\gamma(r/m)-\eta/4)-o(m)$. Go back to all rotations in the same good orders. Their full counts have positive log at least $m(\gamma(r/m)-\eta/2)-o(m)$. The stronger version of \eqref{eq:main} on $H$ gives \eqref{eq:every}. At $r=b$, divide by $4^b/N^2$ to get \eqref{eq:mass}. \done
+
+\topic{Which pairs stay together?}
+Every pair in \eqref{eq:mass} supplies a successful completion for every earlier split of this rotation, namely the same full selection. There is no assertion that these particular pairs alone carry all the mass required in \eqref{eq:every} for earlier splits. A single completion there has probability $1/\binom{m-r}{b-r}$.
+
+The required lower rate for the number of pairs at $r=b$ is at least $2\cdot0.79193428-0.0989-\eta=1.48496856-\eta$ per $m$. This is still below the trivial rate $2\log N/m$ from counting all ordered pairs.
+
+\next{How the logarithm changes with each position}\label{sec:change}
+For all $J$ abbreviate $V_J=1+\wh_J(G)$. This positive quantity has the same linear logarithmic rate as $\max(1,\wh_J(G))$. The extra 1 avoids zero denominators. For $|J|=r<b$, write $U_J$ for uniform measure on the unused positions and define
+\begin{equation}
+ P_J(i)=\frac{V_{J\cup\{i\}}}{(m-r)V_J},\qquad
+ k_r=\E_{|J|=r}\KL(U_J\Vert P_J).
+ \label{eq:P}
+\end{equation}
+Here $\KL(u\Vert p)=\sum_i u_i\log(u_i/p_i)$ in bits. Large $k_r$ means that exposing different positions changes the number of completions unevenly.
+
+\topic{Proposition 13 \quad The accumulated decrease}
+Each $P_J$ is a probability distribution. With $L_r=\E_{|J|=r}\log V_J$ we have
+\begin{equation}
+   L_{r+1}=L_r-k_r,\qquad
+   m\psi_m(K)=\log V_\varnothing-0.002m
+         -\max_{0\le r\le b}\sum_{j<r}(k_j-0.018)+O(1).
+   \label{eq:decrease}
+\end{equation}
+The error in the last identity is at most one bit.
+
+\textbf{Proof.} The tests inside \eqref{eq:hat} depend on the final selection $I$ and the pair. Given $J$, first drawing a uniform new position, then completing uniformly, gives the uniform completion of $J$. Thus $\E_{i\sim U_J}V_{J\cup\{i\}}=V_J$. This proves normalization. Taking the average of the log ratio gives
+\[
+  \E_{i\sim U_J}\log\frac{V_{J\cup\{i\}}}{V_J}
+          =-\KL(U_J\Vert P_J).
+\]
+Averaging over the uniform $J$ proves the first identity. Substituting its telescoped form in \eqref{eq:psi} gives the second, since $0\le L_r-\widehat\mu_r(G)\le1$. \done
+
+If the initial count is already small, $r=0$ suffices. Otherwise the gain from specifying times must offset the decline of $0.018$ bits per position in the lower bound from [1]. Nonnegativity of relative entropy alone gives no such gain. This identifies the amount of unevenness the logarithmic argument would need.
+
+\next{Counting runs in the computation}\label{sec:polynomial}
+Let $a_1,\dots,a_t$ be the lengths of the letter runs of one integer pair, over the whole continuation. For any sample size $k$,
+\begin{equation}
+ [x^ky^h]\prod_{i=1}^t\big(1+y((1+x)^{a_i}-1)\big)
+ \label{eq:poly}
+\end{equation}
+counts selections of $k$ matching positions hitting exactly $h$ distinct bit runs. Each nonempty selection in a letter run marks it once. Setting $y=1$ gives $\binom Ck$. The numerical tables use the full continuation and all lengths to show the distribution before the asymptotic exclusions.
+
+\topic{A reference calculation with independent uniform letters}
+Condition on a uniform $b$-selection matching between two independent uniform letter sequences. The selection remains uniform, because each has the same matching probability $4^{-b}$. If consecutive selections have $g$ unselected letters between them, they hit different runs with probability $1-4^{-g}$. The gaps are disjoint. Summing over their lengths, including the two exterior gaps, gives the conditional probability of $b$ distinct runs,
+\begin{align}
+ p_{m,b}
+ &=\frac{[x^{m-b}]}{\binom mb}
+       (1-x)^{-2}\left(\frac1{1-x}-\frac1{1-x/4}\right)^{b-1}\nonumber\\
+ &=\frac{(3/4)^{b-1}}{\binom mb}
+       [x^{m-2b+1}](1-x)^{-b-1}(1-x/4)^{1-b}.
+       \label{eq:fair}
+\end{align}
+All probabilities in this calculation belong to the reference model.
+
+\topic{What the example gives}
+For the two starts on p.~\pageref{sec:example} the three lengths are $6,1,6$. At $k=2$, exactly $2\binom62=30$ of the $\binom{13}2=78$ matching selections hit one run. The remaining 48 hit two. The two marked positions need not be consecutive for the first case.
+
+\topic{How the fixed part is counted}
+In the separate rotation table a pair matching at $J$ contributes $\binom{C-r}{k-r}$ choices, exactly as in \eqref{eq:W}. Both computations separate equal terminal integers from the total. The tables retain all starting multiplicities.
+
+\next{Seven observations on genuine starts}\label{sec:sample}
+For $m=10,12,14,16,18,20,21,22$ we counted the full eligible shell. At $m=22$, $N=14123$, $|G|=13435$ and $D_2=0.9069775$ to seven decimals. Of the matching selections, $87.96\%$ hit two separate runs. The extra columns at $k=4,6$ in the files are diagnostics at larger sample sizes.
+
+For each row below we drew 4096 eligible starts with replacement. The last three columns give the fraction of matching selections hitting $b$ different runs, for retained pairs, retained passing pairs, and the reference law \eqref{eq:fair}. Each fraction uses the matching selections in its own population.
+
+\begin{center}\small
+\begin{tabular}{@{}rr r r r r r@{}}
+\toprule
+$m$ & $b$ & Passing & $D_b$ estimate & Retained & Both pass & Reference\\
+\midrule
+ 40&2&664&0.971250&0.933907&0.932948&0.933903\\
+ 60&3&323&0.989032&0.871096&0.868981&0.871143\\
+ 80&4&274&0.994737&0.812355&0.809526&0.812351\\
+100&5&175&0.998747&0.757498&0.753787&0.757432\\
+120&6&142&0.998969&0.706181&0.699829&0.706181\\
+126&7& 94&0.999356&0.627095&0.620937&0.627026\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{2}
+
+At $m=126$ the observed fraction on retained pairs is within $0.00007$ of the independent reference. All 94 passing draws at that size were retained. Pairs share starts, and the many selections on each pair also overlap. The displayed precision is for reproduction. The small difference has no claimed statistical significance. A positive density of distinct runs can occur even under the independent law.
+
+\next{The split counts and their limits}\label{sec:spread}
+For $m=126$ the observed $M_J$ for the column order of Lemma~8 ranges from $0.843956$ to $1.131136$ at $r=b=7$. The all-sampled value at $r=0$ is $0.9993565$ to seven decimals. At the last split only one completed set remains per rotation. Sampling fluctuations there can be substantial.
+
+\fig{3}
+{\small\color{slate}Orange dots are medians across rotations. The bars span the middle half and the whiskers show the range. The same 4096 draws supply every rotation. These are the full counts before pair restrictions.}
+
+\topic{Why the sample has the right population}
+The driver counts suffixes of length-$m$ parity prefixes by the current time and weight, testing the height after each bit. A uniform random rank selects one surviving word. It determines exactly one input residue modulo $2^m$ and hence one integer in $[2^m,2^{m+1})$. We iterate that integer and reject failures of the remaining conditions defining $S$. Conditional on acceptance this samples $S$ uniformly. We save the actual continuation and compare the full terminal integers before counting pairs.
+
+For $D$ draws, use ordered indices $i\ne j$, retaining only pairs in $G^2$. At a fixed $J$ multiply their total completion count by
+\[
+        \frac{4^b}{D(D-1)\binom{m-r}{b-r}}.
+\]
+This is unbiased for $M_J(G)$ under independent sampling. Two different indices may draw the same start. The full enumerations instead include the diagonal and use $N^2$. Ratios and extrema of estimates need not be unbiased.
+
+\topic{Limits}
+A sample can miss rare groups carrying exponential collision mass. Neither the agreement with the reference on p.~\pageref{sec:sample} nor the spread across rotations bounds the asymptotic population.
+
+\next{The remaining arithmetic estimate}\label{sec:last}
+\topic{One sufficient target}
+For one fixed $K$, find $\eta>0$ and for every large $m$ one $0\le r\le b$ such that
+\begin{equation}
+  \boxed{\displaystyle
+   \frac1{\binom mr}\sum_{|J|=r}\logp\wh_J(G)
+     \le 0.002m-0.018r-\eta m.}
+   \label{eq:open}
+\end{equation}
+Here \eqref{eq:hat} counts the \emph{same} pair at every observed position. Its weights, integer congruences and exact differences at the grid of cuts satisfy \eqref{eq:sync}--\eqref{eq:real}. Its selected positions hit at least $m/50000$ distinct short runs. Theorem~11 would give
+\[
+         B_m/N\le 2^{-0.00225m+o(m)}+2^{-\eta m/2+o(m)} .
+\]
+Even the quantile condition \eqref{eq:quant} would suffice. These are sufficient tests. The original minimum over orders can in principle succeed when the mean test fails.
+
+\topic{Why the argument stops}
+The eight-row count excludes a large group in which all pairs use too few runs. It does not bound how many groups can support a linear number of short runs. Matching the integer residues at the cuts costs only $o(m)$ bits. Between cuts, the offsets in \eqref{eq:carry} can vary with the two words. We have no upper bound on how often all these exact transitions admit large matching groups at once. In \eqref{eq:decrease}, we still need a bound on the initial mass minus the accumulated logarithmic decrease. Equation \eqref{eq:open}, [1, Eq.~(36)] and exponential decay remain open.
+
+\topic{Reproduction and sources}
+{\small \texttt{make check-scatter} checks rational margins, independent scans and 117 run bins and 5113 rotation counts. \texttt{make reproduce-scatter} regenerates the three CSV files. \texttt{make scatter} builds the figures and paper. The sample seed is $370000+m$. Sources below are pinned at revision \texttt{4443941}.
+
+[1] \old{run-agreements}{Runs on two integer histories}, Theorems 7--10 and 13, Corollary 14, Equation (36), pp.~9--13, 16--17 and 21.
+
+[2] \old{continuation}{Signed changes on one history}, Theorem 4 and Lemmas 6--8, pp.~6 and 9--10.
+
+[3] \old{four-block}{The four-block count}, Theorem 2, uniform in the prescribed upper digits.}
+\end{document}

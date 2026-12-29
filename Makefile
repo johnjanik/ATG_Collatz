@@ -158,6 +158,7 @@ check:
 	$(PYTHON) src/check_four_block.py
 	$(PYTHON) src/check_continuation.py
 	$(PYTHON) src/check_run_agreements.py
+	$(PYTHON) src/check_scatter.py
 
 $(BUILD):
 	mkdir -p $@
@@ -456,7 +457,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1542,3 +1543,27 @@ output/pdf/run-agreements.pdf: note/run-agreements.tex $(BUILD)/run-figures.pdf 
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/run-agreements.pdf $@
+
+.PHONY: scatter check-scatter reproduce-scatter
+scatter: output/pdf/scatter.pdf
+
+check-scatter: $(BUILD)/scatter
+	$(PYTHON) src/check_scatter.py
+	$(PYTHON) src/scatter.py --max-m 16 --out $(BUILD)/scatter-small
+	$(PYTHON) src/check_scatter.py --sample $(BUILD)/scatter-small
+
+reproduce-scatter: $(BUILD)/scatter
+	$(PYTHON) src/scatter.py
+	cmp data/scatter_shells.csv $(BUILD)/scatter_shells.csv
+	cmp data/scatter_runs.csv $(BUILD)/scatter_runs.csv
+	cmp data/scatter_splits.csv $(BUILD)/scatter_splits.csv
+	$(PYTHON) src/check_scatter.py
+
+$(BUILD)/scatter-figures.pdf: src/plot_scatter.py data/scatter_shells.csv data/scatter_runs.csv data/scatter_splits.csv | $(BUILD)
+	$(PYTHON) src/plot_scatter.py
+
+output/pdf/scatter.pdf: note/scatter.tex $(BUILD)/scatter-figures.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/scatter.pdf $@

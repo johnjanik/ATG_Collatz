@@ -1,5 +1,16 @@
 # Arithmetic tensor geometry and Collatz
 
+## Scattered runs on one integer pair
+
+[**Scattered runs on one integer pair** · PDF](output/pdf/scatter.pdf) · [LaTeX](note/scatter.tex) · [Checks](src/check_scatter.py) · [Shells](data/scatter_shells.csv) · [Runs hit](data/scatter_runs.csv) · [Rotations](data/scatter_splits.csv)
+
+**Exponential decay of $B_m/|S|$ remains open.** Starting from [Equation (36) of the preceding paper](output/pdf/run-agreements.pdf#page=21), the new argument controls how many separate runs the observations must hit. It preserves the integer quotient, both full histories and the multiplicity of every start.
+
+* [Lemmas 1–4, pp. 5–8](output/pdf/scatter.pdf#page=5) count eight histories at a time. In a large group there are many pairs with more than $0.007m$ runs of agreeing letters in the first $\lceil0.61m\rceil$ positions. We can also keep their odd-step counts equal and their states congruent modulo growing powers of 2 and 3 at a growing number of cuts.
+* [Theorem 9, p. 13](output/pdf/scatter.pdf#page=13) allows the selected positions themselves to hit at least $m/50000$ distinct maximal runs of 2 to 4000 agreeing bits. The upper comparison costs a subexponential factor and an exponentially small additive error. It works for an explicit order and almost every random order.
+* [Theorem 11 and Corollary 12, pp. 15–16](output/pdf/scatter.pdf#page=15) give a test at one split. If decay fails, almost every order must have large counts at **every** rotation and split on the same population of passing starts. [Equation (39), p. 21](output/pdf/scatter.pdf#page=21) asks for a strict saving in the mean logarithm of the remaining count. [Equation (36) of this paper, p. 17](output/pdf/scatter.pdf#page=17), expresses this logarithm through the cumulative changes in completion probabilities.
+* [Pages 18–20](output/pdf/scatter.pdf#page=18) distinguish exhaustive shells through $m=22$ from six larger samples of 4096 eligible starts each. At $m=126$ the seven observations hit seven separate runs in 62.71% of sampled matching selections on retained pairs. The independent-letter comparison gives 62.70%. These counts precede the asymptotic exclusions.
+
 ## Runs on two integer histories
 
 [**Runs on two integer histories** · PDF](output/pdf/run-agreements.pdf) · [LaTeX](note/run-agreements.tex) · [Checks](src/check_run_agreements.py) · [Moments](data/run_moments.csv) · [Joint counts](data/run_joint.csv) · [Projections](data/run_projections.csv) · [Contiguous runs](data/run_windows.csv)
@@ -901,7 +912,7 @@ Section 5 proves that the one-block exponent $d$ is sharp. Sections 6–7 ask wh
 
 ## Reproduce the calculations
 
-Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve, continuation pair counts and run counts also use OpenMP. The seventy research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
+Run from the repository root on a Unix-like system. The standard checks use Python 3.10 or later with no third-party packages. Regeneration uses GNU Make and a C++17 compiler supporting signed and unsigned 128-bit integers and population counts, such as GCC. The island scans, signed scale scan, positive return sieve, continuation pair counts and run counts also use OpenMP. The seventy-one research notes and the synthesis use pdfLaTeX. The standalone vector figures use ReportLab. The diagrams in Synchronized intervals, Weak shifts on one history, Joint support of two Collatz keys, Recurring lists of complete keys, Counting stable pairs by their projections, Signed differences across both triples, Collisions and mixed projections, Simultaneous recurrence at rank two, Varying steps on Collatz lines, Common divisors across progressions, Parity and divisor proximity, Signed carry windows, Odd ranks and carry-only failures, Cancellations and carry failures, Three readings of one terminal gap, Matching the auxiliary histories, Trees of common ranks, Recurrence at the exact quotient, Partner choices across bins, Global arithmetic compatibility, and Two ratios at one reference quotient use TikZ.
 
 | Command | Result |
 | --- | --- |
@@ -920,6 +931,9 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make reproduce-carries` | Regenerate the carry averages, terminal comparisons and ternary fourth moments through depth 21. Check the twenty-block schedule and compare short segmented orbits with direct convolution. Allow about 2 GiB of working memory. |
 | `make reproduce-lift-ranks` | Recompute the nine-window counts and both depth-25 autocorrelation certificates. Compare the results byte for byte and verify the small convolutions directly. Allow about 2 GiB of working memory. |
 | `make reproduce-height` | Regenerate the 63 profile counts, 92 kernel numerators and 120 array bounds, compare them byte for byte and test the upper lists on short correlations. |
+| `make scatter` | Render the three figures and the 21-page paper on scattered runs. |
+| `make check-scatter` | Check the bounds, eight-row count, reference law, exact scans and cross-checks at 126 letters. |
+| `make reproduce-scatter` | Regenerate all three tables and compare byte for byte. |
 | `make run-agreements` | Render the figures and the 21-page paper. |
 | `make check-run-agreements` | Check the constants, direct scans, mixed tests and all tables, then compare a compiled scan through $m=18$. |
 | `make reproduce-run-agreements` | Recompute all four CSV files and compare byte for byte. The full pair histogram runs through $m=28$ and the residue tables through $m=34$. |
@@ -1061,7 +1075,13 @@ Run from the repository root on a Unix-like system. The standard checks use Pyth
 | `make followup` | Compile the follow-up PDF. |
 | `make synthesis` | Render the nine vector illustrations and compile the single-volume PDF using ReportLab and pdfLaTeX. |
 | `make check-synthesis` | Build the volume, check source locators and PDF links, compare selected tables and replay the 140 strip contributors. This additional check needs PyMuPDF 1.24 or later and the archived source PDFs. |
-| `make note` | Render the figures and compile all seventy research notes and the synthesis. |
+| `make note` | Render the figures and compile all seventy-one research notes and the synthesis. |
+
+### Scattered runs and the sampling procedure
+
+* The [driver](src/scatter.py) enumerates surviving length-$m$ words by lexicographic rank. It sets the high shell bit, checks the remaining eligibility conditions and iterates the actual quotient. The [shell table](data/scatter_shells.csv) distinguishes full enumeration from sampling with replacement using Python's random number generator seeded by $370000+m$. Each digest covers the accepted starts, quotients, terminal integers and retention indicators in draw order.
+* The [counter](src/scatter.cpp) uses ordered pairs of starts in the exhaustive runs. Samples use different draw indices and retain repeated values drawn separately. The [run table](data/scatter_runs.csv) counts matching selections by how many distinct runs they hit, including the subsets with equal terminal integers and with both starts passing. These counts use the whole continuation. In the small shells $k=4,6$ are additional diagnostics.
+* The [split table](data/scatter_splits.csv) uses the order obtained by writing positions in rows of 25 and reading down columns. For a fixed prefix of length $r$ from a zero-based cyclic start, each matching pair contributes $\binom{C-r}{k-r}$ completions. To get the collision ratio, multiply the total by $4^k$ and divide by $\binom{m-r}{k-r}$ and the number of ordered eligible pairs. This last denominator is $N^2$ on a full shell and $4096\cdot4095$ for a sample. The [figures](src/plot_scatter.py) use these integer counts.
 
 ### Agreement runs and simultaneous residue tests
 
