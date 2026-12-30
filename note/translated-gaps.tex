@@ -1,0 +1,709 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Multiplicities at translated gaps},pdfsubject={Sign changes and arithmetic matching in the Collatz continuation}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Multiplicities at translated gaps}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/gap-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/b8fef89a3366a27c71b277665d27b7820786d60d/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/710c902f4cbb942afb261ebb104256ab9fb81958/note/translated-gaps-preregistration.md}{preregistration}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\sq}{\mathcal E}
+\newcommand{\F}{\mathsf F}
+\newcommand{\R}{\mathsf R}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bfh}{\mathsf h}
+\begin{document}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\loss}{\mathcal D}
+\newcommand{\llab}{\ell}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+{\sffamily\bfseries\color{sea}ARITHMETIC TENSOR GEOMETRY\quad / \quad RESEARCH NOTE\par}
+\vspace{6pt}
+{\sffamily\bfseries\color{ink}\fontsize{23}{28}\selectfont Multiplicities at translated gaps\par}
+\vspace{4pt}
+{\sffamily\large\color{slate}When can opposite signs be paired?\par}
+\vspace{6pt}
+
+Theorem 11 of [1] supplies a common translation reversing every sign. Its phase error forces an absolute discrepancy in the translated weights. We prove that no single subexponential shift can make this discrepancy exponentially small relative to the original mass.
+
+\callout{\textbf{What changes with several shifts.} Order all arithmetic candidates by phase, including those of weight zero. After an exponentially small loss in mass, each positive candidate has $2^{0.04m+O(1)}$ distinct opposite candidates nearby in phase. Each comparison preserves the position, previous answers and entrance weight. The cost of unequal \emph{integer counts} is still open.}
+
+\topic{A weaker sufficient condition}
+For exponential decay of $B_m/|S|$, it suffices to control the positive signed excess above an allowance of $0.56\%$ of each group's weight. If decay fails, many positive gaps must simultaneously outweigh their partners for many of the same translations. Theorems~9 and~10 quantify both statements. Corollary~13 preserves the two gap valuations as well.
+
+\topic{What we measured}
+All five preregistered comparisons held. Unrestricted exponential decay of $B_m/|S|$ remains open. At $m=38$ the first shift matched $70.37\%$ of distinct-lift weight. The best matching over all admissible shifts reached $99.21\%$. No gap passed both cutoffs of [1, (27)] on the five registered shells. This last fact alone gives no asymptotic evidence for decay.
+
+\next{The integer histories}\label{sec:setup}
+Logs are binary except $\ln$. Iterate the shortcut map $T(x)=x/2$ for even $x$, $(3x+1)/2$ for odd $x$, continuing through 1. For $2^m\le n<2^{m+1}$ put $X_i=T^i(n)$, $W_i=\#\{0\le j<i:X_j\text{ odd}\}$ and
+\[
+ \alpha=\log 3,\quad s_i=\alpha W_i-i,\quad
+ \theta=2/\alpha-0.7,\qquad k_0=\ceil{2m\theta}.
+\]
+The four-block question of [1,2] concerns
+\begin{align}
+ S&=\{n:\min_{i\le2m}s_i\ge0,\ 5W_{2m}<7m\},\qquad N=|S|,\\
+ B_m&=\#\{n\in S: W_{4m}-W_{2m}\ge k_0\}.
+\end{align}
+A start counted in $B_m$ is called high. Each start keeps its own weight, including when different histories meet. We use the actual integers $Y=X_{2m}$ and $Z=X_{4m}$.
+
+\topic{Which lifts vote together?}
+Let $t=\floor{3m/4}$ and $L=2^{m-t}$. An earlier parity word $w$ of length $t$ fixes the starting residue $x_w\in[0,2^t)$. Indeed, changing input bit $j$ changes $X_j$ by an odd multiple of $3^{W_j}$ while preserving earlier parities. Write
+\begin{equation}
+   n=x_w+2^t v,\qquad L\le v<2L,\quad
+   n_w=\#\{n\in S:n\equiv x_w\bmod 2^t\}.
+\end{equation}
+Keep the restricted population of [1],
+\begin{equation}
+ \GG=\{n\in S:n_w<L2^{-10^{-8}m},\
+       \min_{i\le4m}s_i\ge-0.74m,\ s_{4m}\ge-0.49m\}.
+\end{equation}
+We use three earlier bounds [1, pp.~2, 9] and [2, Theorem 4]. With $\nu=0.79193428$ and $H=0.94995554$,
+\[
+ N\ge 2^{\nu m-o(m)},\quad \#\{w:n_w>0\}\le2^{Ht+o(m)},\quad
+ \#\{\text{high outside }\GG\}/N\le 2^{-0.00877m+o(m)}.
+\]
+All asymptotic estimates below refer to $m\to\infty$.
+
+\next{The exact sign and its weight}\label{sec:sign}
+Use the $J=32$ partition of [1]. Block $j=0,\ldots,7$ has relative cuts $a_j=\floor{jm/4}$ and $a_{j+1}$. Freeze its voters at
+\[
+ \GG\cap V_j,\qquad V_j=\{n\in S:W_{2m+a_j}-W_{2m}+2m-a_j\ge k_0\}.
+\]
+Split each block into 32 pieces by taking integer parts of equally spaced cuts. Skip empty pieces. In a piece of length $h$ starting at absolute time $b$, read the first $\ceil{24h/25}$ bits forwards. Before query $d+1$, let $c$ be the $d$ answers. They fix $X_b\bmod 2^d$. Put
+\begin{equation}
+ r=W_b,\quad D=b+d+1-t,\quad \omega=3^r/2^D,\qquad
+ \phi=\{X_b/2^{d+1}-\omega v\},\qquad q=\floor{8\phi}.      \label{eq:phase}
+\end{equation}
+Braces denote fractional part. Set $a=1/16$. In a fixed class $\ell=(b,d,c,r)$, refine by $w,q$ into cells $A$. Let $z_A$ and $D_A$ be the number of votes and the odd-minus-even difference at this query. Set $\lambda_A=2^{-\ceil{\log z_A}}$ for nonempty cells.
+
+\topic{From two votes to one rotation}
+For two starts in a cell, put $g=v'-v$ and $X'_b-X_b=2^d u$. The difference at query time is $3^{\#1(c)}u$, so agreement has sign $(-1)^u$. Since $u/2\equiv\omega g+\phi'-\phi\bmod 1$ and $|\phi'-\phi|<2a$, the sign equals
+\begin{equation}
+       \sigma(g)=\sg\cos(2\pi\omega g).                         \label{eq:sign}
+\end{equation}
+The two arcs of possible phases are centered at 0 and $1/2$ with radius $2a$. Define the even measure on signed gaps
+\begin{align}
+ \Gamma_\ell(g)&=N^{-1}\sum_{A\subset\ell}\lambda_A
+               \#\{(n,n')\in A^2:v'-v=g\},                    \label{eq:gamma}\\
+ M_\ell&=\sum_g\Gamma_\ell(g),\qquad
+ E_\ell=\sum_g\sigma(g)\Gamma_\ell(g)=N^{-1}\sum_{A\subset\ell}\lambda_A D_A^2 .
+                                                               \label{eq:energy}
+\end{align}
+The phase refinement is applied after counting votes. It supplies no information to the conditional prediction.
+
+\next{Equation (27) of the previous note}\label{sec:old}
+Sum \eqref{eq:gamma} over $c$ to recover $\Gamma_{bdr}$ of [1]. At each $b,d$ its total mass over $r$ is at most one since $\lambda_A z_A\le1$. A fixed signed gap contributes at most $1/N$ per cell, as $v$ determines $v+g$. There are at most eight cells per $w,c$ at fixed $b,d,r$. Hence
+\begin{align}
+ \Gamma_\ell(g)&\le 2^{-(\nu-0.75H)m+o(m)},\\
+ \Gamma_{bdr}(g)&\le 2^{-\beta m+o(m)},\quad
+        \beta=\nu-0.75H-0.0075>0.07196.                        \label{eq:atom}
+\end{align}
+Here $d\le0.0075m+O(1)$. All sums over $b,d,r$ have polynomially many terms. The number of parents $c$ may be exponential.
+
+\topic{The two cuts}
+For $\Gamma^\dagger_{bdr}$ retain only gaps with $|g|>2^{0.071m}$ supported in more than $2^{0.534m}$ distinct earlier prefixes at the given triple. The quantity in question is
+\begin{equation}
+  \RR_m(32)=\sum_{b,d,r}\pos{\sum_g\sigma(g)\Gamma^\dagger_{bdr}(g)}.
+                                                               \label{eq:r}
+\end{equation}
+The first removal costs at most $2^{(0.071-\beta)m+o(m)}$ by \eqref{eq:atom}. Even if the second cut is imposed separately for each $c$, the cost summed over \emph{all} classes is at most
+\[
+   2^{(0.25+0.534+0.0075-\nu)m+o(m)}\le 2^{-0.00043m+o(m)}.
+\]
+This counts all gaps, supporting prefixes, answer strings and phase bins. We denote separately cut weights by $\Gamma_\ell^*$.
+
+\callout{By \eqref{eq:energy} and the absolute cost of removal,
+\[
+ \abs{\sum_\ell E_\ell-\RR_m(32)}\le 2^{-0.00043m+o(m)}
+\]
+The previous note bounds $B_m/N$ by $2^{-0.0000108m+o(m)}+1250\RR_m(32)$.}
+
+\next{The preregistered comparison}\label{sec:tests}
+The \pre{} was pushed at \texttt{710c902} before collecting new data. The previous two probes used $J=4$. We now take every nonempty query of $J=32$ on all five shells. Each nonempty piece here has length one and $d=0$. This tests every continuation position, while growth of the parent length remains untested.
+
+\topic{Four rules for using the same weight}
+At fixed $b,r$ remove the diagonal and write $f(g)=\Gamma_{b,0,r}(g)\mathbf1_{g\ne0}$. A shift $k$ is admissible if
+\begin{equation}
+        \epsilon_k=\norm{k\omega-1/2}\le a,                    \label{eq:admissible}
+\end{equation}
+where $\|\cdot\|$ is distance to the nearest integer. Such a shift reverses every counted sign by \eqref{eq:sign}.
+\begin{enumerate}[label=\textbf{\Alph*.}]
+\item Use the first positive admissible $k$. Count the overlap $\sum_g\min(f(g),f(g-k))$.
+\item Minimize $\epsilon_k$ over $1\le k\le2^{\floor{m/8}}$, resolving ties by smaller $k$. Fall back to A if none qualifies. Count the same overlap.
+\item Match positive to negative weight using any admissible signed shift. Count twice the maximum transported mass.
+\item Permit every opposite-sign partner. The score is $\sum_g f(g)-|\sum_g\sigma(g)f(g)|$.
+\end{enumerate}
+Each overlap in A or B is feasible for C. Give an undirected edge half the lesser endpoint weight. A vertex has at most two incident edges. We pool each numerator over all $b,r$ and divide by total off-diagonal mass. These are deterministic comparisons on complete shells.
+
+\topic{Two further denominators}
+The diagonal fraction uses total weight including self-pairs. The retained fraction uses off-diagonal weight in the denominator and applies both cuts of \eqref{eq:r} in the numerator. No weight moves between different positions or entrance weights.
+
+\next{All five registered outcomes}\label{sec:results}
+\begin{center}\small
+\begin{tabular}{@{}rrr rrrr@{}}
+\toprule
+$m$&$N$&Diagonal&A&B&C&D\\
+\midrule
+24&45,121&93.97&59.046&60.122&87.392&87.407\\
+28&532,610&89.73&67.276&68.715&95.131&95.252\\
+32&5,494,465&83.69&70.791&78.094&96.651&96.781\\
+36&62,426,977&75.53&69.821&77.758&98.549&98.575\\
+38&213,955,262&65.28&70.373&78.960&99.211&99.211\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries after $N$ are percentages. C and D at 38 differ by 8,192 out of 4,067,342,814,784 scaled units.
+\fig{1}
+
+\textbf{1.} A exceeded $50\%$ at 32, 36 and 38 and remained below $90\%$ at 36 and 38.
+
+\textbf{2.} B improved on A by 7.94 and 8.59 percentage points at 36 and 38, above the required three points on at least one shell.
+
+\textbf{3.} C exceeded $85\%$ at both sizes and gained 28.73 and 28.84 points over A, above the ten-point forecast.
+
+\textbf{4.} D exceeded C by less than five points at both sizes.
+
+\textbf{5.} The diagonal fraction fell at both transitions from 32 to 38. The retained fraction was zero throughout, below the forecast ceiling of $50\%$ at 36 and 38.
+
+At 38, A had a nonempty translated partner for $93.94\%$ of the off-diagonal weight. Unequal multiplicities reduced its overlap to $70.37\%$.
+
+\next{Why the exact cutoffs matter}\label{sec:cutoffs}
+The measured support is the number of distinct $w$ at fixed $b,d,r,g$, counting a prefix only once even when it contributes in several bins. The table takes the maximum over gaps surviving the length test.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&Peak support&$\floor{2^{0.534m}}$&$b$&$r$&$|g|$\\
+\midrule
+24&200&7,211&49&33&20\\
+28&1,599&31,695&59&39&4\\
+32&21,409&139,315&67&44&16\\
+36&184,163&612,351&72&47&16\\
+38&406,561&1,283,809&76&50&160\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus $\RR_m(32)=0$ on these shells, although $B_m$ is positive on each. The loss term in [1] remains ineffective at these lengths.
+
+\topic{Exploratory change of support threshold}
+The horizontal axis gives the exponent $\xi$ in the test $\#w>2^{\xi m}$. The vertical axis gives the percentage of all off-diagonal weight left after both cuts, with the length test unchanged.
+\fig{2}
+
+At 38 the fractions retained at $\xi=0.35,0.40,0.45$ were $86.19\%$, $54.00\%$ and $7.22\%$. Removing more gaps can increase the signed excess. For example the pooled positive part, taken first within each triple and divided by original off-diagonal weight, went from $0.513\%$ to $0.759\%$ as $\xi$ rose from $0.30$ to $0.40$.
+
+\next{How accurately can a shift turn the phase?}\label{sec:discrepancy}
+Fix a nonempty triple $b,d,r$ for the $J=32$ partition. The inputs in $\GG$ give
+\[
+ \omega=2^{s_b+t-d-1}\ge 2^{0.0025m-O(1)},\qquad
+ D\ge 1.25m-O(1).
+\]
+
+\topic{Lemma 1 \quad Uniform spacing and interval counts}
+Uniformly for integers $1\le j\le 8L$,
+\begin{equation}
+             j\norm{j\omega}\ge 2^{-o(m)}.                  \label{eq:lower}
+\end{equation}
+For every consecutive interval $I$ of at most $2L$ integers, and every arc $J_0$ of the unit circle,
+\begin{equation}
+ \left|\#\{g\in I:\{\omega g\}\in J_0\}-|I|\,|J_0|\right|
+                                             \le 2^{o(m)}.   \label{eq:dis}
+\end{equation}
+Here $|J_0|$ denotes arc length.
+
+\textbf{Proof.} Extend the argument of [1, Theorem 11] to growing $j$. Let $y$ be the nearest integer to $j\omega$, nonzero for large $m$, and put $U=3^rj$, $V=2^Dy$. Use the forms $U,U-V$ at infinity and the coordinate forms at 2 and 3. Their product of absolute values is at most
+\[
+          |U|\,|U-V|\,3^{-r}2^{-D}=j\norm{j\omega}.
+\]
+The height is $2^{O(m)}$. A violation by a fixed exponential factor on a subsequence would put these pairs on finitely many rational lines by the $p$-adic Subspace Theorem [3]. Dividing by the common divisor cannot increase the height or the product. On any one of these lines the 2-adic valuation of $V/U$ is fixed, whereas it is at least $D-\log(8L)\to\infty$. This proves \eqref{eq:lower}.
+
+For $n=|I|\ge1$ take a reduced fraction $p'/q'$ with $1\le q'\le n$ and $|q'\omega-p'|\le 1/n$ by the pigeonhole principle. Then $q'\ge n2^{-o(m)}$. Each consecutive group of $q'$ points differs from a translated regular grid by at most $1/n$ per point. The arc count error per group is $O(1)$. Use all complete groups, then repeat on the remainder of length at most $n/2$. There are $O(m)$ rounds and $2^{o(m)}$ groups per round. \done
+
+\next{One shift has an unavoidable cost}\label{sec:tv}
+For this page let $\Gamma$ be the full measure \eqref{eq:gamma} in one class or a sum at fixed $b,d,r$. Write $M=\sum_g\Gamma(g)>0$ and
+\[
+  V_k(\Gamma)=\tfrac12\sum_g|\Gamma(g)-\Gamma(g-k)|.
+\]
+For admissible $k$ the sign reversal in [1, Theorem 11] gives $0\le\sum\sigma\Gamma\le V_k(\Gamma)$.
+
+\topic{Theorem 2 \quad A lower bound on absolute mismatch}
+For every nonzero admissible shift,
+\begin{equation}
+ \frac{V_k(\Gamma)}M\ \ge\
+ \max\left(2\epsilon_k,\
+        \frac{1}{\ceil{(2L-1)/|k|}}\right).                   \label{eq:tv}
+\end{equation}
+Consequently the ratio is at least $2^{-0.125m-o(m)}$ for any such shift and at least $2^{-o(m)}$ for $|k|=2^{o(m)}$.
+
+\textbf{Proof.} Write $e(x)=\exp(2\pi i x)$. For two votes in a cell, $2\omega g\equiv-2(\phi'-\phi)\pmod1$. Hence
+\[
+ \sum_g\Gamma(g)e(2\omega g)
+       =N^{-1}\sum_A\lambda_A\left|\sum_{n\in A}e(2\phi(n))\right|^2
+       \ \ge\ M/2 .
+\]
+Within a bin the arguments span at most $\pi/2$, so projection onto the middle direction gives the inequality. Translation multiplies this sum by $e(2\omega k)$. Thus $V_k/M\ge|\sin(2\pi\epsilon_k)|/2\ge2\epsilon_k$.
+
+A translate by $\ceil{(2L-1)/|k|}k$ has disjoint support. The triangle inequality gives the second lower bound. For $|k|<2L$, Lemma~1 at $2|k|$ gives $\epsilon_k\ge 2^{-o(m)}/|k|$. Balance this with $|k|/(4L)$ to finish. \done
+
+\callout{This lower bound is relative to $M$. It obstructs the absolute-value proof whenever the mass is substantial. It gives no lower bound on the signed energy. The total weight removed by the cuts bounds the change in $V_k$ by the triangle inequality.}
+
+\next{A profile for which the bound is sharp}\label{sec:profile}
+The previous theorem suggests looking beyond the \emph{first} admissible translation. Let $x(g)$ be distance from $\omega g$ to the nearest multiple of $1/2$. For later use put
+\[
+           W_u(g)=(1-x(g)/u)_+,\qquad 0<u\le 2a .
+\]
+
+\topic{Proposition 3 \quad Finite interval and phase factors}
+Consider the comparison weights
+\begin{equation}
+            F(g)=(L-|g|)_+ W_{2a}(g).                         \label{eq:model}
+\end{equation}
+Their best relative mismatch over admissible shifts is $2^{-0.125m+o(m)}$.
+
+\textbf{Proof.} By Lemma~1 a positive fraction of $|g|\le L/2$ have $x(g)\le a$, so $\sum F\gg L^2$. The triangular factor $W_{2a}$ changes by at most $\epsilon_k/(2a)$ and the length factor by at most $|k|$. For $0<|k|\le L$ this gives
+\[
+        V_k(F)/\sum F\ll |k|/L+\epsilon_k.
+\]
+Apply \eqref{eq:dis} on $1\le k\le\floor{\sqrt L}$. For every fixed small $\delta>0$ there is a hit within $2^{\delta m}/\sqrt L$ of $1/2$ for all sufficiently large $m$. This proves the upper rate.
+
+For the lower rate, put the $L$ points $\{\omega v\}\bmod(1/2)$ on a circle of circumference $1/2$. Divide the circle into four consecutive intervals of length $2a$ with uniformly shifted origin. The fraction of origins putting a pair together is $W_{2a}(g)$. Within each interval the arguments of $e(2\omega v)$ span at most $\pi/2$. Averaging the squared sums as in Theorem~2 gives the identical lower bound. \done
+
+\topic{Why this comparison matters}
+The integer boundary and the angular bin alone allow exponential matching with a suitable shift. Equation \eqref{eq:model} gives every lift the same underlying availability. The genuine weights in \eqref{eq:gamma} depend on survival, eligibility and the entire quotient history. We do not assume that they approximate this profile.
+
+\next{Which partners can a family of shifts supply?}\label{sec:hall}
+Pool both orientations of $g$ at radius $x(g)\in[0,2a)$. Call the positive and negative measures on this interval $\mu$ and $\nu_-$ respectively. Reflection $g\mapsto-g$ preserves mass and negates the signed phase offset from the arc center. Two radii $x,y$ have admissible opposite partners precisely when $|x-y|\le a$. Necessity follows from the distance to the opposite arc. For sufficiency match like orientations of the offsets, splitting evenly between reflected pairs. At zero one can split mass arbitrarily. This preserves the original signed capacities.
+
+\topic{Theorem 4 \quad An exact formula for unmapped weight}
+Write $p=\mu([0,2a))$, $n=\nu_-([0,2a))$. Put
+\begin{align*}
+ H_0&=\sup_{0\le x<a}
+       \big(\nu_-([0,x])-\mu([0,x+a])\big)_+,\\
+ H_1&=\sup_{a<x<2a}
+       \big(\nu_-([x,2a))-\mu([x-a,2a))\big)_+ .
+\end{align*}
+Twice the maximum matched weight under \eqref{eq:admissible} is
+\begin{equation}
+             C=2n-2\max(0,n-p,H_0,H_1).                       \label{eq:hall}
+\end{equation}
+This holds before or after any symmetric deletion.
+
+\textbf{Proof.} By max-flow min-cut the unmatched negative mass is the largest excess of the weight of a negative subset over the positive weight within distance $a$ of that subset. Explicitly, give negative vertices their source capacities, positive vertices their sink capacities and all allowed middle edges infinite capacity. A finite cut must include all neighbors of the selected negative vertices.
+
+If the subset spans $a$ or contains it, its neighborhood covers the interval. If it lies entirely below $a$, adding everything through its maximum costs no new neighbors. If entirely above $a$, add everything from its minimum upwards. These are exactly the cuts displayed. \done
+
+The numerical implementation greedily matches the smallest remaining radii if possible, otherwise discards the smaller one. Crossing edges can always be uncrossed without increasing the maximum distance. We verified the optimum independently by \eqref{eq:hall}.
+
+\next{Two ways to remove angular obstructions}\label{sec:triangle}
+\topic{Proposition 5 \quad The central cut cannot fail before deletions}
+For \eqref{eq:gamma} including the diagonal, $H_0=0$ and $p\ge n$. Thus the total unmatched weight in \eqref{eq:hall} is $E_\ell+2H_1$.
+
+\textbf{Proof.} The second claim is \eqref{eq:energy}. Fix $x<a$ in one cell. Join every pair of votes of opposite parity whose $\phi$ values differ by at most $x$. If a vertex $i$ has degree $d_i>0$, it has at least $\max_{j\sim i}d_j$ same-parity vertices within distance $2x$, counting itself. This is at least $\sum_{j\sim i}d_j/d_i$. On summing, each edge contributes $d_j/d_i+d_i/d_j\ge2$. The same-parity ordered pairs through radius $2x$ therefore cover the opposite-parity ordered count through $x$. Now $2x\le x+a$. Multiply by the common cell weight, then sum. \done
+
+\topic{Theorem 6 \quad A tapered window retains the energy}
+For the full measure in a class and $0<u\le a$,
+\begin{equation}
+ 0\le E_\ell\le(1+2a/u)
+       \sum_g\sigma(g)\Gamma_\ell(g)W_u(g).                    \label{eq:window}
+\end{equation}
+In the weighted sum on the right every negative unit can be matched to positive weight using admissible translations.
+
+\textbf{Proof.} In one cell integrate the squared signed count in $[y,y+u)$ over all real $y$. Each ordered pair contributes its sign times $(u-|\phi'-\phi|)_+$. The integral of the unsquared signed count is $uD_A$ and its support has length at most $2a+u$. Cauchy--Schwarz and $x(g)=|\phi'-\phi|$ give \eqref{eq:window} on dividing by $u$ and summing. All retained radii lie in $[0,u)$, so the matching graph on radii is complete. The signed difference is nonnegative by the integral representation. \done
+
+For $u=1/16$ the factor is just three. The taper changes the comparison being made, while the original measure is still bounded by \eqref{eq:window}.
+
+\next{A reduction to exponentially narrow arcs}\label{sec:narrow}
+Choose $u=2^{-4-\floor{0.071m}}$. Lemma~1 implies that among $1\le g<L$ at most $2^{0.179m+o(m)}$ gaps can have $W_u(g)>0$. Indeed the two arcs have combined length $4u$. Among $|g|\le 2^{0.071m}$ only $2^{o(m)}$ gaps qualify.
+
+\topic{Corollary 7 \quad The old cuts survive the narrowing}
+At fixed triple put
+\[
+   A_u(b,d,r)=\sum_g \sigma(g)\Gamma^\dagger_{bdr}(g) W_u(g).
+\]
+Then
+\begin{equation}
+ \RR_m(32)\le 2^{-0.00043m+o(m)}
+          +(1+2a/u)\sum_{b,d,r}(A_u(b,d,r))_+.                \label{eq:narrow}
+\end{equation}
+
+\textbf{Proof.} Apply \eqref{eq:window} before removal. The amplified cost of the short gaps is at most $2^{(0.071-\beta)m+o(m)}$ by the short-interval count and \eqref{eq:atom}. For the support cut the cost, including amplification, is at most
+\[
+       2^{(0.071+0.179+0.534+0.0075-\nu)m+o(m)} .
+\]
+These costs and the replacement of the original energy by \eqref{eq:r} fit the stated bound. \done
+
+\topic{A check at accessible widths}
+Within each class, weight the off-diagonal distribution by $W_u$. Match opposite signs at that entrance weight and pool. These exploratory rates use no support cut.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m=38$&$u=1/16$&$1/32$&$1/64$&$1/128$\\
+\midrule
+Fraction matched&98.461\%&97.565\%&95.539\%&90.457\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thinner arcs make the phase comparison easier but leave fewer integer partners. The factor $1+2a/u$ in \eqref{eq:narrow} is essential to this argument. We next obtain a comparison without this amplification.
+
+\next{Pair the candidates before looking at counts}\label{sec:rank}
+Work at fixed $b,d,r$. Since both orientations have identical weights we may use positive integers $g=1,\ldots,L-1$, with weight $f_\ell(g)=2\Gamma_\ell(g)$. A \emph{positive candidate} below has $\sigma=+1$, irrespective of orientation.
+
+\topic{Two ordered lists}
+Set
+\[
+       P=2^{\ceil{0.03m}},\quad K=L/P,\qquad S_0=2^{\ceil{0.04m}} .
+\]
+Partition $[0,L)$ into $P$ consecutive intervals of length $K$. In each, form two lists of nonzero gaps, including candidates of zero weight.
+\begin{itemize}
+\item For phases within $2a$ of an integer, record the signed offset $u_g\in(-2a,2a)$ from that integer. These are the positive candidates.
+\item For phases within $2a$ of a half-integer, record the signed offset $u_g$ from that half-integer. These are the negative candidates.
+\end{itemize}
+Sort each list by its signed offset. With ranks starting at zero, let $h_s(g)$ be the negative candidate at rank $i+s$ for a positive candidate at rank $i$, for $0\le s<S_0$. Leave it undefined if that rank is absent or $|u_g-u_{h_s(g)}|>a$. An undefined partner receives zero weight. The rank rule is independent of $c$, of the earlier prefix and of all measured multiplicities.
+
+\topic{Theorem 8 \quad Many accurate translations}
+For sufficiently large $m$ every paired rank satisfies
+\begin{equation}
+ 0<|h_s(g)-g|<K,\qquad
+ \norm{(h_s(g)-g)\omega-1/2}\le 2^{-0.18m+o(m)}.             \label{eq:band}
+\end{equation}
+All pairs at the triple use at most $2^{0.04m+o(m)}$ distinct signed shifts. For each $s$ the candidates left unpaired on either side have total off-diagonal mass at most $2^{-0.00196m+o(m)}$, even summed over triples and parents. The same loss covers candidates lacking a full set of $S_0$ ranks, counting their mass only once.
+
+\next{The cost of missing ranks}\label{sec:rankproof}
+\topic{Proof of Theorem 8}
+Lemma~1 applied to every initial segment of the phase arc gives, for either sign and every offset $u$,
+\[
+        \#\{\text{offsets}\le u\} = K(u+2a)+O(2^{o(m)}).
+\]
+Excluding zero changes this by at most one. There are no ties in one list since the exact period exceeds $L$. In particular the lengths of the two lists differ by at most $2^{o(m)}$. Subtract the two rank estimates. Any two existing ranks in the rule differ in offset by at most
+\[
+         (S_0+2^{o(m)})/K = 2^{-0.18m+o(m)} .
+\]
+Thus the finite phase guard is eventually automatic. Another application of \eqref{eq:dis}, this time on the shift interval $(-K,K)$ and the arc in \eqref{eq:band}, bounds the number of distinct translations by $2^{0.04m+o(m)}$.
+
+In each interval only the final $S_0+2^{o(m)}$ positive ranks or the initial and final $S_0+2^{o(m)}$ negative ranks can be missing from any comparison. There are at most $2^{0.07m+o(m)}$ such candidates per triple. Equation \eqref{eq:atom} gives a combined mass of at most $2^{(0.07-\beta)m+o(m)}$. Summing over polynomially many triples proves the claim. \done
+
+\topic{What this controls}
+One may change $0.03,0.04$ to any fixed positive $p_0,s_0$ with $p_0+s_0<\beta$. The phase accuracy exponent becomes $0.25-p_0-s_0$ and the loss exponent is $\beta-p_0-s_0$. This tradeoff uses the same starting labels throughout.
+
+\callout{Arithmetic availability has an exponential guarantee even if some candidates are empty. It says nothing yet about how much \emph{weight} a negative rank receives. A single negative rank is used at most once for each $s$. Averaging over $s$ respects its full capacity.}
+
+\next{An exact comparison up to exponentially small loss}\label{sec:comparison}
+Let $M_\ell^\circ=M_\ell-\Gamma_\ell(0)$ and $E_\ell^\circ=E_\ell-\Gamma_\ell(0)$. Use $f_\ell^*(g)=2\Gamma_\ell^*(g)$ on positive candidates and \emph{uncut} weights on negative partners. Define
+\begin{align}
+ \overline f_\ell(g)&=S_0^{-1}\sum_{0\le s<S_0} f_\ell(h_s(g)),\\
+ T_\ell&=\sum_{g:\sigma(g)=+1}\big(f_\ell^*(g)-\overline f_\ell(g)\big).
+                                                               \label{eq:transfer}
+\end{align}
+The sum runs over the positive list, including its empty ranks. Omitting an empty rank could lose a nonempty partner.
+
+\topic{Corollary of Theorem 8}
+\begin{equation}
+  \sum_\ell |E_\ell^\circ-T_\ell|\le 2^{-0.00043m+o(m)},\qquad
+  \abs{\RR_m(32)-\sum_\ell(T_\ell)_+}\le 2^{-0.00043m+o(m)}.    \label{eq:transferbound}
+\end{equation}
+Indeed, for each $s$ the missing negative mass costs at most the bound on p.~\pageref{sec:rankproof}. The positive cut costs at most the bound on p.~\pageref{sec:old}. The diagonal has total mass at most $2^{-\beta m+o(m)}$. Apply $|x_+-y_+|\le |x-y|$ and $E_\ell\ge0$.
+
+\topic{Numerical behavior of the rank rule}
+The table uses the entire off-diagonal measure before the cuts. For each $s$ count both endpoint weights of every valid comparison in \emph{paired}, those with two nonempty endpoints in \emph{populated}, and twice the lesser weight in \emph{matched}. Average the totals over $s$ and divide by off-diagonal mass. These exploratory percentages include the finite phase guard.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$P$&$S_0$&Paired&Populated&Matched\\
+\midrule
+24&2&2&77.832&74.233&53.398\\
+28&2&4&87.042&86.229&63.025\\
+32&2&4&95.012&94.645&73.412\\
+36&4&4&92.416&92.327&75.312\\
+38&4&4&96.550&96.510&81.460\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\next{An allowance for unequal counts}\label{sec:allowance}
+The previous comparison addresses \eqref{eq:r} directly. The original question about $B_m$ admits a weaker requirement. Keep the parent $c$ in $\ell=(b,d,c,r)$, and put $\tau=0.0056=7/1250$. Define
+\begin{equation}
+ \loss_m=\sum_\ell\pos{E_\ell^\circ-\tau M_\ell^\circ}.          \label{eq:slack}
+\end{equation}
+Thus a negative excess is harmless and each class gets a separate budget. The total weight over classes is bounded by the number of queries.
+
+\topic{Theorem 9 \quad A sufficient estimate with fixed relative slack}
+\begin{equation}
+     \frac{B_m}N\le 2^{-0.00000026m+o(m)}+20000\,\loss_m .        \label{eq:slackbound}
+\end{equation}
+The same bound holds with $T_\ell$ replacing $E_\ell^\circ$ by \eqref{eq:transferbound}.
+
+\textbf{Proof.} Each high row in $\GG$ has some piece of weight at least $\theta h$. Keep the reference population $\GG\cap V_j$ fixed throughout that piece. Before each query form the conditional odd probability $p_i$ given just the preceding answers, under the uniform distribution on this population. Let $b_i$ be the observed bit and $l=\ceil{24h/25}$. If no visited parent has $p_i>0.54$, the piece can be heavy only if
+\[
+       \sum_{i=1}^{l}(b_i-p_i)\ \ge\
+       \theta h-0.54l-(h-l)>0.0034h .
+\]
+Indeed the unqueried positions give at most $h-l$ ones. The lower bound exceeds $0.0034h$ since $\theta-0.54-0.46(0.04)>0.0034$. The centered conditional increments have range of length one. The conditional exponential moment bound and Markov's inequality give probability at most
+\[
+       \exp(-2(0.0034h)^2/l)\le \exp(-2(0.0034)^2h).
+\]
+Since $h=m/128+O(1)$, the binary exponent per $m$ exceeds $0.00000026$. Sum over the pieces and include the loss outside $\GG$.
+
+\next{Why the constant is 0.56 percent}\label{sec:constant}
+\topic{Completion of Theorem 9}
+At a parent with $p_i>0.54$, write $z$ for its size before refinement and $D_0$ for its odd-minus-even difference. Thus $D_0>0.08z$. Take a random vote uniformly from this parent. For its refined cell $A$ write
+\[
+      u=\lambda_A z_A\in(1/2,1],\qquad v_0=D_A/z_A .
+\]
+The refinements partition the same parent. In particular with $\mathbf E$ taken over its votes,
+\[
+ \mathbf E v_0=D_0/z,\quad
+ \sum_r E_\ell=(z/N)\mathbf E(uv_0^2),\qquad
+ \sum_r M_\ell=(z/N)\mathbf E u .
+\]
+For $1/2\le u\le1$ one has $u+1/(2u)\le3/2$. Taking expectations and using the arithmetic-geometric mean gives $\mathbf E u\,\mathbf E(1/u)\le9/8$. Cauchy--Schwarz now yields
+\begin{align*}
+ \mathbf E(uv_0^2)-\tau\mathbf E u
+ &\ge \frac{(\mathbf E v_0)^2-\tau\mathbf E u\,\mathbf E(1/u)}
+              {\mathbf E(1/u)}\\
+ &>\frac{0.08^2-0.0056(9/8)}{2}=\frac1{20000}.
+\end{align*}
+Consequently $z/N<20000\sum_r(E_\ell-\tau M_\ell)_+$. Sum over all such parents. Replacing the full measures by their off-diagonal versions costs at most the total diagonal mass times 20000. This is absorbed in \eqref{eq:slackbound}. \done
+
+\callout{This proof permits a fixed relative discrepancy in each class. The remaining sum must still decay exponentially. A small single pooled discrepancy could hide classes exceeding their individual budgets.}
+
+No conditional expectation above uses the phase bin of the bit it is predicting. The bin is used only for the deterministic inequality after the parent is fixed.
+
+\next{Where the measured excess occurs}\label{sec:allowdata}
+This exploratory comparison removes only the diagonal. Divide \eqref{eq:slack} by $\sum_\ell M_\ell^\circ$ to give the final column. The preceding columns show the signed sum and the sum of positive parts \emph{before} using the allowance, with the same denominator. All three columns are percentages.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&Classes over budget&Signed&Positive&Above allowance\\
+\midrule
+24&165/745&$+0.6818$&6.6375&6.4733\\
+28&218/1,050&$-1.3569$&1.6957&1.5996\\
+32&329/1,404&$+0.2915$&1.7551&1.6231\\
+36&403/1,813&$-0.3140$&0.5556&0.4746\\
+38&514/2,048&$+0.0870$&0.4380&0.3138\\
+\bottomrule
+\end{tabular}
+\end{center}
+All nonempty classes, including those containing only self-pairs, enter the count denominator. At 38 the classes over budget contained $15.83\%$ of all off-diagonal weight.
+\fig{3}
+
+At $m=38$ each bar divides the excess by that block's own off-diagonal mass. Blocks 5 and 7 gave the two largest fractions. The contribution from block 7 alone was about a third of the total excess.
+
+The pooled signed percentage at 38 is smaller than the allowance, yet 514 classes exceed it. The exact test retains those positive parts. The denominator of the displayed rates is at most $2m$ in the normalized units of \eqref{eq:gamma}, so proving exponential decay of the last column would suffice. The finite decline here gives no such rate.
+
+\next{What failure would force}\label{sec:failure}
+At a positive candidate put $w_g=f_\ell^*(g)$. All negative weights in this section are the full $f_\ell$, including every genuine partner before either cutoff. For a candidate having all $S_0$ partners define
+\begin{equation}
+  K_\ell(g)=
+  \{h_s(g)-g:\ f_\ell(h_s(g))<0.9986\,w_g,\quad 0\le s<S_0\}. \label{eq:weak}
+\end{equation}
+Define $\mathcal H_\ell$ to consist of those positive candidates with all partners defined and
+\begin{equation}
+  w_g>0,\qquad w_g\ge 0.001\,M_\ell^\circ/L,\qquad
+  \overline f_\ell(g)<0.9972\, w_g .                           \label{eq:surv}
+\end{equation}
+For every such $g$ there are at least $0.0014S_0$ distinct shifts in \eqref{eq:weak}. Otherwise the average is at least $0.9986^2 w_g>0.9972w_g$.
+
+\topic{Theorem 10 \quad Many common multiplicity deficits}
+If $B_m/N$ has no exponential decay, then on a subsequence there is a \emph{single} $(b,d,c,r)$ at each length with the following properties.
+\begin{enumerate}
+\item $M_\ell^\circ\ge2^{-d-o(m)}$ and the gaps in $\mathcal H_\ell$ carry at least $0.0018 M_\ell^\circ$.
+\item At least $2^{0.07196m-o(m)}$ distinct positive gaps in that class each occur in more than $2^{0.534m}$ earlier prefixes at this same answer string. Each has at least $0.0014S_0$ deficient translations satisfying \eqref{eq:band}.
+\item For every fixed $j\ge1$, there are $2^{0.04jm-o(m)}$ or more ordered $j$-tuples of distinct shifts, each simultaneously deficient on $2^{0.07196m-o(m)}$ or more of these gaps. The supporting prefixes may vary.
+\end{enumerate}
+
+The restricted pairs in the positive list have distinct terminal integers for all sufficiently large $m$. In fact [1, Proposition 10] gives $|Z'-Z|\ge 2^{0.331m-O(1)}$ since $|g|>2^{0.071m}$. The shifts compare counts of pairs, without identifying their terminal labels.
+
+\next{Proof of the recurrence requirement}\label{sec:proof}
+Use a subsequence with $B_m/N=2^{-o(m)}$. Theorem~9 and \eqref{eq:transferbound} imply
+\[
+        \sum_\ell(T_\ell-\tau M_\ell^\circ)_+\ge 2^{-o(m)}.
+\]
+Restrict the summation in \eqref{eq:transfer} to positive ranks having all $S_0$ partners defined and call the result $T'_\ell$. The total possible decrease costs at most the mass of such missing ranks in Theorem~8. Dropping a negative summand only helps this lower bound.
+
+Pigeonhole first over polynomially many $b,d,r$, then over at most $2^d$ parents. In one class,
+\[
+    M_\ell^\circ\ge T'_\ell>\tau M_\ell^\circ,\qquad
+    T'_\ell-\tau M_\ell^\circ\ge2^{-d-o(m)}.
+\]
+Ranks below the weight threshold of \eqref{eq:surv} cost at most $0.001M_\ell^\circ$ in total. Ranks failing its mean test contribute at most $0.0028M_\ell^\circ$. The remaining mass is at least $(0.0056-0.001-0.0028)M_\ell^\circ$. This proves part 1.
+
+By the individual parent bound on p.~\pageref{sec:old}, each absolute gap weighs at most $2^{-(\nu-0.75H)m+o(m)}$. Thus at least $2^{(\nu-0.75H)m-d-o(m)}$ gaps remain. Apply the separate prefix cut and \eqref{eq:weak} for part 2.
+
+\topic{Why the same translations must recur}
+Let $Q$ be the number of these gaps. Each has at least $0.0014S_0$ distinct deficient shifts, from a common universe of size at most $2^{0.04m+o(m)}$. Count incidences between gaps and ordered $j$-tuples of their deficient shifts. There are at least $c_j Q S_0^j$ incidences for a fixed $c_j>0$ and large $m$. Writing $U$ for the number of possible tuples, discard tuples occurring on fewer than $c_j Q S_0^j/(2U)$ gaps. This loses at most half the incidences. Each tuple occurs on at most $Q$ gaps. Both claims of part 3 follow. \done
+
+\next{Preserving binary and ternary residues}\label{sec:residues}
+The shifts above need not mix all residues. We can require common divisibility by a growing power of six, keeping the same recurrences in a single answer class.
+
+\topic{Theorem 11 \quad Simultaneous congruences}
+In Theorems~8--10, use
+\[
+          Q=6^{\ceil{m/100}},\qquad P=2^{\ceil{0.004m}},
+          \qquad K=L/P,\quad S_0=2^{\ceil{0.04m}} .
+\]
+Within each of the $P$ intervals form the two phase lists \emph{separately in each residue modulo $Q$}. Use exactly the same rank rule within each list pair. The conclusions hold with this new $K$ and every shift divisible by $Q$. In particular
+\begin{equation}
+   0<|k|<2^{0.246m+O(1)},\qquad Q\mid k,\qquad
+   \norm{\omega k-1/2}\le 2^{-0.18m+o(m)}.                      \label{eq:six}
+\end{equation}
+
+\textbf{Proof.} More generally Lemma~1 holds for the rotation $Q'\omega$ with $Q'=2^i3^j\le6L$. In the proof replace $r,D$ by $r+j,D-i$. These exponents remain $O(m)$ and $D-i\ge m-O(1)$. Thus the same rational-line contradiction applies uniformly. An initial phase depending on the residue just translates the arc.
+
+The rank estimate on p.~\pageref{sec:rankproof} now has main term $(K/Q)(u+2a)$ with bounded rounding error. Each offset difference is at most $(S_0+2^{o(m)})Q/K$. Since
+\[
+         0.004+0.01\log 6+0.04 < 0.07,
+\]
+this gives \eqref{eq:six}. Count the possible values of $k/Q$ by the arc estimate for $Q\omega$ with the actual radius $(S_0+2^{o(m)})Q/K$. This gives $2^{0.04m+o(m)}$ choices. At most $PQ(S_0+2^{o(m)})$ candidates per triple are lost, within the former budget. The rest of the argument is unchanged. \done
+
+\next{What pure valuation effects can explain}\label{sec:val}
+For each nonzero absolute gap use
+\[
+       i=v_2(g),\qquad j=v_3(g),\qquad
+       e_g=(g/2^i3^j)\bmod6\ \in\{1,5\}.
+\]
+These are valuations of the lift differences. They are distinct observables from the valuations between consecutive odd Collatz iterates.
+
+\topic{Theorem 12 \quad Cancellation of the valuation averages}
+At fixed class $\ell$, partition \emph{all} positive and negative candidates together by $(i,j,e_g)$. Retain candidates of zero observed weight. On each part $F$, let $A_F$ be the mean of the actual weights $f_\ell(g)$ over its candidates. Then
+\begin{equation}
+        \sum_\ell\sum_F
+        \left|A_F\sum_{g\in F}\sigma(g)\right|
+                  \le 2^{-\beta m+o(m)} .                      \label{eq:averages}
+\end{equation}
+The bound also holds for the cut weights. In particular the contribution of the averages to the positive-part tests is exponentially small, even with arbitrary variation of the means between valuation classes.
+
+\textbf{Proof.} Each label gives a single progression $g=2^i3^j(e_g+6v)$ in $[1,L)$. By the uniform extension in Theorem~11 its hits in the two equal arcs differ by at most $2^{o(m)}$. There are polynomially many labels. Each mean is bounded by twice the single-parent atom bound on p.~\pageref{sec:old}. Summing over at most $2^d$ parents and polynomially many other indices gives \eqref{eq:averages}. The positive part is 1-Lipschitz. \done
+
+\topic{A stronger necessary irregularity}
+The same proof permits subdividing each progression by rectangles in $(g,u_g)$, with identical tests for the two signs. The integer interval restricts the progression and the offset interval gives arcs of equal length. Even $2^{0.071m}$ such pieces per label and class leave an error at most $2^{-0.00096m+o(m)}$. The pieces can be chosen after seeing the weights. An exponentially small total absolute deviation from these piecewise means would suffice for exponential decay. We have not bounded this deviation.
+
+\next{The same gap valuations on both sides}\label{sec:joint}
+\topic{Corollary 13 \quad Simultaneous restrictions on a failure}
+In the necessity statement of Theorem~10 one can require the deficient partners to have the same $v_2$, the same $v_3$ and the same unit modulo $6Q$ as the positive gap, for $Q$ on p.~\pageref{sec:residues}. For these lists the phase error bound becomes $2^{-0.00015m+o(m)}$.
+
+\textbf{Proof.} Write $A=2^i3^j$. Discard $A>2^{0.18m}$. There are only polynomially many $A$ and at most $L/A$ gaps apiece, so \eqref{eq:atom} bounds the lost mass by $2^{-0.00196m+o(m)}$. For the other gaps use $g=A(e_g+6v)$ and fix $v\bmod Q$. Inside each of the $P$ intervals of Theorem~11 the progression step is $6AQ$. Its rotation satisfies the same discrepancy estimate. The offset difference between paired ranks is at most
+\[
+      (S_0+2^{o(m)})6AQ/K
+         \ \le\ 2^{-(0.25-0.004-0.04-0.18-0.01\log6)m+o(m)} .
+\]
+The exponent in parentheses exceeds $0.00015$. For each $A$ count only shifts that are multiples of $6AQ$, using this $A$'s own offset bound. There are at most $2^{0.04m+o(m)}$ shifts in total. The number of lost ranks has only a polynomial extra factor over Theorem~11. Repeat the proof on p.~\pageref{sec:proof} with these lists and $A$ restricted as above. \done
+
+\topic{Exploratory comparisons}
+The following two controls are separate. Match absolute gaps using signed offsets within $1/16$, reflecting each edge to handle both orientations. Require either common residue modulo six or common $(i,j,e_g)$. Entries give percentages of distinct-lift weight.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$m$&24&28&32&36&38\\
+\midrule
+Same residue&41.80&69.24&78.98&89.19&92.54\\
+Same valuation label&19.94&37.05&46.71&62.34&71.19\\
+\bottomrule
+\end{tabular}
+\end{center}
+Neither row tests all restrictions in the corollary simultaneously. At 38 the pooled signed contribution of the valuation means was $+0.08347\%$, against $+0.08699\%$ for the actual counts. Taking absolute values before pooling the label contributions gave $17.99\%$ for the means. Equation \eqref{eq:averages} is asymptotic.
+
+\next{The missing arithmetic estimate}\label{sec:open}
+The proof on p.~\pageref{sec:proof} gives an unconditional inequality. Use any one of the three rank rules on pp.~\pageref{sec:rank}, \pageref{sec:residues} or \pageref{sec:joint}, with its stated exclusions. Put
+\begin{equation}
+        \mathcal U_m=\sum_\ell\sum_{g\in\mathcal H_\ell}w_g .
+                                                               \label{eq:last}
+\end{equation}
+Charge any excluded valuation classes to the exponential error. Discard incomplete ranks as on p.~\pageref{sec:proof}. Small weights and the ranks passing the mean lower bound cost at most $0.0038M_\ell^\circ$ in each class, within the allowance. Thus
+\begin{equation}
+       B_m/N\le 2^{-0.00000026m+o(m)}+20000\,\mathcal U_m .      \label{eq:finish}
+\end{equation}
+\callout{\textbf{Open problem.} Prove that the weight in \eqref{eq:last} decays exponentially. A sufficient result is that, outside exponentially small total weight, the actual negative ranks have at least $99.72\%$ of the positive weight on average in every tested comparison of \eqref{eq:surv}. An estimate directly on \eqref{eq:slack} allows more cancellation.}
+
+\topic{Why a counting input is necessary}
+Here is an artificial configuration testing only the phase and size arguments. Fix $b=2m$, $d=0$, $r=\ceil{2m/\alpha}$. Use $2^{\floor{0.65m}}$ formal prefix labels. At each label use the same $2^{\floor{0.15m}}$ distinct lifts with $\{1/2-\omega v\}\in[0,1/8)$. Lemma~1's proof applies at this frequency and supplies enough lifts. Give every vote the odd sign. There is one bin per prefix, and with the corresponding population as normalization the full mass and signed energy both equal one. Every represented gap is supported at every label. The short gaps have total mass at most $O(2^{(0.071-0.15)m})$ by the one-partner count.
+
+This artificial model satisfies the size budgets, rotation constraint and exact dyadic weighting. The prescribed votes need not come from actual Collatz branches. It demonstrates why arithmetic availability of translated gaps alone cannot bound the multiplicities. The unsolved question concerns which of these phase patterns survive the genuine height, quotient and parity tests.
+
+\next{Larger shells at four positions}\label{sec:extended}
+After scoring the preregistration we repeated only the first four probes at 40 and 42. These early positions were chosen because peak support on the five complete scans was always attained within them. We used $b=2m,\ldots,2m+3$, retained $d=0$ and still ran the complete eligibility and terminal tests on every start. The same restriction to four positions is applied to the earlier sizes in this table.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&Peak support&Cutoff&Peak/cutoff&A&C\\
+\midrule
+24&200&7,211&2.77&67.464&94.751\\
+28&1,599&31,695&5.04&69.609&96.156\\
+32&21,409&139,315&15.37&72.092&89.189\\
+36&184,163&612,351&30.07&59.860&98.685\\
+38&406,561&1,283,809&31.67&68.334&99.618\\
+40&1,499,151&2,691,539&55.70&66.413&99.408\\
+42&3,628,513&5,642,879&64.30&83.458&99.642\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last three columns are percentages. Peak support uses the length test first. The cutoff is $\floor{2^{0.534m}}$. A and C divide by off-diagonal weight before either cut.
+
+\topic{The two new peaks}
+At 40 the maximum occurred at $(b,r,|g|)=(80,52,14)$. At 42 it occurred at $(84,55,8)$. Thus a very short gap just beyond the length threshold can recur in millions of earlier prefixes. The ratio to the support threshold increased throughout the measured range.
+
+\callout{The zero retained counts from the registered shells persist at the eight extra probes. The upward movement of the peak relative to the cutoff leaves open whether this behavior continues. No conclusion for other positions at 40 or 42 follows from this table.}
+
+The two larger shells had $666{,}360{,}823$ and $2{,}307{,}134{,}568$ starts in $S$, with $541{,}689{,}644$ and $1{,}794{,}814{,}185$ in $\GG$. The terminal checksums and the counts in $S$ and $B_m$ agree with [4].
+
+\next{Verification and sources}\label{sec:verification}
+\topic{Reproduction}
+\begin{tabular}{@{}ll@{}}
+Verify tables and constants & \texttt{make check-translated-gaps}\\
+Repeat the scans & \texttt{make reproduce-translated-gaps}\\
+Rebuild the note & \texttt{make translated-gaps}\\
+Column definitions & \texttt{note/translated-gaps-data.md}
+\end{tabular}
+
+The scanner groups starts by their true prefix and never splits a prefix between workers or batches. It tests all height thresholds by integer comparison, using the full quotient at each block. The endpoint sums alone wrap modulo $2^{64}$. For $m\le42$ the first $2m$ steps fit within 128 bits by $T(x)+1\le(3/2)(x+1)$. At $Y$, survival and the upper weight gate give $Y\le2^{(1.4\alpha-2)m}(2^{m+1}+2m/3)$ by [2, Lemma 6]. This leaves ample room for all remaining steps. Computing the phase uses the required low bits of unsigned arithmetic with $D<128$ at every probe.
+
+\topic{Independent checks}
+We checked all starts at 16 and 19 by direct iteration and reconstructed 2,157 gap records from the additive numerator. In 736 small classes the optimum was checked against minimum cuts on the original signed gaps. All 316 registered time slices agree with the earlier eligible quarter populations. All 336 overlapping gap records agree with [1]. Rotation signs agree with actual next bits on 35,222,328,632 registered ordered incidences, or 77,548,984,444 with the eight extra probes. These include self-pairs and repeated observations of the same starts.
+
+\topic{Sources}
+[1] \refp{sparse-siblings}{Signed differences in sparse prefixes}, especially Theorem 11 and (27) on p.~20. This supplies the original measure and removal estimates.
+
+[2] \refp{continuation}{Signed changes on one history}, Theorem 4 and Lemma 6. These provide the denominator and height estimates.
+
+[3] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.
+
+[4] \refp{parity-splits}{Repeated parity imbalances} and the associated shell counts.
+\end{document}

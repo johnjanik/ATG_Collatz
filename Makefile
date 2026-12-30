@@ -170,6 +170,7 @@ check:
 	$(MAKE) check-exceptional
 	$(MAKE) check-parity-splits
 	$(MAKE) check-sparse-siblings
+	$(MAKE) check-translated-gaps
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -469,7 +470,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional parity-splits sparse-siblings
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional parity-splits sparse-siblings translated-gaps
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1881,3 +1882,26 @@ output/pdf/sparse-siblings.pdf: note/sparse-siblings.tex $(BUILD)/sparse-figures
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/sparse-siblings.pdf $@
+
+.PHONY: translated-gaps check-translated-gaps reproduce-translated-gaps
+translated-gaps: output/pdf/translated-gaps.pdf
+$(BUILD)/translated_gaps: CXXFLAGS += -march=native -fopenmp
+
+check-translated-gaps: $(BUILD)/translated_gaps
+	$(PYTHON) src/check_translated_gaps.py
+
+reproduce-translated-gaps: $(BUILD)/translated_gaps
+	$(PYTHON) src/translated_gaps.py
+	$(PYTHON) src/translated_rank.py
+	$(PYTHON) src/translated_residues.py
+	$(PYTHON) src/translated_early.py
+	$(MAKE) check-translated-gaps
+
+$(BUILD)/gap-plots.pdf: src/plot_translated_gaps.py src/plot_continuation_summary.py src/translated_gaps.py $(wildcard data/translated_gaps_*.csv) | $(BUILD)
+	$(PYTHON) src/plot_translated_gaps.py
+
+output/pdf/translated-gaps.pdf: note/translated-gaps.tex $(BUILD)/gap-plots.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/translated-gaps.pdf $@

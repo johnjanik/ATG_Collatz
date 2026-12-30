@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Multiplicities at translated gaps
+
+[**Multiplicities at translated gaps** · 27-page PDF](output/pdf/translated-gaps.pdf) · [Preregistration at 710c902](https://github.com/johnjanik/ATG_Collatz/blob/710c902f4cbb942afb261ebb104256ab9fb81958/note/translated-gaps-preregistration.md) · [LaTeX](note/translated-gaps.tex) · [Data guide and tables](note/translated-gaps-data.md) · [Checks](src/check_translated_gaps.py)
+
+This investigates [Equation (27) on p. 20 of *Signed differences in sparse prefixes*](output/pdf/sparse-siblings.pdf#page=20). **Exponential decay of $B_m/|S|$ remains open.** A single subexponential shift cannot give exponentially small relative mismatch in total variation. Ordering candidate gaps by phase makes the cost of missing arithmetic partners exponentially small. Unequal counts of genuine histories can still leave positive excess.
+
+* [Pages 5–7](output/pdf/translated-gaps.pdf#page=5) report five successful preregistered comparisons across 316 time slices. At 38 the first common shift matched 70.37% of distinct-lift weight. All admissible shifts together matched 99.21%. No gap passed both original cutoffs on the registered shells. The [larger probes on p. 26](output/pdf/translated-gaps.pdf#page=26) cover only the first four positions at 40 and 42.
+* [Theorems 2–8, pp. 9–16](output/pdf/translated-gaps.pdf#page=9) bound the single-shift mismatch, characterize optimal matching and compare the actual weights across $2^{0.04m+O(1)}$ alternative ranks. The loss from a lack of arithmetic candidates is at most $2^{-0.00196m+o(m)}$.
+* [Theorem 9, pp. 17–19](output/pdf/translated-gaps.pdf#page=17) permits a signed excess of 0.56% in each class before summing the positive parts. At 38, the excess above this allowance was 0.314% of all off-diagonal weight. It was highest in the last block.
+* [Theorem 10 through Corollary 13, pp. 20–24](output/pdf/translated-gaps.pdf#page=20) force simultaneous multiplicity deficits for many common shifts if exponential decay fails. The comparisons can preserve the exact binary and ternary gap valuations and the unit modulo a growing power of six. [Equations (30)–(31), p. 25](output/pdf/translated-gaps.pdf#page=25) isolate a sufficient bound on the weight of these deficits.
+
+Run `make check-translated-gaps` for verification, `make reproduce-translated-gaps` to repeat the complete scans and the larger probes, or `make translated-gaps` to build the paper.
+
 ## Signed differences in sparse prefixes
 
 [**Signed differences in sparse prefixes** · 21-page PDF](output/pdf/sparse-siblings.pdf) · [Preregistration at be5bd8a](https://github.com/johnjanik/ATG_Collatz/blob/be5bd8aefa642f367aa3062fdafd6d0d6ebb6be8/note/sparse-siblings-preregistration.md) · [LaTeX](note/sparse-siblings.tex) · [Data guide and twelve tables](note/sparse-siblings-data.md) · [Checks](src/check_sparse_siblings.py)
