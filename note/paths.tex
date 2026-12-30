@@ -1,0 +1,117 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\definecolor{sand}{HTML}{FDF0E5}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Paths to an unconditional proof},pdfsubject={The target space after the consolidated report, with hazards and milestones}}
+\setlength{\parindent}{0pt}
+\linespread{1.07}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Paths to an unconditional proof}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Rates, uniformity and the three walls}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\warn}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\rep}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/09f84f1ffec3655e9cde5bae83e09f554fd1e045/output/pdf/continuation-status.pdf\#page=#1}{#2}}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\RR}{\mathcal R}
+\begin{document}
+{\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}Paths to an unconditional proof\par}
+{\sffamily\large\color{sea}The target space after fifteen papers, with hazards, corrections and milestones\par}
+
+\callout{\textbf{Where the program stands.} The consolidated report (\rep{1}{p.~1}) is correct that nothing proved so far settles the conjecture. The unconditional content is the absolute bound $H_{m,2}\le 2^{0.933472m}$, a family of exact identities, and trims of the exceptional population at exponents between $10^{-8}$ and $10^{-2}$. The open core has two equivalent faces: a restricted pair count that must sit $0.000113m$ bits below the independent biased-word rate $0.002191516m$ (\rep{3}{p.~3}), or positive-part decay of one signed binomial correction over recurring starts (\rep{16}{p.~16}). This note maps the remaining routes, ranks them, and fixes the logical hazards that the next proof attempt must avoid. It also records two corrections to my earlier advice, both found by the project.}
+
+\topic{Two corrections, so they are on the record}
+First, I suggested proving $N=2^{(1-o(1))m}$. That is impossible: $N\le H_{m,2}\le 2^{0.933472m}$, and the true exponent is the fair value $2d-1=0.89991\ldots$ with $d=h(1/\alpha)$. The correct target is to raise the proven lower exponent $0.79193428$ toward $0.89991$. Second, I proposed a ratio test against the independent-shuffle reference; the within-family decomposition on \rep{3}{p.~3} shows the full self-pair-inclusive collision count can never fall exponentially below that reference, since a mean of squares dominates the squared mean. The repaired sufficient threshold, $\E_{|J|=r}\log^{+}\widehat M_J\le (b-r)\,0.04156765+r\eta-\varepsilon m$, is the right form. Third, half a correction: I floated window-local rigidity multiplied across $m/(\log m)^3$ windows; the report rightly notes this yields only subexponential savings at fixed horizon. Section~1 shows subexponential savings still suffice once the horizon grows, so the idea survives in weakened form, but only in block-uniform versions that do not yet exist.
+
+\topic{The three walls, restated once}
+Every route below must breach all three. \emph{Realization}: parity words are free, integers are not; the all-ones tower and its $2$-adic limit $-1$ show finite-scale compatibility never forces anything. \emph{Sign and size}: residue data is blind to the negative cycles; only heights, middle quotients and valuations see the positive ray. \emph{Adaptivity}: a start flagged by one test can shift which configuration it uses before the next test; Theorems 12 and 13 of the recurrence paper bound two static enemies, and \rep{13}{p.~13} states plainly that a single marked start may move between them.
+
+\next{The target space: rate against uniformity}\label{sec:space}
+
+The report's four-block question fixes the horizon at $4m$ and asks for a linear saving $\varepsilon m$. That is one corner of a two-parameter family, and not obviously the easiest corner.
+
+\topic{A growing horizon weakens the rate requirement}
+Suppose the two-block decomposition of \rep{2}{p.~2} admits a block-uniform version: for every block index $j\le L(m)$, conditioned on any surviving past of $2jm$ steps, the high-gain part obeys the absolute count and the remaining fraction loses a factor $2^{-\delta(m)m}$. Chaining the splits gives
+\[
+H_{m,2L}\;\le\;2^{0.933472\,m}\,\bigl(2^{-\delta(m) m}\bigr)^{L-1}+\text{(absolute parts)},
+\]
+and integrality forces $H_{m,2L(m)}=0$ as soon as $(L(m)-1)\,\delta(m)>0.933472$ and the absolute parts stay below one. An escaping orbit has future minima at arbitrarily large scales, and a future minimum in $[2^m,2^{m+1})$ survives every horizon at once, so $H_{m,2L(m)}\ge 1$ for infinitely many $m$, a contradiction. Taking $\delta(m)=(\log m)^{-3}$ and $L(m)\approx 2(\log m)^{3}$ shows that \emph{subexponential} per-block savings suffice, provided they are uniform in the block index. The report's observation that window-local savings are only $2^{-\Theta(m/(\log m)^3)}$ (\rep{16}{p.~16}) is about fixed horizons; it is compatible with this route.
+
+\topic{The frontier}
+So the open territory is a tradeoff curve: linear rate at one block (Equation (35) of the recurrence paper), or subexponential rate at every block. All current machinery lives at block one because it uses the shell parameterization and the free lift parameters of the first block. My ranking: the second corner deserves the next effort, because the window grammar of the recent papers (cuts at $2\ceil{(\log m)^3}$, labels modulo $6^{\floor{(\log m)^2}}$, letter records) is already shift-covariant on differences, and because $\delta$ may shrink. The first corner needs a sliver of size $0.000113m$ against a null that the data matches to parts per million (\rep{14}{p.~14}); the second needs any positive saving at all, repeated.
+
+\warn{\textbf{What block-uniformity costs.} At block $j\ge2$ there are no free input bits: the surviving set is a list of integers, not a cylinder of words. Any block-uniform saving must therefore come from inputs that persist along the trajectory: the height ledger, the middle-quotient law, and the valuation statistics of Section~5. This is the precise, bounded form of the realization wall, and it is where the three walls meet the frontier.}
+
+\next{Path A: make the recurrence marks predictable}\label{sec:patha}
+
+The strongest reduction so far is Theorem 9 of the recurrence paper with the report's corollary (\rep{16}{p.~16}): up to $2^{-0.0000015m}$, everything sits in the recurring set $\RR_m$, and $B_m/N$ equals the signed band sum $\mathsf C_m(\RR_m)$ up to the same error. The hazard is stated there: membership in $\RR_m$ depends on later bits, so conditioning on it can retilt every earlier vote. Any argument that evaluates the binomial reference law on $\RR_m$ as if membership were known in advance is circular, and this is the single most likely error mode for a future draft.
+
+\topic{The proposal}
+Replace $\RR_m$ by an adapted version. The mark machinery is already sequential: windows are read in order, the potential $F_i$ on \rep{12}{p.~12} evolves under a filtration, and Lemma 8 holds state by state. Define marks so that the decision at window $i$ is measurable with respect to the record through window $i$, prove the analogue of Theorem 9 for the adapted set $\RR'_m$, and separately bound $|\RR_m\,\triangle\,\RR'_m|/N$ by a trim. Then the signed sum $\mathsf C_m(\RR'_m)$ can be attacked with martingale tools without the retilting hazard, because each vote $\mathsf b_i-p$ is weighed against a membership status already determined. Milestone: an adapted-mark theorem with any positive exponent, even $10^{-8}$, since Section~1 shows small uniform rates can be amplified by the horizon.
+
+\topic{Why this is plausible}
+The potential argument needs bounded increments and predictable compensators, not independence, and the report stresses that no independence between successive states is assumed. The expensive part is re-proving the companion counts of Theorem 10 for adapted marks. The payoff is a reduction whose remaining estimate is a statement about predictable sequences, the natural home of the Azuma-type tools already in use.
+
+\next{Path B: the middle-quotient law}\label{sec:pathb}
+
+Page \rep{6}{6} of the report isolates the exact conditional law: given the labels $\sigma$, a continuation word $w$ occurs with probability $g(a_w)/\sum_u g(a_u)$, where $g$ counts surviving pasts with the given middle quotient. Everything the biased-word model misses is in the unevenness of $g$. At $m=14$, two of 202{,}362 candidate futures occur in one class; the law is very far from flat at small scales, and the finite exclusions at $6^{48}$ do not persist by the same proof.
+
+\topic{A flatness axiom as a bridge}
+Formulate $\mathsf Q(\kappa)$: within each label class, outside a $2^{-\kappa m}$ fraction of classes, $\max_w g(a_w)\le 2^{\kappa m}\,\mathrm{avg}_u\,g(a_u)$. Then write the bridge lemma: $\mathsf Q(\kappa)$ for sufficiently small $\kappa$ implies the sharpened threshold of \rep{3}{p.~3} with $\varepsilon>0$. The point of the factorization is that $\mathsf Q$ is a first-moment statement about realized pasts, exactly the layer where the free-parameter averaging of the earlier subset theorem works, where the individual progression densities $n_w/L\ge 2^{-0.00003m}$ already live (\rep{9}{p.~9}), and where the proven $N\ge 2^{0.79193428m}$ sits. The known sparse progressions show $\mathsf Q$ must be average-case over classes, not worst-case. Milestones: (i) state and prove the bridge lemma, which is bookkeeping plus the biased-word computation and should be done first, since it fixes how small $\kappa$ must be; (ii) prove $\mathsf Q(\kappa)$ for the first block at any $\kappa<\infty$ improvement over the trivial $2^{(0.933472-0.79193)m}$ spread; (iii) raise the $N$ lower bound toward $0.89991$, which tightens the trivial spread mechanically.
+
+\next{Path C: deepen the unconditional counts}\label{sec:pathc}
+
+Three separable projects, each of which moves real constants without touching the open core.
+
+\topic{Extend the early-step moment method}
+The absolute bound tests four prefix heights through $m+\floor{m/3}$ steps and already improved the exponent once. Each additional tested depth tightens $0.933472$, every tightening lowers the amount the fraction must save, and in the growing-horizon frame of Section~1 it reduces the number of blocks needed. The Fourier fourth-moment machinery with the gap-averaging refinement is the tool; the obstruction is carry coupling past the first block, which here appears in its mildest form since only counts, not conditional laws, are needed.
+
+\topic{Close the address-coexistence gap}
+The forced bound says a refined large class leaves at least $2^{0.00294123m}$ addresses for a missing row; the realizable construction achieves $2^{0.00193m}$, but only with continuation weight $m+o(m)$ against the high threshold near $1.12372m$ (\rep{8}{p.~8}). The report's own qualification says counting addresses without the weight restriction cannot resolve the question. So put the weight restriction into the address count: prove the forced bound with the $\theta$-weight constraint carried through. If the constrained forced bound drops below the constrained realizable bound, the rectangle route closes a genuine configuration class; if the construction survives the constraint, it is the sharpest enemy yet and Path A inherits exactly that enemy.
+
+\topic{Raise the realization lower bound}
+From $0.79193428$ toward $2d-1=0.89991105$. Lower bounds are where lift averaging still has its free parameter, the empirical address tables sit at fair share to within a percent, and every downstream margin that currently cites $0.79193428$ widens, including the covering rate in the scattered-runs fixed part.
+
+\next{Path D: the archimedean ledger, where the sliver must originate}\label{sec:pathd}
+
+The biased-word model supplies no integer realization and no terminal test, and it matches the measured pair statistics to parts per million once weights and boundary residues are given (\rep{5}{p.~5}, \rep{14}{p.~14}). Whatever produces the missing $0.000113m$ must be invisible to that model. The report's evidence sections point at exactly two such inputs. The valuation law: the share of last odd steps with $v_2(3x+1)=4$ is $9.01\%$ against the $6.25\%$ reference, an effect of the terminal segment through $16\to1$, and the final-window loss function has a forbidden band of width $0.09$ bits around four (\rep{4}{p.~4}). The ledger: window losses in the samples track odd-count preservation to five decimal places, meaning the unsigned loss is almost entirely explained by weights, while the signed excess $0.1995\%$ is two orders smaller than the flagged deficits $4.78\%$, meaning cancellation, not absence of structure.
+
+\topic{The proposal}
+The cancellation is the finding. Local deficits exist and replicate under preregistration (374 gaps, familywise error below $0.00048$), but their signed sum nearly vanishes because surpluses elsewhere compensate. A proof needs a functional in which the compensating surplus is charged rather than credited. That is what the stronger Equation (30) test already attempts for translated gaps, and what a third tensor site carrying the height ledger would do systematically: the product formula makes the three local ledgers sum to the real size change, so a surplus at the two finite places is a deficit at the infinite place, and a symmetric functional can see it. Milestone: re-run the $m=60$ deficit census with the signed statistic replaced by the height-weighted one, and check whether the $23.39$ against $17.08$ cancellation on \rep{11}{p.~11} survives. If it does not, write the per-window inequality for that functional; its aggregation is subexponential per window, which Section~1 now makes sufficient, provided block-uniformity.
+
+\next{Hazards, cycles and the scoreboard}\label{sec:hazards}
+
+\topic{Six rules distilled from the audit}
+\textbf{H1.} Exact identities relocate the problem and prove nothing by themselves; the telescoping score, Proposition 11, and the report's corollary are equivalences, and progress is only a structural bound on one of their terms. \textbf{H2.} Never evaluate a reference law conditioned on membership that depends on later bits ($\RR_m$, $\mathcal B$, mark counts); Path A exists to remove this hazard. \textbf{H3.} Structure derived under the failure hypothesis stays conditional; it may feed a contradiction but never an unconditional count. The fifteen papers respect this; a consolidated draft must keep the two ledgers separate. \textbf{H4.} Keep preregistration and holdouts, and keep stating that the $0.0015m$-mark regime starts near $m\approx2{,}000$, beyond all enumeration; the scoreboard's passes are evidence about finite structure, not about the asymptotic mechanism, and the two failed predictions of the two-directions study are the reason no proof step may multiply directional frequencies. \textbf{H5.} Within-family full collision statistics cannot fall exponentially below the shuffle reference; sufficient tests must exclude self-pairs or restrict the pair set, as the repaired threshold does. \textbf{H6.} The moving-target gap is real: Theorems 12 and 13 bound a fixed shift and a fixed gap, and the enemy may alternate; any closing argument must either make the choice predictable (Path A) or charge the alternation itself (Path D).
+
+\topic{Cycles}
+Nothing in the pair, mark or ledger machinery touches a single periodic orbit, and the negative cycles still satisfy every finite-place test. Keep cycle exclusion on the classical Diophantine route, as an external input, with the program's word counts as a possible supplement for bounding candidate cycle words per exponent pair.
+
+\callout{\textbf{Order of work.} (1) The bridge lemma of Path B, because it is bookkeeping that fixes a target constant. (2) The adapted-mark theorem of Path A, because it removes the one live circularity hazard and its output amplifies through Section~1. (3) The weight-restricted address count of Path C, because either outcome is decisive for the rectangle route. (4) The height-weighted deficit census of Path D, a computation, before any new theory. (5) The moment-method extension and the $N$ lower bound, as steady unconditional gains. A proof of the conjecture, if this program reaches one, will most likely be: adapted recurrence (A) feeding a block-uniform subexponential saving (Section 1), with the saving's arithmetic content supplied by the middle-quotient law (B) and the archimedean ledger (D), and cycles imported. Every other ordering of these pieces that I can see either hits one of the three walls or one of H1 to H6.}
+
+\medskip
+{\small\color{slate}Companion to \texttt{note/critique.tex} and \texttt{note/proposal.tex}. Page references are to the consolidated report \texttt{output/pdf/continuation-status.pdf} at revision \texttt{09f84f1}; constants quoted here were reverified against it ($\theta$, $p_\ell$, the rates $0.002191516$ and $0.0020783825$, the sliver $0.00011313$, $\eta$, the $p{=}0.55$ reference exponent, the page-13 margin, and the $m{=}60$ signed accounting). Prepared by Claude (Anthropic) at the request of the repository's author.}
+\end{document}

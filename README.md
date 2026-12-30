@@ -283,6 +283,10 @@ This volume follows the original valuation and information-loss questions throug
 
 Why binary prefixes, ternary endpoints and exact quotients cannot settle Collatz by themselves: the all-ones tower and the negative cycle satisfy every such constraint at every scale, so any descent proof must consume the archimedean place and quantify realization. Prepared by Claude (Anthropic) at the author's request.
 
+[**Paths to an unconditional proof** (PDF)](output/pdf/paths.pdf) · [LaTeX source](note/paths.tex)
+
+The target space after the fifteen continuation papers: a growing-horizon proposition showing block-uniform subexponential savings suffice, four ranked paths (adapted recurrence marks, the middle-quotient flatness bridge, deeper unconditional counts, the archimedean ledger), six hazard rules from the circularity audit, and two corrections to Claude's earlier advice. Prepared by Claude (Anthropic) at the author's request.
+
 [**A program for attacking Collatz inside ATG** (PDF)](output/pdf/proposal.pdf) · [LaTeX source](note/proposal.tex)
 
 Four coordinated lines ordered by those constraints. The headline: a renewal composition of the proved direct-count exponent $\beta = .93350281$ would give $H_{m,L} \le 2^{(1-L(1-\beta)/2)m+o(m)}$, eventually zero for $L \ge 31$, excluding all divergent trajectories; the undecided branch of synthesis Step 67 is exactly the statement to close, and the archimedean site is the proposed weapon.

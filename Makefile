@@ -1933,3 +1933,12 @@ output/pdf/recurring-deficits.pdf: note/recurring-deficits.tex $(BUILD)/deficit-
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/recurring-deficits.pdf $@
+
+.PHONY: paths
+paths: output/pdf/paths.pdf
+
+output/pdf/paths.pdf: note/paths.tex | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/paths.pdf $@
