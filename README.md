@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Recurring multiplicity deficits
+
+[**Recurring multiplicity deficits** · 30-page PDF](output/pdf/recurring-deficits.pdf) · [Initial preregistration](https://github.com/johnjanik/ATG_Collatz/blob/3042e141e4547f9faa05c472497b5507e7a43537/note/recurring-deficits-preregistration.md) · [Prospective validation](https://github.com/johnjanik/ATG_Collatz/blob/1e9ee5e05d908ce039de542e54a3d72127b40560/note/recurring-deficits-validation.md) · [LaTeX](note/recurring-deficits.tex) · [Data guide and 20 tables](note/recurring-deficits-data.md) · [Checks](src/check_recurring_deficits.py)
+
+This follows [Equation (30), p. 25 of *Multiplicities at translated gaps*](output/pdf/translated-gaps.pdf#page=25). **Exponential decay of $B_m/|S|$ remains open.** Repeated deficits occur in the sampled arithmetic classes even after controlling for the available lift pairs. The new proof bounds how long a gap or shift can recur and shows what a single high start must do when its companions change.
+
+* [Pages 5–10](output/pdf/recurring-deficits.pdf#page=5) report all five initial forecasts and three fresh validation forecasts. All held. In one class at $m=60$, the simultaneous bounds identify 374 gaps carrying at least 4.6967% of its distinct-lift weight, under independent uniform prefix draws. Shift $+9720$ passes at 281 gaps, with 48 also passing after adjustment. These are sampled finite results.
+* [Pages 11–17](output/pdf/recurring-deficits.pdf#page=11) reduce a complete window of phase constraints to one rotation and count the available lift pairs. The new matching preserves both valuations, the unit modulo a growing power of six, and nearly equal geometric availability. [Proposition 1](output/pdf/recurring-deficits.pdf#page=7) separately bounds the charge for the original ranks after allowing compensating surpluses.
+* [Theorems 9–10, pp. 21–23](output/pdf/recurring-deficits.pdf#page=21) show that outside a fraction $2^{-0.0000015m+o(m)}$ of $S$, each high start must itself supply many qualifying pairs at least $0.0015m$ times. One window contains exponentially many companions sharing all earlier answers, phase bins and mark decisions.
+* [Theorems 12–13, pp. 26–28](output/pdf/recurring-deficits.pdf#page=26) bound the reuse of any fixed high-precision shift and give an exponential estimate for nearly continuous returns of the same gap under a height condition. [Equation (35), p. 29](output/pdf/recurring-deficits.pdf#page=29) asks for an exponential bound when both gaps and companions can vary.
+
+Use `make check-recurring-deficits` to verify the results, `make reproduce-recurring-deficits` for fresh runs at the saved seeds and `make recurring-deficits` to build the paper.
+
 ## Multiplicities at translated gaps
 
 [**Multiplicities at translated gaps** · 27-page PDF](output/pdf/translated-gaps.pdf) · [Preregistration at 710c902](https://github.com/johnjanik/ATG_Collatz/blob/710c902f4cbb942afb261ebb104256ab9fb81958/note/translated-gaps-preregistration.md) · [LaTeX](note/translated-gaps.tex) · [Data guide and tables](note/translated-gaps-data.md) · [Checks](src/check_translated_gaps.py)

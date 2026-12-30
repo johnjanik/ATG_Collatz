@@ -171,6 +171,7 @@ check:
 	$(MAKE) check-parity-splits
 	$(MAKE) check-sparse-siblings
 	$(MAKE) check-translated-gaps
+	$(MAKE) check-recurring-deficits
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -470,7 +471,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional parity-splits sparse-siblings translated-gaps
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional parity-splits sparse-siblings translated-gaps recurring-deficits
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1905,3 +1906,30 @@ output/pdf/translated-gaps.pdf: note/translated-gaps.tex $(BUILD)/gap-plots.pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/translated-gaps.pdf $@
+
+.PHONY: recurring-deficits check-recurring-deficits reproduce-recurring-deficits
+recurring-deficits: output/pdf/recurring-deficits.pdf
+$(BUILD)/recurring_deficits: CXXFLAGS += -march=native -fopenmp
+
+check-recurring-deficits: $(BUILD)/recurring_deficits
+	$(PYTHON) src/check_recurring_deficits.py
+
+reproduce-recurring-deficits: $(BUILD)/recurring_deficits
+	$(PYTHON) src/deficit_sample.py
+	$(PYTHON) src/deficit_tests.py
+	$(PYTHON) src/deficit_explore.py
+	$(PYTHON) src/deficit_credits.py
+	$(PYTHON) src/deficit_certificates.py
+	$(PYTHON) src/deficit_validate.py
+	$(PYTHON) src/deficit_windows.py
+	$(PYTHON) src/deficit_returns.py
+	$(MAKE) check-recurring-deficits
+
+$(BUILD)/deficit-plots.pdf: src/plot_recurring_deficits.py src/plot_continuation_summary.py src/deficit_sample.py $(wildcard data/recurring_deficits_*.csv) | $(BUILD)
+	$(PYTHON) src/plot_recurring_deficits.py
+
+output/pdf/recurring-deficits.pdf: note/recurring-deficits.tex $(BUILD)/deficit-plots.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/recurring-deficits.pdf $@
