@@ -1,0 +1,603 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Four histories at the same selection},pdfsubject={Exact quotient counts and the conditional Collatz tail}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Four histories at the same selection}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/quotient-rectangles-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/54b29860228bc6d87fe1569153e075ebe0edfe56/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bfn}{\mathbf n}
+\newcommand{\Rcap}{\mathcal R_{\rm cap}}
+\newcommand{\Rall}{\mathcal R}
+\newcommand{\sig}{\sigma_0}
+\newcommand{\sg}{\mathcal G}
+{\sffamily\bfseries\fontsize{23}{28}\selectfont\color{ink}Four histories at the same selection\par}
+{\sffamily\large\color{sea}Exact quotient differences and the Collatz rectangle count\par}
+
+\callout{\textbf{Result.} Two independent small linear relations among the four inputs give an exponential saving in [1, Eq.~(26), p.~26]. For a smaller weighted count that still detects failure of decay, one relation suffices. Page~\pageref{sec:strong} extends this saving to quadratic tests involving the exact terminal integers. If decay fails, many rectangles must avoid quadratic relations even between exact quotients at different times. The test includes all distinct terminal states. Exponential decay of $B_m/|S|$ remains open.}
+
+\topic{Why four integers matter}
+A rectangle has two starts on the left and two on the right. Each side has a common past suffix. Each of the four cross pairs must have the same joint table of continuation letters, agree on the same selected positions and end at different integers. The two starts on one side may merge.
+
+A common suffix gives an exact integer shift on each side. One formula for that shift uses the entrance state and a power of two. A second uses the middle state and a power of three. Together with the real size of the start, these give both spacing and an upper bound on the number of possible differences.
+
+\topic{Guide to the argument}
+\begin{itemize}
+\item Pages~\pageref{sec:setup}--\pageref{sec:raw} derive the saving for the original weight.
+\item Pages~\pageref{sec:cap}--\pageref{sec:strong} introduce a cap on the weight of large groups, prove that it preserves the necessary lower bound, and control mergers on the same four histories.
+\item Pages~\pageref{sec:model}--\pageref{sec:modelcount} construct a large family when the entrance is only approximately linked to the start. Every step from that entrance onwards is genuine.
+\item Pages~\pageref{sec:matrix}--\pageref{sec:data2} test the simultaneous arithmetic on complete positive shells through $m=36$.
+\end{itemize}
+Page~\pageref{sec:open} gives the remaining sufficient estimate. Its weight can be computed from the observed selection and group sizes.
+
+\next{The conditional tail}\label{sec:setup}
+For even $x$ put $T(x)=x/2$ and for odd $x$ put $T(x)=(3x+1)/2$. Continue through visits to 1. Write $X_t(n)=T^t n$, let $W_t(n)$ count odd inputs before $t$ and put $s_t=\alpha W_t-t$. Throughout,
+\[
+ \log=\log_2,\quad \alpha=\log 3,\quad p=1/\alpha,\quad
+ \theta=2p-0.7,\quad L=2m,\quad Q=2^m .
+\]
+For $Q\le n<2Q$ define
+\begin{align*}
+ S&=\{n:\min_{i\le L}s_i\ge0,\ W_L<1.4m\},\quad N=|S|,\\
+ \calB&=\{n\in S:W_{2L}-W_L\ge2\theta m\},\quad B_m=|\calB|,\\
+ H&=\{n\in\calB:\min_{i\le2L}s_i\ge-0.74m\}.
+\end{align*}
+Set $Y=X_L$ and $Z=X_{2L}$. We use the bounds of [2, pp.~3--7] and [3, Theorem~4 and Lemma~6]
+\begin{equation}
+ \log N\ge\sig m-o(m),\quad\sig=0.79193428,\qquad
+ B_m-|H|\le 2^{0.78316m+o(m)} .                         \label{eq:baseline}
+\end{equation}
+Failure of an eventual bound $B_m/N\le 2^{-\delta m}$ for some fixed $\delta>0$ would therefore give $|H|=N2^{-o(m)}$ on a subsequence.
+
+\topic{Labels and actual integers}
+Use the refined classes $V\subset H$ of [1, p.~3]. Schedule cuts at both ends of each half and every $2\ceil{(\log m)^3}$ steps within each half. Record $W_t$ and $X_t\bmod M$ at the cuts, with $M=6^{\floor{(\log m)^2}}$. Include the first minimum and counts there as in [2, p.~6]. Record each window's continuation letter counts, splitting at the nearest letter boundary to a continuation minimum. There are $2^{o(m)}$ classes.
+
+A residue $r_t$ and the quotient $(X_t-r_t)/M$ give $X_t$ itself. Every use of $X_t$ below keeps that full integer. In a class, $Y$ determines the row for all large $m$ by [2, Lemma~1].
+
+\next{The original rectangle weight}\label{sec:target}
+The $m$ continuation letters are successive pairs of input parities starting at time $L$. Window $j$ has $m_j$ letters with proportions $q_j$. A pair has the ordered $4$-by-$4$ table $\calT_j$ of joint proportions. Write $\calT=(\calT_j)_j$ and set
+\[
+ D=\sum_j(m_j/m)\HH(q_j)\le 2h(\theta)<1.977861,\qquad
+ b=\ceil{m/20},\quad r=b/m,\quad\ell=\floor{0.69m}.
+\]
+Here $\HH$ and $h$ denote Shannon and binary entropy in bits. The bound uses the weight of each row and concavity. Use the agreement band of [1],
+\[
+           0.29477\le\sum_j(m_j/m)\operatorname{tr}\calT_j\le0.76137.
+\]
+Feasibility uses typical selected counts as in [2, Theorem~12]. In particular the weighted sum of diagonal shortfalls below $r q_j$ is $o(1)$.
+
+\topic{One draw of positions}
+For a uniform $b$-set $U$ of positions, let $\mathcal Q_U(V,\calT)$ consist of ordered quadruples $\bfn=(n_1,n_2,n_3,n_4)$ of distinct rows in $V$ such that
+\begin{itemize}
+\item rows $1,2$ have the same last $\ell$ past parities, and so do $3,4$,
+\item all four pairs in $\{1,2\}\times\{3,4\}$ have table $\calT$ and unequal ends,
+\item all four rows agree in every position in $U$.
+\end{itemize}
+Thus [1, Eq.~(26)] asks for a fixed $\eta>0$ with
+\begin{equation}
+ \Rall=\E_U|\mathcal Q_U(V,\calT)|\le F\,2^{-\eta m},
+ \qquad F=N^4 2^{-3rDm-2\ell},                           \label{eq:old}
+\end{equation}
+uniformly over the relevant tables and $|V|\ge N2^{-\eta m}$. Before the draw the weight of a quadruple is $\binom{c_4}b/\binom mb$, where $c_4$ counts positions of complete agreement. There is just one such factor.
+
+\next{Height at the start of the suffix}\label{sec:height}
+Set $t=L-\ell$, $\sigma=s_t/m$, $\beta=0.933472$. In this paper a large class has
+\begin{equation}
+                         |V|\ge N2^{-0.0001m}.               \label{eq:large}
+\end{equation}
+
+\topic{Lemma 1 \quad A uniform entrance bound}
+Every row in a large class has $\sigma\le0.293$ for all sufficiently large $m$.
+
+\textbf{Proof.} We give the change of block lengths in [1, Lemma~10]. Take $B=t-m$, $a_0=m-3B$, so $a_0=0.07m+O(1)$ and $a_0+4B=t$. Use the weight of the first $t$ parities under Bernoulli parameter $\tau=0.6309297$. With
+\[
+ h_*=-p\log\tau-(1-p)\log(1-\tau),\qquad
+ \zeta=p\log(\tau/(1-\tau))>0.48807
+\]
+a word has mass $2^{-h_*t+\zeta s_t}$.
+
+Use [2, Lemma~10 and p.~15] with no later prescription. For clarity, each block start $P=a_0+iB$, $0\le i\le3$, has $t-P-B=m-P\ge0$ and $\alpha W_{P+B}\ge P+B$. These are the two inequalities used in the spacing proof without later frequencies. The initial segment costs at most one in Fourier modulus. The three sparse fourth moments and the final complete binary fourth moment from [4] thus give, for $s_t\ge0.293m-o(m)$, log count at most
+\begin{align*}
+ h_*a_0+\left(4h_*-1+(3c_s+c_2)/4\right)B
+        -0.293\zeta m+o(m)
+ &\le 0.791622m+o(m),
+\end{align*}
+where $c_s=0.000788729$, $c_2=0.000005324$. Indeed $h_*<0.949956$ and the coefficient of $B$ is below $3\beta$.
+
+If one row exceeds the asserted height, every row in its class has $s_t\ge0.293m-o(m)$ by the nearest scheduled weight, within $O((\log m)^3)$ steps. This contradicts \eqref{eq:baseline} and \eqref{eq:large} since $0.791622<0.79183428$. \done
+
+\next{An integer shift on each side}\label{sec:shift}
+Let a suffix $w$ have ones at $i_0<\cdots<i_{a-1}$, starting at zero. Set $c(w)=\sum_{k<a}3^{a-1-k}2^{i_k}$. Composition gives
+\[
+                   2^\ell Y=3^a X_t+c(w).
+\]
+The suffix specifies one entrance residue modulo $2^\ell$ by the parity bijection [5]. For two rows on the same side, write $\Delta$ for second minus first. Then
+\begin{equation}
+     \Delta X_t=2^\ell j,\qquad \Delta Y=3^a j,\qquad
+     j\in\Z\setminus\{0\}.                                 \label{eq:shift}
+\end{equation}
+Nonvanishing uses middle injectivity. Also $2^{\floor{(\log m)^2}}\mid j$ by the common middle residue. We do not need to charge for these extra digits.
+
+\topic{Lemma 2 \quad Few differences and wide spacing}
+In a large class, two different rows with the same suffix satisfy
+\begin{equation}
+ |\Delta n|\ge 2^{0.397m-o(m)}.
+ \quad\text{There are at most }2^{0.603m+o(m)}
+ \text{ possible signed differences in all.}              \label{eq:spacing}
+\end{equation}
+
+\textbf{Proof.} At time $i$ the exact formula is
+\begin{equation}
+  2^{-s_i} X_i=n+e_i(n),\qquad
+  e_i(n)=\tfrac13\sum_{k<i:\,X_k\ {\rm odd}}2^{-s_k}.      \label{eq:real}
+\end{equation}
+Before $L$ this error is at most $2m/3$ by survival. The suffix and common $W_L$ fix $W_t=W_L-a$ on the two rows. Hence
+\[
+        \Delta n=2^{\ell-s_t}j+O(m),\qquad
+        |j|\le (2^m+O(m))2^{s_t-\ell}.
+\]
+Apply Lemma~1. For each of $O(m)$ possible entrance weights and each $j$, at most $O(m)$ integers lie in the indicated error interval. This proves both claims, including the count over different suffixes. \done
+
+\next{Two relations in the original sum}\label{sec:raw}
+For $c\in\Z^4$ write $\|c\|_\infty=\max_i|c_i|$. A small relation here means
+\begin{equation}
+       0<\|c\|_\infty\le2^{0.005m},\qquad
+                 |c\cdot\bfn|\le2^{0.025m}.                 \label{eq:two}
+\end{equation}
+
+\topic{Theorem 3 \quad An exponential saving without changing the weight}
+In every large class, the contribution to \eqref{eq:old} of quadruples satisfying two relations \eqref{eq:two} independent over $\mathbb Q$ is at most $F2^{-0.0061m}$ eventually, uniformly in $\calT$. This includes two independent exact relations of the same coefficient size among the four $Y$ values, by \eqref{eq:real} and the common $s_L$.
+
+\textbf{Proof.} Fix the two rows of coefficients and the two integer right sides. This costs at most $2^{(8\cdot0.005+2\cdot0.025)m+O(1)}=2^{0.09m+O(1)}$. Split the $2$-by-$4$ matrix into its two pairs of columns.
+
+If one pair has rank two, specify the two opposite starts. There are at most $N2^{0.603m+o(m)}$ choices by Lemma~2. Solving determines the remaining starts uniquely.
+
+Otherwise each column pair has rank one. Eliminate the right pair using a nonzero column there, obtaining $u n_1+v n_2=z$ with $(u,v)\ne(0,0)$ and $|z|\le2^{0.030m+O(1)}$. If $u+v=0$ this contradicts \eqref{eq:spacing}. Otherwise specifying $n_2-n_1$ determines both starts. Eliminating the left pair works the same way. There are at most $2^{1.206m+o(m)}$ choices, below the preceding bound.
+
+The weight is at most one. The remaining margin in bits per $m$ is at least
+\[
+ 3\sig-0.15(1.977861)-1.38-0.603-0.09-o(1)
+                    =0.00612369-o(1).
+\]
+This proves the assertion. \done
+
+\next{A cap based on the actual selection}\label{sec:cap}
+For fixed $U$ partition $V$ by the complete list of letters on $U$. Denote a part by $P$. Within $P$ partition by the last $\ell$ past bits. For a quadruple agreeing on $U$, let $A,B$ be its left and right suffix groups in $P$. They may coincide. Set
+\begin{align}
+  w_U(\bfn)&=\min\left(1,\frac{F}{|V|\,|P|\,|A|\,|B|}\right), \label{eq:weight}\\
+  \Rcap&=\E_U\sum_{\bfn\in\mathcal Q_U(V,\calT)} w_U(\bfn).
+                                                              \label{eq:cap}
+\end{align}
+In particular $\Rcap\le\Rall$. We will prove that failure of decay also requires $\Rcap\ge F2^{-o(m)}$ in some table. The cap is important when the size of an observed group is far above the bound used to derive $F$.
+
+\topic{A probability law for the upper bound}
+Given $U$, draw $P$ with probability $|P|/|V|$. Draw two independent uniform rows of $P$ as the first row on each side. Then draw the second row on each side uniformly within the first row's suffix group. Allow repetitions at this stage. The probability of the resulting ordered quadruple is
+\begin{equation}
+                   \nu_U(\bfn)=\frac1{|V|\,|P|\,|A|\,|B|}.     \label{eq:law}
+\end{equation}
+Given $P,A,B$, the four draws are independent and uniform on $A,A,B,B$. We later impose the arithmetic conditions on their actual rows.
+
+For any event $E$, the corresponding portion of \eqref{eq:cap} is at most $F\E_U\nu_U(E)$. This follows term by term from \eqref{eq:weight}. In particular $\Rcap\le F$ without an error term. An exponential improvement on this bound would suffice.
+
+\callout{There is no independence assumption about the successive states of a row. The sampling here is a counting identity on the set of complete histories.}
+
+\next{One relation across all four histories}\label{sec:one}
+\topic{Theorem 4 \quad A single relation for the capped count}
+For any large $V$, the part of $\Rcap$ satisfying
+\begin{equation}
+  0<\|c\|_\infty\le 2^{0.0002m},\qquad
+          |c\cdot\bfn|\le 2^{0.3975m+o(m)}                  \label{eq:one}
+\end{equation}
+for some $c\in\Z^4$ is at most $F2^{-0.0005m}$ eventually. The $o(m)$ in the test can be any fixed uniform error function. The same upper bound holds at each fixed $U$ for its capped sum.
+
+\textbf{Proof.} Fix $c$ and a coordinate with nonzero coefficient. Conditional on $P,A,B$ and the other three rows, the missing start is confined to an interval of length at most $2^{0.3975m+o(m)}$. By \eqref{eq:spacing} its suffix group has at most $2^{0.0005m+o(m)}$ rows there.
+
+For a missing left row, divide by $|A|$ and average over $A$. The factor $|A|$ in the sampling probability cancels. There are at most $2^\ell$ groups and at most $4^b$ selected lists, so the probability for this $c$ is at most
+\[
+              2^{0.0005m+o(m)}\,\frac{2^\ell4^b}{|V|}.
+\]
+The right side works identically. Summing over coefficient vectors, the exponent is at most
+\[
+ 0.0005+0.69+0.10+0.0008-\sig+0.0001+o(1)
+                  =-0.00053428+o(1).
+\]
+Use \eqref{eq:law} to conclude. \done
+
+\topic{Which times are covered?}
+Test any four times $t_i$, one per row, before the respective running minimum falls below $-0.397m$. In \eqref{eq:one} one can replace $n_i$ by $2^{-s_{t_i}}X_{t_i}(n_i)$ with right side $2^{0.3975m}$. Indeed the total error in \eqref{eq:real} after multiplication by the coefficients is at most $O(m)2^{0.3972m}$. The single input test covers all these choices simultaneously.
+
+\next{The two arithmetic shifts cannot track each other}\label{sec:slopes}
+Take $j,j'$ from \eqref{eq:shift} on the two sides. Write $a,a'$ for their suffix weights. Although $t$ need not be scheduled, the nearby weight in the common label gives $|a-a'|=O((\log m)^3)$. Write $a_0=\min(a,a')$.
+
+\topic{Corollary 5 \quad A lower bound for the reduced ratio}
+Outside the exceptional mass in Theorem~4,
+\begin{equation}
+  \frac{\max(|j|,|j'|)}{\gcd(|j|,|j'|)}> 2^{0.00019m} .       \label{eq:slope}
+\end{equation}
+In fact, for every nonzero integer pair $(u,v)$ of height at most $2^{0.00019m}$,
+\begin{equation}
+ \left|u\,3^{a-a_0}(Y_4-Y_3)-v\,3^{a'-a_0}(Y_2-Y_1)\right|
+              >2^{s_L+0.3975m},                             \label{eq:far}
+\end{equation}
+where $Y_i=Y(n_i)$.
+
+\textbf{Proof.} The left side is an integer linear form with coefficients bounded by $2^{0.00019m+o(m)}\le2^{0.0002m}$. Use Theorem~4 at time $L$. If \eqref{eq:slope} fails, take $(u,v)=(j,j')/\gcd(|j|,|j'|)$. Substitution makes \eqref{eq:far} zero, a contradiction. \done
+
+\topic{What remains after this exclusion}
+Small rational directions include equal shifts and any fixed integer multiple. The count above also controls approximate relations on an exponentially wide interval. For a general pair of shifts \eqref{eq:shift} still allows $2^{0.603m+o(m)}$ possibilities per side. Their reduced ratio can easily exceed \eqref{eq:slope}. To obtain a further restriction we next use the exact states after the middle, including the times of possible mergers.
+
+\next{What a failure must leave at later times}\label{sec:late}
+The linear exclusion on p.~\pageref{sec:one} uses the real error in \eqref{eq:real}. A deep minimum can make that error too large. Instead we use a property of the maps $n\mapsto X_i(n)$ on a fixed group of actual rows. Once two states coincide, they coincide at every subsequent time.
+
+Set
+\begin{equation}
+ K=\floor{m/(\log m)^2},\qquad J=\floor{m/\log m},\qquad
+ D_0=\ceil{(4m+1)\sqrt{(32K+1)/J}} .                       \label{eq:scales}
+\end{equation}
+Only sufficiently large $m$ are considered. Thus $K=o(J)$, $J=o(m)$ and $D_0=o(m)$.
+
+\topic{A test across different times}
+On each side write $\tau$ for the first time its two states agree, or $\infty$ if they never meet through $4m$. Take a nonempty subset of the four rows and choose a time $0\le i\le4m$ for each row taken. When both rows of a side are taken, require the earlier of their two times to be strictly below $\tau-D_0$. There is no restriction on a singleton or on a side that never meets.
+
+At each chosen coordinate use either $X_i$ or its integer quotient $\floor{X_i/M}$. Write $\sg$ for the quadruples on which no such list is a zero of a nonzero polynomial of total degree at most two with each coefficient of the form
+\[
+                 z\,2^e3^f,\qquad z,e,f\in\Z,\quad
+                 |z|\le2^K,\quad |e|,|f|\le 8m .
+\]
+Thus the test includes all distinct terminal states, taking just one row per merged side. It also allows powers from the real rescalings in \eqref{eq:real}.
+
+\topic{Theorem 6 \quad A necessary weighted population}
+If decay fails, on a subsequence one large class and one feasible table in the band satisfy
+\begin{equation}
+  \E_U\!\!\!\sum_{\substack{\bfn\in\mathcal Q_U(V,\calT)\cap\sg\\
+                  |c\cdot\bfn|>2^{0.3975m}\ \forall c\text{ as below}}}
+                    w_U(\bfn)\ \ge\ F2^{-o(m)},              \label{eq:necessary}
+\end{equation}
+where $c\in\Z^4$ ranges over $0<\|c\|_\infty\le2^{0.0002m}$. Every condition refers to the same four histories. We use a second sampling law for mergers and then return to \eqref{eq:weight}.
+
+\next{A supply of edges in the selected parts}\label{sec:edge}
+\topic{Lemma 7 \quad Retaining a quantitative fraction}
+On the failure subsequence take a largest refined $V\subset H$, so $|V|=N2^{-o(m)}$. For a uniform $U$ use the parts $P$ of p.~\pageref{sec:cap}. There is a collection of good $(U,P)$ of mass $1-o(1)$ under the draw of $U$ and $P$ with
+\[
+              |P|\ge N2^{-rDm-o(m)}\ge2^{0.693m}.
+\]
+After deleting $o(1)$ of the rows on average, two independent rows in the same $P$ give a feasible edge in the band with unequal terminals with probability at least $2^{-o(K)}$, averaged over the good parts. The deletions may depend on $U$ and $P$.
+
+\textbf{Proof.} Use [2, Theorem~5 and Lemma~6 through Corollary~8]. We specify the order of operations and the size of the final loss. Retain rows having typical selected letter counts in each window, with total absolute error $o(m)$, and the projection bound of [2, Lemma~3] inside the partition by $Z$. For almost every $U$ this removes $o(|V|)$ rows. The typical lists number at most $2^{rDm+o(m)}$ by the multinomial bound. Thus cells below the stated threshold carry negligible mass, taking the $o(m)$ slack sufficiently large. Make any additional deletions of negligible total row mass before subdivision.
+
+Subdivide each remaining selected cell by at most $\ceil{\sqrt m}$ additional positions as in [2, Lemma~6]. Apart from negligible row mass, the resulting parts are still of size $N2^{-rDm-o(m)}$ or larger. Within good parts almost all pairs are in the stated band by [2, Corollary~8]. Their selected counts give feasibility. The number sharing a terminal with a fixed row is at most $2^{0.69076928m+o(m)}$ by [2, Lemma~1], negligible even without the projection improvement.
+
+If the good subparts of a cell have sizes $p_i$, then $\sum p_i^2\ge(\sum p_i)^2/4^{\ceil{\sqrt m}}$. Average in the original parts using Cauchy--Schwarz. Since $\sqrt m=o(K)$ this proves the claimed probability. \done
+
+\next{Partitioning by the first large state mass}\label{sec:split}
+Work in a good cell $P$ at a fixed selection. Take a suffix group $A$ and let $a=|A|$. At integer time $i$ set
+\[
+     p_i(n)=\frac{\#\{x\in A:X_i(x)=X_i(n)\}}{a}.
+\]
+For each row this fraction is nondecreasing in $i$. The terminal quotient is essential here. An equality of residues need not persist at the next step.
+
+\topic{Lemma 8 \quad One short interval per side}
+Apart from deletions of $o(1)$ total row mass, each $A$ splits into at most $1+(4m+1)2^{2J}$ groups $A'$ with the following property for a uniform row in $A'$.
+\begin{itemize}
+\item At every time strictly before some $t_*$, outside one interval of at most $D_0$ times, every state has mass at most $2^{-31K}$.
+\item From $t_*$ onwards the state is fixed in $A'$. If $t_*=\infty$ all times have the small-mass bound and no interval is needed.
+\end{itemize}
+For finite $t_*$ the interval is immediately before $t_*$, so it cannot contain the terminal time.
+
+\textbf{Proof.} Choose an integer $h$ uniformly in $[J,2J)$. For each row let $t_*$ be the first time with $p_i(n)\ge2^{-h}$, or $\infty$ if absent. The times
+\begin{equation}
+                  2^{-h-32K}<p_i(n)<2^{-h}                  \label{eq:transition}
+\end{equation}
+form an interval. For fixed $i,n$ at most $32K+1$ choices of $h$ put it in this interval. Its expected length is at most $(4m+1)(32K+1)/J$. By Markov and \eqref{eq:scales} some choice of $h$ for the group has only $o(a)$ rows with interval length exceeding $D_0$. Delete them. The bound on their fraction is uniform in $A$.
+
+\next{A second probability law on genuine rows}\label{sec:refine}
+\topic{Completion of Lemma 8}
+Group the remaining rows by $t_*$ and, for finite $t_*$, by $X_{t_*}$. There are at most $2^h$ states of original mass at least $2^{-h}$ at a fixed time. Delete finite groups smaller than $a2^{-h-K}$ and the infinite group if smaller than $a2^{-K}$. This costs at most $(4m+2)2^{-K}$ of the original mass.
+
+For a finite retained group, before its last $D_0$ times preceding $t_*$, each row's original state mass is at most $2^{-h-32K}$. Conditioning on the group increases it by at most $2^{h+K}$. Afterwards determinism fixes the states from $t_*$ onwards. In the infinite group the conditional mass is at most $2^{-h+K}\le2^{-31K}$ eventually. This proves the lemma. \done
+
+\topic{Sampling inside the smaller groups}
+Keep the original law of $(U,P)$. Independently on each side draw a first row uniformly in $P$. If it belongs to a deleted group, discard the trial. Otherwise draw a second row uniformly from its smaller group $A'$ or $B'$. This is a measure of mass at most one, denoted $\nu'_U$. For each allowed quadruple,
+\begin{equation}
+         \nu'_U(\bfn)=\frac{1}{|V|\,|P|\,|A'|\,|B'|}.       \label{eq:nuprime}
+\end{equation}
+
+We may discard more small groups so that on the retained part
+\begin{equation}
+                  |A'|,|B'|\ \ge |P|2^{-\ell-3J}.           \label{eq:massfloor}
+\end{equation}
+Indeed there are at most $2^\ell(1+(4m+1)2^{2J})$ groups in $P$. The loss is $o(1)$ uniformly in $P$. These groups have exponentially many rows since $|P|\ge 2^{0.693m}$. Use these deletions in Lemma~7. Further row tests in that lemma are imposed on the edges and need not change the groups used for sampling.
+
+\next{Quadratic relations along the trajectories}\label{sec:poly}
+\topic{Lemma 9 \quad Exceptional mass under the second law}
+Under $\nu'_U$ in a good $P$, the mass failing the test of p.~\pageref{sec:late} is at most $2^{-10K}$ for all sufficiently large $m$.
+
+\textbf{Proof.} Fix a subset of rows and one time per chosen row. On a side contributing two rows designate the earlier coordinate, breaking a tie by row order. If $t_*<\infty$, both rows agree by $t_*$, so $\tau\le t_*$. Consequently for an allowed list the designated time is strictly below $t_*-D_0$. Retain only groups meeting this necessary condition, including $t_*=\infty$. This restriction depends only on the group. Drop the remaining restriction involving $\tau$ for an upper bound.
+
+There is at most one undesignated coordinate per side. These coordinates are independent under the product of the two restricted measures. Averaged over groups, each has mass at a particular state at most
+\[
+  \frac{2^{0.69076928m+o(m)}}{|P|}\le 2^{-31K}
+\]
+for large $m$. Indeed every row reaching it has the same $Z$, and a group has mass its size divided by $|P|$. Use [2, Lemma~1] and $|P|\ge2^{0.693m}$. We have not renormalized after restricting the groups. For a quotient the bound increases by at most $M=2^{o(K)}$.
+
+View the polynomial as a polynomial in the designated variables. Some coefficient is a nonzero polynomial in the others. That coefficient vanishes with mass at most $2M2^{-31K}$ by the root bound on p.~\pageref{sec:poly2}. Otherwise condition on both groups and all undesignated draws. The designated rows are still independent uniform draws inside the groups. Their chosen coordinates have atom bound $M2^{-31K}$ by Lemma~8, so the remaining zero probability is at most $2M2^{-31K}$.
+
+There are at most 15 monomials in four variables. The powers of two and three, times and coordinate choices together cost only a polynomial in $m$. The union bound costs $2^{15K+O(\log m)}$, giving the claim. \done
+
+\next{The same table at all four corners}\label{sec:poly2}
+\topic{The root bound used in Lemma 9}
+For independent variables with each atom at most $\xi$, a nonzero polynomial of total degree $d$ vanishes with probability at most $d\xi$. This also holds for a product of measures of masses at most one. Induct on the number of variables. For degree $k$ in the last variable, its leading coefficient vanishes with mass at most $(d-k)\xi$ by induction. On the complement at most $k$ roots remain in the last variable. This proves the bound.
+
+\topic{Lemma 10 \quad A monochromatic rectangle count}
+On the failure subsequence there is a single feasible $\calT$ in the band for which
+\begin{equation}
+    \E_U\nu'_U\big(\mathcal Q_U(V,\calT)\cap\sg,\
+                     (U,P)\text{ good}\big)\ge 2^{-o(K)} .   \label{eq:rectmass}
+\end{equation}
+
+\textbf{Proof.} Mark as edges the acceptable ordered pairs of Lemma~7, with the deletions on p.~\pageref{sec:refine}. The first two independent rows, one per side, form such an edge with mass at least $2^{-o(K)}$. The number of possible tables has logarithm at most
+\[
+   16\sum_j\log(m_j+1)=O\!\left(\frac{m\log\log m}{(\log m)^3}\right)=o(K).
+\]
+Pigeonhole one table \emph{before} considering the second rows.
+
+For fixed $U,P,A',B'$ let $\rho$ be the fraction of edges of this table between the two groups. Under the four draws, the probability all four cross pairs are edges of this table is at least $\rho^4$. Indeed average the square of the common neighbor fraction of two left rows and use Jensen twice. This includes repetitions. Average over the groups and good cells and use Jensen again, assigning zero to discarded trials. The mass is at least $2^{-o(K)}$.
+
+Repeated rows on a side cost exponentially little by \eqref{eq:massfloor}. Cross repetitions violate the terminal test. Lemma~9 costs at most $2^{-10K}$, leaving \eqref{eq:rectmass}. \done
+
+\next{Returning to the specified weights}\label{sec:transfer}
+\topic{Proof of Theorem 6}
+Consider any term counted in \eqref{eq:rectmass}. By Lemma~7, \eqref{eq:massfloor} and the size of $V$,
+\[
+ |V|\,|P|\,|A'|\,|B'|
+       \ge |V|\,|P|^3 2^{-2\ell-6J}\ge F2^{-o(m)} .
+\]
+Also the retained subgroup fractions in Lemma~8 satisfy
+\[
+               |A'|/|A|,\ |B'|/|B|\ge 2^{-2J-K}.
+\]
+Discarding a whole subgroup to ensure \eqref{eq:massfloor} did not alter any retained fraction. Thus
+\begin{align}
+ \frac{w_U(\bfn)}{F\nu'_U(\bfn)}
+   &=\min\left\{\frac{|V|\,|P|\,|A'|\,|B'|}{F},
+                  \frac{|A'|\,|B'|}{|A|\,|B|}\right\}
+       \ge 2^{-o(m)}.                                     \label{eq:transfer}
+\end{align}
+Summing gives at least $F2^{-o(m)}$ for the capped count of quadruples in $\sg$. Finally Theorem~4 discards at most $F2^{-0.0005m}$ for the linear test in \eqref{eq:necessary}. This proves Theorem~6. \done
+
+\topic{The role of the two scales}
+The number of table choices is $2^{o(K)}$. This is why the polynomial exclusion with loss $2^{-10K}$ can be made after the table is chosen. The loss from returning to the original groups can be as large as $2^{O(J)}$. Comparing that loss directly with $2^{-10K}$ would give no conclusion. The proof first removes the bad polynomial events under $\nu'_U$, then transfers only the retained mass.
+
+\callout{Theorem~6 is a necessary condition on a failure of decay. It does not assert that every other rectangle contributes negligible mass under the original weight. Theorem~3 applies to the original weight and Theorem~4 uses the cap.}
+
+\next{A direct bound using both terminal integers}\label{sec:strong}
+For the test on p.~\pageref{sec:late}, allow a larger coefficient range
+\[
+                 |z|\le 2^{0.00003m},\qquad |e|,|f|\le 8m .
+\]
+Replace the merger condition by this rule. Whenever a side supplies two coordinates, at least one must be at a time $i$ with $\min_{j\le i}s_j\ge-0.3975m$ on that row. Call such a coordinate early. Every time through the middle is early. A singleton is unrestricted.
+
+\topic{Theorem 11 \quad An exponential saving with larger coefficients}
+For each large class and each $U$, the capped weight in $\mathcal Q_U$ failing this modified test is at most $F2^{-0.0006m}$ eventually. In particular we can require both tests in Theorem~6.
+
+\textbf{Proof.} Use the original law \eqref{eq:law}. Fix the rows to test, their times, one designated early coordinate per doubly used side, and a polynomial. Conditional on $P$, the undesignated coordinates are independent. By the terminal multiplicity bound of Lemma~7, each state or quotient has mass at most $M2^{0.69076928m+o(m)}/|P|$. For a nonzero coefficient polynomial as in Lemma~9, averaging its zero probability over $P$ therefore costs at most
+\[
+              2^{0.69076928m+o(m)}4^b/|V| .
+\]
+Otherwise condition on the suffix groups and undesignated draws. In a group $A$ a given early state fixes $n$ to an interval of length $O(m)2^{0.3975m}$ for each possible weight by \eqref{eq:real}. By Lemma~2 each early atom, including a quotient, has mass at most $2^{0.0005m+o(m)}/|A|$. This is a restricted measure without conditioning on being early. Use twice the larger atom in the root bound, and bound that maximum by the sum. Averaging as in Theorem~4 costs at most
+\[
+              2^{0.0005m+o(m)}2^\ell 4^b/|V| .
+\]
+The first exponent is larger. After summing over the at most $2^{15\cdot0.00003m+o(m)}$ choices, the rate is at most
+\[
+ 0.69076928+0.10-\sig+0.0001+0.00045+o(1)=-0.000615+o(1).
+\]
+Use \eqref{eq:weight} and subtract this exponentially small mass after \eqref{eq:transfer}. \done
+\next{What goes wrong if the earlier orbit is omitted}\label{sec:model}
+We can test how much the original question uses the equality
+\[
+                  X_t=T^t n,\qquad t=2m-\ell .
+\]
+Keep a positive shell label $n$ and an entrance weight $u=\ceil{pt}$. Replace the first $t$ steps by the sole requirement
+\begin{equation}
+        2^{-s_t}X_t=n+\rho,\qquad
+        s_t=\alpha u-t,\qquad 1\le\rho<3 .                 \label{eq:fake}
+\end{equation}
+Here $X_t$ must be a positive integer. From $t$ to $4m$ take the actual orbit of this integer. Count heights from the entrance with initial weight $u$. Impose the full remaining survival, weight and floor tests. Use all scheduled labels from $t$ on, with the minimum taken over the available times. One may also record $n\bmod M$.
+
+\topic{Proposition 12 \quad A large family in the relaxed model}
+For all sufficiently large $m$ there is a family of $\widetilde N=\floor{2^{0.795m}}$ such rows with distinct $n$ and distinct $Y$, all passing the continuation test. In this family use $\widetilde N$ in place of $N$ throughout, writing $\widetilde F$ for the resulting scale. Some class and feasible table in the band have
+\begin{align}
+ \widetilde{\Rall}&\ge\widetilde F\,2^{0.069m-o(m)},\nonumber\\
+ \widetilde{\Rcap}&\ge\widetilde F\,2^{-o(m)} .             \label{eq:model}
+\end{align}
+Both lower bounds persist with the single linear exclusion of Theorem~6 and both quadratic tests (pp.~\pageref{sec:late}, \pageref{sec:strong}) from $t$ through the terminal time.
+
+\callout{This is a counterexample to a bound uniform over families satisfying the relaxed requirements. Its denominator is the constructed family size. It gives no lower bound for the actual $B_m$ and does not identify its labels $n$ as surviving starts.}
+
+\next{Constructing the integer continuations}\label{sec:modelbuild}
+\topic{Proof of Proposition 12}
+Put $a=\ceil{p\ell}$, $v=u+a$ and $s_L=\alpha v-L=O(1)$. Take all length-$\ell$ suffixes of weight $a$ with nonnegative relative prefix heights. There are at least $\binom{\ell}{a}/\ell$ of them by rotating a word just after a minimum. For each $w$, take integers $Y$ in
+\[
+  [1.1\cdot 2^{s_L}Q,\,1.9\cdot 2^{s_L}Q],\qquad
+            Y\equiv 2^{-\ell}c(w)\pmod{3^a}.
+\]
+Then $X_t=(2^\ell Y-c(w))/3^a$ is integral, positive for large $m$, and realizes the prescribed suffix. Indeed $c(w)/3^a\le a/3$ by relative survival. At fixed $Y$ there are only $O(m)$ possible $X_t$, hence only $O(m)$ possible suffixes.
+
+Prescribe also the first $k=\floor{0.307m}$ parities after $Y$, with $z=\ceil{k/2+0.125m}$ ones and nonnegative relative prefix heights. This gives at least $\binom{k}{z}/k$ different binary residues. For each pair of prescriptions the Chinese remainder theorem gives $2^{0.003m+O(1)}$ consecutive parameters with step $2^k3^a$ in $Y$. After those $k$ steps the progression has step $3^{a+z}$.
+
+Apply [3, Corollary~3] for the remaining $M_0=2m-k$ steps. Its margin is
+\[
+   \alpha(a+z)-(1-\alpha/2)M_0>0.77m
+\]
+eventually. Except for an exponentially small fraction in each progression, all additional weights through step $j\le M_0$ are within $0.0005m$ of $j/2$. Thus the total continuation weight is at least $1.1245m>2\theta m$. The minimum of the decreasing lower envelope for height is at the last time and exceeds $-0.22m$ eventually. The suffix and first $k$ steps had already passed their height tests.
+
+\next{Counting the relaxed rectangles}\label{sec:modelcount}
+\topic{Completion of Proposition 12}
+The rate in bits per $m$ from the choices on p.~\pageref{sec:modelbuild} is
+\begin{equation}
+     0.69 h(p)+0.307h(0.2785/0.307)+0.003
+                  >0.79534 .                               \label{eq:modelrate}
+\end{equation}
+For each $X_t$ take the largest odd $n\le2^{-s_t}X_t-1$. This gives \eqref{eq:fake}. Since $2^{-s_t}X_t=2^{-s_L}Y+O(m)$, the label lies in the shell and each $n$ accounts for at most $O(m)$ values of $Y$. Remove repeated $Y$ and then repeated $n$ at polynomial cost. Thin to the stated size.
+
+We check explicitly the inputs to the rectangle argument. The labels still cost $o(m)$ bits, the first $\ceil{0.61m}$ letters identify $Y$, and the height bound just proved gives terminal multiplicity at most $2^{0.22m+o(m)}$. For the last claim use \eqref{eq:real} starting at $X_t$ with initial error $\rho$, fix the terminal weight and sum over its $O(m)$ possibilities. The starts at any one end are confined to an interval of length $O(m)2^{0.22m}$. Lemma~7 now applies using the same projection and agreement argument of [2], which needs only these size and multiplicity bounds and the odd density. Lemmas~8--10 are unchanged for the available times.
+
+There are at most $\binom{\ell}{a}=2^{0.69 h(p)m+o(m)}$ suffixes. In \eqref{eq:massfloor} replace $\ell$ by $\log\binom{\ell}{a}$. For the original weight the reciprocal of \eqref{eq:nuprime} is then at least
+\[
+     \widetilde F\,2^{2\cdot0.69(1-h(p))m-o(m)}
+                 \ge\widetilde F\,2^{0.069m-o(m)} .
+\]
+For the cap use \eqref{eq:transfer}. For both bounds remove the exceptions of Theorems~4 and 11 under $\nu'_U$. Spacing uses only \eqref{eq:fake} and the genuine suffix. The terminal bound is stronger here. Since $\nu'_U/\nu_U\le2^{4J+2K}$ on retained terms, both exceptional masses are exponentially small even before transfer. \done
+
+\next{Testing the four corners}\label{sec:matrix}
+For $10\le m\le36$ we enumerate the whole positive shell through the exact parity addresses of its starts. The two halves are iterated through $4m$ with the actual survival and weight inequalities. For comparisons we weaken the labels to common $v=W_L$ and a single continuation histogram. This keeps the finite experiment populated. Every full rectangle passes these coarser tests since window tables add. The converse need not hold.
+
+\topic{Building the sides first}
+For each $(v,q)$ form all unordered pairs of distinct rows sharing their last $d$ past parities, starting at $d=\ell$ for the main experiment. Take two disjoint sides and check the four cross-terminal inequalities. Equal ends within a side are permitted. Count the eight orderings from reversing either side and exchanging the two sides. Exchanging transposes all the tables together.
+
+\topic{Three successive checks}
+Write a letter as $x=u+2v'$ with first bit $u$ and second bit $v'$. The following tests refer to equality across all four cross pairs.
+\begin{enumerate}
+\item The counts of complete letter matches agree. This is the trace of the joint count matrix.
+\item The counts of first-bit matches also agree.
+\item The entire joint count matrices agree.
+\end{enumerate}
+The complete check uses the basis $1,u,v',uv'$ on four letters. The products with a constant on either side are fixed by the common histogram. The other nine inner products determine the joint table, since changing between this basis and letter indicators is invertible. The independent verifier forms all 16 entries directly.
+
+If all four letters agree at $c_4$ positions, add $\binom{c_4}b$ for each ordering. This is the integer numerator in \eqref{eq:old}. No weights are assigned to different choices at different corners.
+
+\next{Complete counts at the required suffix length}\label{sec:data}
+There are 135,390,464 starts in $S$ and 19,720,988 in $H$ over the 27 shells. At length $\ell=\floor{0.69m}$ we found 15,221 unordered sides. The first column of counts below gives ordered quadruples with a passing selection, before testing agreement of tables. The remaining columns count quadruples \emph{with} a choice of selection. Divide them by $\binom mb$ for their respective mean counts.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$ & $\ell$ & Quadruples & With selection & Trace & First bit & Full\\\midrule
+29&20&24&24&0&0&0\\
+30&20&80&96&0&0&0\\
+31&21&248&424&0&0&0\\
+32&22&1,056&1,648&8&0&0\\
+33&22&2,832&4,584&0&0&0\\
+34&23&7,976&12,624&16&0&0\\
+35&24&22,224&36,008&336&72&0\\
+36&24&231,296&372,160&1,624&56&0\\\midrule
+\multicolumn{2}{@{}l}{All shells}&265,736&427,568&1,984&128&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Through $m=28$ there were no passing selections on two disjoint sides. At $m=36$ there were 9,011,900 rows in $H$ and 8,804 unordered sides. Of the 372,160 combinations, 362,560 have four distinct terminals. Requiring common residues modulo six at $0,L,2L$ leaves 48 combinations before the table tests.
+
+\callout{Among the 128 combinations surviving the first two table checks, 104 involve a side with equal middle integers. These include all 56 at $m=36$ and 48 of 72 at $m=35$. The other 24 at $m=35$ show that middle injectivity alone does not explain the final exclusion.}
+
+A zero in the final column at each tested length proves no bound on the limiting rate. At these sizes the number of possible joint tables is large compared with the observed populations.
+
+\next{Where the last equality fails}\label{sec:data2}
+At $m=36$, take the following two sides of length 24. The common past weight is 46 and the histogram in the order $0,1,2,3$ is $(6,9,10,11)$.
+\begin{center}\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Row & $n$ & $Y$ & $Z$\\\midrule
+1&69,488,684,903&130,416,374,198&1,007,265,314\\
+2&98,666,118,687&185,176,586,279&1,430,203,478\\
+3&85,213,526,011&159,928,758,343&1,235,202,956\\
+4&85,213,526,015&159,928,758,343&1,235,202,956\\
+\bottomrule
+\end{tabular}
+\end{center}
+The left shift is $j=103041$, with $a=12$. The right rows have merged by the suffix entrance. All four letters agree at positions 2, 5 and 18, numbered from one. Every cross pair has nine letter matches and eighteen first-bit matches. But the $(0,1)$ entry of the joint count matrix is zero for $(1,3)$ and one for $(2,3)$. This example belongs to the reduced finite test.
+
+\fig{1}
+The chart varies the suffix length with all other tests fixed. The vertical scale is logarithmic and each series stops when its count reaches zero. The dashed line marks $\ell=24$. No full table passed in the displayed range.
+
+\next{The unresolved count}\label{sec:open}
+Use the original class, table and set $\mathcal Q_U$ of p.~\pageref{sec:target}. Keep $\bfn$ in a set $\mathcal D$ if it satisfies both of the following.
+\begin{itemize}
+\item All nonzero integer vectors of height at most $2^{0.0002m}$ have $|c\cdot\bfn|>2^{0.3975m}$.
+\item The states and exact quotients pass both tests on pp.~\pageref{sec:late} and \pageref{sec:strong} for every allowed choice of rows and times, including at time $4m$.
+\end{itemize}
+
+\topic{Corollary 13 \quad A smaller sufficient estimate}
+For some fixed $0<\eta\le0.0001$ it would suffice to show, uniformly for $|V|\ge N2^{-\eta m}$ and the feasible tables in the band,
+\begin{equation}
+ \boxed{\quad \E_U
+    \sum_{\bfn\in\mathcal Q_U(V,\calT)\cap\mathcal D}
+       \min\left\{1,\frac{N^4 2^{-3rDm-2\ell}}
+                          {|V|\,|P|\,|A|\,|B|}\right\}
+      \ \le\ N^4 2^{-3rDm-2\ell-\eta m} .\quad}             \label{eq:last}
+\end{equation}
+Indeed the left side is bounded by the original sum term by term. If decay fails, the class in Theorems~6 and 11 has size $N2^{-o(m)}$ and contradicts \eqref{eq:last}. Conversely an exponential bound on $B_m/N$ eventually leaves no classes this large for sufficiently small $\eta$.
+
+\topic{A consequence involving the terminal integers}
+Take $t=L-\ell$ on rows 1 and 3 and $4m$ on rows 2 and 4. Both sides remain distinct through $L$ by middle injectivity, so $t<\tau-D_0$ eventually. Put $g_j=\floor{X_t(n_j)/M}$ and $Z_j=Z(n_j)$. By Theorem~11 for all nonzero integers $u,v$ of absolute value at most $2^{0.00003m}$ we have
+\[
+                  |u g_1 Z_4-v g_3 Z_2|>2^{0.00003m} .
+\]
+Otherwise the integer residual would give an allowed constant term. This uses the same four rows even when both sides merge after $L$.
+
+\topic{The remaining arithmetic question}
+Fix the suffix, weight and entrance $X_t$. Its earlier multiplicity is
+\[
+  \#\{Q\le n<2Q:T^t n=X_t,\ W_t(n)=u,\ \min_{i\le t}s_i(n)\ge0,
+             \ \text{earlier labels hold}\}.
+\]
+The actual residue, the terminal integer and all four joint comparisons constrain which quadruples of entrances matter. Proposition~12 explains why estimating only their real sizes can leave a large contribution. A proof must still control their simultaneous realization. Neither \eqref{eq:last} nor full exponential decay has been established.
+
+\next{Verification and sources}\label{sec:end}
+\topic{Reproduction}
+From the repository root with Python 3.10+, a C++17 compiler supporting unsigned 128-bit integers, ReportLab and pdf\LaTeX{}, run
+\begin{quote}\ttfamily\small
+make check-quotient-rectangles\\
+make reproduce-quotient-rectangles\\
+make quotient-rectangles
+\end{quote}
+The scanner uses integer thresholds. The bound $T^i(n)+1\le (3/2)^i(n+1)$ keeps states below $2^{122}$ in the reported range. It groups by $(v,q)$ and accumulates counts at the shorter of the two common suffix lengths, then sums downwards. Only lengths through $m$ are reported. The last 64 parity bits suffice. A synthetic positive control has identical cross tables and a second test rejects a cross-terminal equality.
+
+The two CSV files in \texttt{data/} contain the following results.
+\begin{itemize}
+\item \texttt{quotient\_rectangles.csv} records ordered sides, same-end sides, disjoint quadruples, those passing all four end tests and those with $c_4\ge b$ as \texttt{live}. The columns \texttt{tickets}, \texttt{trace}, \texttt{binary}, \texttt{full} count selections. The last two weighted diagnostics \texttt{different} and \texttt{mod6} apply to \texttt{tickets}. The column \texttt{grids} counts full quadruples without the selection multiplicity.
+\item \texttt{quotient\_rectangle\_sides.csv} lists the unordered starts on every candidate side at the target length. The checker iterates them independently, uses the entrance residue and verifies \eqref{eq:shift} allowing zero in the reduced experiment. It reconstructs every comparison at that length. Small shells also use a second enumerator. Rational enclosures verify the rate inequalities.
+\end{itemize}
+
+\topic{Earlier papers in this repository}
+{\small
+[1] \refp{middle-trits}{Which pasts reach the middle?}, pp.~14--21 and 26.\\
+{}[2] \refp{joint-selections}{One pair across many selections}, Lemmas~1--7 and 10, Theorems~9 and 12.\\
+{}[3] \refp{continuation}{Signed changes on one history}, Lemma~6, Corollary~3 and Theorem~4.\\
+{}[4] \refp{four-block}{The four-block bound}, Proposition~6 and Lemma~7.\\
+{}[5] \refp{conditional-h}{The conditional law in H}, Theorems~1--2.}
+\end{document}

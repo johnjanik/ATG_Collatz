@@ -1,5 +1,22 @@
 # Arithmetic tensor geometry and Collatz
 
+## Four histories at the same selection
+
+[**Four histories at the same selection** · 25-page PDF](output/pdf/quotient-rectangles.pdf) · [LaTeX](note/quotient-rectangles.tex) · [Integer scanner](src/quotient_rectangles.cpp) · [Tables](src/quotient_rectangles.py) · [Checks](src/check_quotient_rectangles.py) · [Figure](src/plot_quotient_rectangles.py)
+
+**Exponential decay of $B_m/|S|$ remains open.** This paper pursues [Equation (26), p. 26 of *Which pasts reach the middle?*](output/pdf/middle-trits.pdf#page=26). All four cross pairs keep their exact integer histories and use a single selection of positions. Write $F=N^4 2^{-3rDm-2\ell}$ for the comparison scale in that equation.
+
+* [Theorem 3, pp. 4–6](output/pdf/quotient-rectangles.pdf#page=4) bounds the original weighted contribution by $F2^{-0.0061m}$ when the four starts satisfy two independent small linear relations. The common suffix on each side gives an integer shift with two exact descriptions, one at the entrance and one at the middle.
+* [Theorems 4 and 6, pp. 7–16](output/pdf/quotient-rectangles.pdf#page=7) cap the contribution using the sizes of the selected groups. A single small relation now gives an exponential saving. If decay fails, a large contribution must survive simultaneous quadratic tests on states and quotients at different times. The proof allows mergers within either side.
+* [Theorem 11, p. 17](output/pdf/quotient-rectangles.pdf#page=17) bounds the capped weight failing a second quadratic test by $F2^{-0.0006m}$. In particular one can compare the two entrance quotients with the opposite terminal integers.
+* [Proposition 12, pp. 18–20](output/pdf/quotient-rectangles.pdf#page=18) replaces the orbit up to the suffix entrance by a bounded real error. This permits a family of $\lfloor 2^{0.795m}\rfloor$ rows with genuine subsequent orbits whose original rectangle count exceeds its own comparison scale exponentially.
+* [Pages 21–23](output/pdf/quotient-rectangles.pdf#page=21) report complete shell counts for $10\le m\le36$ with coarser labels. At the required suffix length 427,568 ordered quadruple and selection combinations pass the common positions and terminal tests. Of these 128 pass two further comparisons and none has the same full table at all four corners.
+* [Equation (24), p. 24](output/pdf/quotient-rectangles.pdf#page=24) gives the remaining sufficient bound. It concerns the simultaneous realization of the four suffix entrances by surviving earlier orbits.
+
+[Counts by suffix length](data/quotient_rectangles.csv) · [Candidate sides](data/quotient_rectangle_sides.csv)
+
+Run `make check-quotient-rectangles` for verification, `make reproduce-quotient-rectangles` for the full enumeration and `make quotient-rectangles` for the paper.
+
 ## Which pasts reach the middle?
 
 [**Which pasts reach the middle?** · 27-page PDF](output/pdf/middle-trits.pdf) · [LaTeX](note/middle-trits.tex) · [Integer scanner](src/middle_trits.cpp) · [Tables](src/middle_trits.py) · [Checks](src/check_middle_trits.py) · [Figures](src/plot_middle_trits.py)

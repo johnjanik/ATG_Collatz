@@ -161,6 +161,7 @@ check:
 	$(PYTHON) src/check_scatter.py
 	$(MAKE) check-joint-selections
 	$(MAKE) check-middle-trits
+	$(MAKE) check-quotient-rectangles
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -460,7 +461,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1645,3 +1646,25 @@ check-middle-trits: $(BUILD)/middle_trits
 reproduce-middle-trits: $(BUILD)/middle_trits
 	$(PYTHON) src/middle_trits.py
 	$(PYTHON) src/check_middle_trits.py
+
+.PHONY: quotient-rectangles check-quotient-rectangles reproduce-quotient-rectangles
+quotient-rectangles: output/pdf/quotient-rectangles.pdf
+
+$(BUILD)/quotient_rectangles: src/quotient_rectangles.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(BUILD)/quotient-rectangles-plots.pdf: src/plot_quotient_rectangles.py src/plot_continuation_summary.py data/quotient_rectangles.csv | $(BUILD)
+	$(PYTHON) src/plot_quotient_rectangles.py
+
+output/pdf/quotient-rectangles.pdf: note/quotient-rectangles.tex $(BUILD)/quotient-rectangles-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/quotient-rectangles.pdf $@
+
+check-quotient-rectangles: $(BUILD)/quotient_rectangles
+	$(PYTHON) src/check_quotient_rectangles.py
+
+reproduce-quotient-rectangles: $(BUILD)/quotient_rectangles
+	$(PYTHON) src/quotient_rectangles.py
+	$(PYTHON) src/check_quotient_rectangles.py
