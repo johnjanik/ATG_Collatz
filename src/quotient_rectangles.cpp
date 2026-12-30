@@ -10,7 +10,7 @@
 namespace {
 using U = std::uint64_t;
 using Big = unsigned __int128;
-constexpr int max_m = 36;
+constexpr int max_m = 38;
 struct Row {
     Big z;
     U n, y, past, lo, hi, key;
@@ -32,6 +32,30 @@ Counts hist[64];
 int pop(U x) { return __builtin_popcountll(x); }
 Big step(Big x) { return x & 1 ? (3 * x + 1) >> 1 : x >> 1; }
 
+// A block of up to eight input parities is fixed by the low byte.
+// The minimum incoming weight enforces *all* interior survival tests.
+struct Chunk {
+    U factor, offset, bits;
+    int weight, minimum;
+};
+Chunk chunks[5][256];
+void prepare_chunks() {
+    for (int j = 0; j < m; j += 8) {
+        int k = std::min(m - j, 8);
+        for (int r = 0; r < (1 << k); ++r) {
+            U x = r, bits = 0;
+            int a = 0, minimum = 0;
+            for (int i = 1; i <= k; ++i) {
+                bits = 2 * bits + (x & 1);
+                a += x & 1;
+                x = U(step(x));
+                minimum = std::max(minimum, need[m + j + i] - a);
+            }
+            chunks[j / 8][r] = {powers[a], x, bits, a, minimum};
+        }
+    }
+}
+
 // As in joint_selections.cpp, n is the low t-bit address, x = T^t n.
 // The first m parity bits determine the entire start in the positive shell.
 void visit(int t, int v, U n, U x, U past) {
@@ -45,19 +69,21 @@ void visit(int t, int v, U n, U x, U past) {
         return;
     }
     n += U(1) << m;
-    Big y = x + powers[v]; // y+1 <= (n+1)(3/2)^t, below 2^122 throughout.
-    for (int j = 1; j <= m; ++j) {
-        int p = y & 1;
-        v += p;
-        if (v < need[m + j])
+    Big y = x + powers[v]; // (n+1)(3/2)^(2m) < 2^84 until the weight cutoff.
+    for (int j = 0; j < m; j += 8) {
+        int k = std::min(m - j, 8);
+        auto &c = chunks[j / 8][U(y) & ((1 << k) - 1)];
+        if (v < c.minimum)
             return;
-        past = 2 * past + p; // store the final 64 parities, last bit first
-        y = step(y);
+        past = (past << k) + c.bits;
+        v += c.weight;
+        y = (y >> k) * c.factor + c.offset;
     }
     if (5 * v >= 7 * m)
         return;
     ++eligible;
-    // By survival and the upper weight bound Y < 2^(1.22m+3).
+    // By survival and the upper weight bound Y < 2^(1.22m+3), so the
+    // subsequent states are below 2^95 even with all continuation bits odd.
     Row a{0, n, U(y), past, 0, 0, 0};
     int w = 0;
     for (int j = 0; j < 2 * m; ++j) {
@@ -231,6 +257,7 @@ int main() {
             if (!(std::cin >> need[i] >> floor_at[i]))
                 return 1;
         all_bits = (U(1) << m) - 1;
+        prepare_chunks();
         eligible = 0;
         std::fill(hist, hist + 64, Counts{});
         rows.clear();

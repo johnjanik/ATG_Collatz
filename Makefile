@@ -162,6 +162,7 @@ check:
 	$(MAKE) check-joint-selections
 	$(MAKE) check-middle-trits
 	$(MAKE) check-quotient-rectangles
+	$(MAKE) check-entrance-pasts
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -461,7 +462,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1668,3 +1669,37 @@ check-quotient-rectangles: $(BUILD)/quotient_rectangles
 reproduce-quotient-rectangles: $(BUILD)/quotient_rectangles
 	$(PYTHON) src/quotient_rectangles.py
 	$(PYTHON) src/check_quotient_rectangles.py
+
+.PHONY: entrance-pasts check-entrance-pasts reproduce-entrance-pasts
+entrance-pasts: output/pdf/entrance-pasts.pdf
+
+$(BUILD)/entrance_pasts: src/entrance_pasts.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(BUILD)/entrance_mergers: src/entrance_mergers.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(BUILD)/entrance_plateau: src/entrance_plateau.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+check-entrance-pasts: $(BUILD)/entrance_mergers $(BUILD)/entrance_pasts $(BUILD)/entrance_plateau
+	$(BUILD)/entrance_pasts </dev/null >/dev/null
+	$(BUILD)/entrance_plateau --cyclic > $(BUILD)/entrance-cycle-check.csv
+	cmp $(BUILD)/entrance-cycle-check.csv data/entrance_cycle.csv
+	$(PYTHON) src/check_entrance_pasts.py
+
+reproduce-entrance-pasts: $(BUILD)/entrance_pasts $(BUILD)/entrance_mergers $(BUILD)/quotient_rectangles $(BUILD)/entrance_plateau
+	$(PYTHON) src/entrance_pasts.py
+	$(BUILD)/entrance_plateau > data/entrance_plateau.csv
+	$(BUILD)/entrance_plateau --cyclic > data/entrance_cycle.csv
+	$(PYTHON) src/entrance_shells.py
+	$(PYTHON) src/check_entrance_pasts.py
+
+$(BUILD)/entrance-plots.pdf: src/plot_entrance_pasts.py src/plot_continuation_summary.py data/entrance_remaining.csv data/entrance_forecasts.csv data/entrance_simulation.csv | $(BUILD)
+	$(PYTHON) src/plot_entrance_pasts.py
+
+output/pdf/entrance-pasts.pdf: note/entrance-pasts.tex $(BUILD)/entrance-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/entrance-pasts.pdf $@

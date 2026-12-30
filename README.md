@@ -1,5 +1,21 @@
 # Arithmetic tensor geometry and Collatz
 
+## Which entrances have a past?
+
+[**Which entrances have a past?** · 28-page PDF](output/pdf/entrance-pasts.pdf) · [Pre-registration at beeb263](https://github.com/johnjanik/ATG_Collatz/blob/beeb263eee4d732ea1080a304f66bfb7b0c3e407/note/entrances-preregistration.md) · [LaTeX](note/entrance-pasts.tex) · [Data guide and all 16 tables](note/entrance-data.md) · [Checks](src/check_entrance_pasts.py)
+
+**224 of 44,230,246,739,264** candidate combinations of four distinct entrances and one selection were realized in the preregistered pool. This necessary test keeps the two suffix agreements and the exact terminal integers. The stricter common-table test has an empty denominator at the minimum weight. The study follows [Equation (24), p. 24 of *Four histories at the same selection*](output/pdf/quotient-rectangles.pdf#page=24).
+
+* [Pages 6–10](output/pdf/entrance-pasts.pdf#page=6) compare the four preregistered predictions with the results. At $18\le m\le23$ there are only 21 distinct unordered pairs of sides behind those 224 combinations. The fixed-size prediction is 385.31. Resolving half of the reverse odd steps changes it to 383.18.
+* [Pages 11–13](output/pdf/entrance-pasts.pdf#page=11) extend the genuine census to $m=37,38$. All six full-table examples by starts have only two distinct entrances. Theorem 3 proves the gap of four for equal-weight mergers through time 50 and certifies the first possible merger at time 34.
+* [Pages 14–17](output/pdf/entrance-pasts.pdf#page=14) give a separate exploratory experiment at higher weights. All 280 full-table combinations fail the very first reverse odd step. They arise from four middle configurations. Theorem 6 proves that, in the relevant height range, existence of a reverse path through the first $0.23075m-O(1)$ odd steps is equivalent to being prime to three. This test omits earlier synchronization labels.
+* [Theorems 7–8, pp. 18–21](output/pdf/entrance-pasts.pdf#page=18) bound simultaneous occupation using real intervals and both binary and ternary residues. They give exponential savings under an explicit lower bound on the number of candidate quadruples in a product of boxes.
+* [Theorem 10 and Corollaries 11–12, pp. 24–27](output/pdf/entrance-pasts.pdf#page=24) show that failure of exponential decay would require a single family with exponentially many possible fourth rows at every retained triple. [Equation (23), p. 27](output/pdf/entrance-pasts.pdf#page=27) gives a sufficient test for eliminating such families. **Exponential decay of $B_m/|S|$ remains open.**
+
+[Entrance scanner](src/entrance_pasts.cpp) · [Forecasts and simulations](src/entrance_pasts.py) · [New shells](src/entrance_shells.py) · [Merger search](src/entrance_mergers.cpp) · [Reverse block costs](src/entrance_plateau.cpp) · [Figures](src/plot_entrance_pasts.py)
+
+Run `make check-entrance-pasts` to verify the results, `make reproduce-entrance-pasts` to repeat all enumerations and `make entrance-pasts` to build the paper.
+
 ## Four histories at the same selection
 
 [**Four histories at the same selection** · 25-page PDF](output/pdf/quotient-rectangles.pdf) · [LaTeX](note/quotient-rectangles.tex) · [Integer scanner](src/quotient_rectangles.cpp) · [Tables](src/quotient_rectangles.py) · [Checks](src/check_quotient_rectangles.py) · [Figure](src/plot_quotient_rectangles.py)
