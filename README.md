@@ -1,5 +1,17 @@
 # Arithmetic tensor geometry and Collatz
 
+## How many addresses can coexist?
+
+[**How many addresses can coexist?** · 17-page PDF](output/pdf/address-packing.pdf) · [LaTeX](note/address-packing.tex) · [Rational checks](src/check_address_packing.py) · [Figure](src/plot_address_packing.py)
+
+This note follows [Equation (25), p. 31 of *Two earlier cuts*](output/pdf/sync-pasts.pdf#page=31). Each row joins its surviving prefix to its own reverse history at the exact integer quotient. The four comparisons use one selection, one selected list, a common joint table in each window and unequal terminal integers across sides.
+
+* [Theorem 1, pp. 4–12](output/pdf/address-packing.pdf#page=4) proves that **every sufficiently large high-weight class forces exponential coexistence**. If $V\subset H$ has $|V|\ge |S|2^{-0.0001m}$, then for a typical selection and list, one table sequence works for at least $2^{0.3164m-o(m)}$ ordered suffix pairs. Within each such pair, every retained triple has at least $2^{0.00294123m-o(m)}$ distinct earlier addresses for the missing row. The general version needs only $\log_2|V|\ge0.79125m-o(m)$ and gives smaller rates.
+* [Theorem 2, pp. 13–14](output/pdf/address-packing.pdf#page=13) constructs genuine examples for every sufficiently large length with at least $2^{0.00193m-o(m)}$ addresses per retained triple. Their continuation weight is $m+o(m)$, outside the event counted by $B_m$. The guaranteed lower agreement is $0.2875-o(1)$.
+* [Corollary 3, pp. 15–16](output/pdf/address-packing.pdf#page=15) counts distinct combinations of class, selected list, suffix and address among starts participating in such families in $H$. Exponential decay of this averaged count relative to $|S|$ is equivalent to exponential decay of $B_m/|S|$. **Both decay and the existence of qualifying high-weight classes at unbounded lengths remain open.**
+
+Run `make check-address-packing` to verify the constants and `make address-packing` to build the paper.
+
 ## Two earlier cuts
 
 [**Two earlier cuts** · 32-page PDF](output/pdf/sync-pasts.pdf) · [Preregistration at 45a128f](https://github.com/johnjanik/ATG_Collatz/blob/45a128fd9db9804d53159f2b42aac42b7e7fc6bb/note/sync-pasts-preregistration.md) · [LaTeX](note/sync-pasts.tex) · [Data guide and five tables](note/sync-data.md)

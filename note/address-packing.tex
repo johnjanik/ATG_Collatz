@@ -1,0 +1,384 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={How many addresses can coexist?},pdfsubject={Exact Collatz quotients in large classes}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}How many addresses can coexist?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/address-packing-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/4e8326520b51ba404848acea993a81c7a14a3d8a/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bfn}{\mathbf n}
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\sig}{\sigma}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE\quad / \quad EXACT INTEGER HISTORIES\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{26}{31}\selectfont
+How many addresses can coexist?\par}
+\vspace{5pt}
+{\sffamily\large\color{slate}An answer for every sufficiently large class\par}
+\vspace{6pt}
+
+The question on p.~31 of [1] asks if the prefix and the reverse path can agree in the actual integer quotient at a cut, on exponentially many different ternary addresses, under the same four-row constraints.
+
+\callout{\textbf{Yes, within any large class in the sense of [1].} Suppose a high-weight class contains at least $|S|2^{-0.0001m}$ starts. For almost every selection, there is a common list, one ordered table in each window and two fixed suffixes such that \emph{every} retained triple has at least $2^{0.00294123m-o(m)}$ different fourth-row addresses. This holds for each sufficiently large length at which such a class exists.}
+
+Whether such classes occur at arbitrarily large lengths remains open. This distinction matters because the earlier argument [1, Theorem~7] began by assuming exponential decay had failed. Here the hypothesis concerns the size of a single class at the length under study. We also lower the required size and quantify how many different suffix pairs can share one table.
+
+\topic{What happens without the high continuation weight?}
+Theorem~2 constructs exponentially many simultaneous addresses unconditionally for genuine surviving starts. Their next $2m$ steps have $m+o(m)$ odd inputs. The high-weight test requires about $1.12372m$. The exact integer joins, selection, common tables and unequal cross ends all hold. This comparison has a lower agreement threshold and does not count toward $B_m$.
+
+\topic{Consequence for a proof strategy}
+A prohibition on exponential address counts in every large class would itself rule out those classes. A sharper target is a bound on the total mass of starts supporting the simultaneous families. Page~\pageref{sec:aggregate} gives an equivalent estimate with an exponentially small error.
+
+\next{The orbit and the two populations}\label{sec:orbit}
+All logarithms are binary. Write $T(x)=x/2$ for even inputs and $(3x+1)/2$ for odd inputs, continuing through 1. Let $X_i=T^i n$, $W_i$ count odd inputs before time $i$, and put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad \theta=2p-0.7,\quad
+ s_i=\alpha W_i-i,\quad Q=2^m,\quad L=2m .
+\]
+For $Q\le n<2Q$ define
+\begin{align*}
+ S&=\{n:\min_{i\le L}s_i\ge0,\ W_L<1.4m\},\quad N=|S|,\\
+ \bb&=\{n\in S:W_{4m}-W_L\ge2\theta m\},\qquad B_m=|\bb|,\\
+ H&=\{n\in\bb:\min_{i\le4m}s_i\ge-0.74m\}.
+\end{align*}
+Use the bounds [3, Eq.~(2)]
+\begin{equation}
+ \log N\ge0.79193428m-o(m),\qquad
+ B_m-|H|\le2^{0.78316m+o(m)} .                          \label{eq:prior}
+\end{equation}
+The last $d=\floor{0.69m}$ parities before $L$ form a suffix. Put
+\[
+   t=L-d,\quad \sig=\floor{0.62m},\quad
+   u=W_t,\quad v=W_L,\quad Y=X_L,\quad Z=X_{4m}.
+\]
+The continuation consists of $m$ letters, each a pair of successive input parities starting at $L$. Select $b=\ceil{m/20}$ positions $U$ and write $r=b/m$.
+
+\topic{Classes}
+Use [1, p.~3], with the additional cut at $\sig$. In each half take both endpoints and cuts spaced by $2\ceil{(\log m)^3}$. Include $\floor{t/4},\floor{t/2},t$. Record the weight and state modulo $M=6^{\floor{(\log m)^2}}$ at the cuts, the first minimum data and the continuation window histograms, splitting at a minimum as in [2]. The number of classes is $2^{o(m)}$. All counting of states uses the actual positive integers.
+
+\next{The matching conditions}\label{sec:exact}
+At $\sig$ let $w=W_\sig$. A parity prefix $f$ determines its unique input address $x_f\in[0,2^\sig)$ by triangularity. Put $y_f=T^\sig x_f$. A reverse path reaching $x^+$ at the cut matches the prefix exactly when
+\begin{equation}
+      q=(x^+-y_f)/3^w\in\Z,\qquad n=x_f+2^\sig q\in[Q,2Q)    \label{eq:join}
+\end{equation}
+and the earlier tests hold at this $n$. This is the affine branch identity. Every row below is built from its start, so $x^+=X_\sig$ and $q=\floor{n/2^\sig}$. The equality holds separately for each row. Different rows can have different quotients. The reported address is
+\begin{equation}
+  R(n)=X_\sig\bmod3^j,\qquad
+  j=\ceil{(s_\sig+\rho)/\alpha},\qquad
+  \rho=m+s_t-d=\alpha u-m.                               \label{eq:R}
+\end{equation}
+In our applications $\rho\le0.604m+O(1)<\sig$, hence $j\le w$. By \eqref{eq:join}, $R(n)=y_f\bmod3^j$. Distinct addresses therefore require distinct earlier words, even though matching an address alone would not imply the integer equality.
+
+\topic{One choice of comparison data}
+Within a class $V$ let $P$ be one part with a common selected list. Partition $P$ by suffix. Draw rows from groups $A,A,B,B$. Keep four distinct rows. For each of the four cross pairs $(i,k)\in\{1,2\}\times\{3,4\}$ require
+\begin{itemize}
+\item $Z_i\ne Z_k$, with the actual terminal values,
+\item the same ordered $4$-by-$4$ joint letter table in each window, with typical selected counts and overall agreement in $[0.29477,0.76137]$.
+\end{itemize}
+Include all arithmetic exclusions in [2, Eq.~(24)], recalled on p.~\pageref{sec:tests}. Two ends on one side may coincide.
+
+If window $j'$ has $m_{j'}$ letters with distribution $q_{j'}$, set
+\[
+ D=\sum_{j'}(m_{j'}/m)\HH(q_{j'}),\qquad
+ \Lambda=\log\binom d{v-u},\qquad g_V=\log|V|-rDm-\Lambda .
+\]
+Here $\HH$ is Shannon entropy in bits. For $V\subset H$, $D\le2h(\theta)<1.977861$ by concavity, where $h$ is binary entropy.
+
+\next{A lower bound at fixed class size}\label{sec:main}
+\topic{Theorem 1 \quad Simultaneous realization in $H$}
+For any sequence of genuine classes $V\subset H$ with
+\begin{equation}
+                       \log|V|\ge0.79125m-o(m),             \label{eq:size}
+\end{equation}
+choose $U$ uniformly, then $P$ with probability $|P|/|V|$. With probability $1-o(1)$ there is a \emph{single} feasible table sequence for which at least
+\[
+                       2^{0.31346m-o(m)}
+\]
+distinct ordered pairs of different suffixes have the following property. Each pair has a nonempty family $\RR$ satisfying all tests on p.~\pageref{sec:exact}. For every nonempty subset $I$ of row positions and every choice of the outside rows occurring in $\RR$, the number of distinct ordered address tuples on $I$ among the completions is at least
+\begin{equation}
+                 2^{|I|g_V-o(m)},\qquad
+                 g_V\ge 0.00235695m-o(m).                  \label{eq:fiber}
+\end{equation}
+Within one suffix pair one can also take $2^{g_V-o(m)}$ quadruples with every address distinct across all their rows. Allowing the suffixes to vary, the same $U,P$ and tables give at least $2^{0.03685m-o(m)}$ quadruples with no repeated address or suffix group between quadruples.
+
+\topic{The original large classes}
+For $|V|\ge N2^{-0.0001m}$, \eqref{eq:prior} gives $\log|V|/m\ge0.79183428-o(1)$. The exponents for suffix pairs and for a single missing row improve to $0.3164$ and $0.00294123$, respectively. The lower bound uses $g_V$, so the loss relative to [1, Eq.~(2)] is exactly $\log(N/|V|)$. Under failure of decay a largest class loses only $o(m)$.
+
+\callout{The assertions concern fixed choices of the four-row data after selection. They do not apply to every prespecified table or suffix pair. In particular, \eqref{eq:size} is a hypothesis. Its occurrence at unbounded lengths remains open.}
+
+\next{Preparation of the selected part}\label{sec:part}
+\topic{Proof of Theorem 1}
+The estimate in the proof of [2, Lemma~1] bounds the log count at $s_t\ge\omega m$ by
+\[
+   (0.07\cdot0.949956+0.93\beta-0.48807\omega)m+o(m),
+   \qquad \beta=0.933472.
+\]
+Only the last term changes with $\omega$. For $\omega=0.294$ this gives $0.7911333m+o(m)$, impossible in \eqref{eq:size} since $u$ is fixed. Thus $0.31m\le\rho\le0.604m+O(1)$. The original large classes allow $0.603m+O(1)$ by [2]. In one suffix group distinct starts are spaced at least $2^{0.396m-o(m)}$ apart. Indeed $X_t$ is fixed modulo $2^d$ and $2^{-s_t}X_t=n+O(m)$. The common initial residue separates different starts with the same $X_t$.
+
+\topic{Three multiplicity bounds}
+Before selection a suffix has at most $2^{\beta\rho+o(m)}$ rows by [4, Theorem~7]. With both suffix and address fixed the bound is $2^{o(m)}$ by [1, Theorem~4]. Its two intervals are
+\[
+   [\alpha(w-j),\sig]\quad\text{and}\quad [\alpha u,2m].
+\]
+Their lengths total at least $m$ since they are at least $\rho$ and exactly $m-\rho$, respectively. The change of $0.293$ to $0.294$ in the height cutoff preserves both arguments. In [4] the early block length is at most $4\rho/3+O(1)<t$, the arc exponent is $d-s_t\ge0.396m-O(1)$, and their sum is at most $m+\rho/3+O(1)<2m$. The second bound uses just the disjoint intervals and $j\le w$.
+
+Without the suffix, a fixed $R$ allows at most $2^{m-\rho+o(m)}$ rows. Indeed $2^{-s_\sig}X_\sig=n+O(m)$ and the state spacing in this residue is $3^j$. A fixed state accounts for at most $O(m)$ starts. These three estimates will be used separately.
+
+\next{Large lists and small atoms}\label{sec:lists}
+The first $\ceil{0.61m}$ continuation letters determine $Y$. Their parities determine $Y$ modulo $2^{2\ceil{0.61m}}$ and $Y<2^{(1.4\alpha-1)m+O(1)}$ by survival. The initial residue and $2^{-s_L}Y=n+O(m)$ then identify $n$. We may use the selected-letter projection lemma [3, Lemma~3] on sets of distinct strings.
+
+With probability $1-o(1)$ under the draw of Theorem~1, the list has typical window counts, $U$ meets the first $\ceil{0.61m}$ positions in $0.61rm+o(m)$ places, and
+\begin{equation}
+ \log|P|\ge \log|V|-rDm-o(m)\ge0.69235695m-o(m).            \label{eq:P}
+\end{equation}
+Indeed the total absolute deviation of the selected letter counts from $r$ times their window counts has expectation $O(\sum_j\sqrt{m_j})=o(m)$. At fixed $U$ the typical lists number at most $2^{rDm+o(m)}$ by multinomial counting. Parts below the first bound with sufficiently slow sublinear slack have negligible mass.
+
+By [3, Lemma~3] applied within the suffix and address partitions, all but $o(1)$ of the rows in a typical $P$ have, respectively, group sizes at most
+\begin{equation}
+        2^{(1-r)\beta\rho+o(m)},\qquad
+        2^{(1-r)(m-\rho)+o(m)}.                            \label{eq:atoms}
+\end{equation}
+To see this, first average each exceptional probability over the preselection partition by its sizes, then use Markov over $(U,P)$. One may take all tolerances to zero sufficiently slowly. Delete the exceptional rows. We next refine the remaining suffix groups, always retaining $|P|(1-o(1))$ rows. Any further restriction to an entire subpart below is used only for the indicated sampling or edge test.
+
+\next{Keeping the same agreement band}\label{sec:band}
+We need a pair count after deleting $o(|P|)$ rows. Apply [3, Lemma~6] on the remainder. Specifying at most $\ceil{\sqrt m}$ extra positions partitions it into parts. Except on parts of total mass $o(1)$, the agreement fraction of two independent draws from the same part has variance $o(1)$. Discard those exceptions and parts smaller than $|P|2^{-3\ceil{\sqrt m}}$. This costs $o(|P|)$ rows. Every retained part $C$ satisfies $\log |C|\ge\log|P|-o(m)$. The selection remains $U$.
+
+Write $p_i$ for the single-letter marginal of $C$ at position $i$. The expected agreement fraction is $m^{-1}\sum_i\|p_i\|_2^2$. Off $U$, the mean law has mass on $11$ exceeding that on $00$ by at least $2\theta-1-o(1)$ by typicality and the weight requirement. Convexity gives the lower bound
+\begin{equation}
+        r+(1-r)\big(1/4+(2\theta-1)^2/2\big)-o(1)
+                           >0.29477                        \label{eq:lower}
+\end{equation}
+eventually. The limiting lower bound exceeds $0.2947705$.
+
+\topic{Upper agreement from the first letters}
+Let $F=\ceil{0.61m}$, $k_0=1.5\alpha$ and $a_0=2-3k_0/4$. The inequality
+\[
+                 \HH(p_i)\le a_0+k_0(1-\|p_i\|_2^2)
+\]
+is [3, Lemma~7]. The first $F$ letters identify the row. Apply the inequality on their unselected positions to bound the expected number of mismatches there, divided by $m$, from below by
+\begin{equation}
+              \frac{0.79125-rD-0.61(1-r)a_0}{k_0}-o(1).    \label{eq:early}
+\end{equation}
+At $D\le1.96$ the bound exceeds $0.23872$ eventually. At larger $D$ it still exceeds $0.23834$. To keep the original upper agreement $0.76137$ at the new class size, we now extract extra mismatches from the remaining letters.
+
+\next{The last letters must contain information}\label{sec:tail}
+Suppose $D\ge1.96$. Write $b_j=2m_j$ for each continuation window's length in bits and $z_j$ for its fraction of ones. Subadditivity and $1-h(z)\ge 2(z-1/2)^2/\ln 2$ give
+\[
+      \sum_j b_j(z_j-1/2)^2\le (2-D)m(\ln 2)/2 .
+\]
+Hence every interval of the first $2F$ continuation steps has odd count differing from half its length by at most
+\[
+       m\sqrt{1.22\cdot0.04\cdot(\ln2)/2}+o(m)
+\]
+by Cauchy--Schwarz. Partial windows have length $o(m)$. Put $i=L+2F$, $e=-\min_{j\le i}s_j$, $R_i=s_i+e$. Using $0\le s_L<0.219m$ and the negative half-weight drift gives
+\begin{align*}
+ e&\le (1-\alpha/2)1.22m+0.207m+o(m)<0.461m,\\
+ R_i&\le 0.219m+0.207m+o(m)\le0.426m+o(m).
+\end{align*}
+For the rise from a minimum in the continuation, apply the interval estimate beginning at that minimum. For an earlier minimum use $s_L$.
+
+Prescribing all final $m-F$ letters fixes $X_i$ modulo $2^{2(m-F)}$. At fixed $W_i,e$ its full range has length $O(2^{m+s_i})$ by $2^{-s_i}X_i=n+O(m2^e)$. Each state allows $O(m2^e)$ starts. Summing over polynomially many weights and minimum data gives log multiplicity at most
+\[
+              \max\{e,\,0.22m+R_i\}+o(m)\le0.646m+o(m).
+\]
+Thus the final letters have entropy at least $0.046m$ on $C$. If their mean mismatch count were at most $0.001m$, an independent copy predicts each letter with average error at most $0.003$. Fano's inequality and concavity bound their entropy by $(0.39m+O(1))(h(0.003)+0.003\alpha)<0.014m$. This contradiction supplies more than enough extra mismatch in \eqref{eq:early}.
+
+\next{The arithmetic tests on the four rows}\label{sec:tests}
+Take $K=\floor{m/(\log m)^2}$, $J=\floor{m/\log m}$ and
+\[
+            D_0=\ceil{(4m+1)\sqrt{(32K+1)/J}} .
+\]
+As in [2], reject nonzero integer vectors with $\|c\|_\infty\le2^{0.0002m}$ and $|c\cdot\mathbf n|\le2^{0.3975m}$. Reject zeros of the following nonzero polynomials of degree at most two in states or their integer quotients $\floor{X_i/M}$. Take at most one coordinate per row, at arbitrary times. Coefficients have form $z2^e3^f$ with integer parameters and $|e|,|f|\le8m$.
+
+\begin{enumerate}
+\item With $|z|\le2^K$, if both rows on one side occur, their earlier tested time must be strictly before their first merger time minus $D_0$. This restriction is void for sides that never meet.
+\item With $|z|\le2^{0.00003m}$, if both occur, at least one tested time on that side must have running minimum $\ge-0.3975m$.
+\end{enumerate}
+
+\topic{Refining the groups for mergers}
+Use the partition of [2, Lemma~8] separately in each suffix group. Outside a total of $o(|P|)$ rows each group splits into at most $1+(4m+1)2^{2J}$ subgroups. In each subgroup either every state at every time has atom at most $2^{-31K}$, or all rows agree by some time $t_*$ and at every time before $t_*-D_0$ each atom is at most $2^{-31K}$. This statement uses only monotonicity of the state multiplicity along genuine histories.
+
+Discard subgroups smaller than $|P|2^{-\Lambda-3J}$. Since there are at most $2^\Lambda$ original groups, the loss is negligible. Every remaining subgroup has size at least $2^{g_V-o(m)}$. Call their union $P_0$. Draw two subgroups independently by size in $P_0$, then draw two independent uniform rows in each. Each row marginal is uniform in $P_0$.
+
+\next{Why the exclusions leave enough choices}\label{sec:cost}
+At any time each state on $P_0$ determines $Z$, and any $Z$ has multiplicity at most $2^{0.74\beta m+o(m)}$ by [3, Lemma~1]. Thus by \eqref{eq:P} any given state or quotient has atom at most
+\[
+                 2^{(0.69076928-0.69235695)m+o(m)} .
+\]
+The quotient adds at most a factor $M=2^{o(K)}$. These are bounds over the whole part. For an early coordinate of the second test within one subgroup, the affine identity confines $n$ at fixed state and weight to length $O(m)2^{0.3975m}$. The spacing on p.~\pageref{sec:part} bounds its multiplicity, including a quotient, by $2^{0.0015m+o(m)}$. Thus its atom on the early event is at most $2^{0.0015m-g_V+o(m)}$.
+
+For each side supplying two variables designate the earlier one for the first test, or a qualifying early one for the second. In the first test a designated time must precede $t_*-D_0$ if the subgroup merges by $t_*$. This follows because the actual merger is no later than $t_*$. Drop the remaining merger restrictions for an upper bound.
+
+Consider a nonzero coefficient polynomial in the undesignated variables after expanding in the designated ones. There is at most one undesignated variable per side, so these are independent with the whole-part atom bound, even as subprobabilities after any subgroup restriction. If that polynomial does not vanish, condition on both subgroups and the undesignated draws. Apply the subgroup atom bounds to the remaining nonzero polynomial. In both steps a degree-two polynomial has zero probability at most twice the largest atom by conditioning on one variable at a time [2, p.~15].
+
+The first test therefore costs at most $2^{-10K}$ after summing over $2^{15K+O(\log m)}$ polynomials and choices. The second costs exponentially little since $0.0015+15(0.00003)<0.00235695$. For the linear test, fix the other three rows and use spacing again. The union costs at most $2^{(0.0015+0.0008)m-g_V+o(m)}$, exponentially small.
+
+\next{One table across different suffixes}\label{sec:table}
+Apply pp.~\pageref{sec:band}--\pageref{sec:tail} inside $P_0$. There are at most $4^{\ceil{\sqrt m}}$ extra parts and almost all pairs in each retained part lie in the band. By Cauchy--Schwarz two independent uniform rows in $P_0$ give such an edge with probability at least $2^{-o(K)}$. Equal terminal values cost exponentially little. The selected counts give feasibility since every selected letter contributes to a diagonal entry of each joint table in its window.
+
+There are at most $2^{16\sum_j\log(m_j+1)}=2^{o(K)}$ sequences of ordered joint tables. Choose one that retains edge probability $2^{-o(K)}$. With two subgroups fixed let $d'$ be the density of the retained edges between them. The chance that all four cross pairs are edges is at least $(d')^4$, by applying Cauchy--Schwarz twice to common neighborhoods. Average over the two subgroups and use convexity. We get probability $2^{-o(K)}$ under the four draws.
+
+Remove failures on p.~\pageref{sec:cost}. Equal addresses on any two rows cost at most $2^{-g_V+o(m)}$ per pair by conditioning on their subgroups and using the joint multiplicity on p.~\pageref{sec:part}. This also removes repeated starts. By \eqref{eq:atoms} a single suffix has mass at most $2^{-h_S+o(m)}$, where
+\begin{equation}
+             h_S=\log|P|-(1-r)\beta\rho\ge0.1567307m-o(m).
+                                                               \label{eq:groups}
+\end{equation}
+Remove identical suffixes on opposite sides too. All these losses together are negligible compared with $2^{-o(K)}$.
+
+A set of subgroup pairs of mass $2^{-o(K)}$ or larger therefore has conditional density at least $2^{-o(K)}$ of acceptable quadruples, by thresholding at half the overall probability. Each ordered pair of original suffixes has mass at most $2^{-2h_S+o(m)}$. There must be at least $2^{2h_S-o(m)}$ such ordered pairs. Keep one qualifying subgroup pair for each. With the original large-class constants, $2h_S\ge0.31640358m-o(m)$.
+
+\next{Many completions and disjoint addresses}\label{sec:pack}
+Fix one qualifying subgroup pair. Let $G_i$ be the subgroup for row $i$ and $\gamma\ge2^{-o(K)}$ the conditional good density. In the good family delete nonempty fibers varying a nonempty set $I$ of rows if their current cardinality is below
+\[
+                        (\gamma/32)\prod_{i\in I}|G_i|.
+\]
+For each of the 15 sets $I$, each outside tuple can trigger a deletion at most once. Less than half the family is lost. Each address tuple on the varying coordinates accounts for at most $2^{o(m)}$ choices by p.~\pageref{sec:part}. This proves \eqref{eq:fiber}.
+
+\topic{Using each address only once}
+In this same family a single address in any coordinate accounts for at most a $2^{-g_V+o(m)}$ fraction of the full product. Greedily select a quadruple and discard all quadruples sharing any of its four addresses, in any position. Starting with density $2^{-o(m)}$ proves the within-pair packing claim. The matching thus selected need not itself have large fibers.
+
+For the second packing claim return to \emph{all} qualifying subgroup pairs and prune each as above. Their total surviving mass is $2^{-o(m)}$ or larger. In the original sampling law each specific address has probability at most $2^{-h_R+o(m)}$ per row, with
+\begin{equation}
+     h_R=\log|P|-(1-r)(m-\rho)
+          \ge (0.69235695-0.95\cdot0.69)m-o(m).             \label{eq:address}
+\end{equation}
+This uses the second bound in \eqref{eq:atoms}. At each greedy choice discard all quadruples reusing either suffix or any of the four addresses. This costs mass at most $16\cdot2^{-h_R+o(m)}+4\cdot2^{-h_S+o(m)}$ per choice. The exponent $0.03685$ follows. All assertions concern the same selected list and table sequence. \done
+
+\topic{Changing the earlier cut in the same family}
+The fiber conclusion \eqref{eq:fiber} holds simultaneously with $\sig$ replaced in \eqref{eq:R} by any $i$ from $\floor{0.62m}$ to $t-1$. Indeed, fix $W_i$ temporarily. The first interval on p.~\pageref{sec:part} now ends at $i$ and still has length in $[\rho,\rho+\alpha)$. Summing over $O(m)$ weights preserves the joint multiplicity bound. Thus the very same pruned rows give the lower bound at each cut. The disjoint packings above were chosen for the original cut.
+
+\next{What the exact integer conditions permit alone}\label{sec:ordinary}
+\topic{Theorem 2 \quad Genuine rows outside the high-weight event}
+For all sufficiently large $m$ one can realize genuine starts in $S$ with the exact join \eqref{eq:join}, one common scheduled label, selection and selected list, two distinct fixed suffixes and one ordered table in each window. All four cross ends are unequal and the arithmetic exclusions hold. Each retained triple admits at least $2^{0.00193m-o(m)}$ different addresses for the remaining row. Here
+\begin{equation}
+           W_{4m}-W_L=m+o(m),\qquad
+           0.2875-o(1)\le C/m\le0.753 ,                  \label{eq:ordinary}
+\end{equation}
+where $C$ is the number of agreeing letters of each cross pair. In particular these rows are outside $\bb$. We do not require the high-weight lower agreement $0.29477$ in this theorem.
+
+\textbf{Proof.} Extend [5, Theorem~4] to time $4m$. For small fixed positive $\delta,\xi$ take
+\[
+ l=\floor{(1-\delta)m},\qquad
+ z=\ceil{2pm-(2m-l)/2+\xi m}.
+\]
+At least $\binom lz/l$ words of length $l$ and weight $z$ have nonnegative prefix heights, by rotation after a minimum. Each defines the starts $n=x+2^l v'$ with $2^{m-l}\le v'<2^{m-l+1}$ and $0\le x<2^l$. At time $l$ their states form a progression of step $3^z$.
+
+Apply [5, Corollary~3] for $4m-l$ steps. Its margin divided by $m$ tends, as the parameters go to zero, to
+\[
+     \alpha(2p-1/2)-3(1-\alpha/2)=\alpha-1>0.
+\]
+The progression has exponentially many indices at fixed $\delta$. Thus on all but an exponentially small fraction of each progression, uniformly through every step $j$ after $l$, the additional odd count is within $\xi m/2$ of $j/2$.
+
+\next{Completing the ordinary-weight construction}\label{sec:normal}
+Through $L$ the lower height envelope decreases to at least $\alpha\xi m/2$. Also $v<1.4m$ eventually at fixed small parameters. Stirling's formula gives the lower rate
+\[
+    \delta+(1-\delta)
+       h\left(1/2+(2p-1+\xi)/(1-\delta)\right).
+\]
+Let $\delta,\xi$ go to zero sufficiently slowly after taking the large-length estimates for each fixed pair. The resulting set has log size at least $0.79193428m-o(m)$, and all its members satisfy
+\begin{align*}
+ s_t &=0.69(1-\alpha/2)m+o(m),\quad s_L=o(m),\\
+ W_{4m}-W_L &=m+o(m),\qquad
+ \min_{i\le4m}s_i\ge -(2-\alpha)m-o(m).
+\end{align*}
+Keep one common class by pigeonholing at subexponential cost. The same selection argument as on p.~\pageref{sec:lists} applies with $D\le2$. Thus $\log|P|\ge0.69193428m-o(m)$ and $g_V\ge0.00193428m-o(m)$.
+
+For agreement the lower bound uses the universal squared norm $1/4$ off $U$, giving $0.2875-o(1)$. Since $s_L=o(m)$, the first $\ceil{0.5001m}$ letters identify $Y$ for large $m$. The upper agreement argument gives
+\[
+        1-(0.69193428-0.5001\cdot0.95a_0)/k_0+o(1)<0.753 .
+\]
+Choose $U$ typical also on this initial interval.
+
+In this case suffix spacing exceeds $2^{0.54m}$, while a fixed terminal confines the starts to length at most $2^{0.416m}$ by the affine identity and the fixed final weight. No two different rows in a suffix group merge. All individual states within the group are injective and a quotient has multiplicity at most $M$. The polynomial union bounds now cost at most $2^{0.00045m-g_V+o(m)}$, and the linear bound costs $2^{0.0008m-g_V+o(m)}$. Equal cross ends cost at most $2^{0.416m+o(m)}/|P_0|$. Apply the table and pruning argument of pp.~\pageref{sec:table}--\pageref{sec:pack}. \done
+
+\next{Counting the population that supports these families}\label{sec:aggregate}
+Return to the original agreement band. For each selection $U$ mark every start in a class $V\subset H$ with $s_t\le0.294m$ that belongs to at least one family with the following properties.
+\begin{itemize}
+\item All rows have one class, selected list, table sequence and suffix on each side. The two suffixes are distinct and all tests of p.~\pageref{sec:exact} hold.
+\item In every nonempty one-row fiber there are at least $2^{0.00235m}$ different addresses. The four addresses of each quadruple are distinct.
+\end{itemize}
+Count a start once regardless of how many families it belongs to. Use any fixed typicality tolerance tending slowly enough to zero for p.~\pageref{sec:lists}, for example total count error $m/\sqrt{\log m}$. Let $C_m$ be the mean number of marked starts over $U$. Let $A_m$ be the mean number of different
+\[
+               (\text{class},\ \text{selected list},\
+                    \text{row's suffix},\ R(n))
+\]
+among these starts. Here the class does not include the full integer quotient, which is enforced by \eqref{eq:join} on the actual rows.
+
+\topic{Corollary 3 \quad A population criterion}
+We have
+\begin{align}
+  A_m\le C_m\le B_m &\le (1+o(1))C_m+2^{0.79125m+o(m)} ,
+                                                        \label{eq:mark}\\
+  B_m &\le 2^{o(m)} A_m + 2^{0.79125m+o(m)} .            \label{eq:total}
+\end{align}
+In particular exponential decay of $A_m/N$ is necessary and sufficient for exponential decay of $B_m/N$. If there are no such families at all for sufficiently large $m$, then
+\[
+               B_m/N\le 2^{-0.00068428m+o(m)} .
+\]
+The weaker absence just in classes of size at least $N2^{-0.0001m}$ gives the corresponding rate $0.0001$ by Theorem~1 and the subexponential number of classes.
+
+\next{Why almost all rows must participate}\label{sec:exhaust}
+\topic{Proof of Corollary 3}
+Fix a class with $|V|\ge2^{0.79125m}$. Use a typical $U,P$ on p.~\pageref{sec:lists}. After removing the exceptional rows there, consider just the unmarked rows in $P$. If they are at least $1/m$ of the original part, they still have log size at least
+\[
+                    \log|V|-rDm-o(m).
+\]
+They have exactly the same selected list and typical counts. Both upper bounds in \eqref{eq:atoms} are inherited under restriction. All subsequent arguments, starting with the merger partition and applying the agreement argument to the remaining rows, work on this subset. They require only these estimates and the inherited arithmetic conditions. In particular the new subgroup sizes are still at least $2^{g_V-o(m)}$.
+
+Since $0.00235695>0.00235$, the resulting family would mark some of the allegedly unmarked rows. This proves that the unmarked proportion is $o(1)$ in a typical part. The estimates are uniform over the classes. Equivalently, any sequence violating uniformity could be used in the preceding proof along a subsequence. Averaging first over $U,P$ and then summing over the classes proves that $C_m$ counts at least a $1-o(1)$ fraction of the total in these classes.
+
+Smaller classes together contribute at most $2^{0.79125m+o(m)}$. Use \eqref{eq:prior} on $\bb\setminus H$ to obtain \eqref{eq:mark}. Within each tuple counted by $A_m$ the joint multiplicity on p.~\pageref{sec:part} is at most $2^{o(m)}$, proving \eqref{eq:total}. Divide by $N$ and use \eqref{eq:prior}. \done
+
+\callout{\textbf{What is unresolved.} Theorem~1 forces many addresses conditional on enough genuine high-weight rows. Theorem~2 supplies ordinary-weight rows unconditionally. Neither establishes whether the necessary high-weight classes occur at arbitrarily large lengths, or how much of $S$ they occupy.}
+
+\next{Numerical margins and references}\label{sec:refs}
+\fig{1}
+{\small\color{slate}Each row starts at the same lower rate for the selected part. The right-hand number is the difference after charging the indicated multiplicity or list size. A suffix list counts possible words. A suffix group counts rows sharing one word. The plot uses the weaker height bound of Theorem~1.}
+
+\topic{Checks}
+The companion program verifies the numerical inequalities by rational enclosures, including the agreement margins, the remaining exponents after the arithmetic exclusions and the ordinary-weight construction. These are checks on proofs. No new orbit sample or independence model is used. Run \texttt{make check-address-packing} and \texttt{make address-packing} from the repository root.
+
+\topic{Sources from the same project}
+{\small
+[1] \refp{sync-pasts}{Two earlier cuts}, in particular Theorems~4 and 7, Corollaries~5, 8 and 9 and Eq.~(25) on p.~31.\\
+{}[2] \refp{quotient-rectangles}{Four histories at the same selection}, Lemmas~1, 2, 8 and 9 and the exclusions in Eq.~(24).\\
+{}[3] \refp{joint-selections}{One pair across many selections}, Eq.~(2) and Lemmas~1, 3, 6 and 7.\\
+{}[4] \refp{entrance-pasts}{Which entrances have a past?}, Theorem~7 on the occupation of a fixed suffix.\\
+{}[5] \refp{continuation}{Signed changes on one history}, Corollary~3 and Theorem~4 on integer progressions.}
+\end{document}
