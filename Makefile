@@ -167,6 +167,7 @@ check:
 	$(MAKE) check-address-packing
 	$(MAKE) check-address-population
 	$(MAKE) check-intermediate
+	$(MAKE) check-exceptional
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -466,7 +467,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1807,3 +1808,30 @@ output/pdf/intermediate.pdf: note/intermediate.tex $(BUILD)/intermediate-plots.p
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/intermediate.pdf $@
+
+.PHONY: exceptional check-exceptional reproduce-exceptional
+exceptional: output/pdf/exceptional.pdf
+
+$(BUILD)/intermediate_pairs $(BUILD)/exceptional_intervals: src/intermediate_shell.h
+$(BUILD)/exceptional_lists: CXXFLAGS += -march=native -fopenmp
+$(BUILD)/exceptional_intervals $(BUILD)/exceptional_peaks: CXXFLAGS += -march=native
+EXCEPTIONAL_BINS := $(addprefix $(BUILD)/,exceptional_lists exceptional_intervals exceptional_peaks intermediate_pairs intermediate_spectrum)
+
+check-exceptional: $(EXCEPTIONAL_BINS)
+	$(PYTHON) src/check_exceptional.py
+
+reproduce-exceptional: $(EXCEPTIONAL_BINS)
+	$(PYTHON) src/exceptional.py
+	$(PYTHON) src/exceptional_masks.py
+	$(PYTHON) src/exceptional_drift.py
+	$(PYTHON) src/exceptional_splits.py
+	$(MAKE) check-exceptional
+
+$(BUILD)/exceptional-plots.pdf: src/plot_exceptional.py src/plot_continuation_summary.py $(wildcard data/exceptional_*.csv) | $(BUILD)
+	$(PYTHON) src/plot_exceptional.py
+
+output/pdf/exceptional.pdf: note/exceptional.tex $(BUILD)/exceptional-plots.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/exceptional.pdf $@

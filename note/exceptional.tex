@@ -1,0 +1,534 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Exceptional matching words},pdfsubject={A population test for Collatz histories}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Exceptional matching words}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/exceptional-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/e1fcb09e76fcb01955afbc68374f19bea8ce05b8/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rate}{0.79193428}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/ae07015b6ef150e0f2064942c204406f77b9c42e/note/exceptional-preregistration.md}{preregistration}}
+\newcommand{\lang}{\mathcal E}
+\newcommand{\indic}{\mathbf 1}
+\newcommand{\Pop}{\mathcal P}
+{\sffamily\bfseries\color{sea}ARITHMETIC TENSOR GEOMETRY\quad / \quad RESEARCH NOTE\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{29}\selectfont Exceptional matching words\par}
+\vspace{3pt}
+{\sffamily\large\color{slate}How many Collatz starts can support one another?\par}
+\vspace{8pt}
+
+Equation (27) of [1, p.~26] counts possible high-weight starts one matching word at a time. Its numerical upper sum exceeds 3.56 on each of three new shells. Yet \textbf{none of the 3,328 words on these shells contains even one nonempty set that passes the same degree test internally}. A spectral estimate and one direct enumeration establish this difference.
+
+\callout{\textbf{What survives asymptotically?} We bound the contribution of assigned words without persistent conditional parity bias by $2^{-0.00117m+o(m)}$ relative to $|S|$. The bias must be visible on the same word when its bits are read in either direction. Surviving starts must also find distant partners inside many arithmetic classes simultaneously. We have no exponential bound on the population meeting all these requirements.}
+
+\topic{The experiments}
+Four of five finite predictions in the \pre{} held. We overestimated the largest mean score at $m=33$. At $m=41$ we enumerated all 1,246,855,525 starts in $S$. Large individual projection cells were more common than at 39, while no word reached the target even by the simpler block occupancy test. These lengths change both sample size and selection size.
+
+\topic{A test using only the two ends of a block}
+Theorem~8 gives a separate sufficient estimate. Count how often the same starts meet a split with more than $52\%$ odd inputs at least once per 25 block bits, in each of two reading orders. At large lengths we need to inspect only the first $96\%$ of each reading, rounded up.
+
+\topic{Reading guide}
+Pages~\pageref{sec:setup}--\pageref{sec:prior} define the original problem. Pages~\pageref{sec:A}--\pageref{sec:B2} report the registered tests. The later results are exploratory. Pages~\pageref{sec:spectral}--\pageref{sec:cert} certify the finite exclusions. Pages~\pageref{sec:lang}--\pageref{sec:joint} give the population argument. Pages~\pageref{sec:splits}--\pageref{sec:open} give a second route and state the missing estimates. \textbf{Exponential decay of $B_m/|S|$ remains open.}
+
+\next{The integer histories}\label{sec:setup}
+All logarithms are binary except $\ln$. Use $T(x)=x/2$ on even inputs and $(3x+1)/2$ on odd inputs. Continue through 1. For $2^m\le n<2^{m+1}$ write $X_i=T^i n$, and let $W_i$ count the odd inputs before step $i$. Set
+\[
+ \alpha=\log 3,\quad s_i=\alpha W_i-i,\quad
+ \theta=2/\alpha-0.7,\qquad k=\ceil{2m\theta}.
+\]
+The denominator and numerator in our question are
+\begin{align}
+ S&=\{n:\min_{i\le 2m}s_i\ge0,\ 5W_{2m}<7m\},\quad N=|S|,\\
+ \calB&=\{n\in S:W_{4m}-W_{2m}\ge k\},\qquad B_m=|\calB|.
+\end{align}
+Use $H=\{n\in\calB:\min_{i\le4m}s_i\ge-0.74m\}$. Keep the exact integers $Y=X_{2m}$ and $Z=X_{4m}$. Every start counts separately even after mergers.
+
+\topic{Eight blocks of the continuation}
+Number the $2m$ parity bits starting at $Y$ from zero. Cut at $a_j=\floor{2mj/8}$ for $j=0,\ldots,8$. Fix $j<8$ and put $a=a_j$, $\ell=a_{j+1}-a$, $q=2^\ell$. The eligible rows and the count of a word $x$ are
+\[
+ V_j=\{n\in S:W_{2m+a}-W_{2m}+2m-a\ge k\},\quad
+ n_x=|V_j(x)|,\quad c_x=q n_x/N .
+\]
+Here $V_j(x)$ fixes the bits on $[a,a+\ell)$. All high rows are eligible. The word is equivalent to the entrance $X_{2m+a}$ modulo $q$. Indeed, two inputs differing by $2^i$ have the same first $i$ bits and their outputs then differ by a power of three. Thus the next bit distinguishes the two lifts.
+
+Call a pair distant when both inequalities hold,
+\begin{equation}
+ |n-n'|>2^{0.47m},\qquad |Z-Z'|>2^{0.25m}. \label{eq:far}
+\end{equation}
+In particular identical terminal integers always fail this test.
+
+\next{The population in Equation (27)}\label{sec:prior}
+Pair the continuation bits into consecutive two-bit letters. Use only the $L=\floor{a/2}+m-\ceil{(a+\ell)/2}$ whole letters outside the block. Write $A$ for the number of agreements on them and $b=\ceil{m/20}$. Set
+\[
+ w(A)=4^b\binom A b\Big/\binom L b,\quad
+ I_*=[0.256,0.745),\quad t=2^{\tau m},\qquad \tau=0.00159 .
+\]
+For $n\in V_j(x)$ and any $P\subseteq V_j(x)$ let
+\begin{align}
+ d(n;P)&=\frac qN\sum_{r\in P} w(A(n,r))
+    \indic_{\{\text{distant},\, A(n,r)/m\in I_*\}},\\
+ K_{jx}&=\frac1N\sum_{n\in V_j(x)}d(n;V_j(x)),\qquad
+ R_x=NK_{jx}/n_x .
+\end{align}
+Skip empty words. Call a nonempty subset $P$ internally surviving if $d(n;P)\ge t$ throughout $P$. The previous estimate [1, Theorems 10 and 12] gives
+\begin{equation}
+ \frac{B_m}N\le 2^{-0.00313428m+o(m)}+\Pop_m,\qquad
+ \Pop_m=\sum_{j,x}\min\{F_x(t)/q,K_{jx}/t\}. \label{eq:old}
+\end{equation}
+
+\topic{The first entry in the minimum}
+For a nonconstant Walsh sign $\chi$ on the outside bits, let $s$ count the letters touched. Put $\lambda_s=\binom{L-s}{b-s}/\binom Lb$ for $s\le b$ and zero otherwise. Let $g_\chi$ be the fair-bit mean of $\chi$ times the eligibility indicator on the continuation, $g_0$ the fair eligibility probability, and $M^+$ the mean over uniform $b$-sets of the maximum fair eligibility probability conditional on their list. Define
+\[
+ D_x=\sum_{\chi\ne0}\lambda_s\left(\frac qN\sum_{n\in V_j(x)}\chi(n)-g_\chi\right)^2,
+ \quad h_x=c_x+M^+-g_0,\quad U_x=h_x+\sqrt{(4^b-1)D_x}.
+\]
+Then $F_x(t)=\indic_{\{U_x\ge t\}}\min\{c_x,tD_x/(t-h_x)^2\}$ with second entry $+\infty$ if $t\le h_x$. This bounds $q/N$ times the number reaching degree $t$ against the full eligible word. In particular $F_x=c_x$ if $c_x\ge t$.
+
+\next{Experiment A \texorpdfstring{\quad}{ }All matching pairs}\label{sec:A}
+The \pre{} at \texttt{ae07015} preceded the new scans. The conjecture concerns exponential decay of $\Pop_m$. The finite predictions deliberately allow a loose estimate on the smaller shells. Here we used every ordered distinct matching pair, including close pairs before filtering. We computed the sign term independently of the agreement histogram.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $N$ & $B_m$ & Words & Ordered pairs\\
+\midrule
+25 & 80,864 & 12,966 & 640 & 643,643,176\\
+27 & 255,730 & 43,571 & 896 & 4,595,018,552\\
+31 & 3,034,648 & 568,662 & 1,792 & 328,291,176,452\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each of the eight blocks enters separately. For the second table we discard pairs outside \eqref{eq:far} or $I_*$. The last column uses the full sign test alone.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $\max R_x$ & $\sum K_{jx}$ & $\Pop_m$ & Words with $U_x\ge t$\\
+\midrule
+25 & 0.625118 & 3.857965 & 3.747395 & 640\\
+27 & 0.696908 & 4.475700 & 4.174513 & 769\\
+31 & 0.637932 & 4.307873 & 3.569827 & 1,536\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Predictions 1 and 2 both held}
+All word means were below $0.90$ and all three sums exceeded 1. We enclosed each sum between rational endpoints at distance at most $8\cdot10^{-12}$. The values displayed are rounded. Complete mass tables for the seven registered thresholds are in the data release.
+
+\callout{A small mean does not exclude a small dense subset. Conversely, charging every word an upper bound on its number of high-degree rows can give a total exceeding the size of the entire shell. We next distinguish isolated large cells from populations that can support one another.}
+
+\next{Experiment B \texorpdfstring{\quad}{ }Two ways to select letters}\label{sec:B}
+For each block number the first $5b$ whole outside letters from zero, beginning after the block and wrapping around. For $i=0,\ldots,4$ the consecutive selection uses $ib,\ldots,ib+b-1$. The interlaced one takes $i+5r$, $0\le r<b$. Both designs use exactly the same positions. Within one design write $n_{xiz}$ for the occupancy of list $z$ in selection $i$. Set
+\[
+ P_x=\frac{q4^b}{5N}\sum_i\max_z n_{xiz},\qquad
+ A_x=\frac{q4^b}{5N n_x}\sum_{i,z} n_{xiz}^2.
+\]
+Each row has a mean of five scores $q4^b n_{xiz}/N$. Its upper bound is $P_x$ and the average over rows is $A_x$. The counts include the row itself and all close partners. The ten selections do not evaluate the uniform average in \eqref{eq:old}.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$b$&$N$&$B_m$&$\max A_x$&$\max P_x$\\
+\midrule
+33&2&10,438,862&1,399,534&1.023728&1.081713\\
+35&2&31,195,944&4,397,146&1.013433&1.046034\\
+37&2&109,404,010&16,165,057&1.008538&1.034341\\
+39&2&360,439,308&55,550,898&1.005118&1.021634\\
+41&3&1,246,855,525&139,795,508&1.003993&1.033718\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maxima pool all blocks and both designs. The figure shows their excess over 1 in percent, alongside $100(t-1)$.
+\fig{1}
+
+\next{Individual cells versus the five-list mean}\label{sec:B2}
+\topic{Prediction 3 failed}
+At 37, 39 and 41 all the $A_x$ were below $t$, as forecast. We also predicted at least one word reaching $t$ at 33. The largest mean there was $1.023728$ against $t=1.037039$. This is a failure of the joint prediction.
+
+\topic{Prediction 4 held}
+From 39 to 41 the consecutive maximum $P_x$ increased from $1.020516$ to $1.032435$. The interlaced maximum increased from $1.021634$ to $1.033718$. Both stayed below the corresponding $t$ at both lengths.
+
+\topic{Prediction 5 held}
+In blocks 0 through 3 all $S$ rows are eligible at these lengths. Pool the $20N$ row--selection incidences in one design, counting a hit if its score reaches $1.02$. A list of size $d$ contributes $d$ incidences. This weights starts uniformly within each selection.
+\fig{2}
+
+The frequencies increased by factors $7.69$ and $6.88$, exceeding the predicted doubling. Both remained below $10\%$. From 39 to 41 the number of possible lists quadruples, and the number of starts, the block widths and the selected positions also change. The census cannot attribute the increase to any one of these changes.
+
+\callout{The three-letter experiment has many more large individual cells than the preceding two-letter experiment. Even the sum of five separately optimized peaks stays below the target there. Four out of five finite predictions held. The conjecture about $\Pop_m$ concerns all selections and all sufficiently large lengths.}
+
+\next{A spectral bound within one word}\label{sec:spectral}
+The rest of the paper is exploratory. Fix a nonempty word with $d=n_x$ eligible rows. Let $e$ be the unit constant vector, $c=c_x$ and
+\[
+ W_{ir}=\frac qN w(A(i,r)),\quad G=W-cee^\top,\quad
+ g=e^\top Ge,\quad f=\operatorname{tr}(G^2).
+\]
+Use every ordered pair, including the diagonal. Both moments are available without diagonalizing any matrix,
+\[
+ g=\frac q{Nd}\sum_{i,r} w(A(i,r))-c,\qquad
+ f=\left(\frac qN\right)^2\sum_{i,r}(w(A(i,r))-1)^2 .
+\]
+Define
+\begin{align}
+ D_0 &= c^2\sum_{s=1}^b\binom Ls3^s\lambda_s^2,\qquad
+ \rho=\min\{\sqrt f,\, cb/L+\sqrt{f-D_0}\},\\
+ p_*&=\min\{1,R_x/t\},\qquad
+ \Lambda_x=\rho+p_*(c+g-\rho)_++\sqrt{g\rho}. \label{eq:cap}
+\end{align}
+Here $v_+=\max\{v,0\}$. Only $p_*$ uses the restricted pair count. This is where the two exact integer distances enter.
+
+\topic{Theorem 1 \quad A necessary condition for internal survival}
+If a nonempty subset passes the degree threshold internally, its fraction of the word is at most $p_*$ and $\Lambda_x\ge t$.
+
+\textbf{Proof.} For any selection, $4^b$ times the indicator of equal lists is the sum of the products $\chi(i)\chi(r)$ over all signs on those bits. Average over selections. The constant term gives $cee^\top$ and the rest gives $G=CC^\top$, where the columns of $C$ are
+\[
+                  \sqrt{(q/N)\lambda_s}\,(\chi(i))_{i=1}^d .
+\]
+In particular $G$ is positive semidefinite.
+
+\next{Finite certificates for all 3,328 words}\label{sec:cert}
+\topic{Completion of Theorem 1}
+The Gram matrix of the columns has the same nonzero eigenvalues as $G$. Its squared Frobenius norm is $f$. Its diagonal entries $c\lambda_s$ have maximum $cb/L$ and sum of squares $D_0$, since a touched letter has three nontrivial signs. Bound the off-diagonal operator norm by its Frobenius norm. Together with $\|G\|\le\sqrt f$ this proves $\|G\|\le\rho$.
+
+For an internally surviving fraction $p$, the total restricted degree gives $pt\le R_x$. Write the unit indicator of the subset as $v=\sqrt p\,e+\sqrt{1-p}\,u$ with $u$ unit and perpendicular to $e$ when $p<1$. Entrywise domination of the restricted kernel on this nonnegative vector gives
+\[
+ t\le v^\top Wv
+ \le cp+\left(\sqrt{pg}+\sqrt{(1-p)\rho}\right)^2
+ \le\Lambda_x .
+\]
+The middle step is the triangle inequality after applying $G^{1/2}$. The last uses $2\sqrt{p(1-p)}\le1$. At $p=1$ omit the second component. \done
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&$t$ rounded down&Max.\ $\Lambda_x$ rounded up&Words left&Rows left\\
+\midrule
+25&1.027935683&1.089302469&20&13,374\\
+27&1.030203966&0.905095371&0&0\\
+31&1.034755559&0.733465658&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns use the spectral test alone. We evaluated \eqref{eq:cap} with outward rational bounds. Its right side is increasing in $\rho$ and $p_*$ on the required ranges.
+
+At 25 all remaining words were in block 3. A second program iterated every input, grouped by entrance residue and computed every restricted degree. The largest was $63712/88445<0.720358$, in block 3, word 58. It also reproduced the sum in every word. Thus no word survives internally at any of these three lengths. The last two shells do not require an individual degree bound. The estimate for $\rho$ can grow with $b$.
+
+\next{Which words can carry the high population?}\label{sec:lang}
+The assignment of [2, Lemma 3] lets us omit many terms when bounding $B_m$. Define $\lang_j$ to contain words satisfying either of the following conditions. For a word $x$ let $z_f$ be the number of ones in its first $f$ bits.
+\begin{enumerate}
+ \item A heavy word satisfies $z_\ell\ge\theta\ell$. Use witness $f=\ell$.
+ \item Otherwise take the first $f$ with $f-\alpha z_f\ge0.078m$, if one exists. Call this a drop.
+\end{enumerate}
+The witness is a function of the word. A drop of the running minimum in a block by at least $0.078m$ implies this prefix condition since the incoming height is at least the preceding minimum.
+
+\topic{Lemma 2 \quad The available word count}
+With $\beta=0.002767$,
+\begin{equation}
+                    |\lang_j|\le q2^{-\beta m+o(m)}. \label{eq:rare}
+\end{equation}
+Moreover $f(1-h(z_f/f))\ge\beta m-o(m)$ for each witness, where $h$ is binary entropy.
+
+\textbf{Proof.} In the heavy case $(1-h(\theta))/4>\beta$. In the drop case put $A=f-\alpha z_f$ and $u=(1-A/f)/\alpha$. Then $u\le(1-4\cdot0.078)/\alpha+o(1)<0.435$ eventually. At fixed $A$, the derivative of $f(1-h(u))$ is
+\[
+             1-h(u)-(1/\alpha-u)h'(u)\le0
+\]
+by concavity at $1/2$ and $1/\alpha>1/2$. Use continuity at zero. The cost increases with $A$ at fixed $f$. Taking $A=0.078m$, $f=m/4+O(1)$ gives a lower bound $0.00314m-o(m)$. For fixed $f,z_f$ there are at most $\binom f{z_f}2^{\ell-f}$ words. Sum over polynomially many choices. \done
+
+\callout{A small fraction of all words can carry a large fraction of starts. The measure relevant to Equation (27) gives each word mass $n_x/N$. The next test controls part of that mass directly.}
+
+\next{Conditional parity bias on the same word}\label{sec:drift}
+Sample uniformly from $V_j$. Fix a prefix length $f$ and an order for revealing the first $f$ bits. Just before bit $i$ in that order is revealed let $p_i$ be the fraction of eligible starts with a one there among all those agreeing on the bits already revealed. Use the entire $V_j$ for these fractions. Restricting the reference to the heavy or drop words would change the test.
+
+\topic{Theorem 3 \quad An aggregate exclusion}
+For each $j,f$ fix up to $2^{o(m)}$ orders, including chronological and reverse. A marked word passes if its witness satisfies, in \emph{every} specified order,
+\begin{equation}
+ \frac1f\sum_{i=1}^f p_i
+ \begin{cases}
+ \ge 0.5208 &\text{for a heavy word},\\
+ \le 0.476  &\text{for a drop}.
+ \end{cases}                                                     \label{eq:predict}
+\end{equation}
+Then the contribution of the failed words in $\lang_j$ to \eqref{eq:old}, summed over all blocks, is at most
+\begin{equation}
+ \sum_j\sum_{\substack{x\in\lang_j\\\text{fails }\eqref{eq:predict}}}
+ \frac{n_x}{N} \ \le\ 2^{-0.00121258m+o(m)}.                      \label{eq:bias}
+\end{equation}
+
+\textbf{Proof.} The differences between the revealed bits and $p_i$ have conditional mean zero and conditional range of length one. Their conditional log moment generating functions in natural units are at most $\lambda^2/8$ by Hoeffding's lemma. Iteration and optimization in $\lambda$ bound the probability of absolute sum exceeding $0.041\ell$ by
+\[
+     2\exp(-2\cdot0.041^2\ell^2/f)
+      \le 2\exp(-2\cdot0.041^2\ell).
+\]
+For heavy words $\theta-0.041>0.5208$. For a drop, outside the deviation event,
+\[
+ \frac1f\sum_i p_i\le\frac1\alpha-
+ \frac{0.078m/\alpha-0.041\ell}{f}
+ \le\frac{1-4\cdot0.078}{\alpha}+0.041+o(1)<0.476 .
+\]
+Take the union over all $f$ and orders before choosing the witness. Multiply by $|V_j|/N\le1$ and use $F_x/q\le n_x/N$. \done
+
+\next{What the two readings found}\label{sec:biasdata}
+A word is marked if it belongs to $\lang_j$. Use the heavy witness first, then the earliest drop if necessary. Define the signed excess as the mean of $p_i-1/2$ for a heavy word and of $1/2-p_i$ for a drop. Take the smaller excess of the two readings on each word, then maximize over words and blocks. The plot uses percentage points and a logarithmic scale.
+\fig{3}
+
+No marked word passed even a single reading on the eight shells. At $m=41$ the largest common excess is below $0.017734$ percentage points for heavy words and $0.006347$ for drops. We computed the fractions using integer counts in the word table, summing over bits after the witness. Only the output maxima are rounded down to multiples of $10^{-9}$ in probability units.
+
+\topic{What this does and does not measure}
+For example the 41 shell has 3,285,250,130 heavy incidences and 4,075,969,855 drop incidences across the eight blocks. They can all fail \eqref{eq:predict} without violating Theorem 3. Even the single-order two-sided probability bound in its proof exceeds one at these lengths.
+
+\callout{The numerical question suggested by \eqref{eq:bias} is about a persistent \emph{signed} excess on the same observed word. Large absolute biases at different positions may cancel. The proof uses the empirical conditional probabilities of genuine starts and makes no assumption that those probabilities approach $1/2$.}
+
+\next{Local density at every integer scale}\label{sec:intervals}
+Fix a block and order $V_j$ by any integer label $X_i$. Keep ties together. For $n$ with word $x$, require every interval $I$ of values containing its label to satisfy
+\begin{equation}
+       q\,|V_j(x)\cap I|\ \ge\ t\,|V_j\cap I| .                    \label{eq:interval}
+\end{equation}
+Use inverse images in writing intersections. We can apply this at all $0\le i\le4m$ and at $2^{o(m)}$ further orders. The reference set stays fixed.
+
+\topic{Lemma 4 \quad The total loss from all intervals}
+Within the marked words the fraction of $S$ failing some interval test, summed over blocks, is at most $2^{-(\beta-\tau)m+o(m)}$.
+
+\textbf{Proof.} Fix $x$ and one order. Cover the union of failing intervals by an inclusion-minimal subfamily on the finite set of labels. No point belongs to three intervals of this family. Otherwise one is contained in the union of the two with extreme left and right endpoints, or one contains another. Summing the strict reverse of \eqref{eq:interval} bounds the number of rows of word $x$ covered by $2t|V_j|/q$. Now use \eqref{eq:rare} and sum over orders. \done
+
+\topic{Exact scan for three labels}
+For a prefix of the ordered atoms put $D_r=q\#x-t\#\mathrm{all}$ through atom $r$, with $D_0=0$. Atom $i$ passes precisely when $\min_{r\ge i}D_r\ge\max_{l<i}D_l$. Between arrivals of $x$, $D$ decreases. We need only the two ends of each such gap. Both rational enclosures of $t$ give the same counts.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$&Eligible&$n$&$Y$&$Z$&All three&High in all three\\
+\midrule
+25&592,515&125&169&1,349&1&0\\
+27&1,883,376&70&71&1,039&0&0\\
+31&22,636,213&0&0&5&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts in this table include \emph{all} words, one incidence per eligible start and block. The sole common incidence at 25 is in block 7, word 52. The lemma charges failures only in the marked language.
+
+\next{A common population for arithmetic tests}\label{sec:common}
+The preceding tests count eligible rows. The following result also requires their partners to remain inside one common population. We recall the inputs from [1, Eq.~(1), Lemmas 7 and 9, Theorems 6 and 10] and [2, Lemmas 3 and 4].
+\begin{enumerate}
+\item $N\ge2^{\rate m-o(m)}$ and $|\calB\setminus H|\le2^{0.78316m+o(m)}$.
+\item Assign the rows of $H$ to $2^{o(m)}$ groups $g$, each with one block $j$, at most $M_g$ words, all in $\lang_j$, and at most $J_g$ neighbors per row in its group and word failing \eqref{eq:far}, counting itself. The bounds are
+\begin{equation}
+          M_g/q\le2^{-\beta m+o(m)},\qquad M_g J_g\le2^{0.6888m+o(m)}.
+          \label{eq:MJ}
+\end{equation}
+The assignment uses a heavy block, a new minimum, or the last block needed for recovery. In the last case the odd fraction exceeds $0.89$. The bounds use the exact terminal quotient, with total odd count fixed inside a group.
+\item Within one group and word, any $s\ge2^{0.4415m}$ rows sharing a fixed list on $b$ outside letters have $s^2 2^{-o(m)}$ ordered pairs in $I_*$. The bound is uniform over subsets, before excluding close pairs. The entropy argument of [1, Lemma 9] uses only the shared letters, size and determining-prefix bound.
+\end{enumerate}
+
+\topic{Choosing further labels}
+For each group and word choose $2^{o(m)}$ partitions of $V_j$, including the trivial one. For example, at each time partition by an interval index of the exact integer and its residues at prescribed binary and ternary depths. A partition may have exponentially many cells. Write $P$ for a cell and $R_{gx}$ for the rows in group $g$ and word $x$ retained in $R$.
+
+\callout{All choices are fixed before deletion. We allow them to use the original tables. The interval and prediction tests always use $V_j$. The partner tests below use the changing set of retained rows.}
+
+\next{The simultaneous requirements}\label{sec:tests}
+Write $\eta=0.00117$. For every marked word split the witness into two halves in each of two ways. Use consecutive halves with the first of length $\floor{f/2}$, and alternate positions starting with the first bit. In either split select the half $D$ maximizing $k_D(1-h(v_D/k_D))$, with $k_D$ its length and $v_D$ its number of ones. Use cost zero for an empty half and break ties toward the first. Write $P(x_{\bar D})$ for the rows of $P$ agreeing on the entire block outside $D$.
+
+\topic{Theorem 5 \quad Simultaneous recurrence}
+There is a set $R\subseteq H$ such that
+\begin{equation}
+                  0\le B_m-|R|\le N2^{-\eta m+o(m)}.             \label{eq:loss}
+\end{equation}
+Each $n\in R_{gx}$ passes \eqref{eq:predict} and \eqref{eq:interval} and satisfies all the following requirements.
+\begin{enumerate}
+\item $d(n;R_{gx})\ge t$ and $|R_{gx}|\ge tN/q$.
+\item In every chosen partition, for the cell $P$ containing $n$,
+\begin{align}
+ |R_{gx}\cap P|&\ge 2^{-\eta m}|P|/M_g,                            \label{eq:size}\\
+ |R_{gx}\cap P|&\ge 2^{0.0002m-k_D}|P(x_{\bar D})|                 \label{eq:mask}
+\end{align}
+for each of the two selected halves.
+\item In every such $P$ with $|P|\ge N2^{-0.0019m}$, fix up to $2^{o(m)}$ selections of $b$ outside letters. For \emph{each} selection there must be at least
+\begin{equation}
+                         \frac{t|P|}{q4^b}                         \label{eq:list}
+\end{equation}
+partners in $R_{gx}\cap P$ with the same selected list, distant from $n$ and in $I_*$ with it. A selection may query its next letter using the preceding answers if the queries never repeat a letter.
+\end{enumerate}
+
+In addition use \eqref{eq:list} on $P=V_j$ with $N$ in place of $|P|$, irrespective of the size of $V_j$. Partners may vary with the test. The group and the surviving set do not.
+
+\next{Charging deletions without counting rounds}\label{sec:charge}
+\topic{Proof of Theorem 5}
+Start from $H$ and discard failures of \eqref{eq:predict} and \eqref{eq:interval}. Theorem 3 and Lemma 4 bound their combined cost by $N2^{-\eta m+o(m)}$ since $\beta-\tau=0.001177$. Repeatedly delete any remaining row failing any partner or size test. Charge it to one failed requirement.
+
+\topic{Weighted degrees and sizes}
+Within an assigned block let $uN$ be the total number charged to the weighted degree rule. Charge each unordered edge between such rows in the same group and word to its earlier deleted endpoint. Its later endpoint was still present. The normalized ordered count on these rows is therefore at most $2ut$. By [1, Theorem 6 and the proof of Theorem 10] on this subset,
+\[
+ u\le 2^{-0.00313428m+o(m)}+
+       \sqrt{2u}\,2^{-(0.004729-\tau)m/2+o(m)} .
+\]
+Either the first term is at least $u/2$ or we square after moving it to the left. Both give $u\le2^{-0.00313428m+o(m)}$.
+
+For a size threshold in a fixed cell, at the \emph{first} deletion charged to it, the number still present is below the threshold. This bounds all rows ever charged there. The rule $tN/q$ costs at most $M_gtN/q$ per group. For \eqref{eq:size}, sum $2^{-\eta m}|P|/M_g$ over each word's partition and then over the $M_g$ words. The cost is at most $N2^{-\eta m}$ per group and partition index.
+
+\topic{Conditioning on the other bits}
+Convexity of $1-h$ and Lemma 2 give the larger half cost at least $(\beta/2)m-o(m)$, hence at least $0.00138m$ eventually. Fix $f$, the split, the chosen half and $v_D$. For a fixed complement at most $2^{k_D-0.00138m}$ words are possible. For each word sum \eqref{eq:mask} over its partition first. Its parent sizes sum to $|V_j(x_{\bar D})|$, even if the partitions differ by word. Sum over completions and then over disjoint parents. All such charges cost $N2^{-0.00118m+o(m)}$ in total.
+
+\next{Selections inside the same arithmetic classes}\label{sec:lists}
+\topic{Completion of Theorem 5}
+Fix a group, word, partition, large cell $P$, selection and answer list. For an adaptive selection use its decision tree. A leaf fixes $b$ distinct positions and their values. Let $s$ rows be charged here and put $T_P=t|P|/(q4^b)$.
+
+If $s\ge2^{0.4415m}$, the central-pair bound on p.~\pageref{sec:common} gives $s^2 2^{-o(m)}$ pairs among these rows. At most $sJ_g$ fail \eqref{eq:far}. Among the rest charge every unordered pair to the earlier deletion. That endpoint had fewer than $T_P$ such partners still present. Therefore in all cases
+\[
+          s\le 2^{o(m)}(2^{0.4415m}+J_g+T_P).
+\]
+There are at most $4^b$ leaves and $2^{0.0019m}$ large cells per partition. Since $M_g\le2^{0.247233m+o(m)}$, the first two terms cost at most
+\begin{align*}
+ 2^{(0.247233+0.0019+0.1+0.4415)m+o(m)}&=2^{0.790633m+o(m)},\\
+ 2^{(0.6888+0.0019+0.1)m+o(m)}&=2^{0.7907m+o(m)} .
+\end{align*}
+Both exponents are below $\rate-\eta=0.79076428$. In the last term the factors $4^b$ cancel and $\sum_P|P|\le N$. This costs at most $M_gtN/q$ up to subexponential factors. The additional global rule has one cell and also costs at most these bounds. The numbers of groups, partitions per word and tests per cell are $2^{o(m)}$. Adding the initial loss outside $H$ proves \eqref{eq:loss}. \done
+
+\topic{Corollary 6 \quad Separation inside smaller cells}
+In any chosen cell with $|P|\ge N2^{-am}$, $a<0.10196428$, every retained row belongs to a set of at least $2^{(0.10196428-a)m-o(m)}$ mutually distant retained rows of the same group and word in $P$. Indeed, choose the row first and greedily discard its close neighbors, then repeat. By \eqref{eq:size} and \eqref{eq:MJ} we get at least $2^{-\eta m}|P|/(M_gJ_g)$ choices. This packing need not be pairwise central.
+
+\next{Testing the necessary occupancies}\label{sec:occ}
+For the global version of \eqref{eq:list}, a necessary condition is that the full cell of the row has score at least $t$ in each selection. Bound the number of such rows of word $x$ by
+\begin{equation}
+       L_x=\min_i\sum_{\{z:\ q4^b n_{xiz}\ge tN\}} n_{xiz} ,          \label{eq:L}
+\end{equation}
+now taking $i$ over all ten selections. This is an upper bound on the intersection. It uses no independence assumption and can include close rows.
+
+At 33, summing $L_x$ over blocks and words leaves at most 248,069 incidences in 149 words, of which at most 29,573 incidences are high by the analogous high-count minimum. At 35, 37, 39 and 41 this bound is zero. However, already $c_x<t$ for every word on all five shells. No incremental exclusion over that simpler test is demonstrated here.
+
+\topic{Two cuts inside the witness}
+For \eqref{eq:mask} on the trivial partition use all $n_x$ rows to upper bound the left side. The table counts eligible incidences among marked words. The middle two tests are applied separately before taking their intersection.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&Marked&$c_x\ge t$&Both half tests&All three\\
+\midrule
+25&489,096&57,992&198,677&56,022\\
+27&1,754,814&89,161&605,367&89,161\\
+31&18,307,358&0&4,535,075&0\\
+33&60,933,766&0&9,302,749&0\\
+35&164,774,132&0&9,627,194&0\\
+37&560,407,803&0&7,297,331&0\\
+39&2,073,375,236&0&777,266&0\\
+41&7,361,219,985&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These use the stated finite thresholds even when the entropy asymptotics are weak. At 25 the conditional tests remove another 1,970 incidences. A positive count need not meet either distance condition.
+
+\next{An aggregate bound on the remaining words}\label{sec:joint}
+Let $\mathcal G_j$ consist of $x\in\lang_j$ passing \eqref{eq:predict} with $c_x\ge t$ and $\Lambda_x\ge t$. Let $I_x$ count eligible rows of this word passing all interval tests and both conditional tests of p.~\pageref{sec:occ}. Use a common nonempty subexponential family of global selections for all groups in a block in \eqref{eq:L}. Define
+\begin{equation}
+ \mathcal W_m=\frac1N\sum_j\sum_{x\in\mathcal G_j}
+       \min\left\{I_x,L_x,\frac{N K_{jx}}{t}\right\}.             \label{eq:joint}
+\end{equation}
+\topic{Corollary 7 \quad A smaller sufficient count}
+We have
+\begin{equation}
+      B_m/N\le2^{-\eta m+o(m)}+\mathcal W_m,\qquad
+                   0\le\mathcal W_m\le\Pop_m .                   \label{eq:pop}
+\end{equation}
+\textbf{Proof.} Count each row of $R$ in its assigned block. For each nonempty $R_{gx}$, Theorems 1 and 5 force $x\in\mathcal G_j$. All rows charged to $x$ pass the tests defining $I_x$, have at least the full occupancies required by \eqref{eq:L}, and each uses at least $t$ of the total degree $NK_{jx}$. The rows charged in different groups are disjoint. Now apply \eqref{eq:loss}. On $\mathcal G_j$, $F_x=c_x$ and $I_x\le n_x$, proving the comparison. \done
+
+\topic{Why simple occupancy tests alone have a limit}
+For any selection at most $4^b\cdot tN/(q4^b)=tN/q$ rows per word lie in subthreshold cells. Thus
+\[
+     0\le\sum_j\sum_{x\in\lang_j}\frac{n_x-L_x}{N}
+            \le2^{-(\beta-\tau)m+o(m)} .
+\]
+The same estimate applies to the mass lost by requiring $c_x\ge t$. Even testing the actual intersection for $2^{o(m)}$ selections preserves this estimate by summing their costs. Consequently an exponential bound via these occupancies alone would also bound the entire marked mass exponentially. The internal partner tests impose additional arithmetic restrictions.
+
+\next{How many biased splits must recur?}\label{sec:splits}
+Here is a second sufficient count using only proper partial readings for large $m$. It does not require the assignment of $H$. At each block take $r=\ceil{0.96\ell}$ bits from the left in order, and separately $r$ from the right in reverse order. In each reading count the levels with $p_i>0.52$ under the eligible law of p.~\pageref{sec:drift}. Equivalently, if a node has $a$ even and $b'$ odd children counted with starting multiplicity, require $12b'>13a$.
+
+Let $Q_m$ be $1/N$ times the sum over blocks of the number of eligible starts with at least $\ell/25$ such levels in \emph{each} reading of that block. The two counts must hold on the same start. The measured word need not be heavy.
+
+\topic{Theorem 8 \quad A sufficient bound from partial readings}
+For $N>0$,
+\begin{equation}
+ \frac{B_m}N \le Q_m+2\sum_{j<8}\exp(-2\cdot0.0034^2\ell_j)
+ \le Q_m+2^{-0.00000833m+O(1)}.                                \label{eq:splits}
+\end{equation}
+\textbf{Proof.} Some block of each high row has odd fraction at least $\theta$. Fix such a block and a reading with fewer than $\ell/25$ positive splits. Even giving the omitted bits one each, its predicted total is bounded by
+\[
+ \ell-r+\sum_{i\le r}p_i
+ \le 0.52\ell+0.48(\ell-r+\ell/25)
+ \le 0.5584\ell<(\theta-0.0034)\ell .
+\]
+Thus the first $r$ observed bits exceed their predictable sum by at least $0.0034\ell$. Apply the one-sided argument of Theorem 3 with $r\le\ell$, then sum over both readings and the eight eligible laws. \done
+
+\topic{Exploratory counts}
+At 25, the forward and reverse counts were 27,829 and 28,034. Their intersection had 5,672 incidences including 1,372 high ones. At 27 the counts were 17,532 and 10,170 with 2,084 common, including 1,484 high. On all six tested shells from 31 through 41 no node exceeded $0.52$ in either reading. At these short lengths $r=\ell$ and one crossing suffices. The exponential error in \eqref{eq:splits} is still vacuous there.
+
+\next{The remaining obstruction}\label{sec:open}
+\topic{How strong must persistent bias become?}
+Suppose exponential decay fails. On a subsequence there is $R$ of size $N2^{-o(m)}$ by \eqref{eq:loss}. We can demand more than the fixed margins of Theorem 3. For any fixed $\varepsilon>0$, discard witnesses with
+\[
+               \left|\sum_{i=1}^f p_i-z_f\right|>\varepsilon\ell
+\]
+in some prescribed order. This costs $N2^{-\Omega_\varepsilon(m)}$ by the same proof. Insert this deletion before the partner tests. The charging arguments are unchanged. Taking a diagonal subsequence with $\varepsilon\downarrow0$ leaves a common population of size $N2^{-o(m)}$. Since $f\ge0.078m$ for drops and $f=\ell$ otherwise, its words require, in every prescribed order,
+\[
+ \frac1f\sum_i p_i\ge \theta-o(1)\quad\text{or}\quad
+ \frac1f\sum_i p_i\le (1-4\cdot0.078)/\alpha+o(1)
+\]
+according to their type. These are biases of about $6.19$ and $6.59$ percentage points in opposite directions. They must occur along the same words as the recurring distant pairs.
+
+\callout{\textbf{Open estimate.} It suffices to prove, for some $\xi>0$ and some permitted choices of tests,
+\[
+                \mathcal W_m\le 2^{-\xi m+o(m)} .
+\]
+Alternatively, an exponential bound on $Q_m$ in \eqref{eq:splits} suffices without using pair degrees. The more selective count $|R|/N$ in Theorem 5 has exponential decay if and only if $B_m/N$ does. Neither conclusion follows from the finite exclusions.}
+
+\topic{What must be controlled arithmetically}
+For chronological reading, $p_i$ compares the two lifts of an entrance residue at the next binary precision, weighted by the number of starts actually reaching each lift. Reverse reading sums over other residues. The missing step is to bound how much mass has persistent drift in both comparisons \emph{and} supports central matches with separated integer endpoints. Counting possible words without their multiplicities, or replacing the two lifts by a fair coin, loses precisely this information.
+
+\next{Checks and sources}\label{sec:check}
+\topic{Reproducing the statistics}
+The \pre{} was committed as \texttt{ae07015} against base \texttt{e1fcb09}. All eight planned shells were completed. Run \texttt{make reproduce-exceptional} for the full enumeration or \texttt{make check-exceptional} to check the published tables and smaller cases. Run \texttt{make exceptional} to build this paper. The repository file \texttt{note/exceptional-data.md} describes all eleven tables.
+
+The enumeration lifts starts through their first $m$ parities, rejecting a prefix as soon as its survival inequality fails. A table of $r$ steps on low residue $v$ lifts by the exact identity
+\[
+             T^r(v+2^r h)=T^r(v)+3^{W_r(v)}h .
+\]
+It holds because the $r$ input parities agree. All terminal comparisons in the pair counts use the actual integer. Experiment B uses only the full projected counts and makes no terminal-distance claim.
+
+\topic{Independent and internal checks}
+\begin{itemize}
+\item The 25 enumeration by direct iteration agrees with the lifted calculation in every word's restricted sum. At 21 every projected cell, including its high count, agrees with direct trajectories for both selection sizes.
+\item At 10, 11 and 13 literal enumeration of value intervals checks the scans with ties. Both enclosures of $t$ reproduce the interval table at 25, 27 and 31. Rational arithmetic gives the threshold comparisons and upward spectral bounds. A separate decimal calculation checks those bounds.
+\item Each list has the same word totals and high totals. The conditional probabilities recover the exact unconditional counts for each exposed bit. Each block has the same total $B_m$ before filtering.
+\end{itemize}
+
+\topic{Earlier results used here}
+[1] \refp{intermediate}{Intermediate agreement in Collatz histories}, especially pp.~15--27. Equation (27) on p.~26 is \eqref{eq:old} here.
+
+[2] \refp{address-population}{Which high-weight histories recur?}, especially pp.~12--16 on assignment and both distance constraints. Both links point to the base revision.
+\end{document}

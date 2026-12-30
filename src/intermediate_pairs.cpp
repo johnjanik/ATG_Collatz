@@ -1,5 +1,6 @@
 // Complete agreement histograms. Input thresholds come from integer comparisons.
 // Count all pairs per parity block, then subtract the union of the two short ranges.
+#include "intermediate_shell.h"
 #include <algorithm>
 #include <array>
 #include <cstdint>
@@ -8,59 +9,15 @@
 #include <omp.h>
 #include <sstream>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using U = std::uint64_t;
-using Wide = unsigned __int128;
 using Hist = std::array<U, 33>;
 
 namespace {
-struct Row {
-    U parity, Z;
-    unsigned n; // offset in the shell, preserves all pair differences
-};
-
-struct Shell {
-    int m, k, need[65];
-    U start_radius, end_radius;
-    U power[33]{1};
-    std::vector<Row> rows;
-    U high = 0;
-    void visit(int i, unsigned n, int w, U x) {
-        if (i < m) {
-            for (int e = 0; e < 2; ++e) {
-                if (w + e < need[i + 1])
-                    continue;
-                // Supply bit i of n. X_i changes by 3^w, so the two
-                // possible parities determine the two input lifts.
-                unsigned bit = (x & 1) ^ e;
-                U state = x + bit * power[w];
-                visit(i + 1, n + (bit << i), w + e, e ? (3 * state + 1) / 2 : state / 2);
-            }
-            return;
-        }
-        Wide y = x + power[w]; // the shell bit
-        for (; i < 2 * m; ++i) {
-            bool e = y & 1;
-            w += e;
-            if (w < need[i + 1])
-                return;
-            y = e ? (3 * y + 1) / 2 : y / 2;
-        }
-        if (5 * w >= 7 * m)
-            return;
-        U parity = 0;
-        for (int h = 0; h < 2 * m; ++h) {
-            U e = y & 1;
-            parity |= e << h;
-            y = e ? (3 * y + 1) / 2 : y / 2;
-        }
-        if (y > std::numeric_limits<U>::max())
-            throw std::overflow_error("endpoint");
-        rows.push_back({parity, U(y), n});
-        high += (__builtin_popcountll(parity) >= k);
-    }
-};
+using lifted::Row;
+using lifted::Shell;
 
 struct Counts {
     Hist all{}, near_start{}, near_end{}, both{};
@@ -108,7 +65,7 @@ static void subtract_ranges(std::vector<Row> &g, U mask, const Shell &s, Counts 
             ++c.near_end[agreement(g[i], g[k], mask)];
 }
 
-void run(const Shell &s, int j) {
+void run(const Shell &s, int j, bool by_word) {
     const int m = s.m, left = 2 * m * j / 8, right = 2 * m * (j + 1) / 8;
     U mask = 0;
     for (int i = 0; i < m; ++i)
@@ -116,7 +73,6 @@ void run(const Shell &s, int j) {
             mask |= U(1) << (2 * i);
     int outside = __builtin_popcountll(mask);
     int bins = 1 << (right - left);
-    Counts c;
     std::vector<std::vector<Row>> groups(bins);
     for (const Row &row : s.rows) {
         if (__builtin_popcountll(row.parity & ((U(1) << left) - 1)) + 2 * m - left < s.k)
@@ -124,7 +80,10 @@ void run(const Shell &s, int j) {
         // The entire block parity word is a bijection of the entrance residue.
         groups[(row.parity >> left) & (bins - 1)].push_back(row);
     }
-    for (auto &g : groups) {
+    std::vector<Counts> counts(by_word ? bins : 1);
+    for (int word = 0; word < bins; ++word) {
+        auto &g = groups[word];
+        Counts &c = counts[by_word ? word : 0];
         U n = g.size();
         c.viable += n;
         c.squares += n * n;
@@ -133,25 +92,35 @@ void run(const Shell &s, int j) {
         subtract_ranges(g, mask, s, c);
     }
     std::ostringstream output;
-    U total = 0;
-    for (int a = 0; a <= outside; ++a) {
-        U all = c.all[a], x = c.near_start[a], y = c.near_end[a], z = c.both[a];
-        if (x + y > all + z || z > x || z > y)
-            throw std::logic_error("inclusion-exclusion");
-        total += 2 * all;
-        output << m << ',' << j << ',' << left << ',' << right - left << ',' << outside << ','
-               << s.rows.size() << ',' << s.high << ',' << c.viable << ',' << c.peak << ',' << a
-               << ',' << 2 * all << ',' << 2 * x << ',' << 2 * y << ',' << 2 * z << ','
-               << 2 * (all + z - x - y) << '\n';
+    for (size_t word = 0; word < counts.size(); ++word) {
+        const Counts &c = counts[word];
+        U total = 0;
+        for (int a = 0; a <= outside; ++a) {
+            U all = c.all[a], x = c.near_start[a], y = c.near_end[a], z = c.both[a];
+            if (x + y > all + z || z > x || z > y)
+                throw std::logic_error("inclusion-exclusion");
+            total += 2 * all;
+            if (by_word)
+                output << word << ',';
+            output << m << ',' << j << ',' << left << ',' << right - left << ',' << outside << ','
+                   << s.rows.size() << ',' << s.high << ',' << c.viable << ',' << c.peak << ',' << a
+                   << ',' << 2 * all << ',' << 2 * x << ',' << 2 * y << ',' << 2 * z << ','
+                   << 2 * (all + z - x - y) << '\n';
+        }
+        if (total + c.viable != c.squares)
+            throw std::logic_error("bin sums");
     }
-    if (total + c.viable != c.squares)
-        throw std::logic_error("bin sums");
 #pragma omp ordered
     std::cout << output.str();
 }
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
+    const bool by_word = argc == 2 && std::string(argv[1]) == "--words";
+    if (argc > 1 && !by_word)
+        return 1;
+    if (by_word)
+        std::cout << "word,";
     std::cout
         << "m,block,left,length,outside,N,B,viable,peak,A,pairs,near_start,near_end,both,far\n";
     for (;;) {
@@ -172,11 +141,10 @@ int main() {
         for (int j = 0; j < 8; j += 2) {
 #pragma omp parallel for ordered num_threads(2)
             for (int k = j; k < j + 2; ++k) {
-                run(s, k);
+                run(s, k, by_word);
             }
             std::cout.flush();
-            std::cerr << "  through block " << j + 1 << " in " << omp_get_wtime() - start
-                      << "s\n";
+            std::cerr << "  through block " << j + 1 << " in " << omp_get_wtime() - start << "s\n";
         }
     }
 }

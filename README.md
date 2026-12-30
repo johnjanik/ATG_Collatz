@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Exceptional matching words
+
+[**Exceptional matching words** · 21-page PDF](output/pdf/exceptional.pdf) · [Preregistration at ae07015](https://github.com/johnjanik/ATG_Collatz/blob/ae07015b6ef150e0f2064942c204406f77b9c42e/note/exceptional-preregistration.md) · [LaTeX](note/exceptional.tex) · [Data guide and eleven tables](note/exceptional-data.md) · [Checks](src/check_exceptional.py)
+
+This follows [Equation (27), p. 26 of *Intermediate agreement in Collatz histories*](output/pdf/intermediate.pdf#page=26). **Exponential decay of $B_m/|S|$ remains open.** A spectral bound tests whether starts in a matching word can support each other. A second argument bounds the aggregate mass of assigned words lacking a persistent bias in the actual conditional parity counts.
+
+* [Pages 4–6](output/pdf/exceptional.pdf#page=4) report all five preregistered predictions. Four held. At $m=33$ the largest five-list mean was lower than predicted. The pair census covered 333,529,838,180 ordered matching incidences. The separate projection census reached 1,246,855,525 starts in $S$ at 41.
+* [Theorem 1, pp. 7–8](output/pdf/exceptional.pdf#page=7) and an independent direct enumeration exclude every nonempty internally surviving subset in all 3,328 block words at $m=25,27,31$. The old upper sums each exceed 3.56. The finite exclusions are compatible with nonempty high sets.
+* [Theorem 3 and Lemma 4, pp. 9–12](output/pdf/exceptional.pdf#page=9) bound the population failing either conditional drift or local density at some integer scale. [Theorem 5, pp. 13–16](output/pdf/exceptional.pdf#page=13) retains a common set of high starts through many simultaneous arithmetic tests, with loss at most $|S|2^{-0.00117m+o(m)}$.
+* [Equations (19)–(21), pp. 18–20](output/pdf/exceptional.pdf#page=18) give two sufficient targets. The first counts words with persistent bias and enough internally compatible partners. The second counts starts whose block visits splits with more than 52% odd inputs on at least 4% of levels in each reading direction. No such split appeared on the six tested shells from 31 through 41. The error bound is still vacuous at those lengths.
+
+Run `make check-exceptional` for verification, `make reproduce-exceptional` to repeat the complete scans, or `make exceptional` to build the paper.
+
 ## Intermediate agreement in Collatz histories
 
 [**Intermediate agreement in Collatz histories** · 29-page PDF](output/pdf/intermediate.pdf) · [Preregistration at 32f1336](https://github.com/johnjanik/ATG_Collatz/blob/32f1336a0171132f97297a16c89a9eb2c65676e8/note/intermediate-preregistration.md) · [LaTeX](note/intermediate.tex) · [Data guide and seven tables](note/intermediate-data.md) · [Checks](src/check_intermediate.py)
