@@ -1,5 +1,20 @@
 # Arithmetic tensor geometry and Collatz
 
+## One pair across many selections
+
+[**One pair across many selections** · 24-page PDF](output/pdf/joint-selections.pdf) · [LaTeX](note/joint-selections.tex) · [Integer enumeration](src/joint_selections.cpp) · [Tables](src/joint_selections.py) · [Checks](src/check_joint_selections.py) · [Figures](src/plot_joint_selections.py)
+
+**Exponential decay of $B_m/|S|$ remains open.** Starting from [Equation (16) of the preceding paper](output/pdf/conditional-h.pdf#page=15), the new argument counts how often the same two integer histories pass overlapping selections. It fixes the middle quotient of each start and excludes equal final integers.
+
+* [Theorem 5 and Corollary 8, pp. 7–10](output/pdf/joint-selections.pdf#page=7) show what failure would force along a subsequence. Almost every union of five disjoint selections of $b=\lceil m/20\rceil$ positions would have at least $|S|^2 2^{-0.494466m}$ ordered pairs matching on the entire union. The result extends to unions covering 27.9% of the positions. Different unions may have different pairs.
+* [Theorem 9 and Corollary 11, pp. 11–17](output/pdf/joint-selections.pdf#page=11) give a bound for prescribed words on a fixed number of separated intervals and apply it to mismatch counts inside the same selected cells.
+* [Pages 18–19](output/pdf/joint-selections.pdf#page=18) charge each pair for the actual number of selections its letter counts permit. [Pages 22–23](output/pdf/joint-selections.pdf#page=22) quantify the gap for a fixed-weight comparison and state the remaining sufficient estimate in Equation (23).
+* [Pages 20–21](output/pdf/joint-selections.pdf#page=20) compare all 561 starting selections at $m=34$. The finite experiment uses smaller moduli and four cuts. Its tables count unordered pairs of distinct starts and record equal terminal values separately.
+
+[Shell totals](data/joint_selections_shells.csv) · [Agreement histograms](data/joint_selections_hist.csv) · [All union sizes](data/joint_selections_unions.csv) · [Extensions of each starting selection](data/joint_selections_bases.csv)
+
+Run `make check-joint-selections` for verification, `make reproduce-joint-selections` for full enumeration and `make joint-selections` for the manuscript.
+
 ## The conditional law in H
 
 [**The conditional law in H** · 16-page PDF](output/pdf/conditional-h.pdf) · [LaTeX](note/conditional-h.tex) · [Computation](src/conditional_h.py) · [Independent checks](src/check_conditional_h.py) · [Figure](src/plot_conditional_h.py)

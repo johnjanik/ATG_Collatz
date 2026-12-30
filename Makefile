@@ -159,6 +159,7 @@ check:
 	$(PYTHON) src/check_continuation.py
 	$(PYTHON) src/check_run_agreements.py
 	$(PYTHON) src/check_scatter.py
+	$(MAKE) check-joint-selections
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -458,7 +459,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1602,3 +1603,25 @@ check-conditional-h:
 reproduce-conditional-h:
 	$(PYTHON) src/conditional_h.py
 	$(PYTHON) src/check_conditional_h.py
+
+.PHONY: joint-selections check-joint-selections reproduce-joint-selections
+joint-selections: output/pdf/joint-selections.pdf
+
+$(BUILD)/joint_selections: src/joint_selections.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(BUILD)/joint-selections-plots.pdf: src/plot_joint_selections.py src/plot_continuation_summary.py data/joint_selections_bases.csv data/joint_selections_unions.csv | $(BUILD)
+	$(PYTHON) src/plot_joint_selections.py
+
+output/pdf/joint-selections.pdf: note/joint-selections.tex $(BUILD)/joint-selections-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/joint-selections.pdf $@
+
+check-joint-selections: $(BUILD)/joint_selections
+	$(PYTHON) src/check_joint_selections.py
+
+reproduce-joint-selections: $(BUILD)/joint_selections
+	$(PYTHON) src/joint_selections.py
+	$(PYTHON) src/check_joint_selections.py

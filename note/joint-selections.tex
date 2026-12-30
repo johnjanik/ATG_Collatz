@@ -1,0 +1,589 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={One pair across many selections},pdfsubject={Arithmetic bounds on the aggregate count of compatible middle quotients}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}One pair across many selections}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Om}{\mathcal W}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/9522db493f0a513b05c5737755889897cc84e0e6/output/pdf/#1.pdf}{\emph{#2}}}
+\newcommand{\sm}{\smallskip}
+\newcommand{\con}{\mathcal C}
+\newcommand{\rate}{\mathcal R}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/joint-selections-plots.pdf}\par}
+\newcommand{\sinc}{\operatorname{sinc}}
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}One pair across many selections\par}
+{\sffamily\large\color{sea}Counting compatible middle quotients with distinct final integers\par}
+
+\callout{\textbf{A necessary condition for failure of exponential decay.}
+For almost every union of five disjoint selections of the original size, at least
+\[
+             |S|^2\,2^{-0.494466m}
+\]
+ordered pairs would have to pass \emph{every} selection inside that union along a subsequence. Both histories belong to $H$, have the same arithmetic labels and end at different integers. Each of these pairs works on all five selections at once.}
+
+\topic{From Equation (16) of [1] to an overlap count}
+A pair agreeing in $C$ places passes $\binom Cb$ selections of size $b$. If it passes a particular one, it passes exactly $\binom{C-b}{R-b}$ extensions to size $R$. This lets us count repeated contributions to the same integer cells. A pair can supply many extensions, so counting successful selections separately can hide a concentration in just a few pairs.
+
+\topic{Three bounds}
+\begin{itemize}
+\item Pages~\pageref{sec:sample}--\pageref{sec:union} allow $R/m$ up to $0.279$ while excluding pairs that end together. The argument uses the information revealed about each terminal value by the very same positions.
+\item Pages~\pageref{sec:pin}--\pageref{sec:range} bound agreement from both sides for a large part of the required count.
+\item Pages~\pageref{sec:arith}--\pageref{sec:profiles} combine the four-block estimate with prescribed words at separated times. This bounds the number of genuine starts per profile in Corollary~10 of [1].
+\end{itemize}
+
+\textbf{Status.} The estimates do not prove exponential decay of $B_m/|S|$. Page~\pageref{sec:gap} quantifies a remaining gap for a specific distribution of agreements. The numerical section uses complete finite shells.
+
+\next{The exact population}\label{sec:setup}
+Use the shortcut $T(x)=x/2$ on even inputs and $(3x+1)/2$ on odd inputs, continuing through 1. All logs have base two. Let $\alpha=\log 3$, $p=1/\alpha$, $\theta=2p-0.7$, $Q=2^m$, $L=2m$. Let $W_t$ be the odd count before time $t$ and $s_t=\alpha W_t-t$. In $[Q,2Q)\cap\Z$ define
+\begin{align*}
+ S&=\{n:s_i\ge0\ (0\le i\le L),\ W_L<1.4m\},\quad N=|S|,\\
+ G&=\{n\in S:\min_{0\le i\le 2L}s_i\ge-0.74m\},\\
+ \bb&=\{n\in S:W_{2L}-W_L\ge\ceil{2\theta m}\},\quad
+ B_m=|\bb|,\quad H=G\cap\bb.
+\end{align*}
+Write $Y=T^L n$ and $Z=T^{2L}n$. The $m$ continuation letters $X_i$, $0\le i<m$, are consecutive pairs of input parities starting at $L+2i$. Equality at $i$ is equivalent to congruence of the inputs there modulo four. Write $A=A(n,n')$ for the agreeing positions and $C=|A|$.
+
+\topic{Arithmetic labels}
+Take cuts every $2\ceil{(\log m)^3}$ steps separately in each half, including both ends. The label $\sigma$ lists $W_t$ and $T^tn\bmod M$ at every cut, where $M=6^{\floor{(\log m)^2}}$. There are $2^{o(m)}$ labels. For each $U\subseteq[0,m)\cap\Z$ let $C_{\sigma,U}(u,z)$ count starts in $H$ with that label, $X_U=u$ and $Z=z$. Equation (16) of [1] is
+\begin{equation}
+ P(U)=\sum_{\sigma,u}\left[\left(\sum_z C_{\sigma,U}(u,z)\right)^2
+                            -\sum_z C_{\sigma,U}(u,z)^2\right].\label{eq:P}
+\end{equation}
+All theoretical counts are ordered. Exact middle quotients are essential. In the notation of [1, Theorem 2], a word $w$ enters with multiplicity $g(a_w)$, counting pasts whose \emph{integer} output quotient equals its input quotient. Its states are $Y=r_*+Ma_w$ and $Z=r_f+Mb_w$. Equivalently we can count the starts themselves as in \eqref{eq:P}.
+
+\next{What is known before sampling}\label{sec:input}
+Write $\lambda_m=(\log N)/m$. The earlier estimates [2, Theorem 4 and Lemma 6] and [3, Theorem 2] give, with $\sigma_0=0.79193428$ and $\beta=0.933472$,
+\begin{equation}
+  \sigma_0-o(1)\le\lambda_m\le\beta+o(1),\quad
+  B_m-|H|\le 2^{0.78316m+o(m)}.                          \label{eq:input}
+\end{equation}
+Thus if no bound $B_m/N\le2^{-\delta m}$ holds eventually with $\delta>0$, there is a subsequence with $|H|=N2^{-o(m)}$. All subsequent implications of failure refer to this subsequence.
+
+\topic{Lemma 1 \quad Two bounds on multiplicity}
+Put $dm=-\min_{0\le t\le 2L}s_t$, so $0\le d\le0.74$ on $H$. With $d$ fixed, a given $Z$ has at most $2^{\beta dm+o(m)}$ starts. In any one label the first $F=\ceil{0.61m}$ letters identify the start for large $m$.
+
+\textbf{Proof.} Summing the affine offsets of the odd steps gives at every time $t$
+\begin{equation}
+        T^tn=2^{s_t}\left(n+\tfrac13
+                  \sum_{i<t:\ T^in\ {\rm odd}}2^{-s_i}\right).
+                                                            \label{eq:real}
+\end{equation}
+At fixed $Z,W_{2L}$ the starts lie in an interval of length $O(m2^{dm})$. Cover it by two aligned intervals of length $2^a$, with $a=dm+O(\log m)$ rounded upwards. On each, the first $2a$ parities test survival with the upper $a$ address bits fixed. The uniform bound [3, Theorem 2] applies. For $a=o(m)$ the trivial count suffices. Sum over $W_{2L}$.
+
+At the middle cut, prefix survival bounds the sum with its factor $1/3$ by $W_L/3$. Thus $Y<2^{(1.4\alpha-1)m+3}<2^{2F}$ eventually. The parity bijection recovers $Y$ from the first $2F$ bits. Two starts in the label giving this $Y$ differ by at most $W_L/3$ and by a multiple of $M>W_L/3$. They coincide. \done
+
+\next{Counting all extensions of one selection}\label{sec:double}
+Take $b=\ceil{m/20}$, $b\le R\le m$, and fix $I$ of size $b$. Write $\mathcal P$ for the set of ordered pairs in $H$ with equal labels and distinct $Z$. For a subfamily $\mathcal A\subseteq\mathcal P$ let $P_{\mathcal A}(U)$ count those with $U\subseteq A$.
+
+\topic{Proposition 2 \quad Extension identities}
+For a uniform $R$-set $U$ and a uniform extension of $I$, respectively,
+\begin{align}
+ \E P_{\mathcal A}(U)&=\sum_{\mathcal A}\frac{\binom CR}{\binom mR},\nonumber\\
+ \E_{U\supseteq I}P_{\mathcal A}(U)&=
+    \sum_{\mathcal A:\ I\subseteq A}\frac{\binom{C-b}{R-b}}{\binom{m-b}{R-b}} .
+                                                     \label{eq:ext}
+\end{align}
+A binomial with too few available positions is zero. These follow by counting subsets of $A$ or of $A\setminus I$. In the second formula $\mathcal A$ can depend on $I$, and in both it is fixed before the remaining positions are chosen. For a filter depending on $U$, dropping it on the right gives an upper bound.
+
+\topic{Why the union helps}
+Take $R=5b$. If a pair survives on $U$, it works for all $\binom{5b}b$ selections within $U$. There are $2^{(h(1/5)/4+o(1))m}$ of them, where $h$ is binary entropy. A uniform ordered list of five disjoint selections gives a uniform union. The extension identity keeps that union on one pair even if the partner changes between unions.
+
+\callout{The lower bound on $P(I)$ from [4, Corollary 12] alone would not imply a comparable bound for extensions. In particular, the old upper exponent $0.69076928$ for terminal multiplicity exceeds $0.79193428-5(0.1)$. We have to control terminal multiplicity \emph{inside} the selected cells.}
+
+\next{How much a random selection reveals}\label{sec:sample}
+\topic{Lemma 3 \quad A projection bound outside a small exceptional set}
+Let $X$ be uniform on any set of $M_0$ distinct strings of length $m$ over a four-letter alphabet. Draw an independent uniform $R$-subset $U$, and put $r=R/m$. Except on a fraction $2^{-\Omega_\eps(m)}$ of $(X,U)$, the number of strings in this set with the same $X_U$ is at most
+\begin{equation}
+                        M_0^{1-r}2^{\eps m}.              \label{eq:proj}
+\end{equation}
+The constants are uniform over the set.
+
+\textbf{Proof.} Write $p_i$ for the conditional probability of the realized symbol given all earlier symbols, $s_i=-\log p_i$. Then $\sum s_i=\log M_0$. Although $s_i$ can be large, conditionally on the past
+\[
+  \E[2^{(s_i-K)_+/2}\mid X_{<i}]\le 1+4\,2^{-K}.
+\]
+Indeed each probability below $2^{-K}$ contributes at most $2^{-K/2}\sqrt{p_i}\le2^{-K}$. Iterate and use Markov with $K$ sufficiently large in terms of $\eps$. Except with exponentially small probability the sum of excesses is at most $\eps m/3$. Sampling $\min(s_i,K)$ without replacement now gives, by the bounded-sample Hoeffding inequality,
+\[
+             \sum_{i\in U}s_i\ge r\log M_0-2\eps m/3
+\]
+with the same form of error probability.
+
+For fixed $U$, let $q_i$ use only the earlier selected symbols as history. The random product $\prod_{i\in U}q_i/p_i$ has expectation at most one. Conditional on the full past, summing the next factor against $p_i$ gives at most the sum of the $q_i$ over their alphabet. Thus, except with probability $2^{-\eps m/3}$, the probability of the observed list is $\prod_{i\in U} q_i\le M_0^{-r}2^{\eps m}$. Multiply by $M_0$. \done
+
+This applies separately inside every part of a partition if the word identifies its row there. Averaging over parts uses their actual sizes. No union bound over the number of parts is needed.
+
+\next{Paying for a common terminal value}\label{sec:payment}
+Refine each label by the first time attaining $-dm$, all relevant counts there, and the four-letter histogram in each scheduled continuation window. Include a cut at the nearest letter boundary to the minimum in the continuation if the minimum is there. This still costs $2^{o(m)}$ possible labels. Write $q_j$ for the histogram as proportions and $m_j$ for the number of letters in window $j$. Use Shannon entropy in bits and set
+\[
+  D=\sum_j (m_j/m)\HH(q_j),\qquad
+  D\le D_*:=2h(\theta)=1.97786085\ldots .
+\]
+The bound follows by subadditivity and concavity, since each row has odd density at least $\theta$.
+
+\topic{Lemma 4 \quad Entropy and depth compensate one another}
+On every refined class and for $0\le r\le0.279$,
+\begin{equation}
+             rD+(1-r)\beta d\le0.791264+o(1)<\sigma_0.
+                                                          \label{eq:balance}
+\end{equation}
+\textbf{Proof.} Let $tm$ be the number of continuation bits up to the minimum if it occurs in the continuation. For $d=0$ take $t=0$ and ignore the empty first part. Otherwise their odd count $am$ satisfies $a=p(t-d-s_L/m)\le p(t-d)$. The remaining part has at least $(2\theta-a)m$ ones.
+
+Write $A(x)=-\log(1-x)$ and $B(x)=\log((1-x)/x)$. Bound the entropy of the two parts by cross entropy using Bernoulli probabilities $x=0.328596$ and $y=0.873873$. A split through a letter costs $O(1)$ bits. Since $B(y)<0<B(x)$,
+\begin{align*}
+ D &\le tA(x)+(2-t)A(y)+2\theta B(y)+p(t-d)(B(x)-B(y))+o(1)\\
+   &\le 2.836067-2.412304d+o(1).
+\end{align*}
+The coefficient of $t$ lies between 0 and $0.000001$. Substitution at $r=0.279$ and $d=0,0.74$ gives the asserted bound, with $r=0$ immediate. The script checks the unrounded rational enclosures. \done
+
+\next{Five selections on the same pair}\label{sec:union}
+\topic{Theorem 5 \quad A large count after removing equal terminals}
+Suppose exponential decay fails. On the subsequence of p.~\pageref{sec:input}, take a largest refined class $V\subset H$. Then $|V|=N2^{-o(m)}$. Fix $b\le R\le0.279m$ and $r=R/m$. For a uniform $U$ of size $R$, with probability tending to one the same class supplies at least
+\begin{equation}
+                N^2 2^{-rDm-o(m)}                           \label{eq:union}
+\end{equation}
+ordered pairs to \eqref{eq:P}. In fact almost all rows of $V$ have at least $N2^{-rDm-o(m)}$ partners there. The assertion holds simultaneously for the prefixes of sizes $b$ through $\floor{0.279m}$ of almost every random order.
+
+\textbf{Proof.} For one row, the selected counts of each letter in each window have total absolute deviation $o(m)$ from $r$ times the full counts, with high probability. Indeed the expected sum is $O(\sum_j\sqrt{m_j})=o(m)$. One exchange of two positions changes the sum by at most four. Exposing a random permutation and coupling completions by a transposition gives an exponential tail at any fixed positive fraction of $m$ by Azuma's inequality. For each $U$ the number of such typical lists is at most $2^{rDm+o(m)}$ by multinomial counts and entropy continuity. The number of count tables is $2^{o(m)}$.
+
+Apply Lemma~3 inside the partition by $Z$ using Lemma~1. Remove atypical rows and rows failing \eqref{eq:proj}. For almost every $U$ this removes $o(|V|)$ by Markov. Cells with fewer than $|V|2^{-rDm-\eps m}$ remaining rows contain a negligible total. In each larger cell, the number sharing any retained row's end is at most $2^{(1-r)\beta dm+\eps m+o(m)}$. By \eqref{eq:balance} this is exponentially smaller for sufficiently small $\eps$. Count the remaining partners and sum over anchors. All probability losses at fixed tolerance are exponential. Take a union over the sizes and let tolerances go to zero sufficiently slowly. \done
+
+At $R=5b$ the limiting cost $D_*/4<0.494466$. The size $R=\floor{0.279m}$ still leaves at least $2^{0.24011m}$ partners per typical anchor eventually on this subsequence.
+
+\next{Controlling the agreement of two complete rows}\label{sec:pin}
+We need many pairs with a predictable value of $C$, even when their letters at different times are dependent. Two independent draws from the same large cell need not have concentrated agreement. A short additional list suffices.
+
+\topic{Lemma 6 \quad Conditioning on a small number of letters}
+In any cell with uniform distribution, one can specify at most $\ceil{\sqrt m}$ additional positions and subdivide by their values so that all but an $o(1)$ fraction of the rows lie in parts where two independent uniform rows satisfy
+\[
+        C/m=\frac1m\sum_i \sum_x q_i(x)^2+o(1)
+\]
+with probability $1-o(1)$. Here $q_i$ is the single-position distribution within that part.
+
+\textbf{Proof.} Choose indices independently and uniformly with replacement. After $k$ choices write $J$ for this list and $a_k$ for the mean over choices and $i$ of $\HH(X_i\mid X_J)$, computed in the original cell. For a new uniform index $j$ the chain rule gives
+\[
+          a_k-a_{k+1}=\E_{J,i,j}\,\mathrm I(X_i;X_j\mid X_J).
+\]
+The sum telescopes to at most two bits. Some $k<\ceil{\sqrt m}$ and some fixed $J$ have mean conditional mutual information at most $2/\ceil{\sqrt m}$. Markov gives $o(1)$ mean over $i,j$ in parts containing almost every row.
+
+In a part, let $q_{ij}$ be the joint distribution. The covariance of two agreement indicators is
+\[
+ \sum_{x,y}q_{ij}(x,y)^2-\sum_{x,y}(q_i(x)q_j(y))^2 .
+\]
+Its absolute value is bounded by twice the $\ell^1$ distance to the product, whose average is $o(1)$ by Pinsker's inequality and Cauchy--Schwarz. Thus the variance of $C/m$ is $o(1)$. Apply Chebyshev. \done
+
+The subdivision has at most $4^{\ceil{\sqrt m}}$ parts per cell. In Theorem~5 discarding small parts again costs only $2^{o(m)}$ in the threshold. The previous upper bound on the number sharing an end remains valid in each part.
+
+\next{A two-sided interval for the surviving pairs}\label{sec:range}
+\topic{Lemma 7 \quad Entropy versus mismatch}
+For any distribution $q$ on four letters, with $k_0=\frac32\log 3$ and $a_0=2-3k_0/4$,
+\begin{equation}
+         \HH(q)\le a_0+k_0(1-\textstyle\sum q_x^2).       \label{eq:potts}
+\end{equation}
+\textbf{Proof.} Maximize $\HH(q)+k_0\sum q_x^2$. A maximum is interior since entropy has infinite inward derivative at zero. The stationarity equation $-\log q_x+2k_0q_x=\mathrm{constant}$ has at most two roots. Two entries at the larger root would have positive second derivative along their exchange, so a nonuniform maximum has form $(t,(1-t)/3,(1-t)/3,(1-t)/3)$ with $t>1/4$. In natural logs the inequality becomes
+\[
+ t\ln(4t)+(1-t)\ln(4(1-t)/3)-2\ln3\,(t-1/4)^2\ge0.
+\]
+Its derivative vanishes at $1/4,1/2,3/4$ and has at most three zeros since the second derivative $1/(t(1-t))-4\ln3$ has two. The minima at $1/4,3/4$ are zero. \done
+
+\topic{Corollary 8 \quad A restricted count with the same lower bound}
+In \eqref{eq:union} we can retain only pairs with
+\begin{align}
+ c=C/m&\ge r+(1-r)\left(1/4+(2\theta-1)^2/2\right)-o(1),\nonumber\\
+ c&\le 1-\frac{\lambda_m-rD-0.61(1-r)a_0}{k_0}+o(1).
+                                                        \label{eq:band}
+\end{align}
+Indeed, in the parts from Lemma~6 the mean histogram off $U$ has $q_{11}-q_{00}\ge2\theta-1-o(1)$ by typicality. Convexity of squared norm proves the lower bound. The first $F$ letters determine the entire row by Lemma~1. The entropy on their unselected positions is at least $(\lambda_m-rD)m-o(m)$ in each large part. There are $0.61(1-r)m+o(m)$ such positions for typical $U$. Sum \eqref{eq:potts} there. The total expected mismatch is at least the amount on these positions. Apply Lemma~6 and remove equal ends as before. \done
+
+\next{What the bounds require at each size}\label{sec:table}
+The inequalities below use the worst allowed values $\lambda_m\ge\sigma_0-o(1)$ and $D\le D_*$. Each line gives a pair count of at least $N^2 2^{-\mathrm{cost}\cdot m}$ with agreement in the indicated range. The bounds have been rounded outwards to absorb the $o(1)$ terms for large $m$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Size of $U$ & Cost & Lower $C/m$ & Upper $C/m$\\\midrule
+$b$  & 0.098894&0.29477&0.76137\\
+$2b$ & 0.197787&0.33188&0.80019\\
+$3b$ & 0.296680&0.36900&0.83900\\
+$4b$ & 0.395573&0.40612&0.87781\\
+$5b$ & 0.494466&0.44323&0.91663\\
+$\floor{0.279m}$ &0.551824&0.46476&0.93914\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A test at a fixed starting selection}
+Write $\mathcal P_r$ for the pairs obeying \eqref{eq:band} with the outward rounding above, restricted to $V^2$. If decay fails, for almost all $b$-sets $I$ we must have
+\begin{equation}
+ \sum_{\mathcal P_r:\ I\subseteq A}
+       \frac{\binom{C-b}{R-b}}{\binom{m-b}{R-b}}
+        \ \ge\ N^2 2^{-rDm-o(m)} .                         \label{eq:fixed}
+\end{equation}
+Indeed choose $I$ first and complete to $U$ uniformly. The marginal of $U$ is uniform. Markov applied to the conditional probability of a bad extension shows that almost every $I$ has an $o(1)$ fraction of bad extensions. Now apply \eqref{eq:ext}. This works simultaneously for all six rows.
+
+\callout{A contributing pair for $R=5b$ passes every $b$-set inside its $5b$-set. Different pairs can contribute to different extensions of the same $I$. In particular the lower bounds in different rows of the table need not be supplied by one common list of pairs.}
+
+\next{An arithmetic bound for several prescribed words}\label{sec:arith}
+Corollary~10 of [1] uses enough continuation bits to determine $Y$. We now allow fewer bits, or several separated intervals, and count how many pasts remain possible.
+
+\topic{Theorem 9 \quad Early survival with later prescriptions}
+Fix a bounded number of disjoint bit intervals $[t_i,t_i+\ell_i)\subseteq[L,2L)$ in chronological order. Prescribe their parity words, $v_i=W_{t_i}$ and
+\[
+ d_i=-\min_{0\le t\le t_i}s_t,\qquad R_i=s_{t_i}+d_i .
+\]
+Here $d_i$ is in bits, without division by $m$. Choose integer allowances $0\le k_i\le(\ell_i-R_i)_+$ and omit zero allowances. Define
+\begin{equation}
+ K=\sum_i k_i,\quad g=\ceil{\max_i(d_i-\textstyle\sum_{j<i}k_j)_+},
+ \qquad K+g\le m.                                        \label{eq:k}
+\end{equation}
+An empty list has $K=g=0$. The number of starts in $S$ meeting the prescriptions, with all original multiplicities, is at most
+\begin{equation}
+             2^{E+o(m)},\qquad
+ E=\beta(m-K-g)+0.949956\,g .                              \label{eq:cap}
+\end{equation}
+The estimate is uniform for a fixed bound on the number of intervals. No restriction on earlier mergers within the population is needed.
+
+\topic{Special case at the middle}
+Prescribe $t$ initial continuation bits at fixed $v=W_L$. Here $g=0$ and one may take $K=\min(m,\floor{(t-s_L)_+})$. The bound is
+\[
+                   2^{\beta(m-K)+o(m)} .
+\]
+For $s_L=o(m)$ and $t=0.27m+O(1)$ the exponent is below $0.682m$ eventually. The former spacing count alone gives $0.73m+o(m)$ in the exponent. At larger rises the available value of $K$ decreases.
+
+The proof transfers the fourth moments of [3] to frequencies from all the later intervals together. We give the details because merely multiplying individual spacing bounds would not justify \eqref{eq:cap}.
+
+\next{Putting the later constraints on the same input}\label{sec:torus}
+First truncate each retained word to its first $\ceil{k_i+R_i}$ bits. This preserves disjointness and gives a necessary prefix test by the choice of $k_i$. Use $\ell_i$ for the shortened length and set $T_i=t_i+\ell_i$. An interval word prescribes $T^{t_i}n\bmod2^{\ell_i}$ by the parity bijection. Denote this residue divided by $2^{\ell_i}$ by $\xi_i$. With $\|\cdot\|$ the distance to the nearest integer, \eqref{eq:real} implies
+\begin{equation}
+       \left\| n\frac{3^{v_i}}{2^{T_i}}-\xi_i\right\|
+           \le (4m/3)2^{R_i-\ell_i}\le (4m/3)2^{-k_i}.
+                                                         \label{eq:arc}
+\end{equation}
+This is a necessary test used only for an upper bound.
+
+\topic{A positive majorant}
+For $J_i=\max(1,\floor{2^{k_i}/(16m)})$ use the squared modulus of
+$J_i^{-1}\sum_{h=0}^{J_i-1}\exp(2\pi\mathrm ihx)$ at the difference in \eqref{eq:arc}. It is bounded below by an absolute positive constant on the arc by the geometric sum formula, and is one if $J_i=1$. Its frequencies $|j_i|<J_i$ have coefficients of magnitude at most $1/J_i$. Thus the product majorant costs $2^{-K+o(m)}$ per frequency tuple.
+
+\topic{Early bits and the real interval}
+Put $B=\floor{(m-K-g)/3}$, $a=m-K-3B$ and $D_0=a+4B$. In particular $g\le a<g+3$ and $D_0\le4m/3$. Take any nonnegative periodic weight $\mu(n\bmod 2^{D_0})$. Write
+$\widehat\mu(h)=\sum_x\mu(x)\exp(-2\pi\mathrm i hx/2^{D_0})$ over a period. Majorize the shell by a constant times $\sinc^2((n/Q-3/2)/2)$ with $\sinc x=\sin(\pi x)/(\pi x)$. Its Fourier transform is triangular. Poisson summation bounds its exponential sum by $O(Q)$, supported at frequencies within $1/Q$ of an integer. By Fourier expansion the weighted count is at most
+\begin{equation}
+ 2^{m-D_0-K+o(m)}\sum_{(h,\mathbf j)\in\mathcal F}|\widehat\mu(h)|,\quad
+ \mathcal F:\quad
+ \left\|\frac h{2^{D_0}}+\sum_i\frac{3^{v_i}j_i}{2^{T_i}}\right\|\le2^{-m}.
+                                                           \label{eq:F}
+\end{equation}
+Use $0\le h<2^{D_0}$ and the frequency ranges above.
+
+\next{A spacing lemma for the joint frequencies}\label{sec:spacing}
+\topic{Lemma 10 \quad Sparse sampling of each early block}
+Let $P=a,a+B,a+2B,a+3B$. For an integer $W=O(m)$ with $\alpha W\ge P+B$, the list
+\[
+      \frac{3^{-W}h\bmod 2^{D_0-P}}{2^{D_0-P}},
+                      \qquad(h,\mathbf j)\in\mathcal F
+\]
+has at most $2^{o(m)}$ entries, counting repetitions, in any arc of length $2^{-B}$. When $B=0$ this says $|\mathcal F|\le2^{o(m)}$.
+
+\textbf{Proof.} Otherwise along a sequence an arc contains $2^{\Omega(m)}$ entries. Subdivide that arc, each $j_i$ range and the signed error interval of \eqref{eq:F} into $2^{\eta m}$ equal bins each, with $\eta>0$ sufficiently small. The number of coordinates is bounded. Subtract two distinct entries in the same bins. Let $J_i'$ be their frequency differences and $y$ the signed difference of the phase numerators on a lift of the arc. Put $T_*=4m$. Clearing denominators gives
+\begin{align*}
+ x &= A+\sum_i B_i+Z_0,\\
+ A&=3^W 2^{T_*-D_0}y,\quad B_i=3^{v_i}2^{T_*-T_i}J_i',
+             \quad Z_0=2^{T_*-P}z,\quad z\in\Z.
+\end{align*}
+Indeed the difference in $h$ is congruent to $3^Wy$ modulo $2^{D_0-P}$. With a possibly smaller fixed $\eta>0$,
+\begin{equation}
+ |x|\le2^{T_*-m-\eta m},\qquad |y|\le2^{D_0-P-B-\eta m},
+ \qquad |J_i'|\le2^{k_i-\eta m}.                         \label{eq:diff}
+\end{equation}
+At least one coordinate $A,B_i,Z_0$ is nonzero. All are integers of height $2^{O(m)}$. Discard zero coordinates and take a subsequence with fixed support.
+
+\topic{Why a fixed rational relation is impossible}
+The nonzero $B_i$ have 2-adic valuations in $[T_*-T_i,T_*-t_i-\eta m]$, separated by linear gaps. Their valuations are below that of $A$ if present, since $D_0\le4m/3$ and $t_i\ge2m$. The valuation of $A$ is below $T_*-P-\eta m+1$, while that of $Z_0$ is at least $T_*-P$. Thus the least valuation in a fixed nontrivial relation is unique eventually.
+
+\next{The term with no integer wrap}\label{sec:zero}
+\topic{Proof of Lemma 10, continued}
+Use the coordinate forms at 2 and 3. At infinity replace one coordinate by the sum $x$, retaining all others. The forms are independent at every place. The factors of $2$ and $3$ explicitly displayed in each retained coordinate cancel against the finite places. The remaining contribution is at most $|y|$ or $|J_i'|$ for each such coordinate below.
+
+\textbf{If $Z_0\ne0$}, replace it by the sum. Its finite places contribute at most $2^{-T_*+P}$. Using $D_0-P-B=m-K-P\ge0$, the log of the product is at most
+\[
+  P-m+(m-K-P)+K-\eta m=-\eta m .
+\]
+This also holds when $A$ is absent.
+
+\textbf{If $Z_0=0$ and some $B_i\ne0$}, replace the earliest such $B_i$. Its finite contribution is at most $2^{-T_*+T_i-\alpha v_i}$. The log of the product is at most
+\begin{align*}
+ &\ell_i-s_{t_i}-m+(m-K-P)+\sum_{j>i}k_j-\eta m .
+\end{align*}
+By the initial truncation, $\ell_i-s_{t_i}\le k_i+d_i+1$, so the last bound is at most
+\[
+             d_i-P-\sum_{j<i}k_j+1-\eta m\le1-\eta m .
+\]
+This is precisely the reason for the initial $g$ positions in \eqref{eq:k}.
+
+\textbf{If only $A$ remains}, replace it by $x$. The bound is $D_0-m-\alpha W-\eta m\le-\eta m$.
+
+In all cases the product is below a fixed negative power of the height. The $p$-adic Subspace Theorem [5] puts the vectors on finitely many proper rational subspaces, contrary to p.~\pageref{sec:spacing}. Passing to primitive vectors can only decrease this product by the product formula. In dimension one the product is already at least one. This proves the lemma. \done
+
+\next{Completing the arithmetic estimate}\label{sec:four}
+\topic{Proof of Theorem 9, continued}
+Use the early weight $\mu$ induced on the length-$D_0$ input addresses by Bernoulli bits of parameter $\tau=0.6309297$, restricted to survival at the ends of the four length-$B$ blocks after position $a$. Include a test at $a$ as well. Each surviving start has mass at least $2^{-h_*D_0}$ at its residue, where
+\[
+ h_*=-p\log\tau-(1-p)\log(1-\tau)<0.949956 .
+\]
+A word $w$ of length $B$ and weight $u$ has affine offset $c(w)=\sum_j3^{u-1-j}2^{i_j}$, with one positions indexed from zero. Write
+\[
+ G_u(x)=\sum_{|w|_1=u}\tau^u(1-\tau)^{B-u}
+                          \exp(2\pi\mathrm i x c(w)).
+\]
+Fix the five segment weights at polynomial cost. The Fourier transform factors because each offset adds to the input address with coefficient $-2^P3^{-W}$ modulo $2^{D_0}$, where $W$ is cumulative weight at the block end. The initial segment contributes a factor of modulus at most one. The other four factors are $G_u$ on the lists of Lemma~10, up to sign. Survival gives $\alpha W\ge P+B$.
+
+By [3, Lemma 7] the sum of fourth powers on each of the first three lists is at most $2^{c_s B+o(m)}$, $c_s=0.000788729$. On the last list the complete binary grid bound [3, Eq.~(10)] gives $2^{c_2B+o(m)}$, $c_2=0.000005324$, since every grid point occurs at most $2^{o(m)}$ times. If $B=o(m)$ the trivial list bound from Lemma~10 suffices.
+
+H\"older in \eqref{eq:F} bounds the log count by
+\[
+ h_*a+\left(4h_*-1+\frac{3c_s+c_2}4\right)B+o(m)
+                   \le 0.949956\,g+\beta(m-K-g)+o(m).
+\]
+Here $a=g+O(1)$, and the coefficient of $B$ uses the actual $h_*$ as in [3]. This proves \eqref{eq:cap}. \done
+
+\next{A stronger use of Corollary 10}\label{sec:profiles}
+Fix an anchor $n$, a refined label, and at most $k$ disjoint intervals of aligned letters, where $k$ is fixed. Take the past heights and counts in Theorem~9 from the partner. Subdivide the intervals at scheduled boundaries and prescribe the mismatch count in each piece. Let $P_i$ count possible partner strings there, respecting the label, mismatches and $U$. One can use any upper bound, including
+\[
+         P_i\le\binom{w_i-a_i}{b_i}3^{b_i}
+\]
+for $w_i$ letters, $a_i$ selected and $b_i$ mismatched. For the sharper version count distinct restrictions of allowed window words from [1, Theorem 1]. Write $J=\sum_i\log P_i$ for the log of the product used. There are $2^{o(m)}$ choices of the profile, intervals, heights and allowances.
+
+\topic{Corollary 11 \quad Two aggregate bounds}
+For every $U$ the number of partners per anchor in any such profile is at most $2^{E+J+o(m)}$. In particular the union with $E+J\le0.69m$ contributes at most
+\[
+           (|H|/N)2^{-0.00193m+o(m)}
+\]
+to $4^bP(U)/N^2$ at $R=b$. This includes the full prefix test of [1], since $2F$ bits at $L$ permit $K=m$ and $E=0$.
+
+Further, for the necessary count in Theorem~5 and Corollary~8 one may impose, in both orientations, on every such family of intervals
+\begin{equation}
+         (1-r)E+J\ \ge\ \log N-rDm-\omega m                \label{eq:screen}
+\end{equation}
+for any fixed $\omega>0$.
+
+\textbf{Proof.} Each full prescription has the bound \eqref{eq:cap}. Sum over at most $2^J$ tuples, then the subexponential number of profiles, then the anchors. For the second statement, partition the refined class by the actual interval words, counts and heights. For every fixed choice of the intervals apply Lemma~3 in these parts. A union over the polynomially many interval choices discards $o(1)$ of the rows for typical $U$. Continue on p.~\pageref{sec:component}.
+
+\next{From a profile to a population of pairs}\label{sec:component}
+For any retained partner, its interval tuple has at most $2^{(1-r)E+\omega m/4+o(m)}$ rows with the same selected list. Make the deletion before partitioning the large cells further in Lemma~6. A failure of \eqref{eq:screen} thus gives at most $N2^{-rDm-3\omega m/4+o(m)}$ partners per anchor after summing profiles. Reversing the orientation costs a factor of two in the total. This is negligible in \eqref{eq:union}. \done
+
+\topic{How much this changes a prefix test}
+Suppose $s_L=o(m)$ and consider the first $0.25m+O(1)$ continuation bits. The unselected arithmetic bound has $E\le0.700104m+o(m)$. If at most $0.002m$ letters in this prefix mismatch, even ignoring the selection,
+\[
+ J/m\le0.125 h(0.016)+0.002\log 3+o(1)<0.017964 .
+\]
+For $R=b$ the left side of \eqref{eq:screen} divided by $m$ is at most $0.683063+o(1)$, below the required $0.693041-\omega$ for small $\omega$. The old $0.69m$ threshold with the spacing count $0.75m$ could not discard this profile using that interval alone.
+
+\topic{The exact population before any positions are chosen}
+For a refined class $V$ let $T$ specify the $4$-by-$4$ table of ordered letter pairs in each window. Let $A_T(V)$ count the genuine pairs in $V^2$ with that table and $Z\ne Z'$. For clarity, with $w,w'$ compatible futures, multiplicities counted within $V$, this means
+\begin{equation}
+   A_T(V)=\sum_{w,w'} g_V(a_w)g_V(a_{w'})
+                \ind_{\{T(w,w')=T\}}\ind_{\{Z_w\ne Z_{w'}\}} . \label{eq:T}
+\end{equation}
+Here $g_V$ counts only joins belonging to $V$, using the exact middle value as in [1]. There are $2^{o(m)}$ possible tables. The two margins in each window are both $q_j$. We next count which of these pairs can contribute to many selections.
+
+\next{Charging a pair for all its selections}\label{sec:charge}
+Write $t_{j,x}$ for the fraction of window $j$ with equal letters $x$ on the two rows of $T$. Use $0h(0/0)=0$. Define
+\begin{equation}
+   \Phi_r(T)=\sum_j \frac{m_j}{m}\sum_x t_{j,x}
+          h\!\left(\frac{r q_{j,x}}{t_{j,x}}\right)-h(r).       \label{eq:charge}
+\end{equation}
+This expression applies to limiting feasible counts. For a finite table with a shortfall, use $\min(t_{j,x},r q_{j,x})$ as numerator. Discard tables with total weighted shortfall greater than the tolerance for typical lists in Theorem~5.
+
+\topic{Theorem 12 \quad An upper bound and a necessary lower bound}
+The mean contribution to \eqref{eq:P} of pairs of table $T$ with typical selected counts is at most
+\begin{equation}
+         A_T(V)\,2^{m\Phi_r(T)+o(m)}.                      \label{eq:upper}
+\end{equation}
+If decay fails, for each size in the table on p.~\pageref{sec:table} some feasible $T$ in the same large class, satisfying the agreement band, must have
+\begin{equation}
+   \boxed{\quad A_T(V)\ \ge\
+           N^2\,2^{-m(rD+\Phi_r(T))-o(m)} .\quad}           \label{eq:necessary}
+\end{equation}
+One may first discard pairs for which \eqref{eq:screen} is impossible, for example by bounding $J$ without requiring the selected matches.
+
+\textbf{Proof.} At fixed pair and selected letter counts $u_{j,x}$ the number of admissible selections is exactly $\prod_{j,x}\binom{m_j t_{j,x}}{u_{j,x}}$. The counts must be within total $o(m)$ of $r m_j q_{j,x}$. Divide by $\binom mR$, use uniform binomial entropy bounds and sum the subexponential number of tables of selected counts. The error is uniform by continuity of $(t,u)\mapsto t h(u/t)$ on the closed triangle and a split into small and large errors. Apply \eqref{eq:union} with the restrictions of Corollaries~8 and 11, then pigeonhole the joint tables. \done
+
+Ignoring the letters gives the weaker bound $\Phi_r(T)\le c h(r/c)-h(r)+o(1)$ on feasible sequences with $c\ge r$.
+
+\next{An aggregate upper bound without a sampling model}\label{sec:agg}
+We can limit $A_T$ itself. Fix aligned intervals that are unions of scheduled windows. For each such family compute $E$ from the prescribed cut data, subdividing the count by the earlier minima needed in Theorem~9. Let $T_j$ denote the joint proportions in window $j$. Conditional on the anchor, the partner has at most
+\[
+            2^{J_T},\qquad J_T=\sum_{j\ {\rm covered}}
+                    m_j(\HH(T_j)-\HH(q_j))
+\]
+possible strings on those intervals. This is the product of multinomial counts within each anchor letter. One may use a smaller $J_T$ by counting actual allowed words at the specified boundaries. For partial windows refine the pair table at the endpoints as well.
+
+\topic{Corollary 13 \quad A test made before choosing the positions}
+If $E$ varies within the table, use its largest value or refine by the extra height data first. For any fixed bound on the number of intervals,
+\begin{equation}
+ A_T(V)\ \le\ |V|\min\left\{|V|,\,
+              2^{\min(E+J_T)+o(m)}\right\}.                 \label{eq:arbound}
+\end{equation}
+Indeed for each anchor apply Theorem~9 to each tuple and take the best family. There are polynomially many choices of intervals and cut counts. Combining \eqref{eq:arbound} with \eqref{eq:upper} discards any table with
+\begin{equation}
+   \min\{\lambda_m,\min(E+J_T)/m\}+rD+\Phi_r(T)
+                     <\lambda_m-\omega.                    \label{eq:discard}
+\end{equation}
+A fixed positive $\omega$ pays for all the tables at once. The resulting mean contribution on such tables is at most $N^2 2^{-rDm-\omega m+o(m)}$ per refined class.
+
+\callout{Two different charges appear here. Equation \eqref{eq:screen} applies inside typical selected cells. Equation \eqref{eq:discard} counts all compatible pairs of the given type before the draw and charges for how few selections they can serve. Neither assumes a fresh quotient at a cut.}
+
+\next{Complete shells and all union sizes}\label{sec:data}
+The asymptotic labels leave no distinct pairs at the accessible lengths [1]. For a nonempty experiment, use the same smaller labels as [1, p.~7], with cuts $0,2m,3m,4m$ on even shells. Match the three weight increments and all four boundary residues modulo $6^e$. Below, $e=1$. Each entry averages over every union of that size using \eqref{eq:ext}. This section reports \emph{unordered} distinct-start pairs, hence half the theoretical ordered counts. Keep only different terminal integers.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$& $|H|$ & Before selection & Mean at $b$ & Mean at $5b$\\\midrule
+24&10,864&6,095&564.37&0.03690\\
+26&27,671&34,172&3,156.63&0.20702\\
+28&93,273&339,906&30,403.1&1.6593\\
+30&308,320&3,459,338&301,788&16.559\\
+32&1,051,249&35,843,288&3,060,681&154.25\\
+34&2,608,705&198,780,326&17,052,771&863.40\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{1}
+
+At $m=34$ the modulo-six classes also contain 98 different-start pairs ending together. They contribute on average 2.89234 pairs at ten positions and are excluded throughout the plot. At modulus 36, there are 924,567 different-end pairs before selection and 13.38589 on average at ten positions. Stronger residue restrictions reduce the pair count and force more letters.
+
+\next{Why the choice of positions matters}\label{sec:bases}
+For each of the $\binom{34}{2}=561$ starting selections $I$, sum $\binom{C-2}{8}$ over pairs passing $I$. Divide by $\binom{32}{8}$ to get the mean number of pairs after four further disjoint two-position selections. The same pair supplies all ten matches. The horizontal axis orders the 561 means from smallest to largest.
+
+\fig{2}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Modulus & Minimum & Median & Maximum\\\midrule
+6&764.85&768.90&1,910.18\\
+36&9.90&10.32&54.05\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At both moduli the maximum occurs at $\{0,17\}$. These are the first letters after the two continuation input cuts. At modulus 36, congruence modulo four is automatic there. All 924,567 pairs pass this starting test. With modulus six, only the incoming parity is automatic at each such cut. The final letters $16,33$ also lie against prescribed outgoing ternary residues. The chart highlights all four boundary positions.
+
+For modulus six, pooling over successful incidences at size two, the probability of passing a uniform extension to ten is $863.39854/17{,}052{,}770.89=0.000050631$ approximately. This ratio weights each starting selection by its number of successful pairs. The chart gives each starting selection one point. Neither computation estimates a limiting exponent.
+
+\next{Where the arithmetic bound still falls short}\label{sec:gap}
+To measure the gap, consider a hypothetical common window histogram $q$ of two independent bits of mean $\theta$. Take the joint table
+\[
+   T_{xy}=r q_x\ind_{\{x=y\}}+(1-r)q_xq_y .
+\]
+This is a calculation with proportions. It asserts no existence of integer histories with this table. The two rows have $D=D_*$, and $c=r+(1-r)\sum q_x^2$ lies inside the required band.
+
+Imagine the indicator of selection $J$ is Bernoulli of parameter $r$ at one position. Given $J=1$ draw the letter once and copy it, otherwise draw independently. Each row alone is independent of $J$. By the chain rule, or direct substitution,
+\[
+    rD_*+\Phi_r(T)=\mathrm I(X;X')=2D_*-\HH(T).
+\]
+Thus the selection charge reaches exactly the mutual information cost of this table under independent sampling with the stated histogram.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$r$&$c$&$rD_*+\Phi_r$ & $(D_*-\mathrm I)/2$\\\midrule
+0.050&0.29483&0.005232&0.98631\\
+0.250&0.44328&0.118884&0.92949\\
+0.279&0.46481&0.146588&0.91564\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For this homogeneous table, every covered bit costs $(D_*-\mathrm I)/2$ in the multinomial version of $J_T$. Since $K$ cannot exceed the covered length, \eqref{eq:cap} plus that cost, divided by $m$, is at least $\min(\beta,(D_*-\mathrm I)/2)$. This always allows $\lambda_m-\mathrm I-o(1)$ since $\lambda_m\le\beta+o(1)$ and $D_*/2>\beta$. The purely entropic version of \eqref{eq:discard} cannot exclude this pattern. Exact window restrictions may improve that test.
+
+\callout{At $r=1/4$ the unresolved scale for this example is $N^2 2^{-\mathrm I m+o(m)}$ before selection, with $\mathrm I\approx0.118884$ bits per letter. The question is how many of these formally possible pairs can be fed by their own surviving pasts.}
+
+\next{A remaining estimate on the genuine population}\label{sec:end}
+Define $\mathcal A_r(V)$ by starting with the pairs of $V^2$ with different ends. Use one of the sizes on p.~\pageref{sec:table}, keep its indicated band and discard tables ruled out by \eqref{eq:discard} with fixed small $\omega>0$. One can require \eqref{eq:screen} using the upper bounds on $J$ obtained before seeing the selection. Let $A_T^\circ(V)$ count what remains in each table.
+
+\topic{Corollary 14 \quad One sufficient quantitative target}
+For one of these sizes it would suffice to find $\delta>0$ such that, eventually, for every refined class $V$ with $|V|\ge N2^{-\delta m}$ and every feasible table with typical selected counts,
+\begin{equation}
+ \boxed{\quad
+       A_T^\circ(V)\ 2^{m\Phi_r(T)}
+           \le N^2\,2^{-m(rD+\delta)} .
+       \quad}                                              \label{eq:last}
+\end{equation}
+Here feasibility permits vanishing errors in the selected proportions as on p.~\pageref{sec:charge}. Equivalently one can demand the inequality along all asymptotically feasible sequences of these tables. Theorem~12 contradicts this estimate on a subsequence if exponential decay fails. This proves the sufficiency claim.
+
+\topic{A version directly on the selected pairs}
+If one retains the full test \eqref{eq:screen} after seeing $U$, a sufficient bound is
+\[
+ \frac{1}{\binom mR}\sum_{|U|=R}
+ \#\{(n,n')\in\mathcal A_r(V):U\subseteq A,\
+                    \text{\eqref{eq:screen} holds in both directions}\}
+       \le N^2 2^{-m(rD+\delta)}
+\]
+uniformly on the same classes. The proof is Corollary~11. One may also restrict to typical lists. Testing one class with a freshly sampled partner at each window would change the left hand side.
+
+\textbf{What has been proved.} The formulas control low-count families in the aggregate and show how wide a single set of simultaneous agreements must be if decay fails. They leave \eqref{eq:last} open for the remaining tables. Neither exponential decay of $B_m/N$ nor the Collatz conjecture follows from these results.
+
+\next{Verification and sources}\label{sec:verify}
+\topic{Exact arithmetic in the finite experiment}
+The scanner enumerates survival-compatible parity prefixes to time $m$. It lifts each to the unique integer in $[2^m,2^{m+1})$ and checks all remaining conditions in the integers. The Python driver supplies integer thresholds. The C++ code continues the orbit with 128-bit arithmetic, retaining $n,Y,T^{3m}n,Z$ and the two parity bits in every letter. Grouping uses exact counts and residues. For each unordered pair the scanner records $C$, terminal equality and every successful $I$. Extension totals are then evaluated using integer binomial coefficients.
+
+The checks iterate every shell input independently through $m=22$ on even shells, including a direct test of \eqref{eq:P}. They compare the earlier counts through $m=26$ and verify for every reported $m,e$ and $R=kb$, $1\le k\le5$, that summing extension incidences over $I$ counts each successful $R$-set $\binom Rb$ times. Rate checks use rational log enclosures. They verify numerical constants, separately from the asymptotic use of the Subspace Theorem.
+
+\topic{Reproduction}
+From the repository root with Python 3.10+, a C++17 compiler supporting \texttt{unsigned \_\_int128}, ReportLab and pdf\LaTeX{} run
+\begin{quote}\small\ttfamily
+make check-joint-selections\\
+make reproduce-joint-selections\\
+make joint-selections
+\end{quote}
+The four tables under \texttt{data/joint\_selections\_*} give shell counts, agreement histograms, all union sizes and all starting selections. The last table stores numerators. Divide \texttt{ext5} by $\binom{m-b}{4b}$ for the second figure. Exponent zero retains the weight tests and omits the residue tests.
+
+\topic{Sources}
+{\small
+[1] \refp{conditional-h}{The conditional law in H}, Theorems 1--2, Corollary 10 and Eq.~(16).
+
+[2] \refp{continuation}{Signed changes on one history}, Theorem 4 and Lemmas 6--7.
+
+[3] \refp{four-block}{The four-block count}, Theorem 2, Proposition 6, Lemma 7 and pp.~8--12.
+
+[4] \refp{scatter}{Scattered runs on one integer pair}, Lemma 4 and Corollary 12.
+
+[5] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.}
+\end{document}
