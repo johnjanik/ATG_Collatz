@@ -1,0 +1,582 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Signed differences in sparse prefixes},pdfsubject={Exact integer lifts and cancellation in the Collatz continuation}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Signed differences in sparse prefixes}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/sparse-figures.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/7434ac0e192b54cb41111eabc9d5d753de95da67/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/be5bd8aefa642f367aa3062fdafd6d0d6ebb6be8/note/sparse-siblings-preregistration.md}{preregistration}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\sq}{\mathcal E}
+\newcommand{\F}{\mathsf F}
+\newcommand{\R}{\mathsf R}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\bfh}{\mathsf h}
+\begin{document}
+{\sffamily\bfseries\color{sea}ARITHMETIC TENSOR GEOMETRY\quad / \quad RESEARCH NOTE\par}
+\vspace{6pt}
+{\sffamily\bfseries\color{ink}\fontsize{23}{28}\selectfont Signed differences in sparse prefixes\par}
+\vspace{4pt}
+{\sffamily\large\color{slate}Which integer lifts can reinforce the same sign?\par}
+\vspace{9pt}
+
+Two readings of the same continuation forced repeated odd majorities in [1, pp.~19--21]. The obstacle was the small proportion of lifts surviving in most earlier prefixes. Here we count each integer start, including its multiplicity at every exact quotient.
+
+\callout{\textbf{Main result.} If exponential decay fails, then along a subsequence there must be exponentially many distinct positive-sign lift gaps. At the finer of two scales each such gap must occur in more than $2^{0.534m}$ different surviving prefixes at a common position, depth and entrance weight. Its sign there is determined by one rational rotation. The remaining question concerns the \emph{weights} on the two signs. The unrestricted exponential bound for $B_m/|S|$ is open.}
+
+\topic{What is controlled}
+Theorem~2 bounds the large signed differences inside individual progressions down to survival density $2^{-0.00003m}$. Proposition~3 constructs exponentially many genuinely sparse prefixes in this range. For the remaining prefixes Theorems~5--8 remove the need for a cancellation estimate between unrelated prefixes. They also bound the total contribution of the diagonal, short gaps and infrequently repeated gaps.
+
+\topic{What the census shows}
+All five preregistered comparisons held. At $m=38$ the sum of squared local differences was $0.9957$ times the number of visits. A separate check of the rotation formula covered 669,435,147 ordered pair incidences. Pages~\pageref{sec:matchingdata}--\pageref{sec:status} report how much weight can be paired with the opposite sign and what this leaves unproved.
+
+\next{The populations and integer labels}\label{sec:setup}
+Use binary logs except $\ln$. Let $2^m\le n<2^{m+1}$ and $X_i=T^i(n)$, where $T$ takes even $x$ to $x/2$ and odd $x$ to $(3x+1)/2$. Continue through 1. Let $W_i$ count odd inputs before time $i$. Define
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad s_i=\alpha W_i-i,\quad
+ \theta=2p-0.7,\qquad k=\ceil{2m\theta}.
+\]
+The shell subset and the high event are
+\begin{align}
+ S&=\{n:\min_{i\le2m}s_i\ge0,\ 5W_{2m}<7m\},\qquad N=|S|,\\
+ \calB&=\{n\in S:W_{4m}-W_{2m}\ge k\},\qquad B_m=|\calB|.
+\end{align}
+Keep $Y=X_{2m}$ and $Z=X_{4m}$ as integers. Two inputs congruent modulo $2^t$ have the same first $t$ parities. Changing the next input digit changes the iterate at time $t$ by an odd multiple of $3^{W_t}$, proving the converse by induction.
+
+\topic{Earlier prefixes}
+Put $t=\floor{3m/4}$ and $L=2^{m-t}$. For each first word $w$ of length $t$, weight $u$, write $x_w$ for its input residue in $[0,2^t)$. Its lifts satisfy
+\begin{equation}
+ n=x_w+2^t v,\quad X_t=T^t(x_w)+3^u v,\qquad L\le v<2L. \label{eq:lift}
+\end{equation}
+Take $T(0)=0$ in this identity. Put $S(w)=\{n\in S:n\bmod2^t=x_w\}$ and $n_w=|S(w)|$. The sparse population $U$ consists of the starts with
+\begin{equation}
+                    n_w<L2^{-0.00000001m}.                  \label{eq:sparse}
+\end{equation}
+This uses the cutoff in [1] at one fixed length.
+
+\topic{Two budgets}
+By [2, Theorem 4], $N\ge2^{\nu m-o(m)}$ with $\nu=0.79193428$. The number of surviving prefixes of length $i\le m$ is at most $2^{Hi+O(\log m)}$, by counting words with weight at least $pi$. Here $H=0.94995554$ exceeds the binary entropy $\bfh(p)$.
+
+\next{Which votes are compared?}\label{sec:counts}
+Write the $2m$ continuation bits from $Y$ in chronological order starting at zero. The eight original blocks have cuts $a_j=\floor{jm/4}$ for $0\le j\le8$. At the left edge of block $j$ freeze eligibility at
+\begin{equation}
+ V_j=\{n\in S:W_{2m+a_j}-W_{2m}+2m-a_j\ge k\}.              \label{eq:eligible}
+\end{equation}
+Each high start is eligible in every block. Use the same set throughout the block, even for a reading that begins at its right edge.
+
+Let $\ell=a_{j+1}-a_j$. Read the first $\floor{\ell/2}$ positions from the left, and separately the last $\ceil{\ell/2}$ from the right. For a half of length $h$ query $\ceil{24h/25}$ positions. Before query $d+1$ the $d$ answers define a parent $c$. In the local population $U\cap V_j\cap S(w)$, let
+\[
+       z_{wc}=e_{wc}+o_{wc},\qquad D_{wc}=o_{wc}-e_{wc}
+\]
+for even and odd child counts. Parent indices include the block, reading and depth. Each ordered pair in a cell contributes $+1$ to $D_{wc}^2$ on agreement and $-1$ on disagreement. This includes self-pairs.
+
+\topic{The registered measurements}
+Pool over the indicated indices. Write $P$ for the number of nonempty local cells and set
+\begin{align}
+ V&=\sum z_{wc},\quad L_{\rm loc}=\sum D_{wc}^2,\quad
+ H_{\rm loc}=\sum_{z_{wc}>0}D_{wc}^2/z_{wc},\\
+ G_{\rm all}&=\sum_c\Big(\sum_w D_{wc}\Big)^2,\qquad
+ C=G_{\rm all}-L_{\rm loc}.                              \label{eq:cross}
+\end{align}
+Thus $C$ is the signed sum over pairs of \emph{different} prefixes. The ratios $L_{\rm loc}/V$ and $H_{\rm loc}/P$ would have expectation one under independent fair votes given cell sizes at a single level. This is a reference calculation. The same starts visit multiple levels in the census.
+
+A local positive mark means $12o_{wc}>13e_{wc}$, a strict $52\%$ test. Every visit to the parent counts, including those taking its even child.
+
+\next{Results against the preregistration}\label{sec:results}
+The \pre{} was pushed at \texttt{be5bd8a}, before the new measurements. Earlier global counts were known. The five comparisons were evaluated with integers or rational numbers.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$N$&$\max_w n_w/L$&$L_{\rm loc}/V$&$H_{\rm loc}/P$&$C/L_{\rm loc}$\\
+\midrule
+24&45,121&30/64&1.00805&1.00303&$+16.870\%$\\
+28&532,610&75/128&0.99587&0.99822&$-4.177\%$\\
+32&5,494,465&137/256&0.99689&0.99901&$-11.547\%$\\
+36&62,426,977&285/512&0.99608&0.99755&$-0.932\%$\\
+38&213,955,262&605/1024&0.99572&0.99792&$-0.673\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{1. Sparse share.} Every start belonged to $U$. The forecast was above $95\%$ at 32, 36 and 38. At these sizes \eqref{eq:sparse} excludes only complete progressions.
+
+\textbf{2. Local variance.} Both ratios lay between $0.90$ and $1.10$ at all three requested sizes.
+
+\textbf{3. Last versus first block.} The ratios of the last $L_{\rm loc}/V$ to the first were $1.001989$ at 36 and $1.010647$ at 38. Both exceeded one, with the required $1\%$ excess at 38.
+
+\textbf{4. Cross term.} Its absolute value was below $20\%$ of local energy at 36 and 38. The small pooled number hides large contributions of each sign. At 38, blocks 3 and 4 gave $+30.27\%$ and $-30.84\%$ respectively.
+\fig{1}
+
+\textbf{5. Local marks.} The rates at 36 and 38 exceeded $15\%$ and fell when restricted to cells of size at least 16. The next page gives the denominators and the effect of small cells.
+
+\next{Frequent local marks can coexist with balance}\label{sec:small}
+At 38 we counted 15,114,381,465 visits to 1,320,266,774 occupied cells. Of these visits, 5,961,652,695 passed the local test. Among the 9,750,617,408 visits to cells with at least 16 votes, 3,677,257,292 passed. Local majorities are common even though pooling the prefixes left no marked parent in these readings at this size.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$&All visits&Size at least 16&Fair votes at observed sizes\\
+\midrule
+24&41.805\%&45.874\%&41.414\%\\
+28&41.890\%&42.623\%&41.897\%\\
+32&41.705\%&41.121\%&41.703\%\\
+36&40.883\%&39.492\%&40.904\%\\
+38&39.444\%&37.713\%&39.468\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column is exploratory. With $P_z$ cells of size $z$, it equals
+\[
+       V^{-1}\sum_{z\ge1} zP_z 2^{-z}
+           \sum_{i>13z/25}\binom zi.
+\]
+Here and below the further experiments were designed after the registered tests. At 38 the observed rate differs by $-0.0242$ percentage points from this benchmark.
+\fig{2}
+
+The bars give percentages at 38. Each horizontal label is the inclusive lower bound of a size band ending just before twice that size. A singleton always has $D^2=1$. Treating its local majority as evidence for persistent drift would be misleading. The rest of the argument makes the possible contribution of such cells exponentially small.
+
+\next{The spacing input and the survival cut}\label{sec:spacing}
+Fix any surviving $w$. The following counts are on all $L$ lifts in \eqref{eq:lift} \emph{before} conditioning on $S(w)$. For $j$ additional steps from $X_t$ let $A_j=W_{t+j}-u$, $f_j=\alpha A_j-j$ and $R_j=f_j-\min_{i\le j} f_i$.
+
+\topic{Spacing input from [2, Lemma 1]}
+At a cut $j$, suppose $R_j\le H_0$ and $\alpha u+f_j\ge H_0+\delta m$ for some fixed $\delta>0$. If $2^b\le L$, each specified next word of length $b$ occurs at most
+\begin{equation}
+                     L2^{-b+H_0+o(m)}                          \label{eq:spacing}
+\end{equation}
+times among such lifts. This uniform estimate uses the $p$-adic Subspace Theorem. It permits counting a subset of the lifts by an absolute bound.
+
+\topic{Lemma 1 \quad Resetting the slope estimate at survival}
+Split the $2m-t$ steps before $Y$ into five nearly equal parts, then use the eight original blocks. Among the lifts in $S(w)$, all but $L2^{-0.00004m+o(m)}$ have $R_j\le0.00052m$ and $\alpha u+f_j>0.20m$ at every block entrance from $Y$.
+
+\textbf{Proof.} Each of the 13 pieces has length $b=m/4+O(1)$ with $b\le m-t$. Test successive pieces for odd fractions between $0.46$ and $0.54$, and for $R$ at most $icm$ at cut $i$, where $c=0.00004$. Before the first failure and before $Y$,
+\[
+ \alpha u+f_j\ge t-(1-0.46\alpha)(2m-t)>0.40m.
+\]
+Across $Y$ we retain only the starts satisfying survival. There $\alpha u+f_{2m-t}=t+s_{2m}\ge t$. For every subsequent cut before failure,
+\[
+          \alpha u+f_j\ge t-(1-0.46\alpha)2m>0.20m.
+\]
+This restart uses the actual $s_{2m}$ of the same start. No votes are reassigned.
+
+\next{A bound inside sparse progressions}\label{sec:bound}
+\topic{Completion of Lemma 1}
+At cut $i$, apply \eqref{eq:spacing} with $H_0=icm$. A failed weight costs at most $L2^{-cm+o(m)}$ because $(1-\bfh(0.54))/4>13c$. A passing piece has negative height increment. To fail its rise test a suffix must gain more than $(i+1)cm$. In a fair word read backwards, two to the power of the gain is a mean-one martingale with factors $1/2$ and $3/2$. The maximal inequality bounds the fraction of these words by $2^{-(i+1)cm}$. Equation \eqref{eq:spacing} gives the same loss $L2^{-cm+o(m)}$. Sum first failures. \done
+
+\topic{Theorem 2 \quad Conditional control of large signed differences}
+Suppose $n_w\ge L2^{-0.00003m}$. In either original half reading let $z_c,D_c$ denote counts restricted to $S(w)\cap V_j$, dropping the sparse gate here. Take $\mathcal P_w$ to consist of all parents satisfying
+\begin{equation}
+     |D_c|>0.04\, n_w\,2^{-d+0.0046h}.
+\end{equation}
+Then, uniformly over these words,
+\begin{equation}
+ \frac{1}{n_w}\sum_{c\in\mathcal P_w}\frac{D_c^2}{z_c}
+ \ \le\ \frac{1}{n_w}\sum_{c\in\mathcal P_w}z_c
+ \ \le\ 2^{-0.00001m+o(m)}.                                  \label{eq:big}
+\end{equation}
+
+\textbf{Proof.} At the original block entrance use \eqref{eq:spacing} with $H_0=0.00052m$ on the lifts passing Lemma~1. A depth-$d$ parent in either reading allows $2^{\ell-d}$ full words. Thus the number of passing lifts there is at most $L2^{-d+0.00052m+o(m)}$. On the indicated parents its fraction of $z_c$ is exponentially small, since
+\[
+ 0.0046/8-0.00052-0.00003=0.000025>0 .
+\]
+The other lifts total at most $L2^{-0.00004m+o(m)}$ at any depth. Charge the full parent to those lifts, sum over the polynomially many depths and divide by $n_w$. Finally $|D_c|\le z_c$. \done
+
+The same argument works with $z_c$ replacing $|D_c|$ in the test. It does not require the tested word to be heavy.
+
+\next{Which sparse prefixes does this cover?}\label{sec:family}
+\topic{Proposition 3 \quad A family inside the sparse range}
+For every surviving word of length $t$ and weight $u=\ceil{0.6354m}$,
+\begin{equation}
+  L2^{-0.000028m}\le n_w\le L2^{-0.00000014m+o(m)}             \label{eq:band}
+\end{equation}
+for large $m$. Together these words contain at least $2^{0.71257m}$ starts in $S$.
+
+\textbf{Upper bound.} Use the first five pieces of Lemma~1 with tolerance $0.001$ about $1/2$ and $c=0.00000014$. The slope margin increases, and $(1-\bfh(0.501))/4>5c$. A lift passing the five tests would have $W_{2m}\le(0.6354+1.25\cdot0.501)m+O(1)<2pm$. Thus surviving lifts must be exceptional. In particular \eqref{eq:sparse} holds.
+
+\textbf{Lower bound.} Prescribe $b=\floor{0.24m}$ more bits with $a=\ceil{0.50625 b}$ ones. All orders are possible since $s_t>0.24m$. Each word takes exactly $L2^{-b}$ lifts, by the odd multiplier in \eqref{eq:lift}. The fraction used is
+\[
+      2^{-b}\binom ba=2^{-0.24(1-\bfh(0.50625))m+o(m)}
+                                  >2^{-0.0000271m}.
+\]
+Each extension leaves a progression of length at least $2^{0.01m}$ with multiplier $3^{u+a}$. For the remaining $M=2m-t-b$ steps, $\alpha(u+a)-(1-\alpha/2)M>0.98m$. By [2, Corollary 3] all but an exponentially small fraction have additional counts within $0.00002m$ of half the elapsed steps at every time. The lower height envelope decreases to a positive value since
+\[
+      0.6354+0.24\cdot0.50625+1.01/2-0.00002>2p.
+\]
+The final upper weight is below $1.4m$. This gives the first inequality in \eqref{eq:band}. Rotating after a minimum of the partial heights gives at least $\binom tu/t$ surviving words. Their lifts are disjoint and $0.75\bfh(0.6354/0.75)+0.25-0.000028>0.71257$. \done
+
+\next{Where the mass can remain}\label{sec:obstruction}
+\topic{Removing extremes in the earlier prefix}
+If $u<0.618m$, the first five pieces of Lemma~1 with tolerance $0.015$ and $c=0.000032$ give
+\[
+       n_w\le L2^{-0.000032m+o(m)}.
+\]
+Indeed $(1-\bfh(0.515))/4>5c$ and $0.618+1.25\cdot0.515<2p$. The words with $u\ge0.618m$, counting even their rejected lifts, have total size at most
+\[
+       2^{(0.25+0.75\bfh(0.618/0.75))m+o(m)}
+                   \le 2^{0.75344m+o(m)}.
+\]
+This covers the whole range treated by Theorem~2. At the other end the number of starts with $n_w<2^{0.0794m}$ is at most $2^{(0.75H+0.0794)m+o(m)}$ by the prefix count on p.~\pageref{sec:setup}.
+
+\callout{Except for a fraction $2^{-0.000067m+o(m)}$ of $S$, the earlier weight and the actual number of surviving lifts satisfy
+\[
+    pt\le u<0.618m,\qquad
+    2^{0.0794m}\le n_w\le L2^{-0.000032m+o(m)} .
+\]
+A prefix can be exponentially sparse and still contain exponentially many starts. This distinction is essential for estimating its sibling differences.}
+
+\topic{The restrictions on the exact path}
+For the later pair calculation take
+\begin{equation}
+ \mathcal G=\{n\in U:\min_{0\le i\le4m}s_i\ge-0.74m,\quad
+                          s_{4m}\ge-0.49m\}.                  \label{eq:floor}
+\end{equation}
+Every high start has $s_{4m}\ge(2\alpha\theta-2)m>-0.219m$. By [2, Lemma 6] at most $2^{0.78316m+o(m)}$ high starts violate the minimum. Since $S\setminus U$ lies in the upper range just bounded, we have
+\begin{equation}
+           |\calB\setminus\mathcal G|/N\le2^{-0.00877m+o(m)}. \label{eq:lost}
+\end{equation}
+The terminal test uses the height of the same integer history. The actual terminal quotient $Z$ will also separate the two members of each pair.
+
+\next{A counting estimate for heavy words}\label{sec:heavy}
+\topic{Lemma 4 \quad Many positives require a dense parent}
+Consider a piece of length $h\asymp m$ read in either direction on a fixed reference set of $M$ rows. Use $r_h=\ceil{24h/25}$ queries. Call a piece heavy if it contains at least $\theta h$ ones. A strong parent has conditional odd share $p_i>0.52001$.
+
+Except for $M2^{-0.0000014h+o(m)}$ rows, every heavy row visits a strong parent with
+\begin{equation}
+       \sum_{i=1}^{d}b_i\ge0.52d+0.020h,\qquad
+                   z>M2^{-d+0.0046h}.                        \label{eq:heavy}
+\end{equation}
+Here $b_i$ are the answers and $z$ is the occupancy. The reference set may already restrict the past, eligibility and terminal labels.
+
+\textbf{Proof.} This version of [1, Lemma 4] uses just the last strong query. Under the uniform law on the $M$ rows, $p_i$ is the conditional expectation of $b_i$. For each $d<r_h$ the exponential moment bound for variables of conditional range one gives
+\[
+ \Prb\left\{\sum_{i=d+1}^{r_h}(b_i-p_i)\ge0.0007h\right\}
+            \le\exp\left(-2(0.0007h)^2/(r_h-d)\right).
+\]
+Sum over $d$. Before the last strong query, the remaining ones number at most $0.52001(h-d)+0.48(h-r_h+1)+0.0007h$. This holds also at $d=0$ if there is no strong query, which contradicts heaviness. Subtracting gives the first inequality of \eqref{eq:heavy}.
+
+Among all binary strings of length $d$ the qualifying proportion is at most $\exp(-2(0.02d+0.020h)^2/d)\le 2^{-0.004616h}$. This counts possible parents. Multiplying by $M2^{-d+0.0046h}$ bounds the loss from small ones. \done
+
+\topic{Conditional consequence of Theorem 2}
+Apply this argument to the halves inside $S(w)\cap V_j$. For a size threshold relative to $n_w$ instead of $M$, the same parent count costs at most $n_w2^{-0.000016h+o(m)}$. A high row has a heavy half. Thus Theorem~2 gives $|\calB\cap S(w)|/n_w\le2^{-0.000000175m+o(m)}$ throughout its range, including \eqref{eq:band}.
+
+\next{Two estimates using the observed counts}\label{sec:two}
+For a real number $x$ let $x_+=\max(x,0)$. Keep all earlier labels when classifying $U$. We describe two different ways to sum signed differences. Both use the original $V_j$.
+
+\topic{Theorem 5 \quad Exchange one prefix bit for one answer}
+At depth $d$ in an original half, group the sparse votes by the first $t-d$ parity bits of the start and the $d$ answers. Let $F_m$ be the maximum, over blocks, directions and depths, of $N^{-1}\sum (o-e)_+^2$ over these groups. Then
+\begin{equation}
+ \frac{B_m}N\le 2^{-0.000000175m+o(m)}
+                  +O\big((2^{-0.074037m+o(m)} F_m)^{1/2}\big).
+                                                               \label{eq:folded}
+\end{equation}
+
+\textbf{Proof.} First apply Lemma~4 on $U\cap V_j$ without grouping and use the negligible size of $S\setminus U$. At fixed depth the number of groups whose answer strings pass the first test in \eqref{eq:heavy} is at most
+\[
+            2^{H(t-d)+d-0.0046h+o(m)} .
+\]
+At a strong parent its size is at most 25 times the sum of positive differences over its groups. Apply Cauchy--Schwarz over the indicated groups. Divide by $N$ and sum over the polynomially many tests. Since $d\le0.12m+O(1)$,
+\[
+      \nu-0.63H-0.12+0.0046/8>0.074037 .
+\]
+Grouping changes with depth only after the conditional estimate, so it requires no martingale assertion for a changing prefix. \done
+
+\topic{Theorem 6 \quad Keep the entire prefix}
+Split each original block into four quarters using the integer parts of equally spaced cuts. For a quarter starting at absolute time $b$, read forwards on $\mathcal G\cap V_j$. Within each parent keep both $w$ and the exact entrance weight $r=W_b$. Define $E_m$ as for $F_m$ with these groups, maximizing over quarters and reading depths. Then
+\begin{equation}
+ \frac{B_m}N\le 2^{-0.000000087m+o(m)}
+                 +O\big((2^{-0.019755m+o(m)} E_m)^{1/2}\big).
+                                                               \label{eq:quarter}
+\end{equation}
+
+\next{What the two reductions cost}\label{sec:cost}
+\topic{Completion of Theorem 6}
+Use \eqref{eq:lost} and Lemma~4 on $\mathcal G\cap V_j$. A high row has a heavy quarter. The number of relevant groups at depth $d$ is bounded by $2^{Ht+d-0.0046h+o(m)}$ since the weight costs only a polynomial factor. Now $h=m/16+O(1)$ and $d\le0.06m+O(1)$. Apply the same positive-part estimate, using
+\[
+      \nu-0.75H-0.06+0.0046/16>0.019755 .
+\]
+The loss from Lemma~4 has exponent $0.0000014/16>0.000000087$. \done
+
+\topic{Finite measurements}
+The following exploratory values replace $(o-e)_+^2$ by $(o-e)^2$. Thus they bound the positive-part versions from above for each measured shell. The pooled column divides the total of all squared differences by all visits. The maximum column divides the largest single level total by $N$, as in the theorems.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Shorter earlier label}&\multicolumn{2}{c}{Full label and $W_b$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$m$&Pooled&Maximum&Pooled&Maximum\\
+\midrule
+24&1.002810&1.233594&1.000135&0.822921\\
+28&0.996360&1.149481&1.004691&0.887946\\
+32&0.993887&1.008300&1.000564&0.854039\\
+36&0.996097&1.023691&1.001926&0.834556\\
+38&0.995168&1.034111&1.010657&0.820368\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At 38 the second calculation kept 168,224,333 starts in $\mathcal G$, including all 32,295,115 high starts. There were 99,891,083,872 ordered pair incidences in the quarter cells, with 12,372,452,944 left in the signed sum. The diagonal contributed 12,241,994,650. The excess was 130,458,294.
+
+\callout{The principal benefit of the second estimate is arithmetic. The two inputs have the same earlier word, and their two multipliers at time $b$ agree exactly. This permits a common formula for the pair sign even across distinct earlier words.}
+
+\next{The arithmetic sign of a gap}\label{sec:phase}
+We now use either $J=4$ or $J=32$ equal pieces per original block, with integer cuts as above. Fix a piece of length $h$ starting at absolute time $b$, depth $0\le d<\ceil{24h/25}$ and weight $r=W_b$. In $\mathcal G\cap V_j$ fix $w$ and a forward parent $c$. Equivalently $c$ fixes $X_b$ modulo $2^d$. Write the exact identity as
+\[
+ 2^b X_b=3^r n+C_b(n),\qquad
+ C_b(n)=\sum_{\substack{0\le i<b\\ X_i\ {\rm odd}}}3^{r-W_i-1}2^i .
+\]
+Set
+\begin{equation}
+ \omega=\frac{3^r}{2^{b+d+1-t}},\qquad
+ \phi(n)=\left\{\frac{3^r x_w+C_b(n)}{2^{b+d+1}}\right\}
+       =\left\{\frac{X_b}{2^{d+1}}-\omega v\right\}.          \label{eq:phase}
+\end{equation}
+Braces denote fractional part. Split the parent once more by $q=\floor{8\phi(n)}$. This is a partition after the votes have been counted. We do not condition a prediction on knowledge of its answer.
+
+\topic{Theorem 7 \quad One sign across all earlier prefixes}
+Two rows in a cell $(w,c,r,q)$ have lift gap $g=v'-v$. The product of their two next parity signs, with odd $+1$ and even $-1$, is
+\begin{equation}
+       \sigma_{bdr}(g)=\sg\cos(2\pi\omega g).                  \label{eq:sign}
+\end{equation}
+It is independent of $w,c,q$ once the two rows agree on those labels.
+
+\textbf{Proof.} Write $X'_b-X_b=2^d a$. If the first $d$ common parities have weight $j$, the difference at query time is $3^j a$. Thus the sign product is $(-1)^a$. By \eqref{eq:phase},
+\[
+          a/2\equiv\omega g+\phi(n')-\phi(n)\pmod1 .
+\]
+The last difference has absolute value strictly below $1/8$. Hence $\omega g$ lies within $1/8$ of an integer for even $a$, and within $1/8$ of a half-integer for odd $a$. The cosine never vanishes on a counted pair. \done
+
+\next{From sibling votes to a weighted gap count}\label{sec:measure}
+For a nonempty refined cell $A=(w,c,r,q)$ write $z_A$ for its size and $D_A$ for its signed difference. Give each ordered pair in it the common factor
+\[
+ \lambda_A=2^{-\ceil{\log z_A}},\qquad 1/(2z_A)<\lambda_A\le1/z_A .
+\]
+All original rows still occur separately. The factor compensates for the number of partners of a row. Define
+\begin{equation}
+ \Gamma_{bdr}(g)=\frac1N\sum_{A:\,W_b=r}
+    \lambda_A\,\#\{(n,n')\in A^2:v'-v=g\}.                  \label{eq:gamma}
+\end{equation}
+Both signs of $g$ are counted. At each $b,d$, $\sum_{r,g}\Gamma_{bdr}(g)\le1$. Theorem 7 gives the exact identity
+\begin{equation}
+ \sum_g\sigma_{bdr}(g)\Gamma_{bdr}(g)
+       =\frac1N\sum_{A:\,W_b=r}\lambda_A D_A^2\ge0.            \label{eq:exact}
+\end{equation}
+
+\topic{Theorem 8 \quad A sufficient signed count}
+For either fixed $J$ specified on p.~\pageref{sec:phase},
+\begin{equation}
+ \frac{B_m}N\le 2^{-0.0000108m+o(m)}
+            +1250\sum_{b,d,r,g}\sigma_{bdr}(g)\Gamma_{bdr}(g). \label{eq:cost}
+\end{equation}
+
+\textbf{Proof.} Use \eqref{eq:lost}. Each high row has a heavy piece. On the unsplit reference $\mathcal G\cap V_j$, a heavy piece with no strong parent exceeds its conditional forecast by at least $0.022h$, even allowing ones at all unread sites. Indeed $\theta-0.52001-0.48\cdot0.04>0.022$. The bound from Lemma~4 with $d=0$ and this deviation costs at most $\exp(-2(0.022)^2h)$ in relative mass. Its binary exponent per $m$ exceeds $0.0000108$ even for $J=32$.
+
+For a strong parent, put $z=\sum_A z_A$, $D=\sum_A D_A$, summing over all refinements of that parent. Cauchy--Schwarz gives
+\[
+           (0.04z)^2<D^2\le2z\sum_A\lambda_A D_A^2 .
+\]
+Charge all its visits, sum over parents and apply \eqref{eq:exact}. \done
+
+\next{Which gaps can matter?}\label{sec:rare}
+For fixed $b,d,r,g$ and a fixed cell, each lift $v$ has at most one partner $v+g$. Its cell therefore contributes at most $1/N$ to \eqref{eq:gamma}. The number of potential $(w,c,q)$ is at most $8\cdot 2^{Ht+d+o(m)}$. Put
+\[
+        \beta_J=\nu-0.75H-0.24/J .
+\]
+Since $d\le0.24m/J+O(1)$, \emph{every} gap satisfies
+\begin{equation}
+               \Gamma_{bdr}(g)\le2^{-\beta_Jm+o(m)} .         \label{eq:atom}
+\end{equation}
+This unconditional estimate applies even if every occupied cell contributes the same sign.
+
+\topic{Corollary 9 \quad Two exponential removals}
+Use the following constants for the respective partitions.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$J$&Lower bound on $\beta_J$&$\gamma_J$&$\xi_J$\\
+\midrule
+4&0.01946&0.019&0.481\\
+32&0.07196&0.071&0.534\\
+\bottomrule
+\end{tabular}
+\end{center}
+In \eqref{eq:cost} one may omit, with total absolute loss at most $2^{-0.0004m+o(m)}$,
+\begin{enumerate}
+\item any $2^{\gamma_Jm+O(1)}$ gap values at each $b,d,r$, including $|g|\le2^{\gamma_Jm}$,
+\item every gap represented in at most $2^{\xi_Jm}$ distinct earlier prefixes at that $b,d,r$.
+\end{enumerate}
+
+\textbf{Proof.} The first claim follows from \eqref{eq:atom}. For the second, each participating prefix has at most $8\cdot2^d$ cells. There are fewer than $2L$ possible gaps. Their total absolute cost is at most
+\[
+          2^{(\xi_J+0.24/J+0.25-\nu)m+o(m)} .
+\]
+Both rates are below $-0.0004$. The remaining indices have polynomially many choices. \done
+
+These are bounds on actual weighted incidences. A gap recurring in a single prefix is harmless even if it is represented by many starts there.
+
+\next{The same starts stay separated}\label{sec:separated}
+The preceding removals concern gaps of the input labels. We can also describe what they imply at the actual quotients. For any $n\in\mathcal G$ and $i\le4m$, iteration gives
+\begin{equation}
+ X_i=2^{s_i}(n+E_i),\qquad
+ E_i=\frac13\sum_{\substack{j<i\\X_j\ {\rm odd}}}2^{-s_j},
+ \qquad 0\le E_i\le(4m/3)2^{0.74m}.                          \label{eq:integer}
+\end{equation}
+
+\topic{Proposition 10 \quad No merger within the surviving pairs}
+Fix distinct starts in $\mathcal G$ in the same earlier word. If $W'_i=W_i$, then
+\[
+          |X'_i-X_i|\ge(1-o(1))\,2^{s_i+t}|g| .
+\]
+If the weights differ, the difference is at least $(1-o(1))2^{m+\min(s_i,s'_i)}$. Both bounds are uniform through the exact terminal time.
+
+\textbf{Proof.} With equal weights, subtract \eqref{eq:integer} and use $2^{0.74m}m=o(2^t)$. Otherwise the two multipliers have ratio at least three in one direction. The larger state is at least three times $2^m$ times the smaller multiplier, while the smaller state is at most $(2^{m+1}+o(2^m))$ times that multiplier. \done
+
+Thus for sufficiently large $m$ even distinct consecutive lifts in the restricted population never merge. After removing $|g|\le 2^{\gamma_Jm}$ the terminal separation is at least
+\begin{equation}
+          |Z'-Z|\ge 2^{(0.26+\gamma_J)m-O(1)} .               \label{eq:terminal}
+\end{equation}
+For equal terminal weights this uses $s_{4m}\ge-0.49m$. For unequal weights the lower exponent is at least $0.51$.
+
+\topic{A necessary population if exponential decay fails}
+On a subsequence with $B_m/N=2^{-o(m)}$, Theorem~8 and Corollary~9 force a common triple $b,d,r$ with positive signed excess $2^{-o(m)}$ after both removals. By \eqref{eq:atom} at least $2^{\beta_Jm-o(m)}$ distinct positive-sign gaps are required there. Each has more than $2^{\xi_Jm}$ supporting prefixes. The supporting prefixes can vary with the gap. This is a necessary condition, not a construction of such histories.
+
+\next{A translation that reverses every sign}\label{sec:flip}
+Fix $b,d,r$ with nonzero mass. Write $\Gamma=\Gamma_{bdr}$ and $\sigma=\sigma_{bdr}$. The distance to the nearest integer is denoted by $\|\cdot\|$.
+
+\topic{Theorem 11 \quad One shift for the entire weight class}
+There is a positive integer $k_*$ with $\|k_*\omega-1/2\|\le1/16$ and
+\[
+ k_*\le2^{\max(0,\,0.24/J-0.01)m+o(m)}.
+\]
+For every counted $g$, $\sigma(g+k_*)=-\sigma(g)$. Thus
+\begin{equation}
+  0\le\sum_g\sigma(g)\Gamma(g)
+   =\tfrac12\sum_g\sigma(g)(\Gamma(g)-\Gamma(g-k_*))
+   \le\tfrac12\sum_g|\Gamma(g)-\Gamma(g-k_*)|.                \label{eq:TV}
+\end{equation}
+Extend $\Gamma$ by zero. There is no boundary approximation in this identity.
+
+\textbf{Proof.} Put $D=b+d+1-t$. By pigeonholing multiples of $\omega$ there is $1\le j\le16$ with $\epsilon=\|j\omega\|\le1/16$. The denominator $2^D$ grows exponentially, so $\epsilon>0$ eventually. Take $k_*$ equal to $j$ times the nearest integer to $1/(2\epsilon)$. Its error from the antipode is at most $\epsilon/2$. The sign reversal follows from the two open arcs of radius $1/8$ in Theorem~7. Reindex the translated sum.
+
+For the size bound, if the nearest integer to $j\omega$ is zero, then
+\[
+ \epsilon=j2^{s_b+t-d-1}\ge2^{(0.01-0.24/J)m-O(1)}
+\]
+by \eqref{eq:floor}. Otherwise let that integer be $a$ and put $U_1=3^rj$, $U_2=2^D a$. We claim $\epsilon\ge 2^{-o(m)}$ in this case. This is the only non-elementary step in the shift bound. Its proof follows on the next page.
+
+\next{Matching the two signs}\label{sec:matching}
+Use the forms $U_1,U_1-U_2$ at infinity and the coordinates at 2 and 3. The product of their absolute values over these places is at most
+\[
+    |U_1|\,|U_1-U_2|\,2^{-D}3^{-r}=j\epsilon .
+\]
+The height is $2^{O(m)}$. If $\epsilon<2^{-\delta m}$ for any fixed $\delta>0$ infinitely often, the $p$-adic Subspace Theorem [3] confines these pairs to finitely many rational lines. Dividing by the common divisor can only decrease the product and height. On a fixed line with nonzero coordinates the ratio $U_2/U_1$ has fixed 2-adic valuation, whereas $v_2(U_2)\ge D$ and $v_2(U_1)\le4$. This proves the claim and Theorem~11. \done
+
+\topic{Allowing several possible partners}
+Remove the diagonal $g=0$ and let $M^\circ$ be the total remaining weight at the fixed $b,d,r$. Match positive-sign mass to negative-sign mass, splitting weights when needed. A pair of gaps $g,g'$ may be used if $|g-g'|\le R$. Let $P_R$ be twice the largest mass transported. Then
+\begin{equation}
+ \left|\sum_{g\ne0}\sigma(g)\Gamma(g)\right|\le M^\circ-P_R.   \label{eq:transport}
+\end{equation}
+The same conclusion holds after the removals on p.~\pageref{sec:rare} with the corresponding masses. For $R=\infty$ equality holds by exhausting the smaller side.
+
+The maximum is computed by visiting each sign's gaps in increasing order. If the two smallest remaining gaps are too far apart, discard the smaller one. It has no remaining partner. Otherwise match the smaller available mass. To justify this step, suppose both gaps were matched to later partners instead. Exchanging the two matches respects the distance bound by the order on the line. If either gap was unmatched, rerouting the other match works. Repeating yields an optimal matching.
+
+\callout{Theorem~11 supplies a candidate sign reversal, even with $k_*=2^{o(m)}$ when $J=32$. It gives no lower bound on the mass of genuine pairs at the translated gap. Inequality \eqref{eq:transport} permits different partners while keeping all counts in the same $b,d,r$.}
+
+\next{Measuring the cancellation}\label{sec:matchingdata}
+We checked \eqref{eq:sign} on the last query of the very first and very last quarters for $J=4$, at each of the five shell sizes. All 669,435,147 ordered incidences agreed with the gap sign, including the diagonal. This is an exploratory test on ten levels. The $J=32$ asymptotic refinement was not simulated.
+
+The chart gives the percentage of \emph{off-diagonal} weight removed in each probe. Orange uses the overlap with the translate by the first positive $k_*$ within $1/16$ of the antipode. Green uses the maximum pairing of \eqref{eq:transport} at $R=2^{\floor{m/8}}$. The two rules use different distance limits. Each is evaluated at fixed entrance weight before pooling the results.
+\fig{3}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Nearby match, percent}&\multicolumn{2}{c}{Signed excess, percent}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$m$&First&Last&First&Last\\
+\midrule
+24&96.072&76.600&$-3.928$&$-1.200$\\
+28&87.777&90.597&$-3.235$&$-6.195$\\
+32&96.273&95.792&$+3.614$&$+3.749$\\
+36&80.111&73.820&$-1.039$&$-1.793$\\
+38&99.234&96.847&$+0.433$&$+1.153$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Signed excess pools the signed off-diagonal sums before dividing by total off-diagonal weight. Its sign may be negative. At 38 the diagonal itself still accounted for $65.06\%$ and $88.93\%$ of the two total weights. The asymptotic bound \eqref{eq:atom} is far from effective here. Also, the nearby match declined sharply at 36. These experiments do not establish a decay rate.
+
+\next{The remaining arithmetic question}\label{sec:status}
+For a fixed $J$ let $\Gamma^\dagger$ be \eqref{eq:gamma} after removing gaps with $|g|\le2^{\gamma_Jm}$ or support in at most $2^{\xi_Jm}$ earlier prefixes. Define
+\begin{equation}
+  \mathcal R_m(J)=\sum_{b,d,r}
+         \left(\sum_g\sigma_{bdr}(g)\Gamma^\dagger_{bdr}(g)\right)_+.
+                                                               \label{eq:remaining}
+\end{equation}
+By Theorem~8 and Corollary~9, for either $J=4$ or $J=32$,
+\begin{equation}
+       B_m/N\le 2^{-0.0000108m+o(m)}+1250\,\mathcal R_m(J).      \label{eq:target}
+\end{equation}
+The loss from the omitted gaps is absorbed in the exponential term. Either raw energy bound on pp.~\pageref{sec:two}--\pageref{sec:cost} also suffices with the indicated strict exponent.
+
+\callout{\textbf{Open problem.} At $J=32$, among gaps longer than $2^{0.071m}$ represented in more than $2^{0.534m}$ prefixes, does the positive excess of the near-integer arc over the near-half-integer arc have exponentially small total weight in \eqref{eq:remaining}? The weights count actual lifts with their eligibility, entrance weight, remainder bin and terminal restrictions.}
+
+\topic{One precise way to close the estimate}
+For the retained distributions, write $M^\dagger$ for the total mass at one triple and $P^\dagger_R$ for twice the matched mass. It would suffice, for some fixed $\delta>0$, to show
+\begin{equation}
+          \sum_{b,d,r}(M^\dagger-P^\dagger_R)\le2^{-\delta m}   \label{eq:deficit}
+\end{equation}
+at any chosen radii, by \eqref{eq:transport}. The signed sum before removal is nonnegative at every triple. Thus the total of the negative parts after removal is at most the loss in Corollary~9. With unlimited radius, exponential decay in \eqref{eq:deficit} is consequently equivalent to exponential decay of \eqref{eq:remaining}.
+
+An estimate for uniformly sampled gaps would miss the required multiplicities. The exact sign formula determines which gaps could cancel. The outstanding step is to control how often the necessary partners occur. No implication in the reverse direction from decay of $B_m/N$ to these stronger tests is claimed.
+
+\next{Verification and sources}\label{sec:checks}
+\topic{Reproduction}
+Run \texttt{make check-sparse-siblings} to verify the tables and the rational margins. Use \texttt{make reproduce-sparse-siblings} to repeat the complete census or \texttt{make sparse-siblings} to rebuild this paper. The table guide is \texttt{note/sparse-siblings-data.md}.
+
+At each $w$ the scanner enumerates all upper labels $L\le v<2L$ in the order of their low states modulo $L$. This is a permutation since $3^u$ is odd. Exact propagation uses $T^j(x+2^j k)=T^j(x)+3^{W_j(x)}k$ with the full high quotient. The bound $T(x)+1\le(3/2)(x+1)$ keeps all states below $2^{128}$ through $4m$ for $m\le38$. For the later direct products $3x+1$, survival and the identity in \eqref{eq:integer} through $2m$ give $Y\le 2^{(1.4\alpha-2)m}(2^{m+1}+2m/3)$, leaving ample room. We reduce the checksums of $Y,Z$ modulo $2^{64}$ and compute the phase in \eqref{eq:phase} by exact residues.
+
+An initial scan failed a comparison at 28 because a lookup table retained entries from the preceding shell. We stopped that scan, cleared the table at every initialization and repeated every shell. The two subsequent extensions reproduced the earlier corrected tables byte for byte. No threshold or forecast changed.
+
+All inputs at 16 and 19 were independently iterated in Python. This also checks the gap bins using $C_b$ directly. The published counts agree in all 13,312 overlapping word cells with [1]. The checks include $\sum z^2$ at the next depth equal to $\tfrac12\sum(z^2+D^2)$ at the current one, at fixed grouping. The separate gap check compares the two actual next bits before applying the arithmetic sign formula.
+
+\topic{Sources}
+[1] \refp{parity-splits}{Repeated parity imbalances}, especially pp.~16--21. The prefix threshold, reading orders and original signed pair estimate are from this note.
+
+[2] \refp{continuation}{Signed changes on one history}, Lemmas~1--2, Corollary~3, Theorem~4 and Lemma~6. These give the spacing and survival estimates used here.
+
+[3] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270. The applications here are asymptotic.
+\end{document}

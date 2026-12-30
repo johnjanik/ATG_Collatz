@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Signed differences in sparse prefixes
+
+[**Signed differences in sparse prefixes** · 21-page PDF](output/pdf/sparse-siblings.pdf) · [Preregistration at be5bd8a](https://github.com/johnjanik/ATG_Collatz/blob/be5bd8aefa642f367aa3062fdafd6d0d6ebb6be8/note/sparse-siblings-preregistration.md) · [LaTeX](note/sparse-siblings.tex) · [Data guide and twelve tables](note/sparse-siblings-data.md) · [Checks](src/check_sparse_siblings.py)
+
+This follows [Corollaries 10–11 of *Repeated parity imbalances*](output/pdf/parity-splits.pdf#page=19). Each integer start retains its vote even when several paths reach the same state. **Unrestricted exponential decay of $B_m/|S|$ remains open.**
+
+* [Pages 4–5](output/pdf/sparse-siblings.pdf#page=4) report all five preregistered comparisons. All held. At $m=38$ there were 213,955,262 starts in $S$. The sum of squared local differences divided by visits was 0.995725. The signed contribution across prefixes was $-0.673\%$ of that sum, with much larger swings by block.
+* [Theorem 2 and Proposition 3, pp. 7–10](output/pdf/sparse-siblings.pdf#page=7) give exponential control inside prefixes of length $\lfloor3m/4\rfloor$ retaining a fraction at least $2^{-0.00003m}$ of their lifts. An explicit sparse family qualifies. The covered prefixes together have exponentially small share of $S$.
+* [Theorems 7–8 and Corollary 9, pp. 13–16](output/pdf/sparse-siblings.pdf#page=13) determine the pair sign from the lift gap and bound the weight of every gap. If decay fails, along a subsequence at one common position, depth and entrance weight, at least $2^{0.07196m-o(m)}$ distinct positive-sign gaps must each recur in more than $2^{0.534m}$ prefixes, using 32 pieces per block.
+* [Theorem 11 and the experiments, pp. 17–19](output/pdf/sparse-siblings.pdf#page=17) give one sign-reversing translation for each weight and test more flexible matching. The coarser four-piece experiment confirmed the sign on 669,435,147 ordered incidences. [Equation (27), p. 20](output/pdf/sparse-siblings.pdf#page=20) asks how much excess weight can remain on the positive sign after the proven removals.
+
+Run `make check-sparse-siblings` to verify the results, `make reproduce-sparse-siblings` for the complete census or `make sparse-siblings` to build the paper.
+
 ## Repeated parity imbalances
 
 [**Repeated parity imbalances** · 22-page PDF](output/pdf/parity-splits.pdf) · [Preregistration at d954dee](https://github.com/johnjanik/ATG_Collatz/blob/d954deefceba621c726cc469586edd52072a9b18/note/parity-splits-preregistration.md) · [LaTeX](note/parity-splits.tex) · [Data guide and eight tables](note/parity-splits-data.md) · [Checks](src/check_parity_splits.py)

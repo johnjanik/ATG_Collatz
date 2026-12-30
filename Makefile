@@ -169,6 +169,7 @@ check:
 	$(MAKE) check-intermediate
 	$(MAKE) check-exceptional
 	$(MAKE) check-parity-splits
+	$(MAKE) check-sparse-siblings
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -468,7 +469,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional parity-splits
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population intermediate exceptional parity-splits sparse-siblings
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1859,3 +1860,24 @@ output/pdf/parity-splits.pdf: note/parity-splits.tex $(BUILD)/parity-split-plots
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/parity-splits.pdf $@
+
+.PHONY: sparse-siblings check-sparse-siblings reproduce-sparse-siblings
+sparse-siblings: output/pdf/sparse-siblings.pdf
+$(BUILD)/sparse_siblings: CXXFLAGS += -march=native -fopenmp
+
+check-sparse-siblings: $(BUILD)/sparse_siblings
+	$(PYTHON) src/check_sparse_siblings.py
+
+reproduce-sparse-siblings: $(BUILD)/sparse_siblings
+	$(PYTHON) src/sparse_siblings.py
+	$(PYTHON) src/sparse_gap_tests.py
+	$(MAKE) check-sparse-siblings
+
+$(BUILD)/sparse-figures.pdf: src/plot_sparse_siblings.py src/plot_continuation_summary.py src/sparse_siblings.py $(wildcard data/sparse_siblings_*.csv) | $(BUILD)
+	$(PYTHON) src/plot_sparse_siblings.py
+
+output/pdf/sparse-siblings.pdf: note/sparse-siblings.tex $(BUILD)/sparse-figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/sparse-siblings.pdf $@
