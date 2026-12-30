@@ -160,6 +160,7 @@ check:
 	$(PYTHON) src/check_run_agreements.py
 	$(PYTHON) src/check_scatter.py
 	$(MAKE) check-joint-selections
+	$(MAKE) check-middle-trits
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -459,7 +460,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1625,3 +1626,22 @@ check-joint-selections: $(BUILD)/joint_selections
 reproduce-joint-selections: $(BUILD)/joint_selections
 	$(PYTHON) src/joint_selections.py
 	$(PYTHON) src/check_joint_selections.py
+
+.PHONY: middle-trits check-middle-trits reproduce-middle-trits
+middle-trits: output/pdf/middle-trits.pdf
+
+$(BUILD)/middle-trits-plots.pdf: src/plot_middle_trits.py src/plot_continuation_summary.py data/middle_trits_levels.csv data/middle_trits_shells.csv | $(BUILD)
+	$(PYTHON) src/plot_middle_trits.py
+
+output/pdf/middle-trits.pdf: note/middle-trits.tex $(BUILD)/middle-trits-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/middle-trits.pdf $@
+
+check-middle-trits: $(BUILD)/middle_trits
+	$(PYTHON) src/check_middle_trits.py
+
+reproduce-middle-trits: $(BUILD)/middle_trits
+	$(PYTHON) src/middle_trits.py
+	$(PYTHON) src/check_middle_trits.py

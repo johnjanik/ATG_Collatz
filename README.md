@@ -1,5 +1,20 @@
 # Arithmetic tensor geometry and Collatz
 
+## Which pasts reach the middle?
+
+[**Which pasts reach the middle?** · 27-page PDF](output/pdf/middle-trits.pdf) · [LaTeX](note/middle-trits.tex) · [Integer scanner](src/middle_trits.cpp) · [Tables](src/middle_trits.py) · [Checks](src/check_middle_trits.py) · [Figures](src/plot_middle_trits.py)
+
+**Exponential decay of $B_m/|S|$ remains open.** The paper follows [Equation (23) of One pair across many selections](output/pdf/joint-selections.pdf#page=23). Each continuation enters with the count of surviving pasts reaching its exact middle integer. Pair tests keep both terminal integers and require them to differ.
+
+* [Theorem 5, pp. 4–8](output/pdf/middle-trits.pdf#page=4) proves an exponential saving for the genuine pairs whose cumulative gain from resolving ternary digits stays below the stated threshold. The averaged estimate has an extra $0.0053m$ bits of saving in one of three intervals. Controlling the gain for all the other pairs is still necessary for this route.
+* [Theorem 11 and Corollary 12, pp. 14–19](output/pdf/middle-trits.pdf#page=14) show what failure would require. On a subsequence, a single joint table must draw on at least $2^{0.4838m}$ different ordered pairs of past suffixes of length $\lfloor 0.75m\rfloor$ for each retained selection.
+* [Theorem 14, p. 21](output/pdf/middle-trits.pdf#page=21) requires four distinct starts arranged in a rectangle. On each side the two starts share their last $\lfloor 0.69m\rfloor$ past bits. All four cross pairs must pass the same selection and joint table. [Equations (25) and (26), p. 26](output/pdf/middle-trits.pdf#page=26) give two alternative sufficient estimates.
+* [Pages 22–25](output/pdf/middle-trits.pdf#page=22) cover 939,146,548 candidate middle integers counted with their weight labels. In the one-window experiment through $m=24$ there were 10,210,330 ordered pair and selection combinations. No two disjoint pairs met even the two suffix conditions at the same weight, table and selection. The experiment uses reduced labels and gives no asymptotic bound.
+
+[Shell totals](data/middle_trits_shells.csv) · [Ternary levels](data/middle_trits_levels.csv) · [Successful joint tables](data/middle_trits_pairs.csv) · [All tables pooled](data/middle_trits_pooled.csv) · [Suffix repetitions](data/middle_trits_suffixes.csv)
+
+Run `make check-middle-trits` for verification, `make reproduce-middle-trits` for the full enumeration and `make middle-trits` for the paper.
+
 ## One pair across many selections
 
 [**One pair across many selections** · 24-page PDF](output/pdf/joint-selections.pdf) · [LaTeX](note/joint-selections.tex) · [Integer enumeration](src/joint_selections.cpp) · [Tables](src/joint_selections.py) · [Checks](src/check_joint_selections.py) · [Figures](src/plot_joint_selections.py)

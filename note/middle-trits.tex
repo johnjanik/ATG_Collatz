@@ -1,0 +1,617 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Which pasts reach the middle?},pdfsubject={Exact quotient counts and the conditional Collatz tail}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Which pasts reach the middle?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/middle-trits-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/ec1c24593339e9397bc09ee026da2d1bdd69e238/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\fontsize{24}{29}\selectfont\color{ink}Which pasts reach the middle?\par}
+{\sffamily\large\color{sea}Exact quotient counts for the conditional Collatz tail\par}
+
+\callout{\textbf{Result.} A hypothetical failure of exponential decay forces at least $2^{0.2785m}$ different suffixes of length $\floor{3m/4}$ along a subsequence. Each must occur on at least $2^{0.0419m}$ exceptional starts. One joint table must involve at least $2^{0.4838m}$ ordered suffix pairs at each retained selection. The full decay bound remains open.}
+
+\topic{The question from [1, Eq.~(23), p.~23]}
+A continuation prescribes a middle integer. Does that integer actually occur at the end of a surviving past? For a pair of continuations we need both answers, the number of pasts giving each answer, and distinct final integers. The same pair must serve every selected position.
+
+The calculation below first groups middle integers by residue and then resolves each remaining ternary digit. It separates the gain due to matching the two sides from the cost of concentrating on particular children of a residue class.
+
+\topic{Where the quantitative gains enter}
+\begin{itemize}
+\item Pages~\pageref{sec:join}--\pageref{sec:score} give an exact counting identity and an upper bound for any subset of successful joins.
+\item Pages~\pageref{sec:entropy}--\pageref{sec:typical} prove an extra $0.0053m$ bits of saving for an averaged count in one of three intervals. They also bound the \emph{exact} pairs whose gain on restoring the digits is limited.
+\item Pages~\pageref{sec:suffix}--\pageref{sec:pairsuffix} retain whole past suffixes and give the population bounds above. Pages~\pageref{sec:repeat}--\pageref{sec:grid} force repeated suffix pairs and rectangles of four distinct starts. Pages~\pageref{sec:data}--\pageref{sec:suffixdata} report complete finite counts.
+\end{itemize}
+Page~\pageref{sec:remaining} gives the signed estimate and a rectangle count that would each suffice. A small gain in the finite shells does not settle its limiting rate.
+
+\next{The two integer histories}\label{sec:setup}
+Use $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$, continuing through 1. Logs are binary. Let $\alpha=\log 3$, $p=1/\alpha$, $\theta=2p-0.7$, $Q=2^m$, $L=2m$. Let $W_t$ count odd inputs before time $t$ and put $s_t=\alpha W_t-t$. For integers $Q\le n<2Q$ define
+\begin{align*}
+ S&=\{n:s_i\ge0\ (0\le i\le L),\ W_L<1.4m\},\quad N=|S|,\\
+ \calB&=\{n\in S:W_{2L}-W_L\ge2\theta m\},\qquad B_m=|\calB|,\\
+ H&=\{n\in\calB:\min_{i\le 2L}s_i\ge-0.74m\}.
+\end{align*}
+The exact middle and terminal integers are $Y=T^L n$ and $Z=T^{2L}n$. In a fixed class modulo $M$ the middle quotient is $(Y-r_*)/M$, with $r_*$ the common middle residue. Retaining $Y$ and this residue retains that quotient.
+
+\topic{Inputs from [1, pp.~2--3] and [2, pp.~6, 9]}
+\begin{equation}
+ \log N\ge0.79193428m-o(m),\qquad
+ B_m-|H|\le2^{0.78316m+o(m)}.                            \label{eq:known}
+\end{equation}
+Consequently failure of an eventual $B_m/N\le2^{-\delta m}$ for some $\delta>0$ gives a subsequence with $|H|=N2^{-o(m)}$.
+
+\topic{The real interval for $Y$}
+For a word $w$ of length $d$ with $a$ ones at $i_0<\cdots<i_{a-1}$, set $c(w)=\sum_j3^{a-1-j}2^{i_j}$. Composition gives $2^dT^d x=3^a x+c(w)$. For $v=W_L$, survival gives $2^{i_j}\le3^j$ in the past word. Hence
+\begin{equation}
+ Y=2^{s_L}(n+\epsilon_n),\quad 0\le\epsilon_n\le v/3,\quad
+ J_v=[2^{s_L} Q,\,2^{s_L}(2Q-1+v/3)]\cap\mathbb Z .          \label{eq:real}
+\end{equation}
+Thus $Y\in J_v$, $\log |J_v|=m+s_L+o(1)$, and a given $Y$ has at most $1+v/3$ pasts at this weight. Each past counts separately.
+
+\next{The target for one joint table}\label{sec:target}
+Read the continuation as $m$ letters, each two successive parities. Use the windows and labels of [1]. Cuts in each half are $2\ceil{(\log m)^3}$ steps apart, including both ends. Match $W_t$ and the state modulo $6^{\floor{(\log m)^2}}$ at each cut. Split at the nearest letter boundary if the first minimum is in the continuation. Refine by the first minimum, counts there and letter proportions $q_j$ in each continuation window of $m_j$ letters as in [1, p.~6]. Write $V\subset H$ for one class. There are $2^{o(m)}$ classes.
+
+An ordered pair in $V^2$ has joint letter proportions $\calT_j$ with both margins $q_j$. Let $A_{\calT}$ count such pairs with $Z\ne Z'$. Additional exclusions in [1] give $A_{\calT}^{\circ}\le A_{\calT}$. Put
+\[
+ D=\sum_j(m_j/m)\HH(q_j),\quad
+ c=\sum_j(m_j/m)\sum_x t_{jx},\quad t_{jx}=\calT_j(x,x).
+\]
+Use $r=\ceil{m/20}/m$, with limit $r_0=1/20$. For typical selections in [1], the log fraction of selections the pair can serve is bounded above by $m\Phi+o(m)$, where
+\begin{equation}
+ \Phi=\sum_j(m_j/m)\sum_x t_{jx} h\left(\frac{r q_j(x)}{t_{jx}}\right)-h(r),
+ \qquad C=rD+\Phi .                                        \label{eq:C}
+\end{equation}
+Here $h$ is binary entropy. Use zero for a zero summand and cap the argument at one. Feasible tables have total weighted shortfall $o(1)$ as in [1, p.~18]. The number of tables is $2^{o(m)}$.
+
+\callout{At this size [1, Eq.~(23)] asks for a fixed $\delta>0$ with
+\begin{equation}
+ A_{\calT}^{\circ}\le N^2\,2^{-(C+\delta)m}                 \label{eq:target}
+\end{equation}
+uniformly for $|V|\ge N2^{-\delta m}$ and remaining tables with $0.29477\le c\le0.76137$. If decay fails, some such table requires at least $N^2 2^{-Cm-o(m)}$ pairs along a subsequence. This follows from [1, Theorem 12 and Corollary 14].}
+
+\next{Counting an exact join by ternary digits}\label{sec:join}
+Consider one or two coordinates in a product of integer intervals. A point $x$ carries a past count $g(x)\ge0$ and a future test $f(x)\in\{0,1\}$. At the middle, $g(y)$ counts actual starts at $Y=y$. In two coordinates $g(y,y')$ counts ordered pairs of pasts. A future test can impose the joint table and the inequality $Z\ne Z'$ using actual iteration. There is no independence assumption on these two collections.
+
+Partition into cells by fixing low trits in every coordinate. At each step reveal one more trit per coordinate until all cells are singletons. For a nonempty cell $U$ define
+\[
+ G_U=\sum_U g,\qquad F_U=\sum_U f,\qquad
+ J_U=\sum_U gf,\qquad D_U=\frac{G_U F_U}{|U|}.
+\]
+The subscript distinguishes $D_U$ from the entropy $D$. The averaged count $D_U$ spreads the past mass uniformly within $U$. At a singleton $D_U=J_U$.
+
+\topic{Proposition 1 \quad Signed change at a split}
+For $D_U>0$ and nonempty children $U_i$ put $u_i=|U_i|/|U|$, $p_i=G_{U_i}/G_U$, $q_i=F_{U_i}/F_U$. Then
+\begin{equation}
+ d_i=\frac{D_{U_i}}{D_U}=\frac{p_iq_i}{u_i},\qquad
+ R_U=\sum_i d_i=1+\sum_i\frac{(p_i-u_i)(q_i-u_i)}{u_i}.      \label{eq:R}
+\end{equation}
+This follows by expanding the product. The denominator $u_i$ matters for the last uneven splits. Empty mass contributes zero. For $j$ resolved trits write $D^{(j)}=\sum_U D_U$. If the final count is positive, then
+\begin{equation}
+ \log\frac{\sum gf}{D^{(a)}}=
+   \sum_{j\ge a}\log\left(\frac{\sum_{U\ {\rm at}\ j} D_U R_U}{D^{(j)}}\right).
+                                                           \label{eq:tel}
+\end{equation}
+Indeed each numerator is $D^{(j+1)}$. A zero final count needs no upper estimate. One may start from a disjoint collection of labelled cells and keep those labels through every refinement.
+
+\next{A bound on the same successful paths}\label{sec:score}
+The ratios in \eqref{eq:tel} average over different cells at successive depths. For a cell with $J_U>0$ let $h_i=J_{U_i}/J_U$ and $w_i=d_i/R_U$. For $0<s<1$ define the local quantity
+\begin{equation}
+ b_s(U)=s^{-1}\log\sum_{h_i>0} h_i^{1-s}d_i^s
+       =\log R_U-\KL_{1-s}(h\|w).                          \label{eq:b}
+\end{equation}
+Here $\KL_t(h\|w)=(t-1)^{-1}\log\sum_i h_i^t w_i^{1-t}$ is R\'enyi divergence. Also put $b_1(U)=\log R_U$ and $b_0(U)=\sum_{h_i>0}h_i\log(d_i/h_i)$. Jensen gives $b_0\le b_s\le b_1$. The correction uses the actual successful children, so only $b_1$ can always be computed using the separate counts alone.
+
+\topic{Theorem 2 \quad An inverse moment}
+From a starting partition let $D_0'$ be the sum of its averaged counts, $J=\sum gf$, and $B_s(x)$ the sum of $b_s$ down the path to a successful leaf. For $0<s\le1$,
+\begin{equation}
+ \sum_{f(x)=1}g(x)2^{-sB_s(x)}
+ \le J^{1-s}(D_0')^s,\qquad
+ \sum_{B_s(x)\le t}g(x)f(x)\le 2^{st}J^{1-s}(D_0')^s .       \label{eq:path}
+\end{equation}
+Only positive-mass paths are included.
+
+\textbf{Proof.} In a starting cell with positive $J_U$ follow the true join, using transition probabilities $h_i$. At each step $(d_i/h_i)^s2^{-s b_s}$ has conditional mean one for $s<1$ and at most one for $s=1$. The product of the ratios $d_i/h_i$ telescopes to $J_U/D_U$, since the leaf has $D=J$ in cell notation. Taking expectations and summing over starting cells proves the first bound by H\"older. Restricting the sum proves the second. \done
+
+For $s=0$ the exact mean sum inside a root is $\log(J_U/D_U)$ by the same telescoping. The arithmetic difficulty is the signed accumulation along paths, even if each individual split is understood.
+
+\next{An entropy saving in at least one interval}\label{sec:entropy}
+Split the $2m$ continuation bits into three intervals of lengths
+\[
+                (0.96,\ 0.59,\ 0.45)m+o(m)
+\]
+by moving the two cuts to nearest scheduled window boundaries. In interval $i$ put
+\begin{equation}
+ E_i=\sum_{j\ {\rm inside}\ i}(m_j/m)(4-\HH(\calT_j)).
+                                                               \label{eq:Ei}
+\end{equation}
+For two independent uniform binary words of that length the fraction with the prescribed joint tables is at most $2^{-mE_i}$ by multinomial counting.
+
+\topic{Lemma 3 \quad A uniform gap at the original selection size}
+For every feasible table in the band on p.~\pageref{sec:target}, eventually
+\begin{equation}
+             C<0.07864,\qquad \max_i E_i\ge C+0.0053 .         \label{eq:gap}
+\end{equation}
+
+\textbf{Proof.} Subadditivity and the odd count give $D\le 2h(\theta)<1.977861$. Concavity applied to \eqref{eq:C} gives $C\le f(c)+o(1)$ with
+\[
+ f(c)=1.977861r_0+c\,h(r_0/c)-h(r_0).
+\]
+The total clipping error is $o(1)$ by continuity on the closed entropy triangle. This increasing concave function has $f(0.76137)<0.07864$. Take $t=0.353$, $x=5/4$, $z=(t/(t-r_0))^3$ and
+\[
+ A=(1+x)^4+(z-1)(1+x^2)^2 .
+\]
+On two letters use probability proportional to $x^{\#\text{ ones}}z^{\mathbf 1_{\rm equal}}$. Its normalizer is $A$. Relative entropy in each window and the two row weights give
+\[
+ \frac{\sum_i E_i}{3}\ge
+ \frac{4+4\theta\log x-\log A}{3}+c\log(z)/3 .
+\]
+Since $f'(t)=\log(z)/3$, subtracting the tangent to $f$ leaves a constant exceeding $0.00538$. This absorbs rounding and the vanishing errors. \done
+
+\next{Which cut can supply the saving?}\label{sec:cuts}
+Choose the first interval $i$ satisfying \eqref{eq:gap}. Let its starting time be $t=L+j$, its length $\ell$, and $X=T^tn$. Put $\gamma=1+s_t/m$. For the class in question the time and $s_t$ are fixed.
+
+\topic{Lemma 4 \quad Sufficient room for the prescribed word}
+Always $\gamma m\ge\ell+0.02m$ for large $m$.
+
+\textbf{Proof.} At the first cut, $\gamma\ge1$. If the second or third interval is chosen, $E_1<C+0.0053<0.084$. Write $um$ for the odd count in the first interval, common to the two rows. Subadditivity and $1-h(x)\ge2(x-1/2)^2/\ln2$ give
+\[
+ E_1\ge\frac{4(u-0.48)^2}{0.96\ln2}-o(1).
+\]
+Thus $u>0.3616$ eventually, and at the second cut $\gamma\ge0.04+\alpha u-o(1)>0.613$. At the third cut there have been at least $(2\theta-0.45)m-o(m)$ continuation ones, by the final weight. Hence $\gamma\ge1-1.55+\alpha(2\theta-0.45)-o(1)>0.517$. These bounds allow the stated lengths. \done
+
+\topic{An integer interval at this cut}
+For any genuine path
+\[
+ X=2^{s_t}\left(n+\frac13\sum_{k<t:\ T^kn\ {\rm odd}}2^{-s_k}\right).
+\]
+Use an interval $J_t^*$ of integers between $2^{s_t}Q$ and $2^{s_t}(2Q-1+(4m/3)2^{0.74m})$. Its log size is $\gamma m+o(1)$ for the chosen cut. At $t=L$ use the sharper $J_v$ of \eqref{eq:real}. All true states of the indicated histories lie inside. When working at a later cut we retain the original $n,Y$ of each incoming history in the count at $X$. There is no assertion that every candidate $X$ has such a history.
+
+\next{Restoring the exact integers}\label{sec:pair}
+Fix the class and table. Count incoming ordered pairs through $t$, keeping every genuine past and all prefix restrictions through that cut. At $(X,X')$ let $g$ count those pairs. Test the remaining window tables, weights, residues, floor, and distinct final integers by running the two actual continuations from the candidate states. This gives $f$. The first-minimum condition splits at the cut by imposing the prescribed value at the designated time, strict inequalities before it and weak ones afterwards. Thus $\sum gf=A_{\calT}$. In particular $\sum g\le N^2$. Extra exclusions defining $A^\circ_{\calT}$ can be imposed after the count.
+
+Resolve trits of $X,X'$ within $(J_t^*)^2$. Start at any common depth $a$ with $\alpha a\le0.02m$, including zero. In each coordinate a cell is a progression of odd step $3^a$ containing at least $2^{\ell-o(m)}$ integers by Lemma~4. Any length-$\ell$ parity word fixes a single input residue modulo $2^\ell$. Its fraction is at most $2^{-\ell+o(m)}$ by counting the complete periods and the remainder. Applying \eqref{eq:Ei} gives
+\begin{equation}
+              D^{(a)}\le N^2\,2^{-(C+0.0053)m+o(m)}.        \label{eq:base}
+\end{equation}
+Dropping later tests bounds this average from above. The exact count still uses the full test.
+
+\topic{Theorem 5 \quad An aggregate bound for genuine pairs}
+Among the actual pairs in any such table, those with $B_{0.99}\le0.004m$ from this depth number at most
+\begin{equation}
+                     N^2\,2^{-(C+0.00049)m+o(m)} .          \label{eq:trim}
+\end{equation}
+Indeed apply \eqref{eq:path}, $J\le N^2$ and \eqref{eq:base}. The spare exponent is at least $0.99(0.0053-0.004)-0.01(0.07864)>0.00050$. The union over all allowed initial depths costs only $O(m)$. The same exclusion therefore holds if a pair falls below the threshold at \emph{any} such depth. Multiplication by $2^{m\Phi}$ yields the requested saving in \eqref{eq:target} for these pairs. Summing over tables within $V$ costs $2^{o(m)}$.
+
+\next{When the test can stay at the middle}\label{sec:typical}
+Theorem~5 always retains the genuine middle values in the incoming count. Its averaging variable for a late interval is the state at that interval. For the following table we can work directly with $Y$.
+
+\topic{The example from [1, p.~22]}
+At $r_0=1/20$ take $q$ to be the distribution of two independent Bernoulli bits of mean $\theta$ and use the joint law
+\[
+        P=r_0\,\mathrm{diag}(q)+(1-r_0)\,q\otimes q .
+\]
+Consider tables tending to that law in mean absolute entry error weighted by window length. The following are limiting rates. The selection charge is $C=I=2\HH(q)-\HH(P)$. To see this, mark the copied sites with a Bernoulli variable of mean $r_0$. The mark is independent of each row. Given both rows it has entropy $\sum_x P_{xx}h(r_0q_x/P_{xx})$. The chain rule gives the identity. Rational enclosures give
+\[
+  0.00523189<I<0.00523191,\qquad
+  0.0495101<4-\HH(P)<0.0495103.
+\]
+
+\topic{Corollary 6 \quad Leaving $m/4$ bits unresolved at the middle}
+Resolve $\floor{(\log |J_v|-m/4)/\alpha}$ low trits of each $Y$. Now each progression has between $2^{m/4-O(1)}$ and $2^{m/4+O(1)}$ possibilities. In its first $m/4+o(m)$ continuation bits the fraction of candidate pairs of this type is at most
+\[
+  2^{-(4-\HH(P))m/8+o(m)}
+                 \le 2^{-(C+0.00095)m+o(m)} .
+\]
+Round to a whole scheduled window. The proof is the period count on p.~\pageref{sec:pair}. The threshold fraction of free bits in this calculation is $2I/(4-\HH(P))<0.21135$. By \eqref{eq:path}, exact pairs with $B_{0.99}\le0.00045m$ here satisfy \eqref{eq:target} with a spare exponent exceeding $0.00043$ before rounding. The example specifies proportions only. It gives no integer realization.
+
+The same period argument works for any table with enough entropy loss in an initial segment. The next pages keep actual past suffixes as well.
+
+\next{A whole surviving suffix on each input}\label{sec:suffix}
+Fix $v=W_L$ and an actual past suffix $w$ of length $d$ and weight $a$. For the empty suffix take $a=0$. The exact inverse to the beginning of $w$ is
+\begin{equation}
+      x_w(y)=\frac{2^d y-c(w)}{3^a}.
+                                                               \label{eq:inv}
+\end{equation}
+This is integral precisely on $y\equiv 2^{-d}c(w)\pmod{3^a}$. When positive it realizes that suffix by the parity bijection. For $d\le 3m/4$ positivity follows for large $m$ from $c(w)/2^d\le d(3/2)^d$ and $y\ge Q$. All height tests during the suffix are fixed by the word and the entrance weight $v-a$.
+
+\topic{Lemma 7 \quad How much room remains}
+Let $g_{v,w}(y)$ count starts in $S$ of weight $v$ reaching $y$ with suffix $w$. For nonzero groups,
+\begin{equation}
+ \log |J_v|-\alpha a=m-d+s_{L-d}+o(1)\ge m-d+o(1).             \label{eq:free}
+\end{equation}
+This is \eqref{eq:real} and survival at the entrance. In particular fix $\kappa\in(0,1/4]$ and start the ternary refinement at
+\begin{equation}
+ A_\kappa(v)=\max\{a,\floor{(\log |J_v|-\kappa m)/\alpha}\}.  \label{eq:A}
+\end{equation}
+For $d\le3m/4$ every relevant cell has $2^{\kappa m+O(1)}$ integers. The max only affects rounding. Each integer admits the same specified suffix, with earlier survival still to be tested by $g_{v,w}$. \done
+
+\topic{Consequence for two histories}
+One can apply Corollary~6 separately to each ordered pair of suffixes of fixed length $d$, using $g$ from the actual two prefixes including the suffixes. Both congruences hold on every candidate cell. The past masses sum to at most $N^2$ because each ordered pair has a unique pair of suffixes. Thus the same bound applies after summation, even though the number of suffixes may be exponential. The singleton test always uses \eqref{eq:inv} and the true incoming counts.
+
+\next{A tail bound on every such progression}\label{sec:prog}
+Let $f_v(y)$ test the continuation weight and the floor defining $H$, with incoming weight $v$. This takes all $2m$ steps. It uses no earlier information beyond $v$.
+
+\topic{Theorem 8 \quad Uniform rarity with unresolved trits}
+For fixed $0<\kappa\le1/4$ the fraction passing $f_v$ in each cell of \eqref{eq:A} is at most
+\begin{equation}
+                         2^{-0.0082\kappa m+o(m)}.           \label{eq:rare}
+\end{equation}
+This is uniform in the suffix, residue and eligible weight. The estimate also holds with no suffix test.
+
+\textbf{Proof.} Write $K=\kappa m$ and $y=y_0+3^A u$, where $A=A_\kappa(v)$ and $u$ ranges over $V_0=2^{K+O(1)}$ consecutive integers. Put $S_j=\alpha W_j(y)-j$ for continuation height. Call $i$ a record if $S_i=\min_{h\le i}S_h$. At any record on a passing path,
+\[
+  \alpha(A+W_i(y))-i=\alpha A+S_i
+     \ge (0.26-\kappa)m-O(1).
+\]
+The right side is at least $0.009m$ eventually. At a record the affine error in $T^iy=2^{S_i}y+\epsilon$ satisfies $0\le\epsilon\le i/3$ by the height formula on p.~\pageref{sec:cuts}.
+
+Consequently any specified next word of length $b\le K-O(1)$, with $2^b\le V_0$, occurs at that record for at most $V_0\,2^{-b+o(m)}$ parameters. This is [2, Lemma~1] with zero rise. To recall the spacing argument, fix $W_i$ at polynomial cost. For two occurrences with parameter difference $u'\ne0$, their states differ by $2^b l$ with $l\ne0$ by the slope bound. Thus
+\[
+    U=3^{A+W_i}u',\qquad V'=2^{i+b}l,\qquad |U-V'|\le 2^i O(m).
+\]
+A difference $|u'|<2^{b-\eps m}$ makes $|U|\,|U-V'|\,3^{-A-W_i}2^{-i-b}$ exponentially small. We finish this argument on p.~\pageref{sec:records}.
+
+\next{Starting each test at a record}\label{sec:records}
+\topic{Proof of Theorem 8, continued}
+Apply the $p$-adic Subspace Theorem [4] to the two coordinates with forms $U,U-V'$ at infinity and coordinate forms at 2 and 3. The product is at most the preceding bound and the heights are $2^{O(m)}$. On any of the finitely many rational lines, divisibility of $V'$ forces $2^{i+b-O(1)}\mid u'$ since 3 is odd. This contradicts the small nonzero difference. Separation for every fixed $\eps>0$ gives the asserted count, also for sublinear $b$ by the trivial bound.
+
+Split the continuation into $q=\ceil{2/(0.83\kappa)}$ intervals of nearly equal bit lengths. At least one has odd density at least $\theta$. Let $j$ be its start, $l$ its length and $i$ the most recent record at or before $j$. There are only polynomially many choices.
+
+\textbf{If $j-i\ge\floor{0.17K-4}$}, the first $\floor{0.17K-4}$ bits from $i$ have nonnegative height gain. Their weight is at least $p$ times their length. The spacing count and the binomial bound give a fraction at most
+\[
+                 2^{-0.17K(1-h(p))+o(m)}.
+\]
+
+\textbf{Otherwise}, prescribe the word from $i$ to the end of the chosen interval. Its length $b=j-i+l$ fits in the available precision since $l\le0.83K+1$ and $V_0\ge2^{K-1}$ eventually. There are at most $2^{j-i+l h(\theta)+o(m)}$ words. The fraction is at most
+\[
+        2^{-l(1-h(\theta))+o(m)},\qquad
+        l\ge\frac{2K}{2/0.83+\kappa}-1 .
+\]
+Both exponents save more than $0.0082K$ before the $o(m)$ errors. The record and the terminal requirements were used on the same integer. Summing the alternatives proves \eqref{eq:rare}. \done
+
+The constants depend on a fixed $\kappa$. This proof gives no effective threshold for $m$ and no uniform rate as $\kappa$ tends to zero with $m$.
+
+\next{What true middle integers have to recover}\label{sec:annuli}
+Fix a length $d\le3m/4$. Take the roots of \eqref{eq:A} with separate labels $(v,w)$, $g=g_{v,w}$ and $f=f_v$. The final count is $|H|$. Write $B_s(n;d,\kappa)$ for the sum in Theorem~2 from the indicated root, counting each past separately. Theorem~8 gives $D_0'\le N2^{-0.0082\kappa m+o(m)}$.
+
+\topic{Corollary 9 \quad A test at every fixed resolution}
+\begin{equation}
+ \#\{n\in H:B_{1/2}(n;d,\kappa)\le0.004\kappa m\}
+               \le N2^{-0.0021\kappa m+o(m)}.                 \label{eq:single}
+\end{equation}
+Apply \eqref{eq:path} with $J\le N$. This estimate can be summed over every integer length $0\le d\le3m/4$ and any fixed finite collection of $\kappa$ values. The number of suffixes at a given length costs nothing beyond the original past mass.
+
+\topic{Repeated gains in separate ranges of trits}
+Consider $\kappa_i=1/(4\cdot1024^i)$ for $0\le i\le k$ with $k$ fixed. Each nonempty child of an interval in a single coordinate has relative size at least $1/5$. Indeed its integer count is either the floor or ceiling of a third of the parent count. Hence $b_{1/2}\le\log R_U\le\log 5$. From depth $A_{\kappa_{i+1}}$ to the leaf there are at most $\kappa_{i+1}m+O(1)$ remaining steps, using $\alpha>1$.
+
+Thus outside an exponentially small fraction of $S$, every member of $H$ must satisfy, for every $d$ above and every $i<k$,
+\begin{equation}
+ \sum_{A_{\kappa_i}\le j<A_{\kappa_{i+1}}} b_{1/2}(U_j(n))
+         >0.0017\kappa_i m .                               \label{eq:bands}
+\end{equation}
+Here $0.004-(\log 5)/1024>0.0017$. These are disjoint ranges of the \emph{same} low-trit tree at a fixed suffix length. Under failure of decay this retains almost all of $H$ along the subsequence. No estimate with an unbounded prescribed $k=k(m)$ is used.
+
+\next{How high can the suffix start?}\label{sec:cap}
+Take $d=\floor{0.75m}$, $t=L-d$, $\sigma=s_t/m$. At fixed $v$ the word $w$ on $[t,L)$ fixes $W_t$ and hence $\sigma$. To count its possible pasts we first need a uniform estimate on large entrance heights.
+
+\topic{Lemma 10 \quad Two bounds on the past}
+Put $\beta=0.933472$ and $b_*=0.513410$. Then
+\begin{align}
+ \#\{n\in S:\sigma\ge0.30\}&\le 2^{0.79118m+o(m)}, \label{eq:rise}\\
+ \#\{n\in S:\text{given }v,w\}&\le
+       2^{\beta(0.25+\sigma)m+o(m)}
+       \le 2^{b_*m+o(m)}\quad(\sigma<0.30).                 \label{eq:cap}
+\end{align}
+
+\textbf{Proof of \eqref{eq:rise}.} Use the four-block calculation of [1, pp.~12--15] with no later arc, but end the fourth block exactly at $t$. Set
+\[
+ B=t-m,\qquad a_0=m-3B,\qquad D_0=a_0+4B=t.
+\]
+Here $a_0=m/4+O(1)$ is nonnegative eventually. Take Bernoulli parameter $\tau=0.6309297$ on the parity bits. Write
+\[
+ h_*=-p\log\tau-(1-p)\log(1-\tau),\qquad
+ \zeta=p\log(\tau/(1-\tau))>0.48807.
+\]
+Every such word has weight $\tau^{W_t}(1-\tau)^{t-W_t}=2^{-h_*t+\zeta\sigma m}$. Keeping the excess $\zeta\sigma m$ improves the count.
+
+Impose survival at $a_0$ and the four block ends. In [1, Lemma~10] the spacing argument needs $D_0-P-B=m-P\ge0$ at each block start $P$ and $\alpha W_{P+B}\ge P+B$. Both hold here. With no later coordinate, the two product exponents in that proof are bounded by $P-m+(m-P)-\eta m$ and $D_0-m-\alpha W_{P+B}-\eta m$, respectively. Thus the same sparse sampling bound holds for this choice of $a_0$.
+
+\next{How many pasts feed one word?}\label{sec:cap2}
+\topic{Completion of Lemma 10}
+The initial segment contributes Fourier modulus at most one. The prefactor is $2^{m-D_0}=2^{-B}$. Apply the three sparse fourth moments and one complete binary moment of [1, p.~15], then divide by the lower bound on the weight from p.~\pageref{sec:cap}. With $c_s=0.000788729$, $c_2=0.000005324$, the log count in \eqref{eq:rise} is bounded, up to $o(m)$, by
+\begin{align*}
+ &h_*a_0+\left(4h_*-1+(3c_s+c_2)/4\right)B-0.30\zeta m\\
+ &\qquad\le 0.949956a_0+3\beta B-0.30\zeta m<0.79118m .
+\end{align*}
+The first inequality uses $h_*$ itself in the block coefficient. Rounding $a_0,B$ costs $O(1)$. Summing over weights costs only a polynomial.
+
+\textbf{Proof of \eqref{eq:cap}.} We adapt [1, Theorem~9] to one prescription \emph{before} $L$. Put $K=\floor{d-s_t}$, so $K\ge0.45m-O(1)$. This time use $B=\floor{(m-K)/3}$, $a_0=m-K-3B$ and $D_0=a_0+4B\le0.734m+O(1)<t$. The prescribed word fixes $T^t n/2^d\bmod1$. Since the minimum height up to $t$ is zero, the affine formula on p.~\pageref{sec:cuts} traps $3^{W_t}n/2^L$ within $O(m)2^{-K}$ of a fixed point modulo one.
+
+Use the positive majorant of [1, p.~12] on this arc. With denominator $2^{4m}$, the nonzero later coordinate in its spacing proof has 2-adic valuation at most $4m-L+K-\eta m\le4m-t-\eta m$. This is strictly below the early coordinate's valuation. In the case without an integer wrap the log product bound is $d-s_t-m+(m-K-P)-\eta m\le1-\eta m$. The wrap and early-only cases are unchanged.
+
+Thus the time separation and product estimates still hold. With the same four moments the log count is at most $\beta(m-K)+o(m)$. As $m-K=(0.25+\sigma)m+O(1)$ and $0.55\beta<b_*$, this proves the claim. \done
+
+\next{Many suffixes in the same class}\label{sec:many}
+Suppose exponential decay fails. Fix the finite list of resolutions in Corollary~9. Remove the exceptional rows in that corollary and \eqref{eq:rise} and take a largest refined class among the remaining rows. Write $V_*$ for this subset of its original class $V$. By \eqref{eq:known} and Lemma~10,
+\[
+             |V_*|=N2^{-o(m)},\qquad
+             \max_w\#\{n\in V_*:w(n)=w\}\le2^{b_*m+o(m)} .
+\]
+Here $w(n)$ denotes the last $d=\floor{0.75m}$ past bits. All rows satisfy \eqref{eq:bands} at every length and resolution indicated there.
+
+\topic{Theorem 11 \quad The same table across selections}
+On this subsequence there is one feasible table $\calT$ in the band on p.~\pageref{sec:target}, and a nonempty family of triples $(U,n,n')$, where $U$ is a selection of $\ceil{m/20}$ positions. The two rows in $V_*$ agree on $U$, have this table and $Z\ne Z'$, pass the exclusions of [1, Eq.~(23)] and avoid \eqref{eq:trim}. Use separate copies of $V_*$ for the left and right rows. On \emph{each} side the following hold.
+\begin{enumerate}
+\item A fraction at least $2^{-o(m)}$ of all selections occur. Each occurring selection has at least $N2^{-o(m)}$ active rows. Each active suffix at this selection contains at least $2^{0.0419m}$ active rows.
+\item For each active $(U,n)$ there are at least $N2^{-rDm-o(m)}$ different partners in that selection. At most $2^{(1-r)b_*m+o(m)}$ of them have any one suffix.
+\item Every active row occurs for at least a $2^{-o(m)}$ fraction of all selections and has at least $N2^{-Cm-o(m)}$ different partners in total.
+\end{enumerate}
+
+Here a row or suffix is active if it occurs in the retained family, with the specified selection when one is given. On the right the table is read in its original orientation. Both exact middle integers and the terminal test are preserved each time a pair occurs.
+
+\next{Keeping both rows in the count}\label{sec:weight}
+\topic{Proof of Theorem 11}
+Write $M_b=\binom m{\ceil{m/20}}$. Draw $U$ uniformly. Apply [1, Theorem~5 and Corollary~8] to $V_*$. Their proofs use the common labels, the size and the original multiplicity bounds, all valid on this subset. In addition, apply the projection estimate [1, Lemma~3] inside the partition by $w$. The continuation identifies the row in this class by [1, Lemma~1]. For almost all $U$, discard $o(|V_*|)$ rows so that each remaining row shares its selected letters with at most $2^{(1-r)b_*m+o(m)}$ rows of its suffix. This uses the average over suffixes weighted by their sizes. Make this deletion before subdividing the selected cells.
+
+As in [1, pp.~7--9], keep typical selected counts and subdivide each cell by at most $\ceil{\sqrt m}$ extra letters. Apart from negligible mass the resulting parts $P$ have $|P|\ge N2^{-rDm-o(m)}$. Within each good part almost every ordered pair satisfies the agreement band and has different terminal integers. The band follows from the variance and entropy bounds there. Terminal multiplicity after projection is exponentially smaller than $|P|$ by [1, Lemma~4].
+
+For each such pair put mass
+\begin{equation}
+           \mu(U,n,n')=\frac{1}{M_b\,|V_*|\,|P|}.             \label{eq:mass}
+\end{equation}
+Discard all other triples. This leaves mass $1-o(1)$. For either side the marginal of $(U,n)$ is at most $1/(M_b|V_*|)$. Each individual triple has mass at most $2^{rDm+o(m)}/(M_bN^2)$. For a given pair, summing over $U$ and using [1, Theorem~12] gives
+\begin{equation}
+                 \sum_U\mu(U,n,n')\le 2^{Cm+o(m)}/N^2 .     \label{eq:perpair}
+\end{equation}
+These are upper bounds, so deleting further triples preserves them.
+
+\next{Simultaneous deletion of small families}\label{sec:delete}
+\topic{Proof of Theorem 11, continued}
+The exclusions in [1, Eq.~(23)] cost exponentially little mass. Indeed the estimates on pp.~17 and 19 there bound the discarded count averaged over $U$ by $N^2 2^{-rDm-\Omega(m)}$ for fixed positive tolerance and a fixed bound on the number of intervals. Use the individual triple bound on p.~\pageref{sec:weight}. Likewise \eqref{eq:trim} and \eqref{eq:perpair} remove exponentially little mass, even summed over all tables. The scores here are those for the full class $V$, computed before any deletions. Pigeonhole the $2^{o(m)}$ tables to retain one with mass $2^{-o(m)}$.
+
+Choose a positive $\eps=\eps_m\to0$ sufficiently slowly that $2^{\eps m}$ dominates the subexponential error factors, including the reciprocal of this mass, by a factor tending to infinity. On both sides keep repeating any applicable deletion below, deleting all current triples incident to that item.
+\begin{itemize}
+\item Remove a selection with fewer than $N2^{-\eps m}$ active rows, or a row with fewer than $M_b2^{-\eps m}$ active selections.
+\item At a given selection, remove a suffix with fewer than $2^{0.0419m}$ active rows, or a row with fewer than $N2^{-rDm-\eps m}$ partners there.
+\item Remove a row with fewer than $N2^{-Cm-\eps m}$ distinct partners over all selections.
+\end{itemize}
+
+Each item is deleted at most once. The first line costs at most $2^{-\eps m+o(m)}$ by the $(U,n)$ marginal, summing over $M_b$ selections or at most $N$ rows. For the suffix test the cost is at most $2^{(0.75+0.0419)m}/|V_*|$, exponentially small by \eqref{eq:known}. For the other two tests multiply the thresholds by the individual triple or pair bound and sum over at most $M_b N$ or $N$ items respectively. Each costs at most $2^{-\eps m+o(m)}$.
+
+The process therefore ends with mass $2^{-o(m)}$. Each selection has mass at most $1/M_b$. The surviving triples have all the asserted properties. \done
+
+\next{Counting the ordered suffix pairs}\label{sec:pairsuffix}
+\topic{Corollary 12 \quad A bound for one selection and one table}
+If decay fails, in the \emph{same} table of Theorem~11, for each retained selection on each side there are at least
+\begin{itemize}
+\item $2^{0.2785m}$ active suffixes, each on at least $2^{0.0419m}$ active rows,
+\item $2^{0.2053m}$ different partner suffixes for each active row,
+\item $2^{0.4838m}$ different ordered suffix pairs overall.
+\end{itemize}
+
+\textbf{Proof.} Put $\lambda_m=(\log N)/m$. Divide the active row count by \eqref{eq:cap} and the partner count by the projected cap in Theorem~11. The lower exponents, up to $o(1)$, are
+\begin{align*}
+ \lambda_m-b_* &\ge 0.27852428-o(1),\\
+ \lambda_m-rD-(1-r)b_* &\ge 0.20530173-o(1).
+\end{align*}
+Here $r=0.05+o(1)$ and $D<1.977861$. Take one row for each active suffix and multiply the two bounds. One may even exclude a partner with that very same suffix at a cost of one choice per row. \done
+
+Across all selections each row needs at least $2^{(\lambda_m-C-b_*)m-o(m)}$ partner suffixes. For the homogeneous example on p.~\pageref{sec:typical} this gives at least $2^{0.5518m}$ ordered suffix pairs in total. The extra test of Corollary~6 may then be imposed at all indicated lengths using Lemma~7 and \eqref{eq:perpair}.
+
+\topic{An upper bound in terms of occupied suffix pairs}
+Let $K_U$ count different ordered suffix pairs among triples of this table after the projection test. Each such pair contributes at most $2^{(2-r)b_*m+o(m)}$ ordered row pairs at $U$, by fixing the first row and using the projected cap on the second. Thus a mean of $K_U$ below
+\[
+              2^{[2\lambda_m-rD-(2-r)b_*-\eta]m}
+\]
+for some fixed $\eta>0$ uniformly in the remaining tables and large classes would contradict Theorem~11. The number of formally possible ordered suffix pairs is still as large as $2^{1.5m+O(1)}$.
+
+\next{When one suffix pair has many witnesses}\label{sec:repeat}
+A shorter suffix has fewer possible values. For $\ell\le d$ write $w_\ell(n)$ for the last $\ell$ past bits. At fixed $U,\calT$ group the retained ordered pairs by
+\[
+                        (w_\ell(n), w_\ell(n')) .
+\]
+All four histories in a repetition use one table, including its two margins. Both ordered pairs must pass all positions in $U$. Each pair has unequal final integers.
+
+\topic{Corollary 13 \quad A second necessary count}
+With $\ell=\floor{0.74m}$, at every occurring $U$ in Theorem~11, all but an exponentially small fraction of the retained pairs have at least $2^{0.00497m}$ witnesses in their group, counting themselves.
+
+\textbf{Proof.} Multiplying the two lower bounds in Theorem~11 gives
+\begin{equation}
+ \#\{(n,n'):(U,n,n')\text{ retained}\}
+      \ge N^2 2^{-rDm-o(m)}\ge 2^{1.48497551m-o(m)}.       \label{eq:witness}
+\end{equation}
+At most $2^{2\ell}$ groups are available. The small ones together have at most $2^{1.48497m}$ pairs. The strict difference of exponents proves the claim. The two pairs in a repetition may share one start. \done
+
+\topic{Exact arithmetic for the repetition}
+For two left rows with the same word of weight $a$, let $X,\widetilde X$ be their states at $L-\ell$. Then for some integer $j$,
+\[
+ \widetilde X-X=2^\ell j,\qquad
+ \widetilde Y-Y=3^a j .
+\]
+The first equality is equivalent to the word match, and the second follows by composition. In the common label $j\ne0$ for distinct rows by middle injectivity. One also has $2^{\floor{(\log m)^2}}\mid j$ by the common middle residue. Both relations hold on the right with that side's own weight and integer. Divisibility of the middle difference alone would omit the entrance test.
+
+\next{Four different starts at one selection}\label{sec:grid}
+\topic{Theorem 14 \quad Rectangles of exact joins}
+If decay fails, the class and table of Theorem~11 admit, for at least a $2^{-o(m)}$ fraction of selections $U$, at least $2^{1.49097m}$ ordered quadruples of distinct starts $(n_1,n_2,n'_1,n'_2)$ such that
+\begin{itemize}
+\item $w_\ell(n_1)=w_\ell(n_2)$ and $w_\ell(n'_1)=w_\ell(n'_2)$ for $\ell=\floor{0.69m}$,
+\item all four triples $(U,n_i,n'_j)$ are retained in Theorem~11.
+\end{itemize}
+Each cross pair therefore has different terminal integers. Two starts on the same side may have the same terminal integer.
+
+\textbf{Proof.} Keep the original parts $P$ and masses \eqref{eq:mass}. For a fixed $U,P$, divide each side by $w_\ell$ and write $a,b$ for two group sizes and $\rho$ for the fraction of their $ab$ edges retained. Ignore groups smaller than $|P|2^{-\ell-\eps_m m}$ on either side, taking $\eps_m\to0$ sufficiently slowly. They account for at most a $2^{-\eps_m m}$ fraction of vertices per side. Each retained group has at least $2^{0.003m}$ rows since
+\[
+              |P|\ge N2^{-rDm-o(m)}\ge 2^{0.69304123m-o(m)}.
+\]
+Also ignore blocks with $\rho<2^{-\eps_m m}$. By \eqref{eq:mass} the combined cost is at most $3\cdot 2^{-\eps_m m}$. Thus mass $2^{-o(m)}$ remains. Since any selection has mass at most $1/M_b$, at least $M_b2^{-o(m)}$ selections each have mass at least $2^{-o(m)}/M_b$. Each has at least $N^2 2^{-rDm-o(m)}$ edges in these blocks.
+
+Two applications of Cauchy--Schwarz in one block give at least $\rho^4 a^2b^2$ ordered rectangles with repetitions, by squaring common neighbor counts. Repeated vertices cost at most $ab(a+b)$, negligible here. A cross coincidence is impossible since all edges have unequal ends. Dividing by $\rho ab$ gives at least $N^2 2^{-2rDm-2\ell-o(m)}$ rectangles per edge on average. Blocks have disjoint edge sets. Summation gives at least $N^4 2^{-3rDm-2\ell-o(m)}$ rectangles, proving the claim. \done
+
+\next{The complete middle intervals}\label{sec:data}
+For every integer $10\le m\le24$ enumerate $S$. For each occupied past weight $v$, independently iterate \emph{all} $y\in J_v$ for $2m$ further steps to test the continuation weight and floor. Count states separately at different $v$. These are the single-row tests of p.~\pageref{sec:prog} with the empty suffix, now compared to the root with no trits fixed.
+
+The census covers 939,146,548 candidate integers counted with their weight labels, 102,905 surviving pasts and 23,824 exact joins. Let
+\[
+      D_{\rm root}=\sum_v |S_v|\,
+          \frac{\#\{y\in J_v:f_v(y)=1\}}{|J_v|},
+          \qquad S_v=\{n\in S:W_L=v\}.
+\]
+The chart plots $|H|/D_{\rm root}$. Each quotient uses the full integer interval with its actual endpoints. The horizontal reference is one.
+\fig{1}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $N$ & $D_{\rm root}$ & $|H|$ & $\log(|H|/D_{\rm root})$\\\midrule
+20&3,497&749.07&739&$-0.01952$\\
+21&8,654&1,903.16&1,874&$-0.02227$\\
+22&14,123&3,181.39&3,159&$-0.01019$\\
+23&25,876&5,962.68&6,039&$+0.01835$\\
+24&45,121&10,612.60&10,864&$+0.03378$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are finite comparisons. No extrapolation of the logarithm is used in a proof.
+
+\next{Why individual gains look much larger}\label{sec:drift}
+Use $m=24$ and the single weight $v=31$. There are 14,902 eligible pasts and 3,551 successful joins. The chart accumulates the raw $\log R_U$ and the net $b_0(U)$ along paths weighted by those successful joins. The dark line is $\log(D^{(a)}/D^{(0)})$ from the entire partition.
+\fig{2}
+
+The net path mean reaches $-1.911$ bits at depth 12 and recovers to $+0.01954$ at the leaves. The raw mean finishes at $+2.052$ bits. The difference has an exact explanation. In a single root let $\pi_a(U)=J_U/J$ be the law of cells under successful joins and $\rho_a(U)=D_U/D^{(a)}$ the law under the averaged count. Then
+\begin{equation}
+ \mathbb E_{\rm join}\sum_{j<a}b_0(U_j)
+    =\log(D^{(a)}/D^{(0)})-\KL(\pi_a\|\rho_a).                \label{eq:KL}
+\end{equation}
+Indeed take the expectation of $\log(d_i/h_i)$ through depth $a$ and telescope. Here $\KL$ is ordinary relative entropy in bits. At a singleton partition the two laws coincide.
+
+Thus the trough partly reflects conditioning on later success. It cannot by itself establish cancellation of the signed terms in \eqref{eq:tel}. The latter use all cells with positive averaged mass, including those with no exact joins.
+
+\next{Pair counts and the selection of tables}\label{sec:pairdata}
+For $10\le m\le16$ use a single continuation window, equal $v$, equal four-letter histograms and different terminal integers. The reduced labels keep the finite population nonempty. The counts below are ordered. The individual-table file covers all 139 weight and table combinations with at least one genuine pair. The pooled file includes \emph{all} joint tables, including zero-hit tables.
+
+\topic{A direct calculation for the pooled test}
+For each $v$, compute the sum of squared counts over histograms, less the sum of squared counts over histogram and terminal integer. Use either all candidate $y\in J_v$ or the past multiset of $Y$. The former count, multiplied by $(|S_v|/|J_v|)^2$, gives the averaged count. Repeat with the letter at a selected position included in the grouping. Average over all $m$ positions, since here $\ceil{m/20}=1$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Before selection}&\multicolumn{2}{c}{Mean after one position}\\
+$m$ & Averaged & Exact & Averaged & Exact\\\midrule
+12&0.778&4&0.230&1.000\\
+14&12.028&12&3.467&2.714\\
+15&24.352&14&6.942&3.733\\
+16&120.735&118&34.115&31.125\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{What happens if we pick only successful tables?}
+At $m=16$ the 110 successful ordered tables contain 118 pairs. Summing the averaged counts over just those tables gives $0.15039$, whereas over all tables it gives $120.735$. This difference follows from selecting the tables using their outcomes. Large log ratios on the selected tables cannot be read as typical arithmetic bias.
+
+The paired file retains all 16 entries of each successful table. The separate pooled calculation provides a check on weighting both before and after selection. Neither small experiment uses the growing modulus of the asymptotic statement.
+
+\next{Repeating the same pair of suffixes}\label{sec:suffixdata}
+Use the one-window labels of p.~\pageref{sec:pairdata} for every $10\le m\le24$. Enumerate all $U$ of size $\ceil{m/20}$. A witness is an ordered pair of starts of $H$ with common $v$, equal continuation histograms, different terminal integers and matching letters on $U$. Record its full $4$-by-$4$ table. A pair passing several selections counts once for each.
+
+For two distinct witnesses at the same $(v,\calT,U)$ let $l$ be the smaller of the common past suffix lengths on their left and right rows. Write $l_{\max}$ for its maximum, and $l_4$ for the maximum when the four starts must be distinct. Testing two disjoint edges already gives an upper bound on the possible length in a rectangle. The other two edges would impose further restrictions.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $\floor{0.74m}$ & Witnesses & Occupied $(v,\calT,U)$ & $l_{\max}$ & $l_4$\\\midrule
+20 & 14 & 17,596 & 17,000 & 8 & 1\\
+21 & 15 & 208,732 & 200,560 & 10 & 6\\
+22 & 16 & 643,050 & 617,125 & 10 & 4\\
+23 & 17 & 2,180,422 & 2,093,250 & 11 & 6\\
+24 & 17 & 7,150,970 & 6,835,685 & 15 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\callout{Across all 15 shells, the 10,210,330 witnesses have different keys $(m,v,\calT,U,w_\ell,w'_\ell)$ at $\ell=\floor{0.74m}$. No two disjoint witnesses reach $\floor{0.69m}$ either. At $m=24$, the disjoint maximum is six steps and the rectangle test asks for sixteen.}
+
+Some suffixes already recur. For $m=24$ the 10,864 rows give 10,546 different $(v,w_{17})$ values. The scarcity appears after matching the continuation data too. There are few witnesses in most occupied cells, so these finite exclusions do not imply the uniform estimate.
+
+The computation compares full past words for pairs of witnesses, requiring an intersection of their selections. An independent check uses the entrance residues on p.~\pageref{sec:repeat}. The file \texttt{suffixes} records the two maxima as \texttt{longest} and \texttt{disjoint}, with $-1$ for an empty comparison.
+
+\next{Two remaining estimates}\label{sec:remaining}
+\topic{Corollary 15 \quad A sufficient condition directly at $Y$}
+Use the empty past suffix, $\kappa=1/4$, and the starting depth $A_{1/4}(v)$ for each $v$. For each stratum let $\Gamma_v$ denote the right side of \eqref{eq:tel} at that depth, with value $-\infty$ for no joins. A sufficient estimate is, for some $\eta>0$,
+\begin{equation}
+ \boxed{\quad\max_v\Gamma_v\ \le\ (0.00205-\eta)m
+                     \quad\text{eventually}.\quad}          \label{eq:last}
+\end{equation}
+Indeed Theorem~8 gives $D^{(A_{1/4})}\le |S_v|2^{-0.00205m+o(m)}$. Sum \eqref{eq:tel} in count units, then use \eqref{eq:known}. It suffices to use the same bound on the log of the ratio after pooling the starting and final counts. Alternatively, one may use any fixed allowed suffix length and pool all labelled cells.
+
+\topic{A sufficient test for Equation (23) of [1]}
+In the chosen interval of Theorem~5 use \eqref{eq:tel} in two coordinates. If the sum there is at most $(0.0053-\eta)m$ uniformly over the indicated classes and tables, then \eqref{eq:base} gives \eqref{eq:target} for large $m$ with any fixed $0<\delta<\eta$. The result for all $A_{\calT}$ would imply the required estimate for $A_{\calT}^{\circ}$. Theorem~5 already removes pairs with small path scores.
+
+\topic{A sufficient estimate using exact rectangles}
+For $|V|\ge N2^{-\eta m}$ and feasible $\calT$ in the band take all ordered quadruples $Q'$ of distinct rows satisfying the suffix and cross-pair conditions on p.~\pageref{sec:grid}, before selection and deletion. Require the same $\calT$ and different ends on each cross pair. Let $c_4(Q')$ count positions with all four letters identical. Put $b=\ceil{m/20}$ and $\ell=\floor{0.69m}$. It would suffice, for some fixed $\eta>0$, to prove uniformly
+\begin{equation}
+  \boxed{\quad \sum_{Q'} \frac{\binom{c_4(Q')}{b}}{\binom mb}
+                     \le N^4\,2^{-3rDm-2\ell-\eta m} .\quad} \label{eq:rect}
+\end{equation}
+The left side is the mean count over $U$. Theorem~14 forces the reverse bound with $o(m)$ in place of $\eta m$ on a subsequence if decay fails.
+
+\topic{Why the sign is still a problem}
+The factor $R_U-1$ in \eqref{eq:R} pairs two deviations from child volumes. Bounding them separately loses their sign. An artificial tree retaining the same one of three equal children on both sides has $R_U=3$ throughout its active path. The missing estimate concerns the actual integers. Neither \eqref{eq:last} nor \eqref{eq:rect} has been proved. Full exponential decay remains open.
+
+\next{Verification and sources}\label{sec:sources}
+\topic{Reproduction}
+From the repository root with Python 3.10+, a C++17 compiler supporting unsigned 128-bit integers, ReportLab and pdf\LaTeX{}, run
+\begin{quote}\small\ttfamily
+make check-middle-trits\\
+make reproduce-middle-trits\\
+make middle-trits
+\end{quote}
+The scanner uses integer powers for eligibility. It evaluates candidate integers in blocks of up to 12 parities. For a full block a lift by $2^{12}$ increases its endpoint by $3^{\#\mathrm{ones}}$. The low bits therefore suffice for the local tests. The last short block uses only its weights. The scanner combines residue counts from the leaves up, preserving all candidates in parents even when some children contain no past.
+
+\topic{Reading the tables}
+Five tables are stored under \texttt{data/middle\_trits\_*}.
+\begin{itemize}
+\item \texttt{shells} pools over weights. Its quantiles are order statistics of $B_{1/2}$, with zero-based index $\floor{q(|H|-1)}$.
+\item \texttt{levels} gives $D^{(a)}$ as \texttt{smooth} and its restriction to $J_U>0$ as \texttt{exposure}. The last three columns are true-join means of $b_1,b_{1/2},b_0$ for the step out of that depth. Zero is used at leaves and for no joins.
+\item \texttt{pairs} uses row-major tables with the first parity as the low bit. \texttt{pooled} gives all-table totals. Hit counts sum over positions, so divide by $m$ for the selected mean. The \texttt{suffixes} table is described on p.~\pageref{sec:suffixdata}.
+\end{itemize}
+Direct iteration checks shells, candidate residues and pair tables through $m=14$. Entrance residues verify the suffix test through $m=24$. Rational log enclosures check the rate comparisons. Logs, averaged counts and scores in the CSV files are rounded for display.
+
+\topic{Sources}
+{\small
+[1] \refp{joint-selections}{One pair across many selections}, Theorems 5, 9 and 12, Corollary 14.
+
+[2] \refp{continuation}{Signed changes on one history}, Lemmas 1 and 6 and Theorem 4.
+
+[3] \refp{conditional-h}{The conditional law in H}, Theorems 1--2 on quotient transitions.
+
+[4] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.}
+\end{document}
