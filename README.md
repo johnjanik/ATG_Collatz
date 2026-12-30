@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Intermediate agreement in Collatz histories
+
+[**Intermediate agreement in Collatz histories** · 29-page PDF](output/pdf/intermediate.pdf) · [Preregistration at 32f1336](https://github.com/johnjanik/ATG_Collatz/blob/32f1336a0171132f97297a16c89a9eb2c65676e8/note/intermediate-preregistration.md) · [LaTeX](note/intermediate.tex) · [Data guide and seven tables](note/intermediate-data.md) · [Checks](src/check_intermediate.py)
+
+This follows [Equation (27), p. 29 of *Which high-weight histories recur?*](output/pdf/address-population.pdf#page=29). **Exponential decay of $B_m/|S|$ remains open.** It now suffices to bound weighted pairs agreeing on $0.256m\le A<0.745m$ whole letters outside a shared parity block. The allowed growth exponent increases from $0.00387434\ldots$ to $0.004729$.
+
+* [Pages 3–7](output/pdf/intermediate.pdf#page=3) report all five preregistered predictions. All held at $m=29,30,32$. Across the 24 blocks the largest original normalized count was $0.714740$. At 32 the last-block excess over uniform letters fell from $6.68\%$ to $0.0194\%$ after conditioning the two prefixes on remaining eligible. Both comparisons fix the observed number of distant matches.
+* [Theorem 3, pp. 11–14](output/pdf/intermediate.pdf#page=11) proves the part with $A\ge0.788m$ is at most $2^{-0.00137m+o(m)}$. The bound for the full count is still too large. [Theorem 6, pp. 15–21](output/pdf/intermediate.pdf#page=15) proves the narrower sufficient condition by weighting the selected lists and bounding their entropy.
+* [Theorem 10 and Corollary 11, pp. 22–24](output/pdf/intermediate.pdf#page=22) bound the loss from repeated deletion by $|S|2^{-0.00313428m+o(m)}$ at the stated threshold. Each remaining start has at least $2^{0.45550m}$ partners in one block for large $m$. They must be distant from it at both the input and the exact terminal integer.
+* [Theorem 12, pp. 25–27](output/pdf/intermediate.pdf#page=25) bounds the eligible population in each matching word before deletion. The exploratory calculation rules out even a first-round survivor in all eight blocks at $m=38,40$. This is a finite degree test. The asymptotic error in the deletion bound can still cover the whole high set at these lengths. [Page 28](output/pdf/intermediate.pdf#page=28) identifies the remaining joint test and an equivalent question on high starts.
+
+Run `make check-intermediate` to check the results, `make reproduce-intermediate` for both complete scans or `make intermediate` to build the paper.
+
 ## Which high-weight histories recur?
 
 [**Which high-weight histories recur?** · 30-page PDF](output/pdf/address-population.pdf) · [Preregistration at 7240a87](https://github.com/johnjanik/ATG_Collatz/blob/7240a87653c99fc04efd8eee14b37c145bfca1ac/note/address-population-preregistration.md) · [LaTeX](note/address-population.tex) · [Data guide and nine tables](note/address-population-data.md) · [Checks](src/check_address_population.py)

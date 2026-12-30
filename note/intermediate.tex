@@ -1,0 +1,703 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Intermediate agreement in Collatz histories},pdfsubject={Weighted pairs and a common population of starts}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Intermediate agreement in Collatz histories}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/intermediate-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/8ee2da79576c5b0f50f2d8f700bd15c51903a227/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rate}{0.79193428}
+\newcommand{\old}{K_j^{\rm mid}}
+\newcommand{\full}{K_j^{\rm all}}
+\newcommand{\band}{K_j^{\rm cen}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/32f1336a0171132f97297a16c89a9eb2c65676e8/note/intermediate-preregistration.md}{preregistration}}
+{\sffamily\bfseries\color{sea}ARITHMETIC TENSOR GEOMETRY\quad / \quad RESEARCH NOTE\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{29}\selectfont
+Intermediate agreement in Collatz histories\par}
+\vspace{3pt}
+{\sffamily\large\color{slate}Which pairs can keep a high-weight population alive?\par}
+\vspace{8pt}
+
+Equation (27) in [1, p.~29] asks for a growth bound on pairs that match one full block and many letters elsewhere. We can now discard two further ranges of agreement for the decay problem and allow more growth on what remains. \textbf{Exponential decay of $B_m/|S|$ is still open.}
+
+\callout{\textbf{Main result, pp.~\pageref{sec:main}--\pageref{sec:coreproof}.} Fix the matching block. Count only agreements on whole letters outside it, in the interval $0.256m\le A<0.745m$. A growth rate below $0.004729$ for the normalized weighted count suffices. The old target was $0.00387435$ after rounding up. The same argument bounds how many high-weight starts repeated deletion can remove.}
+
+If exponential decay fails, then along a subsequence there is a population of size $|S|2^{-o(m)}$ in which every start has at least $2^{0.45550m}$ distinct partners. For each start, one fixed block works against all its partners. They must be far from that start both initially and at the exact terminal integer.
+
+\topic{What the numerical tests found}
+All five predictions in the \pre{} held. At $m=32$, pairs in the final block showed a $6.68\%$ excess over a uniform reference. Requiring both random prefixes to have enough steps left to reach the weight threshold reduced the excess to $0.0194\%$. This explains most of the observed difference at these sizes. It gives no uniform error estimate.
+
+In a separate calculation at $m=38,40$, no eligible start reached the deletion threshold in any block. At 40 the upper bound is $1.023720$ against a threshold above $1.045070$. Theorem~12 gives the finite test. Its individual bound has a factor that grows with the number of selected letters. Its population bound avoids that factor.
+
+\topic{Guide to the results}
+Pages~\pageref{sec:plan}--\pageref{sec:lawpic} report the registered experiment. Pages~\pageref{sec:spectrum}--\pageref{sec:large} give exact upper bounds on larger finite shells. Pages~\pageref{sec:raw}--\pageref{sec:rawproof} bound the original count for all large lengths, with a substantial gap in the exponent. Page~\pageref{sec:open} states the remaining tests. The analysis retains the actual integer histories throughout.
+
+\next{Which pairs enter Equation (27)?}\label{sec:setup}
+All logarithms are binary except $\ln$. Use $T(x)=x/2$ for even inputs and $(3x+1)/2$ for odd inputs, continuing through 1. Let $X_i=T^i n$, $W_i$ count odd inputs before $i$, $\alpha=\log 3$, $s_i=\alpha W_i-i$ and $\theta=2/\alpha-0.7$. On $2^m\le n<2^{m+1}$ put
+\begin{align*}
+ S &=\{n:\min_{i\le 2m}s_i\ge0,\ 5W_{2m}<7m\},\quad N=|S|,\\
+ k &=\ceil{2m\theta},\quad \calB=\{n\in S:W_{4m}-W_{2m}\ge k\},\quad B_m=|\calB|,\\
+ D&=-\min_{i\le4m}s_i/m,\qquad H=\{n\in\calB:D\le0.74\}.
+\end{align*}
+Write $Y=X_{2m}$ and $Z=X_{4m}$. The bounds from [1, Eq.~(1)] are
+\begin{equation}
+   N\ge 2^{\rate m-o(m)},\qquad |\calB\setminus H|\le2^{0.78316m+o(m)}. \label{eq:prior}
+\end{equation}
+The next $2m$ parities starting at $Y$ form $m$ consecutive two-bit letters. For $j=0,\ldots,7$ take block $[a_j,a_{j+1})$ in these \emph{bits}, with $a_j=\floor{2mj/8}$ and $a_8=2m$. Write $a=a_j$, $\ell=a_{j+1}-a_j$. Define
+\[
+ V_j=\{n\in S:W_{2m+a}-W_{2m}+2m-a\ge k\}.
+\]
+Two rows match the block if $X_{2m+a}\equiv X'_{2m+a}\pmod{2^\ell}$. This is equivalent to the same $\ell$ parities. At every depth the two input lifts change the next state by an odd number, giving opposite next parities. The pair is \emph{distant} if
+\begin{equation}
+               |n-n'|>2^{0.47m},\qquad |Z-Z'|>2^{0.25m}.     \label{eq:far}
+\end{equation}
+Write $L=\floor{a/2}+m-\ceil{(a+\ell)/2}$ for the number of whole letters outside the block. A letter crossing either boundary is omitted. Here $L=0.875m+O(1)$.
+
+\next{The kernel and the preregistration}\label{sec:plan}
+Let $A$ count agreements on those $L$ letters. Take $b=\ceil{m/20}$ and set
+\begin{equation}
+              w(A)=4^b\binom A b\Big/\binom L b .             \label{eq:w}
+\end{equation}
+A uniform $b$-set $U$ of the $L$ letters gives the same ordered list for both rows with probability $4^{-b}w(A)$. For $P\subseteq V_j$ and an interval $I$ define
+\begin{equation}
+ K_j(P,I)=\frac{2^\ell}{N^2}
+ \sum_{\substack{n,n'\in P\ \mathrm{matching\ block}\ j\\
+             \mathrm{distant},\ A/m\in I}} w(A).               \label{eq:K}
+\end{equation}
+Pairs are ordered. The denominator remains $N^2$ for every subset. Use
+\[
+ \old=K_j(V_j,[0.237,0.8)),\qquad \band=K_j(V_j,[0.256,0.745)).
+\]
+Let $K_j^{\rm far}$ use all distant matches in $V_j$ with unit weight. Let $\full$ use $w$ on \emph{all} matches in $V_j$, including the diagonal and close pairs. Then $\band\le\old\le\full$.
+
+\topic{Design fixed at commit 32f1336}
+The study used all eight blocks of the complete shells $m=29,30,32$. Previously reported counts at $20,24,28$ served as checks. The working hypothesis is $\max_j\old\le 2^{o(m)}$. We forecast that a visible last-block excess would largely disappear after accounting for the two prefix weight restrictions. The five numerical predictions and their thresholds are scored on pp.~\pageref{sec:data}--\pageref{sec:comparison}.
+
+The upper bounds at larger lengths, the narrower interval and the analytic improvements are subsequent work. The registered comparisons use the original interval throughout.
+
+\next{Two reference distributions}\label{sec:reference}
+Under the first reference all $L$ outside letters in each word are independent uniform draws. Then $A\sim\operatorname{Bin}(L,1/4)$. In the second reference draw two independent fair bit words, conditioning each on eligibility at the block. A common block is independent of both outside words in this model.
+
+\topic{Proposition 1 \quad Exact finite law under eligibility}
+Let $p=\floor{a/2}$, $r=k+a-2m$ and $T(d,h)=\sum_{v\ge h}\binom dv$ with impossible terms zero. If $C$ is the number of agreeing whole letters before the block, then
+\begin{equation}
+ \E\binom Cs=
+ \frac{\binom ps}{T(a,r)^2}
+      \sum_{h=0}^{2s}\binom{2s}h T(a-2s,r-h)^2 .                \label{eq:ref}
+\end{equation}
+The law of $A$ follows by binomial inversion and addition of an independent $\operatorname{Bin}(L-p,1/4)$ variable.
+
+\textbf{Proof.} Fix $s$ common positions and their $2s$ bits, of weight $h$. Both residual prefixes must supply $r-h$ ones. Their choices multiply. If $a$ is odd the single remaining boundary bit counts toward this test even though its letter cannot enter $C$. Sum over positions and bit patterns. Extract the coefficient of $z^c$ in $\E z^C=\sum_s\E\binom Cs(z-1)^s$. The whole letters after the block are unrestricted. \done
+
+\topic{How we compare with arithmetic}
+For each reference $i=0,V$ let $p_i=\E_i[w(A)\mathbf1_{[0.237,0.8)}(A/m)]$. We use
+\[
+                    R_i=\old/(K_j^{\rm far}p_i).
+\]
+Thus both comparisons fix the actual number of distant pairs. They impose no distance condition on the reference words. The uniform expectation $p_0$ also equals the middle probability under $b+\operatorname{Bin}(L-b,1/4)$, by choosing $b$ of the agreements first.
+
+\next{One trillion ordered pair observations}\label{sec:data}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&$N$&$B_m$&Distinct-row matches&Distant matches\\
+\midrule
+29&976,015&174,167&47,866,161,124&47,775,289,412\\
+30&1,681,042&308,320&119,885,445,192&119,670,146,732\\
+32&5,494,465&1,051,249&839,122,140,262&838,111,107,284\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are sums over eight blocks. A pair can match more than one block. Every start carries its own multiplicity after a merger, and pairs sharing rows are dependent.
+\fig{1}
+{\small\color{slate}Each bar is $\old$ with the denominator $N^2$ and the residue factor $2^\ell$. The chart uses zero-based block numbers throughout.}
+
+\topic{Predictions 1 and 5 held}
+The three maxima were $0.714740$, $0.576157$ and $0.661590$, all below $0.9$ and attained in blocks 2, 0 and 1. The middle weight coming from $A\ge0.5m$, divided by total middle weight across blocks, was $0.1650\%$, $0.3307\%$ and $0.2322\%$. Each was below the forecast ceiling of $5\%$.
+
+Rounding affects the step from 29 to 30. The first block goes from $L=25$ to $L=26$, while the lower cutoff on $A$ rises from 7 to 8. The first-block uniform probability goes from $0.7168$ to $0.5778$.
+
+\next{Why the last block looks different}\label{sec:comparison}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&First $R_0$&Last $R_0$&Last $R_V$&Error removed\\
+\midrule
+29&0.999229&1.067084&0.999961&99.942\%\\
+30&0.999104&1.077334&1.000046&99.940\%\\
+32&0.999452&1.066783&1.000194&99.709\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{2}
+{\small\color{slate}The axis is logarithmic. The fraction removed is $1-|R_V-1|/|R_0-1|$. At 29 the residual changes sign.}
+
+\topic{Predictions 2, 3 and 4 held}
+At every length the first $R_0$ was within $0.005$ of one, and the last exceeded $1.04$. Conditioning removed over $90\%$ of the last-block departure in all three cases.
+
+Across the 24 comparisons the largest $|R_V-1|$ was $0.000950$, below $0.005$. Total variation, half the sum of absolute probability differences for the entire distant agreement law, never exceeded $0.000267$ relative to the eligible model. The preregistered threshold was $0.003$.
+
+At $m=32$ the final block has eight steps. Both starts must have accumulated at least $k-8=28$ odd inputs in the preceding 56 steps. Even a restriction at the mean biases each marginal upward. Applying it to both words increases the frequency of some matches.
+
+\next{What remains after conditioning}\label{sec:lawpic}
+\fig{3}
+{\small\color{slate}Horizontal position gives $A$ out of 28 whole outside letters. The upper panel compares the three full probability laws. The lower panel magnifies the signed residual against the second reference. The highlighted range is the original middle interval.}
+
+The last block at 32 contains $36{,}067{,}664{,}138$ ordered distant matches. Total variation drops from $0.022195$ against uniform letters to $0.00007745$ against the eligible law. The weighted middle count is $0.216273$, smaller than in the first block. Although agreement per pair increases, the pool of eligible pairs shrinks.
+
+\callout{\textbf{A limitation of the comparison.} A small total variation error need not control an exponentially weighted tail. Also, a good fit after fixing the pair count says little about the number of matching pairs. The next estimate retains the normalization by the entire population and handles every weight simultaneously.}
+
+\next{An upper bound without enumerating pairs}\label{sec:spectrum}
+\topic{Proposition 2 \quad An exact sum of squares}
+For a fixed subset $U$ write $P_U(x,z)$ for the number of rows in $V_j$ with block word $x$ and list $z$, divided by $N$. This has total mass $|V_j|/N$. With a uniform $U$,
+\begin{equation}
+           \full=2^\ell 4^b \E_U\sum_{x,z}P_U(x,z)^2 .
+                                                         \label{eq:project}
+\end{equation}
+Indeed the sum counts the same ordered pairs that agree on $U$. Averaging gives \eqref{eq:w}. It follows that \eqref{eq:project} bounds the original count, since all summands in the pair formula are nonnegative.
+
+Let $\chi$ choose a nonempty subset of the two bits of each of $s$ different outside letters. Also include $s=0$, the constant sign. Let $T_x(\chi)$ be the sum over rows in $V_j$ in block $x$ of $(-1)$ raised to the sum of the chosen bits. Then
+\begin{equation}
+   \full=\frac{2^\ell}{N^2}\sum_{s=0}^b
+          \frac{\binom{L-s}{b-s}}{\binom L b}
+          \sum_{|\operatorname{supp}\chi|=s}\sum_x T_x(\chi)^2 .
+                                                         \label{eq:walsh}
+\end{equation}
+\textbf{Proof.} At fixed $U$ summing the products of all $4^b$ signs on two lists gives $4^b$ if the lists coincide and zero otherwise, by cancellation on a differing bit. A given support of size $s$ is inside $U$ with the displayed probability. \done
+
+\topic{What this changes computationally}
+At all six measured lengths $b=2$. We need counts of individual signs and products at two positions. The implementation stores the sign bits for a group of starts in columns. Exclusive or gives the product sign. Counting set bits therefore evaluates the entire second moment with integer arithmetic. The formula for growing $b$ includes every support through $b$.
+
+\next{Subtracting what eligibility predicts}\label{sec:residual}
+Let $Q_U(x,z)$ be the \emph{unconditional} mass of eligibility, block and list for one fair word. It includes the probability that the word is eligible, so $Q_U(x,z)\le 2^{-\ell}4^{-b}$. Write
+\[
+ \|F\|^2=2^\ell4^b\E_U\sum_{x,z}F_U(x,z)^2,\qquad
+ J_j=\|Q\|^2,\qquad \mathcal D_j=\|P-Q\|^2.
+\]
+The preceding pointwise bound gives $J_j\le1$, hence
+\begin{equation}
+        \old\le\full\le(1+\sqrt{\mathcal D_j})^2 .          \label{eq:residual}
+\end{equation}
+The same growth test on $\mathcal D_j$ thus suffices. The discrepancy is computed \emph{before} dropping the close pairs. A large discrepancy could include such pairs.
+
+\topic{The centered sign sums}
+Use $r=k+a-2m$ as on p.~\pageref{sec:reference}. For a sign $\chi$ touching a bit after the block put $g_\chi=0$. Otherwise, if it uses $u$ bits preceding the block, put
+\begin{equation}
+   g_\chi=2^{-a}\sum_{v=0}^u(-1)^v\binom uv T(a-u,r-v).
+                                                          \label{eq:sign}
+\end{equation}
+This counts fair prefixes with the appropriate sign and threshold. Any later bit averages the sign to zero. The block contributes the independent factor $2^{-\ell}$. Thus \eqref{eq:walsh} with $T_x(\chi)$ replaced by $T_x(\chi)-N2^{-\ell}g_\chi$ gives $\mathcal D_j$ exactly.
+
+For $N$ independent fair words the expected value of this discrepancy would be
+\[
+             (2^\ell 4^b\Prob(V_j)-J_j)/N,
+ \qquad \Prob(V_j)=2^{-a}T(a,r).
+\]
+This follows by summing the binomial variances of individual list counts. It provides a scale for a finite comparison.
+
+\next{Larger shells by the sign calculation}\label{sec:large}
+\topic{Exploratory extension}
+The two scanners agree exactly on $\full$ in all 24 registered blocks. The extension to $m=36,38,40$ uses \eqref{eq:walsh} alone. The second column below is an upper bound for every $\old$ at that length. It uses all pairs before either separation or agreement restriction.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$&$\max_j\full$ (rounded up)&$\max_j\mathcal D_j$&Largest ratio to reference\\
+\midrule
+29&1.004211&$4.2105\,10^{-3}$&1.0273\\
+30&1.002467&$2.4822\,10^{-3}$&1.0229\\
+32&1.000756&$7.6278\,10^{-4}$&1.0268\\
+36&1.000132&$1.3508\,10^{-4}$&1.0329\\
+38&1.000077&$7.9942\,10^{-5}$&1.0456\\
+40&1.000025&$2.6185\,10^{-5}$&1.0664\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{4}
+{\small\color{slate}Each group lists blocks 0 through 7 from left to right. Dots give $\mathcal D_j$ and short lines give the independent reference on p.~\pageref{sec:residual}, on a logarithmic scale.}
+
+At 40 the largest ratio occurs in block 5. The last block gives $1.0133$ times the reference. The deviations have a measurable structure while the absolute discrepancy remains small. These lengths all use two selected letters. They cannot test a growing support fraction on their own.
+
+\next{An unconditional bound on the original count}\label{sec:raw}
+\topic{Theorem 3 \quad Two rates from a determining prefix}
+Uniformly over the eight blocks,
+\begin{align}
+  \old\le\full&\le 2^{0.32547m+o(m)},                        \label{eq:global}\\
+  K_j(V_j,[0.788,\infty))&\le 2^{-0.00137m+o(m)} .          \label{eq:tail}
+\end{align}
+The second bound holds even on adding the close pairs. It lowers the earlier $0.8m$ cutoff of [1, Proposition 10]. For the first, the elementary estimate $\full\le 2^\ell 4^b$ would give exponent $0.35$. The improvement is insufficient for the desired decay.
+
+\topic{Arithmetic input to the proof}
+Write $F=\ceil{0.61m}$. Each string of the first $F$ continuation letters occurs at most $2^{o(m)}$ times on $S$. To see this, use the exact affine expansion
+\begin{equation}
+         2^{-s_i}X_i=n+\tfrac13\sum_{h<i:\ X_h\ {\rm odd}}2^{-s_h}.
+                                                          \label{eq:real}
+\end{equation}
+The sum with its factor $1/3$ is $O(m)$ at $2m$ by survival. Since $5W_{2m}<7m$, the full $Y$ is less than $2^{(1.4\alpha-1)m+O(1)}<2^{2F}$ eventually. The prefix determines $Y$ modulo $2^{2F}$ and hence as an integer. For each of the $O(m)$ weights $W_{2m}$ the starts then lie in an interval of length $O(m)$.
+
+Let $d_F$ be the number of unequal letters in those $F$ positions. A block match implies $d_F\le L-A+2$, allowing two boundary letters. We will sum $z^{d_F}$ for $0<z<1$ using the size of the entire population and the prefix multiplicity together. The next two pages prove the analytic estimate, including its constant.
+
+\next{The four-letter inequality}\label{sec:four}
+\topic{Lemma 4 \quad A logarithmic Sobolev inequality}
+For uniform measure on a four-letter alphabet write
+\[
+ \Ent(f^2)=\E[f^2\ln f^2]-\E[f^2]\ln \E[f^2].
+\]
+Then
+\begin{equation}
+           \Ent(f^2)\le 2\ln(3)\,\Var(f).                   \label{eq:ls}
+\end{equation}
+Here is a proof of this case of the complete-graph logarithmic Sobolev inequality.
+
+\textbf{Proof.} Replacing $f$ by $|f|$ decreases variance. Maximize the difference between the two sides for nonnegative $f$ with $\E f^2=1$. A zero entry can be increased to first order to decrease variance, with no first-order entropy cost. Thus a maximizer is interior.
+
+Put $c=2\ln 3$. The multiplier equation for a coordinate $x$ has form
+\[
+                  x\ln x^2-(c+\lambda)x+c\,\E f=0 .
+\]
+The left side is strictly convex on the positive line, with at most two roots. If there are two, the derivative at the larger is positive. Two equal larger coordinates would allow opposite changes tangent to the sphere. The mean is unchanged in that direction, so the constrained second variation is positive, impossible at a maximum.
+
+The constant vector gives equality. Otherwise scale to $(t,1,1,1)$ with $t>1$. After multiplication by four the desired gap is
+\[
+ G(t)=\tfrac32\ln(3)(t-1)^2-t^2\ln t^2
+              +(t^2+3)\ln((t^2+3)/4).
+\]
+Both $G$ and $G'$ vanish at 1 and 3. We have $G''(1),G''(3)>0$ and
+\[
+                   G'''(t)=\frac{12(t^2-3)}{t(t^2+3)^2}.
+\]
+Thus $G'$ has at most three zeros on $[1,\infty)$, and the only minima are 1 and 3. This proves \eqref{eq:ls}. \done
+
+\next{From one letter to a whole prefix}\label{sec:noise}
+\topic{Lemma 5 \quad A distance generating function}
+For $0<z<1$ set
+\[
+  \rho=\frac{1-z}{1+3z},\quad p=1+\rho^{1/\ln 3},\quad
+  \eta=\frac2p-1 .
+\]
+Then the sum over all ordered pairs of starts in $S$ obeys
+\begin{equation}
+ \frac{1}{N^2}\sum_{S^2} z^{d_F}
+ \le 2^{F\log(1+3z)-\eta(2F-\log N)-\log N+o(m)} .
+                                                           \label{eq:noise}
+\end{equation}
+
+\textbf{Proof.} On uniform strings let $P_t$ retain each letter independently with probability $e^{-t}$, otherwise refreshing it uniformly. Write $\Var_i$ for conditional variance on coordinate $i$. By tensorization, $\Ent(f^2)\le c\sum_i\E\Var_i f$, with $c=2\ln3$. Indeed the two-factor entropy chain rule splits off one conditional entropy, and convexity of entropy as a functional of a nonnegative vector bounds the entropy of the average by the average entropy. Induct and use Lemma~4.
+
+For $g=P_t f>0$, $q=1+(p-1)e^{4t/c}$, differentiation gives
+\[
+ \frac{d}{dt}\ln\|g\|_q=
+ \frac{q'\Ent(g^q)/q^2-\sum_i\E\operatorname{Cov}_i(g^{q-1},g)}
+      {\E g^q}\le0 .
+\]
+Indeed the generator sums coordinate averages minus identity. By Cauchy--Schwarz on the interval from $u$ to $v$,
+\[
+ (v^{q-1}-u^{q-1})(v-u)\ge
+     4(q-1)(v^{q/2}-u^{q/2})^2/q^2.
+\]
+Average over two copies of a letter and apply the tensorized inequality to $g^{q/2}$. At $t=-\tfrac12\ln\rho$ we have $q=2$. By continuity and self-adjointness, $\langle f,P_{2t}f\rangle\le\|f\|_p^2$ for nonnegative $f$.
+
+\next{Optimizing the distance bound}\label{sec:rawproof}
+\topic{Completion of Lemma 5}
+Take $f$ to be the prefix multiplicity. Since $\max f=2^{o(m)}$, its normalized $p$-norm is at most $2^{o(m)}(N/4^F)^{1/p}$. The matrix of $P_{2t}$ between two strings is $(1+3z)^{-F}z^{d_F}$. Multiply the last inner-product bound by $4^F(1+3z)^F/N^2$ to obtain \eqref{eq:noise}. \done
+
+\topic{Proof of Theorem 3}
+Write $d=L-A$. Coefficient domination in $(1+u)^A$ at $u=(1-z)/z$ gives
+\[
+ w(A)\le 4^b\frac{z^{-(L-b)}(1-z)^{-b}}{\binom Lb}\,z^d .
+\]
+On matches $z^d\le z^{-2}z^{d_F}$. After this comparison we may sum over $S^2$. In \eqref{eq:noise} after normalization the coefficient of $\log N$ is $\eta-1<0$. Set $\sigma=\rate$ and abbreviate
+\[
+ C(z)=0.35+0.61\log(1+3z)-\eta(1.22-\sigma)-\sigma .
+\]
+Using \eqref{eq:prior} and Stirling, the exponent for $\full$ per $m$, up to $o(1)$, is at most
+\[
+ C(z)+0.825\log\frac{0.825}{0.875z}
+        +0.05\log\frac{0.05}{0.875(1-z)} <0.32547
+\]
+at $z=0.919$ with $\eta>0.94094$.
+
+For $A\ge0.788m$ we have $d\le0.087m+O(1)$. Use $w(A)\le4^b(1-d/L)^b$. At $z=0.088$ the ratio $(1-d/L)^b z^{-d}$ is increasing over this range since $-\ln z>b/(L-d)$. Here $\eta>0.14745$ and the resulting exponent is bounded by
+\[
+ C(z)+0.05\log(1-0.087/0.875)-0.087\log z<-0.00137 .
+\]
+All numerical comparisons are enclosed by rational intervals. \done
+
+\next{A stronger sufficient condition for decay}\label{sec:main}
+\topic{Theorem 6 \quad A bound for every high-weight subset}
+Set $\gamma=0.004729$, $\delta=0.00313428$ and $I_*=[0.256,0.745)$. For every $P\subseteq H$, uniformly in $P$,
+\begin{equation}
+ \frac{|P|}{N}\le 2^{-\delta m+o(m)}
+        +2^{-\gamma m/2+o(m)}\sum_{j<8}\sqrt{K_j(P,I_*)}.    \label{eq:subset}
+\end{equation}
+In particular
+\begin{equation}
+ \frac{B_m}{N}\le 2^{-\delta m+o(m)}
+              +2^{-\gamma m/2+o(m)}\sum_{j<8}\sqrt{\band}.
+                                                               \label{eq:main}
+\end{equation}
+Indeed $H\subseteq V_j$ for all $j$ and \eqref{eq:prior} handles $\calB\setminus H$. This uses the narrower count only for bounding the high population. It does not bound the numerical difference $\old-\band$ for arbitrary eligible rows.
+
+\topic{How to extract more from the same weights}
+The proof of [1, Theorem~9] counts lists near their mean number of odd bits. A small exponential tilt toward lists with extra ones gives a stronger forced collision. Its cost is calculated on the actual finite population of letters in each row. Nothing requires independence between positions.
+
+Once rows agree on a list, the mean agreement on all the remaining positions has a universal lower bound. Entropy of the determining prefix also bounds it above on large parts. A refinement costing $2^{o(m)}$ makes the actual agreement close to this mean on most pairs of each retained part. The arithmetic estimates in [1] ensure that excluding nearby integer pairs still leaves the required contribution.
+
+\next{Arithmetic input for one group}\label{sec:cells}
+\topic{Lemma 7 \quad The assignment from [1, pp.~12--16]}
+Assign one block to each row of $H$ by [1, Lemma~3]. Partition by the assignment and its auxiliary data as in [1, Lemma~4]. Add the odd counts of the block and all whole outside letters. The number of groups is $2^{o(m)}$. Inside one group a cell fixes the block word. Let $M$ bound the number of cells, $J$ the maximum number of neighbors failing \eqref{eq:far} inside a cell, including the anchor. We may use
+\begin{align}
+  \ell-\log M &\ge m\max\{0.002767,\tfrac14(1-h(x))\}-o(m),
+                                                        \label{eq:words}\\
+  M J &\le 2^{0.6888m+o(m)},                            \label{eq:MJ}
+\end{align}
+where $x$ is the fraction of odd bits in the block and $h$ is binary entropy. If $y$ is the odd fraction on the $2L$ whole outside bits, then
+\begin{equation}
+            0.25x+1.75y\ge 2\theta-O(1/m).                \label{eq:xy}
+\end{equation}
+
+\textbf{Justification.} The earlier assignment chooses a heavy block on shallow histories, a block making a new minimum on sufficiently deep histories, or a last block forced to recover. Its word count gives the first constant in \eqref{eq:words}. The refinement allows the further cap $\binom{\ell}{\ell x}$. In [1, Lemma~4] the list is still empty at this stage. Subtract its $0.1m$ allowance from the displayed estimates there, as in [1, p.~24], to obtain \eqref{eq:MJ}. The terminal bound used there is $s_{4m}>-0.219m$. Within a group the total odd count is fixed, so \eqref{eq:real} converts a short terminal interval to a short interval of actual starts. The bound retains both coordinates of \eqref{eq:far}. Finally at most two odd bits are missed at the two cut boundaries, giving \eqref{eq:xy}. \done
+
+In the rest of the proof intersect the cells with any chosen $P\subseteq H$. All upper bounds above remain valid.
+
+\next{A tilt on the selected list}\label{sec:tilt}
+\topic{Lemma 8 \quad A collision lower bound}
+Fix a cell of $d$ rows. Its $L$ whole outside letters have the same total odd count $2Ly$ on each row. For a uniform outside selection $U$ write $d_{U,z}$ for the number with list $z$. Put $t=0.22$ and define the positive score
+\[
+      f(e)=1+t(|e|_1-1),\qquad
+      F(z)=\prod_{e\ \mathrm{in\ list}\ z} f(e)
+\]
+with repetitions included. Let $G(y)$ be the least possible $\E_U F(z_U)$ for one row of this weight, ignoring arithmetic. Define
+\[
+ \Gamma(y)=\max\{0,\ 2\log G(y)-b\log(1+t^2/2)\}.
+\]
+Then
+\begin{align}
+ 4^b\E_U\sum_z d_{U,z}^2 &\ge d^2 2^{\Gamma(y)},             \label{eq:tilt}\\
+ \ell-\log M+\Gamma(y)&\ge\gamma m-o(m).                 \label{eq:gain}
+\end{align}
+
+\textbf{Proof.} Sum the scores over rows and average over $U$. The result is at least $dG(y)$. Cauchy--Schwarz on lists and selections bounds the square of this average by
+\[
+      \left(\E_U\sum_z d_{U,z}^2\right)\sum_z F(z)^2,\qquad
+      \sum_z F(z)^2=4^b(1+t^2/2)^b.
+\]
+The constant score gives the alternative lower bound $d^2$ after normalization. This proves \eqref{eq:tilt}.
+
+The one-row average is the degree-$b$ elementary symmetric mean of its $L$ letter scores. Two letters each of weight one can be replaced by weights zero and two. Terms selecting neither are unchanged, terms selecting just one have unchanged sum, and terms selecting both decrease by the factor $1-t^2$. Hence a minimum has at most one mixed letter.
+
+\next{The cost of sampling without replacement}\label{sec:gain}
+\topic{Completion of Lemma 8}
+First take $\floor{\theta L}$ letters of weight two and the rest of weight zero, and denote their mean score product by $G_0$. Retain just the terms selecting $\floor{0.662 b}$ of the weight-two letters. With $l=0.875$, $r=0.05$, $v=0.662r$, Stirling gives
+\begin{align*}
+  m^{-1}\log G_0 &\ge l\theta h\left(\frac{v}{l\theta}\right)
+    +l(1-\theta)h\left(\frac{r-v}{l(1-\theta)}\right)-l h(r/l)\\
+  &\quad +v\log(1+t)+(r-v)\log(1-t)-o(1)\\
+  &>0.0018436-o(1).
+\end{align*}
+For $y\ge\theta$ this remains a lower bound by monotonicity of the minimizing list. To cover $y<\theta$, changing one score from $1-t$ to $1+t$ increases its symmetric mean by a factor at most
+\[
+             1+\frac{2tb}{(L-b+1)(1-t)}.
+\]
+Indeed, under sampling proportional to the product, a minimum-score position has inclusion probability at most $b/L$ by exchange. This gives the stronger bound with $L$ replacing $L-b+1$. At most $L(\theta-y)_++O(1)$ changes, allowing one mixed letter, give
+\[
+ \Gamma(y)/m\ge0.0019623-0.085(\theta-y)_+-o(1).
+\]
+Here $2(0.0018436)-r\log(1+t^2/2)>0.0019623$.
+
+By \eqref{eq:xy}, $(\theta-y)_+\le(x-\theta)_+/7+O(1/m)$. On $x\ge\theta$, the derivative of $1-h(x)$ exceeds $0.35$ in the interior. Thus \eqref{eq:words} supplies $0.002767$ plus at least $0.35(x-\theta)_+/4$ per $m$, up to $o(1)$. This covers the loss above. Since $0.002767+0.0019623>0.004729$, \eqref{eq:gain} follows. \done
+
+\next{Keeping the agreements in the central interval}\label{sec:central}
+\topic{Lemma 9 \quad A large selected list forces central pairs}
+In a block cell let $s=d_{U,z}\ge2^{0.4415m}$. At least $s^2 2^{-o(m)}$ ordered pairs in this list satisfy $A/m\in I_*$. This step allows nearby pairs.
+
+\textbf{Proof.} Use the conditioning argument of [2, Lemma~6] on this list. For completeness choose additional random positions with replacement. The mean conditional entropy of a random position starts at most two bits. Its expected drop when one more position is revealed equals the mean conditional mutual information of two random positions. Thus for some fixed choice of fewer than $\ceil{\sqrt m}$ extra positions the latter average is $O(m^{-1/2})$, averaged over the resulting parts by their sizes.
+
+Outside parts of total relative size $o(1)$ the mean mutual information is $o(1)$. For two independent rows of such a part let $q_i$ be the single-letter marginal and $q_{ih}$ the joint marginal at positions $i,h$. The covariance of the two agreement indicators is
+\[
+         \|q_{ih}\|_2^2-\|q_i\otimes q_h\|_2^2.
+\]
+Its absolute value is at most twice the $\ell^1$ distance of the laws. By Pinsker and Cauchy--Schwarz the mean absolute covariance is $o(1)$. Restricting to whole outside positions changes the bound by at most a constant factor. Thus $A/m$ has variance $o(1)$ in each good part.
+
+There are $2^{o(m)}$ parts. Discard also those smaller than $s2^{-3\ceil{\sqrt m}}$. The remaining size is $(1-o(1))s$. On each retained part the selected $b$ letters agree with certainty and every other letter has agreement probability at least $1/4$. Thus
+\[
+                  \E A\ge b+(L-b)/4=0.25625m+O(1).
+\]
+
+\next{Entropy at the determining prefix}\label{sec:potts}
+\topic{Completion of Lemma 9}
+By p.~\pageref{sec:raw} the first $F$ letters determine a row up to $2^{o(m)}$ choices. In a retained part, uniform on its rows, their joint entropy is therefore at least $0.4415m-o(m)$. For any four-letter law $q$ use [2, Lemma~7]
+\[
+ \HH(q)\le a_0+k_0(1-\|q\|_2^2),\qquad
+ k_0=\tfrac32\log3,\qquad a_0=2-\tfrac34 k_0 .
+\]
+Here $\HH$ is Shannon entropy in bits. One verification maximizes $\HH(q)+k_0\sum q_i^2$ on the simplex. The derivative diverges inward at zero. At a maximum there are at most two distinct masses, and the larger cannot repeat by the second variation. At $(u,(1-u)/3,(1-u)/3,(1-u)/3)$ the gap in natural units is
+\[
+ u\ln(4u)+(1-u)\ln(4(1-u)/3)-2\ln(3)(u-1/4)^2 .
+\]
+Its derivative vanishes at $1/4,1/2,3/4$ and has at most three zeros since the second derivative is $1/(u(1-u))-4\ln3$. The minima at $1/4,3/4$ give zero.
+
+By subadditivity the expected number of unequal letters in the determining prefix is at least $(0.4415-0.61a_0)m/k_0-o(m)$. Every one except at most two straddlers counts against $A$, because the block word is fixed. Consequently
+\[
+            \E A/m\le0.875-(0.4415-0.61a_0)/k_0+o(1)
+                     <0.745
+\]
+eventually, with a strict limiting gap. Chebyshev now places $1-o(1)$ of the ordered pairs of each retained part inside $I_*$. Summing the squares of the part sizes by Cauchy--Schwarz gives the claimed $s^2 2^{-o(m)}$ bound. All losses are uniform in the initial list. \done
+
+\next{Summing the same pairs over selections}\label{sec:sum}
+\topic{Proof of Theorem 6}
+In a cell of $d$ rows let $e$ be the sum of $w(A)$ over its distant ordered pairs in $I_*$. The contribution to $4^b\E_U\sum_z d_{U,z}^2$ from lists smaller than $2^{0.4415m}$ costs at most $4^b d2^{0.4415m}$. For every other list Lemma~9 bounds its square by $2^{o(m)}$ times its central pair count. Each such pair acquires exactly weight \eqref{eq:w} when averaged over selections. At most $dJ$ ordered pairs fail the distance requirement, each with weight at most $4^b$. Hence
+\[
+       d^2 2^{\Gamma(y)}
+          \le 2^{o(m)}\left(e+4^b d(J+2^{0.4415m})\right).
+\]
+Solving this quadratic inequality, using $\Gamma(y)\ge0$ in the linear term, yields
+\[
+       d\le 2^{o(m)}
+          \left(4^b(J+2^{0.4415m})+2^{-\Gamma(y)/2}\sqrt e\right).
+\]
+
+Sum the first term over a group. The $J$ contribution costs at most $2^{0.7888m+o(m)}$ by \eqref{eq:MJ}. Small lists cost at most $2^{(0.247233+0.1+0.4415)m+o(m)}$, with exponent $0.788733$. For the square roots use Cauchy--Schwarz on the $M$ cells. Their pairs are disjoint and are included in \eqref{eq:K}. Thus the second term costs at most
+\[
+  2^{o(m)}\sqrt{2^{-\Gamma(y)}M N^2 2^{-\ell}K_j(P,I_*)}
+  \le N2^{-\gamma m/2+o(m)}\sqrt{K_j(P,I_*)}
+\]
+by \eqref{eq:gain}. Sum over $2^{o(m)}$ groups and divide by $N$. The first term saves $\rate-0.7888=\delta$. This proves \eqref{eq:subset} and then \eqref{eq:main}. \done
+
+Each sum can be restricted to pairs within the same assigned group and block word, since only these pairs entered the proof.
+
+\next{Repeated deletion at a fixed block}\label{sec:cores}
+\topic{Theorem 10 \quad Counting starts instead of repeated edges}
+For $P\subseteq V_j$ define the normalized degree of $n\in P$ by
+\begin{equation}
+ d_j(n;P)=\frac{2^\ell}{N}
+       \sum_{\substack{n'\in P\ \mathrm{matching}\ n\ \mathrm{on}\ j\\
+              \mathrm{distant},\ A/m\in I_*}} w(A).             \label{eq:degree}
+\end{equation}
+Fix $0<\tau<\gamma$. Repeatedly remove a vertex of degree below $2^{\tau m}$, evaluating its degree against the remaining set. Write $C_j(P)$ for the final set. Nonnegative edge weights imply that no member of any subset passing the threshold internally can be removed. Thus the order is immaterial.
+
+Let $H_j$ be the starts assigned to $j$ in Lemma~7. Write $C_H$ for the union of $C_j(H_j)$ over blocks and $C_V$ for the union of $C_j(V_j)$. Count each start once. With $\epsilon=\min(\delta,\gamma-\tau)$,
+\begin{align}
+     0\le B_m-|C_H| &\le N2^{-\epsilon m+o(m)},             \label{eq:core}\\
+     B_m/N &\le |C_V|/N+2^{-\epsilon m+o(m)} .             \label{eq:vcore}
+\end{align}
+The same bounds hold if the $H_j$ deletion requires neighbors to be in the same group of Lemma~7. The $V_j$ test needs no final weight condition or assignment.
+
+\textbf{Proof.} Let $P$ be all starts removed from $H_j$ in all rounds, and $u=|P|/N$. Charge each unordered edge within $P$ to its earlier removed endpoint. At that time its other endpoint was still present. Consequently the normalized ordered count within $P$ satisfies
+\[
+                         K_j(P,I_*)\le2u\,2^{\tau m}.
+\]
+For the version requiring equal groups, count only those edges. This argument takes no factor for the number of rounds.
+
+\next{The remaining population}\label{sec:coreproof}
+\topic{Completion of Theorem 10}
+Every row of $P$ is assigned to $j$. Thus the proof on p.~\pageref{sec:sum} uses only this block, with group restrictions allowed. Applying it to the removed set gives
+\[
+       u\le 2^{-\delta m+o(m)}
+               +\sqrt{2u}\,2^{-(\gamma-\tau)m/2+o(m)} .
+\]
+If the first term is less than $u/2$, move it to the left, square and divide by $u$. This gives $u\le 2^{-(\gamma-\tau)m+o(m)}$. Otherwise $u\le2^{-\delta m+o(m)}$. Sum over eight blocks and add \eqref{eq:prior} to obtain \eqref{eq:core}. Since $H_j\subseteq V_j$, every surviving subset in $H_j$ survives in $V_j$. This proves \eqref{eq:vcore}. \done
+
+\callout{At $\tau=0.00159$, the loss over \emph{all} rounds is at most $N2^{-0.00313428m+o(m)}$. For every retained start the same block works against other retained starts. The count $|C_H|/N$ has exponential decay if and only if $B_m/N$ does.}
+
+\topic{How many distinct partners does this force?}
+The upper endpoint saves more than the trivial cap $4^b$. By monotonicity and Stirling, for $A/m\in I_*$,
+\[
+ \frac{\log w(A)}m \le 0.1+0.745h(0.05/0.745)-0.875h(0.05/0.875)+o(1)
+       <0.088023
+\]
+eventually. At this threshold a surviving row needs at least
+\[
+       N2^{-0.336433m-O(1)}
+         \ge 2^{0.45550128m-o(m)}
+\]
+different partners in its final set, each distant at both ends. Under the group restriction they share the assigned group and block word. The common list may vary between selections. Distinct partners may still share endpoints with one another.
+
+Pages~\pageref{sec:local}--\pageref{sec:finite} test this deletion threshold on the larger sets $V_j$ by bounding each start's degree before any deletion.
+
+\next{Separating partners from one another}\label{sec:packing}
+\topic{Corollary 11 \quad A stronger test within each assigned group}
+There is a subset $C_*\subseteq C_H$ with $B_m-|C_*|\le N2^{-\delta m+o(m)}$ in which each start retains the preceding partner bound and can choose at least $2^{0.011977m-o(m)}$ of these partners mutually distant in \emph{both} coordinates. Only agreement with the anchor is required. There is no requirement that two partners themselves have $A/m\in I_*$.
+
+\textbf{Proof.} Use the same deletion inside each group, counting only neighbors there, with degree threshold
+\[
+                T=\max\{2^{0.00159m},\, 2^{\ell+\Gamma(y)-\delta m}/M\}.
+\]
+Here $M$ is the bound on the number of cells in that group from Lemma~7. The threshold is fixed throughout deletion. Its first term ensures the resulting union lies in $C_H$. In a single group the square-root term on p.~\pageref{sec:sum} retains the factor $\sqrt{2^{-\ell-\Gamma(y)} M}$ before applying \eqref{eq:gain}. For the fraction $u$ of $N$ removed in that group the charging argument therefore yields
+\[
+ u\le 2^{-\delta m+o(m)}
+       +2^{o(m)}\sqrt{2u\,T M 2^{-\ell-\Gamma(y)}} .
+\]
+By \eqref{eq:gain}, $T M 2^{-\ell-\Gamma(y)}\le 2^{-\delta m+o(m)}$, since $\gamma-0.00159>\delta$. Solving as before and summing over groups proves the stated cost.
+
+The second term of $T$ and the cap on $w$ force at least $(N/M)2^{-(\delta+0.088023)m}$ partners of the anchor in its cell. Choose one and discard all partners too close to it in either coordinate, repeating until none remain. Each choice discards at most $J$, including itself. By \eqref{eq:MJ} the number chosen has lower exponent
+\[
+          \rate-0.6888-\delta-0.088023=0.011977 .
+\]
+This uses the two integer distances jointly throughout. \done
+
+\next{A bound for every start in one block word}\label{sec:local}
+We can test the deletion threshold on $V_j$ without enumerating distant pairs. Use $q=2^\ell$ and fix one matching block word $x$. Let $n_x$ count its rows in $V_j$ and set $c_x=q n_x/N$. Recall $g_\chi$ from \eqref{eq:sign}, and put
+\[
+ \lambda_s=\binom{L-s}{b-s}\Big/\binom Lb,\qquad
+ D_x=\sum_{\chi\ne 0}\lambda_{|\operatorname{supp}\chi|}
+       \left(q T_x(\chi)/N-g_\chi\right)^2
+\]
+with supports of size at most $b$. Thus $q^{-1}\sum_x D_x$ is the nonconstant part of $\mathcal D_j$. Write $g_0$ for the fair eligibility probability.
+
+For one fixed selected list the fair probability of eligibility is largest when every selected prefix bit is one. Average this maximum over selections. With $p,r,T(d,h)$ as on p.~\pageref{sec:reference}, it is
+\[
+  M_j^+=\sum_t\frac{\binom pt\binom{L-p}{b-t}}{\binom Lb}
+                \frac{T(a-2t,r-2t)}{2^{a-2t}},
+\]
+summing over feasible $t$. Indeed, the remaining $a-2t$ prefix bits are fair. Put $h_x=c_x+M_j^+-g_0\ge c_x$.
+
+\topic{Theorem 12 \quad Local upper bounds on degree and population}
+For every $n\in V_j$ with word $x$,
+\begin{equation}
+       d_j(n;V_j)\le U_x:=h_x+\sqrt{(4^b-1)D_x}.          \label{eq:peak}
+\end{equation}
+Let $A_x$ count the starts with this word and degree at least $t>0$. Then
+\begin{equation}
+ \frac{q A_x}{N}\le
+ \mathbf1_{\{U_x\ge t\}}\min\left\{c_x,\frac{t D_x}{(t-h_x)^2}\right\}
+ =:F_x(t).                                               \label{eq:cap}
+\end{equation}
+Use $+\infty$ in the second entry of the minimum if $t\le h_x$. These inequalities also hold for the full degree, with the weight on \emph{all} matching partners including the row itself.
+
+\next{Why the population bound avoids a large factor}\label{sec:localproof}
+\topic{Proof of Theorem 12}
+Write $\chi(n)$ for the sign of a row. The full degree is the average over selections of $q4^b$ times the mass in the row's block and list. By sign orthogonality it equals
+\[
+       c_x+\sum_{\chi\ne0}\lambda_s\chi(n)\,qT_x(\chi)/N,\qquad
+                        s=|\operatorname{supp}\chi|.
+\]
+With $g_\chi$ in place of $qT_x(\chi)/N$, the nonconstant sum is the average conditional eligibility probability for the row's lists minus $g_0$. It is at most $M_j^+-g_0$. For the residual, Cauchy--Schwarz and $\sum_{\chi\ne0}\lambda_s=4^b-1$ give \eqref{eq:peak}. The restricted degree is smaller by nonnegativity in the pair representation.
+
+Let $R$ be the $A_x$ rows passing the test. Put $u=q|R|/N$ and $r_\chi=(q/N)\sum_{n\in R}\chi(n)$. Let $E$ be $q/N$ times the sum of full degrees of these rows against $V_j$, so $E\ge ut$. The sum restricted to partners in $R$ is
+\[
+                u^2+\sum_{\chi\ne0}\lambda_s r_\chi^2\le E .
+\]
+Apply Cauchy--Schwarz \emph{after} summing over $R$. The residual now costs at most $\sqrt{E D_x}$. Hence $E\le u h_x+\sqrt{E D_x}$. If $t>h_x$ and $E>0$, then $(1-h_x/t)E\le\sqrt{E D_x}$. Squaring and using $ut\le E$ gives \eqref{eq:cap}. The other cases follow directly. \done
+
+\topic{A sufficient test with a cap in every word}
+Write $K_{jx}$ for the contribution of word $x$ to $\band$. It equals $1/N$ times the sum of restricted degrees there. Thus $A_x/N\le K_{jx}/t$ for the restricted test. With $t=2^{\tau m}$ as in Theorem~10, summing before any deletion gives
+\begin{equation}
+ \frac{B_m}{N}\le 2^{-\epsilon m+o(m)}
+     +\sum_{j<8}\sum_{x\text{ in block }j}
+        \min\{2^{-\ell_j} F_x(t),K_{jx}/t\}. \label{eq:localpop}
+\end{equation}
+Here $\ell_j=a_{j+1}-a_j$. A word with very large $D_x$ still contributes at most $n_x/N$. For $h_x\le t/2$ the contribution is at most $4D_x/(qt)$, with no factor $4^b$.
+
+\next{Testing every matching word}\label{sec:finite}
+\topic{Exploratory finite certificates}
+We reran the sign calculation keeping each $x$ separate. This is a test at $\tau=0.00159$, chosen in Theorem~10 after the registered study. Each row in the table pools all eight blocks. We round $t=2^{\tau m}$ down and the upper bounds $U_x$ up. A word remains possible if it is occupied and the rounded upper bound reaches the rounded threshold.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&Threshold&Max.\ bound&Possible words&Upper count\\
+\midrule
+29&1.03247724&1.29897509&1,024&6,094,028\\
+30&1.03361577&1.23242180&1,280&9,617,197\\
+32&1.03589658&1.12847878&1,792&20,787,859\\
+36&1.04047332&1.05291931&2,434&24,809,935\\
+38&1.04276927&1.04267113&0&0\\
+40&1.04507029&1.02371958&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column sums the integer upper bounds from \eqref{eq:cap} for starts passing the threshold before deletion. It counts a start separately in each block and can exceed $N$. At 36 the bound on distinct starts is at most $24{,}809{,}935$ out of $62{,}426{,}977$.
+
+\callout{At 38 and 40 even the full degree of every eligible start falls below the threshold, including the diagonal. Thus $C_V$ is empty at both lengths. The narrowest margins are in block 5 at 38 and block 4 at 40.}
+
+The conclusion concerns the degree test. There are $32{,}295{,}115$ high starts at 38 and $104{,}718{,}612$ at 40. The additive error in Theorem~10 is asymptotic and has no small finite guarantee here. Also, the factor $4^b-1$ in the individual test grows exponentially. A uniform proof may need the population estimate \eqref{eq:cap} even if the individual test eventually fails.
+
+\next{What would finish the argument?}\label{sec:open}
+\topic{A sufficient estimate for the weighted count}
+With $\log 0=-\infty$, Theorem~6 proves that it suffices to establish
+\begin{equation}
+ \limsup_{m\to\infty}\frac1m\log\max_{j<8}K_j(V_j,[0.256,0.745))
+                   <0.004729 .                              \label{eq:next}
+\end{equation}
+The old interval was $[0.237,0.8)$. The new lower endpoint follows from forced agreement after selecting a list. The new upper endpoint follows from the entropy needed to distinguish actual starts in large lists. Theorem~3 separately bounds the contribution from $A\ge0.788m$ in the original count.
+
+\topic{Exploratory check of the new interval}
+At $m=29,30,32$ the maxima of $\band$ were $0.529898$, $0.576157$ and $0.483608$. Summed over blocks, the new interval retains $73.84\%$, $100\%$ and $73.16\%$ of the original middle weight. At 30 both lower cutoffs round to eight and no distant pair exceeded 22 agreements.
+
+\topic{An equivalent question on high starts}
+For $\tau=0.00159$, Theorem~10 reduces the problem to whether some $c>0$ gives
+\begin{equation}
+                       |C_H|\le N2^{-cm}                    \label{eq:equiv}
+\end{equation}
+eventually. The analogous estimate for $C_V$ is sufficient. Large degrees on a small family can inflate the second moment. They cannot inflate the union count in \eqref{eq:equiv} beyond the number of surviving starts.
+
+\topic{A weaker requirement on exceptional words}
+Fix $0<\kappa<\tau<0.004729$. By \eqref{eq:localpop} it suffices that the words with $U_x\ge 2^{\tau m}$ and $K_{jx}>2^{\kappa m}n_x/N$ together carry exponentially small eligible mass $\sum_{j,x}n_x/N$. The other words cost at most $8\cdot2^{-(\tau-\kappa)m}$. Alternatively, by \eqref{eq:residual}, a rate below $0.004729$ for $\max_j\mathcal D_j$ suffices.
+
+\callout{\textbf{Unresolved.} No estimate here rules out a large population having many distant partners in the same block and enough common letters outside it. The numerical agreement with the eligible law is finite. In particular, $b$ eventually grows beyond the two positions in the large-shell experiment.}
+
+\next{Reproduction and sources}\label{sec:refs}
+\topic{Two exact computations}
+For the direct census, generate the first $m$ parity bits by lifting one input bit at a time and then supply the shell bit. Check survival to $2m$ and keep the exact continuation and terminal integer. Within each matching group count all pairs by $A$, then subtract the union of the two excluded distance ranges by sorting on each coordinate. The common part is added back once. Thresholds use integer power comparisons. The supplementary calculation uses an independent implementation of parity blocks and the signed sums on pp.~\pageref{sec:spectrum}--\pageref{sec:residual}.
+
+The checks include direct individual orbits on aligned and unaligned shells, earlier pair counts at $20,24,28$, a transfer calculation of the conditional law, direct signs and list counts at $21$, exact equality of the two full-weight computations at the three registered lengths, and comparison to earlier block totals at the larger lengths. The local discrepancies sum to the pooled values after normalization. Rational logarithm enclosures check the rate margins.
+
+\topic{Repository commands}
+{\small
+\begin{tabular}{@{}ll@{}}
+\texttt{make reproduce-intermediate} & Regenerate all tables and verify.\\
+\texttt{make check-intermediate} & Verify the committed results.\\
+\texttt{make intermediate} & Build this note.
+\end{tabular}\par}
+See the \pre{} and
+\href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/intermediate-data.md}{data guide} for sources, definitions and the separate reproduction commands.
+
+\topic{References}
+{\small
+[1] \refp{address-population}{Which high-weight histories recur?}, especially Lemmas~3--4, Theorem~9 and Eq.~(27), repository revision \texttt{8ee2da7}.
+
+[2] \refp{joint-selections}{One pair across many selections}, Lemmas~6--7, same revision.
+
+[3] P. Diaconis and L. Saloff-Coste, \emph{Logarithmic Sobolev inequalities for finite Markov chains}, Annals of Applied Probability \textbf{6} (1996), 695--750. Background to Lemmas~4--5. The four-letter case is proved here.
+}
+\end{document}
