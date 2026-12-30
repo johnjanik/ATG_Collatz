@@ -1,0 +1,488 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=64bp,right=64bp,top=91bp,bottom=69bp]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{eso-pic,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{122C42}
+\definecolor{blue}{HTML}{345D77}
+\definecolor{sea}{HTML}{006E67}
+\definecolor{muted}{HTML}{466073}
+\definecolor{mist}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{A34520}
+\definecolor{paper}{HTML}{F0F4F6}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Collatz after Claude’s critique},pdfsubject={Arithmetic tensor geometry and the four-block continuation problem},bookmarksopen=true}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.4em}
+\setlist{leftmargin=1.4em,nosep,itemsep=5pt,topsep=4pt}
+\linespread{1.07}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[page=\number\value{page},width=\paperwidth,height=\paperheight]{build/status-frames.pdf}}}
+\newcommand{\pg}[2]{\newpage\hypertarget{#1}{}\pdfbookmark[0]{#2}{ch#1}{\sffamily\bfseries\fontsize{21}{25}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1}\par\nobreak}
+\newcommand{\take}[2][mist]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\src}[1]{\par\vfill{\color{muted}\sffamily\small #1\hfill\hyperlink{guide}{Source guide}\par}}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/status-charts.pdf}\par}
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz}
+\newcommand{\rev}{71fda4b3ae12be9824060e41d60facf851420367}
+\newcommand{\paper}[2]{\href{\repo/blob/\rev/output/pdf/#1.pdf}{#2}}
+\newcommand{\dataref}[2]{\href{\repo/blob/\rev/data/#1.csv}{#2}}
+\newcommand{\commit}[2]{\href{\repo/commit/#1}{#2}}
+\newcommand{\status}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\capline}[1]{{\small\sffamily\color{muted}#1\par}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pdfbookmark[0]{Executive findings}{overview}\hypertarget{top}{}
+\vspace*{121bp}
+{\sffamily\bfseries\fontsize{19}{23}\selectfont What changed since the last report?\par}
+The previous report asked how often two integer histories agree at scattered positions. Claude's critique showed how a slight bias toward odd steps can raise the expected number of matches. The 15 subsequent studies now let us follow \emph{one starting integer} through repeated arithmetic tests, even when it changes partners.
+
+\take{\textbf{The central question remains open.} We seek a fixed $\eps>0$ for which $B_m/|S|\le 2^{-\eps m+o(m)}$. Here $S$ contains starts that pass the first two blocks with limited gain, and $B_m$ counts those with many odd steps in the next two. The absolute upper bound remains $2^{0.933472m}$ for large $m$. The new results restrict what failure would look like. They do not prove the Collatz conjecture.}
+
+\hd{Three findings to carry forward}
+\textbf{The independence comparison has a limit.} After normalizing within a family and including self-pairs, the full collision count is at least the independent-shuffle reference. The size of that family and the arithmetic exclusions matter.
+
+\textbf{Local deficits are real at the measured scale.} For one class at $m=60$, an independent validation identified 374 qualifying gaps carrying at least $4.6967\%$ of its distinct-pair weight under the sampling model. The signed excess in the first batch was only $0.1995\%$.
+
+\textbf{Recurrence must involve many alternatives.} Up to an exponentially small fraction of eligible starts, every high start must supply many qualifying pairs at least $0.0015m$ times. A fixed high-precision shift can serve only a bounded number of times. The unresolved count allows the gaps and partners to change.
+
+\take[paper]{\textbf{Where to focus.} Page 16 combines the latest recurrence theorem with an exact identity for the high fraction. It is enough to control one signed sum over recurring starts in a narrow band of weights. The choice of partners can vary throughout.}
+
+\vfill
+\capline{\hyperlink{setup}{Definitions, p.~2}\quad /\quad \hyperlink{bias}{Claude's critique, p.~3}\quad /\quad \hyperlink{four}{Experiments, pp.~4--5}\quad /\quad \hyperlink{join}{Proofs, pp.~6--13}}
+\capline{\hyperlink{flow}{Aggregate check, p.~14}\quad /\quad \hyperlink{audit}{Forecasts, p.~15}\quad /\quad \hyperlink{open}{Open problem, p.~16}\quad /\quad \hyperlink{guide}{Sources, p.~17}}
+
+\pg{setup}{What the four-block test asks}
+Use the shortcut map $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Continue through 1. For $2^m\le n<2^{m+1}$, let $X_i=T^i(n)$, let $W_i$ count odd inputs before time $i$, and put $s_i=\alpha W_i-i$, where $\alpha=\log_2 3$. All logarithms below are binary unless specified. Each block lasts $m$ steps. The height $s_i$ measures the multiplicative part of the real change,
+\[
+ \log_2(X_i/n)=s_i+\sum_{0\le j<i,\ X_j\ {\rm odd}}\log_2(1+1/(3X_j)).
+\]
+The correction is nonnegative. A negative $s_i$ alone need not imply a drop below $n$.
+
+\hd{The denominator and the high event}
+\begin{align*}
+ S&=\{n:\min_{i\le2m}s_i\ge0,\quad 5W_{2m}<7m\},\qquad N=|S|,\\
+ \theta&=2/\alpha-0.7=0.561859507\ldots,\qquad k=\ceil{2m\theta},\\
+ \B&=\{n\in S:W_{4m}-W_{2m}\ge k\},\qquad B_m=|\B|.
+\end{align*}
+Write $Y=X_{2m}$ and $Z=X_{4m}$. Every start in $S$ surviving the multiplicative height test through $4m$ is high, since $W_{4m}\ge4m/\alpha$. A high start can fail an intermediate test. Retain every original vote, including when two trajectories meet.
+
+\begin{center}
+\begin{tabular}{@{}p{.16\linewidth}p{.77\linewidth}@{}}
+\toprule
+\textbf{Set}&\textbf{Additional restrictions used in the papers}\\ \midrule
+$G\subset S$ & Keep $s_i\ge-0.74m$ through $4m$.\\[3pt]
+$H=G\cap\B$ & Retained high starts. The loss $|\B\setminus H|/N$ is at most $2^{-0.00877m+o(m)}$.\\[3pt]
+$\G\subset G$ & Later pair studies also require a sparse early prefix and $s_{4m}\ge-0.49m$. See p.~9. This set can include nonhigh starts.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Why the absolute saving does not settle the fraction}
+Let $H_{m,4}$ count all shell starts surviving the height test through $4m$. The earlier estimates give
+\[
+ 2^{0.79193428m-o(m)}\le N\le2^{0.933472m},\qquad
+ H_{m,4}\le2^{0.914927m+o(m)}+B_m.
+\]
+The upper bound on $N$ rules out the suggested $N=2^{(1-o(1))m}$. Improving the lower bound within this range would still help. A saving $\eps$ on the fraction gives a four-block exponent at most $\max(0.914927,0.933472-\eps)$. Later blocks enter with a different gain and quotient distribution. Iteration needs control of those distributions.
+
+\src{\paper{continuation-summary}{Previous report, pp.~2--3, 9}\quad /\quad \paper{continuation}{Signed changes, Thm.~4}\quad /\quad \paper{recurring-deficits}{[15], p.~2}}
+
+\pg{bias}{What the biased-word model can prove}
+Claude proposed comparing real pairs with independent odd bits of probability $\theta$. Pair the $2m$ continuation bits into $m$ two-bit letters and select $b=\ceil{m/20}$ positions. The independent model gives
+\[
+ p_\ell=(\theta^2+(1-\theta)^2)^2=0.25771177\ldots,\qquad
+ \frac1m\log(4p_\ell)^b\longrightarrow0.002191516\ldots .
+\]
+A random pair agrees on about $25.77\%$ of its letters. Conditional on matching the selected positions the mean fraction rises to $29.48\%$. A typical weighted pair therefore falls inside the earlier agreement band. The rate is the same at every split between fixed and random observations. Position exposure is uniform, so the relative entropy gain vanishes. The model supplies no integer realization or terminal test.
+
+\hd{A correction to the proposed ratio test}
+Order $r$ fixed positions $J$, then append a uniformly ordered sample $U$ of $b-r$ remaining positions without replacement. On any nonempty $P\subseteq S$, let $\nu_U$ be the distribution of that ordered letter list on a uniform row, $\bar\nu=\E_U\nu_U$, and $s=|P|/N$. The full normalized collision count, including self-pairs, satisfies
+\[
+ \frac{M_J(P)}{s^2}
+ =4^b\E_U\norm{\nu_U}_2^2
+ =4^b\norm{\bar\nu}_2^2+4^b\E_U\norm{\nu_U-\bar\nu}_2^2.
+\]
+The first term independently shuffles the unfixed letters within each row. The second is nonnegative. An exponential deficit relative to that shuffle baseline is impossible for this full within-family statistic. Removing pairs or retaining $s^2$ changes the comparison.
+
+\hd{A sharper sufficient threshold}
+Write $\widehat M_J(G)$ for the restricted count of [0], which also imposes the arithmetic labels, agreement and run tests, separation and unequal terminals. For a fixed interval budget as in [0], the optimized sufficient condition asks that every large $m$ admit some split $r$ satisfying
+\[
+ \E_{|J|=r}\log^+\widehat M_J(G)
+ \le (b-r)\,0.04156765+r\,\eta-\eps m .
+\]
+Here $\log^+x=\log\max(1,x)$ and $\eta=2(1-h_2(\theta))=0.022139141\ldots$ with $h_2$ binary entropy. At $r=0$ the allowed rate rose from $0.002$ to $0.0020783825$. The independent biased rate still exceeds it by $0.00011313$ per $m$. The required upper bound remains open.
+
+\hd{What the earlier shuffle experiment measured}
+At $m=126$, seven observations hit seven distinct runs in $62.7095\%$ of matching selections among the 4,095 retained draws. A common shuffle gave $62.7030\%$ and preserves each agreement count. This tests order conditional on matching. For the 94 passing draws the distinct-pair moment was 1.331339 against 1.342493 under independent row shuffles, inside their central $95\%$ range $[1.294,1.394]$. That calculation excludes self-pairs and uses the passing group's own size.
+
+\src{[B] Bias review, pp.~1--5\quad /\quad \paper{scatter}{Scattered runs, (19) and (39)}}
+
+\pg{four}{Two different phenomena near four}
+\hd{A valuation of four often marks the last odd step}
+For odd $x$, the accelerated exponent is $v_2(3x+1)$. Its reference law on uniform odd 2-adic inputs is $2^{-r}$ at $r\ge1$. Among odd starts through $65{,}536$ stopped before 1, the pooled share at $r=4$ was $107{,}713/1{,}195{,}565=9.01\%$. The transition $5\to1$ has $3\cdot5+1=16$ and ended 30,678 histories. Omitting each last block reduced the share to $6.62\%$, close to the $6.25\%$ reference. The larger census of odd starts through $2^{26}$ gave $7.93\%$ pooled, $6.48\%$ after the same omission and $6.25\%$ at the first step.
+
+\hd{A gap above four bits comes from integer choices}
+At $m=126$ there are seven windows of 18 letters. If $f$ earlier letters and $d$ current letters differ, put $K=126-f$. Of all seven-position selections, $\binom K7$ survive to entry and $\binom{K-d}7$ to exit, with no resampling. The loss for this pair is
+\[
+ \ell(K,d)=\log\frac{\binom K7}{\binom{K-d}7}.
+\]
+When the denominator vanishes the loss is infinite. Weight each pair by the entry count when studying surviving selections.
+\fig{1}
+In the final window $18\le K\le126$ and $0\le d\le18$. Each vertical stroke marks a possible loss for integer counts. The gap edges come from $(58,18)$ and $(57,18)$. The gap exists even for independent letters. Arithmetic determines how much mass falls on each step.
+
+\hd{What changes as windows pass}
+In three samples totaling 786,432 eligible starts, the pooled loss per window rose from 1.166 to 3.473 bits in $G$ and from 1.147 to 3.324 in $H$. More selected letters were due late among the surviving choices. Conditioning on the number due gave 1.99995--2.00007 bits per test in $G$ and 1.93789--1.94413 in $H$. Total losses were 14.00003 and 13.58532 bits. Preserving each row's total odd count predicted 14.00000 and 13.58529. The aggregate takes the logarithm \emph{after} summing live counts for the same pairs.
+
+\src{[V] Valuation study and final-window enumeration\quad /\quad \paper{collatz-synchronization}{[1], pp.~2--3}}
+
+\pg{boundary}{Which boundary effects replicated?}
+At $m=126$, the main study used 118,061 histories in $H$. Among 135,542 pairs matching modulo six at all eight continuation cuts, the first letter matched $51.02\%$ of the time, letters 2--16 averaged $25.99\%$, and the last matched $42.43\%$. The incoming bit fixes one parity. The outgoing ternary digit restricts the final odd step.
+\fig{2}
+\capline{Each pair contributes once per window. Model points use the observed window weights and the incoming binary and outgoing ternary residues.}
+
+\hd{The cost of one test due in a window}
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Modulus & Pairs & Observed bits & Weights only & With residues\\ \midrule
+2&11,229,643&1.86726&1.93776&1.86736\\
+3&30,121,737&1.89090&1.93918&1.89094\\
+6&135,542&1.82043&1.93690&1.82076\\
+\bottomrule
+\end{tabular}
+\end{center}
+The mean in unrestricted $H$ was 1.93993 bits. These means weight windows equally. A cost is the negative logarithm of the conditional match probability with one test due. More stringent conditions can select different pairs.
+
+\hd{The smaller residuals}
+On 81,920 fresh histories, the predicted positive residual product across adjacent modulo-six windows was $0.69$ batch standard errors above zero. A second test on exactly three matches modulo two reversed sign and was $0.86$ standard errors from zero. Neither test establishes a persistent additional effect. Pair counts share starts.
+
+\src{\paper{collatz-synchronization}{[1], pp.~1, 7--8}\quad /\quad \href{\repo/tree/\rev/experiments/sync-steps}{Experiment, step tables and holdout rules}}
+
+\pg{join}{The integer at the middle matters}
+The $(2,3)$-adic solenoid records a real coordinate and two residue trees,
+\[
+ \Sigma=(\mathbb R\times\Z_2\times\Z_3)/\Z .
+\]
+A parity word $w$ of length $\ell$ and weight $v$, with odd steps at $0\le j_1<\cdots<j_v<\ell$, satisfies
+\[
+ 2^\ell X'=3^v X+c(w),\qquad c(w)=\sum_{a=1}^v 3^{v-a}2^{j_a}.
+\]
+It fixes the input modulo $2^\ell$ and the output modulo $3^v$. The real factor $3^v/2^\ell$ and the two local scale factors $2^\ell,3^{-v}$ multiply to one. At finite depths $k,j$ the quotient is a circle of period $2^k3^j$. The positive ray of the leaf through zero supplies the integer labels. For a genuine orbit all three coordinates must describe the same return.
+
+\hd{An exact conditional law}
+Fix a schedule $\sigma$ of cut weights and residues modulo $M=6^e$. Substituting $X=r+Mq$ and $X'=s+Mq'$ gives
+\[
+ 2^\ell q'=3^v q+(3^v r+c(w)-2^\ell s)/M .
+\]
+After checking divisibility by $M$, the solutions have the form $(a_w+2^\ell h,b_w+3^v h)$, with $0\le a_w<2^\ell$. Each cut has to use the preceding output.
+
+For $m\ge4$, the shell and height bounds put both the initial and middle quotients below $2^{2m}$. For a full continuation $w$ allowed by $\sigma$, let $g(a_w)$ count surviving pasts with exactly this middle quotient. Then on a nonempty class,
+\[
+ \PP(w\mid H,\sigma)=\frac{g(a_w)}{\sum_{u}g(a_u)},\qquad
+ Y=r_*+Ma_w,\quad Z=r_f+Mb_w .
+\]
+One can filter pairs by their actual $Z$ values. At $m=14$, only two of 202,362 candidate futures occur in one class. Even excluding equal ends fails to restore the independent window law.
+
+\hd{When the conditional event disappears}
+At fixed weight and common endpoint residues, a window of length $\le 2e+1$ has at most one word. Length $2e+2$ allows two. On the separate schedule $0,252,504$ at $m=126$, even $e=31$ excludes distinct eligible starts of equal first-half weight at the first two cuts. At $6^{48}$ there is no conditional pair distribution to estimate. This finite exclusion does not persist by the same proof as windows lengthen.
+
+\take[paper]{\textbf{Why the integer label is indispensable.} For every $d$ the positive start $2^d-1$ takes $d$ odd steps. The compatible infinite binary address is $-1$. No positive start realizes all those words. Likewise, choosing a new middle quotient at each cut changes the history being counted.}
+
+\src{\paper{conditional-h}{[2], Thms.~1--2 and finite exclusions}\quad /\quad \paper{solenoid}{Solenoid and integer returns}}
+
+\pg{rectangles}{From a pair to four exact histories}
+If exponential decay fails, then $|H|=N2^{-o(m)}$ on a subsequence. Use cuts spaced by $2\ceil{(\log m)^3}$ inside each half, including the endpoints. Record weights, states modulo $6^{\floor{(\log m)^2}}$, window letter counts and minimum data. These labels give only $2^{o(m)}$ classes. At least one class remains large.
+
+\hd{One pair must serve many selections}
+Two rows matching on $C$ letters pass $\binom Cb$ selections. Each successful selection extends to $\binom{C-b}{R-b}$ successful sets of size $R$. Using the biased letter entropy, [3] proves that for almost every union of five disjoint $b$-sets there would be at least $N^2 2^{-0.494466m}$ ordered pairs in $H$ agreeing on the entire union, with common labels and unequal ends. The pairs may change with the union.
+\fig{3}
+In [4] each side has the same final $\floor{0.69m}$ bits before $Y$. Every cross pair must give the same ordered joint letter table in each window, agree on one selection and have unequal $Z$ values. Two starts on the same side may merge. For suffix weight $v$ and length $d$, differences on a side are $2^d h$ at entry and $3^v h$ at the middle, with the \emph{same} integer $h$. The resulting spacing bounds in [5] control two small independent linear relations, or one after capping large group weights.
+
+\hd{How often did the earlier paths exist?}
+At minimum entrance weight, the screen in [6] counted 224 successes among 44,230,246,739,264 ordered choices of four distinct entrances and a selection at $m=18$--23. Just 21 unordered pairs of sides produced them. Requiring the full joint table emptied even the candidate set. In a separate reverse test [7], enforcing both earlier labels on one path removed $77.14\%$ of the modulo-six incidences. Repeated deletion left 735,576 at six and zero at 36.
+
+A separate search at $m=37,38$ found six full-table rectangles with four distinct \emph{starts}. Each used only two \emph{entrances}, because both sides merged before the suffix. The distinction is essential when comparing the counts.
+
+\src{\paper{joint-selections}{[3]}\quad /\quad \paper{middle-trits}{[4], Thm.~14}\quad /\quad \paper{quotient-rectangles}{[5]}\quad /\quad \paper{entrance-pasts}{[6], pp.~6--10}\quad /\quad \paper{sync-pasts}{[7], p.~1}}
+
+\pg{addresses}{Many addresses can coexist}
+The two earlier ternary residues in [7], at the prescribed depths with labels and suffix fixed, leave at most $2^{o(m)}$ starts in the relevant large classes. The issue is how many addresses can occur together. At time $\sigma=\floor{0.62m}$, a prefix $f$ of weight $w$ imposes an exact equality using a common $q$ for each individual start,
+\[
+        n=x_f+2^\sigma q,\qquad X_\sigma=y_f+3^w q .
+\]
+Here $x_f$ is the least nonnegative input in the prefix cylinder and $y_f=T^\sigma x_f$. The address in [8] uses $X_\sigma\bmod3^j$, where $d=\floor{0.69m}$ and
+\[
+ j=\ceil{(s_\sigma+\rho)/\alpha}\le w,\qquad \rho=\alpha W_{2m-d}-m .
+\]
+It is fixed by $f$. Matching that residue can still leave the wrong integer quotient.
+
+\hd{What a large class would force}
+For a refined class $V\subset H$ with $|V|\ge N2^{-0.0001m}$, choose a uniform selection and the selected list of a uniform member. With probability $1-o(1)$, one table sequence works for at least $2^{0.3164m-o(m)}$ ordered suffix pairs. Within each resulting family every retained triple has at least $2^{0.00294123m-o(m)}$ addresses for the missing row [8].
+
+\take{\textbf{A necessary qualification.} Genuine starts in $S$ can realize $2^{0.00193m-o(m)}$ alternatives with exact joins, common tables and unequal cross ends. The construction has continuation weight $m+o(m)$ and a weaker agreement floor. The high threshold is about $1.12372m$. Counting addresses without the high-weight restriction cannot resolve this question.}
+
+\hd{A quantitative alternative to counting rectangles}
+Under failure, [9] retains a population of size $N2^{-o(m)}$ with at least $N2^{-0.33612m}$ distant partners per start, each pair agreeing on at least $2^{0.1988m}$ selections. In [10] split the continuation bits at $\floor{2mj/8}$. At block $j$ let $V_j$ be starts in $S$ still able to reach $k$ if every remaining bit is odd. Count ordered pairs in $V_j$ matching the block of length $\ell$, with $|n-n'|>2^{0.47m}$ and $|Z-Z'|>2^{0.25m}$. Let $A$ count equal letters among the $L$ whole letters outside the block.
+\[
+ K_j=\frac{2^\ell}{N^2}\sum_{0.256m\le A<0.745m}
+           4^b\frac{\binom A b}{\binom L b},
+ \qquad \limsup_m\frac{\log\max_j K_j}{m}<0.004729 .
+\]
+The displayed inequality would suffice. The factor $\binom A b/\binom L b$ is the probability that a uniform outside selection agrees. The new threshold improves the previous target $0.00387435$ on $[0.237,0.8)$ and remains unproved.
+
+\src{\paper{sync-pasts}{[7], Thm.~4}\quad /\quad \paper{address-packing}{[8], Thms.~1--2}\quad /\quad \paper{address-population}{[9], Thm.~8}\quad /\quad \paper{intermediate}{[10], (27)}}
+
+\pg{words}{What a parity imbalance must explain}
+The next papers convert an agreement count into a question about how a word is read. After repeated deletion of starts with too little support, [11] preserves the relevant partners at a total cost at most $N2^{-0.00117m+o(m)}$. A different argument avoids choosing which high starts will survive deletion.
+
+\hd{Read the same word from both ends}
+At a block entrance, give every member of $V_j$ one vote. Read the first $\ceil{0.96\ell}$ bits from the left and separately from the right. Before a query, let $p$ be the odd fraction among starts with the same previous answers. Mark $p>0.52$. Let $Q_m$ count start--block incidences with at least $\ell/25$ marks in \emph{each} direction, divided by $N$. Theorem 8 of [11] gives
+\[
+               B_m/N\le Q_m+2^{-0.00000833m+O(1)}.
+\]
+A high continuation has a block of odd fraction at least $\theta$. With too few marks, even giving every unread site a one leaves a linear excess above the conditional predictions. The centered bits have bounded martingale differences, which makes this excess exponentially rare. In [12], querying the unread site with the fewest odd votes makes a mark certify bias at \emph{every} remaining site of that parent.
+
+\take[paper]{\textbf{Sensitivity to the stopping level.} In the original blocks the joint counts were zero at every even $m$ from 28 to 42. In separate 26-bit windows at $m=40$, two marks in each direction occurred for $24.36\%$ in the first window and $39.18\%$ in the last. Stopping after 17 queries instead of 25 reduced both to zero. Small conditional populations can dominate the last queries.}
+
+\hd{Which prefixes remain?}
+Let $t=\floor{3m/4}$, $L=2^{m-t}$. A prefix $w$ fixes $x_w$ modulo $2^t$. Its lifts are $n=x_w+2^t v$ with $L\le v<2L$. Write $n_w$ for the number in $S$. Individual progression estimates reach densities $n_w/L\ge2^{-0.00003m}$, but genuine sparser progressions exist. The later argument keeps
+\[
+ \G=\{n\in G:n_w<L2^{-10^{-8}m},\ s_{4m}\ge-0.49m\}.
+\]
+By [13], $|\B\setminus\G|/N\le2^{-0.00877m+o(m)}$. The next test compares pairs \emph{within} a prefix while retaining their integer multiplicities.
+
+\hd{The exact pair calculation behind the test}
+For states $x,y$ of different terminal histories let $D=x-y$ and $a,b'$ be their parity bits. At agreement $2D'=3^aD$. At a mismatch with odd state $o$ and even state $e$, $2D'=D+(a-b')(2o+1)$. The next run lasts $v_2(3o+1-e)-1$ steps, truncated at the observation horizon. In [B] the product identity across a segment held for 2,026 separated pairs at $m=34$. It constrains the total change while leaving the locations of mismatches free.
+
+\src{\paper{exceptional}{[11], Thm.~8}\quad /\quad \paper{parity-splits}{[12], pp.~1, 5--6 and Thms.~6--8}\quad /\quad \paper{sparse-siblings}{[13], pp.~2--9}}
+
+\pg{gaps}{Why the signs matter}
+In [14] keep $\G\cap V_j$ throughout block $j$ and split it into 32 pieces. Read the first $\ceil{0.96h}$ bits of a piece of length $h$ from time $b$ (here $b$ denotes time). A class $\ell=(b,d,c,r)$ fixes $d$ previous answers $c$ in that piece and $r=W_b$. Refine by prefix $w$ and phase bin $q$,
+\[
+ \omega=\frac{3^r}{2^{b+d+1-t}},\quad q=\floor{8\{X_b/2^{d+1}-\omega v\}},\quad
+ \sigma(g)=\operatorname{sgn}\cos(2\pi\omega g).
+\]
+For lifts $v,v+g$ in a cell $A$, write $X_b'-X_b=2^d u$. Their difference at the query is $3^{\#1(c)}u$. The shared phase bin puts $\omega g$ within $1/8$ of $u/2$ modulo one. Hence agreement has sign $+1$ and disagreement $-1$ under $\sigma$.
+
+\hd{Charge distinct pairs and keep each parent's sign}
+Write $z_A$ for occupancy, $D_A$ for odd minus even votes and $\lambda_A=2^{-\ceil{\log z_A}}$ in occupied cells. For $1\le g<L$ put
+\begin{align*}
+ f_\ell(g)&=\frac2N\sum_A\lambda_A\,\#\{(v,v+g)\text{ in }A\},\qquad M_\ell^\circ=\sum_g f_\ell(g),\\
+ E_\ell^\circ&=\sum_g\sigma(g)f_\ell(g)=N^{-1}\sum_A\lambda_A(D_A^2-z_A).
+\end{align*}
+Theorem 9 of [14] gives, with $(x)_+=\max(x,0)$,
+\[
+ \frac{B_m}N\le2^{-0.00000026m+o(m)}
+      +20000\sum_\ell(E_\ell^\circ-0.0056M_\ell^\circ)_+ .
+\]
+At $m=38$ the pooled signed percentage was $0.0870\%$. But 514 of 2,048 classes exceeded the allowance. Their total excess was $0.3138\%$ of pooled distinct-pair weight.
+
+\hd{The stronger test in Equation (30) of [14]}
+Match positive gaps with $2^{\ceil{0.04m}}$ opposite signs by phase rank, preserving size bin, powers of two and three, and the remaining unit modulo $6^{1+\ceil{m/100}}$. Include empty candidates. Require $g>2^{0.071m}$, support in more than $2^{0.534m}$ prefixes, $f_\ell(g)\ge0.001M_\ell^\circ/L$ and a complete list. A deficit means the mean uncut partner weight is below $0.9972f_\ell(g)$. Equation (30) charges the \emph{full} weight of each such gap. This can cost much more than its signed contribution.
+
+\take[paper]{\textbf{Why opposite signs can be compared.} In each arithmetic group, sort the offsets from an integer or half-integer. For positive rank $i$, take consecutive negative ranks starting at $i$. Require all offsets to differ by at most $1/16$ from the original. Corollary 13 of [14] forces at least a $0.0014$ fraction of these partners below $0.9986 f_\ell(g)$ when the mean test passes.}
+
+\src{\paper{sparse-siblings}{[13], Thms.~5--8}\quad /\quad \paper{translated-gaps}{[14], Thm.~9 and Cor.~13}\quad /\quad \paper{recurring-deficits}{[15], pp.~3--4}}
+
+\pg{validation}{A recurring shift in the data}
+The study [15] sampled the first continuation query with $r=\ceil{2m/\alpha}$ at $m=44,48,52,56,60$. Each of two batches drew 65,536 uniform prefixes surviving through $t$ with replacement and classified all $L$ lifts, including prefixes yielding no eligible starts. At $m=60$, the first batch identified 1,533 deficits. The second batch retained 1,502 under the frozen mean test, or $98.04\%$ of their original weight.
+\fig{4}
+\capline{A shift qualifies when its opposite partner weighs less than $0.9986$ times the original gap weight. Bars count original gaps passing that individual comparison in both batches at $m=60$.}
+
+\hd{How much can geometry explain?}
+Let $J(g)$ count the possible lift pairs before survival for which the two phase bins agree modulo four. At shift $+9720$, 914 of 919 cases already had a deficit in $J$. Comparing $f/J$ instead of $f$ left 519 cases in both batches. The two groups overlap. For example, the partner ratio for $226\to9946$ rose from 0.3815 to 0.6224 in validation. Availability explains part of the effect.
+
+\hd{The test on fresh prefixes}
+Four new batches totaling 262,144 draws at 60 gave simultaneous bounds for 374 gaps carrying at least $4.6967\%$ of the class's distinct-pair weight. Of these, 54 also passed the adjusted list test. Shift $+9720$ passed at 281 gaps, with 48 also passing the adjusted edge test. The familywise error bound is below $0.00048$ under independent uniform draws. The implementation uses pseudorandom ranks.
+
+\take{\textbf{What reached the signed count?} In batch 0 the full flagged weight was about $16.95\%$. As percentages of the class total, the exact accounting gives
+\[
+ 23.3884+4.7786+0.0001-10.8841-17.0836\simeq0.1995 .
+\]
+The terms are omitted positive weight, actual flagged deficit, other deficit, partner surplus and unused negative weight. The omitted mass is asymptotically small but large here. Batch 1 gave $0.2108\%$. Both were below $0.56\%$ in this one class.}
+
+\src{\paper{recurring-deficits}{[15], pp.~5--10}\quad /\quad \dataref{recurring_deficits_shifts}{Counts by shift}}
+
+\pg{marks}{How to track a single starting integer}
+The latest note [15] changes both the voting classes and the matching rule. It follows each start in $\G$ through all $2m$ queries. Membership in the high event is never used to decide a mark. The height and terminal restrictions defining $\G$ still apply.
+
+\hd{Record what earlier tests revealed}
+Divide the continuation into 2,000 windows at $\floor{jm/1000}$. At relative time $i$ a state fixes $u=W_{2m}$, continuation odds $a=W_{2m+i}-u$, earlier marks $c$, and the ordered bits, phase bins and marks since the window began. Retain $(u,a,c)$ when resetting the record. Use the one-bit version of p.~10 at each time.
+
+\begin{enumerate}
+\item If $a<0.55i$, give no marks. Otherwise the state is active. Mark every start automatically if the active state has size $z<N2^{-0.0055m}$.
+\item For a larger active state, give no marks if its odd fraction is at most $0.55$. Otherwise group $S_0=2^{\ceil{0.04m}}$ gaps of each sign with comparable geometric opportunities. For a matched pair, $J(g)/J(h)=1+O(2^{-0.001m})$ even with the preceding bins fixed.
+\item Let $P_T$ be the group's positive weight after the two cuts on p.~10 and $N_T$ its uncut negative weight. Require $P_T-N_T>0.001(P_T+N_T)$ and a surviving positive gap with $w_g=f(g)>0$, $w_g\ge0.001M^\circ/L$ and $N_T/S_0<0.997w_g$.
+\item In each cell of size $z_A\ge2^{0.073m}$ join vertices whose gap qualifies. Repeatedly delete vertices of degree below $0.0001z_A$ using the original size. Give every remaining vertex a graph mark. Keep all starts for the next query.
+\end{enumerate}
+
+\take[paper]{\textbf{What the new grouping buys.} With the window record fixed, $J$ counts lift positions compatible with all preceding bins. Theorem 6 of [15] controls its ratio by subdividing the gaps by phase and available length. The original rank lists on p.~10 did not give this guarantee. Surviving integer counts per available position can still differ.}
+
+\hd{Why recurrence is necessary}
+Write $I_i$ for either kind of mark and $\mathsf b_i$ for the parity bit. Lemma 8 proves $\E(\mathsf b_i-9I_i)\le0.55$ in each active state by bounding the pair weight lost in deletion. The potential
+\[
+ F_i=N^{-1}\sum_{n\in\G}\exp\{\lambda(a_i-0.55i-9c_i)\}
+ \quad\text{satisfies}\quad F_{i+1}\le e^{100\lambda^2/8}F_i+e^\lambda .
+\]
+Its weight is constant in each state because the mark count is recorded. Thus the bounded-increment estimate applies to the empirical distribution at that step. No independence between successive states is needed.
+
+\src{\paper{recurring-deficits}{[15], Thm.~6, Lemma 8 and Thm.~9, pp.~15--22}}
+
+\pg{recurrence}{What can change from mark to mark?}
+There are at most $\operatorname{poly}(m)32^{m/1000}$ states at any time, so the proportion ever automatically marked is at most $2^{-0.0005m+o(m)}$. A high start with fewer than $0.0015m$ total marks ends with
+\[
+ a_{2m}-1.1m-9c_{2m}\ \ge\ (2(\theta-0.55)-9\cdot0.0015)m>0.01021m .
+\]
+Optimizing the potential bound on p.~12 and adding the exceptional populations gives the following bound on the high fraction.
+
+\take{\textbf{Theorem 9 of [15].} Let $\R_m$ consist of starts in $\G$ receiving at least $0.0015m$ \emph{graph} marks, and $R_m=|\R_m|$. Then
+\[
+        \frac{|\B\setminus\R_m|}{N}\le2^{-0.0000015m+o(m)},\qquad
+        \frac{B_m}N\le 2^{-0.0000015m+o(m)}+\frac{R_m}N .
+\]
+A graph mark requires many qualifying edges. A start in $\R_m$ need not be high.}
+
+\hd{The same record can have changing edges}
+By Theorem 10, one window of a recurring start contains at least $7.5\cdot10^{-7}m$ graph marks. At the last such mark at least $0.0001\cdot2^{0.073m}$ companions share the early prefix, window entrance state, and every bit, bin and mark through this test. Each has a qualifying edge to the start and $|Z'-Z|\ge2^{0.331m-O(1)}$. The same companions were marked earlier, but those marks may have used other edges.
+
+\hd{Two restrictions on repeated arithmetic}
+\textbf{Fixed shift.} A comparison uses a shift $k'=h-g$ giving nearly half a turn at the current frequency. At two times separated by $l>0$, clearing denominators makes one target integral and the other half-integral. Errors $\le2^{-\rho m+o(m)}$ force $l+\alpha|r'-r|\ge\rho m-o(m)$. Each shift works at $O_\rho(1)$ times. Within one window, the comparison shift sets at distinct times are disjoint.
+
+\textbf{Fixed gap.} Take $s_{b_0}\ge-0.50m$, $b_0\ge 2m$ and $b_0+\floor{0.24m}<4m$. Keep gaps in the positive arc at $b_0$ with at most $\floor{0.004m}$ misses in the next $\floor{0.24m}$ steps along some weight path with increments in $\{0,1\}$. Total initial pair weight over all such gaps, times and weights is at most $2^{-0.006m+o(m)}$. The partners can vary. The theorem still requires the gap to persist.
+
+\take[paper]{\textbf{Why these results do not yet meet.} A shift compares a positive gap with a negative one. A gap compares two original lifts. Theorem 12 limits the former. Theorem 13 limits near-continuous returns of the latter. A single marked start may change both between tests.}
+
+\src{\paper{recurring-deficits}{[15], Thms.~9--10 and 12--13, pp.~21--28}}
+
+\pg{flow}{An independent check on the total}
+Return to all of $S$. At continuation step $i$, group original starts by first-half weight $u$ and current continuation weight $a$. Let $z_{i,u,a}$ count starts and $o_{i,u,a}$ count those voting odd. For any $0<p<\theta$ define
+\[
+ \pi_{i,a}=\PP\{\operatorname{Bin}(2m-i-1,p)=k-a-1\}.
+\]
+The predicted chance of reaching $k$ under a binomial continuation changes by $(\mathsf b_i-p)\pi_{i,a}$ at the next actual bit. Summing these changes along every integer gives Proposition 11 of [15],
+\[
+ \frac{B_m}N=\PP\{\operatorname{Bin}(2m,p)\ge k\}
+     +N^{-1}\sum_{i,u,a}\pi_{i,a}\big(o_{i,u,a}-pz_{i,u,a}\big).
+\]
+This identity uses a binomial reference for the remaining distance. It makes no random-bit assumption about the observed integers.
+\fig{5}
+At $m=42$ the exact census gives $265{,}166{,}151/2{,}307{,}134{,}568=0.11493311$ versus $0.11493220$ under $p=1/2$. The difference is about $0.91$ parts per million. The chart recomputes the tail with the exact integer threshold for each shell.
+
+\hd{A second reference with more room for error}
+For $p=0.55$ the reference is at most $2^{-0.00081m}$. Outside
+\[
+       |k-a-1-0.55(2m-i-1)|\le0.01m
+\]
+the contribution in absolute value is at most $2^{-0.00014m+o(m)}$. In the two original $m=60$ samples the positive corrections taken separately by state totaled 0.112 and 0.107 parts per million. Yet the reference itself was still about $39.27\%$. Conditioning on $\G$ also changes the law. In batch 0 the high fraction rose from $8.53\%$ in $S$ to $10.08\%$ in $\G$.
+
+\src{\paper{recurring-deficits}{[15], Prop.~11, pp.~24--25}\quad /\quad \dataref{parity_splits_shells}{Exact shell counts from [12]}}
+
+\pg{audit}{Which predictions survived testing?}
+The table covers the later studies with explicit scored forecasts. Each paper's own thresholds and population define a pass. Several use overlapping starts or previously published shells. Their scores cannot be pooled as independent evidence.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.31\linewidth}rp{.53\linewidth}@{}}
+\toprule
+\textbf{Study}&\textbf{Met}&\textbf{What the test measured}\\ \midrule
+\paper{entrance-pasts}{[6] Four entrances}&4/4&224 successes against a fixed-size occupancy prediction of 385.31. The registered interval allowed a factor of two.\\[4pt]
+\paper{sync-pasts}{[7] Earlier cuts}&5/5&Coherent labels removed most candidates. At $m=37,38$ none of 940,464 genuine combinations passed both cuts modulo six.\\[4pt]
+\paper{address-population}{[9] Address counts}&6/6&At $m=40$ the histogram screen retained 111 start--selection incidences. None supplied a second compatible suffix.\\[4pt]
+\paper{intermediate}{[10] Agreement band}&5/5&At $m=32$ the final-block excess fell from $6.68\%$ to $0.0194\%$ after requiring both prefixes to be weight-eligible.\\[4pt]
+\paper{exceptional}{[11] Matching words}&4/5&At $m=33$ the largest mean score was 1.023728, below the predicted threshold 1.037039.\\[4pt]
+\paper{parity-splits}{[12] Two directions}&3/5&Removing the anchor's vote retained $92.76\%$ at 32 against a ceiling of $60\%$. At 40 neither direction-pair ratio differed from one by $5\%$.\\[4pt]
+\paper{sparse-siblings}{[13] Sparse prefixes}&5/5&The phase formula agreed on 669,435,147 ordered pair incidences. A stale lookup table was corrected before repeating all shells.\\[4pt]
+\paper{translated-gaps}{[14] Translated gaps}&5/5&At 38 the first shift matched $70.37\%$ of distinct weight. Optimizing over admissible shifts raised coverage to $99.21\%$.\\[4pt]
+\paper{recurring-deficits}{[15] Recurring gaps}&5/5&The two initial batches included strong replication of the single shift $+9720$.\\[4pt]
+\paper{recurring-deficits}{[15] Fresh validation}&3/3&Four fresh batches confirmed both the number of gaps and a lower bound on their weight.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $m=40$ the two ratios in [12] were 1.001616 and 1.001749, comparing the joint frequency with the product of the directional frequencies. This close agreement on finite data does not justify multiplying probabilities in the proof.
+
+\take[paper]{\textbf{The experiment still missing.} At $m\le60$ each of the 2,000 theoretical windows contains at most one bit, and $0.0015m<1$. The data on shifts in one class cannot test the theorem's demand for repeated graph marks on one integer.}
+
+\src{Predictions, designs and data are linked in the corresponding papers.}
+
+\pg{open}{What would close the argument?}
+\hd{The remaining population}
+Equation (35) of [15] asks for some fixed $\eta>0$ such that
+\[
+ R_m=\#\{n\in\G:\text{at least }0.0015m\text{ graph marks}\}
+       \ \le\ N2^{-\eta m+o(m)} .
+\]
+This would give an exponent at least $\min(\eta,0.0000015)$ for the high fraction. Bounding just $|\R_m\cap\B|$ this way would suffice, too. That restricted statement is equivalent to the desired decay by p.~13. The unrestricted count is a stronger target.
+
+Under failure, Corollary 14 forces one time and state to contain at least $N2^{-0.005m-o(m)}$ such high starts on a subsequence. For each fixed $j$, at least $2^{0.04jm-o(m)}$ ordered tuples of $j$ distinct shifts each work for that many starts, with $2^{0.073m-o(m)}$ or more qualifying gaps per such start. The starts can depend on the tuple. Controlling the population requires accounting for that dependence and for changing edges.
+
+\hd{Combining recurrence with the signed identity}
+\textbf{Corollary for this report.} Put $p=0.55$. For any $P\subseteq S$ define the signed sum
+\[
+ C_m(P)=\frac1N\sum_{n\in P}\ \sum_{\substack{0\le i<2m\\
+ |k-a_i-1-p(2m-i-1)|\le0.01m}}
+       \pi_{i,a_i}(\mathsf b_i-p) .
+\]
+Here $a_i$ and $\mathsf b_i$ are the continuation count and next bit of that very start. Then
+\[
+ \boxed{\displaystyle\left|B_m/N-C_m(\R_m)\right|\le 2^{-0.0000015m+o(m)}.}
+\]
+\textbf{Proof.} The telescoping argument on p.~14 holds for each start before summation. On $P$ its initial term is the reference tail times $|P|/N$, at most $2^{-0.00081m}$. The omitted terms cost at most $2^{-0.00014m+o(m)}$ by the same pointwise binomial bound. Apply this to $P=\R_m$ and add $|\B\setminus\R_m|/N$ from p.~13. \hfill$\square$
+
+\take{\textbf{What to estimate next.} Exponential decay of $(C_m(\R_m))_+$ is necessary and sufficient. It permits cancellation even if many recurring starts are harmless. Membership in $\R_m$ depends on later bits, so conditioning on it can change every earlier vote. Compare the signed totals with the sum of positive terms on the same histories. An adversarial search could disprove local inequalities, but cannot measure population frequency.}
+
+\hd{Beyond four blocks}
+A fixed saving per window of length $\asymp(\log m)^3$ yields only $2^{-\Theta(m/(\log m)^3)}$. The required loss is linear in $m$. Even a four-block saving still leaves control of later entry quotients, accumulated gain and exceptional gains, and a separate exclusion of other positive cycles.
+
+\src{\paper{recurring-deficits}{[15], Prop.~11, Cor.~14 and (35)}\quad /\quad \paper{continuation-summary}{[0], p.~9}\quad /\quad [B], p.~7}
+
+\pg{guide}{Sources and verification}
+\textbf{Scope.} The baseline is the nine-page \paper{continuation-summary}{\emph{What survives the next two blocks?}} at \commit{44c99282478f9c873d26c36685598249cf550378}{44c9928}. The report follows the subsequent bias critique and the 15 papers added through \commit{\rev}{71fda4b}. Links below point to that fixed repository snapshot. Numbers in brackets are local to this report. The report summarizes the project manuscripts. Page 16 also derives a corollary by combining two of their results.
+
+\hd{Before the synchronized-window study}
+{\small
+\textbf{[0]}\quad \paper{four-block}{Absolute bound}\quad /\quad \paper{continuation}{Signed continuation}\quad /\quad \paper{scatter}{Scattered runs}\quad /\quad \paper{continuation-summary}{Previous synthesis}\par
+\textbf{[B]}\quad Claude's follow-up on the biased comparison and the project response, \emph{What the bias model can prove}, especially pp.~1--2 and 5--7.\par
+\textbf{[V]}\quad \emph{Which 2-adic valuations matter for Collatz?}, \emph{Conditional losses along Collatz histories} and the exact seventh-window enumeration. The companion archive contains the project response and these earlier measurements.\par}
+
+\hd{Research papers in order}
+{\small
+\newcommand{\entry}[3]{\makebox[26pt][l]{\textbf{[#1]}}\paper{#2}{#3}\par}
+\setlength{\parskip}{3.6pt}
+\entry{1}{collatz-synchronization}{Conditional loss by window, letter position and boundary label}
+\entry{2}{conditional-h}{Conditional law of continuation words and the exact middle quotient}
+\entry{3}{joint-selections}{One pair across many selections}
+\entry{4}{middle-trits}{Earlier ternary addresses and the four-history rectangle}
+\entry{5}{quotient-rectangles}{Exact quotient differences, small linear relations and capped counts}
+\entry{6}{entrance-pasts}{Surviving pasts at four suffix entrances}
+\entry{7}{sync-pasts}{Two earlier cuts on the same path}
+\entry{8}{address-packing}{Simultaneous realization of many earlier addresses}
+\entry{9}{address-population}{Recurring high-weight populations across selections}
+\entry{10}{intermediate}{Weighted counts in the intermediate agreement band}
+\entry{11}{exceptional}{Exceptional matching words and partial readings}
+\entry{12}{parity-splits}{Parity imbalances in both reading directions}
+\entry{13}{sparse-siblings}{Signed differences inside sparse surviving prefixes}
+\entry{14}{translated-gaps}{Multiplicity at translated gaps and the original deficit criterion}
+\entry{15}{recurring-deficits}{Recurring multiplicity deficits on one start and the remaining population}
+}
+\hd{How to check the numbers}
+The \href{\repo/blob/\rev/Makefile}{project Makefile} separates checks of archived results from complete enumeration. See the \href{\repo/tree/\rev/note}{protocols}, \href{\repo/tree/\rev/data}{count tables} and \href{\repo/tree/\rev/experiments/sync-steps}{synchronization experiment}. The companion source includes figure inputs, rebuild instructions and the three calculations from [B]. The census chart uses integer binomial sums. Numerical checks verify finite statements and calculations. They do not certify the asymptotic proofs.
+\vfill
+\capline{\hyperlink{top}{Return to executive findings}\hfill\href{\repo/tree/\rev}{Browse the fixed research snapshot}}
+\end{document}
