@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Which high-weight histories recur?
+
+[**Which high-weight histories recur?** · 30-page PDF](output/pdf/address-population.pdf) · [Preregistration at 7240a87](https://github.com/johnjanik/ATG_Collatz/blob/7240a87653c99fc04efd8eee14b37c145bfca1ac/note/address-population-preregistration.md) · [LaTeX](note/address-population.tex) · [Data guide and nine tables](note/address-population-data.md) · [Checks](src/check_address_population.py)
+
+This follows [Corollary 3, pp. 15–16 of *How many addresses can coexist?*](output/pdf/address-packing.pdf#page=15). **Exponential decay of $B_m/|S|$ remains open.** We bound the part that lacks distant partners, then show how often the same partners must recur if the high population is large.
+
+* [Pages 4–9](output/pdf/address-population.pdf#page=4) report all six preregistered comparisons on seven complete shells through $m=40$. All held, including one that follows from entropy alone. At 40 the high set contains 104,718,612 of 666,360,823 eligible starts. A necessary test with three addresses, a common selection and letter histogram leaves 111 start–selection pairs. None has a compatible second suffix. This test uses reduced labels.
+* [Theorem 2, pp. 11–16](output/pdf/address-population.pdf#page=11) bounds the population lacking distant partners by $|S|2^{-0.00138m+o(m)}$ for each fixed selection. The argument controls deep drops by the time still available to recover. [Theorem 6, pp. 18–19](output/pdf/address-population.pdf#page=18) preserves the original four-row tests under repeated removal.
+* [Theorem 8, pp. 22–24](output/pdf/address-population.pdf#page=22) finds one common population across selections. If exponential decay fails, then along a subsequence that population has size $|S|2^{-o(m)}$. Each member has at least $|S|2^{-0.33612m}$ distant partners in one block. Each such pair shares a list on at least $2^{0.1988m}$ selections where both rows belong to qualifying families. The families may differ.
+* [Theorem 9 and Proposition 10, pp. 25–29](output/pdf/address-population.pdf#page=25) reduce a sufficient estimate to weighted distant pairs agreeing on $0.237m\le A<0.8m$ whole letters outside their matching block. The larger-agreement contribution is exponentially small. A separate exploratory census at $m=20,24,28$ finds all 24 normalized weights below 0.734. [Equation (27), p. 29](output/pdf/address-population.pdf#page=29) states the missing asymptotic bound.
+
+Run `make reproduce-address-population` for the full census and verification, `make check-address-population` to check the published results or `make address-population` to build the paper.
+
 ## How many addresses can coexist?
 
 [**How many addresses can coexist?** · 17-page PDF](output/pdf/address-packing.pdf) · [LaTeX](note/address-packing.tex) · [Rational checks](src/check_address_packing.py) · [Figure](src/plot_address_packing.py)

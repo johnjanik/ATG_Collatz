@@ -165,6 +165,7 @@ check:
 	$(MAKE) check-entrance-pasts
 	$(MAKE) check-sync-pasts
 	$(MAKE) check-address-packing
+	$(MAKE) check-address-population
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -464,7 +465,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts address-packing address-population
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1748,3 +1749,33 @@ output/pdf/address-packing.pdf: note/address-packing.tex $(BUILD)/address-packin
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/address-packing.pdf $@
+
+.PHONY: address-population check-address-population reproduce-address-population
+address-population: output/pdf/address-population.pdf
+
+$(BUILD)/address_population: src/address_population.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) -fopenmp $< -o $@
+
+$(BUILD)/address_pair_counts: src/address_pair_counts.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) -march=native -fopenmp $< -o $@
+
+check-address-population: $(BUILD)/address_population $(BUILD)/address_pair_counts
+	$(PYTHON) src/check_address_population.py
+
+reproduce-address-pairs: $(BUILD)/address_pair_counts
+	$(PYTHON) src/address_pair_counts.py
+
+.PHONY: reproduce-address-pairs
+reproduce-address-population: $(BUILD)/address_population $(BUILD)/address_pair_counts
+	$(PYTHON) src/address_population.py
+	$(MAKE) reproduce-address-pairs
+	$(MAKE) check-address-population
+
+$(BUILD)/address-population-plots.pdf: src/plot_address_population.py src/plot_continuation_summary.py $(wildcard data/address_population_*.csv) | $(BUILD)
+	$(PYTHON) src/plot_address_population.py
+
+output/pdf/address-population.pdf: note/address-population.tex $(BUILD)/address-population-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/address-population.pdf $@

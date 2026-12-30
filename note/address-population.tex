@@ -1,0 +1,740 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Which high-weight histories recur?},pdfsubject={Eight projections and the aggregate address count}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Which high-weight histories recur?}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/address-population-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/ead4e176daea6629162c4a98f7db55830a98c3c9/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bfn}{\mathbf n}
+
+\newcommand{\RR}{\mathcal R}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\sig}{\sigma}
+\newcommand{\rate}{0.79193428}
+\newcommand{\trip}{\mathcal P}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/7240a87653c99fc04efd8eee14b37c145bfca1ac/note/address-population-preregistration.md}{preregistration}}
+\newcommand{\supp}{\mathcal D}
+\newcommand{\ang}[1]{\langle #1\rangle}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE\quad / \quad COUNTING STARTS\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{25}{30}\selectfont
+Which high-weight histories recur?\par}
+\vspace{4pt}
+{\sffamily\large\color{slate}Eight projections of the same positive integers\par}
+\vspace{7pt}
+
+Corollary~3 of [1, pp.~15--16] asks for the aggregate number of earlier addresses carried by recurring high-weight families. One start can have many partners. Here we count the start once, then test how widely its possible partners are spread.
+
+\callout{\textbf{The new bound.} For every fixed selection, at most $|S|2^{-0.00138m+o(m)}$ high-weight starts can lack the following recurrence. In one of eight blocks, the same selected letters and block residue recur in a group containing at least $2^{0.00175m}$ mutually separated histories. The separations exceed $2^{0.47m}$ at the start and $2^{0.25m}$ at the exact terminal integer. Theorem~2 applies even inside a specified subpopulation.}
+
+For the original address families one can require this recurrence \emph{after repeated deletions} while keeping their full four-row conditions. Theorem~8 keeps one population across selections. Each retained start shares its list with each of at least $|S|2^{-0.33612m}$ distant partners on at least $2^{0.1988m}$ selections per partner. The number of retained starts still needs an upper bound. Exponential decay of $B_m/|S|$ remains open.
+
+\topic{Experiment}
+All six predictions in the \pre{} held. At $m=40$ the complete shell gave $666{,}360{,}823$ eligible starts. A necessary one-sided test retaining the continuation histogram left 111 start--selection pairs. None had a compatible second suffix. The finite test omits many labels, and even the relaxed counts alone cannot be extrapolated.
+
+\topic{Where to look}
+Pages~\pageref{sec:design}--\pageref{sec:twosides} report the study. Pages~\pageref{sec:entropy}--\pageref{sec:tilt} prove the estimates. Pages~\pageref{sec:census}--\pageref{sec:top} give the separate pair census and exclude the upper tail. Page~\pageref{sec:open} separates the sufficient numerical target from the unresolved asymptotic claim.
+
+\next{Which starts enter the count?}\label{sec:setup}
+All logs are binary. Use $T(x)=x/2$ on even inputs and $(3x+1)/2$ on odd inputs, continuing through 1. Put $X_i=T^i n$, let $W_i$ count odd inputs at times $0,\ldots,i-1$, and write
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad \theta=2p-0.7,\quad
+ s_i=\alpha W_i-i,\quad Q=2^m,\quad L=2m .
+\]
+For $Q\le n<2Q$ let $Y=X_L$, $Z=X_{4m}$ and define
+\begin{align*}
+ S&=\{n:\min_{i\le L}s_i\ge0,\ 5W_L<7m\},\qquad N=|S|,\\
+ k&=\ceil{2\theta m},\quad
+ \calB=\{n\in S:W_{4m}-W_L\ge k\},\quad B_m=|\calB|,\\
+ D&=-\min_{i\le4m}s_i/m,\quad H=\{n\in\calB:D\le0.74\}.
+\end{align*}
+We use the estimates [2, Eq.~(2)] and [3, Theorem~2]
+\begin{equation}
+ N\ge 2^{\rate m-o(m)},\qquad B_m-|H|\le 2^{0.78316m+o(m)}.
+ \label{eq:prior}
+\end{equation}
+In any real interval of length $2^{cm+o(m)}$, $0\le c\le1$, the number of starts in $S$ is at most $2^{\beta cm+o(m)}$, $\beta=0.933472$. Indeed, cover by two aligned dyadic intervals of length $2^a$ with $a=cm+o(m)$ rounded up. Survival through $2a$ and the prescribed upper $a$ input bits give [3, Theorem~2]. Use the trivial count for $c=o(1)$ and the whole shell when $a>m$.
+
+\topic{Integer control}
+For $D_i=-\min_{h\le i}s_h/m$ the exact affine identity gives
+\begin{equation}
+   2^{-s_i}X_i=n+\tfrac13\sum_{h<i:\ X_h\ {\rm odd}}2^{-s_h}
+                      =n+O(m2^{D_i m}).                      \label{eq:real}
+\end{equation}
+In particular $s_{4m}\ge-(1.4\alpha-2)m>-0.219m$ on $\calB$. We use this terminal inequality even for histories with a much lower earlier minimum.
+
+\next{What is marked in Corollary 3?}\label{sec:mark}
+Let $d=\floor{0.69m}$, $t=L-d$, $\sigma=\floor{0.62m}$ and
+\[
+ w=W_\sigma,\quad u=W_t,\quad v=W_L,\quad \rho=m+s_t-d.
+\]
+The suffix is the last $d$ past parity bits, equivalently $X_t\bmod 2^d$. The earlier address of [1] is
+\begin{equation}
+ R=X_\sigma\bmod 3^j,\quad
+ j=\ceil{(s_\sigma+\rho)/\alpha}
+   =w+u-\floor{(\sigma+m)/\alpha}.                            \label{eq:R}
+\end{equation}
+If $x=n\bmod 2^\sigma$ then $X_\sigma=T^\sigma x+3^w\floor{n/2^\sigma}$. Each row uses its own exact quotient in this identity. The selected positions $U$ are $b=\ceil{m/20}$ of the $m$ paired continuation parities. Their ordered values form the selected list.
+
+\topic{The original family test}
+Use the classes and tests of [1, pp.~2--3, 9, 15]. They include cut weights, residues modulo $6^{\floor{(\log m)^2}}$, minimum data and the continuation histograms. There are $2^{o(m)}$ classes. In $H$ with $s_t\le0.294m$, the four rows have one class and selected list. Rows 1,2 share a suffix, rows 3,4 a different one. Each cross pair has unequal $Z$ and the same joint table in each window. Keep the prescribed typicality, agreement band and arithmetic exclusions. Require distinct addresses in each quadruple and at least $2^{0.00235m}$ addresses in every nonempty fiber varying one row.
+
+Write $C_m$ for the average over $U$ of the union size of participating starts. Counting distinct (class, list, suffix, $R$) instead gives $A_m$. Corollary~3 of [1] says
+\begin{equation}
+ A_m\le C_m\le B_m,\qquad B_m\le 2^{o(m)}A_m+2^{0.79125m+o(m)} .
+ \label{eq:old}
+\end{equation}
+The central issue is the mass of the union. Repeating one start in many quadruples cannot increase its contribution.
+
+\next{Preregistered design}\label{sec:design}
+The \pre{} was committed and pushed at \texttt{7240a87} before the new counts. It specifies $m=20,24,28,32,36,38,40$. The last five form the primary comparison. Several smaller shell sizes and some larger totals were already available [4,5].
+
+Cut the $2m$ continuation steps at $a_j=\floor{2mj/8}$, $0\le j\le8$. Write $i_j=L+a_j$, $\ell_j=a_{j+1}-a_j$ and
+\[
+   r_j(n)=X_{i_j}(n)\bmod 2^{\ell_j},\qquad 0\le j<8 .
+\]
+Knowing $r_j$ is equivalent to knowing the entire block word. The two lifts of an input residue at each step change the next integer by an odd number, giving opposite parities. This proves the bijection inductively.
+
+For a population of size $P$ let $p_j$ be its empirical law of $r_j$. Define
+\begin{equation}
+ K_j=2^{\ell_j}\sum_x p_j(x)^2,\quad
+ F_j=\frac{P(K_j-1)}{2^{\ell_j}-1},\qquad
+ G=\frac1{2m}\sum_{j<8}\log K_j.                              \label{eq:measure}
+\end{equation}
+Two independent draws with replacement from this fixed population agree on block $j$ with probability $2^{-\ell_j}K_j$. Uniform independent assignment to bins would give $\E F_j=1$.
+
+\topic{The six comparisons}
+\begin{enumerate}
+\item $G(S)<0.001$ on each primary shell.
+\item $F_6+F_7>F_0+F_1$ on $S$ in at least four primary shells.
+\item $G(H)>1-h(\theta)$ on every primary shell, with $h$ binary entropy.
+\item The high fraction is within one percent relative of the fair binomial tail at both 38 and 40.
+\item The pooled coarse address rate is positive and below one percent. Refinement retains less than one tenth of it.
+\item The pooled coarse count exceeds the uniform-letter prediction.
+\end{enumerate}
+
+\next{Seven complete shells}\label{sec:shells}
+The denominator counts every eligible positive start. $B_m=|H|$ at all seven lengths. This finite equality is not used in the proofs.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $N$ & $B_m$ & $B_m/N$ & $G(S)$ & $G(H)$\\
+\midrule
+20&3,497&739&0.211324&$2.368\,10^{-3}$&0.07432\\
+24&45,121&10,864&0.240775&$3.750\,10^{-4}$&0.04917\\
+28&532,610&93,273&0.175124&$5.626\,10^{-5}$&0.05221\\
+32&5,494,465&1,051,249&0.191329&$9.656\,10^{-6}$&0.04272\\
+36&62,426,977&9,011,900&0.144359&$1.851\,10^{-6}$&0.04588\\
+38&213,955,262&32,295,115&0.150943&$1.224\,10^{-6}$&0.04223\\
+40&666,360,823&104,718,612&0.157150&$4.849\,10^{-7}$&0.03908\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{1}
+{\small\color{slate}The logarithmic axis shows $G$. The line is $1-h(\theta)=0.01106957\ldots$. Every block uses the same population. The two dots show the effect of conditioning on high weight.}
+
+\topic{Predictions 1, 3 and 4 held}
+For $m=38,40$ the ratios to the fair binomial tail were $1.00004679$ and $0.99997915$. The threshold $k$ is rounded up, so the tail need not fall at every successive length. The number of observations here is seven complete shells. The individual histories within a shell share parts of their orbits.
+
+\next{The last block behaves differently}\label{sec:disp}
+\fig{2}
+{\small\color{slate}The columns are the eight consecutive blocks, numbered 1 through 8 for display. Each entry is $F_j$ on $S$ from \eqref{eq:measure}. The unrounded data are in the block table.}
+
+\topic{Prediction 2 held in all five primary shells}
+The excess dispersion grows mainly in the last block. At $m=40$ the first six values are between $0.92$ and $1.01$. The last two are $1.5002$ and $10.1657$. The largest last-block bin has 660,277 starts, versus a mean of $666{,}360{,}823/1024=650{,}742.99\ldots$.
+
+The size of $F_j$ has to be read with its normalization. Here
+\[
+      K_7=1.0000156064,\qquad \log K_7=0.0000225\ldots .
+\]
+The tenfold effect is in dispersion relative to the independent reference. Its contribution to the logarithmic collision cost is still very small.
+
+\topic{A question raised by the data}
+Every $n\in\calB$ must still be able to reach $k$ before entering a block, even if every later step were odd. This gives a way to check whether the excess is concentrated on starts that can matter to the upper bound. The next page reports that follow-up separately.
+
+\next{Which starts can still pass?}\label{sec:viable}
+\topic{Exploratory split, decided after the registered comparisons}
+Define the set of starts still eligible by weight at the beginning of block $j$,
+\begin{equation}
+ V_j=\{n\in S:W_{i_j}-W_L+2m-a_j\ge k\}.
+ \label{eq:viable}
+\end{equation}
+This uses only the past at that cut. In particular $\calB\subseteq V_j$. At $m=40$ the last ten steps can supply at most ten odds, so at least 35 of the preceding 70 continuation steps must have been odd.
+
+\fig{3}
+{\small\color{slate}The same $F_7$ calculation on $S$ and $V_7$, using each set's own size. All seven shells were enumerated again. Every registered raw count was unchanged.}
+
+\topic{Where the squared deviation lies}
+At $m=40$ there are 364,870,065 starts in $V_7$ and 301,490,758 outside it. The dispersions are $1.0992$ and $20.1885$ respectively. Let $u,v$ be the two count vectors, each centered at its own mean over the 1,024 bins. The fractions of $\|u+v\|^2$ from
+\[
+     \|u\|^2,\qquad \|v\|^2,\qquad 2\langle u,v\rangle
+\]
+are $5.92\%$, $89.85\%$ and $4.23\%$. The signed term is required. This is a decomposition of observed counts. It does not identify a dynamical cause for the dispersion.
+
+\next{Three addresses in a common list}\label{sec:coarse}
+Take $H$ with $s_t\le0.294m$. Group by $(w,u,v,\text{suffix})$. For each $U$ count a start once if its group and selected list contain at least three different $R$ values including its own. Indeed, in [1] the companion on its side remains fixed when the row varies. At least two choices of address must differ from that companion. This necessary test drops the opposite side and some labels.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & Starts before $U$ & Start--$U$ pairs & Forecast & Rate per $H$ start and $U$\\
+\midrule
+20 & 0 & 0 & 0 & 0\\
+24 & 6 & 18 & 6.47 & $6.00\,10^{-6}$\\
+28 & 111 & 300 & 163.90 & $8.51\,10^{-6}$\\
+32 & 1,636 & 4,333 & 3,271.47 & $8.31\,10^{-6}$\\
+36 & 43,376 & 169,931 & 116,558.13 & $2.99\,10^{-5}$\\
+38 & 128,767 & 547,249 & 385,452.52 & $2.41\,10^{-5}$\\
+40 & 1,166,872 & 5,680,421 & 4,132,408.27 & $6.95\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{4}
+
+\topic{Prediction 6 held}
+For the reference, keep all multiplicities and redraw letters independently and uniformly. Given the anchor list, a different address with $c$ starts hits it with probability $1-(1-4^{-b})^c$. Compute the probability of at least two such addresses and sum over anchors and selections. Pooling 38 and 40 gives 6,227,670 observations against 4,517,860.80 predicted, a factor of $1.37846$. A zero over zero at 20 has no plotted ratio.
+
+\next{Is there a second suffix?}\label{sec:twosides}
+\topic{Prediction 5 held}
+The pooled denominator at 38 and 40 is 104,383,983,205 start--selection pairs. The coarse rate is $5.9661\,10^{-5}$. Requiring the same whole-continuation histogram of the four letters leaves 123 pairs, about $1.98\,10^{-5}$ of the coarse count. The first five shells give zero with that refinement.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Refined necessary conditions & $m=38$ & $m=40$\\
+\midrule
+Groups with three addresses before selection &2&11\\
+Starts in those groups&6&33\\
+Group and common list choices including $U$&4&37\\
+Start--selection pairs&12&111\\
+Compatible pairs of distinct suffixes&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Exploratory last line}
+Each of the 13 groups has exactly three rows. We tested every $U$ for which those three rows agree. For the other side to exist, a second group with a different suffix must share $(w,u,v)$, the histogram, $U$ and its list. None did. This rules out the marked families in these seven shells even before testing the four cross ends or full joint tables.
+
+This is a small-length result. The initial modulus in [1] by itself already exceeds $2^m$ here. The coarser test lets us observe what fails before imposing it. The coarse passage rate actually rises between 38 and 40.
+
+\topic{Two counting details}
+Collapsing by (group, $U$, list, $R$) loses one coarse pair at 36 and none elsewhere. A collapse after dropping labels cannot be used as an upper bound for $A_m$. At 24, rounding can give $j=w+1$. We removed a large-length assertion $j\le w$ and used the registered \eqref{eq:R} unchanged on the exact state.
+
+\next{A sufficient collision estimate}\label{sec:entropy}
+\topic{Proposition 1 \quad A finite inequality for one population}
+For $P_j=S$ or $V_j$ let $K_j(P_j)$ be \eqref{eq:measure} computed on that set. For $N>0$ put
+\[
+  G_*=\frac1{2m}\sum_{j<8}\log\left[
+       (|P_j|/N)^2 K_j(P_j)\right],\qquad I=1-h(\theta).
+\]
+An empty $P_j$ implies $B_m=0$. Otherwise
+\begin{equation}
+               \frac{B_m}{N}\le 2^{-(I-G_*)m/8}.
+                                                        \label{eq:finite}
+\end{equation}
+
+\textbf{Proof.} Suppose $B_m>0$. Let $p_j$ be the block law on $\calB$ and $q_j$ the counts on $P_j$ divided by $N$. Pointwise $q_j\ge(B_m/N)p_j$. Jensen gives $\log\sum p_j^2\ge-\HH(p_j)$ for Shannon entropy $\HH$ in bits. Thus
+\[
+   \log(2^{\ell_j}\sum q_j^2)
+        \ge 2\log(B_m/N)+\ell_j-\HH(p_j).
+\]
+Each block law is a relabeling of its parity word. Subadditivity bounds its entropy by the sum of single-bit entropies. The mean bit probability over all $2m$ positions is at least $\theta>1/2$ on $\calB$. By concavity, $\sum_j\HH(p_j)\le2mh(\theta)$. Sum the eight inequalities and rearrange. \done
+
+\callout{The preregistered hypothesis $G(S)=o(1)$ would imply a saving of $I/8=0.00138369\ldots$ per $m$. Even $\limsup G(S)<I$ suffices. At 40 the untrimmed bound is about $0.9624$, far above the observed $0.15715$. The asymptotic premise remains unproved.}
+
+\topic{Why the comparison with $H$ was positive}
+The same entropy argument on $H$ gives $G(H)\ge I$ whenever $H$ is nonempty. The strict inequality in these shells also follows from $k>2m\theta$. Prediction 3 is therefore a consistency check, with no independent support for the hypothesis about $S$.
+
+\next{Distant partners in one of eight blocks}\label{sec:spread}
+Fix \emph{any} $U$ of size $b$, or allow $U=\varnothing$. Let $q_j$ now denote the number of bits in the selected letters outside block $j$. The union of the block and selected positions uses
+\[
+    k_j=\ell_j+q_j,\quad 0\le q_j\le 0.1m+O(1).
+\]
+A pair is distant if
+\begin{equation}
+       |n-n'|>2^{0.47m},\qquad |Z-Z'|>2^{0.25m}.              \label{eq:far}
+\end{equation}
+Refine by the labels in [1] and the polynomially many weights and minima in the proof. Any additional $2^{o(m)}$ labels are allowed. Each orbit uses its own exact quotient. The labels allow quotients to differ.
+
+
+\topic{Theorem 2 \quad An aggregate bound for arbitrary subsets}
+
+Let $\trip\subset H$ be arbitrary, possibly chosen using $U$. Apart from at most
+\begin{equation}
+                    N2^{-0.00138m+o(m)}                    \label{eq:except}
+\end{equation}
+starts of $\trip$, each $n$ has a block $j$ in which at least
+\begin{equation}
+                    N2^{-k_j+0.00138m}                     \label{eq:partners}
+\end{equation}
+starts of $\trip$ are distant from $n$ and share its labels, selected list and $r_j$. In the same cell one can choose at least $2^{0.00175m}$ histories, including $n$, mutually distant in both coordinates.
+
+\topic{How the proof works}
+We assign a rare block to each row, then count the possible words for it. To control clustered partners we also need the largest number of starts in one small interval for one such word. We bound the \emph{product} of these counts. A fast drop in height reduces the possible word count precisely when inversion of the final state has a large error.
+
+\next{Which block is rare?}\label{sec:assign}
+\topic{Lemma 3 \quad Three cases for the same history}
+Write $D_j^*=D_{i_j}$ for the running depth at the start of block $j$, with $D_8^*=D$. Use $\delta_j=D_{j+1}^*-D_j^*\ge0$. Assign one block by the following rules, breaking ties by earliest index.
+
+\begin{enumerate}
+\item If $D\le0.47$, some block has odd fraction at least $\theta$, since the whole continuation does. Choose such a block.
+\item If $0.47<D\le0.663$, choose the first of the first six blocks with $\delta_j\ge0.078$, if one exists. Otherwise choose the last block. In that case $D<0.512$ and the last block has odd fraction greater than $0.89$ for large $m$.
+\item If $0.663<D\le0.74$, one of the first four blocks has $\delta_j\ge D-0.585$. Choose the first such block.
+\end{enumerate}
+In both cases where a drop is selected,
+\begin{equation}
+ D_j^*<0.47,\qquad \delta_j\ge0.078,\qquad D-\delta_j\le0.585 .
+ \label{eq:pick}
+\end{equation}
+
+\textbf{Proof.} Survival gives $D_0^*=0$. If the first six increments are all below $0.078$, their sum is below $0.468$. In case 2 the overall minimum must then occur after $1.5m-O(1)$ continuation steps. Its recovery to $s_{4m}$ gains at least $(D-0.219)m$. Each step gains at most $\alpha-1<0.585$, so $D<0.512$ eventually.
+
+This recovery needs more than $0.25m$ steps by a linear margin, since $0.47-0.219>0.585/4$. The minimum precedes the last block. At most $0.25m+O(1)$ steps lie between it and the last block. Hence the last block gains at least $(0.47-0.219-0.585/4)m-O(1)>0.104m$. Its odd fraction exceeds $(1+4\cdot0.104)/\alpha-o(1)>0.89$.
+
+\next{A deep minimum must come early}\label{sec:deep}
+\topic{Completion of Lemma 3}
+Suppose $D>0.663$ and write $\tau m$ for the first time of the overall minimum measured from $L$. Since $s_{4m}>-0.219m$,
+\[
+             \tau\le 2-(D-0.219)/0.585 .
+\]
+If all four early increments were below $D-0.585$, the running depth after $m$ continuation steps would be below $4(D-0.585)$. Subsequent loss up to the minimum is at most one bit per step. Thus
+\[
+  D\le4(D-0.585)+\max\{0,1-(D-0.219)/0.585\}.
+\]
+The right side is strictly below $D$ throughout $[0.663,0.74]$. This follows at the two endpoints by substitution and between them by convexity. Consequently the required block exists.
+
+Before a first qualifying drop in case 3, the depth is at most $3(0.74-0.585)=0.465$. In case 2 it is at most $5\cdot0.078=0.39$. The remaining claims of \eqref{eq:pick} follow directly from the definitions of the thresholds. \done
+
+\topic{Why a terminal restriction is useful here}
+Equality of the full integer output will later limit the range of starts. Already its lower bound limits the \emph{time available} for a deep excursion. Counting all trajectories of depth $0.74m$ without charging for their recovery would lose the four-block conclusion above.
+
+For each case, group rows by the assigned block, $D,D_j^*,W_{i_j},W_{4m}$, the labels of p.~\pageref{sec:spread}, and any additional weight or minimum data specified on the next page. These data have $2^{o(m)}$ possibilities. In particular a minimum is recorded by its time and odd count. Keep the selected list and the $\ell_j$-bit block word as separate indices within each group.
+
+\next{Counting possible words}\label{sec:words}
+Fix one group and abbreviate $i=i_j$, $\ell=\ell_j$, $q=q_j$, $D'=D_j^*$, and $R_i^+=s_i+D'm\ge0$. This rise is unrelated to the earlier residue $R$. Let $M$ be an upper bound on the number of block words before selecting letters. We may take
+\begin{equation}
+                \log M\le\ell-0.002767m+o(m) .             \label{eq:words}
+\end{equation}
+For a heavy block fix $M$ to be the exact number of length-$\ell$ words of weight at least $\ceil{\theta\ell}$. It is at most $2^{\ell h(\theta)+o(m)}$. In the last-block recovery case use the same count with threshold $\ceil{0.89\ell}$, giving $M\le2^{\ell h(0.89)+o(m)}\le2^{0.126m+o(m)}$.
+
+\topic{A block making a new minimum}
+For a drop in \eqref{eq:pick} fix the length $f$ of the prefix reaching the block minimum and its odd count $z$. Write $x=z/f$. Then
+\begin{align}
+ f-\alpha z &=R_i^++\delta_j m,\nonumber\\
+ M&=\binom fz 2^{\ell-f}\le2^{\ell-g},
+ \qquad g=f(1-h(x)).                                        \label{eq:g}
+\end{align}
+Here $x\le (1-4\cdot0.078)/\alpha+o(1)<0.435$. At fixed loss $A=f-\alpha z$ the function $f(1-h((1-A/f)/\alpha))$ decreases for $x<1/2$. Its derivative is $1-h(x)-(p-x)h'(x)\le0$ by concavity. For fixed $f$ the cost increases with $A$. Taking $A=0.078m$ and $f=m/4+O(1)$ gives $g\ge0.00314m-o(m)$, proving \eqref{eq:words}.
+
+We also need a bound that keeps the incoming rise. The maximum of $h(x)-\alpha x$ is $\log(4/3)$ at $x=1/4$. Consequently
+\begin{equation}
+ R_i^+-g=f(h(x)-\alpha x)-\delta_j m
+          \le \ell\log(4/3)-\delta_j m.                      \label{eq:rise}
+\end{equation}
+This estimate uses the actual prefix producing the minimum. A high incoming rise demands a more expensive drop.
+
+\next{Nearby starts and terminal integers}\label{sec:near}
+\topic{Lemma 4 \quad Joint bound on cells and local multiplicity}
+Each group on p.~\pageref{sec:deep} has at most $2^q M$ cells indexed by (block word, selected list). In each cell every row has at most $J$ neighbors failing \eqref{eq:far}, including itself, where
+\begin{equation}
+                       2^q M J\le 2^{0.7888m+o(m)}.          \label{eq:prod}
+\end{equation}
+
+\textbf{Proof.} The block prescribes any selected bits inside it. For a fixed anchor, if $|Z-Z'|\le2^{0.25m}$, equality of the total weight and \eqref{eq:real} imply
+\[
+      |n-n'|\le2^{(0.25+0.219)m}+O(m2^{Dm}).
+\]
+Including close starting values puts all excluded neighbors in an interval of length $2^{\max(D,0.47)m+o(m)}$.
+
+For $D\le0.47$ use the interval count on p.~\pageref{sec:setup}. The exponent in \eqref{eq:prod} is at most $0.35+0.47\beta<0.7888$, even dropping the word saving. For last-block recovery it is at most $0.1+0.126+0.512\beta<0.704$.
+
+For a drop we have $D>0.47$. Inside the same interval, the range of $X_i$ has length at most $2^{Dm+s_i+o(m)}$ by \eqref{eq:real}. One block fixes its residue modulo $2^\ell$. A fixed state confines starts to an interval of length $2^{D'm+o(m)}$. Thus we may take
+\[
+        \log J\le \beta D'm+(Dm+s_i-\ell)_++o(m).
+\]
+If the positive part vanishes use $D'<0.47$ as before. Otherwise \eqref{eq:g} gives
+\begin{align*}
+ \log(2^q M J)&\le 0.1m+Dm+R_i^+-g-(1-\beta)D'm+o(m)\\
+ &\le (0.1+0.585+\tfrac14\log(4/3))m+o(m)
+      <0.7888m
+\end{align*}
+eventually, by \eqref{eq:rise} and \eqref{eq:pick}. \done
+
+\next{Charging starts only once}\label{sec:charge}
+\topic{Proof of Theorem 2}
+Intersect the cells of Lemma~4 with any chosen $\trip\subset H$. Write $L_g=2^q M$ for the upper bound on the number of cells of group $g$. Delete cells with fewer than
+\begin{equation}
+                     N2^{-0.00138m}/L_g                     \label{eq:floor}
+\end{equation}
+rows. Each group costs at most $N2^{-0.00138m}$ starts. There are $2^{o(m)}$ groups, giving \eqref{eq:except}. Every remaining cell has size $a$ satisfying
+\begin{align}
+   a&\ge N2^{-k_j+(0.002767-0.00138)m-o(m)},\nonumber\\
+   a/J&\ge2^{(\rate-0.00138-0.7888)m-o(m)}
+                        =2^{0.00175428m-o(m)}.               \label{eq:room}
+\end{align}
+The first line uses \eqref{eq:words}, the second \eqref{eq:prior} and \eqref{eq:prod}. Each anchor has at least $a-J$ distant partners, which proves \eqref{eq:partners}. Choose that anchor first, then greedily choose another row and discard its excluded neighbors. Each choice costs at most $J$ rows. The second bound gives the required mutually distant set. \done
+
+\topic{Reading the bound}
+With $U$ empty the threshold for the number of partners is $N2^{-0.24862m+O(1)}$. With a full selection it is always at least $N2^{-0.34862m+O(1)}$. In the latter case this still means at least $2^{0.44331428m-o(m)}$ partners. Every one uses the same selected letters as the anchor.
+
+For the marked sets of [1], a fixed (class, list, suffix, $R$) accounts for only $2^{o(m)}$ rows. Hence the number of distinct such tuples among the partners loses only $o(m)$ in its logarithm. This conclusion concerns the combined tuple. The individual trit address may recur under another suffix.
+
+\next{A test using eligible pairs}\label{sec:pairs}
+\topic{Corollary 5 \quad A sufficient estimate outside the high population}
+Let $E_j(U)$ count ordered pairs of starts in $V_j$ from \eqref{eq:viable} agreeing on $r_j$ and the list on $U$, and satisfying both separations in \eqref{eq:far}. No high-weight condition is needed on these pairs. Put
+\[
+     K_j^{\rm far}(U)=2^{k_j}E_j(U)/N^2 .
+\]
+Then, uniformly in $U$ of the allowed sizes,
+\begin{equation}
+ \frac{B_m}{N}\le 2^{-0.00313428m+o(m)}
+       + 2^{-0.0013835m+o(m)}
+                       \sum_{j<8}\sqrt{K_j^{\rm far}(U)} .   \label{eq:farbound}
+\end{equation}
+
+\textbf{Proof.} Apply Lemma~4 directly to $H$. For a cell of size $a$ its ordered distant pair count $e$ satisfies $a^2\le e+aJ$, so $a\le J+\sqrt e$. Sum over the cells of a group and apply Cauchy--Schwarz. The first term costs $2^{0.7888m+o(m)}$. The second costs at most $\sqrt{2^{k_j-0.002767m+o(m)}E_j(U)}$ since $H\subset V_j$. Sum over groups, add the bound for $\calB\setminus H$ in \eqref{eq:prior} and divide by $N$. \done
+
+We can require the pairs to share any of the subexponential group labels used in the proof. Alternatively, drop all labels as in the statement. In particular choosing $U=\varnothing$ leaves just a single congruence
+\[
+     X_{i_j}(n)\equiv X_{i_j}(n')\pmod{2^{\ell_j}}
+\]
+and the two separations among weight-eligible starts. Every terminal comparison still uses the actual integer.
+
+\callout{If $\limsup_m m^{-1}\log\max_j K_j^{\rm far}(U)<0.002767$ for even one choice $U=U_m$ at each length, exponential decay follows. Bounding the full normalized energy is sufficient but can charge irrelevant close pairs.}
+
+\next{Repeated deletion with all four rows}\label{sec:core}
+\topic{Theorem 6 \quad A smaller population for Corollary 3 of [1]}
+Fix a selection $U$ of size $b$. Start with $H$ restricted to $s_t\le0.294m$. Repeat the following deletions in any order until no rule applies.
+\begin{enumerate}
+\item Remove a row that belongs to no current family under the full original tests on p.~\pageref{sec:mark}.
+\item Remove the remaining rows of a nonempty cell below \eqref{eq:floor}, using its fixed group $g$ from Theorem~2.
+\end{enumerate}
+Both tests are monotone under removal. The final set is the largest subset passing both simultaneously. Every surviving row has its original family and the partners of Theorem~2 \emph{inside that set}. The partners need not all belong to a single quadruple family.
+
+Let $C_m^*$ be the mean final size over $U$ and $A_m^*$ the mean number of different (class, list, suffix, $R$) in the final sets. Then
+\begin{align}
+ A_m^*\le C_m^*&\le C_m\le B_m,\nonumber\\
+ B_m&\le (1+o(1))C_m^*+2^{0.79125m+o(m)}
+                  +N2^{-0.00138m+o(m)},                       \label{eq:core}\\
+ B_m&\le 2^{o(m)}A_m^*+2^{0.79125m+o(m)}
+                  +N2^{-0.00138m+o(m)} .                      \label{eq:star}
+\end{align}
+Consequently exponential decay of $A_m^*/N$ is necessary and sufficient for exponential decay of $B_m/N$.
+
+\topic{Why the two rules can interact}
+The count of deleted cells is charged only when a cell actually falls below its threshold. A family destroyed by such a deletion can cause further losses elsewhere. The proof on the next page controls all rows removed by the family rule together, regardless of the number of rounds.
+
+\next{Why repeated deletion preserves the estimate}\label{sec:proofcore}
+\topic{Proof of Theorem 6}
+For each $U$, every cell can trigger rule 2 at most once. The proof of Theorem~2 bounds the total removed by this rule by \eqref{eq:except}. Let $F_U$ consist of all starts removed by rule 1, across all rounds. No original family lies entirely in $F_U$. Otherwise at the first removal of a member, the entire family would still be present.
+
+For clarity we use the hereditary part of the argument on [1, p.~16]. Fix a class $V$ in $H$ of size at least $2^{0.79125m}$. It has $s_t\le0.294m$ eventually by [1, p.~5]. Choose $U$ uniformly and a selected-list part $P\subset V$ by its size. Outside probability $o(1)$, [1, pp.~5--6] gives typical counts and
+\[
+ \log|P|\ge\log|V|-(b/m)D_c m-o(m),
+\]
+where $D_c\le1.977861$ is the mean continuation letter entropy over the scheduled windows. Outside $o(|P|)$ exceptional rows the suffix and address multiplicity bounds of [1, Eq.~(7)] hold.
+
+If the remaining rows of $F_U\cap P$ number at least $|P|/m$, they inherit both multiplicity bounds and the size estimate with a further $\log m$ loss. The proof of [1, Theorem~1] from its merger partition and agreement argument onwards then constructs a full family within them. Its one-row address exponent is at least $0.00235695-o(1)>0.00235$ eventually. This contradicts the first-removal observation.
+
+Thus $\E_U|F_U\cap V|=o(|V|)$ uniformly over these classes, by the same uniform estimates as [1]. Smaller classes together cost $2^{0.79125m+o(m)}$. Add the loss under rule 2 and \eqref{eq:prior} and absorb $o(B_m)$ to obtain \eqref{eq:core}. Finally the joint multiplicity bound of [1, p.~5] gives $C_m^*\le2^{o(m)}A_m^*$. This proves \eqref{eq:star}. \done
+
+\next{What holds for every selection?}\label{sec:uniform}
+The preceding argument keeps the full agreement and arithmetic tests by averaging over selections. The following result uses a relaxed family and works even for an adversarial choice of $U$.
+
+\topic{Theorem 7 \quad Many disjoint suffix groups at a fixed list}
+Fix any $b$-set $U$. Replace rule 1 of Theorem~6 by membership in the following arrangement. Take one class, one list and one ordered table sequence. There must be at least
+\[
+                   2^{0.00029m}
+\]
+different ordered pairs of distinct suffixes. Each pair carries a nonempty family of quadruples of distinct rows with its two suffixes, that same table at each of the four corners, four distinct addresses and all four terminal inequalities. In every nonempty fiber varying one row require at least $2^{0.00014m}$ different addresses. A participating row must occur in one of these families. Omit the agreement band, list typicality and polynomial and linear exclusions. Keep rule 2 unchanged.
+
+If $P_m(U)$ denotes the final number of starts, uniformly in $U$,
+\begin{equation}
+         P_m(U)\le B_m\le P_m(U)+2^{0.7911333m+o(m)}
+                                +N2^{-0.00138m+o(m)} .
+ \label{eq:all}
+\end{equation}
+In particular $B_m/N-P_m(U)/N\le2^{-0.00080098m+o(m)}$.
+
+\topic{Consequences for the numerical tests}
+The two distinct suffixes and the three-address condition in the census are both necessary for this arrangement for sufficiently large $m$. Thus a uniform exponential bound on the measured refined start rate \emph{relative to $N$}, even just averaged over selections, would suffice. The study reports the empirical fractions relative to $|H|$ as preregistered. The distinction matters if $|H|/N$ is itself small.
+
+\next{Packing the two sides}\label{sec:packing}
+\topic{Proof of Theorem 7}
+The rows removed under the new family rule contain no such arrangement by first removal. Work inside these rows, in a fixed class and selected list. We show they number at most $2^{0.69106928m+o(m)}$. Before selection the following multiplicity bounds hold in the class [1, p.~5] and [2, Lemma~1].
+\[
+\begin{array}{ll}
+ \text{suffix and address together} & 2^{o(m)},\\
+ \text{one suffix} &2^{\beta\rho+o(m)},\\
+ \text{one address} &2^{m-\rho+o(m)},\\
+ \text{one terminal} &2^{0.74\beta m+o(m)} .
+\end{array}
+\]
+Here $0.31m\le\rho\le0.604m+O(1)$, so each of the last three exponents is at most $0.69076928m+o(m)$.
+
+Put $l=\ceil{2^{0.00015m}}$. Greedily take $l$ rows of one suffix with distinct addresses. Ban that suffix and every address and terminal used so far before taking the next group. If the procedure stops before $l$ groups, the bans cost at most $2^{(0.69076928+0.00030)m+o(m)}$ rows. The remaining suffixes each have fewer than $l$ addresses, so together cost at most $2^{0.69015m+o(m)}$.
+
+If all $l$ groups are found, every cross pair from two groups has unequal ends. For each ordered group pair choose its most frequent table sequence. There are $2^{o(m)}$ sequences [1, p.~11], so at least $2^{0.00030m-o(m)}$ ordered pairs choose the same one, each with edge density $2^{-o(m)}$ or greater. Two applications of Cauchy--Schwarz give rectangle density at least the fourth power of that density. Repeated rows cost at most $2/l$. In each pair with remaining density $\gamma$, repeatedly delete single-row fibers smaller than $\gamma l/8$. At most $4l^3$ deletions cost at most half the rectangles. Every varying row then has $2^{0.00015m-o(m)}$ addresses. This is the forbidden arrangement.
+
+\next{One population for many selections}\label{sec:partall}
+\topic{Completion of Theorem 7}
+There are at most $4^b=2^{0.1m+O(1)}$ lists per class, so the new family rule removes at most $2^{0.79106928m+o(m)}$ rows. By the height estimate of [1, p.~5], those discarded at $s_t>0.294m$ cost at most $2^{0.7911333m+o(m)}$. Add the second deletion rule and \eqref{eq:prior}. This proves \eqref{eq:all}. \done
+
+
+\topic{A stronger consequence of the full tests}
+The sets in Theorems~6 and 7 could depend on $U$. We can retain the full tests of Theorem~6 and find one common population. This also forces the \emph{same two starts} to recur together for exponentially many choices of $U$.
+
+\topic{Theorem 8 \quad Common starts and repeated partners}
+There is a set $\mathcal R_m\subset H$ with $s_t\le0.294m$ such that
+\begin{equation}
+ B_m\le(1+o(1))|\mathcal R_m|+2^{0.79125m+o(m)}
+                         +N2^{-0.00138m+o(m)} .            \label{eq:shared}
+\end{equation}
+Every member belongs, for a $1-o(1)$ fraction of selections, to a full family from p.~\pageref{sec:mark} contained in $\mathcal R_m$. Moreover each $n\in\mathcal R_m$ has a fixed block $j$ and at least
+\begin{equation}
+                 N2^{-0.33612m}                            \label{eq:same}
+\end{equation}
+distant partners $n'\in\mathcal R_m$ with the same labels and block word. Each such pair agrees on at least $0.36m-O(1)$ continuation letters and shares the selected list for at least $2^{0.1988m}$ selections for which both have full families inside $\mathcal R_m$. One can take $2^{0.01425m}$ partners mutually distant as well.
+
+The selections witnessing one pair may depend on the pair. The two families at a given selection may be different. Neither condition asks that these particular partners form a cross edge.
+
+\next{Deleting across selections}\label{sec:across}
+\topic{Proof of Theorem 8}
+Use the fixed grouping of pp.~\pageref{sec:deep}--\pageref{sec:near} independent of $U$, with the labels of [1] before selection. A base cell fixes that group and the assigned block word. Let $a_0$ denote its original size in $H$ restricted by the height cutoff. Take one copy of each row per selection. Use both rules of Theorem~6 in each selection. Apply rule 2 also to the base cells in each copy with $q=0$ and threshold $N2^{-0.00138m}/M$. Add two rules.
+
+\begin{enumerate}[start=3]
+\item In a base cell remove any remaining selected-list part smaller than $a_0 2^{-q_j}/m$.
+\item If a row has lost at least a fraction $\delta_m$ of its copies, delete all its remaining copies in every selection.
+\end{enumerate}
+Continue until no rule applies. For each $U$ at most $2^{q_j}$ lists are possible in a base cell. Rule 3 thus charges at most $B_m/m$ copies per selection across all base cells. Rule 2 costs at most \eqref{eq:except} per selection. For rule 1 the first-removal argument on p.~\pageref{sec:proofcore} applies unchanged. In particular the copies it removes at any $U$ cannot by themselves contain a family, even if other rules acted earlier.
+
+Averaging over selections gives at most
+\[
+ \eta_m B_m+2^{0.79125m+o(m)}+N2^{-0.00138m+o(m)},\quad
+                     \eta_m=o(1),
+\]
+deletions by rules 1--3. Here $\eta_m$ is independent of rule 4, by the uniform family-free bound on p.~\pageref{sec:proofcore}. Choose $\delta_m=\max(m^{-1/2},\sqrt{\eta_m})$. Every row lost entirely costs at least $\delta_m$ in the average. Divide the last display by $\delta_m$, add the initial exclusions from \eqref{eq:prior} and p.~\pageref{sec:partall}, and rearrange. This proves \eqref{eq:shared} for the rows with copies left. Every remaining copy has a family of remaining copies at that selection.
+
+\next{The same pair many times}\label{sec:twice}
+\topic{Completion of Theorem 8}
+Fix a remaining row. Rule 2 on its base cell and \eqref{eq:words} give
+\[
+ a_0\ge N2^{-0.248613m-o(m)},\qquad
+ a_0/J\ge2^{0.10175428m-o(m)}.
+\]
+Lemma~4 with $q=0$ gives $MJ\le2^{0.6888m+o(m)}$ by subtracting the $0.1m$ allowance from each of its three estimates.
+
+There are $L'=0.875m+O(1)$ paired letters wholly outside the block. At most two letters straddle its boundary. For $1-o(1)$ of all selections the number $r$ chosen wholly outside satisfies $|r-0.04375m|\le m^{2/3}$ by the hypergeometric variance bound. Then $q_j=2r+O(1)$. For each such surviving copy, rule 3 leaves at least $a_0 2^{-0.0875m-o(m)}$ partners after excluding at most $J$ neighbors.
+
+Average these counts over all selections. Partners recurring with this row on fewer than $2^{0.1988m}$ of these selections contribute at most
+\[
+         a_0 2^{(0.1988-h(0.05))m+o(m)}\le a_0 2^{-0.08759m}
+\]
+by a strict exponential gap. Hence at least $a_0 2^{-0.0875m-o(m)}$ partners remain, giving \eqref{eq:same} and the packing claim by division by $J$. With at most $0.235m$ outside agreements the fraction matching, conditional on any such $r$, is at most
+\[
+ \binom{\floor{0.235m}}r\Big/\binom{L'}r\le 2^{-0.08765m+o(m)}.
+\]
+Since $h(0.05)-0.08765<0.1988$, these partners cannot qualify. Add the $0.125m+O(1)$ whole letters inside the block. \done
+
+\next{Weighting the returning pairs}\label{sec:weighted}
+For a given block $j$ let $L'$ again count the whole letters outside it. Write $A$ for the number of these on which two starts agree. Now choose all $b$ letters outside. This choice is for a separate pair test. We do not assume typicality for the full families under this restriction.
+\[
+    w_j(A)=4^b\binom A b\Big/\binom{L'}b .
+\]
+This is $4^b$ times the exact probability that the same two words agree on that selection. Define
+\begin{equation}
+  K_j^+=\frac{2^{\ell_j}}{N^2}
+    \sum_{\substack{n,n'\in V_j,\ r_j(n)=r_j(n')\\
+             \text{distant as in \eqref{eq:far}},\ A\ge0.237m}} w_j(A).
+                                                               \label{eq:plus}
+\end{equation}
+The pairs are ordered. Eligibility uses the weight only up to the entrance to block $j$. Neither member has to pass the final weight test.
+
+\topic{Theorem 9 \quad A sufficient weighted pair estimate}
+For $I=1-h(\theta)$ we have
+\begin{equation}
+ \frac{B_m}{N}
+  \le 2^{-0.00313428m+o(m)}
+       +2^{-0.175 I m+o(m)}\sum_{j<8}\sqrt{K_j^+}.           \label{eq:plusbound}
+\end{equation}
+In particular it suffices to prove
+\begin{equation}
+ \limsup_{m\to\infty}m^{-1}\log\max_{j<8}K_j^+
+                        <0.35 I=0.00387434\ldots .           \label{eq:last}
+\end{equation}
+
+\textbf{Proof.} Work on $H$. Use the groups from Lemma~4 before selection, also fixing the odd counts of the block and of its $L'$ whole outside letters. Write $x,y$ for the respective fractions of odd bits. Reduce $M$ to the smaller of its old value and $\binom{\ell_j}{\ell_j x}$. This only helps the local estimate.
+
+\next{Charging for the outside letters}\label{sec:tilt}
+\topic{Completion of Theorem 9}
+In one base cell of size $a$, choose a uniform outside $b$-set. For each row the selected odd count is within $m^{2/3}$ of $2by$ with probability $1-o(1)$, by sampling bounded letter weights without replacement. These typical lists number at most $2^{2b h(y)+o(m)}$ for each selection. Cauchy--Schwarz on their counts and then averaging gives
+\[
+       \sum_{\text{ordered pairs in cell}}w_j(A)
+                        \ge a^2 2^{\Delta-o(m)},\qquad
+       \Delta=2b(1-h(y)).
+\]
+The total from $A<0.237m$ is at most $a^2 2^{-0.00032m+o(m)}$, since
+\[
+  0.875h(0.05/0.875)-0.237h(0.05/0.237)>0.10032.
+\]
+Close pairs cost at most $4^b aJ$. If $e$ denotes the remaining weighted sum, the quadratic inequality gives
+\[
+         a\le 2^{0.1m+o(m)}J + 2^{-\Delta/2+o(m)}\sqrt e .
+\]
+To sum over cells keep the exact entropy rate in \eqref{eq:words}. The drop and recovery cases save strictly more than $\ell_j I$. Thus
+\[
+ \ell_j-\log M\ge \ell_j\max\{I,1-h(x)\}-o(m).
+\]
+Also $\ell_j x+2L'y\ge2m\theta-O(1)$, so concavity gives a combined cost of at least $2mI-O(1)$ over those bits. Taking $\lambda=b/L'$ gives
+\[
+ \ell_j-\log M+\Delta
+   \ge (1-\lambda)\ell_j I+\lambda\,2m I-o(m)
+   =0.35m I-o(m).
+\]
+Summing the first term over the $M$ cells costs $2^{0.7888m+o(m)}$ by Lemma~4. The second costs at most $2^{-\Delta/2+o(m)}\sqrt{M N^2 2^{-\ell_j}K_j^+}$. Sum over groups and use \eqref{eq:prior}. \done
+
+\next{Counting the distant pairs directly}\label{sec:census}
+\topic{Exploratory follow-up after the main census}
+We computed \eqref{eq:plus} for the three registered lengths through 28. A separate program visited every shell input directly, grouped starts in $V_j$ by $r_j$ and compared every distinct pair inside each group. Each ordered pair is counted once per matching block. The exact terminal integer is used even when a start finishes below the high threshold.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & Pairs across blocks & Distant pairs & $K_0^+$ & $K_7^+$\\
+\midrule
+20&2,608,482&2,586,852&0.58748&0.15661\\
+24&225,539,012&224,812,186&0.73373&0.25788\\
+28&15,452,852,060&15,424,755,090&0.67459&0.18399\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 24 values were below $0.734$. Rounding matters. The respective numbers of whole outside letters are $17,21,24$, and the thresholds on $A$ are $5,6,7$.
+
+\topic{A reference with the same number of pairs}
+If the outside letters of a given pair were independent and uniform, $A$ would have law $\operatorname{Bin}(L',1/4)$. Weighting by $w_j$ makes its law $b+\operatorname{Bin}(L'-b,1/4)$ by the binomial coefficient identity for choosing $b$ of the agreements. Let $p_*$ be this last law's probability of $A\ge0.237m$. Divide $K_j^+$ by $p_* K_j^{\rm far}(\varnothing)$ to isolate the effect of the weights and cutoff for the actual number of distant pairs.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & $p_*$ & First block ratio & Last block ratio\\
+\midrule
+20&0.59501&0.99713&1.09944\\
+24&0.73691&0.99905&1.07404\\
+28&0.67651&0.99919&1.09017\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last block has a larger ratio in all three shells. It still contributes less to \eqref{eq:plusbound} than the first because far fewer pairs remain eligible. This reference randomizes outside letters after fixing the pair count. It is a diagnostic and gives no independence assertion.
+
+\next{Excluding very close continuation words}\label{sec:top}
+\topic{Proposition 10 \quad The upper tail is exponentially small}
+Uniformly in $j$, the part of \eqref{eq:plus} with $A\ge0.8m$ is at most
+\[
+                       2^{-0.00084m+o(m)}.
+\]
+Theorem~8 still holds if its partners must satisfy $A<0.8m$.
+
+\textbf{Proof.} The first $\ceil{0.61m}$ continuation letters determine $Y$ by parity inversion. Indeed \eqref{eq:real}, survival and $5W_L<7m$ give $Y<2^{(1.4\alpha-1)m+O(1)}<2^{1.22m}$ eventually. Fixing $Y$ and $W_L$ confines $n$ to an interval of length $O(m)$ by \eqref{eq:real}. Allowing all $W_L$ still costs only $2^{o(m)}$ starts per such letter prefix.
+
+Fix one anchor. With its block word fixed there are $d'=L'-A$ unequal whole outside letters, plus at most two straddlers. If $d'\le cm+O(1)$ for $0<c\le0.075$, the determining prefix therefore gives at most
+\[
+  2^{D(c)m+o(m)}\ \text{partners},\qquad
+  D(c)=0.61 h(c/0.61)+c\log 3.
+\]
+Indeed one chooses the differing positions in that prefix and one of three alternatives at each. The binomial sum up to $cm+O(1)$ has this upper exponent. Here $D(0.075)<0.446921$, strictly below $\rate-0.33612$. Removing these partners on p.~\pageref{sec:twice} before the greedy packing preserves both conclusions by the strict margins there.
+
+For $d'<0.068m$ use $D(0.068)<0.41544$ and $w_j\le4^b$. Otherwise
+\[
+   w_j(A)\le 4^b(1-d'/L')^b\le 2^{(0.1-0.00583)m+o(m)} .
+\]
+After counting $N$ anchors, the normalization in \eqref{eq:plus} gives exponent at most
+\[
+ 0.35+\max\{0.41544,0.446921-0.00583\}-\rate<-0.00084 .
+\]
+This proves both claims. \done
+
+\next{What would settle the question?}\label{sec:open}
+\topic{The remaining weighted count}
+In \eqref{eq:plus} restrict to $0.237m\le A<0.8m$ and call the result $K_j^{\rm mid}$. By Theorem~9 and Proposition~10 it suffices to prove
+\begin{equation}
+ \limsup_{m\to\infty}\frac1m\log\max_{j<8}K_j^{\rm mid}
+      <0.35(1-h(\theta))=0.00387434\ldots .                 \label{eq:mid}
+\end{equation}
+Use $\log 0=-\infty$. No distant pairs in the separate census reached $A\ge0.8m$, so the measurements on p.~\pageref{sec:census} also apply to this restriction. Both cutoffs use $m$ as their scale even though $A$ counts only whole outside letters.
+
+\topic{Two alternatives}
+Each of the following tests also uses only eight projections. The first uses no final integer comparison. The second keeps the separation of both ends and can impose a common selection.
+\begin{align}
+  \limsup_{m\to\infty}\frac1{2m}\sum_{j<8}\log K_j(S)
+           &<1-h(\theta),                                     \label{eq:first}\\
+  \limsup_{m\to\infty}\frac1m\log\max_{j<8}
+        \frac{2^{k_j}E_j(U_m)}{N^2}
+           &<0.002767.                                       \label{eq:second}
+\end{align}
+Either inequality suffices. In \eqref{eq:first} one may replace the terms by the smaller quantities in Proposition~1. In \eqref{eq:second} any sequence $U_m$ allowed on p.~\pageref{sec:spread} works. We enumerated distant pairs directly at $20,24,28$. At the larger lengths we have only an upper bound. For $U_m=\varnothing$ it bounds each $K_j^{\rm far}$ above by $K_j(S)$. At $m=40$ the largest of these upper bounds is below $1.00001561$. We have no uniform estimate on its growth.
+
+\callout{\textbf{Remaining obstruction.} A large population could occupy the same small set of continuation residues across many distant starting values and terminal integers. The local multiplicity argument on p.~\pageref{sec:near} controls each short interval. Summing it over independently located intervals loses the gain. The numerical evidence does not exclude that behavior at unbounded lengths.}
+
+\next{Reproduction and sources}\label{sec:refs}
+\topic{Exact census}
+The C++ scanner branches over surviving low input digits, fills the remaining digits through time $m$ using the inverse of an odd multiplier, and sets the shell bit exactly once. Short tables test every interior prefix and update the full state. Through $2m$ the largest possible state for $m\le40$ is below $2^{89}$ by the step bound on $X_i+1$. After survival and $5W_L<7m$, \eqref{eq:real} gives $Y<2^{1.22m+3}$ and all subsequent states fit in 128 bits. The stored suffix key uses the low $d$ bits of $X_t$, which determine the suffix. Histograms retain all start multiplicities.
+
+The Python driver recomputes each candidate start from the shell, verifies the quotient in \eqref{eq:R}'s prefix construction, and combines selections by set union. The checker independently visits all starts for $m=8,10,12,14,16,20$. It also checks overlapping address lists, all 39 refined starts, the earlier published totals and the numerical margins with rational enclosures. The separate pair program checks all inputs through $m=28$ at the three chosen lengths. Its unweighted sums are checked against the primary bin counts.
+
+\topic{Repository commands}
+{\small
+\begin{tabular}{@{}ll@{}}
+\texttt{make reproduce-address-population} & Regenerate and check all nine tables.\\
+\texttt{make check-address-population} & Run the checks alone.\\
+\texttt{make address-population} & Build this note.
+\end{tabular}\par}
+The linked \pre{} and \href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/address-population-data.md}{data guide} describe the inputs and the exploratory follow-up.
+
+\topic{Earlier results in this repository}
+{\small
+[1] \refp{address-packing}{How many addresses can coexist?}, Theorem~1 and Corollary~3.\\
+{}[2] \refp{joint-selections}{One pair across many selections}, Eq.~(2) and Lemma~1.\\
+{}[3] \refp{four-block}{The four-block count}, Theorem~2 on dyadic intervals.\\
+{}[4] \refp{quotient-rectangles}{Four histories at the same selection}, pp.~21--23.\\
+{}[5] \refp{entrance-pasts}{Which entrances have a past?}, pp.~11--13.\\
+{}[6] \refp{continuation}{Signed changes on one history}, Theorem~4 and Lemma~6.}
+\end{document}
