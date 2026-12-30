@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Repeated parity imbalances
+
+[**Repeated parity imbalances** · 22-page PDF](output/pdf/parity-splits.pdf) · [Preregistration at d954dee](https://github.com/johnjanik/ATG_Collatz/blob/d954deefceba621c726cc469586edd52072a9b18/note/parity-splits-preregistration.md) · [LaTeX](note/parity-splits.tex) · [Data guide and eight tables](note/parity-splits-data.md) · [Checks](src/check_parity_splits.py)
+
+This follows [Equation (21), p. 19 of *Exceptional matching words*](output/pdf/exceptional.pdf#page=19). **Exponential decay of $B_m/|S|$ remains open.** Except for an exponentially small fraction of $S$, every high start must encounter repeated odd majorities in both reading orders of the same block. A third order chooses the unread bit with the fewest odd votes at each parent.
+
+* [Pages 3–6](output/pdf/parity-splits.pdf#page=3) give all five preregistered outcomes. Three held. In the original blocks $Q_{26}=2689/166513$ and every even shell from 28 through 42 gave zero. In separate 26-bit windows at 40, two marks per direction occurred on 24.36% and 39.18% of eligible starts. Both counts fell to zero when stopping after 17 queries.
+* [Theorems 3 and 5, pp. 9–12](output/pdf/parity-splits.pdf#page=9) bound $Q_m$ and $B_m/|S|$ using positive differences of actual child counts on common paths. For the high set a growth exponent below 0.00115 for the three-order score suffices. [Theorems 6–7](output/pdf/parity-splits.pdf#page=14) also impose a heavy third of the same block and simultaneous support by distant input and output integers.
+* [Theorem 8 and Proposition 9, pp. 16–18](output/pdf/parity-splits.pdf#page=16) give exponential decay conditional on dense early prefixes and show that these prefixes cover an exponentially small share of $S$.
+* [Corollaries 10–11, pp. 19–20](output/pdf/parity-splits.pdf#page=19) reduce the problem to signed pair counts. Using both ends permits a test at depths through $0.12m+O(1)$, with allowed growth exponent strictly below 0.67250928. [Page 21](output/pdf/parity-splits.pdf#page=21) lists the open bounds.
+
+Run `make check-parity-splits` for verification, `make reproduce-parity-splits` to repeat the complete census or `make parity-splits` to build the paper.
+
 ## Exceptional matching words
 
 [**Exceptional matching words** · 21-page PDF](output/pdf/exceptional.pdf) · [Preregistration at ae07015](https://github.com/johnjanik/ATG_Collatz/blob/ae07015b6ef150e0f2064942c204406f77b9c42e/note/exceptional-preregistration.md) · [LaTeX](note/exceptional.tex) · [Data guide and eleven tables](note/exceptional-data.md) · [Checks](src/check_exceptional.py)

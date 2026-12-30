@@ -1,0 +1,562 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Repeated parity imbalances},pdfsubject={Bidirectional split counts on genuine Collatz histories}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Repeated parity imbalances}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/parity-split-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/5bb681ca42f2b130c7fd96084e53d63b38df6683/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rate}{0.79193428}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/d954deefceba621c726cc469586edd52072a9b18/note/parity-splits-preregistration.md}{preregistration}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathsf F}
+\newcommand{\R}{\mathsf R}
+\newcommand{\A}{\mathsf A}
+\newcommand{\Dp}{\mathcal D}
+\newcommand{\hot}{\mathcal J}
+{\sffamily\bfseries\color{sea}ARITHMETIC TENSOR GEOMETRY\quad / \quad RESEARCH NOTE\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{24}{29}\selectfont Repeated parity imbalances\par}
+\vspace{3pt}
+{\sffamily\large\color{slate}Reading a Collatz block from both ends\par}
+\vspace{8pt}
+
+Equation (21) in [1, p.~19] asks how much mass the same starts place on repeated excesses of odd votes in two reading orders. We bound that mass by signed differences between the occupancies of sibling cells. For the high set $B_m$ the required estimate is substantially weaker than for the full population $Q_m$ in that equation.
+
+\callout{\textbf{Main result.} Let $C_m^{(3)}$ measure positive odd-minus-even differences that recur on a common start in both directions and in a third, adaptive order. Theorem~5 gives
+\[
+ \frac{B_m}{|S|}\le 2^{-0.00000035m+o(m)}
+             +O(2^{-0.00115m})\, C_m^{(3)} .
+\]
+A growth exponent below $0.00115$ suffices. We have not proved that estimate. Exponential decay of $B_m/|S|$ remains open.}
+
+\topic{What the calculations show}
+Three of five predictions held. All original joint counts vanished at the eight even lengths from 28 through 42. Those blocks need only one marked level. In separate 26-bit windows two marks per direction were common. At $m=40$, the first window gave $24.36\%$ and the last $39.18\%$. Stopping after 17 levels reduced both joint counts to zero. The two directions came much closer to a product law than predicted.
+
+\topic{What would have to persist}
+Theorems~6 and 7 put the remaining test inside the same heavy block and a heavy third of it. At each of many levels a single parent must favor odd inputs at \emph{every} unread site. This persists even after discounting clusters of starts close at the input or the exact terminal integer. Theorem~8 bounds the contribution of early prefixes with sufficiently many eligible lifts. Pages~\pageref{sec:targets}--\pageref{sec:checks} give the open estimates and checks.
+
+\next{The original population}\label{sec:definitions}
+Use binary logs except $\ln$. On $2^m\le n<2^{m+1}$ put $X_i=T^i n$, with $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Continue through 1. Let $W_i$ count odd inputs before time $i$ and write
+\[
+ \alpha=\log 3,\quad s_i=\alpha W_i-i,\quad
+ \theta=2/\alpha-0.7=0.5618595\ldots,\quad k=\ceil{2m\theta}.
+\]
+The relevant counts are
+\begin{align}
+ S&=\{n:\min_{i\le2m}s_i\ge0,\ 5W_{2m}<7m\},\qquad N=|S|,\\
+ \calB&=\{n\in S:W_{4m}-W_{2m}\ge k\},\qquad B_m=|\calB|.
+\end{align}
+Set $Y=X_{2m}$ and $Z=X_{4m}$. Both are integers obtained by iteration. Different starts retain separate votes, including after they merge.
+
+\topic{Words and eligibility}
+Number the $2m$ parities from $Y$ starting at zero. The original cuts are $a_j=\floor{2mj/8}$, $0\le j\le8$. For any window of length $l$ starting at $a$, the eligible population is
+\begin{equation}
+               V(a)=\{n\in S:W_{2m+a}-W_{2m}+2m-a\ge k\}.
+\end{equation}
+Use the same population for all readings. Write $V_j=V(a_j)$ and $\ell_j=a_{j+1}-a_j$ in the original eight blocks. Every high row is eligible in each.
+
+In a reading reveal $r=\ceil{24l/25}$ bits. At an occupied parent defined by the preceding answers let $u,v$ be its even and odd counts for the next query. A \emph{mark} means $p=v/(u+v)>0.52$, equivalently $12v>13u$. Put $k_l=\ceil{l/25}$.
+
+The forward reading $\F$ starts on the left. The reverse reading $\R$ starts on the right. In each block count eligible starts with at least $k_{\ell_j}$ marks in \emph{each} reading. Sum over blocks and divide by $N$ to obtain $Q_m$. A row may count up to eight times. Equation (21) of [1] states
+\begin{equation}
+            B_m/N\le Q_m + 2^{-0.00000833m+O(1)} .             \label{eq:old}
+\end{equation}
+
+\next{Experiment A \texorpdfstring{\quad}{ }The eight blocks}\label{sec:original}
+We committed the \pre{} at \texttt{d954dee} before computing the following statistics. The asymptotic conjecture is exponential decay of $Q_m$. The finite predictions use two different window sizes. The published data behind [1] and its predecessor include earlier counts, so overlapping cases are validation data.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&$N$&$B_m$&Forward&Reverse&Both\\
+\midrule
+26&166,513&27,671&10,408&22,007&2,689\\
+28&532,610&93,273&0&0&0\\
+30&1,681,042&308,320&0&0&0\\
+32&5,494,465&1,051,249&0&0&0\\
+34&19,003,889&2,608,705&0&0&0\\
+36&62,426,977&9,011,900&0&0&0\\
+38&213,955,262&32,295,115&0&0&0\\
+40&666,360,823&104,718,612&0&0&0\\
+42&2,307,134,568&265,166,151&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three columns count start--block incidences. The numerator of $Q_m$ is the last column. At $m=26$ it contains 628 high incidences. In particular $Q_{26}=2689/166513$. Prediction 1 held. The earlier tables also contained the length-30 word counts, an overlap omitted from the preregistration's list. All 22,016 overlapping occupancies agree.
+
+\topic{Why the high set is still large}
+Here the longest block has 11 bits. Then $r=l$ and $k_l=1$. The two readings use the full block in different orders. The explicit exponential error in [1] is much larger than one on these shells. A vanishing joint count and a nonempty high set are compatible.
+
+\callout{The first block requiring two separate marks has 26 bits. We therefore measured 26-bit windows at both ends of the continuation, keeping the actual integer histories. These windows change the statistic. They do not evaluate $Q_m$ at a larger length.}
+
+\next{Experiment B \texorpdfstring{\quad}{ }Two marks in each direction}\label{sec:long}
+Take $a=0$ and $a=2m-26$. Use the corresponding $V(a)$ from p.~\pageref{sec:definitions}. Read 25 levels in either direction. Each qualifying row must visit two marked parents on each path. For the early control read 17 levels with the same two-mark requirement. All percentages in the figure use the corresponding eligible denominators.
+\fig{1}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Eligible starts}&\multicolumn{2}{c}{High starts}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$m$&First&Last&First&Last\\
+\midrule
+32&94.385\%&95.636\%&96.909\%&97.478\%\\
+34&86.972\%&90.319\%&90.460\%&92.567\%\\
+36&74.590\%&80.423\%&77.850\%&82.335\%\\
+38&52.072\%&64.225\%&54.739\%&65.562\%\\
+40&24.362\%&39.182\%&25.674\%&39.677\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table uses the 25-level test. The high columns restrict the counting measure after computing each mark on all eligible rows. Prediction 2 held at 32, 36 and 40. Every requested frequency exceeded $1\%$.
+
+Prediction 3 also held. With 17 levels the two joint counts at 40 were both zero. At 38 they were zero and 39. At 32 they were 552,993 and 790,094. The effect of deleting the last eight levels varies strongly with the population size.
+
+\next{Where the marks occur}\label{sec:levels}
+The figure shows the percentage of eligible starts visiting a marked parent at each indicated level at $m=40$. In the first window the two curves nearly coincide. In the last window the reverse reading sees more early marks.
+\fig{2}
+
+\topic{Prediction 4 failed}
+At each visited parent remove only the anchor's vote. All other starts remain, even if they have merged with it. At 32 the first window's joint count retained $92.76\%$ of its original size, above the predicted ceiling of $60\%$. At 40 the ratio was $100.32\%$, satisfying the predicted lower bound. Removing an even vote can create a mark. The two counts need not be nested.
+
+For example, at 40 in the first window the initial count was 162,339,327 and the recomputed count was 162,853,112. Their actual intersection was 142,673,962. The small net change hides considerable replacement.
+
+\topic{Prediction 5 failed}
+The last window had the higher joint frequency at 40, as forecast. Write $J,F,R$ for joint, forward and reverse counts, $V$ for the eligible size. The ratios $JV/(FR)$ were $1.001616$ and $1.001749$. Neither differed from 1 by the predicted $5\%$. For all ten window--length combinations the relative deviation was below $0.18\%$. The two readings use overlapping bits and the same integers. These ratios cannot justify multiplying probabilities in a proof.
+
+\next{Requiring a common direction of bias}\label{sec:greedy}
+Everything from here on is exploratory. In the adaptive reading $\A$ query an unread position with the fewest odd votes at the current parent. Break ties by the earliest original position. Its choices depend only on earlier answers and the fixed table. When this reading obtains a mark, every unread position in the same conditional population favors odd inputs by more than two percentage points.
+
+\topic{A finite test of sensitivity}
+Keep the paths fixed. Discount up to $e$ odd votes at every visited parent. This gives the strict comparison $12(v-e)>13u$. The comparison fails if $v\le e$. All three readings in the last two rows below use this rule on the same start. The bars run from zero to $40\%$ of the eligible population at $m=40$.
+\fig{3}
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Qualifying starts at 40&First window&Last window\\
+\midrule
+Two directions&162,339,327&258,505,339\\
+All three readings&31,658,351&70,741,970\\
+All three, one odd vote discounted&18,264,903&52,181,799\\
+All three, eight odd votes discounted&128,606&7,951,138\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of the last row, 33,627 and 818,909 were high. This shows the importance of the vote margin in the last window. It does not identify its cause. The tests with $e=1,8$ use fixed finite budgets. The following estimates allow the budget to grow exponentially with $m$.
+
+\next{Which small groups can be discarded?}\label{sec:small}
+An order can choose any unread position as a function of the preceding answers. Its depth-$d$ nodes partition the reference population into at most $2^d$ parents. A node can therefore represent a condition on nonconsecutive parity bits.
+
+\topic{Lemma 1 \quad Small parents}
+In one reading of length $r$, at most $(2^r-1)M$ rows ever visit a parent of size at most $M$. If a visited parent is larger and has $p>0.52001$, it still has $p>0.52$ after deleting any $E$ votes there, provided $M\ge10^5E$.
+
+\textbf{Proof.} Sum $2^d M$ for $0\le d<r$. For a parent of size $s>10^5 E$, deleting $z\le E$ odd votes reduces $v-0.52s$ by $0.48z$. Deleting even votes increases it. The initial margin exceeds $0.00001s$. The same argument takes $0.52$ to $0.51999$. \done
+
+\topic{A direct estimate on the original population}
+Let $Q_m(b,E)$ use the same two paths as $Q_m$, requiring that at least $k_\ell$ visits per path have odd share above $b$ even after any loss of up to $E$ rows at the visit. The comparison uses the original parent separately each time. Put $E_0=\floor{2^{0.551m}}$. Then
+\begin{equation}
+ Q_m\le Q_m(0.51999,E_0)+2^{-0.00093428m+o(m)}.              \label{eq:direct}
+\end{equation}
+Indeed $N\ge2^{0.79193428m-o(m)}$ by [2, Theorem 4] and $r=0.24m+O(1)$. The numerator of the small-parent cost has exponent $0.551+0.24=0.791$. This handles any fixed or subexponential number of readings by summation.
+
+\callout{The tiny threshold change in \eqref{eq:direct} matters. A strict $52\%$ majority can be lost with just one vote. For the high-weight event we can afford the change on the other side of $52\%$, as shown next.}
+
+\next{A common set under all three readings}\label{sec:robust}
+Let $Q_m^*$ count eligible incidences passing the $0.52$ test after discounting $E_0$ odd votes, in all three readings $\F,\R,\A$, divided by $N$. The greedy order uses the original counts. For a fixed parent the discounted fraction is increasing in the odd count whenever a mark is possible.
+
+\topic{Theorem 2 \quad Retaining the threshold and adding tests}
+With the same exponent as in \eqref{eq:old},
+\begin{equation}
+ B_m/N\le Q_m^*+2^{-0.00000833m+o(m)},\qquad Q_m^*\le Q_m.       \label{eq:joint}
+\end{equation}
+One may require any additional $2^{o(m)}$ specified decision trees. Each marked level of the greedy order then certifies a robust majority at every site still unread at that level.
+
+\textbf{Proof.} Sample uniformly from $V_j$. Given the earlier answers, the next queried bit $b_i$ has conditional mean $p_i$. For any fixed suffix of the first $r$ queries, iteration of Hoeffding's lemma gives
+\begin{equation}
+ \Prb\left\{\sum_{i=d+1}^r(b_i-p_i)\ge t\right\}
+             \le \exp(-2t^2/(r-d)),\qquad 0\le d<r.              \label{eq:az}
+\end{equation}
+In fact each conditional exponential moment at parameter $\lambda$ is at most $\exp(\lambda^2/8)$ since the conditional range has length one. Multiply and optimize. The rule uses no knowledge of the next answer.
+
+Call a block heavy when its odd fraction reaches $\theta$. If fewer than $k_\ell$ visits have $p_i>0.52001$, even counting all omitted positions as ones gives
+\[
+ \ell-r+\sum_{i\le r}p_i\le(0.52001+0.47999\cdot0.08)\ell
+                                      <(\theta-0.0034)\ell .
+\]
+Use \eqref{eq:az} with $d=0$ and sum over blocks and orders, multiplying each probability by $|V_j|/N$. The exponential rate saved is at least $2(0.0034)^2/(4\ln2)>0.00000833$. Every high row has a heavy block. Except for the charged rows, the \emph{same} heavy block passes all tests by Lemma 1. \done
+
+\next{The signed statistic}\label{sec:score}
+Fix a reading $\pi$, a row $n$ and a parent at depth $d$ before query $d+1$. Write $u_d,v_d$ for the two child counts and set
+\begin{equation}
+  g_d^\pi(n)=\frac{2^d(u_d+v_d)}N,\qquad
+  D_d^\pi(n)=\frac{2^d(v_d-u_d)}N=g_d^\pi(n)(2p_{d+1}-1).       \label{eq:sd}
+\end{equation}
+The normalization always uses $N$. First subtract the votes inside a parent, then take the positive part. For a length-$l$ window let $s_l=\ceil{l/250}$. Define $J^\pi(n)$ as the $s_l$-th largest of the $r$ numbers $(D_d^\pi(n))_+$, $0\le d<r$, counting multiplicity. In each original block write
+\begin{align}
+ J_{j,2}&=\min(J^\F,J^\R),\qquad J_{j,3}=\min(J_{j,2},J^\A),\\
+ C_m^{(i)}&=\frac1N\sum_{j=0}^7\sum_{n\in V_j} J_{j,i}(n),\qquad i=2,3. \label{eq:C}
+\end{align}
+This uses the same row in the minimum, with no independence assumption. There is no $52\%$ cutoff in the statistic, so it can remain informative when the registered count is zero.
+
+\topic{The exact integer meaning}
+For the forward direction, the parent is a residue $X_{2m+a}\bmod 2^d$. The two child counts are the multiplicities of its lifts modulo $2^{d+1}$, ordered by their actual next parity. Those parities are opposite since increasing the input by $2^d$ changes its $d$-step output by a power of three.
+
+For the reverse direction put $i=2m+a+l-d-1$. The parent fixes $X_{i+1}$ modulo $2^d$. If the residue is $z$, count $X_i$ modulo $2^{d+1}$ in the two classes
+\[
+             2z,\qquad 3^{-1}(2z-1).
+\]
+They are exactly the even and odd preimages. Forecasting either split requires the multiplicities of integer starts reaching the classes. Equal weight for the two formal lifts would force the difference to zero by assumption.
+
+\next{From repeated marks to large signed differences}\label{sec:qbound}
+\topic{Theorem 3 \quad An upper bound for $Q_m$ itself}
+With $C_m^{(2)}$ from \eqref{eq:C},
+\begin{equation}
+ Q_m\le 2^{-0.000001m+o(m)}
+                +O(2^{-0.000003m})\,C_m^{(2)}.                 \label{eq:qc}
+\end{equation}
+
+\textbf{Proof.} Work within one nonempty eligible population under its uniform law. Write $M_d$ for the number of marks in the first $d$ visits and
+\[
+              c=\frac{\sqrt{0.52}+\sqrt{0.48}}{\sqrt2}<1 .
+\]
+The conditional mean of $g_{d+1}^{-1/2}/g_d^{-1/2}$ is
+$(\sqrt{p_{d+1}}+\sqrt{1-p_{d+1}})/\sqrt2$, including the deterministic cases. It is at most 1, and at most $c$ on a mark. Thus $g_d^{-1/2}c^{-M_d}$ is a nonnegative supermartingale. The initial value is $(N/|V_j|)^{1/2}$.
+
+At any fixed depth, the mass divided by $N$ of rows with $M_d\ge0.035\ell$ and $g_d\le2^{0.000012\ell}$ is bounded by
+\[
+ (|V_j|/N)^{1/2}\,2^{0.000006\ell} c^{0.035\ell}
+                              \le 2^{-0.000004\ell}.
+\]
+Indeed $c^2=1/2+\sqrt{0.2496}<0.9996$ and $-\log c>0.0002/\ln2$. Sum over the depths and the two directions.
+
+On a qualifying path, just before each of its last $s_\ell$ marks, $M_d\ge k_\ell-s_\ell\ge0.035\ell$ eventually. Outside the exception each such visit has $D_d>0.04\cdot2^{0.000012\ell}$. The same row supplies the lower bound in each direction. Sum the resulting lower bound on $J_{j,2}$ to obtain \eqref{eq:qc}. \done
+
+\callout{This bounds the part of $Q_m$ where either reading lacks recurring large signed differences, including paths with many marginal $52\%$ majorities. The next estimate exploits the additional weight needed by a high row.}
+
+\next{What the final weight forces late in a reading}\label{sec:heavy}
+\topic{Lemma 4 \quad Large parents at the last strong marks}
+Use any window of length $l\asymp m$, any fixed eligible reference subset of $S$, and any specified reading tree on it. A strong mark has $p_i>0.52001$. Except for at most $N2^{-0.0000014l+o(m)}$ rows, every heavy word in the reference population has at least $s_l$ strong marks. Before each of its last $s_l$ strong marks,
+\begin{equation}
+                g_d> 2^{0.0046l},\qquad
+                D_d>0.04\cdot 2^{0.0046l}.                    \label{eq:late}
+\end{equation}
+
+\textbf{Proof.} Apply \eqref{eq:az} simultaneously to all $d<r$ with $t=0.0007l$. The loss in the exponent per $l$ is at least $2(0.0007)^2/\ln2>0.0000014$. If there are at most $s_l$ strong marks after depth $d$, then their contribution, the unqueried end and the possible deviation give
+\[
+  \sum_{i=d+1}^{l}b_i
+     \le 0.52001(l-d)+0.48\,(l-r+s_l)+0.0007l .
+\]
+Here any order may finish the unread bits. A heavy word consequently satisfies
+\begin{equation}
+                \sum_{i=1}^d b_i\ge 0.52d+0.020l                \label{eq:forced}
+\end{equation}
+for large $l$, since $\theta-0.52001-0.48\cdot0.044-0.0007>0.020$. Taking $d=0$ rules out at most $s_l$ strong marks in total. For each of the last $s_l$ strong marks we can use \eqref{eq:forced} just before the query.
+
+\topic{Counting the possible parents}
+At depth $d>0$ an answer string specifies a unique parent even in an adaptive tree. Under the counting measure on all binary strings, the fraction satisfying \eqref{eq:forced} is at most
+\[
+        \exp\big(-2(0.02d+0.020l)^2/d\big)
+             \le 2^{-0.004616l}.
+\]
+The second step uses $(d+l)^2/d\ge4l$. This counting law places no probability assumption on Collatz parities.
+
+\next{The stronger bound for high histories}\label{sec:main}
+\topic{Completion of Lemma 4}
+There are at most $2^{d-0.004616l}$ candidate parents. Each with $g_d\le2^{0.0046l}$ contains at most $N2^{-d+0.0046l}$ rows. Their total over all depths is at most $lN2^{-0.000016l}$. The claimed signed difference follows from the definition of a strong mark. \done
+
+\topic{Theorem 5 \quad A sufficient growth estimate}
+For the original eight windows, the signed count with the adaptive constraint satisfies
+\begin{equation}
+        \frac{B_m}N\le 2^{-0.00000035m+o(m)}
+                          +O(2^{-0.00115m})\, C_m^{(3)} .       \label{eq:main}
+\end{equation}
+\textbf{Proof.} Apply Lemma 4 in all eight blocks for the three readings. Every high row outside the exception has one heavy block where the last $s_\ell$ strong marks in \emph{each} order satisfy \eqref{eq:late}. Hence $J_{j,3}>0.04\cdot 2^{0.0046\ell}$. Now $\ell=m/4+O(1)$. Sum over these rows in \eqref{eq:C}. \done
+
+\topic{Finite signed counts}
+The curves use a logarithmic vertical scale. All data come from the original blocks. The first curve uses only $J^\F$ in place of the minimum.
+\fig{4}
+
+Between 26 and 42, $C_m^{(2)}$ fell from $0.056022$ to $0.001948$ and $C_m^{(3)}$ from $0.049699$ to $0.001658$. At these lengths $s_\ell=1$. The observed decline does not test the growing order statistic in the theorem.
+
+\next{What remains after enforcing the exact output}\label{sec:geometry}
+For $D=-\min_{i\le4m}s_i/m$, define a reference population using two lower bounds on the trajectory,
+\[
+ G=\{n\in S:D\le0.74,\ s_{4m}\ge-0.49m\}.
+\]
+A high row has $s_{4m}>(-0.219)m$ by survival and the final weight. Thus [2, Lemma 6] gives
+\begin{equation}
+        |\calB\setminus G|\le 2^{0.78316m+o(m)}.               \label{eq:lost}
+\end{equation}
+The weaker terminal condition in $G$ is deliberate. It keeps a uniform bound on the range of possible starts at a given output.
+
+\topic{An interval bound for the two integer labels}
+A ball about $x$ of radius $R$ means the integers in $[x-R,x+R]$. Uniformly in the center, the following bounds include all multiplicities:
+\begin{align}
+ \#\{n\in S:|n-x|\le2^{0.47m}\}&\le 2^{0.438732m+o(m)},         \label{eq:inball}\\
+ \#\{n\in G:|Z(n)-x|\le2^{0.25m}\}&\le2^{0.69076928m+o(m)}. \label{eq:outball}
+\end{align}
+
+\textbf{Proof.} Any interval of length $2^{am+o(m)}$, $0<a<1$, is covered by a bounded number of aligned intervals of length $2^b$ with $b=am+o(m)$. Put $c=\floor{b/3}$. The first $b+c$ parity tests hold throughout $S$, including the four tests of [3]. Reduction modulo $2^{b+c}$ on one aligned interval is injective and fixes the upper $c$ digits. The uniform address bound [3, Theorem 2] gives at most $2^{0.933472am+o(m)}$ such starts. This gives \eqref{eq:inball}.
+
+For \eqref{eq:outball}, fix $W_{4m}$ at polynomial cost. Iteration gives the exact real identity
+\[
+           n=2^{-s_{4m}}Z-\frac13
+                   \sum_{\substack{0\le i<4m\\ X_i\ {\rm odd}}}2^{-s_i}.
+\]
+The first term ranges over an interval of length $O(2^{(0.49+0.25)m})$ and the sum is $O(m2^{0.74m})$. Apply the same interval bound with $a=0.74$. \done
+
+\next{A heavy third of the same block}\label{sec:thirds}
+Divide each original block into three consecutive pieces by taking the integer parts of equal cuts relative to its left edge. A heavy block has at least one heavy third. For each third $u$ of length $f=m/12+O(1)$ use $G\cap V(a_u)$ as reference. Compute all three readings afresh with the same denominator $N$ in \eqref{eq:sd}. Denote their minimum score by $J'_{u,3}$, setting it to zero outside the reference set.
+
+Call an outer block admissible for a start if it passes $Q_m^*$ there. Call an inner third admissible if it passes the corresponding three readings at $0.52$ after discounting $E_1=\floor{2^{0.711m}}$ odd votes per parent. The required number is $k_f$ for the third. Define
+\begin{equation}
+ \hot_m=\frac1N\sum_{j<8}\sum_{\substack{n\in V_j\\j\ {\rm admissible}}}
+ \min\left\{J_{j,3}(n),\
+       \max_{\substack{u\ {\rm admissible}\\u\ {\rm third\ of}\ j}}
+                   J'_{u,3}(n)^3\right\},                    \label{eq:jointscore}
+\end{equation}
+with empty maximum zero. The cube compensates for the shorter length.
+
+\topic{Theorem 6 \quad Simultaneous requirements on the same start}
+We have $\hot_m\le C_m^{(3)}$ and
+\begin{equation}
+         \frac{B_m}N\le 2^{-0.000000117m+o(m)}
+                        +O(2^{-0.00115m})\,\hot_m.             \label{eq:nested}
+\end{equation}
+\textbf{Proof.} Discard \eqref{eq:lost}. Apply Lemma 1 in all trees, with $10^5E_0$ in outer blocks and $10^5E_1$ in inner thirds. The latter have reading length $0.08m+O(1)$, so the cost in each case has upper exponent $0.791$ before division by $N$.
+
+For each relevant heavy window Theorem 2's proof supplies at least $k_l$ strong marks in all readings, up to a loss of $N2^{-2(0.0034)^2l/\ln2+o(m)}$. Large parents make these marks admissible after discounting. Use Lemma 4 in both windows for their scores. The smaller rate for the suffix deviation is $2(0.0007)^2/(12\ln2)>0.000000117$. Both entries of the minimum exceed a fixed positive constant times $2^{0.00115m}$ since $3f=\ell+O(1)$. This proves \eqref{eq:nested}. \done
+
+\next{Simultaneous majorities on distant starts}\label{sec:partners}
+Call two starts distant when both
+\begin{equation}
+       |n-n'|>2^{0.47m},\qquad |Z(n)-Z(n')|>2^{0.25m}.        \label{eq:distance}
+\end{equation}
+The thresholds are those in [1]. By \eqref{eq:inball}, $E_0$ pays for every row in any $2^{0.11m}$ input balls for large $m$, since $0.438732+0.11<0.551$. Within $G$, $E_1$ pays for the union of $2^{0.02m}$ balls of each type by \eqref{eq:outball}. The largest exponent is $0.71076928<0.711$.
+
+\topic{Theorem 7 \quad An array of separated supporting starts}
+Fix an anchor admissible in an inner third. In its greedy reading take all parents passing the discounted mark test along its path. There are at least $k_f$. For each such parent one can select $\floor{2^{0.019m}}$ rows in it so that
+\begin{enumerate}
+\item every selected start is distant from the anchor and from every other selected start, including those selected for other parents,
+\item in each group of selected rows, at \emph{each} position still unread at its parent, the odd fraction exceeds $0.519$.
+\end{enumerate}
+The statement holds for all sufficiently large $m$. In particular the final $f-r+1$ positions before the last query on this path are common unread sites for all these groups.
+
+\textbf{Proof.} Process the parents in any order. For every draw forbid both balls in \eqref{eq:distance} about the anchor and each earlier draw, across all parents. Their number of centers is $1+O(m)2^{0.019m}<2^{0.02m}$ eventually. Thus at most $E_1$ rows of the current parent are forbidden. At a greedy mark every unread bit had at least as many odd votes as the queried bit. Each still has odd fraction above $0.52$ in the allowed set.
+
+Draw uniformly from the allowed rows. For a fixed group and site, conditional on all prior draws, the next bit has mean above $0.52$. The lower-tail version of \eqref{eq:az} bounds the probability of failure by $\exp(-2(0.001)^2\floor{2^{0.019m}})$. There are $O(m^2)$ group--site tests, so a successful choice exists. \done
+
+\next{An exponential bound for dense early prefixes}\label{sec:lifts}
+The following result concerns the \emph{original} $Q_m$. We keep each mark defined on its entire $V_j$, even when counting starts with a specified history.
+
+For $\ceil{0.72m}\le t\le\floor{0.75m}$ a first-$t$ parity word $w$ prescribes one residue $x_w\bmod 2^t$. The candidate starts and their actual states after these steps are
+\begin{equation}
+ n=x_w+2^t v,\quad T^t n=T^t x_w+3^u v,\quad
+       2^{m-t}\le v<2^{m-t+1},\quad u=|w|_1.                    \label{eq:lifts}
+\end{equation}
+Take $0\le x_w<2^t$ with $T(0)=0$ in this identity. Write $L=2^{m-t}$ and $S(w)$ for the starts in $S$ among these $L$ lifts. Call $w$ dense if
+\begin{equation}
+                      |S(w)|\ge L\,2^{-0.00000001m}.            \label{eq:dense}
+\end{equation}
+Let $S_{\rm den}$ be the union over all these dense prefixes, counting each start once.
+
+\topic{Theorem 8 \quad The dense part of $Q_m$ decays exponentially}
+Let $Q_m(P)$ restrict the counted anchors in $Q_m$ to $P$, with unchanged votes and denominator $N$. Then
+\begin{equation}
+               Q_m(S_{\rm den})\le2^{-0.000000025m+o(m)}.       \label{eq:denseq}
+\end{equation}
+
+The same rate holds with all votes, counts and normalization recomputed inside any nonempty union of dense $S(w)$ at a fixed $t$, including a single such prefix.
+
+\textbf{Proof.} First charge the exceptional mass from the proof of Theorem 3. Outside it, every counted incidence visits a forward parent satisfying $g_d>2^{0.000012\ell}$. There are at most $2^{d-0.000012\ell}$ such parents at depth $d$ since the total is at most $N$. Extend to full words and sum over depths. This gives a fixed list of at most
+\[
+                 2^{\ell-0.000003m+o(m)}
+\]
+possible block words per block, common to all early prefixes. We show that this list takes little mass on each dense progression.
+
+\next{Applying spacing before conditioning}\label{sec:spacing}
+\topic{Completion of Theorem 8}
+We use [2, Lemmas 1 and 2] on \eqref{eq:lifts}. We give the parameter checks since spacing must hold on the actual progression. Any relevant prefix survives, so $\alpha u\ge t$. Divide the $M=4m-t$ remaining steps into 40 intervals. Use 16 nearly equal pieces up to time $2m$ and then three nearly equal pieces in each original block. The shortest length is at least $0.078m$ eventually, and every length is below $m-t$.
+
+Take $\epsilon=0.003$, $c=0.000000035$. With $h$ binary entropy,
+\begin{align*}
+ (1-h(0.503))\,0.078 &> 40c,\\
+ \alpha u-(1-\alpha/2+\alpha\epsilon)M
+        &\ge(0.72-(1-0.497\alpha)3.28)m>0.023m .
+\end{align*}
+By [2, Lemma 2] all but $L2^{-cm+o(m)}$ lifts have weights within the stated tolerance in each piece and rise above the running minimum at most $40cm$ at every cut. Heights here restart at $t$. At an original block entrance $j'$ steps after $t$ the slope $\alpha(u+W_{j'})-j'$ exceeds this rise bound by a linear margin, by the second display.
+
+Since $\ell\le m-t$, [2, Lemma 1] bounds occurrences of any one next block word among these good lifts by $L2^{-\ell+40cm+o(m)}$. This is the spacing estimate from the $p$-adic Subspace Theorem. The list from p.~\pageref{sec:lifts} therefore costs at most
+\[
+ L2^{-(0.000003-40c)m+o(m)}+L2^{-cm+o(m)}
+                                      \le L2^{-cm+o(m)} .
+\]
+Divide by \eqref{eq:dense}, then sum over disjoint prefixes at fixed $t$ and polynomially many choices of $t$. Theorem 3's earlier exception costs less. For the recomputed version, apply its supermartingale inside the chosen union with the new denominator. The size of the resulting list is unchanged as a bound, so the same calculation works. \done
+
+\callout{The loss is exponential on the dense part. The spacing proof first counts \emph{all} lifts. The division by $|S(w)|$ is precisely where it loses control for sparse prefixes. The lower bound for $N$ alone gives no estimate that the sparse part is small.}
+
+\next{How large is the dense family?}\label{sec:limit}
+\topic{Proposition 9 \quad An exponential family of exponentially small share}
+At the thresholds in Theorem 8,
+\begin{equation}
+             2^{0.68817m-o(m)}\le |S_{\rm den}|
+                          \le 2^{0.71850m+o(m)}.               \label{eq:smallfamily}
+\end{equation}
+Thus the relative version of Theorem 8 inside each dense family gives information beyond an absolute count. The global contribution is already small by size.
+
+\textbf{Upper bound.} On a dense prefix there must be a lift in $S(w)$ outside the exceptions on p.~\pageref{sec:spacing}, since $c>0.00000001$. On that lift survival to $2m$ requires
+\[
+ u+0.503(2m-t)\ge2m/\alpha,\qquad
+ u-t/2\ge (2/\alpha-1-0.003\cdot1.28)m>0.258m .
+\]
+Count all prefix words above this weight and all their lifts. With $v=t/m$, the exponent is bounded by
+\[
+ \max_{0.72\le v\le0.75}\{1-v+v h(1/2+0.258/v)\}
+                   \le 0.25+0.75 h(0.844)<0.71850 .
+\]
+The expression increases with $v$ by concavity of $h$ at $1/2$. Summing over $t$ gives the upper bound.
+
+\textbf{Lower bound.} Take $t=\floor{0.75m}$ and $u=\ceil{0.645m}$. At least $\binom tu/t$ words survive to $t$, by rotating after a minimum of the partial height. On each progression \eqref{eq:lifts} use [2, Corollary 3] through the remaining $2m-t$ steps with tolerance $0.003m$. The slope margin $\alpha u-(1-\alpha/2)(2m-t)$ is positive by a linear amount. On all but an exponentially small fraction of the lifts the additional weight at each time $i$ differs from $i/2$ by at most $0.003m$.
+
+The resulting lower envelope for the height decreases to a positive value since $0.645+1.25/2-0.003>2/\alpha$. The upper endpoint weight is below $1.4m$. Each prefix is dense. Counting the disjoint progressions gives exponent $0.25+0.75h(0.86)>0.68817$. \done
+
+\next{Counting signed pairs at a single level}\label{sec:energy}
+For one of the two ordinary directions in an original block, let
+\begin{equation}
+         A_{j,d}=\frac1{|V_j|}\sum_{\text{parents at depth }d}
+                                     (v_d-u_d)^2 .             \label{eq:energy}
+\end{equation}
+Take zero if empty. The sum includes pairs of the same start. In a model of independent fair votes given fixed parent sizes the expectation would be one. In the true arithmetic this is an exact signed count. If $P_d$ counts ordered pairs agreeing through depth $d$, including identical rows, then
+\[
+          |V_j| A_{j,d}=2P_{d+1}-P_d .
+\]
+The subtraction pairs agreement at the next bit against disagreement within the same parents. Each level uses its actual eligible population.
+
+\topic{Corollary 10 \quad A sufficient bound retaining the sign}
+Put $A_m=\max_j\min_{\pi\in\{\F,\R\}}\max_{0\le d<r} A_{j,d}^{\pi}$. Either direction can be chosen separately for each block. Then
+\begin{equation}
+ B_m/N\le 2^{-0.00000035m+o(m)}
+                     + 2^{-0.55308428m+o(m)} A_m .             \label{eq:localenergy}
+\end{equation}
+\textbf{Proof.} By Lemma 4 outside its exceptions, a high row in its heavy block visits a parent with $s=u_d+v_d>N2^{-d+0.0046\ell}$ and $v_d-u_d>0.04s$. Charge all $s$ rows there. Since $s\le625(v_d-u_d)^2/s$, their total divided by $N$ at this depth is at most
+\[
+          625\,\frac{2^{d-0.0046\ell}|V_j|}{N^2} A_{j,d}.
+\]
+Use $d<0.24m+O(1)$, $N\ge2^{0.79193428m-o(m)}$ and sum. \done
+
+The largest forward and reverse values of \eqref{eq:energy} over the original blocks and levels at 42 were $3.409$ and $3.248$. In the 26-bit windows at 40, level 25 gave $0.998$ and $0.998$ in the first window, $1.980$ and $1.792$ in the last. Near factorization of the two crossing events can coexist with appreciable excess in individual signed pair counts.
+
+\next{Only the early levels of both trees}\label{sec:half}
+We can dispense with the later levels of the pair estimate if we use both directions. Split each block of length $\ell$ into lengths $h_\F=\floor{\ell/2}$ and $h_\R=\ell-h_\F$. For $\pi=\F,\R$ take $r_\pi=\ceil{24h_\pi/25}$. Use the same $V_j$ in both halves, including in the right half. Define
+\[
+ A_m^{\rm half}=\max_{j,\pi}\ \max_{0\le d<r_\pi} A_{j,d}^{\pi}.
+\]
+
+\topic{Corollary 11 \quad A shorter test on the original trees}
+For all sufficiently large $m$,
+\begin{equation}
+ B_m/N\le 2^{-0.000000175m+o(m)}
+               +2^{-0.67250928m+o(m)} A_m^{\rm half} .         \label{eq:half}
+\end{equation}
+The estimate still holds if the sums in \eqref{eq:energy} include only parents with $v_d>0.52001(u_d+v_d)$ and $g_d>2^{0.0046h_\pi}$.
+
+\textbf{Proof.} A high row has a heavy block, and at least one of the two halves is heavy. Read that half from its outer end. At every queried depth the parent and both children have exactly the original counts. Apply Lemma 4 to each half in this order with reference $V_j$. Outside a cost $2^{-0.0000014m/8+o(m)}$ relative to $N$, the row has at least $s_{h_\pi}$ strong marks on large parents as in \eqref{eq:late}. We may intersect this conclusion with Theorem 2 on that same heavy block at the cost already allowed here.
+
+Charge one such parent as in Corollary 10. Now $d<0.12m+O(1)$ and $h_\pi=m/8+O(1)$. The saved exponent before the pair count is
+\[
+                  0.79193428-0.12+0.0046/8=0.67250928 .
+\]
+Sum over the two choices of end, the blocks and the depths. \done
+
+\topic{Finite comparison on the original blocks}
+These are unrestricted pair counts from the same level tables, rounded to three decimals. The two maxima need not be ordered.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$m$&26&30&34&38&42\\
+\midrule
+$A_m$&4.581&2.831&2.285&2.023&2.038\\
+$A_m^{\rm half}$&12.180&4.812&4.845&3.110&3.409\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\next{What remains to be proved}\label{sec:targets}
+Each target uses actual integer multiplicities. No independence of the two orders enters the implications.
+
+\topic{The original question about repeated imbalances}
+Theorem 3 gives exponential decay of $Q_m$ if $C_m^{(2)}$ has growth exponent strictly below $0.000003$. A large surviving population would have to visit dense parents in both directions on the same rows. Theorem 8 removes the contribution of dense early prefixes, while Proposition 9 shows that most of $S$ lies outside that argument.
+
+\topic{Using the extra weight of a high history}
+For $B_m/N$ we can impose both the third reading and the exact terminal constraints of Theorem 6. A sufficient estimate is
+\begin{equation}
+               \limsup_{m\to\infty}\frac{\log\max(1,\hot_m)}m
+                                         <0.00115 .           \label{eq:open}
+\end{equation}
+It suffices also to use $C_m^{(3)}$ in this inequality. The latter was measured on the original blocks. The nested statistic $\hot_m$ is an analytic refinement. The 26-bit windows are a separate experiment.
+
+\topic{An alternative involving only adjacent depths}
+Write $\rho(A)=\limsup_{m\to\infty}m^{-1}\log\max(1,A_m)$. By Corollaries 10 and 11 it suffices to prove one of the following inequalities.
+\begin{equation}
+             \rho(A)<0.55308428\qquad\text{or}\qquad
+               \rho(A^{\rm half})<0.67250928.             \label{eq:alternative}
+\end{equation}
+For the forward direction this concerns the difference between the two lifts of each entrance residue. In reverse it compares the two preimage classes on p.~\pageref{sec:score}. The elementary estimate $A_{j,d}\le |V_j|$ still falls short. The shorter test may drop every parent outside the two conditions on p.~\pageref{sec:half}. An estimate on the surviving sibling differences would need to exploit the genuine integer pasts.
+
+\callout{\textbf{Status.} The finite experiments and the estimates above leave the population of strongly imbalanced histories in sparse early prefixes uncontrolled. Neither \eqref{eq:open} nor \eqref{eq:alternative} has been established.}
+
+\next{Verification and sources}\label{sec:checks}
+The \pre{} was committed at \texttt{d954dee}, based on \texttt{5bb681c}. Predictions 1--3 held. Predictions 4 and 5 failed. Every planned shell completed. During setup the first length-42 run was stopped to extend the power table through index 33. All shells were scanned with the corrected bound.
+
+\topic{Enumeration and arithmetic checks}
+The scan successively lifts low input bits through the first $m$ steps. It rejects a history when survival fails. The step tables use
+\[
+            T^d(x+2^d h)=T^d(x)+3^{W_d(x)}h.
+\]
+An odd multiplier permutes the next residue classes. This enumerates all allowed upper bits when the last nine input bits are supplied. The remaining trajectory uses unsigned 128-bit arithmetic. Indeed $T(x)+1\le(3/2)(x+1)$, so through $2m$ the bit length is below $m+2+2m\log(3/2)$ up to rounding. From $Y$, survival and the weight cap give $Y\le2^{(1.4\alpha-1)m+O(1)}$ by the identity on p.~\pageref{sec:geometry}. Thus even the next $2m$ growth steps fit for $m\le42$.
+
+The counters retain the full start multiplicity. The two sums of integer labels in the published shell table are checksums modulo $2^{64}$. No such reduction is used to select a history. A separate Python enumeration through every starting value at $m=17$ checks both 26-bit windows and all eight original blocks. The 72 original tables are also checked independently by grouping on explicit sets of bits. The level counts satisfy the signed pair identity on p.~\pageref{sec:energy}.
+
+\topic{Repository guide}
+Run \texttt{make check-parity-splits} for verification, \texttt{make reproduce-parity-splits} for the full census or \texttt{make parity-splits} for this paper. See \texttt{note/parity-splits-data.md} for table definitions.
+
+[1] \refp{exceptional}{Exceptional matching words}, pp.~2 and 19--20.\\
+{}[2] \refp{continuation}{Signed changes on one history}, Lemmas 1--2, Corollary 3, Theorem 4 and Lemma 6.\\
+{}[3] \refp{four-block}{The four-block count}, Theorem 2.
+\end{document}
