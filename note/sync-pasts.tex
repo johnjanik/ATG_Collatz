@@ -1,0 +1,702 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.95in,bottom=0.94in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[scaled=.91]{helvet}\renewcommand{\ttdefault}{lmtt}
+\usepackage{graphicx,booktabs,xcolor,fancyhdr,titlesec,enumitem,hyperref}
+\definecolor{ink}{HTML}{173249}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{435D71}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={Two earlier cuts},pdfsubject={Simultaneous Collatz histories and a sharper deletion criterion}}
+\setlength{\parindent}{0pt}
+\linespread{1.065}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.3em}
+\setlist{leftmargin=1.4em,nosep,itemsep=4pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ARITHMETIC TENSOR GEOMETRY\quad\textcolor{sea}{/}\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}Two earlier cuts}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}The conditional four-block problem}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{0.65em}{}
+\titlespacing*{\section}{0pt}{2pt}{6pt}
+\newcommand{\topic}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\next}[1]{\newpage\section{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\fig}[1]{\par\smallskip\noindent\includegraphics[page=#1,width=\linewidth]{build/sync-plots.pdf}\par}
+\newcommand{\refp}[2]{\href{https://github.com/johnjanik/ATG_Collatz/blob/79ab63b0de06880d2eb15396c41d88a35b4ddc5d/output/pdf/#1.pdf}{\emph{#2}}}
+\raggedbottom
+\begin{document}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bfn}{\mathbf n}
+
+\newcommand{\reg}{\href{https://github.com/johnjanik/ATG_Collatz/blob/45a128fd9db9804d53159f2b42aac42b7e7fc6bb/note/sync-pasts-preregistration.md}{preregistration \texttt{45a128f}}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+{\sffamily\bfseries\color{sea}RESEARCH NOTE\quad / \quad THE FOUR-BLOCK PROBLEM\par}
+\vspace{5pt}
+{\sffamily\bfseries\color{ink}\fontsize{29}{34}\selectfont
+Two earlier cuts\\[4pt]}
+{\sffamily\large\color{slate}How much of a Collatz history must agree?\par}
+\vspace{7pt}
+
+Equation (23) on p.~27 of [1] asks whether one can eliminate every candidate family of four histories by repeatedly finding a small set of completions. We move two tests to one quarter and one half of the time to the suffix entrance. Both states must occur on one integer path.
+
+\callout{\textbf{The main result.} In the relevant large classes, a fixed suffix and two earlier ternary residues at suitable depths leave at most $2^{o(m)}$ possible starts. If $B_m/|S|$ fails to decay exponentially, then with three rows held fixed, exponentially many different pairs of those residues must occur on the fourth row. This must persist for \emph{every} retained triple in one family.}
+
+\topic{What the experiment found}
+All five finite predictions in the \reg{} held. With two cuts modulo six, requiring the labels to come from a single path removed $77.14\%$ of the incidences allowed by combining the two lists independently. A repeated deletion test left 735,576 incidences. At modulus 36 it left zero. In a separate census of genuine starts at $m=37,38$, none of 940,464 eligible combinations passed both cuts modulo six.
+
+\topic{Where the argument stops}
+The measurements concern weaker finite tests. A construction on pp.~\pageref{sec:construction}--\pageref{sec:margin} shows that even a long exact final orbit and matching residues across the entire schedule can leave large families if one intermediate integer equality is relaxed. The example lies outside the required large genuine classes. \textbf{Exponential decay remains open.}
+
+\topic{Reading guide}
+The arithmetic and experiments are on pp.~\pageref{sec:inverse}--\pageref{sec:genuine}. The multi-cut bound begins on p.~\pageref{sec:capacity}, the new deletion criterion is on p.~\pageref{sec:deletion}, and the parity separation theorem is on p.~\pageref{sec:code}. Page~\pageref{sec:open} states the remaining count.
+
+\next{The quantity to bound}\label{sec:setup}
+Use the shortcut $T(x)=x/2$ on even integers and $(3x+1)/2$ on odd integers, continuing through 1. Write $X_i=T^i n$, $W_i$ for the number of odd inputs before time $i$, and $s_i=\alpha W_i-i$. All logarithms have base two. Put
+\[
+ \alpha=\log 3,\quad p=1/\alpha,\quad \theta=2p-0.7,\quad
+ Q=2^m,\quad L=2m .
+\]
+Throughout $Q\le n<2Q$, with integer $n$. The populations are
+\begin{align*}
+ S&=\{n:\min_{0\le i\le L}s_i\ge0,\ W_L<1.4m\},\quad N=|S|,\\
+ \calB&=\{n\in S: W_{4m}-W_L\ge2\theta m\},\qquad B_m=|\calB|,\\
+ H&=\{n\in\calB:\min_{0\le i\le 4m}s_i\ge-0.74m\}.
+\end{align*}
+We use the bounds from [3, Eq.~(1)], with $\beta=0.933472$,
+\begin{equation}
+ 0.79193428m-o(m)\le\log N\le\beta m+o(m),\quad
+ B_m-|H|\le 2^{0.78316m+o(m)} .                         \label{eq:base}
+\end{equation}
+Thus failure of an eventual bound $B_m/N\le 2^{-\delta m}$ for some $\delta>0$ forces $|H|=N2^{-o(m)}$ on a subsequence.
+
+\topic{Four times before the continuation}
+Let $d=\floor{0.69m}$ and $t=L-d$. The two earlier times are $a=\floor{t/4}$ and $c=\floor{t/2}$. Write
+\[
+ X=X_t,\quad Y=X_L,\quad Z=X_{4m},\quad u=W_t,\quad v=W_L .
+\]
+A suffix consists of the $d$ input parities from $t$ through $L-1$. It specifies exactly one class of $X$ modulo $2^d$, by triangularity of the parity map. From $Y$ read the next $2m$ parities in pairs to obtain $m$ letters from $\{00,01,10,11\}$. A selection $U$ has $b=\ceil{m/20}$ letter positions. Write $r=b/m$.
+
+\fig{3}
+
+\next{The exact deletion problem}\label{sec:old}
+Use the classes $V\subset H$ in [2, p.~2]. In each half schedule cuts every $2\ceil{(\log m)^3}$ steps and at both ends. Include $a,c,t$ in the first half. Record the weight and state modulo
+\[
+                  M_\infty=6^\mu,\qquad \mu=\floor{(\log m)^2}
+\]
+at each cut. Retain the first minimum data and continuation window histograms of [2]. The number of labels is $2^{o(m)}$. A state always includes its integer quotient in the orbit calculation. Fix the suffix on each side $(1,2)$ and $(3,4)$, the selection and one common selected list. All four cross pairs have unequal terminal integers and one common ordered joint table in each window, with the feasibility, agreement and arithmetic restrictions of [2, Eq.~(24)]. The rows are distinct.
+
+For window lengths $m_j$ and letter laws $q_j$, let $\HH$ denote entropy in bits and $h$ binary entropy. Put
+\begin{align}
+ D_c&=\sum_j(m_j/m)\HH(q_j)\le 1.977861,\quad
+ \Lambda=\log\binom d{v-u},\nonumber\\
+ g&=\log N-rD_cm-\Lambda\ge0.00304123m-o(m).            \label{eq:gain}
+\end{align}
+For $s_t=o(m)$, $v-u\ge pd-o(m)$ gives $g\ge0.0375719m-o(m)$. A large class means $|V|\ge N2^{-0.0001m}$. There $0\le s_t\le0.293m$ by [2, Lemma~1].
+
+\topic{What deletion means}
+Fix any subset of the four rows and allow the nonempty complement $I$ to vary. The resulting list of completions is a fiber. The criterion in [1] deletes a nonempty fiber when a cover by products of prescribed cells costs less than $2^{|I|g-\eta m}$ for fixed $\eta>0$. It suffices to empty every list for large classes, uniformly for large $m$. We give new cells and costs on pp.~\pageref{sec:capacity}--\pageref{sec:criterion}.
+
+\next{Inverting one path exactly}\label{sec:inverse}
+For each time $i\le L$ an actual surviving start satisfies
+\begin{equation}
+ 2^{-s_i}X_i=n+e_i,\qquad e_i=\sum_{k=0}^{W_i-1}\frac{2^{i_k}}{3^{k+1}},
+ \qquad 0\le e_i\le W_i/3 .                             \label{eq:error}
+\end{equation}
+Here $i_k$ are the successive odd positions numbered from zero. Composition gives the identity and survival gives $2^{i_k}\le3^k$.
+
+\topic{Lemma 1 \quad Matching earlier states to a fixed entrance}
+Fix a parity word from time $i$ to $t$ with $q$ odd steps and affine numerator $3^q X_i+C$ over $2^{t-i}$. Its unique proposed predecessor of $X$ is an integer in class $r_i\bmod M$ precisely when
+\begin{equation}
+          2^{t-i}X\equiv C+3^q r_i\pmod{3^q M}.             \label{eq:lift}
+\end{equation}
+Require positivity as well. For multiple cuts with $M=6^\mu$, take each suffix of the \emph{same} reverse word. All trit conditions are either inconsistent or reduce to a single class at the largest depth $q+\mu$. If $t-i\ge\mu$, the binary condition at $i$ depends only on the word and $r_i$.
+
+\textbf{Proof.} Divide $2^{t-i}X-C$ by $3^q$ and test the quotient. Integrality of this expression gives the stated parity word. Indeed it enforces the unique binary input address modulo $2^{t-i}$, since $3^q$ is odd. Alternatively undo even steps by $y\mapsto2y$ and odd steps by $y\mapsto(2y-1)/3$, the latter requiring $y\equiv2\bmod3$. Powers of three are nested and $2$ is invertible at three. Reducing \eqref{eq:lift} modulo $2^\mu$ gives the last assertion. \done
+
+This nesting is for a specified word. Different reverse words can give different labels at either time. Multiplying marginal counts ignores the requirement that one word realize both labels.
+
+\next{A first exponential saving and its denominator}\label{sec:range}
+Write $\rho=m+s_t-d=\alpha u-m$. A fixed suffix leaves $\asymp 2^\rho$ possible integers $X$ in the full interval
+\begin{equation}
+               Q\le 2^{-s_t}X\le 2Q-1+u/3.               \label{eq:ambient}
+\end{equation}
+Consider a reverse search of length $B=t-i$ with prescribed segment counts $w_j$ over lengths $b_j$, totaling $q=u-W_i$ odd steps. In a fixed label require the state at $i$ modulo $M_\infty$.
+
+\topic{Proposition 2 \quad An upper bound for the reverse search}
+The number of these integers admitting a matching path is at most
+\begin{equation}
+        \prod_j\binom{b_j}{w_j}
+         \big(1+2^{\rho-\alpha(q+\mu)+O(1)}\big).          \label{eq:search}
+\end{equation}
+In particular if $B=0.30m+O(1)$ and $s_i,s_t=o(m)$, at most
+\[
+             2^{-0.30(1-h(p))m+o(m)}
+             <2^{-0.015m}
+\]
+of the full suffix progression passes, for all sufficiently large $m$.
+
+\textbf{Proof.} Count words by the binomial product. For each, Lemma~1 and the prescribed binary suffix give spacing $2^d3^{q+\mu}$ by the Chinese remainder theorem. In the example $\rho=0.31m+o(m)$, $q=pB+o(m)$ and $\alpha(q+\mu)=0.30m+o(m)$. Use $\binom Bq$ for the product and divide by the full count. \done
+
+With $u=\ceil{pt}$, an unspecified path through even $0.37359m-O(1)$ odd inversions exists for every unit at three [1, Theorem~6]. A scheduled intermediate weight can therefore have a large effect. The denominator in Proposition~2 precedes the continuation and table tests. The surviving candidates might already lie in the small part of the progression counted by \eqref{eq:search}.
+
+\next{What was fixed before counting}\label{sec:design}
+The \reg{} was committed and pushed before the new intersections, forecasts and deletion counts. It uses the earlier published populations. The proof questions and further comparisons are exploratory.
+
+\topic{The ambient experiment}
+For every $18\le m\le23$ take $u=\ceil{pt}$. Start with all positive $X$ in \eqref{eq:ambient} satisfying the remaining tests of $H$ from $t$ on. Stratify by $(m,v)$. Search backwards to $a$, requiring $0\le W_i\le i$, $3^{W_i}\ge2^i$ at every step and units at $a,c$. A multiple of three cannot lead backwards to a unit. Write $D$ for rows with at least one path. No start before $a$ is required.
+
+A ticket is an ordered quadruple of distinct entrances with a common suffix on each side, unequal cross ends, and a selection $U$ with the same selected letters on all four. A quadruple agreeing at $c_4$ positions contributes $\binom{c_4}b$. The common full table has an empty ambient denominator here [1, p.~7]. We use the primary test without that table or histogram.
+
+For modulus $M=1,2,3,6,36$ attach to each $X$ the set
+\[
+  \mathcal L_M(X)=\{((W_c,X_c\bmod M),(W_a,X_a\bmod M))\}
+\]
+over single admissible paths. Count a label once per entrance. Let $R(D)$ be the ticket count and let $J_M$ sum the ticket counts within common labels. Define $P_M$ the same way after replacing each label set by the Cartesian product of its two projections.
+
+\callout{A ticket can have several common labels. Thus $J_M/R(D)$ is a mean number of common labels. The probability of at least one is at most this mean. $J_M/P_M$ is the fraction of product incidences with a consistent path on every row.}
+
+\next{Two cuts on the same path}\label{sec:counts}
+Of 617,236 ambient rows, 140,255 admit a partial past. The reverse search found 322,347 paths. At modulus six these give 321,714 distinct row and label incidences, compared with 532,213 when the two projections can combine freely. There are $R(D)=113{,}299{,}517{,}680$ tickets across 17 strata.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$M$&Separate $P_M$&Coherent $J_M$&$J_M/P_M$&After deletion\\
+\midrule
+1&11,250,630,464&11,133,200,080&0.990&4,151,250,072\\
+2&1,634,815,704&938,908,136&0.574&115,935,416\\
+3&2,741,074,328&1,301,133,376&0.475&180,645,776\\
+6&160,944,688&36,786,568&0.229&735,576\\
+36&34,080&5,176&0.152&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\fig{1}
+{\small\color{slate}The horizontal scale gives powers of ten. Zero lies outside the log scale. Moduli 2 and 3 are separate comparisons. Deletion starts from the coherent count.}
+
+\topic{Predictions 1 and 2 both held}
+The pooled ratio $J_6/R(D)=0.0003246842$ lies strictly between zero and $0.001$. The fraction $J_6/P_6=0.2285665$ is below $0.9$. Using just $a$ gives 20,520,886,768 incidences and using just $c$ gives 514,521,296. These two counts alone do not determine the intersection.
+
+\next{A permutation forecast}\label{sec:forecast}
+Randomly permute entire label sets over $D$ within each stratum, preserving the future of each entrance. If $n_\ell$ rows carry label $\ell$, four distinct rows receive it with probability $(n_\ell)_4/(|D|)_4$, with $(x)_4=x(x-1)(x-2)(x-3)$. Linearity gives the forecast
+\begin{equation}
+ \widehat J_M=\sum_{m,v}R(D_{m,v})
+     \sum_\ell\frac{(n_{\ell,m,v})_4}{(|D_{m,v}|)_4}.        \label{eq:perm}
+\end{equation}
+A stratum with fewer than four rows contributes zero. This is an exact conditional expectation under permutation. It uses the measured single-row label frequencies. No hypothesis about independence among tickets enters the calculation.
+
+\fig{2}
+{\small\color{slate}Each bar compares sums across $v$ at fixed $m$. The selection size increases from one letter to two at $m=21$. Values above one indicate excess agreement.}
+
+\topic{Prediction 3 held}
+The pooled modulus-six forecast was $36{,}254{,}668.77$. The observed count was $1.014671$ times this, within the registered factor of two. Ratios by shell ranged from $0.913$ to $1.102$. The other coherent pooled ratios for $M=1,2,3,36$ were respectively $0.9934,0.9991,0.9874,1.1455$.
+
+The largest shell supplies about two thirds of $J_6$. The alternation across shells and the reuse of rows and selections make an extrapolation from these ratios unreliable. No significance or asymptotic claim is assigned to the agreement.
+
+\next{Can each triple be completed twice?}\label{sec:peeling}
+Fix the stratum, common coherent label, selection, selected list and both suffixes. Start with the corresponding tickets. Delete a ticket if, after holding three of its rows fixed, fewer than two choices remain for the other row, including the present choice. Repeat for all four coordinates until stable.
+
+\topic{Lemma 3 \quad What the finite deletion computes}
+This procedure gives the largest subfamily in which each nonempty one-row fiber has size at least two. It is independent of the order of deletions. With different suffixes the two groups must each have at least three rows. With identical suffixes one needs at least five. If all cross choices of different rows have distinct ends, these size conditions also suffice in the finite primary test.
+
+\textbf{Proof.} The first deletion touching any subfamily with the required property is impossible. At termination the remaining family has the property, proving maximality and uniqueness. With distinct suffixes the other row on the same side consumes one choice. With a single suffix the three other rows consume three. When cross ends impose no further restrictions all such choices work. \done
+
+\topic{Prediction 4 held}
+The last column on p.~\pageref{sec:counts} is the surviving count. At $M=1$ the earlier weights alone leave more than four billion incidences. At $M=6$, 735,576 survive, about $2.00\%$ of $J_6$. At $M=36$, 312 labels still have at least one ticket. None of their 5,176 tickets survives deletion. The largest relevant group has three rows, so the same-suffix case is impossible even before inspecting the cross ends for alternative choices.
+
+\callout{The experiment uses two choices as the first nontrivial threshold. The asymptotic deletion problem requires exponentially many choices at a fixed selection and table. These tests address different scales.}
+
+\next{An independent census of genuine starts}\label{sec:genuine}
+At $m=37,38$ use all saved pairs of starts in [1] having a common suffix, $v$ and overall continuation histogram. Iterate the actual starts, require four distinct entrances and unequal cross ends, and count all permitted orderings and selections. First allow the entrance weights on the two sides to differ. Then require a common $u$. The remaining columns below all include this requirement. Each start has one past.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&Any $u$&Common $u$&Only $a$ mod 6&Only $c$ mod 6\\
+\midrule
+37&908,200&247,360&704&192\\
+38&2,632,272&693,104&1,872&616\\
+\midrule
+Pool&3,540,472&940,464&2,576&808\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Both cuts&$M=1$&$M=2$&$M=3$&$M=6$&$M=36$\\
+\midrule
+37&208&0&32&0&0\\
+38&600&8&88&0&0\\
+\midrule
+Pool&808&8&120&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both tables require weights at the specified earlier cuts as well as their residues. The 808 in the upper table and the 808 in the lower table count different tests. Even among the eight tickets with binary agreement at both cuts, none has ternary agreement at both.
+
+\topic{Prediction 5 held}
+The simultaneous fraction is $0/940{,}464$, below one percent. This is a census of the specified combinations, many of which reuse the same orbits. Both experiments used small moduli because the literal $M_\infty$ at time zero already separates starts in these shells. The following results treat growing $m$ and retain all the original arithmetic constraints.
+
+\next{What an earlier residue costs}\label{sec:capacity}
+Return to actual starts surviving through $t$. Restrict $2^{-s_t}X$ to an interval of length $2^{m-z}$, $0\le z\le m$, and $n$ to one class modulo $2^{b_0}$, $0\le b_0\le m$. At a fixed bounded number of times $i\le t$, including $t$, prescribe exact $W_i$ and
+\[
+            X_i\bmod 2^{k_i}3^{j_i},\qquad 0\le j_i\le W_i .
+\]
+All bit depths are nonnegative integers of size $O(m)$. Use $k_t=d+k$ to include the common suffix and $k$ further parities. Assume $0\le s_t\le0.293m$, as in the large classes. Set
+\begin{align}
+ D_i&=i+k_i,\qquad L_i=\alpha(W_i-j_i),\nonumber\\
+ K_i&=D_i-L_i=k_i+\alpha j_i-s_i,\quad K=\sum_i K_i,\nonumber\\
+ \lambda&=(m-z-b_0)_+,\qquad l=(\lambda-K)_+.               \label{eq:scales}
+\end{align}
+Omit prescriptions with $K_i\le0$ from the sum. In the proof we simply drop these restrictions for the upper bound. Require the intervals $[L_i,D_i]$ to have disjoint interiors, in increasing order and to the right of $b_0$. Touching endpoints are allowed. Bounds below are uniform for any fixed limit on the number and normalized depths of these prescriptions.
+
+\topic{Theorem 4 \quad A bound with several earlier states}
+For such a cell the number of genuine surviving starts is at most
+\begin{equation}
+                          2^{l+o(m)} .                    \label{eq:plain}
+\end{equation}
+Write $B=\floor{l/3}$ and $D_0'=4B$. If $b_0+D_0'\le t$ and the first $L_i$ is at least $b_0+D_0'$, one may use the stronger exponent
+\begin{equation}
+ E=\min\{l,(\beta l-\zeta(s_{b_0+D_0'}-s_{b_0}))_+\},\qquad
+ \zeta=p\log\frac{0.6309297}{1-0.6309297},                 \label{eq:strong}
+\end{equation}
+with those two extra weights fixed. For \eqref{eq:plain} write $E=l$.
+
+\next{Turning the state conditions into arcs}\label{sec:arcs}
+\topic{Proof of Theorem 4}
+Write $n=n_0+2^{b_0}y$ for the specified root class. By \eqref{eq:error} the integer $y$ lies in an interval of length $O(2^\lambda+m)$. Put $d_i'=D_i-b_0$ and $A_i=3^{W_i-j_i}$. Dividing the state condition by its modulus gives some fixed $\xi_i$ with
+\begin{equation}
+          \norm{A_i y/2^{d_i'}-\xi_i}\le 2m\,2^{-K_i}.     \label{eq:arcs}
+\end{equation}
+Here $\|\cdot\|$ means distance to the nearest integer. Enlarge the interval if needed to scale $\lambda'=\max(\lambda,K)$. This avoids cutting down the individual $K_i$ when their sum saturates the length budget.
+
+Let $F=0$ for the first bound and $F=4B$ for the second. In the first case reset $B$ to zero for the frequency argument only. For a nonnegative weight $\nu$ on $y\bmod2^F$ write $\widehat\nu(h)=\sum_y\nu(y)e^{2\pi ihy/2^F}$ over one period. Take $J_i=\max(1,\floor{2^{K_i}/(32m)})$. Let $\F$ consist of
+\begin{equation}
+ 0\le h<2^F,\quad |q_i|<J_i,\quad
+ \norm{\frac{h}{2^F}+\sum_i\frac{A_i q_i}{2^{d_i'}}}
+                   \le C2^{-\lambda'} .                   \label{eq:freq}
+\end{equation}
+The weighted count is at most
+\begin{equation}
+          2^{\lambda'-F-K+o(m)}
+                  \sum_{(h,\mathbf q)\in\F}|\widehat\nu(h)| .       \label{eq:fourier}
+\end{equation}
+
+Indeed, the squared modulus of the mean of the first $J_i$ characters at the arc difference is bounded below by a positive constant on \eqref{eq:arcs}. Its Fourier coefficients are at most $1/J_i$. Majorize the interval by a constant times a translated squared sinc at width $C'(2^{\lambda'}+m)$. Its periodized Fourier transform has height $O(2^{\lambda'}+m)$ and support as in \eqref{eq:freq} by Poisson summation. Expand $\nu$ and multiply these bounds.
+
+\next{Spacing for several powers of three}\label{sec:spacing}
+For $F>0$, take $P=0,B,2B,3B$ and any integer $W=O(m)$ with $\alpha W\ge P+B$. Form the list, with repetitions indexed by $\F$,
+\[
+           \frac{3^{-W}h\bmod2^{F-P}}{2^{F-P}} .
+\]
+Every arc of length $2^{-B}$ has at most $2^{o(m)}$ entries. When $F=0$ the claim is $|\F|\le2^{o(m)}$, with $P=0$. We prove both assertions together.
+
+Suppose one arc has exponentially many entries along a subsequence. Divide that arc, each $q_i$ range and the signed phase error in \eqref{eq:freq} into $2^{\eps m}$ pieces each, rounding up. For small fixed $\eps>0$ two distinct entries lie in the same pieces. Subtract. With $D=\max_i d_i'$ we obtain
+\begin{align*}
+ x&=A+\sum_i C_i+Z',\\
+ A&=3^W 2^{D-F}w,\qquad C_i=A_i2^{D-d_i'}q_i',\qquad Z'=2^{D-P}z',\\
+ |x|&\ll2^{D-\lambda'-\eps m},\quad
+ |w|\ll 2^{F-P-B-\eps m},\quad |q_i'|\ll 2^{K_i-\eps m}.
+\end{align*}
+The numerator difference $w$ is lifted in the chosen arc. The congruence for the difference of the $h$'s gives the multiple $Z'$. When $F=0$, $A$ is absent. The remaining integer coordinates cannot all vanish as that would identify both entries.
+
+Drop zero coordinates. Nonzero $C_i$ have 2-adic valuations in
+\[
+    [D-d_i',\ D-(L_i-b_0)-\eps m+O(1)] .
+\]
+In reverse interval order these ranges are separated by linear gaps. The next possible coordinate $A$ has valuation between $D-F$ and $D-P-B-\eps m+O(1)$. Finally $Z'$ has valuation at least $D-P$. Our hypotheses give a linear gap even when consecutive intervals touch.
+
+\next{Why near coincidences cannot accumulate}\label{sec:subspace}
+Use the coordinate forms at $2$ and $3$. At infinity replace one coordinate form by the sum $x$. All forms are fixed for a given subset and replacement. For each unreplaced $C_i$ its three local absolute values have product at most $|q_i'|$, and for $A$ at most $|w|$. We use
+\[
+               \lambda'-K=l,\qquad F-B\le l .
+\]
+
+\begin{itemize}
+\item If $Z'$ is present, replace it. Its finite factors give at most $2^{-D+P}$. The product of all forms is
+\[
+           \ll 2^{P-\lambda'-\eps m}2^{F-P-B}2^K
+           \le 2^{-\eps m}.
+\]
+\item Otherwise replace a present $C_i$. Its finite factors give at most $2^{-D+K_i-b_0}$. Thus the product is
+\[
+           \ll 2^{K_i-b_0-\lambda'-\eps m}2^{F-P-B}2^{K-K_i}
+           \le 2^{-\eps m}.
+\]
+\item For $A$ alone the bound is $O(2^{F-\alpha W-\lambda'-\eps m})$, also exponentially small.
+\end{itemize}
+
+The coordinates have heights $2^{O(m)}$, including $Z'$ by the sum identity. In dimension one the product formula already contradicts the bound. In higher dimensions apply the $p$-adic Subspace Theorem [6]. Dividing by the common divisor to use primitive coordinates can only decrease the product. A subsequence lies in a fixed proper rational subspace. A fixed nonzero linear relation among the retained coordinates is impossible by the unique term of least 2-adic valuation, since the gaps tend to infinity. This proves the list assertion uniformly.
+
+For $F=0$ take the constant weight one. Substitution in \eqref{eq:fourier} proves \eqref{eq:plain}. This part needs no fourth moments. It applies when the sum of prescribed lengths reaches the full available scale. The argument gives no effective starting value for $m$.
+
+\next{The remaining binary length}\label{sec:moments}
+For \eqref{eq:strong}, if $l=o(m)$ the first bound suffices. Otherwise pass to a subsequence with $l$ bounded below by a positive multiple of $m$. Use $F=4B$. The prescribed initial $b_0$ bits fix their parity word. At time $b_0$ the integer input is an affine function of $y$ with odd slope $3^{W_{b_0}}$. Thus the next $F$ parities are in bijection with $y\bmod2^F$.
+
+Give these words the Bernoulli mass with parameter $\tau=0.6309297$, keeping the prescribed end weight and survival at every block end $b_0+jB$ for $1\le j\le4$. Write $h_*=-p\log\tau-(1-p)\log(1-\tau)$. Every counted row has mass
+\[
+        2^{-h_*F+\zeta(s_{b_0+F}-s_{b_0})}.
+\]
+Fix the four block weights at polynomial cost in the Fourier expansion. For the block beginning at offset $P$, let $W=W_{b_0+P+B}$. The multiplier of its local affine numerator in the address of $y$ is $-2^P3^{-W}$ modulo $2^F$. This uses the inverse of the initial odd slope as well. Hence the four factors are exactly the block polynomials of [4, Lemma~7 and the subsequent factorization], evaluated up to sign on the lists just proved sparse. Survival gives $\alpha W\ge P+B$.
+
+Use [4, Lemma~7] on the first three lists and [4, Eq.~(10)] on the final binary grid, where the multiplicities are subexponential. By H\"older the log of the sum in \eqref{eq:fourier} is at most $(3c_s+c_2)B/4+o(m)$, with $c_s=0.000788729$, $c_2=0.000005324$. Since $l=3B+O(1)$, the resulting log count is at most
+\[
+ \left(4h_*-1+\frac{3c_s+c_2}{4}\right)B
+            -\zeta(s_{b_0+F}-s_{b_0})+o(m).
+\]
+The coefficient of $B$ is below $3\beta$ by [4]. Combining with \eqref{eq:plain} proves Theorem~4. \done
+
+\next{Two trit addresses suffice for small multiplicity}\label{sec:two}
+\topic{Corollary 5 \quad Two earlier cuts}
+In the large-class height range fix $W_a,W_c,u$ and a suffix. Use
+\begin{equation}
+    j_i^*=\ceil{\frac{s_i+\rho/2}{\alpha}}\quad(i=a,c),
+    \qquad R(n)=(X_a\bmod3^{j_a^*},X_c\bmod3^{j_c^*}).    \label{eq:pair}
+\end{equation}
+For each value of $R(n)$ at most $2^{o(m)}$ genuine starts are possible, uniformly. This conclusion precedes any selection or table constraints.
+
+\textbf{Proof.} In Theorem~4 use $z=b_0=0$, $k_a=k_c=0$, $k_t=d$, $j_t=0$. Then
+\[
+  K_t=m-\rho,\qquad
+  \rho/2\le K_a,K_c<\rho/2+\alpha .
+\]
+Since $\rho\le0.603m+1$, each earlier interval has length at most $0.3015m+O(1)$. Both $a$ and $c-a$ are at least $0.3275m-O(1)$. Hence $L_a\ge0$, $L_c\ge a$, so $j_i^*\le W_i$ as required. The last interval begins at $\alpha u=t+s_t\ge t$. Their total length is at least $m$. Apply \eqref{eq:plain} with $l=0$. \done
+
+\fig{4}
+{\small\color{slate}Schematic lengths divided by $m$ at $s_t=o(m)$, ignoring rounding. The two earlier intervals together contribute $0.31$ and the suffix contributes $0.69$.}
+
+\topic{Computing the addresses from words}
+If the last $j$ odd positions before $i$ lie at distances $h_1<\cdots<h_j$ from $i$, composition gives
+\begin{equation}
+           X_i\equiv\sum_{\nu=1}^j3^{\nu-1}2^{-h_\nu}
+                              \pmod {3^j},\qquad j\le W_i .    \label{eq:word}
+\end{equation}
+Earlier terms and the start have factors $3^j$. This gives a word test using two short lists of odd positions. It does not identify the state quotient. In a reverse search the same addresses can be computed directly from the two integer states.
+
+\next{A separate check on genuine pairs}\label{sec:pairtest}
+\textbf{Exploratory.} We returned to all 40,209 saved unordered sides at $m=37,38$. Each side has a common suffix, $v$ and continuation histogram, hence also a common $u$. Count a pair once, without a second side or selection. Of these, 107 have merged by time $t$. No merged pair has both earlier weights in common. For the other 40,102 pairs the following counts use actual starts.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$&Distinct $X$&Both weights&$a$ alone&$c$ alone&Both\\
+\midrule
+37&14,390&1,034&33&8&0\\
+38&25,712&1,885&88&8&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three columns also require both weights and then equality at the specified depth or depths in \eqref{eq:pair}. The interval separation tests hold for all 2,919 pairs with common weights. Fixed equal depths $j$ on the two cuts give this different sequence on those same pairs.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$m\backslash j$&1&2&3&4&5&6&7&8\\
+\midrule
+37&422&117&34&7&2&1&0&0\\
+38&743&274&88&31&11&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two matches at equal depth six are
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$&$n_1$&$n_2$&Orders at $a,c$&$(j_a^*,j_c^*)$\\
+\midrule
+37&211334892315&256323883879&$(7,6)$&$(8,8)$\\
+38&421699414911&426097130367&$(11,6)$&$(8,10)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Orders are the 3-adic valuations of the state differences. At $m=38$ the two starts share all first twelve parities. The high order at $a$ coexists with a much lower order at $c$. Corollary~5 permits collisions and makes no prediction of a finite zero.
+
+\next{Applying the bound after a selection}\label{sec:projection}
+Use aligned real intervals (one partition for each integer $z$), and allow the old boxes of [1] too. For those boxes the cost exponent before selection is $E=\beta(\rho-z-k-\alpha j)_+$. For a new cell use either applicable $E$ from Theorem~4. When using \eqref{eq:strong}, include the two extra weights in the cell. Choices of times, precisions and weights are polynomial in $m$ for a fixed bound on the number of cuts.
+
+\topic{Lemma 6 \quad Uniform occupation after selection}
+Suppose decay fails. For a largest refined class $V$, use the sampling law of [1, p.~22]. Choose $U$ uniformly, then a selected list part $P$ proportionally to its size. Independently draw two suffix groups $A,B$ by size in $P$. Draw the rows independently and uniformly in $(G_1,G_2,G_3,G_4)=(A,A,B,B)$. For every fixed $\eps>0$, outside mass $2^{-\Omega_\eps(m)}$, every sampled row in any allowed cell $C$ satisfies
+\begin{equation}
+                  |C\cap G_i|\le2^{(1-r)E(C)+\eps m}.       \label{eq:project}
+\end{equation}
+
+\textbf{Proof.} Each row marginal is uniform on $V$, independently of $U$. For fixed scales and times, partition $V$ by the prescribed data, including all required weights. If the block endpoint depends on these weights, first fix the weights determining it. The continuation strings are distinct in $V$ [3, Lemma~1]. Within each cell before selection apply [3, Lemma~3] to these strings. It bounds the number with the same selected list as a uniform row by the cell size to power $1-r$, times $2^{\eps m/2}$, apart from exponentially small mass.
+
+Use Theorem~4 or [1, Theorem~7] to bound the cell size. Average the exceptional probability over cells with weights $|C\cap V|/|V|$. This step costs no factor for the number of residues. Take a union bound over the polynomially many scales, times and four row positions. \done
+
+\next{Every fiber of a single family}\label{sec:criterion}
+\topic{Theorem 7 \quad An extension of [1, Eq.~(23)]}
+If decay fails, there is a choice of the exact data on p.~\pageref{sec:old} along a subsequence and a family $\R$ of genuine compatible quadruples such that
+\[
+    |\R|\ge |A|^2|B|^2 2^{-o(m)},\qquad
+    \min(|A|,|B|)\ge 2^{g-o(m)} .
+\]
+For every nonempty fiber of $\R$ and every cover by products $C=\prod_{i\in I} C_i$ of the cells on p.~\pageref{sec:projection},
+\begin{equation}
+       \sum_C 2^{(1-r)\sum_{i\in I} E(C_i)}
+              \ \ge\ 2^{-o(m)}\prod_{i\in I}|G_i| .        \label{eq:cover}
+\end{equation}
+All exact terminal comparisons and arithmetic exclusions remain in force.
+
+\textbf{Proof.} Apply [1, pp.~22--25] with the extra cuts. Refining by a bounded number of labels costs $o(m)$ bits and leaves a largest class of size $N2^{-o(m)}$. The argument there uses only this size, the old window partition and the inherited multiplicity bounds. For a single feasible table the law on p.~\pageref{sec:projection} gives mass at least $2^{-o(m)}$ to the required events. The lower group bounds hold outside exponentially small mass for each fixed loss by [1, Lemma~9]. Remove also the exceptions of Lemma~6. Take losses to zero sufficiently slowly, then condition on $U,P,A,B$ where the good fraction is $\gamma\ge 2^{-o(m)}$.
+
+Delete any nonempty fiber smaller than $(\gamma/32)\prod_{i\in I}|G_i|$. For each of the 15 sets $I$, each fixed outside choice can cause this deletion once. The total loss is below half the good population. In any product meeting a remaining fiber use a retained row in each coordinate in \eqref{eq:project}. Multiply the bounds and sum over the cover to get \eqref{eq:cover}. The errors are uniform even for exponentially many products. \done
+
+\next{A count on the reverse search itself}\label{sec:deletion}
+\topic{Corollary 8 \quad A sufficient test using earlier addresses}
+Fix the data on p.~\pageref{sec:old}. List distinct entrance quadruples passing the available later tests. For each row keep all paths back to $a$ satisfying the weights, residues and survival tests encountered. Remove quadruples missing such a path. One may impose further necessary conditions, including joint restrictions on the four paths.
+
+For a nonempty fiber let $\N_I$ be the number of distinct ordered tuples of pairs \eqref{eq:pair} on the varying rows that occur among its current candidates, using one consistent path per row. Delete the fiber if
+\begin{equation}
+                   \boxed{\quad\N_I<2^{|I|g-\eta m}.\quad}   \label{eq:target}
+\end{equation}
+If for some fixed $\eta>0$ this empties all lists for the large classes, eventually and uniformly, exponential decay follows. One can interleave deletions by the same threshold on the left of \eqref{eq:cover}.
+
+\textbf{Proof.} In $V$, an entrance determines its start by \eqref{eq:error} and the common initial residue, since $M_\infty\gg m$. At the first deletion touching the family of Theorem~7, a full nonempty fiber of that family is still present. Each tuple covers genuine rows by a product of cells of cost one, by Corollary~5. Equation~\eqref{eq:cover} contradicts \eqref{eq:target}. \done
+
+\topic{A tradeoff at lower precision}
+If $s_t=o(m)$, choose $j_i=\ceil{(s_i+0.14m)/\alpha}$ at each earlier cut. Then $l=0.03m+o(m)$ and $4B\le0.04m+o(m)<L_a$. Since $s_0=0$, \eqref{eq:strong} gives $E\le0.03\beta m+o(m)$, taking the union over the polynomially many end weights. Even at these shorter depths every surviving triple must realize at least
+\[
+       2^{g-(1-r)0.03\beta m-o(m)}\ge 2^{0.01096m-o(m)}
+\]
+different pairs. At the full depths it needs at least $2^{g-o(m)}$.
+
+\next{Reallocating precision along one history}\label{sec:split}
+\topic{Corollary 9 \quad All admissible allocations at once}
+Let $0<i_1<\cdots<i_h<t$ be a bounded number of times with known weights. Put $i_0=0$. Distribute $\rho$ among nonnegative amounts $\delta_j$ such that
+\[
+       \sum_j\delta_j=\rho,\qquad
+       \delta_j+\alpha\le i_j-i_{j-1}.
+\]
+In \eqref{eq:target} the pair of addresses may be replaced by the tuple
+\begin{equation}
+    \left(X_{i_j}\bmod 3^{\ceil{(s_{i_j}+\delta_j)/\alpha}}\right)_{j=1}^h .
+                                                                  \label{eq:alloc}
+\end{equation}
+All these tests hold in the \emph{same} retained family under failure. One may use a different allocation in each row and a different cover in each fiber.
+
+\textbf{Proof.} Each prescribed length is in $[\delta_j,\delta_j+\alpha)$, so the intervals are disjoint and lie in $[0,t]$. The suffix at $t$ supplies the remaining $m-\rho$ bits. Theorem~4 gives exponent zero. Only polynomially many distinct rounded depths and times occur, and Theorem~7 already handled them simultaneously. For an unscheduled weight include it with the address or sum over its $O(m)$ possible values. \done
+
+For instance one may put all $\rho$ at time $c$, since $c\ge0.655m-O(1)$. The same is true at any single cut from $\floor{0.62m}$ through $t-1$, for large $m$. At $a,c$ every split within the displayed limits works. An upper bound on the number of possible word fragments in \eqref{eq:word} bounds the corresponding number of addresses, including when many different fragments give the same address.
+
+\callout{In particular, failure requires exponentially many different histories visible before $c$ for each retained triple, even if later letters are free to vary. Counting many paths per address does not help meet that requirement.}
+
+
+\next{Separation on scattered parity intervals}\label{sec:code}
+The binary part of Theorem~4 gives a different restriction. For two rows with common $u$ and suffix, take at most $H_0$ disjoint intervals $[i,j)$ of parity positions in $[0,t)$, where $H_0$ is any fixed positive integer. Put $w_i=\max(W_i(n),W_i(n'))$. Call the collection sufficient for this pair if
+\begin{equation}
+                 \sum_{[i,j)}(j-\alpha w_i)_+\ge\rho .
+                                                              \label{eq:binary}
+\end{equation}
+The interval $[0,\ceil{\rho})$ is always available. The distance on a collection is the total number of input parity mismatches there.
+
+\topic{Theorem 10 \quad A separated set in every nonempty one-row fiber}
+Under the failure assumption take the family of Theorem~7. Each nonempty fiber with three other rows fixed contains a subset of at least $2^{0.00021m}$ choices in which \emph{each pair} has distance greater than $0.0002m$ on \emph{every} collection satisfying \eqref{eq:binary}. For $s_t=o(m)$ one may use size at least $2^{0.0026m}$ and distance greater than $0.0035m$.
+
+\textbf{Proof.} Fix a center row. For a proposed neighbor, fix the interval endpoints and its weights at the left endpoints. There are polynomially many such choices. Prescribing the word on $[i,j)$ fixes $X_i\bmod2^{j-i}$. Its length in Theorem~4 is $j-\alpha W_i$ for the neighbor. Omit nonpositive lengths. Since $s_i\ge0$, all retained scale intervals lie within the respective time intervals. They are disjoint from the final suffix interval. By \eqref{eq:binary} the total length including the suffix is at least $m$. Each prescribed collection of words therefore allows $2^{o(m)}$ neighbors.
+
+The number of words within distance $\xi m$ of the center on these intervals is at most $2^{1.31h(\xi/1.31)m+o(m)}$, using $t=1.31m+O(1)$. For $\xi=0.0002,0.0035$ the exponents per $m$ are below $0.002824,0.034961$, respectively. Select greedily, removing all such neighbors at each step. The fiber has size at least $2^{g-o(m)}$ by Theorem~7 and the point cover. Use \eqref{eq:gain} and its low-height version. \done
+
+\next{How close can two real prefixes be?}\label{sec:windows}
+\textbf{Exploratory.} Use the same 2,919 genuine pairs with matching earlier weights as on p.~\pageref{sec:pairtest}. For each pair minimize the mismatch count over all sufficient single intervals. Then allow up to two intervals in the minimum. The latter can be strictly smaller because one can avoid a region of disagreement. Neither test uses a random choice of positions.
+
+\fig{5}
+{\small\color{slate}Counts pool the two shells. Each pair enters once per comparison. A zero is exact parity agreement on at least one collection of sufficient length.}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{One interval}&\multicolumn{2}{c}{Up to two intervals}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+$m$&Zero&At most one&Zero&At most one\\
+\midrule
+37&5&11&11&59\\
+38&3&25&20&110\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Thus 31 pairs achieve exact agreement on a sufficient collection of at most two intervals. None agrees at both prescribed trit depths on p.~\pageref{sec:pairtest}. Different ways of distributing the available precision detect different coincidences.
+
+For one interval the least right endpoint is $\ceil{\alpha(u+w_i)}-m$, using $\rho=\alpha u-m$. For two positive contributions the sum of right endpoints must reach $\ceil{\alpha(u+w_i+w_{i'})}-m$. These tests can use integer powers. A second calculation maximizes the product of $2^j/3^{w_i}$ at each mismatch budget. Theorem~10 concerns large subsets in every retained fiber. This finite pair experiment does not impose the other three rows.
+\next{A test of the need for an integer match}\label{sec:construction}
+The next construction isolates a limitation of the \emph{old} box criterion if applied without the large-class test. Let $\sigma=\floor{0.62m}$, so $a<\sigma<c$. In a relaxed row give an actual start through time $\sigma$ and an actual orbit from $\sigma$ through $4m$. At $\sigma$ the two states $X_\sigma^-$ and $X_\sigma^+$ must have the same weight and residue modulo $M_\infty$. Their integer quotients may differ. Require survival and weight tests across both pieces and
+\begin{equation}
+                 |n-2^{-s_\sigma}X_\sigma^+|\le2^{0.98m}.   \label{eq:relax}
+\end{equation}
+This last tolerance is a small relative error but far larger than the genuine error in \eqref{eq:error}. We impose the actual entrance interval \eqref{eq:ambient} on $X$.
+
+\topic{Theorem 11 \quad A family with one relaxed equality}
+For all sufficiently large $m$ there are such rows with one common scheduled label, selection and selected list, two fixed suffixes and one feasible table as on p.~\pageref{sec:old}. There is a nonempty family of their ordered quadruples with distinct starts and entrances and all cross-terminal inequalities, satisfying the linear and quadratic exclusions of [2]. Every nonempty fiber of this family has, for \emph{every} cover by the original boxes of [1],
+\begin{equation}
+    \sum_C 2^{(1-r)\beta\sum_{i\in I}l_i(C)}
+                         \ge 2^{|I|(g+0.0135m)} ,           \label{eq:margin}
+\end{equation}
+where $g$ uses the true $N$ in \eqref{eq:gain}. Here $l_i=(\rho-z_i-k_i-\alpha j_i)_+$ is the original single-entrance length.
+
+These rows meet the scheduled labels on both pieces. We make no large-class assumption for this construction and show explicitly why the chosen label cannot support a large genuine class. The result tests what can be inferred from matching the residues and the long final segment alone.
+
+\next{Many different integer entrances}\label{sec:manyX}
+\topic{Proof of Theorem 11}
+Choose the weights
+\[
+  w=W_\sigma=\sigma-\floor{0.005m},\qquad
+  u=\ceil{p(t+0.14m)},\qquad A_0=\ceil{pd},\quad v=u+A_0 .
+\]
+Thus $s_t,s_L=0.14m+O(1)$, $\rho=0.45m+O(1)$ and $v<1.4m$ eventually. Use all suffixes of length $d$ and weight $A_0$ with nonnegative relative prefix heights. There are at least $\binom{d}{A_0}/d$, by rotating after a minimum. For one suffix with affine offset $C$, choose
+\[
+  1.1\,Q2^{s_L}\le Y\le1.9\,Q2^{s_L},\qquad
+  2^dY\equiv C\pmod {3^{A_0}},\qquad X=(2^dY-C)/3^{A_0}.
+\]
+The suffix is genuine by Lemma~1. Its relative survival gives $0\le C/3^{A_0}\le d/3$, so \eqref{eq:ambient} holds.
+
+Prescribe also the first $k=\floor{0.448m}$ continuation bits with $z=\ceil{0.349m}$ ones and nonnegative relative heights. Again we have at least $\binom kz/k$ choices. Each prescription fixes $Y\bmod 2^k$. Chinese remaindering leaves $2^{0.002m+O(1)}$ consecutive indices of step $2^k3^{A_0}$ in $Y$. After these $k$ steps the progression has step $3^{A_0+z}$.
+
+Apply [5, Corollary~3] for the remaining $2m-k$ steps. Its margin is
+\[
+   \alpha(A_0+z)-(1-\alpha/2)(2m-k)>0.921m.
+\]
+Except for an exponentially small fraction, every additional weight through step $j$ differs from $j/2$ by at most $0.0005m$. Keep only units $X$ at three as well. This removes at most a third up to rounding, since the step in $X$ is $2^{k+d}$.
+
+\next{Extending every entrance past the second cut}\label{sec:extend}
+The continuation weight is at least $1.1245m-O(1)>2\theta m$ and the decreasing lower bound for height after the first $k$ steps stays above $-0.08m$, since
+\[
+                 0.14+\alpha\cdot1.1245-2>-0.08 .
+\]
+For given $Y$, the range $0\le C/3^{A_0}\le d/3$ permits only $O(m)$ values of $X$. Each $X$ specifies its suffix and future uniquely. Keeping distinct $Y$ and $X$ therefore costs only a polynomial factor. The resulting lower rate per $m$ is
+\begin{equation}
+            0.69 h(p)+0.448 h(0.349/0.448)+0.002>0.9988 .
+\end{equation}
+Thin to $\floor{2^{0.998m}}$ rows.
+
+\topic{The exact inverse segment}
+For each retained $X$ we need to undo $u-w$ odd inputs and $t-\sigma-u+w$ even inputs. These numbers are respectively
+\[
+           (1.45p-0.615)m+O(1)<0.30m,\qquad
+           (1.305-1.45p)m+O(1)>0.39m
+\]
+eventually. By [1, Lemma~5], every unit can undo 17 odd inputs, ending at a unit, using at most 22 even inputs. Undo ten even inputs first. In each full block the height never falls below zero since $17(\alpha-1)<10$. Pad the block to at least ten even inputs if needed, restoring the height. Stop the last block after the desired odd count, using at most
+\[
+            10+22\ceil{(u-w)/17}<0.39m
+\]
+even inputs in total. Finish with the remaining even inversions. All states are units because a reverse path reaching a multiple of three cannot return to a unit. Both weight budgets hold at every intermediate step. This gives actual positive orbits from $\sigma$ through the exact terminal integer.
+
+\next{Matching the scheduled labels on both pieces}\label{sec:join}
+Keep one reverse realization per row. By pigeonholing, $2^{0.998m-o(m)}$ rows share all labels from $\sigma$ onwards, including the state residue there, the minimum data and the continuation histograms. Include a cut at $\sigma$. If the first minimum occurs in the earlier piece it is determined below by its common parity word.
+
+Take one representative state $X_\sigma^+$. Undo $\mu$ odd steps in $O(\mu)$ steps using the unit construction. Use this short word in forward order at the end of the initial piece. Fill its preceding positions with $w-\mu$ odd steps first, then the unused even steps. This is possible since $\sigma-w\gg\mu$. The height stays nonnegative, including throughout the short end word since $s_\sigma$ is positive of linear size.
+
+Every start in this binary word class has the desired output residue modulo $3^\mu$ by \eqref{eq:word}. As the input runs over the class modulo $2^\sigma$, the output runs in steps of $3^w$, so we can prescribe its residue modulo $2^\mu$ as well. Keep a progression of starts with step $2^\sigma M_\infty$. It fixes all earlier scheduled residues since at time $i\le\sigma$ the step becomes $3^{W_i}2^{\sigma-i}M_\infty$. Every output $X_\sigma^-$ agrees with every $X_\sigma^+$ modulo $M_\infty$.
+
+\topic{Assigning starts}
+The normalized positive states at $\sigma$ lie within $O(m)$ of $2^{-s_L}Y$ by the affine error sum on the intervening segment. Each interval in \eqref{eq:relax} therefore lies inside the shell eventually and contains $2^{0.36m-o(m)}$ progression starts. Each fixed suffix has at most
+\[
+        2^{[0.448 h(0.349/0.448)+0.002]m+o(m)}<2^{0.344m}
+\]
+rows by the forward construction. Assign distinct starts greedily within each suffix. Repetitions between different suffix groups are allowed at this stage. The collection is indexed by its distinct $X$ values.
+
+\next{A common table and two large groups}\label{sec:table}
+Choose a typical selection $U$ and selected list retaining a part of size at least $2^{0.998m-rD_cm-o(m)}$. Indeed, for a uniform selection the sum of absolute deviations of the selected window counts from $r$ times the full counts has mean $o(m)$, by the hypergeometric variance bound and the number of windows. For some selection almost all rows are typical and the number of typical lists is at most $2^{rD_cm+o(m)}$ by the multinomial estimate. Apply [3, Lemma~6] to fix at most $\ceil{\sqrt m}$ more letters internally, retaining a part $P$ of the same lower rate where pair agreement concentrates about its mean.
+
+For independent rows of $P$ their expected agreement fraction is at least
+\[
+               r+(1-r)(1/4+(2\theta-1)^2/2)-o(1).
+\]
+Indeed the mean unselected histogram satisfies $q_{11}-q_{00}\ge2\theta-1-o(1)$. Use convexity of the squared norm. The first $\ceil{0.61m}$ letters determine $Y$ since $Y<2^{1.14m+O(1)}$ and they determine its residue modulo $2^{2\ceil{0.61m}}$. Hence their total marginal entropy is at least $\log|P|$. The entropy bound [3, Lemma~7], with $k_0=1.5\alpha$, $a_0=2-3k_0/4$, gives mean agreement at most
+\[
+               1-(0.898-0.61a_0)/k_0+o(1)<0.69 .
+\]
+Thus almost all pairs are in the band $[0.29477,0.76137]$. Typical selected counts ensure feasibility.
+
+Discard suffix groups smaller than $2^{g'-o(m)}$ with $g'=0.998m-rD_cm-\Lambda>0.242m$, taking the sublinear slack large enough that the loss is negligible. This uses at most $2^\Lambda$ suffixes. By averaging, two remaining groups $A,B$ have at least half of their ordered cross pairs in the band. Some single ordered table in all windows has density $2^{-o(m)}$ there by the number of tables.
+
+\next{The size of every original cover}\label{sec:margin}
+A bipartite graph of density $\gamma$ has rectangle density at least $\gamma^4$ with replacement, by two applications of Cauchy--Schwarz. Apply this to the common table in $A\times B$.
+
+Within a suffix group all states on each piece are injective. For the initial piece this follows from the common word and distinct starts. For the final piece, a merger forces equal terminal states. Since terminal weights agree and all heights there are at least $-0.08m$, the normalized entrance difference would be $O(m)2^{0.08m}$ by the affine error sum. But the common suffix gives spacing $2^{d-s_t}=2^{0.55m+O(1)}$.
+
+Thus under independent draws in $A,A,B,B$ every state or quotient has atom at most $M_\infty/\min(|A|,|B|)$. For a nonzero polynomial of degree at most two with one coordinate per chosen row, the zero probability is at most twice this atom by successive conditioning and the univariate root bound. The two tests of [2] together use at most $2^{15\cdot0.00003m+o(m)}$ choices, allowing 15 coefficients and all times. Repeated starts, entrances and cross ends are covered as well. For any nonzero integer vector of height at most $2^{0.0002m}$, the event $|c\cdot\mathbf n|\le2^{0.3975m}$ permits at most one choice in a nonzero coordinate given the others, by the progression spacing. The union costs exponentially little.
+
+Apply the fiber pruning of Theorem~7 to the remaining density $2^{-o(m)}$. Each nonempty fiber has size at least $2^{|I|g'-o(m)}$. Each old box contains at most $1+2^{l_i}$ different entrances by spacing, with $l_i\le0.45m+O(1)$. A product cover must therefore have log cost at least
+\[
+   |I|\big[g'-(1-(1-r)\beta)0.45m\big]-o(m).
+\]
+Since $0.998-\beta-(1-0.95\beta)0.45>0.0135$, \eqref{eq:base} proves \eqref{eq:margin}. \done
+
+\next{What eliminates this construction}\label{sec:rare}
+\topic{Proposition 12 \quad A bound on genuine prefix classes}
+For $i\le m$, the number of starts in the entire shell with $W_i=w$ is
+\begin{equation}
+          2^{m-i}\binom iw\le2^{m-i(1-h(w/i))}             \label{eq:rare}
+\end{equation}
+for $i>0$. Consequently the part of $B_m/N$ from starts with \emph{any} $i\le m$ satisfying
+\[
+           i(1-h(W_i/i))\ge(1-0.79193428+\eps)m
+\]
+is at most $2^{-\eps m+o(m)}$ for every fixed $\eps>0$.
+
+\textbf{Proof.} Each parity prefix identifies one binary residue. The shell contains exactly $2^{m-i}$ representatives of it. Use the entropy bound on the binomial coefficient, sum over at most $(m+1)^2$ choices and use \eqref{eq:base}. \done
+
+The same argument applies to our scheduled cuts within the first $m$ steps. For successive lengths $b_j$ and odd counts $w_j$, replace $i(1-h(w/i))$ by $\sum_j b_j(1-h(w_j/b_j))$. Indeed, the word count is the product of the binomial coefficients and the schedule has $2^{o(m)}$ count lists. Thus a cumulative entropy deficit can also eliminate a class.
+
+For the construction the log count at $\sigma$ is at most
+\[
+   \big[0.38+0.62h(0.005/0.62)\big]m+o(m)<0.423m .
+\]
+Thus the label is already much too rare in genuine starts. There is also a direct obstruction from Corollary~9. The chosen prefix word fixes the entire residue of $X_\sigma^-$ modulo $3^w$ by \eqref{eq:word}. Allocate $\rho$ to $\sigma$ alone. Conditional on this prefix and one suffix, at most $2^{o(m)}$ genuine rows could have that address. This rules out exponential fourth-row multiplicity if the two pieces have to match there.
+
+\callout{Theorem~11 concerns a relaxation with an explicitly enlarged real tolerance at one cut. It does not supply a counterexample to [1, Eq.~(23)] in the large-class regime. It shows why the exact terminal integer and a long genuine segment can coexist with a misleading abundance of completions.}
+
+\next{The remaining arithmetic count}\label{sec:open}
+Fix $\sigma=\floor{0.62m}$ and refine the labels there. Let $w=W_\sigma$. For an admissible earlier word $f$ from 0 to $\sigma$ let $x_f$ be its binary address in $[0,2^\sigma)$ and $y_f=T^\sigma x_f$. A reverse path from the specified entrance gives an actual integer $x^+$ at $\sigma$. The two paths join if and only if
+\begin{equation}
+    q=\frac{x^+-y_f}{3^w}\in\Z,\qquad
+    n=x_f+2^\sigma q\in[Q,2Q),                             \label{eq:exact}
+\end{equation}
+with the prescribed earlier labels and survival checked at this $n$. This follows by applying the affine branch to the address progression. In particular the quotient in \eqref{eq:exact} is forced. For multiple cuts the same word and its actual lifts must be used throughout.
+
+\topic{A concrete count still sufficient for decay}
+Take $j=\ceil{(s_\sigma+\rho)/\alpha}$. Within a current fiber, project the reverse paths to $x^+\bmod 3^j$ and the admissible earlier words to $y_f\bmod 3^j$. On the varying coordinates keep only tuples present on both sides. One can test higher precisions, impose \eqref{eq:exact}, or use further cuts from \eqref{eq:alloc}. Every genuine tuple must survive. If at every stage of every nonempty list some fiber has fewer than $2^{|I|g-\eta m}$ surviving tuples for one allowed allocation, Corollary~8 gives exponential decay.
+
+The difficult case is an abundance of \emph{distinct} earlier addresses, each supplied by very few starts. Small multiplicity in Theorem~4 is consistent with that behavior. Proposition~2 uses the full suffix progression and the permutation forecast uses unconditioned row labels within a stratum. Neither controls this intersection after conditioning on the other three histories, one table and the same selection. I have no uniform bound for that count.
+
+\next{Reproduction and sources}\label{sec:end}
+The \reg{} gives the five predictions, pooling rules and checks. The exploratory pair tables and mathematical statements were developed afterwards. From the repository root run
+\begin{quote}\ttfamily\small
+make reproduce-sync-pasts\\
+make check-sync-pasts\\
+make sync-pasts
+\end{quote}
+The first command regenerates the ambient integers, performs the scans, rereads the published genuine sides and checks the results. The second checks existing tables and the third builds the PDF. See the \href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/sync-data.md}{data guide} for the files, diagnostics and software.
+
+\topic{Independent checks}
+The main search inverts positive integers. A separate program builds segment maps from binary inputs and reconstructs the predecessor by an affine progression. It compares the full path multiset in a fresh run. It also enumerates selections on unordered sides, uses inclusion and exclusion on exact terminal values, and checks deletion by explicit ordered quadruples at moduli 6 and 36 for coherent labels and throughout $m=19$. The larger shells are rechecked by direct parity strings and absolute states. Affine numerators verify the trit table. A second algorithm checks all the window distances. The logarithmic margins use rational enclosures.
+
+\topic{Sources}
+{\small
+[1] \refp{entrance-pasts}{Which entrances have a past?}, especially Lemma~5, Theorems~6--10 and Eq.~(23) on p.~27.\\
+{}[2] \refp{quotient-rectangles}{Four histories at the same selection}, Lemma~1, Theorems~6 and 11, Proposition~12 and Eq.~(24).\\
+{}[3] \refp{joint-selections}{One pair across many selections}, Eq.~(1) and Lemmas~1, 3, 6 and 7.\\
+{}[4] \refp{four-block}{The four-block bound}, Proposition~6, Lemma~7 and Eq.~(10).\\
+{}[5] \refp{continuation}{Signed changes on one history}, Corollary~3.\\
+{}[6] H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270.}
+\end{document}

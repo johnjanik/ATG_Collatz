@@ -1,5 +1,20 @@
 # Arithmetic tensor geometry and Collatz
 
+## Two earlier cuts
+
+[**Two earlier cuts** · 32-page PDF](output/pdf/sync-pasts.pdf) · [Preregistration at 45a128f](https://github.com/johnjanik/ATG_Collatz/blob/45a128fd9db9804d53159f2b42aac42b7e7fc6bb/note/sync-pasts-preregistration.md) · [LaTeX](note/sync-pasts.tex) · [Data guide and five tables](note/sync-data.md)
+
+This study follows [Equation (23), p. 27 of *Which entrances have a past?*](output/pdf/entrance-pasts.pdf#page=27). **Exponential decay of $B_m/|S|$ remains open.** The new bound limits how many genuine starts can share a suffix and two earlier ternary residues. It keeps the terminal integer throughout.
+
+* [Pages 6–10](output/pdf/sync-pasts.pdf#page=6) report all five preregistered comparisons. All five predictions held. In the partial reverse search at modulus six, one consistent path per row gave 36,786,568 incidences against 160,944,688 from combining the cuts separately. Deleting combinations without a second choice in every coordinate left 735,576 at modulus six and zero at 36. In the separate genuine census at $m=37,38$, none of 940,464 ordered combinations with common entrance weight matched both earlier weights and residues modulo six. These are finite necessary tests.
+* [Theorem 4 and Corollary 5, pp. 11–16](output/pdf/sync-pasts.pdf#page=11) bound multiplicity with several simultaneous arithmetic conditions. Two earlier residues at specified depths together with the suffix leave at most $2^{o(m)}$ genuine starts for fixed weights. [Page 17](output/pdf/sync-pasts.pdf#page=17) checks those depths on genuine pairs.
+* [Theorem 7 and Corollaries 8–9, pp. 19–21](output/pdf/sync-pasts.pdf#page=19) give a deletion criterion counting distinct earlier addresses. Failure of decay forces exponentially many addresses for every retained triple. [Theorem 10, p. 22](output/pdf/sync-pasts.pdf#page=22) also forces a large set of alternatives separated on every sufficiently informative collection of a bounded number of earlier parity intervals.
+* [Theorem 11, pp. 24–29](output/pdf/sync-pasts.pdf#page=24) constructs large families when integer matching is relaxed at one cut. [Pages 30–31](output/pdf/sync-pasts.pdf#page=30) rule out that construction for genuine large classes and locate the remaining count.
+
+[Reverse scan](src/sync_pasts.cpp) · [Forecasts and genuine starts](src/sync_pasts.py) · [Independent checks](src/check_sync_pasts.py) · [Trit depths](src/sync_depths.py) · [Parity windows](src/sync_windows.py) · [Figures](src/plot_sync_pasts.py)
+
+Run `make reproduce-sync-pasts` to regenerate and check all five tables, `make check-sync-pasts` for verification only and `make sync-pasts` to build the paper.
+
 ## Which entrances have a past?
 
 [**Which entrances have a past?** · 28-page PDF](output/pdf/entrance-pasts.pdf) · [Pre-registration at beeb263](https://github.com/johnjanik/ATG_Collatz/blob/beeb263eee4d732ea1080a304f66bfb7b0c3e407/note/entrances-preregistration.md) · [LaTeX](note/entrance-pasts.tex) · [Data guide and all 16 tables](note/entrance-data.md) · [Checks](src/check_entrance_pasts.py)

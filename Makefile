@@ -163,6 +163,7 @@ check:
 	$(MAKE) check-middle-trits
 	$(MAKE) check-quotient-rectangles
 	$(MAKE) check-entrance-pasts
+	$(MAKE) check-sync-pasts
 	$(PYTHON) src/check_conditional_h.py
 
 $(BUILD):
@@ -462,7 +463,7 @@ reproduce: reproduce-overlap reproduce-profile reproduce-intersections reproduce
 $(BUILD)/addresses.pdf: src/plot_addresses.py data/address_counts.csv | $(BUILD)
 	$(PYTHON) src/plot_addresses.py
 
-note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts
+note: $(PDF) followup cancellation lift endpoints ninth common increments shared carries lift-ranks joint-product quotients histories forecasts compatible anchors completions links scattered bins recurring filters reading translation renewal-intervals window-fibers terminal-cores pair-transfer bin-returns grid-capacity seven-returns rectangle-pairs triple-forms family-frequency joint-support key-lists stable-bands cross-histories collision-energy recurrence stride divisor-lists parity-residence carry-windows odd-queues separated triple-carries matched-carries rank-trees tree-differences quotient-grids varying-partners global-compatibility reference-ratios aggregate-mass bin-occupancy island recovery suffix average precision scales solenoid returns phases resolutions synthesis four-block continuation run-agreements scatter continuation-summary conditional-h joint-selections middle-trits quotient-rectangles entrance-pasts sync-pasts
 
 $(BUILD)/return_sieve: CXXFLAGS += -fopenmp
 
@@ -1703,3 +1704,31 @@ output/pdf/entrance-pasts.pdf: note/entrance-pasts.tex $(BUILD)/entrance-plots.p
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/entrance-pasts.pdf $@
+
+.PHONY: sync-pasts check-sync-pasts reproduce-sync-pasts
+sync-pasts: output/pdf/sync-pasts.pdf
+
+$(BUILD)/sync_pasts: src/sync_pasts.cpp | $(BUILD)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+check-sync-pasts: $(BUILD)/entrance_pasts $(BUILD)/sync_pasts
+	$(PYTHON) src/check_sync_pasts.py
+	$(PYTHON) src/check_sync_depths.py
+	$(PYTHON) src/check_sync_windows.py
+
+reproduce-sync-pasts: $(BUILD)/entrance_pasts $(BUILD)/sync_pasts
+	$(PYTHON) src/sync_pasts.py
+	$(PYTHON) src/sync_depths.py
+	$(PYTHON) src/sync_windows.py
+	$(PYTHON) src/check_sync_pasts.py
+	$(PYTHON) src/check_sync_depths.py
+	$(PYTHON) src/check_sync_windows.py
+
+$(BUILD)/sync-plots.pdf: src/plot_sync_pasts.py src/plot_continuation_summary.py data/sync_forecasts.csv data/sync_windows.csv | $(BUILD)
+	$(PYTHON) src/plot_sync_pasts.py
+
+output/pdf/sync-pasts.pdf: note/sync-pasts.tex $(BUILD)/sync-plots.pdf | $(BUILD)
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
+	cp $(BUILD)/sync-pasts.pdf $@
