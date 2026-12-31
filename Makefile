@@ -2145,3 +2145,42 @@ output/pdf/sixteen-windows.pdf: note/sixteen-windows.tex $(SW)/figures.pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(SW) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(SW) $<
 	cp $(SW)/sixteen-windows.pdf $@
+
+SO := $(BUILD)/sparse-occupancy
+.PHONY: sparse-occupancy check-sparse-occupancy compare-sparse-occupancy audit-sparse-occupancy reproduce-sparse-occupancy
+
+sparse-occupancy: output/pdf/sparse-occupancy.pdf
+
+$(SO)/scan: src/sparse_occupancy.cpp
+	mkdir -p $(SO)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+check-sparse-occupancy:
+	$(PYTHON) src/check_sparse_occupancy.py
+
+compare-sparse-occupancy:
+	for f in populations pairs forecasts; do cmp "data/sparse-occupancy/$$f.csv" "$(SO)/$$f.csv" || exit 1; done
+
+$(SO)/tables.stamp: $(SO)/scan src/sparse_occupancy.py
+	$(PYTHON) src/sparse_occupancy.py scan 16 20 24 28 32 36
+	$(PYTHON) src/sparse_occupancy.py tables
+	touch $@
+
+audit-sparse-occupancy: $(SO)/tables.stamp
+	$(PYTHON) src/audit_sparse_occupancy.py
+
+reproduce-sparse-occupancy: $(SO)/scan
+	$(PYTHON) src/sparse_occupancy.py scan 16 20 24 28 32 36
+	$(PYTHON) src/sparse_occupancy.py tables
+	touch $(SO)/tables.stamp
+	$(MAKE) compare-sparse-occupancy check-sparse-occupancy audit-sparse-occupancy
+
+$(SO)/figures.pdf: src/plot_sparse_occupancy.py data/sparse-occupancy/populations.csv data/sparse-occupancy/pairs.csv
+	mkdir -p $(SO)
+	$(PYTHON) src/plot_sparse_occupancy.py
+
+output/pdf/sparse-occupancy.pdf: note/sparse-occupancy.tex $(SO)/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(SO) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(SO) $<
+	cp $(SO)/sparse-occupancy.pdf $@

@@ -1,0 +1,611 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Sparse Collatz populations},pdfsubject={Counting matches of surviving positive integers}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Sparse Collatz populations}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/18072143770381af365078ad42825457b36e6272}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\done}{\hfill$\square$}
+
+\newcommand{\old}{\paper{sixteen-windows}{Recurrence across sixteen windows}}
+\newcommand{\cont}{\paper{continuation}{Signed changes on one history}}
+\newcommand{\plan}{\href{https://github.com/johnjanik/ATG_Collatz/blob/396a97c0f2949244f065134198b4b8cb0cd736ba/note/sparse-occupancy-preregistration.md}{preregistration}}
+\newcommand{\fig}[1]{\includegraphics[page=#1,width=\linewidth]{build/sparse-occupancy/figures.pdf}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\spop}{\mathcal P}
+\newcommand{\ent}{\mathsf h}
+\newcommand{\val}{\operatorname{ord}}
+\newcommand{\unit}{\operatorname{unit}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\start{start}{Sparse Collatz populations}
+{\sffamily\large\color{teal}How many surviving integers can occupy the same window residues?\par}
+
+Equation (27) on page 24 of \old{} asks for an average over the sparse part of the positive shell. The earlier spacing bound counted available lift indices. Here the count also charges the odd inputs required on the actual trajectory.
+
+\boxtext{\textbf{The high fraction is exponentially small on a larger part of the shell.} A progression of $V$ possible lifts can contain at most $V^{0.988931}2^{o(m)}$ high starts above the height floor. We can therefore include progressions with only $V^{0.989}$ eligible starts. The full bound on $B_m/|S|$ remains open.}
+
+\hd{Three consequences}
+\begin{itemize}[leftmargin=1.45em,itemsep=5pt]
+\item \hyperlink{bulk}{Theorem 5} shows why more is needed. The previous definition of sparse contains all but an exponentially small fraction of the eligible population.
+\item \hyperlink{mean}{Theorem 6} removes an exponentially small contribution from the old mean. It includes pairs for which the part of the lift gap coprime to six is at most $N_w^{1.0049}$, with $N_w$ the actual eligible count of the prefix.
+\item \hyperlink{residual}{Theorem 8} gives a stricter test sufficient for decay. Both starts are sparse in every long progression. The reduced gap must exceed $N_w^{1.01}$ for the sixteen-window matches. \hyperlink{packed}{Corollary 9} forces exponentially many mutually separated partners, even across different selections.
+\end{itemize}
+
+\hd{What the census found}
+At $m=36$, the stronger sparsity test still retained $98.13\%$ of 62,426,977 eligible starts. Among high pairs beyond the reduced-gap threshold, 224 agreed on four test bits. Fixing the intervening segment weights gave an expectation of 216.83. The fair-bit comparison gave 179.625.
+
+\source{\hyperlink{setup}{Definitions}\quad / \quad\hyperlink{minima}{Choosing intervals}\quad / \quad\hyperlink{residual}{Remaining estimate}\quad / \quad\hyperlink{study}{Registered experiment}}
+
+\start{setup}{The population and its arithmetic}
+All logarithms are binary. Let $\alpha=\log 3$, $p=1/\alpha$, $n=2m$ and $\theta=2p-0.7$. Starting from $X_0=x$, keep iterating through 1,
+\[
+ X_{i+1}=\begin{cases}X_i/2& X_i\text{ even},\\(3X_i+1)/2& X_i\text{ odd},\end{cases}
+ \qquad W_j=\sum_{i<j}(X_i\bmod2),\qquad s_j=\alpha W_j-j.
+\]
+Use the original shell and high event
+\begin{equation}
+\begin{split}
+ S&=\{2^m\le x<2^{m+1}:\min_{j\le n}s_j\ge0,\ 5W_n<7m\},\quad N=|S|,\\
+ \B&=\{x\in S: W_{2n}-W_n\ge\theta n\},\qquad B_m=|\B|.
+\end{split}
+\end{equation}
+Every integer counts once, even when terminal values coincide. Write $Y=X_n$ and $Z=X_{2n}$. Let $\Hh$ be the subset of $S$ satisfying both height tests
+\begin{equation}
+ \min_{j\le 2n}s_j\ge-0.74m,\qquad s_{2n}\ge-0.218949m.\label{band}
+\end{equation}
+High implies the terminal test since $s_n\ge0$. We use two earlier results,
+\begin{equation}
+ N\ge2^{\nu m-o(m)},\quad \nu=0.79193428,\qquad
+ |\B\setminus\Hh|/N\le2^{-0.00877m+o(m)}. \label{inputs}
+\end{equation}
+
+\hd{Lifts of a parity prefix}
+Let $t=\floor{3m/4}$ and $L=2^{m-t}$. A length-$t$ parity word $w$ determines one starting residue $x_w$ modulo $2^t$. Indeed changing the next input bit changes the next iterate by an odd number. With $0\le x_w<2^t$ write
+\[
+      x=x_w+2^tv,\quad L\le v<2L,\quad S_w=\{x\in S:\text{prefix }w\},
+      \qquad N_w=|S_w|.
+\]
+At most $2^{0.94995554t+o(m)}$ prefixes occur since $W_t\ge pt$. We write $\ent$ for binary entropy and $I(q)=1-\ent(q)$.
+
+\source{\cont{}, Theorem 4 and Lemma 6, give \eqref{inputs}. The earlier project sources are linked at revision \texttt{1807214}.}
+
+\start{progressions}{Sparsity and simultaneous matches}
+A progression $P$ consists of $V$ consecutive terms of step $2^e3^b$ in $[L,2L)$ for a fixed prefix, with $e,b$ nonnegative integers. We identify those terms with their shell starts. Write $d=\log V$. Call $P$ long for $d\ge0.075m$. Set
+\begin{equation}
+ \A_\eta=\{x\in S:\ |S\cap P|<V^{1-\eta}\ \text{for every long }P\ni x\}.
+ \label{sparse}
+\end{equation}
+A larger $\eta$ leaves a smaller set. The old set $\A_{\rm old}$ uses the threshold $V2^{-5\cdot10^{-8}m}$ in place of $V^{1-\eta}$.
+
+\hd{What must match}
+The continuation has 100,000 windows with endpoints $n+\floor{jm/50000}$ for $0\le j\le100000$. For a collection $J$ write $[B_j,B_j+h_j)$ for its intervals and $H_J=\sum_{j\in J}h_j$. Two starts in $\Hh$ match on $J$ when they share $w$, $W_n$ and
+\begin{equation}
+ W_{B_j}(x)=W_{B_j}(y),\qquad X_{B_j}(x)\equiv X_{B_j}(y)\pmod{2^{h_j}}
+                    \qquad (j\in J). \label{match}
+\end{equation}
+The congruences are equivalent to identical parity words on the indicated intervals. An end match also requires equal $W_{2n}$. Each $Z$ is computed exactly. The two $Z$'s need not be equal.
+
+For distinct starts of one prefix let
+\begin{equation}
+ g=|v(y)-v(x)|,\qquad u=\unit(g)=g/(2^{\val_2(g)}3^{\val_3(g)}).
+ \label{unit}
+\end{equation}
+Here $\val_a$ is the exponent of the prime $a$ in $g$. Use $u=0$ on the diagonal.
+
+\boxtext[sky]{Counts on $J$ are normalized by $2^{H_J}/N_w$. We keep the same denominator after exclusions. For sixteen complete windows $H_J=0.00032m+O(1)$, and for 195 the coefficient is $0.0039$.}
+
+\source{A window selection can depend on the entire trajectory. There are a fixed number of windows as $m$ tends to infinity. This permits a union bound without assuming a probability law for the bits.}
+
+\start{spacing}{Spacing for intervals of unequal length}
+Fix $P$ and put $T=t+e$. The first $T$ bits are common throughout $P$ and $T\le m-d+O(1)$. Number the terms from $z=0$. The exact values $X_T$ form a progression of step $3^{W_T+b}$.
+
+Use any fixed number of disjoint intervals $[B_j,B_j+h_j)$ in increasing order after or at $T$. Let $R_j$ be the prescribed cumulative weight at $B_j$ and assume $\alpha R_j-B_j+T\ge0$. Put
+\[
+ D_j=B_j+h_j-T,\qquad
+ \omega_j=3^{R_j+b}/2^{D_j},\qquad H=\sum_jh_j.
+\]
+Here $D_1\ge h_1$, $D_j-D_{j-1}\ge h_j$ and $\omega_j\ge2^{-h_j}$. All times are at most $4m$.
+
+\hd{Lemma 1. Long intervals can have small frequencies}
+Fix $\delta,\eps>0$. For any nonzero integer vector with $|k_j|\le2^{h_j-\delta m}$ at its occupied slots, uniformly at large $m$,
+\begin{equation}
+                    \left\|\sum_j k_j\omega_j\right\|
+                           \ge 2^{-H-\eps m}. \label{dual}
+\end{equation}
+The norm is distance to the nearest integer.
+
+\textbf{Proof.} Suppose there are infinitely many failures. Fix the occupied slots and whether the nearest integer $k_0$ is zero along a subsequence. Use rational coordinates $k_j\omega_j$ and append $-k_0$ if nonzero. Their sum cannot vanish. Clearing denominators at the last occupied slot $j$ would force $2^{h_j}\mid k_j$.
+
+Take coordinate forms at 2 and 3. At infinity replace one coordinate by the sum, choosing the appended one if present. In that case the product of all absolute values is at most the norm times $\prod_{k_j\ne0}|k_j|$, by the product formula. With no appended coordinate, replacing slot $a$ instead costs at most
+\[
+ \left\|\sum k_j\omega_j\right\|\,\omega_a^{-1}
+             \prod_{j\ne a,\ k_j\ne0}|k_j|\le 2^{-\eps m}.
+\]
+The factor $2^{h_a}$ available for $\omega_a^{-1}$ is important when this interval is long.
+
+\source{This extends the spacing argument on pp.~14--15 of \old{}. The proof continues on the next page.}
+
+\start{box}{Counting simultaneous parity words}
+In dimension one \eqref{dual} in the zero-integer case follows from $\omega_a\ge2^{-h_a}$. Otherwise clear powers of two and pass to primitive coordinates. This cannot increase the product, and the height is $2^{O(m)}$. The rational $S$-adic Subspace Theorem for the indicated independent systems puts the vectors in finitely many proper rational subspaces.
+
+Take a fixed nonzero relation on one recurring subspace and clear its coefficients. Some frequency occurs. At its last such slot $j$, multiplying by $2^{D_j}$ forces $\val_2(k_j)\ge h_j-O(1)$, contrary to the size restriction. \done
+
+\hd{Lemma 2. Reading from running minima}
+Call $B$ a minimum if $s_B=\min_{T\le i\le B}s_i$. In Lemma 1 require every entrance to be a minimum. The number of terms of $P$ realizing prescribed words of total length $H$ at those intervals is at most
+\begin{equation}
+                     (1+V2^{-H})\,2^{o(m)}. \label{word}
+\end{equation}
+The entrance weights may vary subject to the slope hypothesis.
+
+\textbf{Proof.} Fix the weights at polynomial cost. At time $B$,
+\[
+ X_B=2^{s_B-s_T}X_T+\tfrac13
+             \sum_{T\le i<B,\ X_i\ {\rm odd}}2^{s_B-s_i}.
+\]
+The correction is at most $4m/3$. Subtract a fixed realization with index $z_0$ and divide by $2^{h_j}$ at each entrance. The congruences force
+$\|(z-z_0)\omega_j\|\le(8m/3)2^{-h_j}$.
+
+For fixed small $\delta$ put $K_j=\max(1,\floor{2^{h_j-2\delta m}})$ and $K=\prod K_j$. Majorize the arcs up to a constant by the product of
+$K_j^{-2}|\sum_{a<K_j,\ a\ge0}\exp(2\pi iax)|^2$ at the indicated phases. On the arcs every factor is bounded below uniformly. Each coefficient is at most $1/K$. The distinct frequency tuples have spacing \eqref{dual} by applying it to differences. The zero term costs $V/K$. Summing the geometric bounds $1/(2\|\xi\|)$ by distance rank from zero costs $O(2^{H+\eps m}\log(2K)/K)$. Send $\eps,\delta$ to zero with the number of intervals fixed. \done
+
+\source{We use the Subspace Theorem in the form cited in \paper{four-block}{The four-block count}, Lemma 8. No effective first length is supplied by this argument.}
+
+\start{minima}{Keeping the prescribed windows}
+\hd{Theorem 3. An occupancy bound with an odd-count constraint}
+In a long progression consider a segment $[a,E)$ with $T\le a$, $E\le4m$ and $E-a\ge d$. Require $a$ to be a running minimum, $s_j+T\ge0$ on the segment and at least $q(E-a)$ odd inputs, where $1/2\le q\le p$. Inside it prescribe a bounded number of disjoint words with total length $H<d$. Assume $d-H$ is at least a fixed positive multiple of $m$. With $I_+(z)=I(z)$ above $1/2$ and zero otherwise, put
+\begin{equation}
+ \Lambda(q,d,H)=\min\left\{d I(p),\ H+(d-H)I_+\left(\frac{qd-H}{d-H}\right)\right\}.
+ \label{price}
+\end{equation}
+Then the number of realizations is at most
+\begin{equation}
+                     V2^{-\Lambda(q,d,H)+o(m)}. \label{occupy}
+\end{equation}
+The same estimate holds for a union over polynomially many choices of the cut positions and prescribed words. With no prescription it gives $V^{\ent(q)}2^{o(m)}$.
+
+\fig{1}
+
+For the trajectory from 185 the curve is $s_j$ for $0\le j\le25$. A short word starting after a rise can have a large additive correction. Enlarge it to the containing excursion, here $[2,7)$ or $[8,15)$. We count the added bits while using the original integer at the new entrance.
+
+\source{The illustration shows the interval selection only. No asymptotic bound is applied to this example.}
+
+\start{select}{Selecting at most the available length}
+\hd{Proof of Theorem 3}
+Partition $[a,E)$ at all running minima, ending at $E$. Call the pieces excursions. A prefix of any piece of length $l$ contains at least $pl-p$ odd inputs. Indeed the height cannot drop below the entrance before the last step, and that step drops it by at most one.
+
+Mark each excursion meeting the prescribed slots. Their total length is $F$. An excursion fully inside the prescription uses only prescribed bits. At most twice the number of prescribed intervals are partially covered, because each crosses a boundary. Consecutive fully covered excursions can be joined. Thus all marked pieces can be stored using a bounded number of intervals beginning at minima.
+
+\hd{Case 1. The marked pieces use at most $d$ slots}
+Keep the marked pieces. Temporarily count every prescribed bit as a one. The marked total $M$ in this modified word is at least $pF-O(1)$, and the whole segment still has at least $q(E-a)$ ones.
+
+Group consecutive short unmarked excursions into blocks of length at most $2\epsilon m$, closing a group as soon as its length reaches $\epsilon m$. Excursions longer than $\epsilon m$ are blocks of their own. The number of blocks is bounded in terms of $\epsilon$ and the original number of prescriptions, even after stopping a group at each marked interval.
+
+Take unmarked blocks in decreasing order of odd fraction until reaching $\floor d$ slots in total. In the fractional choice, with $\rho=(\floor d-F)/(E-a-F)$, the modified count is at least
+\[
+             M+\rho(q(E-a)-M)\ge q\floor d-O(1).
+\]
+If the denominator vanishes, the marked pieces already suffice.
+
+\hd{Handling the partial last block}
+Drop a partial short group at cost $O(\epsilon m)$ in both length and count. For a partial single long excursion take the needed prefix. If the last block had odd fraction at most $p$, this loses at most $O(1)$ ones against the fractional calculation. If its fraction exceeded $p$, all earlier chosen unmarked blocks had fraction at least $p$, and the clipped prefix itself supplies $pl-p$. The claimed lower bound still follows.
+
+\source{Only the temporary count replaced bits by ones. Lemma 2 is applied to the true words, retaining the originally prescribed bits.}
+
+\start{count}{The entropy cost of the added bits}
+For the selected length $l=d-O(\epsilon m+1)$ in Case 1, at least $qd-H-O(\epsilon m+1)$ of the free bits are odd. Thus the possible word tuples, with the prescription imposed, number at most
+\[
+       2^{(d-H)(1-I_+((qd-H)/(d-H)))+o_\epsilon(1)m+o(m)},
+\]
+where the first error coefficient tends to zero with $\epsilon$. This follows from the binomial upper tail and continuity of entropy. For fixed $\epsilon$ the number of interval choices and entrance weights is polynomial. Each tuple costs at most $2^{d-l+o(m)}$ starts by Lemma 2.
+
+\hd{Case 2. The marked pieces use more than $d$ slots}
+Keep every fully covered excursion, joining consecutive ones. These use at most $H$ slots. Fill to $\floor d$ with the partially covered excursions, clipping the last at its right end. Their number is bounded. Drop the prescription on these latter pieces. On the fully covered pieces there is just one possible word, so for counting purposes one may replace it by all ones. This is an injection for fixed intervals and fixed prescription.
+
+After replacement at least $p\floor d-O(1)$ slots are odd. Thus there are at most $2^{d\ent(p)+o(m)}$ possible tuples. For each original tuple Lemma 2 costs $2^{o(m)}$ starts. Taking the larger count from the two cases and then letting $\epsilon$ decrease proves \eqref{occupy}. \done
+
+\hd{A segment beginning away from a minimum}
+If $a$ was not a minimum, move it back to the last minimum since $T$. The added prefix has nonnegative height change and hence odd share at least $p$. This preserves the hypothesis on $q$. The slope condition must hold on the enlarged segment. Union over the possible new entrances.
+
+\boxtext[sky]{The argument pays for the words needed to reach the original windows. It never samples new high digits at a cut. The selected intervals may depend on the entire path because their possible endpoints were counted before summing.}
+
+\source{In particular one may use $[n,2n)$ for any member of $\Hh$, since $T\ge t$ and \eqref{band} ensures the slope condition throughout.}
+
+\start{local}{A bound across sparse progressions}
+\hd{Theorem 4. The high fraction on the covered part}
+On every long progression
+\begin{equation}
+        |P\cap\B\cap\Hh|\le V^{\ent(\theta)}2^{o(m)},\qquad
+                     \ent(\theta)<0.988931. \label{local}
+\end{equation}
+For every fixed $0\le\eta<I(\theta)$,
+\begin{equation}
+ \frac{|\B\setminus\A_\eta|}{N}
+   \le 2^{-0.075(I(\theta)-\eta)m+o(m)}+2^{-0.00877m+o(m)} .
+ \label{covered}
+\end{equation}
+In particular
+\begin{equation}
+ \boxed{\displaystyle
+       \frac{|\B\setminus\A_{0.011}|}{N}\le 2^{-0.0000052m+o(m)} .}
+ \label{new}
+\end{equation}
+
+\textbf{Proof.} Apply Theorem 3 to the continuation with $H=0$ and $q=\theta$. For a witnessing progression with $|S\cap P|\ge V^{1-\eta}$ this saves $(I(\theta)-\eta)d$ bits relative to that count.
+
+\hd{Covering all possible choices}
+Fix $w$, step, residue class for that step and length scale $D\le V<2D$ with $D$ dyadic. Choose a maximal disjoint collection of witnessing intervals of indices in this progression. Every other witness meets one of them and lies within its enlargement by $2D$ terms on each side, truncated to the shell.
+
+Apply \eqref{local} on each enlargement. It is still long, of length at most $6D$. Charge its count to the eligible starts in its original interval, at least $D^{1-\eta}$. The original intervals are disjoint. At each scale and step the different classes and prefixes also partition the shell. Only polynomially many steps and scales occur. Use \eqref{inputs} to restore the discarded floor violations. Finally $I(\theta)>0.0110695$. \done
+
+\source{Equation \eqref{new} is relative to the full $N$. Within any single qualifying progression the conditional saving of \eqref{local} concerns starts above the floor. The earlier estimate for floor violations is global.}
+
+\start{bulk}{How much was sparse already?}
+\hd{Theorem 5. The previous sparse set contains almost all of $S$}
+We have
+\begin{equation}
+ \frac{|S\setminus\A_{\rm old}|}{N}
+   \le \frac{|S\setminus\A_{0.00022}|}{N}
+   \le 2^{-0.00153m+o(m)}. \label{bulk}
+\end{equation}
+For the later pair calculation, call a start exceptional if for some cut $T=t+e$ with $t\le T\le0.925m+O(1)$,
+\begin{equation}
+               W_T>(3.781051p)m-0.5435(4m-T). \label{exc}
+\end{equation}
+The number of exceptions in $S$ is at most $2^{0.79105m+o(m)}$. Here a fixed allowance of two at the upper endpoint covers all long progressions.
+
+\textbf{Proof.} For $z=T/m$ and $W_T\ge (qz+c)m$ the first $T$ bits and all free lifts give an exponent at most
+\[
+               1-z+z\ent(q+c/z).
+\]
+For the two rows below it increases to $z=0.925$ on the feasible interval. With $a=q+c/z$ the derivative is $-1-q\log a-(1-q)\log(1-a)$, smallest at the right endpoint and positive there.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$q$ & $c$ & Upper exponent\\\midrule
+$0.509$ & $2p-2q$ & $0.79040$\\
+$0.5435$ & $3.781051p-4q$ & $0.79105$\\\bottomrule
+\end{tabular}
+\end{center}
+The second row proves the exceptional count. Outside the first row, survival from $T$ to $n$ requires odd share at least $0.509$. The first $T$ bits are common in a progression. Theorem 3 on $[T,n)$ with $H=0$ gives $|S\cap P|\le V^{1-I(0.509)}2^{o(m)}$, where $I(0.509)>0.000233$. This excludes any witness against $\A_{0.00022}$ eventually. Use \eqref{inputs} and $0.00022d>5\cdot10^{-8}m$ for the set inclusion. \done
+
+\source{This explains why controlling only the previous dense part could not settle the question. It gives no lower bound on the fraction remaining in $\A_{0.011}$.}
+
+\start{oldmean}{The original sixteen-window mean}
+We now bound part of the precise statistic in the previous paper. For completeness these are its definitions. For $J$ of size 16 or 195 and a matching pair, put
+\[
+ \begin{split}
+ r_j(x)&=s_{B_j}(x)-\min_{t\le i\le B_j}s_i(x),\\
+ A_J(x,y)&=\sum_{j\in J}(h_j-\max(r_j(x),r_j(y)))_+.
+ \end{split}
+\]
+Old far matches require $u>2^{0.07945m-H_J+A_J(x,y)}$. Let $C_J(x)$ count these matches times $2^{H_J}/N_w$. At size 195 impose end matching as well and write $C_J^{\rm end}$. A count is zero outside $\Hh$.
+
+For $x\in\A_{\rm old}$ the old score is
+\begin{equation}
+ G_+(x)=\max_{\substack{|D|=195,\ C_D^{\rm end}(x)\ge 2^{0.00004185m}\\
+                  F\subset D,\ |F|=65}}
+            \ \min_{\substack{J\subset F\\|J|=16}} C_J(x) .
+ \label{G}
+\end{equation}
+An empty maximum is zero. Extend the score by zero off $\A_{\rm old}$. The earlier sufficient condition for decay was
+\begin{equation}
+ \limsup_{m\to\infty}\frac1m\log\left(\frac1N\sum_{x\in S}G_+(x)\right)
+                      <3.4442\cdot10^{-6}. \label{oldmean}
+\end{equation}
+
+\hd{Restricting the pairs in this mean}
+Define $G^\circ$ by keeping the outer test in \eqref{G} unchanged. In the sixteen-window counts keep only pairs satisfying
+\begin{equation}
+ x,y\in\A_{0.0049},\qquad u>N_w^{1.0049},\qquad N_w\ge2^{0.07910m}.
+ \label{remove}
+\end{equation}
+Also require that neither endpoint is exceptional in \eqref{exc}. These tests depend on actual eligible multiplicities.
+
+\source{See \old{}, pp.~13, 16, 19--20 and 24. For clarity, $C_J$ uses all matching $y$ in the prescribed range before the restrictions \eqref{remove}.}
+
+\start{mean}{An exponential bound inside Equation (27)}
+\hd{Theorem 6. Removing either endpoint}
+With the original normalization,
+\begin{equation}
+ \boxed{\displaystyle 0\le \frac1N\sum_{x\in S}(G_+(x)-G^\circ(x))
+                 \le 2^{-0.0000045m+o(m)}.} \label{mean}
+\end{equation}
+In particular \eqref{oldmean} is equivalent to the same mean estimate for $G^\circ$.
+
+\textbf{Proof.} Work at fixed $J$ of size sixteen, $H=H_J$. The change in a maximum of minima is bounded by the largest change at one selection. Thus we can sum the discarded counts over all $J$, at a constant cost as $m$ grows. For upper bounds drop the old far condition. The pair weight $2^H/(NN_w)$ is symmetric even when one endpoint has been singled out.
+
+Small prefixes in \eqref{remove} cost at most
+\[
+  2^{(0.75\cdot0.94995554+0.07910+0.00032-\nu)m+o(m)}
+                           \le 2^{-0.0000476m+o(m)}.
+\]
+Exceptional endpoints cost at most $2^{(0.79105+0.00032-\nu)m+o(m)}$ by Theorem 5. Use the bound $2^H$ for the total score of one start.
+
+\hd{An occupied word tuple in a long progression}
+For nonexceptional $x\in\Hh\cap P$, equations \eqref{band} and \eqref{exc} imply
+\[
+ W_{2n}-W_T\ge0.5435(2n-T).
+\]
+Apply Theorem 3 on $[T,2n)$ prescribing the sixteen words of any one $y$. The number of possible $x$ is at most
+\begin{equation}
+                  2^{-H}V^{1-0.00496}2^{o(m)}. \label{tuple}
+\end{equation}
+Indeed $H/d\le0.00032/0.075+o(1)$. After subtracting $H$ from \eqref{price} and dividing by $d$, both terms decrease with $H/d$. At this endpoint the smaller is greater than $0.004964$. This estimate still holds if the candidate $y$ lies outside the progression.
+
+\source{We have used the terminal height of $x$ in an upper count. No vote was forecast conditional on terminal membership.}
+
+\start{gap}{Charging the true multiplicities}
+Use the disjoint covering on \hyperlink{local}{page 9} for a progression witnessing $x\notin\A_{0.0049}$. In an enlarged interval of scale $D$, fix $y$ first. Equation \eqref{tuple} bounds the matching $x$ there. Sum over all $N_w$ possible $y$ and multiply by $2^H/N_w$. This leaves at most
+\[
+            D^{1-0.00496}2^{o(m)}
+          \le |P\cap S|\,2^{-0.0000045m+o(m)}
+\]
+for the original interval $P$, since $D\ge2^{0.075m-O(1)}$. Sum over the disjoint intervals and the polynomially many steps and scales. Exchange $x,y$ for the other endpoint. This avoids any assumption that a partner lies in the progression covering the first start.
+
+\hd{Reduced gaps on the same prefix}
+For fixed $x$, the $y$ with $u\le N_w^{1.0049}$ lie on progressions on the two sides of $x$ with steps $2^e3^b$. For each step take the first $\floor{N_w^{1.0049}}$ terms on either side, truncating to the shell. The unit condition can be dropped inside these progressions. There are polynomially many of them.
+
+For a long progression apply \eqref{tuple} with the roles exchanged, prescribing $x$'s words. For a shorter one bound the count by $2^{0.075m}$. The discarded score of this $x$ is at most
+\begin{equation}
+  2^{o(m)}\left(
+       N_w^{1.0049(1-0.00496)-1}
+             +2^{0.075m+H}/N_w\right)
+       \le 2^{-0.0000066m+o(m)}. \label{unitold}
+\end{equation}
+The final inequality uses the lower cutoff on $N_w$. This completes \eqref{mean}. \done
+
+\boxtext[sky]{The old far threshold was at most $2^{0.07945m}$. Even at the new lower prefix cutoff, $N_w^{1.0049}\ge2^{0.07948759m}$. For heavier prefixes the radius increases with their actual populations.}
+
+\source{The argument makes no claim that all pairs beyond this radius contribute substantial mass.}
+
+\start{radius}{Larger radii for the high-fraction test}
+For the rest of the argument work on the following set, which includes continuations below the high cutoff,
+\begin{equation}
+ E=\{x\in\Hh\cap\A_{0.011}:N_w\ge2^{0.07945m},\
+                                   W_{2n}-W_n\ge0.561n\}. \label{E}
+\end{equation}
+Equations \eqref{inputs} and \eqref{new} and the prefix count give
+\[
+              |\B\setminus E|/N\le2^{-0.0000052m+o(m)}.
+\]
+Indeed the small-prefix loss here has exponent at most $-0.000017625$.
+
+\hd{Lemma 7. A uniform count for either radius}
+Fix $x\in E$ and \emph{any} integer $a\in[L,2L)$. Count matches $y\in E$ of $x$ on $J$ subject to the indicated upper bound on $\unit(|v(y)-a|)$, taking $\unit(0)=0$. Normalize by $2^{H_J}/N_w$. The choice $a=v(x)$ includes the diagonal.
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$|J|$ & Radius & Upper bound on the normalized count\\\midrule
+16 & $N_w^{1.01}$ & $2^{-0.0000127m+o(m)}$\\
+195 & $N_w^{1.0009}$ & $2^{-0.000008m+o(m)}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Proof.} As on \hyperlink{gap}{page 13}, cover by progressions starting on either side of $a$, including $a$ separately. The prescribed words still come from $x$. Apply Theorem 3 on $[n,2n)$, extending back to a minimum, with $q=0.561$. For sixteen windows \eqref{tuple} now holds with $0.01006$ replacing $0.00496$. Use $1.01$ in \eqref{unitold}.
+
+For 195 windows put $H=H_J$. At $H/d\le0.0039/0.075+o(1)$ the second term of \eqref{price} is at least $H+0.0037d$. The first term must be retained. Thus the score is bounded by $2^{o(m)}$ times
+\[
+   2^H N_w^{1.0009\ent(p)-1}
+       +N_w^{1.0009(1-0.0037)-1}
+       +2^{0.075m+H}/N_w .
+\]
+All three rates are below $-0.000008$ by \eqref{E}. \done
+
+\source{The first term accounts for a long excursion covering prescribed positions. Using the full word saving in that case would overstate the estimate.}
+
+\start{rank}{One selection determined by each trajectory}
+For $x\in E$, rank the 100,000 continuation windows by decreasing odd fraction, breaking ties by earlier time. Let $D(x)$ contain the first 195 and $F(x)$ the first 65 in this order. Use the sets of positions, without specifying their internal order.
+
+\hd{A weight guarantee on high starts}
+The combined odd fraction on $D(x)$ is at least $\theta$ for high $x$, since each excluded fraction is at most each retained one. Also every member of $F(x)$ has odd fraction at least $0.56157$ eventually. Otherwise the entire odd count is at most
+\[
+        0.56157(2m)+64(1-0.56157)\ceil{m/50000}<2\theta m .
+\]
+This choice only needs the parity words. It is separate from the earlier selections of windows with prescribed graph partners.
+
+\hd{A test using surviving integer matches}
+All counts below require both starts in $E$, equal $D,F$ and end matching on the indicated windows, as defined on page 3.
+\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+\item Let $Q_D(x)$ be the count on $D=D(x)$ with $u>N_w^{1.0009}$, times $2^{H_D}/N_w$. Form the set
+\begin{equation}
+ E'=\{x\in E: Q_D(x)\ge2^{0.000043m},\
+          \text{each window in }F(x)\text{ has odd fraction }\ge0.56157\}.
+ \label{Eprime}
+\end{equation}
+\item For $x\in E'$ and $J\subset F(x)$ of size sixteen, let $Q_J(x)$ count matches $y\in E'$ with $u>N_w^{1.01}$, times $2^{H_J}/N_w$. Define
+\begin{equation}
+      R(x)=\min_{J\subset F(x),\ |J|=16}Q_J(x),\quad
+      R=0\ \text{off }E',\qquad \overline R=N^{-1}\sum_{x\in S}R(x).
+ \label{R}
+\end{equation}
+\end{enumerate}
+The outer filter uses one partner at a time across all 195 words. In the inner count partners can vary with $J$.
+
+\source{Since $N_w^{1.0009}>2^{0.07945m}$ on $E$, both radii imply the old far condition. In particular $0\le R\le G_+$. No graph marks are used in this test.}
+
+\start{residual}{The remaining sparse population}
+\hd{Theorem 8. A sufficient estimate with fixed selections}
+For every fixed $0<\lambda<3.509\cdot10^{-6}$,
+\begin{equation}
+ \frac{B_m}{N}\le
+  2^{-1.7\cdot10^{-7}m+o(m)}
+  +2^{-(3.509\cdot10^{-6}-\lambda)m+o(m)}
+  +\frac{\#\{x:R(x)\ge 2^{\lambda m}\}}{N}. \label{residual}
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{B_m}{N}\le2^{-1.59\cdot10^{-7}m+o(m)}
+                       +2^{-3.35\cdot10^{-6}m}\overline R .} \label{strong}
+\end{equation}
+
+\textbf{Proof.} Start with the high members of $E$. At fixed $w$, partition by $D,F$, $W_n,W_{2n}$, the 195 entrance weights and the 195 words in $D$. For fixed $D$ all the nonword information costs $o(m)$ bits. By \hyperlink{rank}{page 15} the word count is at most $2^{H_D\ent(\theta)}$, where $0.0039 I(\theta)>0.00004317$.
+
+Classes smaller than $2N_w2^{-H_D+0.000043m}$ therefore contain in total at most $N2^{-1.7\cdot10^{-7}m+o(m)}$ high starts. For every remaining member excluding the short gaps of the $D$ test using Lemma 7 still leaves $Q_D(x)\ge2^{0.000043m}$. These members belong to $E'$.
+
+For any $J\subset F$ of size sixteen repeat the count on the retained high population using the sixteen words and their entrance weights, still fixing $D,F,W_n,W_{2n}$. Now $0.00032 I(0.56157)>3.509\cdot10^{-6}$. Classes smaller than $2N_w2^{-H_J+\lambda m}$ cost at most the second term of \eqref{residual} after division by $N$. Lemma 7 removes the short reduced gaps in all larger classes. Union over $J$ and add the loss outside $E$. This proves \eqref{residual}. Use $\lambda=3.35\cdot10^{-6}$ and Markov's inequality for \eqref{strong}. \done
+
+\source{The counting classes in the proof use high starts to give lower bounds on match counts. The score itself has the weaker continuation cutoff $0.561n$ and does not use membership in $\B$.}
+
+\start{packed}{Clusters anywhere in a sparse prefix}
+\hd{Corollary 9. An exponential bound for arbitrary centers}
+For fixed $x,J$ and integer $a\in[L,2L)$ call the set
+\[
+       \{y\in S_w:\unit(|v(y)-a|)\le N_w^\beta\}
+\]
+a cluster of exponent $\beta$. Its center need not be an eligible index. Even partners at very large reduced gaps from $x$ may lie in one such cluster.
+
+In $Q_J(x)$ for sixteen windows, discard any union of at most $2^{0.000012m}$ clusters of exponent $1.01$. The normalized loss is at most
+\[
+                   2^{-0.0000007m+o(m)}
+\]
+by Lemma 7 and summation. The same bound holds for the loss in $\overline R$ if the centers are chosen separately for each $x,J$, keeping $E'$ fixed. Indeed it applies before taking the minimum, uniformly in every choice.
+
+\textbf{For the original mean}, one may also discard up to $2^{0.000002m}$ clusters of exponent $1.0049$ per $x,J$ in $G^\circ$. In \eqref{unitold} start the progressions on either side of each new center and count its central index separately. This costs at most $2^{-0.0000046m+o(m)}$ in total after normalization. Thus the rate in \eqref{mean} still holds with these further deletions.
+
+\hd{A simultaneous consequence for the remaining starts}
+Suppose $R(x)\ge 2^{0.00000335m}$. Then for large $m$ one can make both selections below, rounding sizes down.
+\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+\item For \emph{each} $J\subset F(x)$ of size sixteen take $2^{0.000015m}$ distinct partners $y$ counted by $Q_J(x)$. Every pair among $x$ and \emph{all} these partners has $u>N_w^{1.01}$.
+\item For \emph{each} selected $y$ take $2^{0.000035m}$ further partners counted by $Q_D(y)$. Every pair in the enlarged collection has $u>N_w^{1.0009}$. These further partners agree with $y$ on all of $D$ and therefore with $x$ on its corresponding $J$.
+\end{enumerate}
+
+\textbf{Proof.} Proceed greedily, using all previous choices as centers. In the first selection at most $2^{0.000015m+o(m)}$ centers exclude normalized mass at most $2^{0.0000023m+o(m)}$, below the required count. Every $y$ lies in $E'$ and has the same $D,F$ as $x$. In the second selection at most $2^{0.000050m+o(m)}$ centers exclude at most $2^{0.000042m+o(m)}$ by the second row of Lemma 7. This is below $2^{0.000043m}$ throughout. The number of selections $J$ is constant in $m$. \done
+
+\source{The bounds use the true $N_w$ at every selection. The second partners need only belong to $E$. Different first partners may have different words outside the sixteen agreed windows.}
+
+\start{example}{Why spacing alone cannot finish the proof}
+\hd{Proposition 10. A family of genuine trajectories with fewer tests}
+For large $m$ there is a subpopulation of the positive shell of size at least $2^{0.7974m}$ with the following properties.
+\begin{itemize}[leftmargin=1.45em,itemsep=3pt]
+\item It survives through $\floor{1.055m}$ and satisfies $5W_n<7m$.
+\item Within each represented prefix, all its members agree on $D,F$, the 195 parity words of $D$, their entrance weights, $W_n$ and $W_{2n}$. All values come from their actual integer trajectories.
+\item There are $M=\floor{2^{0.085m}}$ members per represented prefix. Every distinct pair there has $u>2^{0.10m}>M^{1.01}$. Every long progression contains at most $1+V2^{-0.10m}$ members.
+\end{itemize}
+
+\textbf{Proof.} Take surviving words of length $t$ and weight $\ceil{pt}$. Follow each by a surviving word of length $m-t$ and weight $\ceil{1.22p(m-t)}$ measured from its own start. Every concatenation fixes one shell integer. At either length rotation after a minimum gives at least the binomial count divided by the length. Thus there are $2^{0.75\ent(p)m+o(m)}$ prefixes and $2^{0.25\ent(1.22p)m+o(m)}$ extensions per prefix. The exponents exceed $0.71246$ and $0.19461$. The height at $m$ satisfies $s_m=0.055m+O(1)$ and in fact $s_m\ge0.055m$ because $m-t\ge m/4$. Each step reduces height by at most one, guaranteeing the claimed survival.
+
+\hd{Why the counts matter}
+After selection this family exceeds the available lower exponent $\nu$ for $N$. Thus a counting argument using only these retained conditions and that lower exponent cannot yield the needed relative saving.
+
+\source{This proposition concerns a selected population with the requirements stated here. It does not assert survival through $2m$, the terminal band, the high cutoff or the odd-share conditions on the selected words.}
+
+\start{exampleproof}{Keeping the integer labels in the example}
+Remove starts with $5W_n\ge7m$. They need at least $(1.4-1.055p)m-O(1)$ odd inputs between $m$ and $n$. Each such word fixes $X_m\bmod 2^m$. The branch formula gives
+\[
+ X_m=2^{s_m}(x+E_m),\qquad 0\le E_m\le m/3
+\]
+by survival. Thus each residue has at most $2^{0.055m+o(m)}$ lifts and each integer lift at most $O(m)$ original starts since $W_m$ is fixed. The removal costs at most
+\[
+       2^{(\ent(1.4-1.055p)+0.055)m+o(m)}
+                          \le 2^{0.89013m+o(m)} .
+\]
+Hence at least half the prefixes retain at least half their extensions eventually.
+
+\hd{Concentrating the actual word records}
+Within each such prefix partition by the records in the second bullet on \hyperlink{example}{page 18}. The cut counts and choices of sets cost $2^{o(m)}$, the words at most $2^{0.0039m+o(m)}$. The largest class has at least $2^{0.1907m+o(m)}$ starts.
+
+Choose members greedily. Each choice excludes at most $2^{0.10m+o(m)}$ candidates because there are polynomially many choices of the two valuations and two signs. Thus we can take $M$ members. In a progression of step $2^e3^b$ the gap in term indices has the same unit part as the lift gap. Consecutive retained indices are more than $2^{0.10m}$ apart, giving the stated occupancy bound. Multiply $M$ by the number of retained prefixes. \done
+
+\boxtext[sky]{Here $M$ is the size in the selected population. It cannot replace the actual $N_w$ of the question. The example shows that even separated starts with exact later words can coexist in a large sparse population when the earlier survival and later weight conditions are relaxed. It does not refute \eqref{residual}.}
+
+\source{The deterministic selection rule defining $D,F$ on \hyperlink{rank}{page 15} extends to every integer trajectory. Only agreement on those labels is imposed here.}
+
+\start{study}{The registered complete-shell census}
+The \plan{} was committed and pushed as \texttt{396a97c} before the new counts. Earlier totals through $m=34$ were known. We tested the actual shell, using all $S$ starts to compute each density. The stronger sparse population below is $\A_{0.011}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & $N$ & $B_m$ & Sparse & Sparse and high\\\midrule
+24 & 45,121 &10,864&39,610&9,552\\
+28 &532,610&93,273&494,896&86,646\\
+32 &5,494,465&1,051,249&5,350,430&1,023,406\\
+36 &62,426,977&9,011,900&61,259,576&8,842,729\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{The pair test}
+Use unordered pairs of distinct sparse starts in $\Hh$ with the same $w,W_n$ and the same cumulative weights at the ends of four equal continuation segments. Count agreement on the first bit of each segment. Record all such pairs, the subset with $g>N_w^{1.01}$ and the subset with $u>N_w^{1.01}$. Equality of total weights forces their high classifications to agree.
+
+The unconditioned fair reference gives probability $1/16$. For the segment-weight reference independently rearrange each of the two words inside each segment, holding the common odd fraction $p_j$ fixed. The four-bit agreement probability for that pair becomes
+\begin{equation}
+                 \prod_{j=1}^{4}\big(p_j^2+(1-p_j)^2\big).
+                  \label{ref}
+\end{equation}
+Sum these values over the indicated pairs. This uses later information and is solely a retrospective calculation.
+
+\boxtext[sky]{At these lengths the original windows have at most one query. The four-bit test measures arithmetic agreement at separated positions. It does not implement the 195-window selection or measure the asymptotic score $R$.}
+
+\source{All densities, weights and thresholds use integer comparisons. The main run preserves the two exact endpoint sums. No random draws enter the reported results.}
+
+\start{outcomes}{All six finite forecasts held}
+\fig{2}
+
+\begin{enumerate}[leftmargin=1.7em,itemsep=5pt]
+\item At 36, $98.13\%$ of $S$ was sparse, above the predicted half.
+\item The sparse high rates at 32 and 36 were $19.1275\%$ and $14.4349\%$. The fair binomial tails were $19.0866\%$ and $14.4392\%$. Both relative differences were below the predicted $10\%$.
+\item At 36 the reduced-gap cutoff retained $224/700=32\%$ of high pairs agreeing on all four bits, inside the predicted $10$--$80\%$ interval.
+\item Removing powers of two and three before the gap test eliminated $246/470=52.34\%$ of the agreeing high pairs passing the ordinary gap test. The forecast was more than half.
+\item At 32 and 36, high pairs beyond the reduced-gap cutoff gave 21 and 224 agreements. The segment-weight expectations were 23.15 and 216.83. The relative differences were $-9.29\%$ and $+3.31\%$, within $15\%$.
+\item At 36, $224$ exceeded the fair expectation $179.625$ by $24.70\%$, above the predicted $15\%$.
+\end{enumerate}
+
+\source{The three rows use nested populations. At 36 the final row also had 10,303 pairs including low starts, with 725 agreements against 735.08 from \eqref{ref}. Shared starts make a test assuming independent pairs inappropriate.}
+
+\start{checks}{Verification and the open estimate}
+\hd{Three computational checks}
+The C++ census enumerates every surviving prefix of length $t$, then all its lifts. For each step it links the occupied indices of each residue in order. Trimming unoccupied endpoints preserves the votes and lowers the required count. At these lengths the shortest permitted progression needs every slot occupied, so trimming cannot invalidate a witness by making it too short. The scanner checks the remaining spans by integer powers.
+
+A separate Python audit enumerates residues and tests all progression intervals, including empty endpoints, at $m=16,20,24$. It reconstructs the eligibility, sparsity, endpoint sums, pair counts and reference numerators. The older shell recursion through the full first $m$ bits independently confirms $N$ and $B_m$ at 36. A fresh complete run reproduced all three published tables byte for byte.
+
+The numerical margins use rational enclosures of logarithms. The checks verify the arithmetic of the arguments. The Subspace Theorem and the counting proofs are analytic inputs.
+
+\hd{What remains to prove}
+Theorem 8 shows that it suffices to establish
+\begin{equation}
+ \boxed{\displaystyle
+          \limsup_{m\to\infty}\frac1m\log\overline R
+                             < 3.509\cdot10^{-6}.} \label{goal}
+\end{equation}
+Use $\log0=-\infty$. Choose $\lambda$ strictly between the larger of zero and that upper rate and $3.509\cdot10^{-6}$, then apply Markov's inequality in \eqref{residual}. A direct exponential bound on the final population of \eqref{residual} would also suffice.
+
+For fixed $w$ the full interval has $2^{0.25m+O(1)}$ slots. Even the $0.01006$ saving in Lemma 7 leaves a bound of order $2^{0.247485m-H_J+o(m)}$ for a word tuple there. The denominator in \eqref{R} can correspond to just $2^{0.07945m-H_J}$ before the excess factor. The unproved step is a bound relative to that actual occupancy when both surviving starts are sparse and their reduced gap is large.
+
+\source{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/sparse-occupancy-data.md}{Data and verification guide}\quad / \quad\hyperlink{residual}{Theorem 8}\quad / \quad\hyperlink{start}{Overview}}
+\end{document}

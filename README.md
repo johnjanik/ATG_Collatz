@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Sparse Collatz populations
+
+[**Sparse Collatz populations** · 22-page PDF](output/pdf/sparse-occupancy.pdf) · [Preregistration at 396a97c](https://github.com/johnjanik/ATG_Collatz/blob/396a97c0f2949244f065134198b4b8cb0cd736ba/note/sparse-occupancy-preregistration.md) · [LaTeX](note/sparse-occupancy.tex) · [Data guide](note/sparse-occupancy-data.md) · [Checks](src/check_sparse_occupancy.py)
+
+This develops [Equation (27), page 24 of *Recurrence across sixteen windows*](output/pdf/sixteen-windows.pdf#page=24). The new bounds count integer starts that actually occupy prescribed parity words. **Exponential decay of $B_m/|S|$ remains open.**
+
+* [Theorems 3–5, pages 6–10](output/pdf/sparse-occupancy.pdf#page=6) count intervals beginning at running minima of the height. A long progression of $V$ possible lifts contains at most $V^{0.988931}2^{o(m)}$ high starts above the height floor. The high starts covered by any such progression with at least $V^{0.989}$ eligible lifts contribute at most $2^{-0.0000052m+o(m)}$ to $B_m/|S|$.
+* [Theorem 6, pages 12–13](output/pdf/sparse-occupancy.pdf#page=12) bounds the loss in the original mean by $2^{-0.0000045m+o(m)}$ when restricting the sixteen-window counts to pairs satisfying the new sparsity, prefix and gap tests. The gap after removing powers of two and three must exceed $N_w^{1.0049}$, where $N_w$ counts all eligible starts of the prefix.
+* [Theorem 8 and Corollary 9, pages 16–17](output/pdf/sparse-occupancy.pdf#page=16) require dispersed partners across every sixteen-window selection from the same 65 windows. Removing up to $2^{0.000012m}$ clusters with arbitrary centers per selection costs at most $2^{-0.0000007m+o(m)}$ in the new mean. [Equation (28), page 22](output/pdf/sparse-occupancy.pdf#page=22) gives the remaining sufficient estimate. [Proposition 10](output/pdf/sparse-occupancy.pdf#page=18) shows what can go wrong when the survival and weight tests are relaxed.
+* [All six predictions held](output/pdf/sparse-occupancy.pdf#page=21). At $m=36$ the stronger sparsity test retained 61,259,576 of 62,426,977 eligible starts. Of 2,874 compatible high pairs beyond the reduced-gap cutoff, 224 agreed on all four test bits. Fixing each intervening weight predicted 216.83 hits. This finite comparison cannot measure the limiting sixteen-window mean.
+
+Run `make check-sparse-occupancy` for the tables and constants, `make reproduce-sparse-occupancy` for the complete census and independent audit, and `make sparse-occupancy` for the paper.
+
 ## Recurrence across sixteen windows
 
 [**Recurrence across sixteen windows** · 25-page PDF](output/pdf/sixteen-windows.pdf) · [Preregistration at 191928a](https://github.com/johnjanik/ATG_Collatz/blob/191928a2f36b105356932cddf6c1c88ba4145229/note/sixteen-windows-preregistration.md) · [LaTeX](note/sixteen-windows.tex) · [Data guide](note/sixteen-windows-data.md) · [Checks](src/check_sixteen_windows.py)
