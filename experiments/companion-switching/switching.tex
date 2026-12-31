@@ -1,0 +1,399 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Changing companions on Collatz histories},pdfsubject={Simultaneous witnesses and consecutive parity imbalances}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Changing companions on Collatz histories}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/f2490c855af23893aa3467c5163873652dce952a}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\prior}{\paper{sparse-parity}{Sparse parity on Collatz histories}}
+\newcommand{\graph}{\paper{recurring-deficits}{Recurring multiplicity deficits}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\HI}{\mathcal H}
+\newcommand{\HH}{\mathcal I}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\start{summary}{Changing companions on Collatz histories}
+{\sffamily\large\color{teal}What must persist when the partners change?\par}
+
+A large odd majority can recur on successive queries of a genuine history. Genuine same-parity partners can also change completely. In seven small shells no high start voted odd twice with a complete change of partners and odd shares above $55\%$ at both adjacent active queries. At these lengths only the raw partner relation can be tested.
+
+\boxtext{\textbf{The asymptotic question is open.} If many high starts repeatedly replace at least half their partners, then \emph{any ten fixed members} of certain exponentially large groups must have exponentially many common new partners at each of linearly many changes. The same earlier comparison must fail for all these edges. See \hyperlink{turnover}{Theorem 4 on page 12}.}
+
+\includegraphics[width=\linewidth]{common.pdf}
+
+{\small\color{grayblue}Each line is a qualifying edge. This schematic shows three fixed starts. The common partners at the two queries may be disjoint. The theorem forces the same starts on the left across all selected queries.}
+
+\hd{What can be chosen freely}
+With exponentially many qualifying neighbors at a graph mark and only $2m$ queries, one can always choose a fresh representative at each mark for large $m$. Complete replacement of the whole set is more restrictive. \hyperlink{local}{Page 5} identifies the three comparisons that can account for it inside a window.
+
+The new bound applies to genuine integer histories with the graph computed on the full eligible population. It uses the project's existing asymptotic estimates. It does not establish decay of $B_m/|S|$.
+
+\source{\hyperlink{definitions}{Definitions}\quad / \quad\hyperlink{experiment}{Finite census}\quad / \quad\hyperlink{local}{Local test}\quad / \quad\hyperlink{theorem}{Theorem}\quad / \quad\hyperlink{offsets}{Fixed differences}\quad / \quad\hyperlink{turnover}{Repeated changes}}
+
+\start{definitions}{Which partners are being counted?}
+Use $\log=\log_2$, $\alpha=\log 3$ and $X_i=T^i x$ on $2^m\le x<2^{m+1}$ with $T(x)=x/2$ for even inputs and $(3x+1)/2$ for odd inputs. Continue through 1. Let $W_j$ count odd inputs before $j$, $s_j=\alpha W_j-j$, $n=2m$. Define
+\[
+ \begin{split}
+ S&=\{x:\min_{j\le n}s_j\ge0,\ 5W_n<7m\},\qquad N=|S|,\\
+ b_i&=X_{n+i}\bmod 2,\quad a_i=W_{n+i}-W_n,\quad \theta=2/\alpha-0.7,\\
+ \HI&=\{x\in S:a_n\ge\ceil{\theta n}\},\qquad B_m=|\HI|.
+ \end{split}
+\]
+Call $\HI$ high. Use the exact middle $Y=X_n$ and terminal $Z=X_{2n}$. Each start has unit weight even if trajectories merge.
+
+\hd{States before the current bit}
+Use the plus calculation on pages 5--7 of \prior{}. Its 100,000 windows have boundaries $\floor{jm/50000}$. At query $i$ a state records $(W_n,a_i,c_i)$ and the ordered earlier bits, bins and marks in the window, where $c_i$ counts all prior marks. Active states have $a_i\ge0.55i$. Those of size below $N2^{-0.0064m}$ mark automatically. Larger active states with odd fraction $\pi>0.55$ use the qualifying gap and graph deletion tests of \graph{}, pp.~15--20. Only survivors of those tests receive graph marks. Retain every start for the next query.
+
+\hd{Two relations on actual starts}
+Set $t=\floor{3m/4}$ and write $x=x_w+2^t v$, $0\le x_w<2^t$. The residue $x_w$ is equivalent to the first $t$ parity bits $w$. Refine the state into cells $D$ by $w$ and
+\begin{equation}
+ q_i=\floor{8\{X_{n+i}/2-\omega_i v\}},\qquad
+ \omega_i=3^{W_{n+i}}/2^{n+i+1-t}. \label{eq:q}
+\end{equation}
+A \emph{raw companion} of $x$ is another member of its cell with the same current parity. At a graph mark let $\NN_i(x)$ denote the actual neighbors left by the graph deletions. These \emph{qualifying companions} are a subset of the raw companions. Automatic marks certify no edges.
+
+\source{The state proportion $\pi$ includes even voters. An individual history contributes a bit. The imbalance is a property of the state.}
+
+\start{experiment}{A failed finite prediction}
+The local plan was written before the new census. We expected at least one high start voting odd at two adjacent active queries with $\pi>0.55$ and at least 20 state members at both queries, with nonempty disjoint raw companion sets. Both state counts include all of $S$. The result was zero.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & High starts & Two odd votes & Both have partners & Switch & Drop $55\%$\\
+\midrule
+18 &307&16&0&0&0\\
+20 &739&145&1&0&1\\
+22 &3,159&741&1&0&16\\
+24 &10,864&3,503&2&0&48\\
+26 &27,671&6,597&0&0&356\\
+28 &93,273&8,815&0&0&1,122\\
+30 &308,320&8,719&2&0&9,258\\
+\midrule
+Total&444,333&28,536&6&0&10,801\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three tests after the high count are cumulative. Two odd votes requires the active, population and $55\%$ conditions above. Both have partners requires a nonempty raw set at each query. Switch requires those sets to be disjoint. The last column repeats the switch test without the $55\%$ condition on $\pi$, keeping the other requirements. Each column counts distinct high starts once.
+
+The adjacent switch prediction failed even with the size floor removed. The other columns diagnose the failure. Of the 10,801 switches, 2,976 had a strict odd majority at both times. The largest observed smaller share was $2368/4670=50.7066\%$. Allowing either vote from the anchor gave ten high starts with both imbalances and partners at both queries, again with zero complete switches.
+
+\hd{Why this cannot test the graph}
+In each shell even the largest $W_n$ class has size $z$ with $2^{4m}z^{625}<N^{625}$. Every subsequent state is contained in such a class. Thus all active states mark automatically. At these lengths each nonempty window contains one query, so the state only retains $(W_n,a_i,c_i)$. The asymptotic graph regime is absent.
+
+\source{The census covered 2,444,406 eligible starts. The full threshold grid appears in \texttt{runs.csv}. The extra controls were selected after seeing the zero.}
+
+\start{examples}{Two exact histories at the same length}
+At $m=30$ the continuation has 60 bits and the high cutoff is 34. Query numbers start at zero. The two examples use the same definitions on page 2.
+
+\hd{A recurring imbalance with a persistent partner}
+For $x=1{,}447{,}025{,}919$ we obtain $Y=15{,}259{,}024{,}129$ and $Z=5{,}959{,}549{,}745$. At both queries the anchor votes odd.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$i$ & Odd / state & Odd share & Bin & Only raw companion\\\midrule
+55 & $50/90$ & $55.56\%$ & 6 & 1,694,489,855\\
+56 & $38/63$ & $60.32\%$ & 7 & 1,694,489,855\\\bottomrule
+\end{tabular}
+\end{center}
+The same partner is high and ends at $6{,}978{,}725{,}441$. Across the seven shells the six starts passing both imbalance and partner tests all retained their sole partner. Some are the two orientations of a single pair.
+
+\hd{A complete switch with smaller majorities}
+For $x=1{,}506{,}507{,}375$ we obtain $Y=15{,}886{,}261{,}673$ and $Z=689{,}391{,}445$. The anchor again votes odd at both queries.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$i$ & Odd / state & Odd share & Bin & Only raw companion\\\midrule
+19 & $2809/5458$ & $51.47\%$ & 2 & 1,602,976,367\\
+20 & $2368/4670$ & $50.71\%$ & 5 & 1,422,621,295\\\bottomrule
+\end{tabular}
+\end{center}
+Both partners are high. Their terminal integers are $244{,}512{,}176$ and $1{,}953{,}013{,}234$. These two observations can be verified by iterating the 256 possible shell lifts of the anchor's first 22 bits for each example. The state fractions require the full shell.
+
+\boxtext[sky]{The census shows that switching and strong state imbalance each occur. With only six candidates at their intersection, zero switches gives little basis for extrapolation. The following argument does not rely on that observation.}
+
+\source{\hyperlink{theorem}{Asymptotic statement}\quad / \quad\hyperlink{checks}{Independent checks}}
+
+\start{local}{What a complete switch requires}
+\hd{Lemma. Earlier tests on the same later gaps}
+Let $i<j$ be graph marks of $x$ in one window. At $j$, discard a neighbor $y$ from $\NN_j(x)$ if the gap $g=|x-y|/2^t$ was omitted from the matching groups at \emph{any} earlier graph mark of $x$ in this window. Denote the remainder by $\NN_j^*(x)$. Uniformly in $x,j$,
+\[
+ \frac{|\NN_j(x)\setminus\NN_j^*(x)|}{|\NN_j(x)|}
+       \le 2^{-0.00215m+o(m)} .
+\]
+For $y\in\NN_j^*(x)$, the edge $xy$ is absent at $i$ if and only if at least one of these three inequalities holds in the state at $i$,
+\begin{align*}
+ P_T-N_T&\le0.001(P_T+N_T),\\
+ w_g&<0.001 M^\circ/L,\\
+ N_T/S_0&\ge0.997 w_g .
+\end{align*}
+Here $L=2^{m-t}$, $S_0=2^{\ceil{0.04m}}$. Give each positive gap surviving the length and support cuts weight $w_g=f(g)$, where $f(g)$ counts ordered pairs at gap $g$ within each cell $D$ with weight $2^{-\ceil{\log|D|}}/N$ per pair. Other positives have weight zero. $M^\circ$ sums all uncut off-diagonal weights. In the matching group $T$ of $g$, $P_T$ totals the cut positive weights and $N_T$ the uncut negative weights.
+
+\textbf{Proof.} The state at $j$ determines the earlier state, bit, bin and mark at $i$ by subtracting the intervening counts. Every prefix supporting $g$ at $j$ therefore supports it at $i$, using the very same pair. Thus $g>2^{0.071m}$ and support on more than $2^{0.534m}$ prefixes persist. The actual earlier pair puts $g$ in the positive arc. The matching theorem omits at most $2^{0.07085m+o(m)}$ candidates per record. At most two neighbors of $x$ give the same gap. Sum over at most $2m$ earlier marks and divide by $10^{-4}2^{0.073m}$.
+
+Both endpoints survived deletion at $i$, so their edge is present exactly when the gap qualifies. For a retained gap the three displayed failures exhaust the alternatives. \done
+
+\boxtext{For complete turnover from $i$ to $j$, every retained later partner must fail a comparison at $i$. Conversely, if all fail, the overlap is at most the discarded fraction. Neither conclusion extends across a window reset.}
+
+\source{\graph{}, Proposition 5 and Theorem 6. The transfer to these states is in \prior{}, Lemma 3.}
+
+\start{theorem}{Many starts must share changing partners}
+\hd{Theorem 1. Simultaneous common neighbors}
+Use the plus graph of page 2. All but at most
+\begin{equation}
+            N 2^{-8.4\cdot10^{-9}m+o(m)} \label{eq:exception}
+\end{equation}
+high starts can be partitioned into disjoint sets $\AAc$ of $\ceil{2^{0.025m}}$ high starts. Each set has the following properties for sufficiently large $m$.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt,topsep=3pt]
+\item All members have the same $w,W_n,W_{2n}$. They have the same full local records on a collection of at most 730 windows. These windows contain a common set $\HH$ of graph marks with
+\[
+             0.0001m\le|\HH|\le0.00012m+O(1).
+\]
+\item For each $i\in\HH$, one can choose four companions in $\NN_i^*(x)$ common to the \emph{whole} set $\AAc$. These choices can be made distinct over all the selected queries.
+\item For every $A\subseteq\AAc$ with $2\le r=|A|\le10$, write $J_i(A)=\bigcap_{x\in A}\NN_i^*(x)$. For each $x\in A$,
+\begin{equation}
+   \prod_{i\in\HH}\frac{|J_i(A)|}{|\NN_i(x)|}\ge2^{-0.008(r-1)m}.
+   \label{eq:product}
+\end{equation}
+In particular every selected query has at least $10^{-4}2^{(0.073-0.008(r-1))m}$ common qualifying partners. For a pair the exponent is $0.065$, and for ten starts it is $0.001$.
+\end{enumerate}
+
+\boxtext{The quantifiers matter. The same two or ten anchors work across \emph{all} selected marks. The partners at one mark can be different from those at another. The result does not put a direct qualifying edge between the anchors.}
+
+The error is measured relative to $N$. If high starts are themselves exponentially rare, the cover could be empty. Under failure of exponential decay the cover contains almost all high starts on a subsequence.
+
+\source{The reduction to many marks uses \prior{}, Corollary 8. The new step is the product estimate \eqref{eq:product} across changing neighborhoods.}
+
+\start{labels}{Fitting many queries into one record}
+\hd{Proof of Theorem 1, first step}
+Use the following project inputs. We have $N\ge2^{0.79193428m-o(m)}$ and at most $2^{0.94995554t+o(m)}$ choices of $w$ by survival. Exclude high rows with fewer than $\ceil{0.0137m}$ graph marks, any automatic mark, or $\min_{j\le2n}s_j<-0.74m$. Their respective costs relative to $N$ have exponents at least $8.4\cdot10^{-9}$, $0.00630$ and $0.00877$, up to $o(1)$. All graphs retain their original populations.
+
+Sort each remaining row's windows by number of graph marks, breaking ties chronologically. Take the shortest initial list with at least $0.0001m$ marks. The first 730 windows in this order contain at least $(730/100000)\,0.0137m=0.00010001m$. The last addition costs at most $\ceil{m/50000}$ marks. This proves the claimed range for $\HH$.
+
+\hd{Three bits of record cost per position}
+Label the selected window indices, $w,W_n,W_{2n}$, the entrance counts $a_i,c_i$ of each selected window and its full sequence of bits, phase bins and mark flags. For a window of length $h$ beginning at absolute time $B$, fix its bits $\beta_j$. Let $A_j$ count the earlier ones in this window. All the bins have the form
+\[
+ q_j^{\rm loc}=\floor{8\{\beta_j/2-C_j z\}},\quad
+ C_j=2^{h-1-j}3^{A_j},\quad z=\left\{\frac{3^{W_B}v}{2^{B+h-t}}\right\}.
+\]
+For fixed bits the combined bin sequence changes only at a union of grids of total size at most $8\sum_{j<h} C_j$. Counting grid points separately costs at most a factor of two. For fixed $j$, the sum of $C_j$ over all bit strings is $2^{h-1-j}4^j2^{h-j}=2^{2h-1}$. Adding the binary mark flags gives $O(h)2^{3h}$ possible records. Thus the number of labels is at most
+\begin{equation}
+     2^{(0.75\cdot0.94995554+3\cdot730/50000)m+o(m)}
+       =2^{0.756266655m+o(m)}. \label{eq:labels}
+\end{equation}
+There are a fixed number of windows, so their indices and entrance counts cost $o(m)$ bits.
+
+\source{\paper{continuation}{Signed changes, Theorem 4 and Lemma 6}\quad / \quad\prior{}, Lemma 6 and Corollary 8.}
+
+\start{sample}{Sampling four witnesses per query}
+Rows of one label share the actual cell $D_i$ at each selected graph mark, including the earlier state and the current bin. By the graph rule,
+\begin{equation}
+       |\NN_i(x)|\ge\delta |D_i|,\quad |D_i|\ge 2^{0.073m},
+       \qquad \delta=10^{-4}. \label{eq:degree}
+\end{equation}
+The sets $D_i$ may depend on $i$. All neighborhoods refer to the graph on $S$, before restricting to high rows or to a label.
+
+Take any $F$ of $M=\ceil{2^{0.0315m}}$ rows in this label. At each $i\in\HH$ pick four independent uniform vertices of $D_i$, with replacement, using independent draws between queries. Keep $x\in F$ if all four at every query belong to $\NN_i^*(x)$. The only independence is that of these auxiliary draws.
+
+Define
+\[
+ p_A=\prod_{i\in\HH}\frac{|J_i(A)|}{|D_i|},\qquad
+ p_x=\prod_{i\in\HH}\frac{|\NN_i(x)|}{|D_i|}.
+\]
+A subset $A$ survives together with probability $p_A^4$. The denominator comparison uses the full $p_x$. By the lemma on page 5, $p_{\{x\}}\ge (1-o(1))p_x$ uniformly, even after multiplying over the queries. The expected number of surviving rows is
+\begin{equation}
+       R=\sum_{x\in F}p_{\{x\}}^4\ge (1-o(1))M\delta^{4|\HH|}
+          \ge 2^{0.02512m-o(m)}. \label{eq:surv}
+\end{equation}
+Indeed $0.0315-4\cdot0.00012\log(10000)>0.02512$.
+
+\hd{Counting simultaneous failures}
+Call an $r$-subset $A$, $2\le r\le10$, bad when
+\[
+ p_A< 2^{-0.008(r-1)m}\max_{x\in A}p_x.
+\]
+The expected number of bad $r$-subsets surviving together is at most
+\begin{equation}
+ 2^{-0.032(r-1)m}M^{r-1}\sum_{x\in F}p_x^4
+ \le 2^{-0.0005(r-1)m+o(m)} R. \label{eq:bad}
+\end{equation}
+Charge each subset to a maximizing member. For each such member there are at most $M^{r-1}$ choices of the others. Sum over the nine possible sizes.
+
+\source{This is a product version of dependent random choice. It does not multiply any empirical probabilities of successive parity votes.}
+
+\start{cover}{A disjoint cover and a timing bound}
+For each fixed surviving $x$, conditional on its survival the draws are independent and uniform on the respective $\NN_i^*(x)$. Any two draws coincide with probability at most $(1+o(1))/(\delta 2^{0.073m})$. Even summing over all draw pairs gives $o(1)$. Discarding any sample with a repeated draw therefore costs $o(R)$ expected survivors.
+
+By \eqref{eq:bad}, some choice with distinct draws leaves at least $(1-o(1))R$ rows after removing one vertex from each bad subset. Trim to exactly $\ceil{2^{0.025m}}$ rows. The four sampled neighbors at every mark serve the entire set. For each remaining subset, $p_A/p_x$ is the product in \eqref{eq:product}. Since no factor exceeds one, each factor is at least the product. Now use \eqref{eq:degree}.
+
+\hd{How much can be left uncovered?}
+Remove the set from the label, keeping all graphs fixed, and repeat whenever at least $M$ rows remain. By \eqref{eq:labels} the leftovers across all labels number at most
+\[
+ 2^{(0.756266655+0.0315)m+o(m)}
+    \le N2^{-0.00416m+o(m)} .
+\]
+Adding the initial exclusions proves \eqref{eq:exception}. \done
+
+\hd{Successive marks versus adjacent queries}
+Inside each selected window list its graph marks in time order. There are at least $0.0001m-730$ successive pairs across those lists. Their spacings sum to at most $0.0146m+O(1)$. At most $(0.0146/293)m+O(1)$ pairs have spacing at least 293. Since
+\[
+           0.0001-0.0146/293>0.00005,
+\]
+at least $0.00005m$ successive pairs have spacing at most 292 for all sufficiently large $m$. These are shared by the whole set. This argument does not force spacing one.
+
+\boxtext[sky]{If two graph marks are adjacent within one window, every later qualifying neighbor shared the earlier state, bin, bit and mark. It was eligible as a raw partner earlier. Its earlier edge can still have failed the deficit test. This nesting need not hold at a window reset.}
+
+\source{The theorem permits complete replacement of the chosen witnesses. The stable condition is the simultaneous availability of common neighbors.}
+
+\start{offsets}{A fixed arithmetic relation despite changes}
+\hd{Corollary 2. A translated pattern in every selected cell}
+Fix any ordered $r$ distinct anchors $x_1,\ldots,x_r$ in a set of Theorem 1, $2\le r\le10$. Write $x_j=x_w+2^t v_j$ and
+\[
+        d_j=v_j-v_1,\qquad d_1=0.
+\]
+These signed offsets stay fixed at all queries. At every $i\in\HH$ there are at least $\delta 2^{(0.073-0.008(r-1))m}$ integers $u$ for which the gaps
+\begin{equation}
+                  |u-d_1|,\ldots,|u-d_r| \label{eq:translated}
+\end{equation}
+all qualify at that query, with one actual common neighbor $x_1+2^t u$. This follows by taking $u=v-v_1$ for the lifts of $J_i(\{x_1,\ldots,x_r\})$. In particular $\|\omega_i d_j\|<1/8$ since the anchors have equal bin and parity. Here $\|\,\cdot\,\|$ is distance to the nearest integer. Qualification of the gap $|d_j|$ itself is not required.
+
+\hd{Separation at the actual endpoint}
+All anchors satisfy the $-0.74m$ floor and have equal total weight $W_{2n}$. Iterating the affine branches yields
+\[
+ Z(x)=2^{s_{2n}}\big(x+E(x)\big),\qquad
+ E(x)=\frac13\sum_{\substack{0\le l<2n\\ X_l\ {\rm odd}}}2^{-s_l}
+     \le \frac{4m}{3}\,2^{0.74m}.
+\]
+For two different anchors $x_j,x_k$, the start separation is $2^t|d_j-d_k|$. The correction is $o(2^t)$ and $s_{2n}\ge (2-1.4\alpha)m$ by survival and high weight. Consequently
+\begin{equation}
+ |Z(x_j)-Z(x_k)|\ge 2^{(2.75-1.4\alpha)m-O(1)}|d_j-d_k|,
+ \qquad 2.75-1.4\alpha>0.53105. \label{eq:separation}
+\end{equation}
+
+\boxtext{The same integer offsets occur in every test \eqref{eq:translated}. Their realizations as differences of signed qualifying gaps can change. The partners belong to $S$ and need not themselves be high. The terminal separation is for the anchors.}
+
+\source{For a fixed first anchor the other nine members can be chosen in $2^{0.225m+o(m)}$ ordered ways, all using the same selected queries.}
+
+\start{target}{What would settle the population question?}
+\hd{Corollary 3. A sufficient count on all eligible starts}
+Define $T_m$ to count ordered ten-tuples of distinct starts in $S$ satisfying all the following tests. Do not impose the high-weight event.
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt,topsep=3pt]
+\item They share $w,W_n,W_{2n}$, obey the height floor from page 7, and have mutual terminal separations at least $2^{0.53105m}$.
+\item In some collection of at most 730 windows they have the same entrance counts and full local records, with at least $0.0001m$ common graph marks and at most $0.00012m+1$ such marks.
+\item At all those marks the ten anchors have at least $\delta 2^{0.001m}$ simultaneous realizations in \eqref{eq:translated}. The common neighbor must belong to $\NN_i^*(x)$ for every anchor $x$. Each subset of two to ten anchors also satisfies \eqref{eq:product}.
+\end{enumerate}
+Count the ten-tuple once, regardless of how many choices of windows or partners work. Then
+\begin{equation}
+ \frac{B_m}{N}\le
+     2^{-8.4\cdot10^{-9}m+o(m)}+
+     \frac{T_m}{N}\,2^{-0.225m+o(m)} . \label{eq:final}
+\end{equation}
+\textbf{Proof.} Each covered high start is a possible first member. Choose the other nine without replacement from its set in Theorem 1. The number of choices is $\prod_{j=1}^{9}(\ceil{2^{0.025m}}-j)=2^{0.225m+o(m)}$. Every resulting tuple passes the tests, including the terminal bound by \eqref{eq:separation}. Sum over covered starts, then add \eqref{eq:exception}. \done
+
+\boxtext{It would suffice to prove $T_m\le N2^{(0.225-\eps)m}$ for some fixed $\eps>0$. This is a new sufficient condition. Its necessity has not been shown. The missing estimate concerns how many fixed patterns of offsets admit the changing translations on genuine histories.}
+
+The finite census cannot establish this bound. Conversely, a large $T_m$ could come from starts below the high cutoff, so it would not imply failure of exponential decay.
+
+\source{\hyperlink{summary}{Summary}\quad / \quad\hyperlink{sample}{Counting argument}\quad / \quad\hyperlink{offsets}{Arithmetic relation}\quad / \quad\hyperlink{checks}{Verification}}
+
+\start{turnover}{A stronger bound for repeated changes}
+\hd{Theorem 4. Many new partners force one recurring failure}
+Fix $\rho>0$. Count high starts with at least $\rho m$ transitions $i\to j$ between successive graph marks in a window, summed over windows, satisfying
+\begin{equation}
+     |\NN_j(x)\setminus\NN_i(x)|\ge\tfrac12|\NN_j(x)| .
+     \label{eq:change}
+\end{equation}
+One may restrict the count to literally adjacent queries $j=i+1$. In either version, all but at most $N2^{-0.00006m+o(m)}$ counted starts can be partitioned into sets of $\ceil{2^{0.0686m}}$ starts with the following properties.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+\item In one common window the members have the same full record, with at least $\rho m/300000$ common transitions of the required kind. They share $w,W_n,W_{2n}$ and have the terminal separation in \eqref{eq:separation}.
+\item One of the three comparisons on \hyperlink{local}{page 5} is fixed for the whole group. At \emph{each} selected transition, \emph{any ten} members have at least
+\[
+                          10^{-5} 2^{0.0505m}
+\]
+common qualifying neighbors at $j$ whose edges to all ten were absent at $i$. For every one of those edges the fixed comparison was the first failed test at $i$, reading the three in order.
+\end{enumerate}
+
+\boxtext{The earlier failure and later success concern the \emph{same gaps} within each transition. Across transitions the gaps may change, but they still have the form \eqref{eq:translated} with the same nine offsets. The conclusion also covers complete turnover.}
+
+\hd{What remains unknown}
+If this population has size $N2^{-o(m)}$ along a subsequence, then almost all of it must exhibit the stated structure there. A bound excluding that structure would settle this case. It would leave histories with mostly persistent partners, or with fewer than linearly many transitions of the specified kind.
+
+\source{The fraction in \eqref{eq:change} is measured among the later neighbors. Switching a chosen representative alone never implies this condition.}
+
+\start{turnproof}{How to keep the same failed comparison}
+\hd{Proof of Theorem 4}
+Restrict to the counted starts and drop those below the height floor, using page 7. Keep all graphs unchanged. At each required transition, at least $(1/2-o(1))|\NN_j(x)|$ new neighbors belong to $\NN_j^*(x)$ by the lemma. Color each by the first failed comparison at $i$. Keep the most frequent color, breaking ties by test order. Its set $K_j(x)$ has size at least
+\[
+       (1/6-o(1))10^{-4}|D_j|\ \ge\ 10^{-5}|D_j| .
+\]
+Choose a window and color covering at least $\rho m/300000$ transitions. Label the row as on page 7 for just this window, including this color and one extra bit per position to flag the chosen later queries. The common record determines the preceding mark for each one. Even if other queries mark automatically, the entrance counts and local history determine the state and hence the kind of each mark. With four bits per position, the label exponent is at most
+\[
+             0.75\cdot0.94995554 + 4/50000=0.712546655.
+\]
+
+\hd{The count with 32 draws}
+Take $M=\ceil{2^{0.0793m}}$ rows of a label. Use the argument of pages 8--9 with $K_j(x)$ throughout, drawing 32 times per flagged query. There are at most $\ceil{m/50000}$ such queries. The expected survivor exponent is at least
+\[
+     0.0793-\frac{32}{50000}\log(10^5)>0.0686 .
+\]
+For each $r=2,\ldots,10$ use the bad-subset threshold $2^{-0.0025(r-1)m}$ times the maximum individual product for $K$. The ratio of expected surviving bad subsets to expected survivors is at most $2^{-(0.08-0.0793)(r-1)m+o(m)}$, since $32\cdot0.0025=0.08$. Trim and repeat as before. For ten members, each flagged query has common count at least $10^{-5}2^{(0.073-9\cdot0.0025)m}$ by the product bound. The leftovers have exponent at most
+\[
+        0.712546655+0.0793=0.791846655<0.79193428-0.00006 .
+\]
+The height exception is smaller. This proves the claim. \done
+
+\source{For a fixed first member there are $2^{0.6174m+o(m)}$ ordered choices of nine other anchors in the group. For each such choice the common neighbors are distinct from all ten anchors.}
+
+\start{checks}{Verification and sources}
+\hd{What the two implementations check}
+The local plan fixed the grid of lengths, state sizes and neighbor counts before this census. It is bundled as \texttt{plan.md}. It was not externally registered. The expectation of a two-query switch above $55\%$ failed. The separate controls, including the best smaller majority, are exploratory.
+
+\texttt{switch.cpp} grows input digits from the low end, pruning at a violated survival inequality. It calculates each bin directly from the rotation \eqref{eq:q}. It keeps the last occurrence of each actual companion to test disjointness throughout a run. The first state bound is checked by integer powers.
+
+\texttt{controls.cpp} enumerates surviving low residues in numerical order, then iterates every lift. It computes bins by a second method. With $H_i=2^{n+i-t}X_{n+i}-3^{W_{n+i}}v$, update
+\[
+ H_{i+1}=3^{b_i}H_i+b_i 2^{n+i-t}.
+\]
+The bin is the top three bits of $H_i\bmod 2^{n+i+1-t}$. Only the low 128 bits enter these phase calculations. The integer trajectories themselves are never reduced. For $m\le30$, $X_j+1\le(3/2)^j(x+1)$ keeps all values below $2^{103}$. Both implementations check that their recorded endpoints fit 64 bits.
+
+\texttt{verify.py} checks constants using rational inequalities, iterates all lifts of the prefixes in the example file and checks the paired counts. The sums of $x,Y,Z$ in all seven shells match those of the earlier sparse-parity census. The reproducibility package includes the tables and build commands.
+
+\hd{Project inputs}
+All project references are pinned to \href{https://github.com/johnjanik/ATG_Collatz/tree/f2490c855af23893aa3467c5163873652dce952a}{revision f2490c8}. The main inputs are \prior{}, Lemma 6 and Corollary 8, \paper{continuation}{Signed changes on one history}, Theorem 4 and Lemma 6, and \graph{}, Theorems 6 and 10. The argument uses the original graph thresholds and takes these earlier estimates as inputs. The finite tests do not validate their asymptotic use.
+
+\source{Conventions and graphs are on \hyperlink{definitions}{page 2}. The general sufficient count is \eqref{eq:final} on \hyperlink{target}{page 11}.}
+\end{document}

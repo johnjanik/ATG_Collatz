@@ -1,0 +1,7 @@
+18 S 1500 high 307 largest initial state 621 automatic 1
+20 S 3497 high 739 largest initial state 1753 automatic 1
+22 S 14123 high 3159 largest initial state 6096 automatic 1
+24 S 45121 high 10864 largest initial state 17363 automatic 1
+26 S 166513 high 27671 largest initial state 56462 automatic 1
+28 S 532610 high 93273 largest initial state 174758 automatic 1
+30 S 1681042 high 308320 largest initial state 556537 automatic 1
