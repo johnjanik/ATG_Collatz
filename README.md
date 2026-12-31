@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Recurrence across sixteen windows
+
+[**Recurrence across sixteen windows** · 25-page PDF](output/pdf/sixteen-windows.pdf) · [Preregistration at 191928a](https://github.com/johnjanik/ATG_Collatz/blob/191928a2f36b105356932cddf6c1c88ba4145229/note/sixteen-windows-preregistration.md) · [LaTeX](note/sixteen-windows.tex) · [Data guide](note/sixteen-windows-data.md) · [Checks](src/check_sixteen_windows.py)
+
+This pursues [Equation (22), page 23 of *Partner-list coverage*](output/pdf/partner-coverage.pdf#page=23). **Exponential decay of $B_m/|S|$ remains open.** A high start outside an exponentially small exception must now sustain one type in 65 windows.
+
+* [Theorems 2 and 9, pages 9 and 18](output/pdf/sixteen-windows.pdf#page=9) bound the union of all three original recurrence populations on long progressions with enough eligible starts. Elsewhere, up to an exponentially small error, all three require an excess of simultaneous integer matches in sixteen intervals.
+* [Theorem 4, page 12](output/pdf/sixteen-windows.pdf#page=12) and [Theorem 10 and Corollary 11, pages 19–20](output/pdf/sixteen-windows.pdf#page=19) force at least 195 windows with high odd counts and enough graph partners. Exponentially many other high starts must agree across all 195 on the parity words, chosen positions and types. At least 65 windows have one common type.
+* [Theorem 13, pages 22–23](output/pdf/sixteen-windows.pdf#page=22) bounds failures of common partner lists even after repeated deletion. For each retained high start almost every full list on its 65 chosen windows must work for exponentially many other high starts. [Equation (27), page 24](output/pdf/sixteen-windows.pdf#page=24) gives a sufficient estimate on the remaining sparse population using only integer trajectories.
+* [Five of six forecasts held](output/pdf/sixteen-windows.pdf#page=5). The local study followed 295,979 starts across 24 two-query windows. At $m=80$ there were 292 starts with at least sixteen type 1 hits under activity alone. The [exploratory control](data/sixteen-windows/control.csv) preserving activity, prefix, entrance weight and first bit predicts 303.72. Without gates, requiring 1% of a cell as partners instead of $10^{-5}$ removed only 0.64% of the sixteen-window tail. No first state with a qualifying second state cleared the strict majority gate in this restricted study.
+
+Run `make check-sixteen-windows` to check the saved data and numerical bounds, `make reproduce-sixteen-windows` for the full census and independent audit, and `make sixteen-windows` for the paper.
+
 ## Partner-list coverage
 
 [**Partner-list coverage** · 25-page PDF](output/pdf/partner-coverage.pdf) · [Preregistration at 8856c61](https://github.com/johnjanik/ATG_Collatz/blob/8856c61aa6b49c25cb992acab1e7f2dd263d2453/note/partner-coverage-preregistration.md) · [LaTeX](note/partner-coverage.tex) · [Data guide](note/partner-coverage-data.md) · [Checks](src/check_partner_coverage.py)

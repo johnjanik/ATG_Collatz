@@ -1,0 +1,698 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Recurrence across sixteen windows},pdfsubject={An arithmetic collision test for the Collatz continuation}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Recurrence across sixteen windows}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/a47c41db63377a9488a55290b9d2b1ae38a2101c}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\prior}{\paper{sparse-parity}{Sparse parity on Collatz histories}}
+\newcommand{\graph}{\paper{recurring-deficits}{Recurring multiplicity deficits}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\HI}{\mathcal H}
+\newcommand{\HH}{\mathcal I}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+
+\newcommand{\old}{\paper{partner-coverage}{Partner-list coverage}}
+\newcommand{\cont}{\paper{continuation}{Signed changes on one history}}
+\newcommand{\plan}{\href{https://github.com/johnjanik/ATG_Collatz/blob/191928a2f36b105356932cddf6c1c88ba4145229/note/sixteen-windows-preregistration.md}{preregistration}}
+\newcommand{\art}[1]{\includegraphics[width=\linewidth,page=#1]{build/sixteen-windows/figures.pdf}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\om}{\Omega}
+\newcommand{\ent}{\mathsf h}
+
+\start{start}{Recurrence across sixteen windows}
+{\sffamily\large\color{teal}How often can a single start find enough partners of one type?\par}
+
+Equation (22) on page 23 of \old{} asks for three population counts. The partners of a start may change between queries. We keep the start fixed and count the binary residues of its actual iterates at the window entrances.
+
+\boxtext{\textbf{Exponential decay of $B_m/|S|$ is still open.} Two restrictions now apply. Recurrent starts must be sparse in long arithmetic progressions, up to an exponentially small error. A high start outside the error must witness one type in at least 65 windows. Every choice of sixteen of those windows requires an excess of simultaneous residue matches with other genuine starts.}
+
+\hd{What is new}
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item \hyperlink{density}{Theorem 2} gives an exponential bound for all three populations on the union of sufficiently dense parts of the shell.
+\item \hyperlink{sixty}{Theorem 4} locates the 65 windows by their actual odd counts. It retains the three types, the original graph and the joint extension property for sixteen windows at a time.
+\item \hyperlink{spacing}{Lemmas 5--7} use a simultaneous rotation estimate. They remove pairs whose lift differences are small after dividing out powers of two and three.
+\item \hyperlink{high}{Theorem 10 and Corollary 11} give a simultaneous arithmetic test. A second start can be required to match 195 whole words.
+\item \hyperlink{shared}{Theorem 13} bounds failures of list extension. One list across all 65 windows must work for exponentially many high starts.
+\end{itemize}
+
+The \hyperlink{design}{numerical study} follows 295,979 starts through 24 disjoint windows each. Its most revealing result is how strongly the recurrence count depends on the entrance weights.
+
+\source{\hyperlink{notation}{Definitions}\quad / \quad\hyperlink{forecast}{Forecasts}\quad / \quad\hyperlink{progressions}{Proofs}\quad / \quad\hyperlink{target}{Open estimate}}
+
+\start{notation}{Starts, votes and states}
+Use binary logarithms, $\alpha=\log 3$ and $n=2m$. Iterate the shortcut map, including through 1,
+\[
+ T(x)=\begin{cases}
+ x/2&x\text{ even},\\ (3x+1)/2&x\text{ odd}.
+ \end{cases}
+ \qquad X_j=T^jx,\quad W_j=\sum_{k<j}(X_k\bmod2),\quad s_j=\alpha W_j-j.
+\]
+Every original integer has its own vote, even after a merger. Define
+\begin{equation}
+\begin{split}
+ S &= \{2^m\le x<2^{m+1}:\ \min_{j\le n}s_j\ge0,\ 5W_n<7m\},\quad N=|S|,\\
+ a_i &= W_{n+i}-W_n,\quad b_i=X_{n+i}\bmod2,\quad \theta=2/\alpha-0.7,\\
+ \B &=\{x\in S:a_n\ge\ceil{\theta n}\},\qquad B_m=|\B|.
+\end{split}
+\end{equation}
+Call $\B$ high. Write $Y=X_n$, $Z=X_{2n}$. The height restrictions are
+\begin{equation}
+ \min_{j\le 2n}s_j\ge-0.74m,\qquad s_{2n}\ge-0.218949m.\label{band}
+\end{equation}
+High starts satisfy the terminal restriction. Those failing the floor number at most $N2^{-0.00877m+o(m)}$. We use $N\ge2^{0.79193428m-o(m)}$.
+
+\hd{Lift coordinates}
+Let $t=\floor{3m/4}$ and $L=2^{m-t}$. The first $t$ parities $w$ determine a residue $x_w\in[0,2^t)$ because each new input bit flips the next parity. Write
+\[
+ x=x_w+2^t v,\qquad L\le v<2L,\qquad S_w=\{x\in S:\text{prefix }w\}.
+\]
+At most $2^{0.94995554t+o(m)}$ prefixes occur, by the binomial tail above $t/\alpha$ ones. Set $N_w=|S_w|$.
+
+\hd{Windows}
+The 100,000 windows have boundaries $\floor{jm/50000}$. At query $i$ the state records $W_n,a_i$, total prior marks and the earlier bits, bins and marks in this window. A state is active when $a_i\ge0.55i$. Inactive states receive no marks. Active states smaller than $N2^{-0.0064m}$ receive automatic marks. The rest use the graph if their odd share exceeds $55\%$. All rows continue.
+
+\source{\cont{}, Theorem 4 and Lemma 6, and \old{}, pp.~2--4. Project citations use revision \texttt{a47c41d}.}
+
+\start{rules}{Partner types and recurrence}
+Refine each state by $w$ and the bin
+\[
+ q_i=\floor{8\{X_{n+i}/2-3^{W_{n+i}}v/2^{n+i+1-t}\}}.
+\]
+In each cell of size $d$ weight each ordered pair of distinct starts by $2^{-\ceil{\log d}}$. Sum by absolute lift gap within the state. Let $M$ be the total, and let the sign of a represented gap be positive for equal bits. Use the matched groups in \graph{}, Theorem 6, with $s_0=2^{\ceil{0.04m}}$ slots per sign. On positives keep the weight $w_g$ only for gaps above $2^{0.071m}$ supported on more than $2^{0.534m}$ prefixes. Let $P$ total retained positives and $Q$ uncut negatives in the group. For $w_g>0$ the three failures, in order, are
+\begin{equation}
+ P-Q\le0.001(P+Q),\qquad w_g<0.001M/L,\qquad Q/s_0\ge0.997w_g.
+\end{equation}
+In cells with $d\ge2^{0.073m}$ join passing pairs. Iteratively delete vertices of degree below $10^{-4}d$. The remaining vertices receive graph marks.
+
+\hd{The populations from the previous estimate}
+At successive graph marks $i<j$ of $x$ in one window, type 0 counts neighbors surviving at both. Among new neighbors at $j$ matched at every earlier graph mark of $x$ in the window, types 1, 2 and 3 use the first failed comparison at $i$.
+
+A position qualifies for type $c$ when there are at least $10^{-5}d_j$ such partners, $j-i\le600$, $d_j/d_i\ge2^{-\sqrt m}$ and the earlier offset from the window start is at least $9.1\cdot10^{-8}m$. For
+\[
+ f=\ceil{10^{-11}m},\qquad r_*=\ceil{1.8 f},
+\]
+a window witnesses $c$ if $r_*$ positions qualify with one lag. Let $\D_c$ require \eqref{band} and at least sixteen witnessing windows. With $\V_c$ the further filtered sets of \old{}, Theorem 9,
+\begin{equation}
+ \V_c\subseteq\D_c,\qquad
+ \frac{B_m}{N}\le 2^{-8\cdot10^{-8}m+o(m)}
+      +\frac{|\V_0|+|\V_1|+|\V_3|}{N}. \label{prior}
+\end{equation}
+
+\source{A lag can change between windows. The type must recur on the same start. Type 2 was removed in the previous paper.}
+
+\start{design}{The registered experiment}
+The \plan{} was pushed as \texttt{191928a} before generating any new counts. It uses two new parity prefixes at each length, all ones except for zeros at positions $(t-6,t-5)$ and $(t-8,t-7)$, indexed from zero. Enumerate all $L$ lifts per prefix, retaining $S$ with $W_n=t-2+\floor{(n-t)/2}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & Lifts examined & $W_n$ & High cutoff & Retained & High\\\midrule
+72 &524,288 &97 &81 &44,139 &3,448\\
+76 &1,048,576 &102 &86 &84,998 &5,097\\
+80 &2,097,152 &108 &90 &166,842 &11,213\\\bottomrule
+\end{tabular}
+\end{center}
+Use 24 disjoint windows of two queries each, starting at $\floor{nj/24}$ for $0\le j<24$. Reset earlier mark totals at each entrance. Group by the real entrance weight $a_i$. At the second query retain the first bit, bin and mark in the state. Pool both prefixes for weights. Keep all voters in each needed state, regardless of eventual weight. Use the actual graph deletions and observed support on one or more prefixes.
+
+\hd{Three versions on the same starts}
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+\item \textbf{No gates.} Apply both graphs whenever possible. A hit requires both marks and at least $10^{-5}d_{i+1}$ partners of the indicated type.
+\item \textbf{Activity.} In addition require $a_l\ge0.55l$ for $l=i,i+1$.
+\item \textbf{Both gates.} Also require more than $55\%$ odd votes in both states before cell refinement.
+\end{enumerate}
+If the first gate fails there can be no hit. If it passes, the same marked second state is used. This justifies applying the gates to the saved results. Repeat at a partner threshold of $0.01d_{i+1}$.
+
+\boxtext[sky]{The original windows contain at most one query at these lengths. A hit in this experiment represents one transition. The full support, automatic marks, earlier-window mark totals, depth, repeated positions and extension tests are omitted.}
+
+\source{The counts use the integer endpoints $Y,Z$ and all 3,670,016 input lifts. The tests are deterministic. They do not estimate frequencies on the full $S$.}
+
+\start{forecast}{Five of six forecasts held}
+The following are counts of distinct starts reaching sixteen or more windows for the indicated type. A start can count in more than one column.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{No gates} & \multicolumn{3}{c}{Activity required}\\
+ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+$m$ & Type 0 & Type 1 & Type 3 & Type 0 & Type 1 & Type 3\\\midrule
+72&4,188&5,592&12&0&0&0\\
+76&39,532&47,352&4,592&0&0&0\\
+80&143,418&144,117&125,748&247&292&13\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=5pt]
+\item \textbf{Held.} Type 1 led in total start-window hits at all lengths. At 80 the totals were 3,337,514 for type 1, 3,303,755 for type 0 and 2,921,661 for type 3. Type 2 had no hits at any length.
+\item \textbf{Held.} At 80 some starts reached all 24 windows for one type with neither gate. The forecast required at least sixteen.
+\item \textbf{Held.} No start at any length reached sixteen with both gates. In fact there were no hits at all under this rule.
+\item \textbf{Held.} At 80 activity left 550,392 type 1 hits, or $16.49\%$ of the original count. High starts averaged $6.56$ hits compared with $3.30$ for all starts.
+\item \textbf{Held.} The observed number of pairs of type 1 hit windows at 80 with activity was $1.939$ times the product reference. The forecast required at least $1.25$.
+\item \textbf{Failed.} At 80 raising the required partner fraction from $10^{-5}$ to $1\%$ without gates reduced the type 1 count reaching sixteen from 144,117 to 143,197. The loss was $0.64\%$. The prediction was at least half.
+\end{enumerate}
+
+\hd{What the zero establishes}
+Among entrance states with a marked second state large enough in at least one cell, the largest first odd shares were $54.22\%$, $52.98\%$ and $53.45\%$. The first majority test sufficed to exclude all cases in this local study.
+
+\source{The relevant first-state counts were 294, 357 and 411. The second state here requires the first mark, before the second graph is applied.}
+
+\start{distribution}{Dependence on the same history}
+\art{1}
+
+For type 1, write $H_j(x)$ for the indicator at the $j$th window in the finite study, $K(x)=\sum_j H_j(x)$ and $p_j$ for the fraction hitting that window. The shaded range begins at sixteen hits. The right panel retains the activity requirement at both queries.
+
+\hd{The product reference misses a tail}
+For $m=80$ with activity, the registered comparison uses
+\[
+  \frac{\E\binom{K}{2}}{\sum_{j<l}p_jp_l}
+  =\frac{166842\cdot1632504}{140480039065}=1.93885\ldots .
+\]
+The numerator before averaging counts pairs of windows on the same start. No assumption about independence enters the actual count.
+
+As an additional diagnostic, independent window outcomes with these same one-window rates would have probability generating function
+\[
+                   \prod_{j=0}^{23}(1-p_j+p_j z).
+\]
+Summing degrees 16 through 24 and multiplying by the sample size gives an expected $0.00002021$ starts. The measured count is $292$. Of those, $289$ meet both height restrictions and $59$ are high. These two subgroups overlap.
+
+\source{The large discrepancy is specific to the tail after imposing activity. With neither gate the same reference predicts 165,230 starts at 80, compared with 144,117 observed.}
+
+\start{control}{Which conditioning explains the gap?}
+\hd{Exploratory calculation after the forecasts}
+At $m=80$ keep each start's activity mask. At each window, independently permute type 1 outcomes among the active starts within the indicated groups. The first grouping uses just activity. Each subsequent grouping adds the variable shown. The first bit is $b_i$, read at the window entrance. High status is used only to report results.
+
+\art{2}
+
+\hd{Computing the expectation without simulation}
+For an active window of a given start, let $k$ of the $d$ starts in its group hit. Multiply the integer polynomials $d-k+kz$ over that start's active windows. Divide the sum of coefficients at degrees 16 and higher by the product of the $d$'s. Summing these fractions gives the displayed expectations. Each fraction is enclosed to within $10^{-12}$. Only 15,544 starts have at least sixteen active windows.
+
+Adding the entrance weight reduces the discrepancy considerably. Adding the bit gives 303.72 expected against 292 observed, and 63.12 against 59 on high starts. The bit is unavailable before the vote. These retrospective comparisons cannot be used as a predictive independence assumption.
+
+\source{The same control for types 0 and 3 is in the data. Even the most detailed control predicts 18.90 starts for type 3, compared with 13 observed.}
+
+\start{progressions}{An unconditional progression bound}
+Return to the original graph. Let $\R$ consist of starts in $S$ with at least one active query at $i\ge15m/50000-O(1)$, using a fixed rounding allowance of two. Each $\D_c$ is contained in $\R$ because the sixteenth witnessing window must begin at least that late.
+
+\hd{Lemma 1. A long progression of lift indices}
+Fix $w$ and consider any $V\ge2^{0.075m}$ consecutive terms in an arithmetic progression of lift indices inside $[L,2L)$, of step $2^e3^b$ with $e,b\ge0$. Then
+\begin{equation}
+         \#\{v\text{ in these terms}:x_w+2^tv\in\R\}
+              \le V2^{-10^{-7}m+o(m)}. \label{raw}
+\end{equation}
+
+\textbf{Proof.} Put $t'=t+e\le0.925m+O(1)$. All starts in the progression have the same first $t'$ parities. Unless they survive to this cut the count is zero. If $u=W_{t'}$, the actual integers at the cut form a progression of step $3^{u+b}$, by iteration of the branch formula. In particular $\alpha(u+b)\ge t'$.
+
+We use the following two uniform inputs from \cont{}, Lemmas 1--2. Start from a progression of step $3^r$. Write $s'_j$ for the height from this new origin and $R'_j=s'_j-\min_{l\le j}s'_l$.
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item If $V\ge2^d$ and $\alpha r+s'_j\ge H+\delta m$, then a prescribed next $d$-bit word occurs with $R'_j\le H$ at most $V2^{-d+H+o(m)}$ times.
+\item Partition $M$ steps into a fixed number $q$ of blocks of lengths proportional to $m$, each at most $\log V$. Write $l$ for their minimum length. If
+\[
+ qcm\le(1-\ent(1/2+\epsilon))l+O(1),\quad
+ \alpha r-(1-\alpha/2+\alpha\epsilon)M\ge qcm+\delta m ,
+\]
+then outside a fraction $2^{-cm+o(m)}$ each block has odd fraction within $\epsilon$ of $1/2$, and after $j$ blocks the rise is at most $jcm$.
+\end{itemize}
+
+\source{Here $\ent$ is binary entropy and $\delta>0$ is a fixed margin. Both inputs use the Subspace Theorem. The resulting estimates have no effective starting length.}
+
+\start{density}{What survives on a dense part of the shell?}
+Take $c=10^{-7}$ and $\epsilon=0.01$. Split the $n-t'$ steps to the middle into 18 almost equal blocks. For $i>0.075m$ split the next $i$ steps into $\ceil{i/(0.075m)}$ almost equal blocks. Rounding can be handled by using $\floor{0.075m}$ as the maximum integer length in this split. Then $q\le45$ eventually and $l\ge0.0375m-O(1)$. The slope margin before subtracting $qcm$ is at least
+\[
+  (0.75-3.25(1-0.49\alpha))m-O(1)>0.024m.
+\]
+The entropy condition follows from $1-\ent(1/2+\epsilon)\ge2\epsilon^2/\ln2$. Activity is impossible when all the continuation blocks pass.
+
+For $i\le0.075m$ use only the first 18 blocks. On passing them, $R'_{n-t'}\le18cm$ and the first input on page 8 applies with $d=i$. Sum over at most $2^{i\ent(0.55)}$ words allowing activity. The fraction is at most
+\[
+ 2^{18cm-(1-\ent(0.55))i+o(m)}\le2^{-cm+o(m)}
+\]
+since $i\ge0.0003m-O(1)$. Union over the $2m$ possible times proves \eqref{raw}. \done
+
+\hd{Theorem 2. Simultaneous exclusion}
+Call a start dense if it belongs to any progression in Lemma 1 containing at least a fraction $2^{-5\cdot10^{-8}m}$ of starts in $S$. Then
+\begin{equation}
+ \frac{|\R\cap\{\text{dense starts}\}|}{N}\le2^{-5\cdot10^{-8}m+o(m)}.
+ \label{dense}
+\end{equation}
+Indeed fix a step, residue class and prefix. Choose a dyadic number of terms $D$ with $D\le V<2D$. Cover all the witnessing intervals at this scale by a maximal disjoint subcollection and their enlargements by $2D$ on each side, truncated at the ends. Each enlargement has at least $V$ terms of its own witness and fewer than $6D$ terms. Apply Lemma 1 there. Charge the result to the eligible starts in the disjoint original intervals. Sum over classes and prefixes, then the polynomially many steps and scales. \done
+
+\source{This bounds the union even when the progression is chosen after inspecting the start. The factor $V$ in \eqref{raw} prevents division by an arbitrarily small eligible count.}
+
+\start{rich}{Selecting windows without mark feedback}
+Write $H_i=a_i-0.55i$. Each step raises $H_i$ by at most $0.45$. Call a full window of length $h$ rich if it has at least $0.561h$ odd inputs and every query is active. No mark appears in this definition.
+
+\hd{Lemma 3. At least 195 rich windows}
+Every high start has at least 195 such windows for large $m$.
+
+\textbf{Proof.} Begin just after the window containing the last inactive query. If none exists begin at zero. At that boundary $H_i\le0.45\ceil{m/50000}$ and all remaining windows are active throughout. If at most 194 are rich, then
+\[
+ H_n\le 0.45\ceil{m/50000}+0.011(2m)+194\cdot0.439\ceil{m/50000}.
+\]
+The coefficient of $m$ on the right is $0.02371232$, strictly below $2(\theta-0.55)$. This contradicts $a_n\ge\theta n$. \done
+
+\hd{Why the window choice matters}
+The actual policy uses the past graph marks. Those flags can depend on the identities of the starts as well as their votes. Under a formal law on binary words there is no justification for supplying the actual marks along a word in advance.
+
+We first estimate, on all of $S$, how often a rich window contains too few graph marks. We can then count a larger event using the actual weights of the windows, which are determined by integer residues alone.
+
+\boxtext{The first step is an estimate for each fixed window before selecting any high starts. It remains valid outside one common exceptional set when the window choice depends on the entire history.}
+
+\source{Here and below the number of windows is fixed as $m$ grows. A union over their subsets costs no exponential rate, even though the constant can be very large.}
+
+\start{drift}{A local cost for too few marks}
+Use the state inequality of \old{}, Theorem 5. At any active state, with $I_i$ indicating either kind of mark and $P=1.527$,
+\begin{equation}
+             \E_{\rm state}(b_i-P I_i)\le0.55.
+\end{equation}
+Put $z=0.001$, $u=1+z$, $v=1-Pz$ and $F=1+0.55z$. The mean of $u^{b_i}v^{I_i}$ in that state is at most $F$, by expansion and the nonpositive cross term.
+
+\hd{A product confined to one actual window}
+Start the product at 1 at its entrance. Kill a row on the first inactive query in that window. At every step the old product and whether the row has already been killed are constant within each current state. Indeed the ordered local record gives the earlier bits and marks, and subtraction recovers the entrance weight. Therefore
+\begin{equation}
+ \E_S\left[{\bf1}_{\rm active\ throughout}\,
+         u^{\sum b_i}v^{\sum I_i}\right]\le F^h, \label{mgf}
+\end{equation}
+with sums over the window. This induction uses the actual state partition at each step, even if votes many steps apart are dependent.
+
+Put $R=1.405\cdot10^{-7}m$. On a rich window with fewer than $R$ marks the product is at least $u^{0.561h}v^R$. The rate in the resulting Markov bound is
+\[
+ \frac{0.561\log u+0.007025\log v-\log F}{50000}
+                  >3.8\cdot10^{-12}.
+\]
+Automatic marks occur on at most $N2^{-0.00630m+o(m)}$ starts in total by the state count in \old{}, p.~13. Union over the windows. Except on at most
+\begin{equation}
+                     N2^{-3.8\cdot10^{-12}m+o(m)} \label{exc}
+\end{equation}
+starts, every rich window has at least $R$ graph marks.
+
+\source{The estimate charges a shortage of marks on a window of known length. It makes no prediction conditional on future high status, on the degree counts or on a particular list of partners.}
+
+\start{sixty}{One type in at least 65 windows}
+\hd{Theorem 4. A stronger recurrence requirement}
+Apart from \eqref{exc}, each high start belongs to a $\V_c$, $c\in\{0,1,3\}$, with a family of at least 65 rich windows witnessing that same $c$. All the previous simultaneous list tests apply to any sixteen of the family.
+
+\textbf{Proof.} Use the earlier transition estimates on the original graph. Within a window the cells of a start are nested. The sum of $\log(d_i/d_j)$ over successive graph marks is at most $\log L$. Thus only $O(\sqrt m)$ transitions can fail the size-ratio condition on page 3.
+
+Discard transitions starting before offset $9.1\cdot10^{-8}m$, at most that many plus one. At each remaining transition some type supplies $10^{-5}d_j$ partners, before restricting the lag. Lemma 3 of \old{} with parameters $9\cdot10^{-8},10^{-8}$ excludes type 2 there off a common exception of size at most $N2^{-8\cdot10^{-8}m+o(m)}$. Indeed the required earlier weights would exceed the individual floor. Choose one remaining type for each transition.
+
+Give lag $\ell$ weight $(1-\ell/601)_+$. Its sum in a rich window is at least
+\[
+ \left(1.405\cdot10^{-7}-9.1\cdot10^{-8}-\frac1{50000\cdot601}\right)m-o(m)
+ >1.62\cdot10^{-8}m+O(1)
+\]
+eventually, since the lags sum to at most the window length. If no type and lag had $r_*$ occurrences, this sum would be at most
+\[
+             3r_*\sum_{\ell=1}^{600}(1-\ell/601)
+                 =1.62\cdot10^{-8}m+O(1).
+\]
+Every rich window therefore witnesses a type. By Lemma 3 some type occurs in at least $195/3=65$ of them. Apply the height exception on page 2 and the previous bound on $|\D_c\setminus\V_c|$ for all three types. All costs fit \eqref{exc}. \done
+
+\boxtext[sky]{The common start is fixed across all 65. The earlier ten-anchor test covers up to sixteen at a time. \hyperlink{shared}{Theorem 13} below gives a separate common-list result for all 65.}
+
+\source{\old{}, Lemma 3 and Theorem 9, and \paper{ten-histories}{Ten fixed Collatz histories}, Lemma 1.}
+
+\start{addresses}{An arithmetic test on sixteen intervals}
+A selection $J$ takes sixteen distinct windows in increasing order. We allow the last to be shortened to a nonempty initial segment. Write $i_j,h_j$ for the starts and lengths of the selected intervals, $b_j^*=n+i_j$, and $H=\sum h_j$. Thus $0.00030m-O(1)\le H\le0.00032m+O(1)$.
+
+Use only starts satisfying \eqref{band}. Two starts match on $J$ when
+\begin{equation}
+ \begin{split}
+  &w(x)=w(y),\qquad W_n(x)=W_n(y),\\
+  &W_{b_j^*}(x)=W_{b_j^*}(y),\qquad
+    X_{b_j^*}(x)\equiv X_{b_j^*}(y)\pmod {2^{h_j}}
+                                  \quad(1\le j\le16).
+ \end{split} \label{match}
+\end{equation}
+These are exact tests. The last congruences are equivalent to reading identical parity words on the selected intervals, by the parity bijection.
+
+\hd{Binary inputs and ternary outputs}
+A difference $2^{h_j}z$ at entrance gives difference $3^{a_{i_j+h_j}-a_{i_j}}z$ at exit. This follows by applying the same affine word to both inputs. The integers at the next entrance are the actual further iterates, even across an unselected part of the history.
+
+For $x\ne y$ write $g=|v(y)-v(x)|=2^e3^b u$ with $\gcd(u,6)=1$. Define
+\begin{equation}
+ \begin{split}
+ R_j(x)&=s_{b_j^*}(x)-\min_{t\le k\le b_j^*}s_k(x),\\
+ A_J(x,y)&=\sum_{j=1}^{16}\big(h_j-\max(R_j(x),R_j(y))\big)_+ .
+ \end{split} \label{rise}
+\end{equation}
+The rise is measured from the lowest height since the common prefix cut. Call a matching pair far if it is distinct and
+\begin{equation}
+                  u>2^{0.07945m-H+A_J(x,y)} . \label{far}
+\end{equation}
+Every other match will be charged separately. In particular a large gap composed mostly of powers of two and three can still be excluded.
+
+\source{All matching counts retain the integer labels and original multiplicities. A matching start need not be one of the graph neighbors in the original definition of a type.}
+
+\start{spacing}{Spacing of the sixteen frequencies}
+Fix the entrance weights $r_j=W_{b_j^*}$, common to a pair. For $2^e3^b\le L$ put
+\[
+ D_j=b_j^*+h_j-t-e,\qquad
+ \om_j=3^{r_j+b}/2^{D_j}.
+\]
+Then $D_1\ge m-O(1)$ and $D_j-D_{j-1}\ge h_j$. By \eqref{band},
+$\log\om_j\ge -0.74m+t-h_j>0.009m$ eventually.
+
+\hd{Lemma 5. Dual spacing}
+Fix $\eta>0$. Let $k_j$ be signed integers, not all zero, with $|k_j|\le 2^{h_j-\eta m}$ when nonzero. For each fixed $\epsilon>0$, uniformly at large $m$,
+\begin{equation}
+          \left\|\sum_j k_j\om_j\right\|
+          \prod_j\max(1,|k_j|)\ge2^{-\epsilon m}. \label{dual}
+\end{equation}
+
+\textbf{Proof.} Suppose this fails infinitely often. Pass to fixed nonzero slots and fix whether the nearest integer $k_0$ vanishes. Form the rational vector with coordinates $k_j\om_j$ in those slots, appending $-k_0$ if nonzero. Its sum is nonzero. Indeed after clearing the largest binary denominator the last nonzero slot would need at least $h_j$ factors of two in its coefficient, or at least $D_1$ if it is first.
+
+Use the coordinate forms at 2 and 3. At infinity replace the appended coordinate by the sum. If there is no appended coordinate replace any one occupied coordinate instead. These are fixed independent systems. The product of all their absolute values is at most the left side of \eqref{dual}. Each multiplier $\om_j$ cancels by the product formula. When $k_0=0$, the extra division by a real coordinate of magnitude at least one only helps.
+
+Clear denominators and divide by the common divisor. Clearing by powers of two preserves the product, and removing a common divisor cannot increase it. The primitive vector has height $2^{O(m)}$. The $S$-adic Subspace Theorem confines these vectors to finitely many proper rational subspaces. In dimension one without an appended coordinate, the real term alone is too large for the proposed failure.
+
+\source{We use the rational Subspace Theorem in the same form as \paper{four-block}{The four-block count}, Lemma 8, here in dimension at most seventeen.}
+
+\start{box}{From spacing to a box count}
+Take a fixed nonzero rational relation on a subspace occurring infinitely often, and clear its coefficients to integers. It must involve an occupied frequency. If the last such index is $j$, multiplication by $2^{D_j}$ forces
+\[
+      v_2(k_j)\ge h_j-O(1)
+\]
+where $v_2$ denotes the 2-adic valuation. This uses the gap between binary denominators and the odd numerators. It contradicts $|k_j|\le 2^{h_j-\eta m}$. This proves Lemma 5. \done
+
+\hd{Lemma 6. One integer in sixteen arcs}
+Let $0\le l_j\le h_j$ and $A=\sum_j l_j$. On any interval of $U$ consecutive integers the number of $u$ satisfying
+\begin{equation}
+           \|u\om_j\|\le C m2^{-l_j}\qquad(1\le j\le16)
+\end{equation}
+is at most
+\begin{equation}
+                     (1+U2^{-A})\,2^{o(m)}, \label{box}
+\end{equation}
+uniformly for fixed $C$. Coordinates with $l_j=0$ can be ignored.
+
+\textbf{Proof.} Fix $\eta>0$, and put $K_j=\max(1,\floor{2^{l_j-2\eta m}})$. Use the nonnegative trigonometric polynomial
+\[
+   F_K(x)=K^{-2}\left|\sum_{a=0}^{K-1}e^{2\pi iax}\right|^2.
+\]
+On each target arc the corresponding polynomial is bounded below by a positive constant for large $m$, including $K=1$. Every Fourier coefficient is at most $1/K$.
+
+Let $P=\prod K_j$. Distinct frequencies $\sum k_j\om_j\bmod1$ of the product are separated by at least $2^{-\epsilon m}/(2^{16}P)$ by Lemma 5 on differences. This includes spacing from zero. Summing over the interval gives at most $U/P$ for the zero term. At the other frequencies use the geometric sum bound $1/(2\|\xi\|)$ and sum reciprocals of ranks away from zero. Their total contribution is $O(2^{\epsilon m}\log(2P))$ after division by $P$. Since $P\ge2^{A-32\eta m-O(1)}$, let $\eta,\epsilon$ tend to zero. \done
+
+\source{The estimate counts simultaneous constraints on the same $u$. Multiplying sixteen separate discrepancy estimates would not justify it.}
+
+\start{remove}{Which pairs can be removed?}
+For each $x$ and $J$, let $C_J(x)$ be $2^H/N_w$ times its number of far matches, and $C_J^{\rm near}(x)$ the analogous quantity for all its other matches, including itself. Both vanish outside \eqref{band}.
+
+\hd{Lemma 7. A uniform bound on the discarded part}
+\begin{equation}
+       \frac1N\sum_{x\in S}\max_J C_J^{\rm near}(x)
+                   \le 2^{-0.000017625m+o(m)}. \label{near}
+\end{equation}
+
+\textbf{Proof.} Fix $x,J$ and a matching $y$. For $B=b_j^*$ the exact affine expansion from time $t$ is
+\[
+ X_B=2^{s_B-s_t}X_t+\frac13\sum_{\substack{t\le k<B\\X_k\ {\rm odd}}}2^{s_B-s_k}.
+\]
+The remainder for either start is at most $(4m/3)2^{R_j}$. The difference of the first terms is $\pm 2^{s_B+t}g$ since $X_t(y)-X_t(x)=\pm3^{W_t}g$. Divide by $2^{h_j}$ and use \eqref{match}. With $l_j=(h_j-\max(R_j(x),R_j(y)))_+$,
+\[
+                       \|\om_j u\|\le (8m/3)\,2^{-l_j}.
+\]
+
+Fix $e,b$ and the $l_j$ at polynomial cost. Indeed heights are determined by times and integer odd counts, and the number of intervals is fixed. For near distinct matches $u\le2^{0.07945m-H+A}$. Lemma 6 gives at most $2^{0.07945m-H+o(m)}$ possibilities. Each gives at most two lifts. The same bound absorbs the diagonal.
+
+Multiply by $2^H/N_w$, sum over $x$ first within each prefix, then over prefixes, and divide by $N$. The exponent is
+\[
+       0.07945+0.75\cdot0.94995554-0.79193428=-0.000017625 .
+\]
+There are only polynomially many $J$, including the possible final cuts. \done
+
+\source{If both histories are near their respective running minima, $A$ is close to $H$ and the exclusion extends farther. Large rises weaken the arc constraint without invalidating the estimate.}
+
+\start{count}{Counting the remaining matches}
+\hd{Lemma 8. A bound with no independence assumption}
+Let $E\subseteq S$ satisfy \eqref{band}. Assign each $x\in E$ one selection $J(x)$ of the kind on page 13. For each assignment suppose the allowed tuples of parity words have cardinality at most $2^{H-\delta m+o(m)}$ for fixed $J$. The allowed set must be common within a prefix and the specified entrance weights. The assignment itself can use the entire history.
+
+If $C_{J(x)}(x)\le2^{\lambda m}$ on $E$, then, writing $p=|E|/N$,
+\begin{equation}
+ p^2\le2^{-\delta m+o(m)}
+           \left(p\,2^{\lambda m}+2^{-0.000017625m+o(m)}\right).
+ \label{cs}
+\end{equation}
+
+\textbf{Proof.} First fix $w,J$ and partition the assigned starts by $W_n$, the sixteen entrance weights and the word tuple. These are exactly the matching classes within the assignment. There are at most $2^{H-\delta m+o(m)}$ classes since all counts cost $o(m)$. For class sizes $n_b$, Cauchy--Schwarz gives
+\[
+ \bigg(\sum_b n_b\bigg)^2
+       \le 2^{-\delta m+o(m)}N_w
+            \sum_b 2^H n_b^2/N_w .
+\]
+Sum with Cauchy--Schwarz over $(w,J)$, using $\sum_{w,J}N_w\le N2^{o(m)}$. Every ordered pair in the last sum is a match. Counting the second start throughout $S$ can only enlarge the sum. Apply \eqref{near} and the stated bound on the far part. \done
+
+\hd{Two ways to use the estimate}
+For $\lambda<\delta$ the population fraction is at most
+\begin{equation}
+ p\le 2^{-(\delta-\lambda)m+o(m)}
+      +2^{-(\delta+0.000017625)m/2+o(m)}. \label{quadratic}
+\end{equation}
+Alternatively replace $p2^{\lambda m}$ in \eqref{cs} by $N^{-1}\sum_{x\in E} C_{J(x)}(x)$ when a mean estimate is available.
+
+\source{We counted all possible word tuples without assuming a fair-coin law on the eligible starts.}
+
+\start{all}{A bound for all three populations}
+Let $\A$ be the set of starts belonging to no dense progression as in Theorem 2. Define a count independent of the graph,
+\[
+    P_{\rm a}=\#\{x\in\A:\max_J C_J(x)\ge2^{2.16\cdot10^{-6}m}\}.
+\]
+Selections can use a shortened last window. The two height restrictions are built into $C_J$.
+
+\hd{Theorem 9. The original recurrence question}
+For the original sixteen-window degree populations,
+\begin{equation}
+ \frac{|\D_0\cup\D_1\cup\D_3|}{N}
+       \le 2^{-7.6\cdot10^{-9}m+o(m)}+\frac{P_{\rm a}}N .
+ \label{allcounts}
+\end{equation}
+This bounds each $|\V_c|/N$ as well.
+
+\textbf{Proof.} Discard dense starts by \eqref{dense}. Take the earlier active query of a qualifying transition in the sixteenth witnessing window. The prefix ending immediately before that query has nonnegative excess, where excess is the number of odd inputs less $0.55$ times the length. It consists of at least fifteen complete windows and a nonempty final piece.
+
+If there are exactly fifteen complete windows, take the entire prefix. Otherwise, if the last piece has nonpositive excess, take the sixteen complete windows with greatest excess. Their total is nonnegative. If the last piece has positive excess, take it and the best fifteen complete windows. The latter sum to at least the minimum of zero and the sum over all complete windows. Again the total is nonnegative.
+
+Consequently the selected words have total weight at least $0.55H$. They have at most $2^{H\ent(0.55)}$ possibilities, with
+\[
+ 0.00030(1-\ent(0.55))>2.1676\cdot10^{-6}.
+\]
+On starts outside $P_{\rm a}$ use \eqref{quadratic} with $\lambda=2.16\cdot10^{-6}$. The first term gives the stated rate. \done
+
+\boxtext[sky]{These sixteen intervals need not be the witnessing windows. The next argument for high starts uses the witnessing windows themselves and requires recurrence over all selections.}
+
+\source{The bound concerns the union of the three populations, including their low continuations. It is sufficient to control $P_{\rm a}$, which may be larger than this union.}
+
+\start{high}{The high fraction on the same starts}
+Use only complete windows now. Define
+\begin{equation}
+ \begin{split}
+  G(x)&=\max_{|\F|=65}\ \min_{\substack{J\subseteq\F\\ |J|=16}} C_J(x),\\
+  P_*&=\#\{x\in\A:G(x)\ge2^{3.44\cdot10^{-6}m}\}.
+ \end{split}\label{score}
+\end{equation}
+The maximum is over families of windows. The outer start $x$ is the same for every choice of $J$. A match $y$ must work on all sixteen intervals of its $J$. It may change between selections.
+
+\hd{Theorem 10. A simultaneous arithmetic obstruction}
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{B_m}{N}\le 2^{-3.8\cdot10^{-12}m+o(m)}+\frac{P_*}{N}.}
+ \label{result}
+\end{equation}
+In fact the family for a high start outside the exception can be chosen among rich windows witnessing one common type.
+
+\textbf{Proof.} Apply Theorem 4 and discard dense starts by Theorem 2. For each remaining high start choose a family of 65 rich witnessing windows of the same type. If any sixteen of them have $C_J(x)<2^{3.44\cdot10^{-6}m}$, assign one such selection to $x$.
+
+Every selected word has weight at least $0.561$ times its length. Their combined count is bounded by $2^{H\ent(0.561)}$ and
+\[
+ 0.00032(1-\ent(0.561))>3.4442\cdot10^{-6}.
+\]
+Thus \eqref{quadratic} charges the assigned starts at rate at least $4.2\cdot10^{-9}$. Every remaining high start counts in $P_*$. The dominant loss is \eqref{exc}. \done
+
+\hd{How many other starts are required?}
+Discard prefixes with $N_w<2^{0.07946m}$ at relative cost at most $2^{-0.0000076m+o(m)}$ by page 2. For each remaining witness and each selection, there are at least
+\[
+       N_w\,2^{-H+3.44\cdot10^{-6}m}\ge 2^{0.079143m}
+\]
+far matches for large $m$. This is a count of original starts.
+
+\source{The score \eqref{score} does not use high membership, graph marks, degree thresholds or a chosen list of partners. Every high start requiring the score still has its exact terminal integer.}
+
+\start{full}{Matching all 195 windows at once}
+\hd{Corollary 11. Common positions and common words}
+Use the 195 rich windows from pages 10--12. Choose one witnessing pool of exactly $r_*$ positions in each, highlighting 65 of the same type as in Theorem 10. Write $J$ for all 195 and $H=\sum_{j\in J}h_j=0.0039m+O(1)$. Extend \eqref{match}--\eqref{far} to these windows and also require equal $W_{2n}$. Write $C^{\rm end}_J$ for the resulting normalized far count on $S$.
+
+Except on a set of size at most \eqref{exc}, each high start $x$ has at least
+\begin{equation}
+              N_w2^{-H+0.00004185m} \label{fullcount}
+\end{equation}
+other \emph{high} far matches sharing these 195 windows, all their chosen pools, types, lags and the highlighted family. In particular $C^{\rm end}_J(x)\ge2^{0.00004185m}$. The pool partners may differ.
+
+\textbf{Proof.} Assign the choices once per high start after the exceptions on page 19, including the cut $N_w\ge2^{0.07946m}$. In a fixed prefix, group by those choices, the counts in \eqref{match}, $W_{2n}$ and the words. The number of possible groups is at most
+\[
+  2^{H(\ent(0.561)+\ent(9\cdot10^{-7}))+o(m)}
+             \le 2^{H-0.00004189m+o(m)}.
+\]
+Indeed the pool in each window costs at most $\binom{h_j}{r_*}$ possibilities, $r_*/h_j\to9\cdot10^{-7}$, and the other labels besides the words cost $2^{o(m)}$. Groups below $N_w2^{-H+0.00004186m}$ account for at most $N2^{-3\cdot10^{-8}m+o(m)}$ starts in total.
+
+Lemmas 5--7 apply to any fixed number up to 195 of the full windows. Replace 16 by that number in the dimension, spacing factor and truncation loss. Binary denominators retain the same separation. The pointwise near count is therefore at most $2^{0.07945m-H+o(m)}$. Subtracting it from each retained group proves \eqref{fullcount}. \done
+
+\source{The same second start works for every word and every indicated pool position here. The next test asks for common partners too, on the 65 highlighted windows.}
+
+\start{records}{When the phase bins also agree}
+Take $r=16$ or $65$ complete windows. Write $H$ for their combined length. A record fixes the prefix, $W_n,W_{2n}$, the entrance weights and prior mark counts, and all local bits, bins and mark flags. Add one prescribed pool per window of exactly $r_*$ positions, with a common type and possibly different lags. Set
+\[
+               p=rr_*,\qquad U=2^{0.07930m-2H}.
+\]
+Call two starts separated here if the unit part $u$ of their lift gap exceeds $U$. Count equality as nonseparation. This threshold differs from \eqref{far}.
+
+\hd{Lemma 12. The cost of identical records}
+Among starts satisfying \eqref{band}, the number of records per prefix is at most
+\begin{equation}
+                   2^{3H+0.000000026m+o(m)}. \label{labelcost}
+\end{equation}
+Within one record, at most $2^{0.07930m-3H+o(m)}$ starts fail separation from any one of its members. The terminal integers of separated starts differ by more than $2^{0.60775m}$.
+
+\textbf{Proof.} For a window of length $h$ and a fixed word, write $A_l$ for the number of ones before its slot $l$. The bin functions of one phase have frequencies $D_l=2^{h-1-l}3^{A_l}$, so they cut the circle into $O(\sum_l D_l)$ intervals, allowing endpoints separately. Summing $D_l$ over words gives $2^{2h-1}$ for each $l$. Marks add $h$ bits. For the pools, $(65/50000)\ent(9\cdot10^{-7})<0.000000026$. All other choices have subexponential cost.
+
+For the gap phase $\xi=u\om_j$, equal bits and bins imply $D_l\xi=y_l+e_l$ with $y_l$ integral and $|e_l|<1/8$. The half-integer $y_{l+1}-3^{b_{i_j+l}}y_l/2$ has absolute value below $5/16$ and vanishes. Hence $2^{h-1}\mid y_0$, giving $\|\xi\|\le2^{-h}/4$. Apply Lemma 6 with $l_j=h_j$ at every window, $1\le u\le U$ and polynomially many choices of $e,b$. Finally equal terminal weights and \eqref{band} give
+\[
+ |Z(x)-Z(y)|\ge 2^{s_{2n}}\big(2^t g-(8m/3)2^{0.74m}\big).
+\]
+Here $g$ is the absolute lift gap. Use $g>U\ge2^{0.0767m-O(1)}$. \done
+
+\source{\paper{ten-histories}{Ten fixed Collatz histories}, p.~11, and \old{}, Lemma 1, give the one-window phase calculations.}
+
+\start{shared}{The same partners across 65 windows}
+\hd{Theorem 13. A count for complete partner lists}
+Take any $A\subseteq S$ satisfying \eqref{band}. For every start prescribe any collection of $r$-tuples of witnessing pools as on page 21. At each selected position $j$ let $K_j(x)$ be the partners of the specified type. Allow forbidding at most a fraction $2^{-10^{-8}m}$, leaving $K'_j(x)$. Write $d_j$ for the size of the corresponding cell. Graphs and partner sets stay fixed.
+
+Draw a full list from $\prod_{j}K_j(x)$ uniformly, using \emph{all} $p=rr_*$ positions. The partners may change between queries. Require this extension.
+\begin{itemize}[leftmargin=1.5em,itemsep=4pt]
+\item The partners are distinct. There are $\ceil{2^{0.00009m}}$ groups of ten anchors, each including $x$, otherwise disjoint. All anchors are still in $A$, prescribe this tuple, have the same record and are pairwise separated across the entire collection. No partner is an anchor.
+\item The \emph{same list} works in all groups. For each group $D$ the partner at each position $j$ belongs to $C_j(D)=\bigcap_{z\in D} K'_j(z)$ and
+\begin{equation}
+                  \prod_{j}\frac{|C_j(D)|}{d_j}\ge2^{-178p}.
+                  \label{commonproduct}
+\end{equation}
+\end{itemize}
+Remove a start if for any prescribed tuple more than a fraction $2^{-1.18p}$ of its lists fail. Repeat until stable. In any order the number removed is at most
+\begin{equation}
+                    N2^{-0.000067m+o(m)}. \label{listremoval}
+\end{equation}
+
+\boxtext{Apply this with $r=16$ to each $\V_c$. With $r=65$ take the high starts left on page 20 and prescribe their highlighted tuples. Thus almost every list for each remaining start has a common set of high anchors working across all 65 windows. The set can depend on the list.}
+
+\source{Weak partners from \old{}, Lemma 3, can be forbidden in both applications. This extension asks for mutual separation and common partners. The earlier cross-prefix projection tests still apply separately on sixteen windows.}
+
+\start{jointproof}{Counting failures through repeated deletion}
+\hd{Proof of Theorem 13}
+At each removal freeze an offending tuple and its failing lists. Keep only lists allowed at this anchor. They still account for at least $2^{-1.18p}/2$ of its original lists since $p2^{-10^{-8}m}=o(2^{-1.18p})$.
+
+Group removed starts by their records including this tuple. Groups of size $M<2^{0.0794m-3H}$ cost in total, by \eqref{labelcost},
+\[
+         2^{0.75\cdot0.94995554m+0.0794m+0.000000026m+o(m)}
+                    \le N2^{-0.000067m+o(m)} .
+\]
+We show that a larger group is impossible. All its cells at the specified positions are common and $d_j\ge M$. Draw a uniform list on the product of these cells, and ten independent uniform anchors from the group. By Jensen applied to the fraction of anchors with this list frozen and allowed, the probability of ten such incidences is at least
+\begin{equation}
+            (10^{-5p}2^{-1.18p}/2)^{10}\gg 2^{-178p}. \label{jensen}
+\end{equation}
+Here $10(\log(10^5)+1.18)<178$. The draws are counting devices.
+
+Condition on the anchors. Failure of \eqref{commonproduct} costs at most $2^{-178p}$ among the incidences. Repeated slots cost $O((p+10)^2/M)$. A nonseparated pair of anchors costs at most $45\cdot2^{-0.0001m+o(m)}$ by Lemma 12.
+
+\hd{The first removal among the ten}
+For each possible earliest anchor, fix its value and the list. At its removal take a maximal collection of groups as on page 22, all using this list and anchor. It has fewer than $\ceil{2^{0.00009m}}$ groups since the list failed. The other nine sampled anchors were still present then. If the sampled ten satisfy all the individual group requirements, one of those nine must be nonseparated from a previously chosen anchor other than the common one, or the collection could grow.
+
+Thus the remaining probability is at most $O(2^{0.00009m})2^{-0.0001m+o(m)}$ by a union bound in the original independent draws. No conditioning on the order is needed. This is $o(2^{-178p})$ since $178p/m\le 2.083\cdot10^{-7}+o(1)$. This contradicts \eqref{jensen}. \done
+
+\source{The common record freezes all cells. The list of any earlier removed start is tested against the actual anchors present at its own removal.}
+
+\start{target}{The remaining estimate}
+\hd{What would suffice}
+Strengthen $G$ in \eqref{score} by allowing a family $\F$ only when contained in some family $D$ of 195 full windows with $C^{\rm end}_D(x)\ge2^{0.00004185m}$. Call this restricted maximum $G_+(x)$, zero when empty. This test uses only integer trajectories. By Corollary 11 the high-start bound \eqref{result} still holds with $G_+$ replacing $G$ in $P_*$.
+
+It suffices to prove the following bound on the mean.
+\begin{equation}
+ \boxed{\displaystyle
+ \limsup_{m\to\infty}\frac1m
+   \log\left(\frac1N\sum_{x\in\A}G_+(x)\right)
+      <3.4442\cdot10^{-6}.} \label{target}
+\end{equation}
+Use $\log0=-\infty$. To see the implication choose the minimizing $J$ within each highlighted family of Corollary 11. Its value is at most $G_+(x)$. Apply the mean version of \eqref{cs} to all remaining high starts. The strict margin gives exponential decay. An exponential bound on $P_*/N$ would suffice directly and does not require the mean bound.
+
+\hd{Why the spacing result stops here}
+For a given first start the interval of all lift indices has length $2^{0.25m+O(1)}$. Even in the most favorable case $A_J=H$, the box bound allows $2^{0.25m-H+o(m)}$ possible second lifts. The number required for a match excess is measured against $N_w2^{-H}$, and $N_w$ may be exponentially smaller than $2^{0.25m}$. Theorem 2 removes the dense progressions where one could use the ambient count directly.
+
+Thus a bound that counts only available phase positions can leave a large gap. One needs to control which of those positions have genuine surviving pasts with the simultaneous entrance congruences. The matching constraints include a single exact trajectory of the second start between the windows.
+
+\boxtext{The proof gives necessary structure for a failure of decay. It does not assert that large values of $G_+$ force high continuations. The finite experiment does not evaluate \eqref{target}.}
+
+\source{\hyperlink{all}{All three populations}\quad / \quad\hyperlink{high}{High starts}\quad / \quad\hyperlink{addresses}{The arithmetic test}}
+
+\start{audit}{Computation and verification}
+\hd{Matching at a general entrance}
+The \plan{} uses the previous \paper{ten-histories}{three-query matching design} with the time and weight at each new entrance. For the first query the elementary widths are eight copies of $1/8$. At the second query the first phase grid has frequency 2. The current frequency is 1 or 3 according to the earlier bit. Each of the two allowed intervals of length $1/16$ is unchanged for an earlier even bit. For an earlier odd bit it splits into lengths $1/24$ and $1/48$. Thus with $x$ the maximum width minus the absolute displacement, the three overlap sums are respectively
+\[
+          8x,\qquad 2x,\qquad 2(x+(x-1/48)_+)
+\]
+on their positive arcs. The same formulas apply on the opposite arcs. Empty slots are retained in building the complete groups.
+
+The main calculation uses integer trajectories and scaled integer weights. It bounds every omitted low part of a phase product before extracting the high bits. It checks the interval endpoints for every dyadic subdivision and rules out unresolved ties. The checks abort the computation on any ambiguity.
+
+\hd{Independent reconstruction}
+A separate Python calculation enumerates all lifts again, checks exact sums of $Y,Z$ and reconstructs a late graph using full rational phase numerators. At the last sampled window take the largest evaluated entrance state, breaking ties by smaller entrance weight. It gives the following confirmed counts.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$& $i$ & $a_i$ & Entrance size & Marked twice without gates\\\midrule
+72&138&69&3,013&1,483\\
+76&145&72&5,654&4,114\\
+80&153&76&10,781&9,876\\\bottomrule
+\end{tabular}
+\end{center}
+The audit checks every second state of these entrances, including the type decisions for both thresholds. The saved-data checks verify all activity histories, the distributions and the analytic margins. There is no randomized inference step.
+
+\source{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/sixteen-windows-data.md}{Data and reproduction guide}\quad / \quad\hyperlink{start}{Overview}\quad / \quad\hyperlink{target}{Open estimate}}
+\end{document}

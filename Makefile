@@ -2112,3 +2112,36 @@ output/pdf/partner-coverage.pdf: note/partner-coverage.tex $(PC)/figures.pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(PC) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(PC) $<
 	cp $(PC)/partner-coverage.pdf $@
+
+SW := $(BUILD)/sixteen-windows
+.PHONY: sixteen-windows check-sixteen-windows compare-sixteen-windows audit-sixteen-windows reproduce-sixteen-windows
+sixteen-windows: output/pdf/sixteen-windows.pdf
+
+$(SW)/scan: src/sixteen_windows.cpp
+	mkdir -p $(SW)
+	$(CXX) $(CXXFLAGS) -march=native $< -o $@ -lgmpxx -lgmp
+
+check-sixteen-windows:
+	$(PYTHON) src/check_sixteen_windows.py
+
+audit-sixteen-windows:
+	$(PYTHON) src/audit_sixteen_windows.py
+
+compare-sixteen-windows:
+	for f in data/sixteen-windows/*.csv data/sixteen-windows/*/*.csv; do cmp "$$f" "$(SW)/$${f#data/sixteen-windows/}" || exit 1; done
+
+reproduce-sixteen-windows: $(SW)/scan
+	set -e; for m in 72 76 80; do mkdir -p $(SW)/$$m; $(SW)/scan $$m $(SW)/$$m; done
+	$(PYTHON) src/sixteen_summary.py $(SW)
+	$(PYTHON) src/sixteen_control.py $(SW)
+	$(MAKE) compare-sixteen-windows check-sixteen-windows audit-sixteen-windows
+
+$(SW)/figures.pdf: src/plot_sixteen_windows.py data/sixteen-windows/distribution.csv data/sixteen-windows/control.csv
+	mkdir -p $(SW)
+	$(PYTHON) src/plot_sixteen_windows.py
+
+output/pdf/sixteen-windows.pdf: note/sixteen-windows.tex $(SW)/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(SW) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(SW) $<
+	cp $(SW)/sixteen-windows.pdf $@
