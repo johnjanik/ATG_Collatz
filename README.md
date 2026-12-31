@@ -1,5 +1,17 @@
 # Arithmetic tensor geometry and Collatz
 
+## Johnson spaces and Collatz pairs
+
+[**Johnson spaces and Collatz pairs** · 23-page PDF](output/pdf/johnson.pdf) · [Preregistration at 907c16c](https://github.com/johnjanik/ATG_Collatz/blob/907c16c32b565596e75f0b62ff395de3ded7096e/note/johnson-preregistration.md) · [LaTeX](note/johnson.tex) · [Data and certificates](note/johnson-data.md) · [Exact checks](src/check_johnson.py)
+
+This investigates [Equation (22) on page 18 of *Signed drift after the mark threshold*](output/pdf/post-mark.pdf#page=18). **Exponential decay of $B_m/|S|$ remains open.** The Johnson spectrum gives a sharper distance test and shows why fixed window weights alone cannot establish the required saving.
+
+* [Theorems 3–5, pages 7–9](output/pdf/johnson.pdf#page=7) identify a constant spectral contribution with limiting exponent $0.002367782887\ldots$, above the target $0.002366768269\ldots$. In a homogeneous model of distinct words, even the minimum over the distance-restricted linear program has this higher rate.
+* [Theorems 6–10, pages 10–14](output/pdf/johnson.pdf#page=10) give a simultaneous upper-tail estimate. [Equation (16), page 13](output/pdf/johnson.pdf#page=13) preserves the strict-saving question with the upper Hamming distance fraction reduced from 0.464 to $0.433977943+o(1)$. The same integer pairs must pass every original test. The lower spectral degrees give an equivalent test on the full groups.
+* [Pages 15–20](output/pdf/johnson.pdf#page=15) bound the cost of local congruences, report the census, and test what happens when exact equality and graph eligibility are relaxed. [Theorem 15, page 22](output/pdf/johnson.pdf#page=22) gives another sufficient condition using a signed average over sparse sets of positions on all eligible starts.
+
+All five preregistered forecasts held. The study includes 56 rational LP certificates and six complete shells with 763,364 eligible starts. The census uses two windows and omits graph eligibility. Run `make check-johnson` for verification, `make reproduce-johnson` for regeneration and `make johnson` for the paper.
+
 ## Signed drift after the mark threshold
 
 [**Signed drift after the mark threshold** · 24-page PDF](output/pdf/post-mark.pdf) · [Preregistration at 5264a57](https://github.com/johnjanik/ATG_Collatz/blob/5264a5780ca6d14bf9d981a6486da53a5c2d6c34/note/post-mark-preregistration.md) · [LaTeX](note/post-mark.tex) · [Data guide and seven tables](note/post-mark-data.md) · [Checks](src/check_post_mark.py) · [Rate certificates](src/post_mark_bounds.py)

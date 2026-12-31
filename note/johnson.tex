@@ -1,0 +1,698 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Johnson spaces and Collatz pairs},pdfsubject={Delsarte linear programming and exact integer trajectories}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Johnson spaces and Collatz pairs}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/a2fe9ad34d0ce472205f0179f10fd19a609ac2d1}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\fig}[1]{\par\includegraphics[page=#1,width=\linewidth]{build/johnson/figures.pdf}\par}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/907c16c32b565596e75f0b62ff395de3ded7096e/note/johnson-preregistration.md}{preregistration}}
+\newcommand{\rev}{\paper{post-mark}{the signed drift paper}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\old}[1]{\href{\repo/output/pdf/post-mark.pdf\#page=#1}{signed drift, p.~#1}}
+\newcommand{\dd}{d_*}
+\newcommand{\sphere}{\mathcal X}
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Var}{\mathcal V}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\KKs}{\mathcal K_m^{\,*}}
+\newcommand{\rate}{g_\theta}
+\newcommand{\val}{\mathsf v}
+\newcommand{\eprint}{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/johnson-data.md}{data guide}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\start{overview}{Johnson spaces and Collatz pairs}
+{\sffamily\large\color{teal}A sharper distance test for the signed drift\par}
+
+Can Delsarte linear programming bound the weighted count in Equation (22) of \rev{}, p.~18? The answer for the fixed-weight constraints alone is negative. The same method yields a restriction on the pairs that would have to carry the drift.
+
+\boxtext{\textbf{Main result.} The old upper distance cutoff $0.464$ can be replaced by $0.433977943+o(1)$. A stronger restriction holds across all the short windows of the \emph{same} integer pair. This preserves the question of a strict exponential saving in (22), including its mark and integer tests.}
+
+\fig{1}
+
+\hd{Why the bound still fails to follow}
+The constant part of the Johnson spectrum forces a kernel growth rate of at least $0.002367782887\ldots$ per bit for a large high-weight class, after the prescribed correction. The target is $0.002366768269\ldots$. Even an optimally spread family in a simple product model exceeds the target. Proving a saving requires control of the number of genuine rows or a restriction that excludes those families.
+
+\hd{What was tested}
+All five \pre{} forecasts held. We certified 56 finite optima and enumerated 763,364 eligible starts in six shells. At $m=28$, imposing three boundary residues raises the observed mean over the weight-only prediction by $34$--$37\%$. The affine residue law accounts for almost all of this difference.
+
+\textbf{Exponential decay of $B_m/|S|$ remains open.} The \hyperlink{criterion}{new distance test}, \hyperlink{degrees}{spectral test} and \hyperlink{selectors}{sparse parity test} distinguish the open arithmetic questions.
+
+\source{\hyperlink{notation}{Definitions}\quad / \quad\hyperlink{finite}{Finite programs}\quad / \quad\hyperlink{tails}{Distance proof}\quad / \quad\hyperlink{numbers}{Genuine rows}\quad / \quad\hyperlink{near}{False matches}\quad / \quad\hyperlink{checks}{Checks}}
+
+\start{notation}{The integer histories and their marks}
+All logarithms are binary except $\ln$. On $2^m\le n<2^{m+1}$ iterate $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$, continuing through 1. Put $X_j=T^jn$, $W_j=\sum_{t<j}(X_t\bmod2)$ and $s_j=\alpha W_j-j$ with $\alpha=\log 3$. Use $L=2m$, $Y=X_L$, $Z=X_{2L}$ and
+\[
+ b_i=X_{L+i}\bmod2,\qquad a_i=W_{L+i}-W_L,\qquad
+ \theta=2/\alpha-0.7=0.5618595071\ldots .
+\]
+Let $U,V$ be the first and second $m$ bits of the continuation $(b_i)_{i<L}$. Write
+\begin{align*}
+ S&=\{n:\min_{j\le L}s_j\ge0,\ 5W_L<7m\},\qquad N=|S|,\\
+ G&=\{n\in S:\min_{j\le 2L}s_j\ge-0.74m\},\\
+ \calB&=\{n\in S:a_L\ge k\},\qquad k=\ceil{L\theta},\qquad B_m=|\calB|,\qquad H=G\cap\calB .
+\end{align*}
+High starts are the members of $\calB$. Every start retains unit multiplicity after a merger.
+
+\hd{Which high rows enter the count?}
+Use the original all-$S$ graph calculation of \paper{paths-review}{the review, pp.~4--5}. At query $i$ the state records $W_L,a_i$, total prior marks and the earlier bits, phase bins and marks in the current one of 2,000 windows. A state is active if $a_i\ge0.55 i$. Small active states mark automatically. Larger active states with an excess of odd bits use the signed gap and deletion rules of \paper{recurring-deficits}{Recurring multiplicity deficits, pp.~18--20}. The present argument uses the resulting graph marks with those rules unchanged.
+
+Let $r=\ceil{0.0015m}$. Write $e(n)$ for the first $i<L$ with at least $r$ earlier graph marks and
+\[
+       |k-a_i-1-0.55(L-i-1)|\le0.01m ,
+\]
+or infinity if absent. The decision uses only earlier marks. The population $\PP$ consists of $G$ rows with finite $e(n)$ in the large cut classes defined on the next page. We use two inputs proved in the earlier papers,
+\begin{equation}
+  2^{\nu m-o(m)}\le N\le2^{0.933472m},\qquad
+  |\calB\setminus\PP|/N\le 2^{-0.0000015m+o(m)},\qquad \nu=0.79193428 .
+  \label{eq:prior}
+\end{equation}
+No graph is recomputed after selecting high rows. In particular this selection provides no conditional reference law for a future bit.
+
+\source{\paper{continuation}{Signed continuation, Thm.~4}\quad / \quad\paper{four-block}{Four-block bound, Thm.~2}\quad / \quad\old{11}, Lemma 9}
+
+\start{cells}{The count before and after pair selection}
+Write $\ell=\log m$, $b=\ceil{\ell^3}$ and $M_0=6^{\floor{\ell^2}}$. In each of the four $m$-step blocks use cuts at spacing $b$, with the endpoint included. At the cuts record $W_j$ and $X_j\bmod M_0$. A large cut class contains at least $N2^{-0.0001m}$ rows in $G$.
+
+Assign each row of $\calB\cap\PP$ to $U$ when $\wt(U)\ge\theta m$ and to $V$ otherwise. Its assigned half always has weight at least $\theta m$. Refine the labels by side, $e(n)$ and the counts of the first $r$ graph marks in each continuation window by parity and phase bin. For the bin formula see \old{16}. There are $2^{o(m)}$ labels. Write $P$ for one refined group and $W$ for its assigned half.
+
+For the windows $I$ in $W$, let $n_I=|I|$, $k_I=\sum_{i\in I}b_i$, $w_I=k_I/n_I$, and use averages weighted by $n_I/m$. Set
+\[
+ \bar w=\sum_I n_I w_I/m,\quad \Var=\sum_I n_I(w_I-\bar w)^2/m,\quad
+ E_P=0.075(\bar w-\theta)+0.43\Var .
+\]
+The tested words belong to the product $\sphere_P=\prod_I J(n_I,k_I)$, where $J(n,k)$ consists of the $k$-subsets of $n$ positions. In window $I$, two supports $A,A'$ have Johnson distance $t_I=k_I-|A\cap A'|$. Their binary distance is $d_I=2t_I$ and $d=\sum_I d_I$.
+
+\hd{The original weighted sum}
+Let $z=0.12$ and $K(d)=(1+z)^{m-d}(1-z)^d$. Define the complete sum $F_m$ and the old selected sum $\KK_m$ by
+\begin{equation}
+ F_m=\frac1{N^2}\sum_P2^{-mE_P}\sum_{x,y\in P}K(d(x,y)),\qquad
+ \KK_m=F_m\ \text{with the following pair tests imposed}. \label{eq:full}
+\end{equation}
+Rows $x,y$ here refer to integer starts. Ordered pairs in $F_m$ include self-pairs.
+\begin{enumerate}[leftmargin=1.5em,nosep]
+\item Use the 17 overlap tests of \hyperlink{marks}{page~\pageref{markpage}} in every continuation window.
+\item Require $0.125<d/m<0.464$ on $U$ and $0.042<d/m<0.464$ on $V$.
+\item Require integer separation greater than $2^{0.37m}$ at every jointly active $i\le L$, and greater than $2^{0.396m}$ at $Z$.
+\end{enumerate}
+The old question asks for $\KK_m\le 2^{(R-\eps)m}$ eventually for some $\eps>0$, where
+\begin{equation}
+ R=2\theta\log(1+l)+2(1-\theta)\log(1-l)-\log(1+l^2/z),\qquad l=0.013 .
+ \label{eq:old}
+\end{equation}
+
+\source{\old{18}, Equations (20)--(22)\quad / \quad\hyperlink{criterion}{New equivalent test for the strict saving}}
+
+\start{spectrum}{Diagonalizing the Johnson kernel}
+In one window write $n,k$ for its length and weight, $a=k$, $c=n-k$, $h=\min(a,c)$. The distance-$t$ adjacency matrix $A_t$ has row sum $\val_t=\binom at\binom ct$. Put
+\[
+ Z_{a,c}(q)=\sum_t\binom at\binom ct q^t,\qquad
+ q=\left(\frac{1-z}{1+z}\right)^2=(11/14)^2.
+\]
+The local kernel is $(1+z)^n\sum_t q^t A_t$. The polynomial $Z_{a,c}$ is unrelated to the integer terminal value $Z$.
+
+\hd{Lemma 1. Eigenvalues in polynomial form}
+There are orthogonal spaces of degrees $0\le j\le h$ with dimensions $D_j=\binom nj-\binom n{j-1}$, using $\binom n{-1}=0$. The eigenvalue of $\sum_t q^t A_t$ in degree $j$ is
+\begin{equation}
+ L_j(q)=(1-q)^j Z_{a-j,c-j}(q).
+ \label{eq:eval}
+\end{equation}
+Write $P_j(t)=[q^t]L_j(q)$ and $Q_j(t)=P_j(t)/\val_t$.
+
+\textbf{Proof.} Complement subsets if necessary so $k\le n/2$. Let $V_j$ be the span of $1_{\{D\subset x\}}$ over all $j$-sets $D$. These spaces are nested by counting extensions. Each has dimension $\binom nj$. Indeed the map $U_s$ from functions on $s$-sets to functions on $(s+1)$-sets sums over contained $s$-sets. Direct counting gives
+\[
+ U_s^*U_s-U_{s-1}U_{s-1}^*=(n-2s)\mathrm{Id},
+\]
+with the second term zero at $s=0$. Thus $U_s$ is injective below the midpoint. Iterating it proves the dimension claim.
+
+For $i=|D\cap x|$, the image of the inclusion function under the kernel without its scalar factor is
+\[
+ q^{j-i}[v^{k-j}](1+v)^{k-i}(1+qv)^{n-k-j+i}.
+\]
+Expand this function of $i$ in the basis $\binom i{u}$, $0\le u\le j$. Terms $u<j$ are in $V_{j-1}$. The coefficient at $j$ is its $j$th finite difference at zero. The binomial sum contributes $((1+qv)-q(1+v))^j=(1-q)^j$ after common factors are removed. This proves \eqref{eq:eval} on $V_j/V_{j-1}$. Symmetry gives the same action on $V_j\ominus V_{j-1}$. \done
+
+\source{The proof gives the normalization used in the programs. \quad / \quad\hyperlink{lp}{Pair inequalities}\quad / \quad\hyperlink{tails}{A monotonicity consequence}}
+
+\start{lp}{The two-point linear program}
+For one group, let $p_{\vect t}$ be the probability of distance vector $\vect t$ under two independent uniform draws of its rows. Multiple rows can project to one word. Write $\val_{\vect t}=\prod_I\val_{t_I}$.
+
+\hd{Proposition 2. The product inequalities}
+The constraints are
+\begin{equation}
+ p_{\vect t}\ge0,\qquad\sum_{\vect t}p_{\vect t}=1,\qquad
+ \sum_{\vect t}p_{\vect t}\prod_I Q_{j_I}(t_I)\ge0\quad\text{for every }\vect j .
+ \label{eq:delsarte}
+\end{equation}
+Indeed the orthogonal projection onto one degree has entries constant on each distance class by permutation symmetry. Its trace against $A_t$ is $D_j P_j(t)$, so the entry at distance $t$ equals $D_j Q_j(t)/\binom nk$. Tensor the projections and apply their nonnegative quadratic forms to the empirical mass. This also proves the claim for arbitrary nonnegative row weights.
+
+For $M$ distinct words, $p_{\vect 0}=1/M$ and $p_{\vect t}\le\val_{\vect t}/M$. With multiplicity at most $H_0$, the upper bound becomes $H_0\val_{\vect t}/M$ for $M$ rows and the exact diagonal is the sum of squared word frequencies.
+
+\boxtext{\textbf{A crucial distinction.} The distance interval restricts the objective. It does not imply that excluded distances have zero frequency in $p$. A selected distribution that removes its entire diagonal cannot satisfy \eqref{eq:delsarte} with mass one. Summing the projection identities forces $p_{\vect0}\ge1/|\sphere_P|$.}
+
+\hd{The registered objective}
+Use two identical windows of length $b$, weight $\ceil{\theta b}$ and $m=2b$. Minimize and maximize
+\[
+    2^{-mE_P}\sum_{\vect t}p_{\vect t}K(2\textstyle\sum t_I)
+          \ind_{\{2\sum t_I/m\text{ in the side interval}\}} .
+\]
+The finite programs model one family of distinct words. They omit graph marks and integer tests. They divide by $M^2$. A group in \eqref{eq:full} must also pay $(|P|/N)^2$. The empirical study separately counts genuine rows and their repeated words.
+
+\source{P.~Delsarte, \emph{An Algebraic Approach to the Association Schemes of Coding Theory}, Philips Research Reports Supplements 10 (1973).}
+
+\start{finite}{Finite bounds and exact certificates}
+For each $b$, set $M=2^{\floor{cm}}$. Divide the objective by $2^{Rm}$. Values above one prevent this relaxation from certifying the desired finite comparison. Each entry below is an exact rational optimum before the final exponential rescaling, shown rounded after rescaling.
+
+\fig{3}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+& &\multicolumn{2}{c}{First half $U$}&\multicolumn{2}{c}{Second half $V$}\\
+$b$ & $c$ & Minimum & Maximum & Minimum & Maximum\\\midrule
+12&0.600&0.59461&2.09620&0.61329&2.12082\\
+12&0.792&0.64630&0.67934&0.64739&0.68048\\
+24&0.600&0.75901&7.03621&0.76872&7.07732\\
+24&0.792&0.79101&1.67753&0.79105&1.67768\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Forecast 2 held.} At 24 both intervals straddle one for $c=0.60$. Increasing the population exponent reduces the first-side maximum. The random distinct subset benchmark on that side is $0.79115$ at both sizes. All 28 programs were feasible by volume.
+
+\hd{How optimality was checked}
+Average under window exchange and combine swapped distance columns. On each off-diagonal orbit $i$ let $V_i$ sum the valencies and use $y_i=M p_i/V_i\in[0,1]$. The transformed system is $Ay\ge b'$ with a first-row equality. Its first row is $V_i$, other rows sum products of $P_j(t)$ over the orbit and $b'=(M-1,-1,\ldots,-1)$. The diagonal contributes one to each equation before moving it to the right.
+
+HiGHS proposes active constraints. The verifier solves them over the rationals. For signed maximization vector $c'$ it produces a price vector $u$ nonpositive off the equality row and verifies exact equality in
+\[
+     c'\cdot y\le u\cdot b'+\sum_i\max(0,c'_i-(A^\top u)_i).
+\]
+The two signs give both optima. No numerical tolerance certifies an inequality.
+
+\source{\eprint{}\quad / \quad\hyperlink{floor}{What happens at growing lengths}}
+
+\start{floor}{The contribution no family can avoid}
+For $w=k/n$ write $A(n,k)$ for the mean of the local kernel on two independent uniform $k$-subsets. Define $\mu=2w-1$ and let $u=u(w)\in[-z,z]$ solve
+\[
+ (1+z)u=\mu(z+u^2).
+\]
+This root is unique on this interval by strict monotonicity of $(1+z)u/(z+u^2)$. Set
+\begin{equation}
+ g(w)=2w\log(1+u)+2(1-w)\log(1-u)-\log(1+u^2/z).
+ \label{eq:g}
+\end{equation}
+\hd{Theorem 3. A uniform lower bound and matching rate}
+Every law satisfying \eqref{eq:delsarte} has mean kernel at least $\prod_I A(n_I,k_I)$, where
+\begin{equation}
+ 2^{ng(w)}\le A(n,k)=(1+z)^n Z_{k,n-k}(q)/\tbinom nk
+       \le (n+1)^2\,2^{ng(w)} .
+ \label{eq:uniform}
+\end{equation}
+
+\textbf{Proof.} Each eigenvalue in \eqref{eq:eval} is nonnegative. The tensor product of the constant projections gives the claimed contribution. All other terms are nonnegative by \eqref{eq:delsarte}. The displayed mean is the row sum divided by the slice size.
+
+To see its rate, let $X,Y\in\{-1,1\}$ have joint law
+\[
+ \Pr(X=x,Y=y)=\frac{(1+zxy)(1+t x)(1+t y)}{4(1+zt^2)},\qquad t=u/z .
+\]
+Both marginals have positive-sign probability $w$. On $n$ independent copies, condition both words to have weight $k$. Comparing the joint density with the product of the two marginals gives
+\[
+ A(n,k)=2^{ng(w)}
+ \frac{\Pr(\wt(X)=\wt(Y)=k)}{\Pr(\wt(X)=k)^2}.
+\]
+Here $\wt$ counts positive signs. The numerator is at least the squared marginal probability. The two-by-two probability matrix is positive semidefinite by diagonal scaling, as is its tensor power. Apply Cauchy--Schwarz to the weight indicator and the constant vector. The marginal binomial probability at its mean is at least $1/(n+1)$. The endpoints follow directly. \done
+
+\boxtext[sky]{The rate is forced by the constant projection alone. Dropping the other projections cannot make that contribution smaller.}
+
+\source{\hyperlink{gap}{Gap above the target}\quad / \quad\hyperlink{finitebias}{Where finite truncation matters}}
+
+\start{gap}{The obstruction at the constant projection}
+Differentiating \eqref{eq:g}, the $u'$ terms cancel by the root equation. We obtain
+\[
+ g'(w)=2\log\frac{1+u}{1-u},\qquad
+ u'=\frac{2(z+u^2)}{1+z-2\mu u},\qquad
+ g''(w)\ge\frac{8z}{(1+z)\ln 2}>1.236 .
+\]
+At $\theta$ we have $g'(\theta)>0.0766$. The exact comparison with \eqref{eq:old} is
+\begin{align*}
+ u(\theta)&=0.01327507537724\ldots,\qquad
+ \rate=g(\theta)=0.0023677828871\ldots,\\
+ R&=0.0023667682690\ldots,\qquad
+ 0.0000010146<\rate-R<0.0000010147 .
+\end{align*}
+The old $l=0.013$ is very close to the maximizer. Optimizing it increases the lower bound. It cannot supply an upper bound.
+
+\hd{Corollary 4. Cost of a nonuniform weight profile}
+For $\bar w\ge\theta$ let $G_P=\sum_I n_I g(w_I)/m$. Taylor's inequality at $\theta$, followed by subtraction of $E_P$, gives
+\begin{equation}
+ G_P-E_P\ge \rate+0.0016(\bar w-\theta)
+       +0.618(\bar w-\theta)^2+0.188\Var .
+ \label{eq:profile}
+\end{equation}
+In particular $F_m\ge2^{\rate m}\sum_P(|P|/N)^2$. The finite-window correction in the upper bound of \eqref{eq:uniform} costs only $O((m/b+1)\log(b+1))=o(m)$ bits.
+
+\hd{What this says about a proof}
+The sum over rows in one class pays its squared mass. Even if its normalized distance statistics are exactly uniform, an exponentially small upper bound on that mass would still be needed. Conversely, very uneven profiles would have to carry an even larger pair contribution to sustain a fixed fraction of high starts.
+
+\boxtext{The gap is small but has a fixed sign. It concerns the original target in (22). The strict growth test for genuine starts remains undecided because their masses are unknown.}
+
+\source{The inequalities are enclosed by rational arithmetic in \texttt{src/check\_johnson.py}.}
+
+\start{finitebias}{Why small linear programs can look favorable}
+\hd{Theorem 5. A sharp negative result for the relaxation}
+Take equal windows of length $b\to\infty$, each of weight $\ceil{\theta b}$, with $m$ their total length. Take $M=2^{0.792m+o(m)}$ distinct words. For either side, the minimum of the two-point program with the distance interval imposed in the objective has rate $\rate$. This also holds for the minimum over actual subsets of this product. This model has no integer or graph tests.
+
+\textbf{Proof.} The constant projection gives the untrimmed lower rate $\rate$ since $E_P=o(1)$. The valency cap bounds the contribution at $d\le m/8$ by
+\[
+  1.12^m M^{-1}\sum_{d\le m/8}\binom md
+       \le 2^{(\log 1.12+h_2(1/8)-0.792)m+o(m)}=2^{-\Omega(m)},
+\]
+where $h_2$ is binary entropy. Distances $d\ge0.464m$ cost at most $2^{0.002063m}$ by the decreasing kernel. Both are negligible. For the reverse bound take a uniform random $M$-subset. The ambient rate is $h_2(\theta)>0.98893$. Off-diagonal pairs are uniform distinct ambient words in expectation. Their expected cost is bounded by the full uniform mean times $|\sphere_P|/(|\sphere_P|-1)$. Self-pairs are excluded. Apply \eqref{eq:uniform}. \done
+
+\fig{2}
+
+\textbf{Finite comparison.} For two windows the corrected uniform band rate is $0.0023536664$ at $b=512$ and $0.0023773336$ at $b=1024$. The share of full kernel weight retained rises from $97.52\%$ to $99.76\%$. At $b=4096$ the corrected rate is $0.0023705357$. These are exact finite sums before taking logarithms. We make no monotonicity claim.
+
+\source{The figure uses weight 144 in each window. Each curve shows probability mass by binary distance fraction.}
+
+\start{tails}{A spectral upper bound on large distances}
+Fix a profile and any distribution satisfying \eqref{eq:delsarte}. Weight its pairs by $K$ and divide by their total weight. Denote this pair law by $\pr_K$. Nothing has yet been removed by a pair test.
+
+\boxtext{\textbf{Theorem 6.} For any numbers $q\le q_I'\le1$,
+\begin{equation}
+ \E_K\prod_I(q_I'/q)^{t_I}
+      \le\prod_I\frac{Z_{k_I,n_I-k_I}(q_I')}{Z_{k_I,n_I-k_I}(q)} .
+ \label{eq:mgf}
+\end{equation}
+The right side is the corresponding moment for independent uniform fixed-weight words after weighting by the same kernel. Equality holds for that law.}
+
+\textbf{Proof.} The key is that $L_j(v)/L_0(v)$ is nonincreasing on $0<v\le1$. By \eqref{eq:eval} it is a product of $(1-v)^j$ and a ratio of two polynomials. The ratio is the expectation of
+\[
+   \frac{\binom{a-j}t\binom{c-j}t}{\binom at\binom ct}
+\]
+under the mass proportional to $\binom at\binom ct v^t$. The displayed function is nonincreasing in $t$. The derivative of its expectation with respect to $\ln v$ is its covariance with $t$, hence nonpositive.
+
+For a vector of parameters $\vect v$, the mean of $\prod_I v_I^{t_I}$ is a sum of the eigenvalue products $\prod_I L_{j_I}(v_I)$ with nonnegative coefficients independent of $\vect v$. Indeed these coefficients are the quantities in \eqref{eq:delsarte} multiplied by $\prod_I D_{j_I}/|\sphere_P|$, using the projection expansion. Divide by the product of the degree-zero eigenvalues. Each summand is nonincreasing as any $v_I$ increases. Comparing $\vect q'$ with the constant vector $q$ gives \eqref{eq:mgf}. \done
+
+\hd{Why the direction matters}
+The comparison is an upper bound for positive exponential moments of distance. A family concentrated on a few words can have a much heavier lower tail than the uniform law. Negative parameters in the exponent reverse the comparison. A lower-tail upper estimate cannot be read from \eqref{eq:mgf}.
+
+\source{All windows are tested in a single product. No independence between windows of genuine starts is used.}
+
+\start{joint}{A simultaneous restriction across windows}
+Put $\kappa=(1-q)/q=4z/(1-z)^2$. Define
+\begin{equation}
+ \dd(w)=\frac{\sqrt{1+4\kappa w(1-w)}-1}{\kappa},\qquad
+ D(x,y)=\sum_I\left(d_I-n_I\dd(w_I)\right)_+ .
+ \label{eq:excess}
+\end{equation}
+Here $\dd$ is a binary distance fraction. It is the unique maximizer in the limiting uniform weighted distance calculation for $0<w<1$. Indeed the ratio of consecutive masses at Johnson distance $t$ is $q(a-t)(c-t)/(t+1)^2$. The maximizing $t/n$ tends to the root of $v^2=q(w-v)(1-w-v)$, namely $\dd(w)/2$. The endpoints give zero.
+
+\hd{Lemma 7. An explicit upper tail}
+For $s$ windows and $0<\eta\le0.1$,
+\begin{equation}
+       \pr_K\{D(x,y)>\eta m\}\le2^{s-\eta^2m/2}.
+ \label{eq:tail}
+\end{equation}
+\textbf{Proof.} For one window take $v=q2^{2t}$, $0\le t\le0.1$, so $v<1$. Let $T$ have probabilities proportional to $\binom aT\binom cT v^T$. The successive-mass ratio gives $\E T^2=v\E[(a-T)(c-T)]$. Hence
+\[
+ (1-v)(\E T)^2+vn\E T\le vac .
+\]
+Thus $(\log Z_{a,c}(q2^{2t}))'=2\E T\le 2n y(t)$, where $y^2=v(w-y)(1-w-y)$. Implicit differentiation for interior weights gives
+\[
+  (2y)'=\frac{4\ln 2}{2/y+1/(w-y)+1/(1-w-y)}\le1,
+\]
+using $0\le y\le w(1-w)\le1/4$. For an endpoint weight the derivative is zero. Integration gives log moment at most $n(t\dd(w)+t^2/2)$.
+
+Apply \eqref{eq:mgf} with $t=\eta$ on any subset of windows and zero elsewhere. Markov's inequality bounds the probability that their total excess exceeds $\eta m$ by $2^{-\eta^2m/2}$. Taking the union over the $2^s$ subsets proves \eqref{eq:tail} since the positive part sum is the largest such excess. \done
+
+\boxtext[sky]{At $\theta$ the maximizer is $0.433977942785\ldots$. The test charges excess in each window. A deficit in a different window cannot erase it.}
+
+\source{\hyperlink{marks}{Restoring the mark and integer conditions}\quad / \quad\hyperlink{criterion}{The sharper test}}
+
+\start{marks}{Restoring the same marks and integers}\label{markpage}
+Inside a refined group, the first $r$ graph marks determine 17 sets in each continuation window. These are the sets by observed parity and phase bin and their union. For corresponding sets $A,A'$ in a window of length $n$, the required test is
+\begin{equation}
+ |A\cap A'|\ge |A|^2/n-n/\sqrt{\ell}.
+ \label{eq:marks}
+\end{equation}
+The counts $|A|=|A'|$ are fixed by the label. We need a quantitative comparison between the loss in enforcing these tests and the tail in Lemma 7.
+
+\hd{Lemma 8. Simultaneous retention}
+Within each group the pairs passing \eqref{eq:marks} in every category and window carry at least $2^{-O(m/\ell^{3/2})}$ of its full $K$ weight.
+
+\textbf{Proof.} This tracks the cost in Lemma 14 of \rev{}. In any subpopulation a failed test means that the centered indicator vectors divided by $\sqrt n$ have inner product below $-1/\sqrt\ell$. Their norms are at most one. A clique of $k_0=\ceil{\sqrt\ell}+2$ failures in one test is impossible by squaring their sum.
+
+With $p=O(m/\ell^3)$ tests, color a failing pair by its first failure. On $J=(p+2)^{2+p k_0}$ vertices not every pair can fail. Indeed repeatedly select a vertex and keep a largest neighbor color class. After $p k_0$ selections a color repeats at least $k_0$ times, giving a forbidden clique. The stated size leaves enough vertices since one step retains at least a $1/(p+2)$ fraction as long as at least $p+2$ remain. Independent sampling with replacement and a union bound now give a passing fraction at least $1/\binom J2$ for uniform pairs, including repeats.
+
+Expand each factor of $K$ as $(1-z)+2z\ind_{\{\text{equal bit}\}}$. Each term counts all pairs within subpopulations agreeing at the indicated positions. Apply the uniform comparison there and sum. Since $\log J=O(m/\ell^{3/2})$, this gives the result. \done
+
+\hd{The unconditional removals}
+Over all groups, the earlier estimates bound the costs of short distances by $2^{-0.00079m+o(m)}$ and of close active or terminal integers by $2^{-0.0364m+o(m)}$. The upper distance exclusion costs at most $2^{0.002063m}$. The nonnegative penalty $E_P$ only lowers these costs. We use those absolute estimates \emph{after} the comparison on the complete pair law.
+
+\source{\old{14}, Corollary 13\quad / \quad\old{15}, active and terminal separation\quad / \quad\old{16}, Lemma 14}
+
+\start{criterion}{The new test for Equation (22)}\label{criterionpage}
+Keep all the original pair conditions in \eqref{eq:full}. Define $\KKs$ by imposing one additional condition,
+\begin{equation}
+            \sum_I(d_I-n_I\dd(w_I))_+\le m/\sqrt{\log m}.
+ \label{eq:newcut}
+\end{equation}
+The windows here are on the assigned side. All the earlier graph tests on both sides remain in force. The ceiling can be read from the weights alone since $\dd''(w)\le-4(1-z)/(1+z)$ and $\bar w\ge\theta$. Thus
+\begin{equation}
+ d/m\le \dd(\bar w)-\tfrac{11}{7}\Var+1/\sqrt{\log m}
+ \le 0.433977943-\tfrac{11}{7}\Var+1/\sqrt{\log m}.
+ \label{eq:ceiling}
+\end{equation}
+
+\boxtext{\textbf{Theorem 9.} The three counts satisfy
+\begin{equation}
+ \KKs\le\KK_m\le F_m\le 2^{o(m)}(\KKs+2^{0.002063m}) .
+ \label{eq:bridge}
+\end{equation}
+Consequently the original strict saving is equivalent to proving, for some fixed $\eps>0$,
+\begin{equation}
+                   \KKs\le 2^{(R-\eps)m}\qquad(m\text{ sufficiently large}).
+ \label{eq:open}
+\end{equation}
+This upper estimate is open.}
+
+\textbf{Proof.} With $\eta=1/\sqrt\ell$ in \eqref{eq:tail}, the excluded fraction in each group is at most $2^{-m/(2\ell)+O(m/\ell^3)}$ eventually. This is smaller than half the fraction retained by Lemma 8 for sufficiently large $m$. Subtracting leaves $2^{-o(m)}F_m$ weight with marks and \eqref{eq:newcut} together. Remove the absolute costs on the preceding page. This proves \eqref{eq:bridge}, and $0.002063<R$ gives the equivalence with a possibly smaller saving. \done
+
+\hd{Consequence for high starts}
+Corollary 4 and Cauchy--Schwarz over $2^{o(m)}$ groups give
+\begin{equation}
+ \frac{B_m}{N}\le2^{-0.0000015m+o(m)}
+       +2^{-\rate m/2+o(m)}\sqrt{\KKs}.
+ \label{eq:consequence}
+\end{equation}
+The cost from the last term inside parentheses in \eqref{eq:bridge} is absorbed by \eqref{eq:prior}. A rate strictly below $\rate$ would therefore suffice for decay. The numerical cutoff in \eqref{eq:ceiling} is asymptotic. It is not a hard finite-length cutoff at $43.4\%$.
+
+\source{\hyperlink{degrees}{A second form of the test}\quad / \quad\hyperlink{near}{Which arithmetic inputs are missing?}}
+
+\start{degrees}{Which spectral degrees still matter?}\label{degreepage}
+Let $f_P$ be the vector of integer word multiplicities on $\sphere_P$ and let $\Pi_{\vect j}$ be the orthogonal projection onto the product degree $\vect j$. Use counting measure. Then
+\begin{equation}
+ F_m=\frac1{N^2}\sum_P 2^{-mE_P}\sum_{\vect j}
+     \Lambda_{\vect j}\|\Pi_{\vect j} f_P\|_2^2,\qquad
+ \Lambda_{\vect j}=\prod_I(1+z)^{n_I} L_{j_I}(q).
+ \label{eq:spectral}
+\end{equation}
+Write $J=\sum_I j_I$. Removing high degrees here is permissible because \eqref{eq:bridge} relates the complete sum to the selected one.
+
+\hd{Theorem 10. Degree truncation with integer multiplicities}
+Let $F_m^{\rm low}$ keep $J<0.136m$ on $U$ and $J<0.210m$ on $V$, including degree zero. Then
+\begin{equation}
+       0\le F_m-F_m^{\rm low}\le 2^{0.000102m+o(m)} .
+ \label{eq:degrees}
+\end{equation}
+Thus a strict rate below $R$ for $F_m^{\rm low}$ is equivalent to a strict rate below $R$ in the original (22).
+
+\textbf{Proof.} The sum $Z_{a-j,c-j}(q)$ retains only equal powers from the two binomial expansions at $\sqrt q$. Thus it is at most $(1+\sqrt q)^{n-2j}$. Equation \eqref{eq:eval} gives $\Lambda_{\vect j}\le 2^m z^J$. The earlier projection bounds, \old{9}, Lemmas 5--6, give
+\[
+ \max_x f_P(x)\le 2^{\gamma_Wm+o(m)},\qquad
+    \gamma_U=0.207991,\qquad \gamma_V=0.434403.
+\]
+The latter uses the low first-half weight of rows assigned to $V$. Sum Parseval over groups using $\|f_P\|_2^2\le |P|\max f_P$ and $\sum_P|P|\le N$. At a cutoff $J\ge\delta m$ the upper rate is $1+\gamma_W-\nu+\delta\log z$. The two values are below $0.000048$ and $0.000102$, respectively. \done
+
+\boxtext[sky]{The high degrees can grow but at a rate strictly below the target. Even exact vanishing of every nonconstant degree would leave the class masses in Corollary 4.}
+
+\source{\hyperlink{residues}{Window residues and class size}\quad / \quad\hyperlink{selectors}{A test that avoids assigning high rows}}
+
+\start{residues}{How many locally permitted words exist?}
+In a window of length $n$, weight $k$ and endpoint residues $r_0,r_1\bmod 6^e$, write $C(v)=\sum_{j=0}^{k-1}3^{k-1-j}2^{i_j}$ for the positions $i_j$ of the ones in word $v$. Impose the given height floor and the local condition
+\begin{equation}
+  3^k r_0+C(v)\equiv 2^n r_1\pmod{6^e}.
+ \label{eq:local}
+\end{equation}
+Let $\Omega$ be this local set. A fixed lower floor is understood in absolute height with known initial and final heights. No actual incoming integer is specified beyond its residue.
+
+\hd{Theorem 11. A uniform bound for every feasible label}
+If $\Omega$ is nonempty and $1\le e\le n$, then
+\begin{equation}
+  \log\binom nk-\log|\Omega|
+       \ll e\log(2+n/e)+\log(n+1).
+ \label{eq:loss}
+\end{equation}
+For $e>n$ use the trivial bound $n$.
+
+\textbf{Proof.} If $k<2e$ or $n-k<5e$, the binomial upper bound proves the claim. Otherwise keep the first $e$ parities of one witness. This fixes the required binary condition for any completed word. Indeed its incoming parity residue modulo $2^e$ is unchanged. The prefix respects the floor.
+
+Since $k>0$, the output residue is a unit modulo three by \eqref{eq:local}. Begin at any positive integer in that output class and go backwards through $e$ odd predecessors. For a current unit $x$, choose a gap $d$ equal to 2 or 3 so $2^d x\equiv1\bmod3$. If $(2^d x-1)/3$ is a multiple of three, increase $d$ by two. The new predecessor is a unit, since $4\cdot1\not\equiv1\bmod9$. This constructs a suffix of length at most $5e$ containing exactly $e$ ones.
+
+In reverse order each gap consists of $d-1$ even steps followed by one odd step. The total rise going backwards is $d-\alpha>0$, and intermediate heights stay above the starting height of the gap. The suffix therefore respects the floor. It forces \eqref{eq:local} modulo $3^e$ independently of the middle, because earlier affine terms are multiplied by $3^e$. Together the two ends enforce the full congruence.
+
+\source{\hyperlink{middle}{Completion of the proof}\quad / \quad\paper{conditional-h}{Conditional law, Theorems 1--2}}
+
+\start{middle}{What boundary synchronization can change}
+\textbf{Completion of Theorem 11.} The two ends use $D\le6e$ positions and $u$ ones. By construction at most $2e$ ones and $5e$ zeros have been used. The middle has length $n-D$ and weight $k-u$. Its prescribed endpoints respect the floor. Rotate any middle word just after a minimum of its partial heights measured relative to the line between the endpoints. The rotated word stays above this line, hence above the floor. At worst a factor $n-D+1$ is lost, including the empty case.
+
+The ratio of the original slice to the middle slice is
+\[
+ \frac{\binom nk}{\binom{n-D}{k-u}}
+ =\frac{\binom nD\binom Du}{\binom ku\binom{n-k}{D-u}}
+ \le 2^D\binom nD .
+\]
+The usual binomial estimate and the rotation loss prove \eqref{eq:loss}. \done
+
+\hd{Corollary 12. Local conditioning leaves the rate unchanged}
+Apply this result to the assigned half with $e=\floor{\ell^2}$ and window length $b=\ceil{\ell^3}$, allowing a final shorter window. For the product $\Omega_P$ of all its nonempty local sets,
+\[
+  \frac{|\sphere_P|}{|\Omega_P|}
+      \le 2^{O(m\log\ell/\ell+b)}=2^{o(m)} .
+\]
+If $\bar K_\Omega$ is the full kernel mean on two independent uniform draws from this product and $\bar K_\sphere$ is the unrestricted fixed-weight mean, then
+\begin{equation}
+          1\ \le\ \frac{\bar K_\Omega}{\bar K_\sphere}
+                     \ \le\ \frac{|\sphere_P|}{|\Omega_P|}.
+ \label{eq:boundary}
+\end{equation}
+The lower bound is Theorem 3 applied to the uniform distribution on the subset. For the upper bound sum each row over the entire product by positivity. All complete row sums are the same.
+
+\boxtext{A large finite increase after adding residues is consistent with zero change in exponential rate. This statement applies to uniform local words. The distribution induced by surviving starts also requires exact quotient equalities. The proof does not transfer uniformity to that distribution.}
+
+\source{The floor may change at block endpoints. The argument uses one fixed floor within each window.}
+
+\start{numbers}{The arithmetic census}
+\hd{Six complete shells}
+We enumerated all $S$ by lifting the low input bits and checking survival with integer inequalities. Each retained start then runs to step $4m$ without a new lift or a stop at 1. In these six shells all high rows passed the floor of $G$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$m$ & $N$ & $B_m=|H|$ & assigned to $U$ & assigned to $V$\\\midrule
+18&1,500&307&221&86\\
+20&3,497&739&494&245\\
+22&14,123&3,159&2,068&1,091\\
+24&45,121&10,864&7,049&3,815\\
+26&166,513&27,671&20,303&7,368\\
+28&532,610&93,273&68,684&24,589\\\midrule
+Total&763,364&136,013&98,819&37,194\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Two levels of matching}
+Divide the assigned half into two equal windows. Group J fixes the side and both window weights. Group Q refines it by the three actual residues modulo six at entrance, middle and exit of the assigned half. In the experimental means each group of size $c$ carries $c(c-1)$ ordered pairs of distinct starts, including different starts with identical words.
+
+We compare each mean of $K$ with two predictions. The first uses independent uniform fixed-weight words. The second also imposes \eqref{eq:local} in each window with $e=1$. In these reference means the two draws are independent, so their words can agree. Both predictions give the groups their observed pair counts. The reference for Q does not impose a separate height floor on the formal recombinations.
+
+\hd{What the experiment can see}
+The census keeps genuine $Y,Z$ and all intermediate integers. It uses coarser windows and does not impose graph marks. The full small-shell graph would trigger the automatic rule immediately at the previously tested lengths. These comparisons measure what the boundary data explain at finite length. They cannot measure the population in \eqref{eq:open}.
+
+\boxtext[sky]{The reference at a fixed weight is computed from the exact distance polynomial. For Q we also track both affine constants modulo six while appending the two bits. No Monte Carlo estimate enters these means.}
+
+\source{\pre{} at 907c16c\quad / \quad\eprint{}\quad / \quad\hyperlink{resresults}{Observed deviations}}
+
+\start{resresults}{Boundary residues explain most of the excess}
+\fig{4}
+
+Relative error is observed mean divided by predicted mean, minus one. The table uses the same Q groups for both predictions. The final column shows the share of the in-band kernel weight left after checking integer separation throughout both histories, including the terminal test.
+\begin{center}\small
+\begin{tabular}{@{}rlrrrrr@{}}\toprule
+$m$&Side& Ordered pairs& Observed & Weight only & With residues & Retained\\\midrule
+24&$U$&83,718&1.80059&$+37.30\%$&$+0.066\%$&$99.9947\%$\\
+24&$V$&23,882&1.88972&$+36.94\%$&$+0.474\%$&$99.9540\%$\\
+26&$U$&573,594&1.82978&$+36.79\%$&$-0.216\%$&$99.9980\%$\\
+26&$V$&96,868&2.00359&$+34.23\%$&$+0.345\%$&$99.9911\%$\\
+28&$U$&6,258,316&1.82376&$+37.33\%$&$-0.052\%$&$99.9977\%$\\
+28&$V$&978,618&1.98803&$+34.11\%$&$+0.125\%$&$99.9974\%$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Forecast 3 held.} Before imposing residues, the largest absolute relative error for the J mean at $24,26,28$ was $0.182\%$, below the registered $3\%$.
+
+\textbf{Forecast 4 held.} On Q the excess over the weight-only prediction exceeded $10\%$ on both sides at all three lengths. The affine residue prediction reduced each absolute relative error by more than half.
+
+\textbf{Forecast 5 held.} At 26 and 28, the four retention fractions all exceeded $90\%$. For example on $U$ at 28, the distance interval contained 4,579,246 ordered pairs. Of those, 4,579,156 passed every separation test.
+
+\hd{Interpretation}
+The matching fixes the first parity in each window and constrains the location of its last odd input through the outgoing trit. This affects agreement even under the local reference law. The small errors at 28 are a finite observation. The width of the registered programs and the lower bound in Theorem 5 preclude inferring decay from that agreement.
+
+\source{The smallest Q group collection on $V$ at $m=18$ has only 16 ordered pairs in total.}
+
+\start{near}{Testing the role of the integer join}
+A family in a Johnson product need not come from a single integer trajectory. How far can the obstruction persist when every continuation is an actual Collatz history of a positive integer? We test a relaxation in which the earlier and later histories meet only approximately. It retains exact integers on the entire continuation.
+
+\hd{Input from the earlier construction}
+Take an anchor $n_*\in S$ with $s_L(n_*)=o(m)$ and put $\lambda=3^{W_L(n_*)}/2^L$. For any genuine path one has
+\begin{equation}
+   X_j=2^{s_j}(n+E_j),\qquad E_j=\tfrac13\sum_{t<j,\ X_t\ {\rm odd}}2^{-s_t}.
+ \label{eq:aff}
+\end{equation}
+Write $E_*=E_L(n_*)$. Theorem 17 and its proof in \rev{}, pp.~20--23, provide at least $2^{0.9402m}$ pairs $(n,Y)$ with the following properties, for sufficiently large $m$.
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+\item The prescribed past is the anchor's word. Its first $\floor{10^{-18}m}$ bits hold at $n$ and its last $\floor{0.004m}$ bits hold backwards at $Y$. The local residue tests in between use the anchor's labels.
+\item With $\rho=10^{-18}$ the discrepancy satisfies
+\[
+    \tfrac12\,2^{-\rho m}\le Y/\lambda-n-E_*<2^{-\rho m}.
+\]
+\item Each $Y$ has a genuine high continuation, with $\wt(U)>\theta m$ and relative height from $Y$ at least $-0.212m$ throughout. The last height estimate is in the proof on p.~23. The lists of $n,Y,U,V$ each have no repetitions.
+\item None of the $Y$ are genuine middle values of any start in $S$. One may require all $n\notin S$.
+\end{itemize}
+
+\hd{The precise relaxation}
+Take any $N$ of these rows, possible by \eqref{eq:prior}. Use the actual integers from $Y$ onwards. Replace graph eligibility by tags on the first $r$ active positions, using the same phase-bin formula with the formal cumulative weight and the actual $n$ and continuation integers. Test the same overlap counts and timing. These tags impose no graph-degree or companion requirements.
+
+\boxtext[sky]{This construction deliberately releases two requirements, exact equality at the middle and production of the marks by the original graph. The conclusion below applies only to this relaxation.}
+
+\source{\old{20}, Theorem 17\quad / \quad\hyperlink{falsesum}{Its effect on the new distance test}}
+
+\start{falsesum}{A large weighted sum on false matches}
+\hd{Theorem 13. The relaxed count exceeds the target}
+For the relaxation on the preceding page, impose all the stated label, tag overlap, distance, and integer separation tests, including \eqref{eq:newcut}. Normalize by $N^2$ and apply the same $E_P$. The resulting sum is at least $2^{\rate m-o(m)}$.
+
+\textbf{Proof.} First check timing. The path $a_i-0.55i$ must reach $k-0.55L$ by $L$. Just before its first passage it lies within $0.45$ below that level. This gives an in-band query for large $m$. Since each rise is at most $0.45$ and the target is at least $2(\theta-0.55)m$, more than $r$ earlier positions are active for large $m$. Thus the first $r$ tags are available in time.
+
+There are $2^{o(m)}$ labels. Discard small cut classes using the same size threshold as on page 3, at cost $o(N)$ rows. All retained rows have a high assigned half. By Corollary 4 their complete corrected contribution is at least $2^{\rate m-o(m)}$. Lemmas 7--8 apply with the tags and retain that rate. The upper distance cost is at most $2^{0.002063m}$. Short distances cost at most
+\[
+ N^{-1}1.12^m\sum_{j\le m/8}\binom mj=2^{-\Omega(m)}
+\]
+by uniqueness of the projected words and the lower bound for $N$.
+
+\hd{All integer comparisons at once}
+Fix a query and the relative odd count from $Y$. At that query the gain is at least $-0.212m$. Applying \eqref{eq:aff} from $Y$ bounds its correction by $O(m)2^{0.212m}$. Every real interval of length $2\cdot2^{0.396m}$ at the query therefore has at most $2^{0.608m+o(m)}$ possible distinct $Y$, even after summing over the relative weight. Union over all times on each anchor and charge at most $1.12^m$ per pair. This costs at most
+\[
+       2^{(0.608+\log 1.12-\nu)m+o(m)}=2^{-\Omega(m)}
+\]
+in the normalized sum. All exclusions are negligible. \done
+
+\boxtext{Even the narrowed distance condition admits exponentially many false matches carrying the full required rate. This does not furnish a single high row in the original arithmetic population.}
+
+\source{\hyperlink{criterion}{Compare the genuine inequality}\quad / \quad\hyperlink{selectors}{Testing genuine starts before selecting high weights}}
+
+\start{selectors}{An arithmetic test at one sparse degree}\label{selectpage}
+The zero-degree obstruction comes from assigning rows after the weight is known. A different test uses \emph{all} $S$ and asks only about the parity of a sparse set of positions. It is a sufficient test for the decay of $B_m/N$ directly. It is not presented as a necessary condition for (22).
+
+Let $n=2m$ on this page and the next, and take $j=2\floor{n/2000}$. The questions $I$ range over $J(n,j)$. Write $A(x)$ for the support of the entire continuation of a start $x\in S$. Define
+\begin{equation}
+ c(I)=N^{-1}\sum_{x\in S}(-1)^{|I\cap A(x)|},\qquad
+ C_j=\binom nj^{-1}\sum_{|I|=j}c(I).
+ \label{eq:selectors}
+\end{equation}
+Every sign uses the exact $Y=T^{2m}x$. There is no high-weight or mark selection. For a support of size $a$ the average sign is the normalized binary Krawtchouk polynomial
+\[
+ p_j(a)=\binom nj^{-1}[v^j](1-v)^a(1+v)^{n-a}.
+\]
+
+\hd{Lemma 14. An even-degree minorant}
+For $\xi=1-2a/n$, one has
+\begin{align*}
+  p_j(a)&\ge0.115^j&& \text{if }|\xi|\ge 2\theta-1,\\
+  p_j(a)&\ge0 && \text{if }|\xi|\ge0.064,\\
+  |p_j(a)|&\le 2^{-0.004225n+o(n)} &&\text{if }|\xi|<0.064.
+\end{align*}
+\textbf{Proof.} By evenness we may reflect $a$ to make $\xi\ge0$. Logarithmic differentiation of the generating polynomial gives $p_0=1$, $p_1=\xi$ and
+\[
+   (n-i)p_{i+1}=n\xi p_i-i p_{i-1}.
+\]
+For $i<j$, if $p_i/p_{i-1}\ge v>0$ and $\xi-0.001/v\ge v$, then $p_{i+1}/p_i\ge v$. The first two assertions follow with $v=0.115$ and $v=0.032$ respectively.
+
+For a uniform binary word of length $n$, the signs for different questions are orthogonal, so $\sum_a2^{-n}\binom na p_j(a)^2=1/\binom nj$. Bound a single term. The resulting decay exponent is at least $(h_2(0.532)+h_2(0.001)-1)/2>0.004225$ up to $o(1)$. \done
+
+\source{The selector set is a Johnson space. The polynomial in the row weight here is the binary Krawtchouk polynomial, distinct from the eigenvalues on page 4.}
+
+\start{question}{What a failure of decay would require}
+\hd{Theorem 15. A single signed average suffices}
+Let $b_0=-0.001\log(0.115)=0.00312029423\ldots$. With $n=2m$, Lemma 14 averaged over all eligible starts yields
+\begin{equation}
+  \frac{B_m}{N}\le
+   0.115^{-j}\bigl((C_j)_++2^{-0.004225n+o(n)}\bigr).
+ \label{eq:direct}
+\end{equation}
+In particular an upper bound $(C_j)_+\le2^{-(b_0+\eps)n}$ for any fixed $\eps>0$ proves exponential decay. Indeed high starts have $a\ge\theta n$ and so satisfy the first bound of Lemma 14. The only negative contributions are covered by the last bound.
+
+\hd{A forced population of sparse questions}
+If exponential decay fails, choose a subsequence with $B_m/N=2^{-o(m)}$. Equation \eqref{eq:direct} implies $C_j\ge2^{-b_0 n-o(n)}$ there. Since $c(I)\le1$, a fraction at least $C_j/2$ of the questions must have $c(I)\ge C_j/2$. Consequently at least
+\begin{equation}
+   2^{(2h_2(0.001)-2b_0)m-o(m)}
+   \ \ge\ 2^{0.0165749m-o(m)}
+ \label{eq:masks}
+\end{equation}
+different $j$-sets must each have positive bias at least $2^{-2b_0m-o(m)}$. This is a necessary consequence of failure. No such population is assumed in proving \eqref{eq:direct}.
+
+\hd{Limits of the test}
+The even degree also counts strong bias toward zeros. This can make the sufficient test harder than the high event alone. It first has $j=2$ at $m=1000$, far beyond the census. A signed mean at one degree has not been bounded arithmetically here.
+
+\boxtext{\textbf{Two remaining estimates.} For (22) it suffices and is necessary to control the weighted pairs in \eqref{eq:open} at a strict rate below $R$. For decay alone, \eqref{eq:direct} offers a different sufficient route. It asks how parity on a fixed-size set of scattered positions correlates with the earlier survival inequalities through the same exact middle integer.}
+
+\source{\hyperlink{criterion}{Distance criterion}\quad / \quad\hyperlink{degrees}{Degree truncation}\quad / \quad\hyperlink{checks}{Verification}}
+
+\start{checks}{Verification and scope}
+\hd{What was fixed in advance}
+The \pre{} specifies the model, weight rounding, populations, distances, five forecasts and numerical comparisons. It was committed before the new tests. Forecast 1 is verified by the bounds for $g_\theta-R$ on page 8 and the maximizer on page 11. The optimum comparisons for forecast 2 are on page 6. The last three comparisons appear on page 18. All five held. The simultaneous tail estimate, degree cutoffs, local counting theorem, false-match bound and sparse parity test are later analytical developments.
+
+\hd{Checks from the repository root}
+\begin{center}\small
+\begin{tabular}{@{}p{0.37\linewidth}p{0.59\linewidth}@{}}\toprule
+Command & Scope\\\midrule
+\texttt{make check-johnson} & Check rational rates and bases, transforms, direct integer comparisons and scores.\\[4pt]
+\texttt{make reproduce-johnson} & Regenerate the census, reference means, programs and saved bases, then verify.\\[4pt]
+\texttt{make johnson} & Rebuild the vector figures and this paper.\\\bottomrule
+\end{tabular}
+\end{center}
+
+The independent pair check uses single-step integer iteration and compares all eligible pairs within groups through $m=22$. All 9,266 groups with at least two starts across both classifications satisfy every product inequality when self-pairs are restored. The finite solver certificates are checked with rational prices and primal variables. Decimal rates use enclosures from the series for $\ln$ after binary scaling. A full repeat generated byte-identical tables and basis data. See the \eprint{} for field definitions and implementation details.
+
+\hd{References and dependencies}
+The project inputs are pinned to \href{https://github.com/johnjanik/ATG_Collatz/tree/a2fe9ad34d0ce472205f0179f10fd19a609ac2d1}{revision a2fe9ad}. The main sources are \rev{}, Lemmas 5--6, 9 and 14, Corollary 13 and Theorems 16--17, \paper{conditional-h}{The conditional law in $H$}, Theorems 1--2, and \paper{paths-review}{the review}, Proposition 4. The coding theory framework is Delsarte (1973), cited on page 5. Pages 4--5 give the specific eigenvalues and positivity arguments used here.
+
+\boxtext[sky]{The obstruction concerns fixed weights and the stated relaxations. A stronger linear program incorporating genuinely new restrictions from the exact integer history remains possible. Neither (22) nor unrestricted exponential decay is established by these tests.}
+
+\source{\hyperlink{overview}{Summary}\quad / \quad\hyperlink{criterion}{Theorem 9}\quad / \quad\hyperlink{degrees}{Theorem 10}\quad / \quad\hyperlink{question}{Theorem 15}}
+\end{document}

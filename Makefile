@@ -1960,3 +1960,30 @@ output/pdf/post-mark.pdf: note/post-mark.tex $(BUILD)/post-mark/figures.pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/post-mark $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/post-mark $<
 	cp $(BUILD)/post-mark/post-mark.pdf $@
+
+.PHONY: johnson check-johnson reproduce-johnson
+johnson: output/pdf/johnson.pdf
+
+$(BUILD)/johnson/pairs: src/johnson_pairs.cpp
+	mkdir -p $(BUILD)/johnson
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+check-johnson:
+	$(PYTHON) src/check_johnson.py
+
+reproduce-johnson: $(BUILD)/johnson/pairs
+	$(PYTHON) src/johnson_thresholds.py > $(BUILD)/johnson/thresholds.txt
+	$(BUILD)/johnson/pairs < $(BUILD)/johnson/thresholds.txt
+	$(PYTHON) src/johnson_data.py
+	$(PYTHON) src/johnson_lp.py --search
+	$(PYTHON) src/check_johnson.py
+
+$(BUILD)/johnson/figures.pdf: src/plot_johnson.py $(wildcard data/johnson_*.csv)
+	mkdir -p $(BUILD)/johnson
+	$(PYTHON) src/plot_johnson.py
+
+output/pdf/johnson.pdf: note/johnson.tex $(BUILD)/johnson/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/johnson $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/johnson $<
+	cp $(BUILD)/johnson/johnson.pdf $@
