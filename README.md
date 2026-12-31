@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Partner-list coverage
+
+[**Partner-list coverage** · 25-page PDF](output/pdf/partner-coverage.pdf) · [Preregistration at 8856c61](https://github.com/johnjanik/ATG_Collatz/blob/8856c61aa6b49c25cb992acab1e7f2dd263d2453/note/partner-coverage-preregistration.md) · [LaTeX](note/partner-coverage.tex) · [Data guide](note/partner-coverage-data.md) · [Checks](src/check_partner_coverage.py)
+
+One of the four populations in [Equation (20), page 17](output/pdf/ten-histories.pdf#page=17) is exponentially small. **Exponential decay of $B_m/|S|$ remains open.**
+
+* [Theorem 2, page 10](output/pdf/partner-coverage.pdf#page=10) gives $U_2/|S|\le 2^{-1.5\cdot10^{-11}m+o(m)}$ without a high cutoff. The positive gaps available deep in a window are too few to sustain repeated failures of the individual weight floor, except on an exponentially small set.
+* [Theorem 6 and Corollary 8, pages 15–21](output/pdf/partner-coverage.pdf#page=15) show why near-complete coverage alone has limited power. In the indicated height range, enough partners at each chosen transition force coverage outside an exponentially small exception, even after repeated deletion. For almost every combined list, the same ten starts must work across up to sixteen chosen windows. The ten may depend on the list.
+* [Equation (22), pages 23–24](output/pdf/partner-coverage.pdf#page=23) reduces the high fraction to three smaller populations with error $2^{-8\cdot10^{-8}m+o(m)}$. What remains is to bound how many starts sustain enough persistent partners or enough partners that earlier failed the group balance or negative mean comparison in at least sixteen windows.
+* [Five of six forecasts held](output/pdf/partner-coverage.pdf#page=6). The three fresh runs examined 58,720,256 lifts. At $m=96$, 1,480 of 6,818 anchors reached 75% coverage for persistent partners, far above the predicted share below 1%. All were low continuations of one prefix. An [exploratory recount](data/partner-coverage/peeling.csv) requiring those anchors to support each other left at most 403, then zero. The two-prefix, three-query test omits the full graph conditions. None of the observed states cleared the majority gate.
+
+Run `make check-partner-coverage` for the saved data and numerical bounds, `make reproduce-partner-coverage` for the census and independent packing audit, and `make partner-coverage` for the paper.
+
 ## Ten fixed Collatz histories
 
 [**Ten fixed Collatz histories** · 18-page PDF](output/pdf/ten-histories.pdf) · [Preregistration at baeea2f](https://github.com/johnjanik/ATG_Collatz/blob/baeea2f4e4762d7e2567c3efa6d43c9619688e82/note/ten-histories-preregistration.md) · [LaTeX](note/ten-histories.tex) · [Data guide](note/ten-histories-data.md) · [Checks](src/check_ten_histories.py)

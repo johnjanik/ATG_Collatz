@@ -113,14 +113,15 @@ struct Test {
   string tmp;
   int m, n, t, L, r, k = 0;
   bool fast = false;
+  int first_prefix;
   array<W, 3> phase;
   vector<int> gate;
   vector<Jump> past, future;
   Cell cells[3][2][8];
-  Test(int M, Outputs &O, string path)
+  Test(int M, Outputs &O, string path, int first = 0)
       : out(O), tmp(path), m(M), n(2 * M), t(3 * M / 4), L(1 << (M - t)),
-        r(t - 2 + (n - t) / 2) {
-    assert(m == 76 || m == 80 || m == 84 || m == 96);
+        r(t - 2 + (n - t) / 2), first_prefix(first) {
+    assert(m == 76 || m == 80 || m == 84 || m == 88 || m == 92 || m == 96);
     while (power(3, 5 * k + 7 * m) < power(2, 20 * m))
       k++;
     int a = 0;
@@ -146,7 +147,8 @@ struct Test {
     Z xw = 0, y = 0, p = 1;
     int a = 0;
     for (int i = 0; i < t; i++) {
-      bool odd = i != t - 2 - 2 * f && i != t - 1 - 2 * f;
+      bool odd = i != t - 2 - 2 * (first_prefix + f) &&
+                 i != t - 1 - 2 * (first_prefix + f);
       if (bool(y.get_ui() & 1) != odd) {
         y += p;
         xw += power(2, i);
@@ -363,14 +365,17 @@ struct Test {
   }
 };
 int main(int argc, char **argv) {
-  if (argc != 3 && argc != 4)
+  bool fresh = argc == 5 && string(argv[4]) == "coverage";
+  if (!fresh && argc != 3 && argc != 4)
     return 1;
   Outputs files(argv[1]);
-  for (int m : {76, 80, 84, 96}) {
-    if (argc == 4 ? m != stoi(argv[3]) : m == 96)
+  for (int m : {76, 80, 84, 88, 92, 96}) {
+    if (argc >= 4 ? m != stoi(argv[3]) : m > 84)
       continue;
-    Test study(m, files, argv[2]);
-    study.fast = (argc == 4);
+    if (fresh && m < 88)
+      return 1;
+    Test study(m, files, argv[2], fresh && m == 96 ? 2 : 0);
+    study.fast = (argc >= 4);
     for (int f : {0, 1})
       study.prefix(f);
     for (int i = 0; i < 3; i++)

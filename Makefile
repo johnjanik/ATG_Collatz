@@ -2071,3 +2071,44 @@ output/pdf/ten-histories.pdf: note/ten-histories.tex $(TEN)/figures.pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(TEN) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(TEN) $<
 	cp $(TEN)/ten-histories.pdf $@
+
+PC := $(BUILD)/partner-coverage
+.PHONY: partner-coverage check-partner-coverage compare-partner-coverage audit-partner-coverage reproduce-partner-coverage
+partner-coverage: output/pdf/partner-coverage.pdf
+
+$(PC)/coverage: src/partner_coverage.cpp
+	mkdir -p $(PC)
+	$(CXX) $(CXXFLAGS) -march=native $< -o $@ -lgmpxx -lgmp
+
+check-partner-coverage:
+	$(PYTHON) src/check_partner_coverage.py
+
+# These two targets use scratch files created by reproduce-partner-coverage.
+audit-partner-coverage:
+	$(PYTHON) src/audit_partner_coverage.py $(PC)
+
+compare-partner-coverage:
+	for f in data/partner-coverage/*.csv data/partner-coverage/*/*.csv; do cmp "$$f" "$(PC)/$${f#data/partner-coverage/}" || exit 1; done
+
+reproduce-partner-coverage: $(TEN)/scan $(PC)/coverage
+	set -e; for m in 88 92 96; do \
+		d=$(PC)/$$m; mkdir -p $$d; \
+		$(TEN)/scan $$d $$d $$m coverage; \
+		$(PC)/coverage $$d $$d $$d; \
+	done
+	mkdir -p $(PC)/reference
+	$(TEN)/scan $(PC)/reference $(PC)/reference 96
+	$(PC)/coverage $(PC)/reference $(PC)/reference $(PC)/reference
+	$(PYTHON) src/partner_summary.py $(PC)
+	$(PYTHON) src/partner_peel.py $(PC)/96 $(PC)
+	$(MAKE) compare-partner-coverage audit-partner-coverage check-partner-coverage
+
+$(PC)/figures.pdf: src/plot_partner_coverage.py data/partner-coverage/96/coverage.csv
+	mkdir -p $(PC)
+	$(PYTHON) src/plot_partner_coverage.py
+
+output/pdf/partner-coverage.pdf: note/partner-coverage.tex $(PC)/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(PC) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(PC) $<
+	cp $(PC)/partner-coverage.pdf $@
