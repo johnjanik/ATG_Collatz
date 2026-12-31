@@ -2012,3 +2012,62 @@ output/pdf/sparse-parity.pdf: note/sparse-parity.tex $(BUILD)/sparse-parity/figu
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/sparse-parity $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/sparse-parity $<
 	cp $(BUILD)/sparse-parity/sparse-parity.pdf $@
+
+.PHONY: companion-switching check-companion-switching ten-histories check-ten-histories reproduce-ten-histories audit-ten-histories
+companion-switching:
+	$(MAKE) -C experiments/companion-switching paper
+	cp experiments/companion-switching/build/switching.pdf output/pdf/companion-switching.pdf
+
+check-companion-switching:
+	cd experiments/companion-switching && $(PYTHON) verify.py ../..
+
+TEN := $(BUILD)/ten-histories
+TEN96 := $(TEN)/large
+ten-histories: output/pdf/ten-histories.pdf
+
+$(TEN)/scan: src/ten_histories.cpp src/ten_counts.h
+	mkdir -p $(TEN)
+	$(CXX) $(CXXFLAGS) $< -o $@ -lgmpxx -lgmp
+
+$(TEN)/joint: src/ten_large.cpp
+	mkdir -p $(TEN)
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+$(TEN)/audit: src/ten_audit.cpp
+	mkdir -p $(TEN)
+	$(CXX) $(CXXFLAGS) $< -o $@ -lgmpxx -lgmp
+
+check-ten-histories:
+	$(PYTHON) src/check_ten_histories.py
+
+audit-ten-histories: $(TEN)/audit
+	$(TEN)/audit data/ten96
+
+# Regenerate in build/ and compare to every released data table.
+reproduce-ten-histories: $(TEN)/scan $(TEN)/joint $(TEN)/audit
+	mkdir -p $(TEN)/registered $(TEN)/independent $(TEN96)
+	$(TEN)/scan $(TEN)/registered $(TEN)
+	$(PYTHON) src/ten_intersections.py $(TEN)/registered $(TEN)
+	$(TEN)/joint $(TEN)/registered $(TEN) $(TEN)/independent
+	cmp $(TEN)/registered/ten_joint.csv $(TEN)/independent/ten_joint.csv
+	cp $(TEN)/independent/ten_half.csv $(TEN)/independent/ten_broad.csv $(TEN)/independent/ten_degrees.csv $(TEN)/registered/
+	for f in data/ten_*.csv; do cmp "$$f" "$(TEN)/registered/$$(basename "$$f")" || exit 1; done
+	$(TEN)/scan $(TEN)/independent $(TEN)/independent 84
+	for f in $(TEN)/84_*; do cmp "$$f" "$(TEN)/independent/$$(basename "$$f")" || exit 1; done
+	$(TEN)/scan $(TEN96) $(TEN96) 96
+	$(TEN)/joint $(TEN96) $(TEN96) $(TEN96)
+	$(PYTHON) src/ten_witness.py $(TEN96) $(TEN96)
+	$(PYTHON) src/ten_coverage.py $(TEN96) $(TEN96)
+	for f in data/ten96/ten_*.csv; do cmp "$$f" "$(TEN96)/$$(basename "$$f")" || exit 1; done
+	$(TEN)/audit data/ten96
+	$(PYTHON) src/check_ten_histories.py
+
+$(TEN)/figures.pdf: src/plot_ten_histories.py $(wildcard data/ten96/*.csv)
+	mkdir -p $(TEN)
+	$(PYTHON) src/plot_ten_histories.py
+
+output/pdf/ten-histories.pdf: note/ten-histories.tex $(TEN)/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(TEN) $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(TEN) $<
+	cp $(TEN)/ten-histories.pdf $@

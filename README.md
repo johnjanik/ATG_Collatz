@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Ten fixed Collatz histories
+
+[**Ten fixed Collatz histories** · 18-page PDF](output/pdf/ten-histories.pdf) · [Preregistration at baeea2f](https://github.com/johnjanik/ATG_Collatz/blob/baeea2f4e4762d7e2567c3efa6d43c9619688e82/note/ten-histories-preregistration.md) · [LaTeX](note/ten-histories.tex) · [Data guide](note/ten-histories-data.md) · [Checks](src/check_ten_histories.py)
+
+This follows [Theorem 4, pp. 12–13 of *Changing companions*](output/pdf/companion-switching.pdf#page=12) and its [seven-shell census](experiments/companion-switching/). **Exponential decay of $B_m/|S|$ remains open.** Two successive changes can occur for the same ten high starts in a local arithmetic test. A new counting theorem shows how much more the full graph would have to sustain.
+
+* [Pages 4–7](output/pdf/ten-histories.pdf#page=4) report all five preregistered forecasts, which held at $m=76,80,84$. At 84 the largest simultaneous group with one high final weight had four anchors. In an exploratory extension at 96, 6,026 ordered partner pairs supported ten or more such anchors. The maximum was 17. It fell to six when at least half the partners had to change at both steps, and five when at least half had to have failed an earlier comparison explicitly. These tests use two prefixes and an enlarged three-query window. They omit the full majority, support and graph conditions.
+* The [list counts](data/ten96/ten_coverage.csv) distinguish finding one example from covering the possible partners of a start. For the first comparison, 187 of 386 high anchors had at least one pair that worked for nine others of the same weight. Only 62,825 of 410,695,901 anchor–pair incidences did so.
+* [Theorem 2, pp. 9–16](output/pdf/ten-histories.pdf#page=10) works on the full graph. Outside an exception of size at most $|S|2^{-0.00006m+o(m)}$ among high starts, for every admissible schedule of $f=\lceil10^{-11}m\rceil$ transitions, at most a fraction $2^{-f}$ of its partner lists fail to extend. Each extending list in the theorem has at least $2^{0.7128m}$ ordered completions by nine other fixed high starts. Signed differences among any five slots recur on at least $2^{0.0296m}$ prefixes, with the other offsets fixed modulo $6^{48}$ and all tests imposed in one family.
+* [Equation (20), page 17](output/pdf/ten-histories.pdf#page=17) gives a sufficient bound on the number of starts with this coverage. It includes three possible earlier failures and the separate case of persistent partners.
+
+Run `make check-ten-histories` to check the saved results, `make audit-ten-histories` for the independent single-step audit at 96, `make reproduce-ten-histories` for a fresh comparison of all 24 CSV files and `make ten-histories` for the paper.
+
 ## Sparse parity on Collatz histories
 
 [**Sparse parity on Collatz histories** · 27-page PDF](output/pdf/sparse-parity.pdf) · [Preregistration at a1f4c2d](https://github.com/johnjanik/ATG_Collatz/blob/a1f4c2dfcf858ee41450c7b620f4893f269d15fc/note/sparse-parity-preregistration.md) · [LaTeX](note/sparse-parity.tex) · [Data guide and seven tables](note/sparse-parity-data.md) · [Exact checks](src/check_sparse_parity.py) · [Rate certificates](src/sparse_parity_bounds.py)

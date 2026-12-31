@@ -1,0 +1,516 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Ten fixed Collatz histories},pdfsubject={Repeated changes of partners and a common arithmetic support bound}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Ten fixed Collatz histories}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/f2490c855af23893aa3467c5163873652dce952a}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\prior}{\paper{sparse-parity}{Sparse parity on Collatz histories}}
+\newcommand{\graph}{\paper{recurring-deficits}{Recurring multiplicity deficits}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\HI}{\mathcal H}
+\newcommand{\HH}{\mathcal I}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\newcommand{\base}{https://github.com/johnjanik/ATG_Collatz/blob/baeea2f4e4762d7e2567c3efa6d43c9619688e82}
+\newcommand{\prev}{\href{\base/experiments/companion-switching/switching.tex}{Changing companions}}
+\newcommand{\plan}{\href{\base/note/ten-histories-preregistration.md}{preregistration}}
+\newcommand{\art}[1]{\includegraphics[width=\linewidth,page=#1]{build/ten-histories/figures.pdf}}
+\newcommand{\Key}{\mathcal R}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\dd}{\delta}
+\newcommand{\Ga}{\gamma}
+\newcommand{\RR}{\mathcal U}
+
+\start{home}{Ten fixed Collatz histories}
+{\sffamily\large\color{teal}Which changes of partners can persist across prefixes?\par}
+
+At $m=96$ we found 17 high integer starts of one final weight for which the same comparison failed and then passed twice, with a different common partner each time. The example uses a restricted two-prefix test. Across both prefixes the maximum falls to six when we require at least half the partners to change at both steps.
+
+\boxtext{\textbf{The full population question remains open.} The finite example rules out a local argument using just the three comparisons in this model. It does not meet all hypotheses of the original graph. We prove a stronger necessary condition on that graph.}
+
+\hd{What a large population would force}
+Fix a high start with frequent changes. Apart from an exponentially small exceptional population, we can require all the following properties together.
+\begin{itemize}[leftmargin=1.45em,itemsep=3pt,topsep=3pt]
+\item One time separation and one failed comparison recur at linearly many transitions. Choose any $f=\ceil{10^{-11}m}$ of the positions selected on page 10.
+\item For this start, all but a fraction $2^{-f}$ of the lists of partners of that type, one per chosen transition, also work for nine other fixed high starts.
+\item Freeze the partners and nine anchors. There are at least $2^{0.0792m}$ choices for the tenth anchor that keep the entire configuration.
+\item Pick \emph{any five} positions among the ten starts and their changing partners. Their four signed differences recur on at least $2^{0.0296m}$ different earlier prefixes. Every copy extends to a complete configuration in the same family.
+\end{itemize}
+
+Both exceptions are exponentially small, one relative to $|S|$ and the other among the lists for a single start. We also retain exact middle-integer differences for pairs and impose simultaneous congruences on the full list. A separate case accounts for histories that mostly keep partners.
+
+\source{\hyperlink{notation}{Definitions}\quad / \quad\hyperlink{forecasts}{Forecasts}\quad / \quad\hyperlink{example}{Witness}\quad / \quad\hyperlink{main}{Theorem}\quad / \quad\hyperlink{population}{Open estimate}}
+
+\start{notation}{The integer histories}
+Let $\log=\log_2$, $\alpha=\log 3$, $n=2m$. For $2^m\le x<2^{m+1}$ iterate the shortcut
+\[
+ X_i=T^ix,\qquad
+ T(z)=\begin{cases}z/2& z\text{ even},\\(3z+1)/2&z\text{ odd}.\end{cases}
+\]
+Continue through 1. Let $W_j$ count odd inputs before time $j$ and set $s_j=\alpha W_j-j$. All votes are by starting integer. Equality of later integers never merges votes. Write
+\begin{equation}
+ \begin{split}
+ S&=\{x:\min_{0\le j\le n}s_j\ge0,\quad 5W_n<7m\},\qquad N=|S|,\\
+ Y&=X_n,\qquad Z=X_{2n},\qquad a_i=W_{n+i}-W_n,\\
+ k&=\ceil{(2/\alpha-0.7)n},\qquad B_m=\#\{x\in S:a_n\ge k\}.
+ \end{split} \label{eq:S}
+\end{equation}
+Call a start in this last count high. The target is $B_m/N\le 2^{-\eps m+o(m)}$ with some fixed $\eps>0$.
+
+\hd{Prefixes, lifts and phase}
+Put $t=\floor{3m/4}$ and $L=2^{m-t}$. A parity word $w$ of length $t$ fixes one residue $x_w$ in $[0,2^t)$. Indeed changing bit $i$ of the input flips the parity at $i$ while keeping earlier answers fixed. Write
+\[
+ x=x_w+2^t v,\quad L\le v<2L,\quad b_i=X_{n+i}\bmod 2.
+\]
+Use the actual bin
+\begin{equation}
+ q_i=\floor{8\{X_{n+i}/2-\omega_i v\}},\qquad
+ \omega_i=\frac{3^{W_{n+i}}}{2^{n+i+1-t}} . \label{eq:bin}
+\end{equation}
+Signed offsets will always be differences of $v$'s. Absolute gaps enter the arithmetic comparisons. A signed offset fixes the exact starting difference $2^t(v'-v)$ even when the prefix changes.
+
+\source{We use the conventions of \prev{}, pp.~2 and 5. All inputs to the counting argument are listed on \hyperlink{inputs}{page 8}.}
+
+\start{rules}{Which comparison failed?}
+\hd{The graph on the full population}
+Use the plus calculation of \prior{}, pp.~5--7. Its windows have boundaries $\floor{hm/50000}$ for $0\le h\le100000$. A state before query $i$ records $W_n,a_i$, the total mark count and the ordered earlier bits, bins and marks in this window. Retain all starts. A state with $a_i<0.55i$ is inactive. Active states smaller than $N2^{-0.0064m}$ mark automatically. Other active states with odd share above $55\%$ use the graph. Remaining states give no marks.
+
+Refine a state by $w,q_i$ to cells $D$. For each absolute gap $g>0$ sum the weights $2^{-\ceil{\log |D|}}$ over ordered pairs within cells. Denote this by $f(g)$ and the total by $M^\circ$. A gap has positive sign for equal parities, negative for opposite parities, determined by $\operatorname{sgn}\cos(2\pi\omega_i g)$ on represented gaps.
+
+\hd{Three tests in order}
+Use the matching of \graph{}, Theorem 6. Set $w_g=f(g)$ on positive gaps above $2^{0.071m}$ supported on more than $2^{0.534m}$ distinct prefixes, zero otherwise. A group $T$ has $S_0=2^{\ceil{0.04m}}$ gaps per sign. Let $P_T$ total its cut positive weights and $N_T$ its uncut negative weights. For a matched positive gap with $w_g>0$ the first failed test is the first true line below,
+\begin{equation}
+ \begin{array}{rl}
+ 1.& P_T-N_T\le 0.001(P_T+N_T),\\
+ 2.& w_g<0.001 M^\circ/L,\\
+ 3.& N_T/S_0\ge0.997w_g .
+ \end{array} \label{eq:fail}
+\end{equation}
+If none holds, the gap qualifies. In cells of size at least $2^{0.073m}$ join qualifying pairs and iteratively delete vertices below degree $10^{-4}|D|$. The remaining vertices receive graph marks. Their remaining neighbors are $\NN_i(x)$. All choices in matching are fixed in advance.
+
+\source{The common population normalization cancels from all three tests. A graph mark is distinct from an automatic mark. The local experiment below tests the comparisons before graph deletion.}
+
+\start{design}{A finite test with actual partners}
+The \plan{} at \texttt{baeea2f} preceded these calculations. The design uses $m=76,80,84$. The later $m=96$ extension and both half-replacement controls are exploratory. All four lengths would have only one query per nonempty window in the original rule.
+
+\hd{Two dense prefixes per length}
+Use the first $t$ bits all odd except at positions $(t-2,t-1)$ for prefix 0 or $(t-4,t-3)$ for prefix 1. Positions start at zero. Enumerate all $L$ lifts of each. Retain exactly $S$ with $W_n=t-2+\floor{(n-t)/2}$. Keep the two prefixes separate in the cells and pool their contributions to the weights.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $W_n$ & $k$ & Retained & Three-query anchors & High anchors\\
+\midrule
+76&102&86&84,944&170&20\\
+80&108&90&167,241&370&46\\
+84&113&95&324,145&1,066&80\\
+\midrule
+96&130&108&2,440,321&5,305&386\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Enlarge one window to three queries $0,1,2$. At $j$ prescribe $b_i=1,q_i=3$ only for $i<j$. Use \emph{all} its voters for the weights. An anchor follows these answers through 2. A partner for transition $j-1\to j$ follows them through $j$ and shares the prefix. Require the earlier gap to fail \eqref{eq:fail} at a specified line and pass all comparisons at $j$. Use the same failure line and the same ordered pair of partners for every anchor in an intersection.
+
+\boxtext[sky]{We require observed positive support on at least one prefix. We omit the full support cut, activity and majority gates, mark histories and graph deletions. We use exact matching groups and exact trajectories. The two-prefix counts cannot estimate a rate on $S$.}
+
+\source{The arithmetic matching and independent verification are on \hyperlink{audit}{page 18}. The prior small-shell test in \prev{} used raw companions only.}
+
+\start{forecasts}{The five registered forecasts}
+All five forecasts held at the three registered lengths. They were specified as deterministic comparisons. They have no significance level.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=6pt]
+\item \textbf{Voters and anchors.} All nine odd fractions lie between $45\%$ and $55\%$. The actual range was $48.52\%$ to $51.65\%$. The high anchor counts were 20, 46 and 80.
+\item \textbf{The first comparison dominates.} Its new edges exceed 100 and outnumber the other two combined at each transition. These are ordered anchor--partner incidences.
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Change & Group balance & Individual floor & Negative mean\\
+\midrule
+$0\to1$ &172,221&0&33,696\\
+$1\to2$ &11,148&0&2,078\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[leftmargin=1.6em,itemsep=6pt,start=3]
+\item \textbf{Ten unrestricted anchors.} At $m=84$ there were 13 ordered partner pairs for at least ten anchors of one color. All used the first comparison on prefix 1. The maximum was 12.
+\item \textbf{Ten high anchors of one final weight.} No pair attained ten over the six registered prefix families. The maximum was four.
+\item \textbf{High anchors without equal final weight.} At $m=84$ at least two had to coexist for one pair. Four did.
+\end{enumerate}
+
+\hd{Matching already removes many opportunities}
+The numbers of complete groups at queries $0,1,2$ were $(2707,160,0)$ at 76, $(7668,875,8)$ at 80 and $(19896,3265,297)$ at 84. At 76 the second transition was impossible in this design. We record unmatched gaps separately from explicit comparison failures.
+
+\source{The prediction in item 4 was specific to these lengths. Its extrapolation fails in the next experiment.}
+
+\start{example}{Seventeen high starts of one weight}
+\hd{An exploratory extension to $m=96$}
+In prefix 1 take $x=3836922767331586736127+2^{72}v$. The two partners have lifts
+\[
+             u_1=22{,}843{,}468,\qquad u_2=25{,}215{,}463 .
+\]
+There are 17 anchors with $W_{192}=130$ and $W_{384}=238$ for this pair. Thus $a_{192}=108=k$. For each, gap $|v-u_1|$ fails test 1 at 0 and passes all three at 1. Gap $|v-u_2|$ fails test 1 at 1 and passes all three at 2.
+
+\art{1}
+
+{\small\color{grayblue}Each row is the same anchor in both panels, in increasing lift order. The horizontal coordinate is $(P_T-N_T)/(P_T+N_T)$. Rust is earlier, teal later. The rule requires more than $0.1\%$. The reference line is zero.}
+
+Across all 34 changes the highest earlier balance was $-0.7518\%$ and the lowest later balance was $+0.2154\%$. The changes are genuine sign reversals. The membership of the matching group can change with the query.
+
+\source{The 17 exact triples $(x,Y,Z)$ and 68 matched groups are in \texttt{data/ten96}. The partners have continuation weights 93 and 102. They need not be high.}
+
+\start{half}{Which changes replace half the partners?}
+At $m=96$ the state odd shares at $0,1,2$ were $49.98\%$, $50.03\%$, $49.82\%$. None passes the full majority condition. We use the same local comparison graph as on page 4 and vary only which anchors are counted.
+
+\hd{Two exploratory controls}
+For an anchor let $d_j$ count all partners passing at $j$ in the prescribed path. Require $d_1,d_2>0$. The broad control requires at least half of each $d_j$ to have been absent earlier, including unmatched gaps. The stricter control requires at least half of each $d_j$ to have explicitly failed a comparison earlier. In both controls the two witnessing edges must still have the same first failed test. They never use unmatched gaps as evidence of a comparison failure.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\multicolumn{4}{c}{Maximum anchors for one partner pair and one failure type}\\
+\midrule
+Condition&All&High&High, same $W_{384}$\\
+\midrule
+Two changes&398&41&17\\
+Half absent earlier&100&14&6\\
+Half with explicit failures&68&12&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across the two prefixes 6,026 pairs supported at least ten high anchors of one final weight in the first row. None did in the other two rows. We optimize each entry separately. In the strict control 77 pairs still supported at least ten high anchors when the final weights could differ.
+
+\hd{How often does a partner pair extend to ten anchors?}
+Return to the first row and the group balance test. For each high anchor $x$ take every ordered pair of its new partners of this type. The two sets are disjoint since the common query would have to pass and fail. Count a pair once for $x$ if it also works for at least nine other high anchors of the same weight. For 187 of the 386 high anchors, at least one pair worked.
+
+Pooling anchor--list incidences, $62{,}825$ of $410{,}695{,}901$ extended, or $0.01530\%$. The largest fraction for a single anchor was $1{,}579/1{,}151{,}201$, or $0.1372\%$. For the negative mean test none of $3{,}920{,}215$ extended. The individual floor produced no lists. These are exploratory counts.
+
+\boxtext{The local example shows why forbidding two changes by gap comparisons alone is too strong. The conjunction of a majority, the full graph, half replacement, a linear number of transitions and a large population remains untested.}
+
+\source{The unrestricted columns allow either final side of the high cutoff. The exact terminal integer is always retained. Equal final weight does not mean equal terminal integer.}
+
+\start{inputs}{From marks to transitions}
+Return to the original graph on all of $S$. Use these project bounds, with
+$\nu=0.79193428$, $H=0.94995554$,
+\begin{align}
+ N&\ge 2^{\nu m-o(m)},\qquad \#\{w\text{ realized}\}\le2^{Ht+o(m)}, \label{eq:input}\\
+ \#\{x\text{ high}:\min_{j\le2n}s_j<-0.74m\}/N
+   &\le 2^{-0.00877m+o(m)},\\
+ \#\{x\text{ high}:g_n<\ceil{0.0137m}\}/N
+   &\le 2^{-8.4\cdot10^{-9}m+o(m)}. \label{eq:marks}
+\end{align}
+Here $g_n$ counts graph marks alone. Automatic marks remain in the records. At each graph mark the cell $D_j$ has size at least $2^{0.073m}$ and the vertex has at least $10^{-4}|D_j|$ neighbors.
+
+\hd{Lemma 1. Four disjoint types of witness}
+For successive graph marks $i<j$ of $x$ in one window, let type 0 consist of $\NN_i(x)\cap\NN_j(x)$. Among new neighbors at $j$ retain those matched at every earlier graph mark of $x$ in this window. Use type $c=1,2,3$ for their first failure in \eqref{eq:fail} at $i$. Write $K_{ij,c}(x)$ for these four sets.
+
+If at least half of $\NN_j(x)$ is new, some $c>0$ has $|K_{ij,c}(x)|\ge\beta|D_j|$, $\beta=10^{-5}$, for large $m$. Otherwise type 0 satisfies this bound.
+
+\textbf{Proof.} By the local lemma of \prev{}, p.~5, the excluded share is at most $2^{-0.00215m+o(m)}$. The record at $j$ fixes the earlier state, bin, bit and mark. Every supporting prefix at $j$ supports the same positive gap at $i$. Both endpoints survived at $i$. Omission from the matching costs at most $2^{0.07085m+o(m)}$ gaps per earlier query and two neighbors per gap. Thus the retained new edges must fail \eqref{eq:fail}. Divide their number by three. \done
+
+\source{\paper{continuation}{Signed changes}, Theorem 4 and Lemma 6, \prior{}, Lemma 3 and Corollary 8, and \graph{}, Theorem 6, are the asymptotic inputs.}
+
+\start{arrays}{A family of complete configurations}
+Fix a type $c$, one window, a lag $1\le\ell\le600$ and a set $J$ of
+$f=\ceil{10^{-11}m}$ later queries in that window. Call this a schedule. It is admissible for $x$ if at every $j\in J$, $i=j-\ell$ and $j$ are successive graph marks of $x$ in this window and $|K_{ij,c}(x)|\ge\beta|D_j|$. Write
+\[
+             \mathcal P(x)=\prod_{j\in J} K_{ij,c}(x)
+\]
+for its partner lists. Include lists with repetitions in this denominator.
+
+Use $i=j-\ell$ in products. A configuration has distinct starts in $S$ with one prefix $w$,
+\begin{equation}
+                 (x_1,\ldots,x_{10},(y_j)_{j\in J}). \label{eq:configuration}
+\end{equation}
+The ten anchors $x_a$ have the same $W_n,W_{2n}$, entrance counts and entire local record of bits, bins and marks. They stay above the height floor $-0.74m$ and have pairwise terminal separations at least $2^{0.53105m}$. Require an admissible schedule for all ten. Their cells $D_j$ are the same. Require
+\begin{equation}
+ C_j=\bigcap_{a=1}^{10}K_{ij,c}(x_a),\qquad
+ y_j\in C_j,\qquad \prod_{j\in J}\frac{|C_j|}{|D_j|}\ge 2^{-178f}. \label{eq:density}
+\end{equation}
+For $G=\{j\in J: |C_j|\ge2^{-200}|D_j|\}$ this forces $|G|\ge f/10$.
+
+\hd{What recurrence across prefixes means}
+The key consists of the schedule, $G$, the two common weights, entrance counts and complete anchor record. It excludes $w$. In an ordered selection of $q$ slots let $v_1,\ldots,v_q$ denote their lift indices in the selected order. Record the signed vector
+\[
+                        (v_2-v_1,\ldots,v_q-v_1).
+\]
+Its support is the number of different prefixes on which a configuration in the family has the same key and the same vector in those slots. The other offsets from $v_1$ must agree modulo $6^{48}$. Every copy must be complete and pass all tests.
+
+\boxtext[sky]{For example, select three anchors and two partners at two particular queries. A supporting prefix must supply all five lifts up to one translation, the seven remaining anchors and common partners at every remaining query.}
+
+\source{Arithmetic comparisons are always evaluated in the unaltered graph on $S$. Removing configurations never recomputes a mark.}
+
+\start{main}{What repeated changes would force}
+\hd{Theorem 2. Simultaneous recurrence and replacement}
+Take any set $A$ of high starts. Except for at most
+\begin{equation}
+                         N2^{-0.00006m+o(m)} \label{eq:error}
+\end{equation}
+of them, each $x\in A$ has the following property for \emph{every} admissible schedule. At most a fraction $2^{-f}$ of $\mathcal P(x)$ fails to extend to a configuration in a family as below, with $x_1=x$ and that very list of partners. All ten anchors belong to $A$.
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=4pt]
+\item Freeze the key, prefix and every slot but one. There are at least $2^{0.0792m}$ possible values of that slot in the family. This applies to each anchor \emph{and} each partner.
+\item For each configuration, every selection of $q$ slots has support on at least $2^{b_qm}$ prefixes in the family, including the residues of all other offsets, with
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$q$&2&3&4&5\\
+\midrule
+$b_q$&0.5417&0.3710&0.2003&0.0296\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item The simultaneous modular and middle-integer requirements on \hyperlink{mixed}{pages 15--16} also hold in the same family.
+\end{enumerate}
+
+\hd{When schedules exist}
+With $0.0068m$ or more successive within-window graph transitions having at least half new neighbors, there are at least $\ceil{3f/2}$ such positions in one window with a common lag and type $c>0$ from Lemma 1. \emph{Every} $f$-subset gives an admissible schedule. One may count only adjacent queries. With that many transitions having fewer than half new neighbors, the analogous conclusion holds for type 0.
+
+\boxtext{The list is fixed before finding the other nine anchors. The nine must work across the entire schedule. Different lists can have different completions.}
+
+\source{The bound holds for each choice of $A$. Its exceptional set may depend on $A$. The theorem does not give a lower bound on the number of starts with such a schedule.}
+
+\start{labels}{Selecting a record at a controlled cost}
+\hd{Proof of Theorem 2, part 1}
+First check the supply of schedules. Within each window sum the distances of successive graph marks. These intervals have disjoint interiors, so across all windows the sum is at most $2m$. At most $2m/601$ transitions have lag greater than 600. For each remaining transition of the requested kind choose a type with the degree in Lemma 1. One window, lag and type contains at least
+\[
+               \frac{(0.0068-2/601)m}{100000\cdot600\cdot3}
+                          > 1.9\cdot10^{-11}m
+\]
+such positions. This exceeds $\ceil{3f/2}$ for large $m$. Adjacency needs no lag discard.
+
+\hd{Choose an obstruction separately for each start}
+Call a list bad for $x$ at a schedule if no family in the statement using anchors in $A$ realizes it there with $x_1=x$. Take every $x\in A$ violating the claimed list bound. Remove those below the height floor at the cost on page 8. For each remaining start choose one offending schedule. Let $B(x)\subseteq\mathcal P(x)$ denote its bad lists, so $|B(x)|>2^{-f}|\mathcal P(x)|$. These sets can depend on the whole integer history.
+
+\hd{Record size}
+Group by prefix and the key on page 9 without $G$. A window has $h\le\ceil{m/50000}$ positions. Its complete record has at most $O(h)2^{3h}$ possibilities, using the phase count of \prev{}, p.~7. Indeed for bits $\beta_j$ and preceding local weight $A_j$, the bin functions of one phase have frequencies $C_j=2^{h-1-j}3^{A_j}$. They change on grids of total size at most $8\sum C_j$. For each $j$ the sum of $C_j$ over all bit strings is $2^{2h-1}$. Mark flags cost another $h$ bits.
+
+Encoding $J$ adds at most $h$ bits. All counts and indices cost $o(m)$. Discard groups of size $M<2^{\lambda m}$, $\lambda=0.0793$. The total discarded is at most
+\begin{equation}
+ 2^{(0.75H+4/50000+\lambda)m+o(m)}
+             \le N2^{-0.00006m+o(m)} . \label{eq:small}
+\end{equation}
+Every remaining group lies inside a single cell $D_j$ at every $j\in J$. In particular $|D_j|\ge M$.
+
+\source{For any fixed transition threshold $\rho m$ use lag bound $b=\ceil{4/\rho}$ and $f=\ceil{m\min(10^{-11},\rho/(1200000b))}$. At least $\rho m/2$ transitions remain before pigeonholing.}
+
+\start{draws}{Holding ten histories fixed}
+\hd{Part 2. Draw one whole list first}
+In one remaining group of size $M$, draw $y$ uniformly from $\prod_{j\in J}D_j$. For each start in the group,
+\[
+           \Pr_y(y\in B(x))> 2^{-f}\prod_{j\in J}
+           \frac{|K_{ij,c}(x)|}{|D_j|}\ge(\beta/2)^f .
+\]
+Next draw ten anchors independently with replacement from the group. Put $p_y=\Pr_x(y\in B(x))$. Jensen's inequality gives
+\begin{equation}
+ \Pr(y\in B(x_a)\text{ for all }a)
+  =\mathbb E_y p_y^{10}\ge (\mathbb E_y p_y)^{10}
+  \ge (\beta/2)^{10f}\ge 2^{-177f}. \label{eq:Jensen}
+\end{equation}
+We count lists in the actual cells. This step needs no independence among votes, gaps or tests along the integer histories.
+
+If the product in \eqref{eq:density} is too small, the probability of a common list, given the ten anchors, is below $2^{-178f}$. Discard such outcomes. All coincidences among the $10+f$ entries have probability $O(m^2/M)$ since $|D_j|\ge M$. Keep only distinct outcomes satisfying the event in \eqref{eq:Jensen} and \eqref{eq:density}. Their original probability is at least $2^{-178f}$ for large $m$.
+
+\hd{Exact terminal check}
+Iterating the branches gives
+\begin{equation}
+ X_b=2^{s_b}(x+E_b),\qquad
+ E_b=\frac13\sum_{\substack{0\le d<b\\X_d\ {\rm odd}}}2^{-s_d}.
+ \label{eq:end}
+\end{equation}
+For anchors $0\le E_{2n}\le(4m/3)2^{0.74m}=o(2^t)$. They have the same total weight. High weight and survival give $s_{2n}\ge(2-1.4\alpha)m$. Thus two different anchors with offset $d$ have
+\[
+ |Z'-Z|\ge 2^{(2.75-1.4\alpha)m-O(1)}|d|\ge 2^{0.53105m}.
+\]
+In fact rounding $(Z'-Z)/2^{s_{2n}+t}$ recovers $d$ exactly for large $m$.
+
+\source{The high-weight test is used for the separation estimate after computing the graph. This argument never predicts a parity conditional on reaching the final weight.}
+
+\start{projection}{The cost of specifying a pattern}
+\hd{Part 3. A uniform mass bound}
+Give each preliminary group mass $M/N$, then use the draws of page 12, discarding unsuccessful outcomes without renormalizing. The label is the key on page 9. At a fixed label and prefix there is only one preliminary group. Its size $M$ was measured before any deletions.
+
+For a fixed choice of reference, count labels and the residues of all other offsets modulo $6^{48}$ together. The record and schedule cost $4h+o(m)$ bits, $G$ costs at most $f$ bits and there are $9+f$ other offsets. Thus the number of codes excluding the prefix is at most
+\begin{equation}
+          2^{4h+f+48(9+f)\log 6+o(m)}
+          \le 2^{0.0001m+o(m)}. \label{eq:key}
+\end{equation}
+
+Fix $q\ge2$ slots and all their exact signed offsets. The mass in this code and prefix realizing them is at most
+\begin{equation}
+               \frac{M}{N} M^{-(q-1)} .
+               \label{eq:atom}
+\end{equation}
+Before any restrictions the slots are independent uniform draws on sets of size at least $M$. Expose the first selected slot. The $q-1$ other values are then prescribed. The restrictions can only reduce this mass.
+
+\hd{When a pattern becomes rare}
+Delete all remaining configurations with a specified projection if its support among current configurations drops below $2^{bm}$. Such a deletion can occur only once per code and projection value. There are polynomially many choices of slots for fixed $q$ and at most $(2L)^{q-1}$ possible signed vectors. From \eqref{eq:atom}, the total mass ever lost to this test is at most
+\begin{equation}
+  2^{[0.0001+(q-1)/4+b-(q-2)\lambda-\nu]m+o(m)} .
+ \label{eq:cost}
+\end{equation}
+For all four thresholds on page 10 the exponent is $-0.00013428$. Each surviving copy has to remain in the very same collection.
+
+\source{The exponent uses $M^{2-q}$, including the original weight $M/N$. Charging one full label mass to each occurrence would lose the bound.}
+
+\start{deletion}{Keeping the other slots unchanged}
+\hd{Part 4. Replacement tests}
+In addition to the projection deletions, delete any current fiber of size less than $2^{0.0792m}$ obtained by fixing every slot except one, with prefix and key fixed. This includes replacing an anchor whose change affects every $C_j$.
+
+For one preliminary group and one slot, freeze all other entries of the original random array. The remaining entry is uniform over at least $M$ possibilities before any tests. For each possible $G$ we remove fewer than $2^{0.0792m}$ entries by this fiber test over the entire process. There are at most $2^f$ choices of $G$. Thus the conditional mass removed per slot is at most
+\begin{equation}
+      2^f 2^{0.0792m}/M
+       \le 2^{f-0.0001m}.
+       \label{eq:replace}
+\end{equation}
+Average over the other entries. Sum over $10+f$ slots and multiply by the original group masses, whose sum is at most one.
+
+\boxtext[sky]{In particular, fixing nine anchors and the actual partner at every selected transition still leaves exponentially many choices for the tenth anchor. All those choices must pass the same signed comparisons against the frozen partners.}
+
+\hd{Why iteration is valid}
+Alternate all deletion tests, including the refinements on the next two pages, until no test applies. The sets are finite and only shrink. Each charge concerns the original measure of a fiber when that fiber is first removed. No new conditional distribution is needed after removal.
+
+\hd{How many completions does one list force?}
+Once a list extends, keep it and $x_1=x$ fixed. Replace anchor slots 2 through 10 in order. At each step every choice remains in the family. The first differing choice gives a different final tuple. Hence each extending list has at least $2^{9\cdot0.0792m}=2^{0.7128m}$ ordered completions.
+
+Thus for any $x$ and schedule satisfying Theorem 2's list conclusion,
+\[
+ \sum_{\mathbf z}\prod_{j\in J}
+   \frac{|C_j(x,\mathbf z)|}{|K_{ij,c}(x)|}
+       \ \ge\ (1-2^{-f})\,2^{0.7128m}.
+\]
+Sum over ordered choices $\mathbf z$ of nine other anchors in $A$ satisfying the anchor conditions on page 9. The product counts the fraction of all lists shared by that fixed tuple, allowing repeats. It upper bounds the fraction extending through the tuple. The inequality follows by counting list--tuple incidences.
+
+\source{A replacement must remain in the family. There is no assertion that several slots can be replaced independently by arbitrary members of their individual fibers.}
+
+\start{mixed}{Following all the other positions}
+\hd{Part 5. Joint arithmetic across the full list}
+Take the first selected slot as reference. Besides the $q-1$ exact differences, record the offsets of any $k'$ additional slots modulo $Q=6^{\ceil{m/100}}$. Keep the offsets of \emph{every remaining slot} modulo $6^{48}$ as before. Keep these conditions simultaneously within each supporting copy. Each of the following tests is imposed on the same family.
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Exact slots $q$ & Extra slots $k'$ & Support exponent $b$ & Further condition\\
+\midrule
+2&20&0.022&None\\
+4&6&0.042&None\\
+2&10&0.061&Exact $Y$ difference of the pair\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\art{2}
+
+{\small\color{grayblue}Example for the first line. Each row is a complete copy on a different prefix. The first anchor supplies the reference and a chosen partner gives an exact offset. The other nine anchors and eleven partners have the growing modulus. All further partners have the fixed modulus.}
+
+For sufficiently large $m$ there are enough slots to make every indicated choice. The cost added to the exponent in \eqref{eq:cost} by residues is at most
+\begin{equation}
+             (\log 6)\,\frac{k'}{100}.
+ \label{eq:digits}
+\end{equation}
+The fixed modulus is already in \eqref{eq:key}. The distinguished slots have polynomially many choices. For the first and second rows the resulting exponents are below $-0.0003$. This is a bound by enumeration of possible codes. No independence or uniformity of residues is assumed.
+
+\source{For instance take all four exact slots and the six further slots from the ten anchors. Every remaining partner must still recur in its assigned residue at the correct time. Distinct choices of projections may have different supporting prefixes.}
+
+\start{middle}{The middle integers and completion of proof}
+All slots have the same $W_n$ because each partner shares a state with the anchors. For fixed signed lift difference $d$, equation \eqref{eq:end} gives
+\begin{equation}
+      |Y'-Y-2^{s_n+t}d|\le (n/3)2^{s_n},\qquad
+      0\le s_n < (1.4\alpha-2)m<0.219m. \label{eq:middle}
+\end{equation}
+In particular the lift offset is exactly recoverable by rounding. Recording the \emph{integer} difference $Y'-Y$ itself costs at most $0.219m+o(m)$ additional bits. Add $0.219$ to \eqref{eq:cost} and \eqref{eq:digits} in the third line of the table. The combined exponent is below $-0.0003$. This proves the simultaneous mixed tests.
+
+\hd{Completion of Theorem 2}
+Let $R$ count the offending starts remaining after the height and small-group exclusions. The successful arrays have mass at least $(R/N)2^{-178f}$. By \eqref{eq:cost}, \eqref{eq:replace} and the mixed tests, all deletions together cost at most $2^{-0.0001m+f+o(m)}$.
+
+Nothing can remain. Otherwise the surviving arrays with any one key form a family as in the theorem. Each surviving list would then extend for its first anchor in $A$, contradicting its membership in $B(x_1)$. Consequently
+\[
+             R/N\le 2^{-0.0001m+179f+o(m)}
+                       \le 2^{-0.00006m+o(m)}.
+\]
+Adding back the exclusions proves \eqref{eq:error}. \done
+
+\hd{Corollary 3. When all ten can be fixed exactly}
+On lengths with $N\ge2^{0.885m}$, the same result holds with all nine anchor offsets exact and all partner offsets fixed modulo $6^{48}$ on at least $2^{0.010m}$ prefixes. Use $\nu=0.885$, $\lambda=0.1723$ and $q=10$ in \eqref{eq:small} and \eqref{eq:cost}. The partner residues are already included in \eqref{eq:key}. Both exponents beat the required saving. The larger $N$ bound has not been established in general.
+
+\source{Neither the endpoint rounding nor the extra hypothesis in Corollary 3 gives an upper bound on the number of such families.}
+
+\start{population}{The population still to be bounded}
+\hd{A sufficient estimate without a final high cutoff}
+For each type $c$ start with all arrays on page 9, using all of $S$ without a high cutoff or a half-replacement threshold. Iterate the replacement and support deletions on pages 10 and 15. Every feasible family survives that iteration by induction.
+
+Let $U_c$ count starts $x$ with at least $\ceil{3f/2}$ positions of one window and lag such that for \emph{every} $f$-subset $J$ of those positions the schedule of type $c$ is admissible and at least a fraction $1-2^{-f}$ of $\mathcal P(x)$ occurs with $x_1=x$ in the surviving arrays at that schedule.
+
+If $T_m$ counts high starts with at least $0.0068m$ half-new transitions, Theorem 2 gives
+\begin{equation}
+ \frac{T_m}{N}\le 2^{-0.00006m+o(m)}+
+                  \frac{U_1+U_2+U_3}{N}. \label{eq:turnover}
+\end{equation}
+By \eqref{eq:marks}, outside the stated exception each high row has at least $0.0137m-100000$ successive transitions inside windows. For sufficiently large $m$ this exceeds $2\cdot0.0068m$. Thus high starts outside both this exception and $T_m$ fall under the persistent case of Theorem 2. Hence
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{B_m}{N}\le 2^{-8.4\cdot10^{-9}m+o(m)}
+              +\frac{U_0+U_1+U_2+U_3}{N}.} \label{eq:target}
+\end{equation}
+
+\boxtext{The open estimate is $\sum_c U_c\le N2^{-\eps m+o(m)}$ for some $\eps>0$. This would suffice for exponential decay. We have not proved this estimate or its necessity. The $U_c$ may include low continuations.}
+
+\hd{A necessary test on just two positions}
+For $f\ge2$ take \emph{any two} positions in a pool counted by $U_c$. At least a fraction $1-2^{-f}$ of their ordered partner pairs must have $2^{0.7128m}$ or more ordered completions by nine other anchors of the same record and weights, working at both positions. Indeed include the pair in one schedule. Any partner pair with fewer completions rules out every list containing it by page 14. Its proportion is unchanged when the other coordinates are added. Thus counting starts admitting a pool that passes this simpler test would give an upper bound on $U_c$.
+
+\hd{Where the argument loses information}
+The projection bound counts the number of possible patterns. It does not bound how often the true weighted comparisons support a popular pattern. At $q=6$ the available support exponent in \eqref{eq:cost} before any saving is already negative. Counting one more exact slot by this method alone does not close the gap. Even a complete solution of \eqref{eq:turnover} would leave $U_0$.
+
+\source{The repeated local sign changes on page 6 and the arithmetic recurrence required on page 15 are distinct statements. The local coverage on page 7 does not estimate the right side of \eqref{eq:target}. At $m=96$ even $f$ is only one.}
+
+\start{audit}{Reproduction and independent checks}
+\hd{The three arithmetic matchings}
+At query $j=0,1,2$ let $z=\{3^{W_n}v/2^{n+j+1-t}\}$. Earlier odd answers in bin 3 require the earlier multiples $2^{j-i}3^i z$ modulo one to lie in $(0,1/8]$. The current grid has mesh $w_*=1/(8\cdot3^j)$. At zero there are eight intervals of this width. At 1 the earlier test allows $(0,1/16]$ and its half-turn translate. At 2 both earlier tests allow $(0,1/48]$ and its half-turn translate. Splitting at the current grid leaves two intervals each of widths $w_*$ and $w_*/2$ at 1 and 2.
+
+Let $d$ be the displacement of $3^{W_n}g/2^{n+j+1-t}$ from the nearest half-integer. For $x=w_*-|d|>0$ the overlap sum is $8x$ at 0 and $2(x+\max(0,x-w_*/2))$ later. Use the dyadic partitions, valuations, units modulo 36 and rank lists specified in the \plan{}. Every block has 16 gaps per side. The data keep the common weight multiplier $L$.
+
+\hd{Checks}
+The two intersection implementations agree on the registered table. At 84 the direct pair loops and an exact polynomial autocorrelation agree on all gap weights, matching groups and codes. At 96 a separate single-step audit screened every lift, recomputed all retained endpoints and directly counted the 2,176 gap entries in the example. A Python check reconstructs the ranks from the arithmetic progressions and verifies all 68 outcomes.
+
+\begin{center}\small\ttfamily
+make check-ten-histories\qquad make audit-ten-histories\\[4pt]
+make reproduce-ten-histories\qquad make ten-histories
+\end{center}
+The data guide describes the tables and assumptions. The proofs use the project results named on page 8, pinned to revision \texttt{f2490c8}. The preceding note was archived at \texttt{e653769}. The new forecasts were pushed at \texttt{baeea2f} before the scans.
+
+\source{\hyperlink{home}{Overview}\quad / \quad\hyperlink{example}{Numerical example}\quad / \quad\hyperlink{main}{Theorem 2}\quad / \quad\hyperlink{population}{Open estimate}}
+\end{document}
