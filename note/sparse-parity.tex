@@ -1,0 +1,724 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Sparse parity on Collatz histories},pdfsubject={Graph recurrence and signed correlations at the exact quotient}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.12}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Sparse parity on Collatz histories}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/e3104239a151d9e35af41ece173f8b4ff85f603a}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\fig}[1]{\par\includegraphics[page=#1,width=\linewidth]{build/sparse-parity/figures.pdf}\par}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\score}{\mathcal D}
+\newcommand{\amp}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/a1f4c2dfcf858ee41450c7b620f4893f269d15fc/note/sparse-parity-preregistration.md}{preregistration}}
+\newcommand{\rev}{\paper{post-mark}{the signed drift paper}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\eprint}{\href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/sparse-parity-data.md}{data guide}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\newcommand{\john}{\paper{johnson}{Johnson spaces and Collatz pairs}}
+\newcommand{\defi}{\paper{recurring-deficits}{Recurring multiplicity deficits}}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bst}{b_*}
+\newcommand{\deltao}{\delta_0}
+
+\start{overview}{Sparse parity on Collatz histories}
+{\sffamily\large\color{teal}How often must an exceptional history have matching companions?\par}
+
+Equation (25) on page 22 of \john{} asks for a small signed average over sets of scattered bits. We prove an exponential saving on the part carried by histories with few recurring arithmetic imbalances. We also identify a loss in the test itself.
+
+\boxtext{\textbf{Main bound.} Outside histories with at least $0.008m$ graph marks in the relevant direction, the absolute contribution to the signed average, divided by $0.115^j$, is at most $2^{-0.000021m+o(m)}$. A sharper normalization raises this cutoff to $0.0105m$. High rows themselves require $0.0137m$ marks up to an exponentially small exception.}
+
+\fig{1}
+
+The two parity bounds run separate tests for excess ones and excess zeros. Each uses the actual integer multiplicities. The high-row bound also holds for the original 2,000 windows. The graph and its time resolution are specified on \hyperlink{graph}{page 5}.
+
+\hd{What is still missing}
+\textbf{Exponential decay of $B_m/|S|$ remains open.} The estimate leaves rows with frequent graph marks. The even degree also rewards strongly biased low weights. A second test uses several sparse degrees to remove that cost. Its remaining signed sum appears on \hyperlink{open}{the last page}.
+
+All five forecasts in the \pre{} held. There were 2,444,406 eligible starts in the small census. At the prescribed positive degrees there were zero hits in both extreme tails. This limits what they can say about exceptional rows.
+
+\source{\hyperlink{notation}{Equation (25)}\quad / \quad\hyperlink{main}{Main estimate}\quad / \quad\hyperlink{hahn}{One-sided test}\quad / \quad\hyperlink{census}{Experiments}\quad / \quad\hyperlink{open}{Open question}}
+
+\start{notation}{The test on every eligible integer}
+Use binary logarithms except for $\ln$. On $2^m\le x<2^{m+1}$ iterate $T(x)=x/2$ on even inputs and $(3x+1)/2$ on odd inputs. Continue through 1. Write $X_i=T^i x$, $W_i=\sum_{r<i}(X_r\bmod 2)$, $\alpha=\log 3$, $s_i=\alpha W_i-i$, $n=2m$ and
+\[
+ S=\{x:\min_{0\le i\le n}s_i\ge0,\ 5W_n<7m\},\qquad N=|S|.
+\]
+The exact middle and terminal values are $Y=X_n$ and $Z=X_{2n}$. Let $b_i=X_{n+i}\bmod2$, $a_i=W_{n+i}-W_n$, $a=a_n$ and
+\begin{equation}
+ \theta=2/\alpha-0.7,\qquad k=\ceil{\theta n},\qquad
+ B_m=\#\{x\in S:a\ge k\}. \label{eq:high}
+\end{equation}
+Here $\theta=0.5618595071\ldots$. Write $\E$ for the average over $S$. Starts keep their separate votes after a merger. We use the project bounds $2^{0.79193428m-o(m)}\le N\le2^{0.933472m}$.
+
+\hd{Questions about scattered bits}
+With $I\subseteq\{0,\ldots,n-1\}$ put $c(I)=\E(-1)^{\sum_{i\in I} b_i}$. At degree $d$ the mean over all selectors is
+\begin{equation}
+ C_d=\binom nd^{-1}\sum_{|I|=d}c(I)=\E p_d(a),\quad
+ p_d(a)=\frac{[v^d](1-v)^a(1+v)^{n-a}}{\binom nd}. \label{eq:score}
+\end{equation}
+Expanding the numerator proves the equality row by row. No estimate on individual questions follows by replacing them with their mean.
+
+Take $\deltao=0.001$ and $j=2\floor{n/2000}$. With $b_0=-\deltao\log(0.115)=0.003120294233\ldots$, the previous Theorem 15 gives
+\begin{equation}
+ \frac{B_m}{N}\le0.115^{-j}\big(\pos{C_j}+2^{-0.004225n+o(n)}\big).
+ \label{eq:given}
+\end{equation}
+The denominator is $2^{-b_0n+O(1)}$. Throughout, decay means an upper bound $2^{-\epsilon m}$ eventually for some fixed $\epsilon>0$.
+
+\source{\john{}, pp.~21--22\quad / \quad\paper{continuation}{Signed changes, Thm.~4}\quad / \quad\paper{four-block}{Four-block bound, Thm.~2}}
+
+\start{profile}{The exact cost of a continuation weight}
+Put $s=|1-2a/n|$ and $\mu=2\theta-1$. The even degree gives $p_j(n-a)=p_j(a)$. On $0.064\le s\le1$ define
+\begin{equation}
+ v(t,s)=\frac{s+\sqrt{s^2-4t(1-t)}}{2(1-t)},\qquad
+ b(s)=-\int_0^{\deltao}\log v(t,s)\,dt. \label{eq:b}
+\end{equation}
+
+\hd{Theorem 1. Uniform exponential profile}
+Uniformly in the indicated range, $p_j(a)=2^{-n b(s)+O(1)}$ and is positive. For $s<0.064$ one has $|p_j(a)|\le 2^{-0.004225n+o(n)}$.
+
+\textbf{Proof.} Reflect to $a\le n/2$. Differentiating the generating function gives $p_0=1$, $p_1=s$ and $(n-i)p_{i+1}=ns p_i-i p_{i-1}$. For $R_i=p_i/p_{i-1}$ this reads
+\[
+ R_{i+1}=f_{i/n}(R_i),\qquad f_t(r)=\frac{s-t/r}{1-t}.
+\]
+The larger fixed point is $v(t,s)$. It lies in $[0.032,1]$. The discriminant is at least $0.0001$ and
+\[
+ \partial_t v=\frac{v^2-1}{2(1-t)v-s}\le0 .
+\]
+Starting from $R_1=v(0,s)$, monotonicity of $f_t$ gives $R_{i+1}\ge v(i/n,s)$. On these arguments $f_t'$ is bounded by $0.001/(0.999\cdot0.032^2)<1$. Since $\partial_t v$ is uniformly bounded, summing the geometric errors gives $R_{i+1}=v(i/n,s)+O(1/n)$. The sum of logarithms differs from the integral times $n$ by $O(1)$, including rounding of $j$.
+
+On the fair binary cube distinct selector signs are orthogonal, so $\sum_a 2^{-n}\binom na p_j(a)^2=1/\binom nj$. Retain one term and use Stirling. The rate is at least $(h(0.532)+h(\deltao)-1)/2>0.004225$ up to $o(1)$, with $h$ binary entropy. \done
+
+\source{The central estimate is Lemma 14 of \john{}. The ratio argument gives the full exterior exponent.}
+
+\start{sharp}{A sharper rate and a linear majorant}
+Set $z_s=\deltao/((1-\deltao)v(\deltao,s))$. Equivalently this is the smaller root of $(1-\deltao)z^2-sz+\deltao=0$. Then
+\begin{equation}
+ b(s)=h(\deltao)-\tfrac{1+s}{2}\log(1+z_s)
+ -\tfrac{1-s}{2}\log(1-z_s)+\deltao\log z_s . \label{eq:saddle}
+\end{equation}
+Indeed the derivative in $z$ vanishes at the root. Varying the upper endpoint $\deltao$ gives derivative $-\log v(\deltao,s)$, with value zero for the expression at endpoint zero by continuity. Thus $b'(s)=-\tfrac12\log((1+z_s)/(1-z_s))$. Since $z_s$ decreases, $b$ is decreasing and convex.
+
+\fig{2}
+
+\hd{Corollary 2. Two consequences of the profile}
+Let $\bst=b(\mu)=0.003064698329\ldots$, $w_*=2z_\mu/(1-z_\mu)=0.017538524801\ldots$ and $A=\max(a,n-a)$. On $s\ge0.064$ the tangent gives
+\begin{equation}
+  p_j(a)\le 2^{-n\bst+O(1)}(1+w_*)^{A-\theta n}.
+  \label{eq:tangent}
+\end{equation}
+On $a\ge k$ we have $p_j(a)\ge 2^{-n\bst-O(1)}$. Thus \eqref{eq:given} holds with $2^{n\bst+O(1)}$ replacing $0.115^{-j}$. Failure of decay forces at least $2^{0.01668611m-o(m)}$ selectors with $c(I)\ge2^{-2\bst m-o(m)}$ on a subsequence. Indeed $C_j\ge2^{-n\bst-o(n)}$ there, and at least a fraction $C_j/2$ of the selectors reach $C_j/2$ since $c(I)\le1$. \done
+
+\source{The slope in \eqref{eq:tangent} determines the exponential moment needed in the graph estimate.}
+
+\start{graph}{Two directions on the same integers}
+Run two deterministic calculations on $S$. In the plus calculation a vote is $d_i=b_i$, in the minus calculation it is $d_i=1-b_i$. Write $A_i=\sum_{l<i}d_l$, $p=0.55$. The plus calculation runs to $n$. In the minus calculation stop a row at the first cut $i$ with $s_{n+i}<-0.74m$, or at $n$ if earlier cuts pass. Include a crossing at $n$ as a drop. No later bit selects earlier voters.
+
+\hd{How a graph mark is earned}
+Use \paper{paths-review}{the online rule}, with 100,000 windows bounded by $\floor{hm/50000}$, and small-state threshold $N2^{-0.0064m}$. At query $i$, group live rows by $W_n,a_i$, total earlier marks $c_i$, and the ordered earlier bits, bins and marks in the window. Reset only this local record at a boundary.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=2pt]
+\item A state with $A_i<pi$ is inactive and gets no mark. A small active state marks everyone automatically. In any other active state with mean vote $\pi\le p$, give no marks.
+\item Otherwise apply the signed gap groups, qualifying tests and graph deletions of \defi{}, pp.~15--20, on this state. Use the original parity bits for all arithmetic. Both directions agree on which pairs have equal bits. Each remaining vertex gets a graph mark. Fix all tie choices in advance.
+\item Add the mark $I_i$ to $c_i$ and read the new state. Write $g_i$ for the number of graph marks alone before $i$, with $g_0=c_0=0$. Only $c_i$ is used in forming the state.
+\end{enumerate}
+
+The shorter windows make the total automatic cost small enough even after dividing by $0.115^j$. The original 2,000 windows and threshold $N2^{-0.0055m}$ will also be used, separately, for the plus direction alone.
+
+\boxtext[sky]{A graph mark certifies many equal-parity companions in the same cell after a comparison with translated opposite-parity gaps. Automatic marks give no such certificate. The two calculations may assign different marks to a start.}
+
+\source{\hyperlink{cells}{Local input}\quad / \quad\hyperlink{penalty}{New cell inequality}\quad / \quad\hyperlink{stopping}{Costs of stopping and automatic marks}}
+
+\start{cells}{The arithmetic input to the graph}
+Put $t=\floor{3m/4}$, $L=2^{m-t}$ and $x=x_w+2^t v$ where the first $t$ parities $w$ determine $0\le x_w<2^t$ and $L\le v<2L$. At absolute time $b=n+i$ put $\omega=3^{W_b}/2^{b+1-t}$ and $q_i=\floor{8\{X_b/2-\omega v\}}$. Refine the state by $(w,q_i)$ into cells $D$ of size $z_D$. Two members of a cell agree in parity precisely for a positive gap, with sign $\operatorname{sgn}\cos(2\pi\omega |v-v'|)$.
+
+\hd{Lemma 3. Surviving directed edges}
+In a large active state of size $z$ with $\pi>p$, write $\E_z$ for the row average and
+\[
+ \lambda_D=2^{-\ceil{\log z_D}},\quad U=\lambda_D z_D,\quad
+ V=2\Pr_D(d_i=1)-1 .
+\]
+Give a directed edge in $D$ weight $\lambda_D/z$. Then the weight $R$ left after graph deletions satisfies, uniformly,
+\begin{equation}
+ R\ge \E_z[U(V^2-0.005)]-0.0002-o(1). \label{eq:local}
+\end{equation}
+
+\textbf{Proof.} We detail the transfer of \defi{}, Theorem 6 and Lemma 8. Including diagonals, signed and total ordered pair weights are $\E_z UV^2$ and $\E_z U$. At window offset $h$ the joint frequency has log at least $s_b+t-\alpha h-1$. For minus voters still live this is $\ge0.009m-O(1)$. For active plus voters $s_b\ge(\alpha p-1)i$, sufficient even for the original windows. The denominator exponent is $\ge1.25m-O(1)$. Thus the same discrepancy and gap grouping apply. A stopped state uses only its actual remaining rows.
+
+There are at most $8\cdot 2^{0.94995554t+o(m)}$ cells by first-word survival. Before rescaling by $N/z$, the costs of diagonals, cells smaller than $2^{0.073m}$, short gaps, lost candidates and low prefix support are bounded by
+\[
+ O\big(2^{0.94995554t+0.073m+o(m)}+L2^{0.534m}\big)/N .
+\]
+Both decay exponents exceed $0.0064$. The loss is therefore $o(1)$ on the state.
+
+\source{The gap groups omit at most $2^{0.07085m+o(m)}$ candidates per record. The exact rule and completion of the proof follow.}
+
+\start{penalty}{Charging edges to their two endpoints}
+\textbf{Completion of Lemma 3.} The groups have $2^{\ceil{0.04m}}$ gaps of each sign, matched by size, valuations, unit and phase as in Theorem 6 cited above. On positives use the length and support cuts of that theorem's application in Lemma 8. Require group excess above $0.001$ times total weight, individual positive weight at least $0.001$ times total off-diagonal weight divided by $L$, and mean negative weight below $0.997$ times that positive weight. Failures cost at most $0.001,0.001,0.003$ times total weight respectively, by distributing the negative mass equally. Delete vertices with current degree below $0.0001z_D$. At most $0.0002$ directed mass is lost. This proves \eqref{eq:local}. \done
+
+\hd{Theorem 4. A mark penalty of 1.725}
+For every active state and all sufficiently large $m$,
+\begin{equation}
+             \E_z(d_i-1.725 I_i)\le p. \label{eq:pen}
+\end{equation}
+\textbf{Proof.} Only the graph case needs work. Within a cell let $q_+,q_-$ be the fractions of all vertices marked with vote one and zero respectively. Endpoints of every surviving edge are marked with the same vote. Hence $R\le\E_z U(q_+^2+q_-^2)$. For $T=1/6$, $\beta=0.575$, use
+\begin{equation}
+ U(q_+^2+q_-^2-V^2+0.005)+TV-T^2/2-0.0025
+       \le \beta(q_++q_-). \label{eq:rect}
+\end{equation}
+Here $1/2\le U\le1$, $0\le q_\pm\le(1\pm V)/2$. The difference is affine in $U$ and convex in each $q$. It suffices to check eight corners. With neither fraction selected, the maximum over $V$ is zero for $U=1/2$ and negative for $U=1$. For either single fraction, the larger linear coefficient in absolute value is $T+|U-\beta|/2$, with constant $0.255U-T^2/2-0.0025-\beta/2$ and quadratic coefficient $-3U/4$. Both maxima are negative. With both selected the quadratic is $-UV^2/2+TV+0.505U-T^2/2-0.0025-\beta$, also negative.
+
+\hd{Where the gain enters}
+A linear bound charges every surviving vertex for an entire cell of potential neighbors. The quadratic bound charges it only for marked neighbors of its own parity. This preserves a constraint on the two endpoints even when most of a cell is deleted.
+
+\source{The earlier cost of nine is in \paper{paths-review}{the review, Lemma 3}. The state average of \eqref{eq:rect} completes the proof on the next page.}
+
+\start{potential}{An exponential moment before selection}
+Combining \eqref{eq:rect} and \eqref{eq:local} yields
+\[
+ \beta\E_z I_i\ge 2T(\pi-p)
+ +0.1T-T^2/2-0.0025-0.0002-o(1).
+\]
+The constant after $2T(\pi-p)$ exceeds $0.00007$ before the vanishing error. Now $\beta/(2T)=1.725$. This proves Theorem 4. \done
+
+\hd{Lemma 5. A tilted state bound}
+Write $P=1.725$. For $0<w<1/P$ set $u=1+w$, $v=1-Pw$ and $f=1+pw$. Let $\sigma$ be the stop time on page 5, with $\sigma=n$ on plus rows. For either calculation and every $0\le i\le n$,
+\begin{equation}
+ \E\big[\ind_{\{\sigma\ge i\}}u^{A_i}v^{c_i}\big]\le(1+iu)f^i.
+ \label{eq:potential}
+\end{equation}
+\textbf{Proof.} On an active state the previous weight is constant. Expand
+\[
+ (1+wd_i)(1-Pw I_i)=1+w(d_i-P I_i)-Pw^2d_i I_i .
+\]
+Its mean is at most $f$ by Theorem 4. On inactive states the new weight is at most $u^{pi+1}\le u f^i$ by concavity of $x^p$. Their combined mass is at most one. Discard stopped rows only when passing from cut $i$ to $i+1$, retaining their weight at the cut of arrival. Induction proves \eqref{eq:potential}. \done
+
+\hd{What the bound buys}
+On $\sigma=n$, $c_n<\ceil{r m}$, inequality \eqref{eq:potential} implies
+\begin{align}
+ \E\big[\ind_{\{\sigma=n,\ c_n<\ceil{r m}\}}u^{A_n-\theta n}\big]
+      &\le 2^{-D(w,r)m+o(m)},\label{eq:budget}\\
+ D(w,r)&=2\theta\log u-2\log f+r\log v . \nonumber
+\end{align}
+Only the inequality $c_n<rm$ and positivity were used to restrict the sum. The estimate holds for any subset of these rows with the same denominator.
+
+\source{All state means used to prove \eqref{eq:potential} precede any final-weight selection. The tilt is an algebraic factor, with no distribution assumption on the next bit.}
+
+\start{stopping}{Paying for automatic marks and drops}
+\hd{Lemma 6. Two costs at the original normalization}
+For either new calculation the fraction of $S$ ever marked automatically is at most $2^{-0.00630m+o(m)}$. In the minus calculation, the fraction dropping by time $n$ with $c_\sigma<\ceil{0.0105m}$ is at most $2^{-0.00956m+o(m)}$.
+
+\textbf{Proof.} The three counts in a state have polynomially many choices. Each past query in a window has at most $2\cdot8\cdot2=32$ records. Summing over all times, the cost is at most
+\begin{equation}
+ 2^{(5/50000-0.0064)m+o(m)}.
+ \label{eq:auto}
+\end{equation}
+The same reasoning gives $2^{-0.0005m+o(m)}$ for the original plus rule.
+
+If a row drops at $i$, survival at $n$ gives
+\[
+  A_i=i-a_i>(1-1/\alpha)i+(0.74/\alpha)m .
+\]
+Apply \eqref{eq:potential} with $w=0.14$. The upper bound on its fraction of $S$, summed by first drop time, is
+\[
+ v^{-0.0105m}u^{-(0.74/\alpha)m}
+      \sum_{i=1}^n(1+iu)\big(f/u^{1-1/\alpha}\big)^i .
+\]
+The base inside the sum exceeds one since $p>1-1/\alpha$ and $f\ge u^p$. The saving in bits per $m$ is
+\begin{equation}
+ (2-1.26/\alpha)\log(1.14)-2\log(1+0.14p)
+        +0.0105\log(1-0.14P)>0.00956 .
+ \label{eq:drop}
+\end{equation}
+This completes the proof. \done
+
+\boxtext{Even a dropped continuation with no subsequent ones has $|p_j(a)|\le1$. Both costs beat $2b_0=0.006240588467\ldots$, so they remain exponentially small after paying the entire original normalization.}
+
+\source{The earlier deep-drop count used the final high-weight zero budget. The stopped minus calculation needs no such condition.}
+
+\start{main}{Where the signed mass can remain}
+Use the new calculations. For $a\ge n/2$ take the plus count, otherwise take the minus count, stopping as on page 5. Define
+\[
+ \Rr(r)=\{x\in S:g_{\sigma}\ge\ceil{rm}\text{ in that direction}\}.
+\]
+The choice of direction is for reporting the final sum. Both calculations ran on all eligible starts.
+
+\hd{Theorem 7. An absolute estimate off the recurring rows}
+With $b_0$ from \eqref{eq:given} and $\bst$ from Corollary 2,
+\begin{align}
+ 0.115^{-j}\E[|p_j(a)|\,\ind_{S\setminus\Rr(0.008)}]
+       &\le 2^{-0.000021m+o(m)}, \label{eq:original}\\
+ 2^{n\bst}\E[|p_j(a)|\,\ind_{S\setminus\Rr(0.0105)}]
+       &\le 2^{-0.000021m+o(m)}. \label{eq:sharper}
+\end{align}
+\textbf{Proof.} Remove automatic rows and the indicated early drops by Lemma 6, using $|p_j|\le1$. Their cost after normalization is at most $2^{-0.000059m+o(m)}$. On the remaining rows $g_\sigma=c_\sigma$, $\sigma=n$. The central range costs at most $2^{-2(0.004225-b_0)m+o(m)}$. In the exterior, use \eqref{eq:tangent} and then \eqref{eq:budget} on each direction. At the required slope the certified rates are
+\[
+ D(w_*,0.008)>0.00013251,\qquad D(w_*,0.0105)>0.00002170.
+\]
+For the original normalization subtract $2(b_0-\bst)<0.000111192$ from the first rate. For the sharp normalization the second rate applies directly. \done
+
+\hd{Consequences for Equation (25)}
+With $r=0.0105$,
+\begin{equation}
+ \frac{B_m}{N}\le 2^{-0.000021m+o(m)}
+      +2^{n\bst+O(1)}\pos{\E[\ind_{\Rr(r)}p_j(a)]}. \label{eq:rest}
+\end{equation}
+For $r=0.008$ the original factor $0.115^{-j}$ works as well. The absolute values in \eqref{eq:original}--\eqref{eq:sharper} are taken \emph{after} averaging the selectors on each integer.
+
+\source{\hyperlink{sharp}{Weight majorant}\quad / \quad\hyperlink{potential}{Tilted moment}\quad / \quad\hyperlink{open}{What is missing from the bound}}
+
+\start{high}{A stronger restriction on high rows}
+\hd{Corollary 8. More than nine times the old mark threshold}
+Use either plus calculation, including the original rule with 2,000 windows. Then
+\begin{equation}
+ \frac{\#\{x\in S:a\ge k,\ g_n<\ceil{0.0137m}\}}{N}
+      \le 2^{-8.4\cdot10^{-9}m+o(m)}. \label{eq:highmarks}
+\end{equation}
+More generally every fixed $r<2(\theta-p)/P=0.01375\ldots$ gives some positive saving.
+
+\textbf{Proof.} For $a\ge k$ the factor $u^{a-\theta n}$ is at least one. Use \eqref{eq:budget} at $w=0.0001$ and remove automatic rows. The lower bound on $D(0.0001,0.0137)$ is $8.4\cdot10^{-9}$. The general assertion follows from the derivative $(2(\theta-p)-rP)/\ln 2$ of $D$ at zero. \done
+
+\hd{Constraints along the same path}
+For any fixed $\xi>0$, except on an exponentially small fraction of $S$, simultaneously at every live cut in each calculation,
+\begin{equation}
+             A_i\le pi+P g_i+\xi m . \label{eq:allcuts}
+\end{equation}
+Indeed, after excluding automatic rows, \eqref{eq:potential} bounds the violating fraction at cut $i$ by
+\[
+ (1+iu)u^{-\xi m}(f/u^p)^i\,(u^P v)^{-i}.
+\]
+Here $g_i\le i$ and $u^P v\le1$. The last two factors together have log $O(mw^2)$, while $-\xi m\log u$ has a strictly negative linear term in $w$. Take a sufficiently small fixed $w$ and sum over cuts.
+
+\boxtext[sky]{Under failure of decay, a subsequence has $B_m/N=2^{-o(m)}$. Almost all those high rows must obey \eqref{eq:allcuts} and have at least $0.0137m$ graph marks. Each mark gives at least $0.0001\cdot2^{0.073m}$ companions. The companions can change between queries. The estimate gives no bound on how often this happens.}
+
+\source{The previous threshold was $0.0015m$. Increasing the number of required marks costs exponent. The rate in \eqref{eq:highmarks} is intentionally small.}
+
+\start{limits}{What one even degree actually measures}
+For a possible bias $s$ let $P_m(s)=\Pr_S\{|1-2a/n|=s\}$. Define
+\[
+ L_m=\max_{s\ge0.064} P_m(s)2^{-n b(s)}
+\]
+over the finite grid, using zero for absent weights. By Theorem 1, with $e_n=2^{-0.004225n+o(n)}$ there are absolute positive constants $c,C$ such that
+\begin{equation}
+ cL_m-e_n\le C_j\le C(n+1)L_m+e_n. \label{eq:fold}
+\end{equation}
+This follows by retaining the largest exterior term for the lower bound and counting all of them for the upper bound.
+
+\hd{Proposition 9. A test for all exterior weights}
+For $b=\bst$ or $b_0$, exponential decay of $2^{bn}(C_j)_+$ is equivalent to the existence of $\eta>0$ such that, uniformly on $s\ge0.064$ for large $m$,
+\begin{equation}
+                P_m(s)\le2^{-n(b-b(s)+\eta)}. \label{eq:weight}
+\end{equation}
+This is immediate from \eqref{eq:fold}, absorbing polynomial factors. It remains true with $P_m$ and $C_j$ restricted to $\Rr(r)$, keeping denominator $N$. In that version Theorem 7 allows the matching $r$ for each normalization.
+
+\hd{A stronger demand than an upper tail}
+A population at $a=n-k$ has no high rows, yet $2^{n\bst}C_j$ is bounded below by a positive constant. The same happens at $a=k-1$. Weights above $k$ have increasing cost as well. Near the threshold the only negative contribution available to offset the exterior is exponentially smaller. Cancellation among differently placed questions has already been taken into account by $p_j$.
+
+\boxtext{These examples are weight populations. The next construction tests whether a similar difficulty survives genuine integer continuation, local matching at both ends of the past, and exponentially accurate real alignment.}
+
+\source{\hyperlink{false}{Near matches}\quad / \quad\hyperlink{hahn}{Removing the reflected and subcritical costs}}
+
+\start{false}{A failure mode with real integer tails}
+\hd{Theorem 10. Two families at a relaxed middle equality}
+Take an anchor $x_*\in S$ with $s_n(x_*)=o(m)$ as in \paper{address-packing}{Address packing, Theorem 2}. Put $u=W_n(x_*)$, $\lambda=3^u/2^n$, $Y_*=\lambda(x_*+E_*)$, $\rho=10^{-18}$, $e=\floor{(\log m)^2}$ and $M=6^e$. For all sufficiently large $m$ there are two families of pairs $(x,Y)$ with the properties below. In each family all $x$ are distinct and all $Y$ are distinct.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item $x$ is in the shell and follows the first $\floor{\rho m}$ anchor bits. From $Y$ the last $\floor{0.004m}$ anchor bits can be reversed through positive integers. Each segment agrees with its anchor in residues modulo $M$ at every step.
+\item The real discrepancy lies in the interval
+\begin{equation}
+       \tfrac12\,2^{-\rho m}\le Y/\lambda-x-E_*<2^{-\rho m}.
+       \label{eq:false}
+\end{equation}
+\item Every continuation from $Y$ through $Z=T^nY$ is genuine, has weight $a<k$, and has relative height at least $-0.74m$. No $Y$ comes from any $S$ start. One may require $x\notin S$.
+\end{itemize}
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Family & Size at least & $a/n$ within $0.00006$ of & $p_j(a)$ at least\\\midrule
+Lower & $2^{0.9453m}$ & $0.43630$ & $2^{-0.003021n}$\\
+Upper & $2^{0.9490m}$ & $0.56125$ & $2^{-0.003082n}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The lower family violates both parity targets, the upper family the original one. Each is large enough to select $N$ rows. They demonstrate a difficulty even with an exact terminal quotient from the chosen $Y$. They violate the required equality at the middle. They are neither examples in $S$ nor counterexamples to Theorem 7.
+
+\source{This adaptation of \rev{}, Theorem 17, changes the initial slope of the continuation. No marks or distinctness of the two half-words are asserted.}
+
+\start{construction}{Constructing the two weight bands}
+\textbf{Proof of Theorem 10.} Let $v_*$ count ones in the reversed suffix and $K=\floor{\rho m}$. Restrict $Y$ by
+\[
+ Y\equiv Y_*\pmod{2^e3^{e+v_*}},\qquad
+ \tfrac54\lambda 2^m\le Y<\tfrac74\lambda 2^m .
+\]
+After reversing $i$ steps with $v_i$ ones the difference is multiplied by $2^i/3^{v_i}$, preserving the stated residues and integral inverse branches. Take $t=\floor{0.98m}$. After the fixed first $e$ bits of $Y$, choose $t-e$ bits with $\ceil{q(t-e)}$ ones for $q=0.37$ or $0.625$, staying above the line of slope $q$ in cumulative weight. Rotating after a minimum relative to that line costs at most a factor $t-e$. This gives $2^{0.98h(q)m-o(m)}$ disjoint word classes.
+
+\hd{Remaining integer progression}
+Each class has total weight $w=qt+O(e)$ through $t$. The binary word fixes one input residue modulo $2^t$ by the parity bijection. In the resulting progression $Y=y+2^t3^{e+v_*}l$ the states at $t$ have step $3^{w+e+v_*}$ for $2^{m-t-\alpha v_*+o(m)}\ge2^{0.013m}$ consecutive indices $l$.
+
+Use \paper{continuation}{Signed changes, Lemma 2}, with 10,200 nearly equal blocks on the remaining $n-t$ steps, tolerance $1/20000$ and loss $10^{-17}$. The shortest block has length $0.0001m+O(1)$ and
+\[
+ 10200\cdot 10^{-17}<0.0001(1-h(0.50005)),\qquad
+ 0.98q\alpha-1.02(1-\alpha/2+\alpha/20000)>0.36 .
+\]
+Thus outside a fraction $2^{-10^{-17}m+o(m)}$ every additional cumulative weight differs from half its length by at most $0.00011m$. Completed blocks lose at most $0.000051m+O(1)$, an incomplete one at most $0.00005m+O(1)$. Consequently $a/n$ is within $0.00006$ of $(0.98q+0.51)/2$. Even for the lower slope the minimum height exceeds $-0.62m$, using the initial line and then the half-weight bound.
+
+\source{The weight bands give $s\ge0.12728$ and $s\ge0.12238$ respectively. Apply Theorem 1 and monotonicity of $b$ for the two polynomial bounds.}
+
+\start{real}{Imposing the small real discrepancy}
+Let $D=M2^K$. Choose $x=x_*+D\floor{(Y/\lambda-E_*-x_*)/D}$. Then $x$ follows the prescribed initial steps with the required residues. It is in the shell since $E_*=O(m)$ by survival, $\lambda=2^{o(m)}$ and $D=2^{\rho m+o(m)}$. Condition \eqref{eq:false} is an arc of length $2^{-2\rho m-o(m)}$ for the fractional part in the floor. Its rotation step as $l$ increases is
+\[
+          \omega=2^{n+t-e-K}/3^{u-v_*}=2^A/3^B .
+\]
+
+\hd{Why enough indices remain}
+The grid argument in \rev{}, pp.~21--22, is unchanged by $q$. For $Q=\floor{2^{0.004m}}$, Dirichlet gives a reduced $a'/b'$ with $b'\le Q$ and $|b'\omega-a'|\le1/Q$. Necessarily $b'>2^{0.003m}$ eventually. Otherwise the real forms $X,X-Y'$ and the coordinate forms at 2 and 3 on $(X,Y')=(2^A b',3^B a')$ have product at most
+\[
+ b'|b'\omega-a'|\le 2^{-0.001m+O(1)} .
+\]
+The coordinates are $2^{O(m)}$, with $a'\ne0$. The $p$-adic Subspace Theorem puts these pairs on finitely many rational lines. Each forces $3^{B-O(1)}\mid b'$, impossible as $\alpha B\ge (2-0.004\alpha)m$.
+
+In each full group of $b'$ consecutive indices, comparison with the translated rational grid moves points by at most $1/Q$. Rounding at the ends and omitting the incomplete group costs less than half the target proportion for large $m$. Subtract the previous exceptional fraction since $2\rho<10^{-17}$. The count of distinct $Y$ has lower exponent
+\[
+ 0.98h(q)+0.02-0.004\alpha-2\rho
+\]
+per $m$. This strictly beats both respective table entries. For each $x$ the allowed $Y$ interval has length below one eventually. Removing all $x\in S$ and all $Y$ coming from $S$ costs at most $2N$. This proves Theorem 10. \done
+
+\source{Diophantine input as in \paper{continuation}{Signed changes, Lemma 1}. These estimates have no effective length threshold here.}
+
+\start{hahn}{A sparse test with just one tail}
+To suppress every subcritical integer weight, use the discrete Chebyshev polynomials, also called Gram polynomials or Hahn polynomials for uniform weights. We give the needed identities. Let $1\le d<k$, $\Delta f(x)=f(x+1)-f(x)$ and
+\[
+ F_d(x)=\binom xd\binom{x-k}d,\qquad
+ H_d(x)=\frac{\Delta^d F_d(x)}{\binom{k-1}d},\qquad
+ \amp_d=\prod_{r=1}^d\frac{k+r}{k-r}.
+\]
+Use polynomial binomials and $H_0=\amp_0=1$. Set $Q_d=H_d/\amp_d$.
+
+\hd{Theorem 11. Uniform suppression below the cutoff}
+For integer weights,
+\begin{equation}
+ \begin{aligned}
+ Q_d(k)&=1,\qquad Q_d(a)\ge1 &&(k\le a\le n),\\
+ |Q_d(a)|&\le e_d:=\sqrt{k/((2d+1)\amp_d)} &&(0\le a<k).
+ \end{aligned} \label{eq:q}
+\end{equation}
+\textbf{Proof.} The zeros of $F_d$ on $0,\ldots,d-1$ and $k,\ldots,k+d-1$ imply $H_d(k)=\binom{k+d}d/\binom{k-1}d=\amp_d$. Summation by parts against $P$ on $0,\ldots,k-1$ moves $\Delta^d$ to $(-1)^d\nabla^d P$, where $\nabla P(x)=P(x)-P(x-1)$. Thus $H_d$ is orthogonal to every polynomial of lower degree. Since $\nabla^d H_d=\binom{2d}d/\binom{k-1}d$, Vandermonde's identity gives
+\begin{equation}
+ \sum_{a=0}^{k-1} H_d(a)^2
+   =\frac{\binom{2d}d\binom{k+d}{2d+1}}{\binom{k-1}d^2}
+   =\frac{k\amp_d}{2d+1}. \label{eq:norm}
+\end{equation}
+Indeed $(-1)^d F_d(a)=\binom ad\binom{k+d-1-a}d$. This proves the low bound. For the high bound use the following expansion.
+
+The key point is that one grid step past the support, $H_d$ has grown to $\amp_d$. Its entire squared norm inside the support grows only linearly in $\amp_d$ up to a polynomial factor. Dividing by the outside value therefore suppresses every individual low weight.
+
+\source{The signed combination is an exploratory addition to the registered single-degree test. It uses the discreteness of the weight even one step below $k$.}
+
+\start{coordinates}{Converting the filter into parity signs}
+Newton expansion at zero gives
+\begin{equation}
+ H_d(a)=\sum_{r=0}^d(-1)^{d-r}L_r\binom ar,\qquad
+ L_r=\frac{\binom dr\binom{d+r}r}{\binom{k-1}r}. \label{eq:newton}
+\end{equation}
+Indeed $\Delta^{d+r}F_d(0)=\binom{d+r}d\binom{d-k}{d-r}$ by extracting $\binom xd$ in the difference sum. Orthogonality and the leading coefficient give $H_d(k-1-x)=(-1)^dH_d(x)$. Hence for $h\ge0$
+\begin{equation}
+ H_d(k+h)=\sum_{r=0}^d L_r\binom{h+r}r . \label{eq:outside}
+\end{equation}
+All terms are nondecreasing, proving Theorem 11. \done
+
+\hd{Corollary 12. A combination through degree $d$}
+The number of $r$-sets consisting entirely of ones is
+\[
+ \binom ar=\binom nr 2^{-r}\sum_{i=0}^r(-1)^i\binom ri p_i(a).
+\]
+Expand the product of the one-bit indicators on each set, then average. Consequently
+\begin{equation}
+ \score_d:=\E Q_d(a)=\sum_{i=0}^d\lambda_i C_i,\quad
+ \lambda_i=\amp_d^{-1}\sum_{r=i}^d(-1)^{d-r+i}
+           L_r\binom nr 2^{-r}\binom ri . \label{eq:transform}
+\end{equation}
+This includes the constant $C_0=1$. For $d\le j$ and all large $m$,
+\[
+ \sum_i|\lambda_i|
+ \le\sum_{r\le d} L_r\binom nr
+ \le \left[4\left(1+\frac n{k-d}\right)\right]^d<12^d .
+\]
+Use $\binom{d+r}r\le4^d$ and $\binom nr/\binom{k-1}r\le(n/(k-d))^r$. Since $|p_i|\le1$, this also bounds the high-side growth of $Q_d$.
+
+\source{Estimating the terms independently can spend the whole saving. The aggregate has to retain its signs, including at degree zero.}
+
+\start{equiv}{When sparse correlations suffice exactly}
+\hd{Theorem 13. An equivalence with a choice of density}
+Exponential decay of $B_m/N$ is equivalent to exponential decay of $(\score_d)_+$ for some fixed $0<\delta\le0.001$ with $d=\min(j,\floor{\delta n})$. If the former holds, the latter holds for every sufficiently small fixed $\delta>0$.
+
+\textbf{Proof.} The previous bounds yield
+\begin{equation}
+ \frac{B_m}{N}\le (\score_d)_++e_d,\qquad
+ (\score_d)_+\le 12^d\frac{B_m}{N}+e_d. \label{eq:equiv}
+\end{equation}
+For the indicated degree, $e_d=2^{-n\ell(\delta)+o(n)}$ with
+\begin{equation}
+ \ell(\delta)=\frac12\int_0^\delta\log\frac{\theta+t}{\theta-t}\,dt>0.
+ \label{eq:lowrate}
+\end{equation}
+This follows by a Riemann sum for $\log\amp_d$. If $B_m/N\le2^{-\epsilon m}$ choose $2\delta\log12<\epsilon$. The reverse implication is immediate. \done
+
+\hd{How much uniform suppression can be asked for?}
+For any polynomial $P_d$ of degree at most $d$ with $P_d(k)=1$, let $M_d=\max_{0\le a<k}|P_d(a)|$ on integers. Expanding in $H_0,\ldots,H_d$ and using \eqref{eq:norm} with Cauchy--Schwarz gives
+\[
+ 1\le M_d\sqrt{\sum_{r=0}^d(2r+1)\amp_r}
+       \le M_d(d+1)\sqrt{\amp_d}.
+\]
+Thus \eqref{eq:q} has the optimal exponential rate for uniform absolute suppression with this normalization. At $\delta=0.001$, $\ell=0.000001283858\ldots$ per continuation bit.
+
+\boxtext[sky]{Even the best such uniform polynomial must pay this small exponent. The converse in Theorem 13 permits a choice of degree. A bound at the single largest degree would be sufficient.}
+
+\source{\hyperlink{signed}{Can these sparse signs be controlled before many graph marks?}\quad / \quad\hyperlink{families}{Finite-size limitations}}
+
+\start{signed}{A signed test using earlier marks only}
+Use the 100,000-window plus rule. Define the formal polynomial averages $G_i(a)=\E_{\rm ref}Q_d(a+\operatorname{Bin}(n-i,p))$ for $p=0.55$. They are deterministic functions. Let
+\begin{equation}
+ U_{m,d}=\frac1N\sum_{x\in S}\sum_{i=0}^{n-1}
+   \ind_{\{g_i\ge\ceil{0.0065m}\}}
+   (b_i-p)\,\Delta G_{i+1}(a_i). \label{eq:post}
+\end{equation}
+The coefficient is known before the current bit. Its polynomial part has degree at most $d-1$ in prior weight. The graph indicator itself need not have low degree.
+
+\hd{Theorem 14. The pre-entry contribution is small}
+Uniformly for $1\le d\le j$,
+\begin{equation}
+       |\score_d-U_{m,d}|\le O(n)e_d+2^{-0.000024m+o(m)} .
+       \label{eq:transfer}
+\end{equation}
+\textbf{Proof.} For actual bits, $G_{i+1}(a_i+b_i)-G_i(a_i)=(b_i-p)\Delta G_{i+1}(a_i)$ by the binomial recursion. Telescope. We bound $G_0(0)$ and all omitted terms in absolute value.
+
+Take $w=0.03$ and $u,v,f$ as on page 8. For $h\ge0$, \eqref{eq:outside} and $\sum_{h\ge0}\binom{h+r}r u^{-h}=(1-1/u)^{-r-1}$ show
+\begin{equation}
+ |Q_d(a)|\le e_d+K u^{a-k},\qquad
+ K=\frac{u}{w}\exp\!\left(\frac{d(d+1)u}{(k-d)w}\right) . \label{eq:tiltq}
+\end{equation}
+Indeed $\amp_d\ge1$ and $L_r\le[d(d+1)/(k-d)]^r/r!$ by pairing $(d-l)(d+1+l)$ in the product. Hence
+\[
+ |G_i(a)|\le e_d+K u^{a-k}f^{n-i},\qquad
+ \log K\le 0.00017671m+o(m).
+\]
+The growth estimate uses $d\le0.001n$ and $k-d>0.5608 n$.
+
+\source{The actual histories never receive the reference law. The reference expectation defines a polynomial for evaluating their observed bits.}
+
+\start{arithmetic}{What the pre-entry bound removes}
+For the omitted summands first use $c_i$ in place of $g_i$. With $r=0.0065$ and $c_i<\ceil{rm}$, \eqref{eq:potential} gives
+\[
+ \E[\ind_{\{c_i<\ceil{rm}\}} u^{a_i-k}f^{n-i-1}]
+ \le(1+iu)u^{-k} f^{n-1}v^{-rm}.
+\]
+This handles both neighbors in the difference, at cost $1+u$. The initial term is bounded the same way. As $D(0.03,0.0065)>0.00020152$, multiplication by $K$ leaves a saving above $0.000024m$ in the exponent up to $o(m)$.
+
+\hd{Replacing automatic marks}
+The replacement changes the sum only on starts ever marked automatically. Their fraction is at most $2^{-0.00630m+o(m)}$. The coefficient norm bound $12^d$ on page 17 would be too expensive. Instead, for $0\le h\le n-k$ and $r'\le d$ we have $h+r'\le k-1$ for large $m$. Thus by \eqref{eq:outside}
+\[
+ Q_d(k+h)\le\sum_{r'=0}^d\binom{d}{r'}\binom{d+r'}{r'}\le8^d.
+\]
+Every $G_i$ is bounded by $8^d+e_d$. This costs at most $2^{0.006m+o(m)}$, proving \eqref{eq:transfer}. \done
+
+\hd{Corollary 15. The remaining arithmetic estimate}
+For some fixed density as in Theorem 13, exponential decay of $(U_{m,d})_+$ is necessary and sufficient for decay of $B_m/N$. The same holds with the original windows if the flag uses \emph{all} earlier marks, by the proof before the automatic replacement.
+
+\boxtext{The original even-degree test requires control of a reflected tail. The signed expression \eqref{eq:post} uses only the plus graph. Its remaining difficulty is the accumulated drift after entry, including repeated imbalances in the very same integer histories.}
+
+\source{The tighter $8^d$ bound can replace $12^d$ in \eqref{eq:equiv}. The larger bound there also controls the full coefficient norm.}
+
+\start{familyproof}{A genuine family with a full saving}
+\hd{Theorem 16. Approaching the known lower exponent}
+Let $\nu_0=h(2/\alpha-1/2)=0.791934285\ldots$. For every $\eta>0$ there are disjoint prefix classes with at least $2^{(\nu_0-\eta)m}$ eligible starts in their union for large $m$. On each class separately, with its own eligible denominator, both $B_m/N$ and $|\score_d|$ decay exponentially for every sufficiently small fixed density $d/n\to\delta>0$. Here and below the notation for these ratios refers to restriction to the class. The rates can depend on $\eta$.
+
+\textbf{Proof.} Choose small fixed $0<\gamma<0.1$ and $0<\xi<0.01$. As in \paper{continuation}{Signed changes, Theorem 4}, take all surviving first $t=\floor{(1-\gamma)m}$ words of weight
+\[
+               u=\ceil{t/2+(2/\alpha-1+\xi)m}.
+\]
+There are at least $\binom tu/t$ by rotation after a minimum. At the cut the $2^{m-t}$ lifts have states $T^t x_w+3^u v$ for consecutive $v$. Apply Corollary 3 of the same paper through $4m$, using
+\[
+ \alpha u-(1-\alpha/2)(4m-t)
+       =t-(2-\alpha)m+\alpha\xi m+O(1)>0.48m
+\]
+eventually. Except for a fraction $2^{-cm+o(m)}$ for some $c>0$, every additional partial weight differs from half its length by at most $\xi m/2$. Through $2m$ the lower height envelope decreases to at least $\alpha\xi m/2$, and the final past weight is at most $2m/\alpha+1.5\xi m+1<1.4m$. Also $|a-m|\le\xi m$. Thus almost every lift is eligible and low, uniformly. Apply \eqref{eq:equiv} with $2\delta\log12<c$.
+
+The union has lower exponent $\gamma+(1-\gamma)h(1/2+(2/\alpha-1+\xi)/(1-\gamma))$. Take $\gamma,\xi$ sufficiently small for the claimed count. \done
+
+\boxtext[sky]{This extends the progression calculation to the signed test. Neither the size relative to the full $N$ nor a uniform rate as $\gamma,\xi\to0$ follows. The experiments with ten free bits are outside the fixed-$\gamma$ theorem.}
+
+\source{The previous explicit saving on the family with exponent $0.7654$ appears in \paper{continuation}{Signed changes, Theorem 5}.}
+
+\start{census}{Complete shells and exact sign checks}
+The \pre{} was committed and pushed before the new computations. The working hypothesis concerns $C_j$ on \emph{all} of $S$ at the original rate. The five finite forecasts are distinct from that hypothesis. All five held.
+
+\hd{Forecast 1. Every pair of positions}
+Here $j=0$ and $C_0=1$. Compute auxiliary degrees $2,4,6$ instead. For a population of size $M$ write
+\[
+ Z_d=\sqrt{M\binom nd}\,C_d,\qquad
+ R_2=M\binom n2^{-1}\sum_{|I|=2}c(I)^2 .
+\]
+On independent fair words $Z_d$ has variance one for $d>0$ by orthogonality. This is a reference scale only. The symbol $Z_d$ denotes a score, distinct from the terminal integer $Z$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}\toprule
+$m$&$N$& High & Reflected & $Z_2$ & $Z_4$ & $Z_6$ & $R_2$\\\midrule
+18&1,500&307&313&1.195&$-0.821$&$-1.479$&0.968\\
+20&3,497&739&791&2.656&3.138&$-0.327$&0.972\\
+22&14,123&3,159&3,206&$-1.483$&0.081&$-0.397$&1.000\\
+24&45,121&10,864&10,423&0.078&1.866&0.973&0.957\\
+26&166,513&27,671&27,732&0.498&0.334&0.546&1.023\\
+28&532,610&93,273&93,242&1.804&0.930&$-2.130$&1.033\\
+30&1,681,042&308,320&310,225&2.324&$-1.285$&1.953&1.084\\\bottomrule
+\end{tabular}
+\end{center}
+Reflected means $a\le n-k$. At $m=26,28,30$ the positive and negative selector counts were $(684,642)$, $(797,741)$ and $(934,833)$. Both shares exceeded $35\%$ at each length and $0.75<R_2<1.5$. The average of the individual sums equals the weight-polynomial answer exactly on all seven shells.
+
+\hd{What averaging hides}
+At $m=30$, the largest absolute pair bias was $0.003534$ and the mean absolute bias $0.000640$. The signed mean was $0.00004261$. Even these complete calculations cannot test the stated growing degree, which first reaches two at $m=1000$.
+
+\source{Integer tables and field definitions are in the \eprint{}. No run stopped at 1 or collapsed coincident endpoints.}
+
+\start{batches}{Long histories at the prescribed degree}
+\hd{Forecasts 2--4. Two batches per weight slice}
+Sample first-$m$ words uniformly at weight $\ceil{(2/\alpha-1/2)m}$, invert each to its unique shell start and accept exactly on $S$. Two streams at each length produced 8,192 accepted draws each. Exactly 98,304 draws were accepted from 480,992 proposals. Below, $F=C_j/0.115^j$, and $A$ is the larger of the two batch means of $|p_j(a)|/0.115^j$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+$m$&$j$&$Z_j^{(0)}$&$Z_j^{(1)}$&$F^{(0)}$&$F^{(1)}$&$A$\\\midrule
+1,000&2&$-0.410$&$-0.220$&$-2.42\,10^{-4}$&$-1.30\,10^{-4}$&$3.66\,10^{-2}$\\
+2,000&4&$-0.822$&$-0.198$&$-1.59\,10^{-5}$&$-3.84\,10^{-6}$&$9.86\,10^{-4}$\\
+3,000&6&$-0.969$&$-0.848$&$-5.76\,10^{-7}$&$-5.04\,10^{-7}$&$2.82\,10^{-5}$\\
+4,000&8&$-0.651$&0.173&$-1.16\,10^{-8}$&$3.07\,10^{-9}$&$7.71\,10^{-7}$\\
+6,000&12&1.133&0.421&$1.72\,10^{-11}$&$6.39\,10^{-12}$&$6.00\,10^{-10}$\\
+8,000&16&$-0.448$&$-0.378$&$-5.66\,10^{-15}$&$-4.77\,10^{-15}$&$4.68\,10^{-13}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\fig{3}
+
+Both signs occurred and every $|Z_j|<6$. Neither tail appeared and $A<0.05$ throughout. On 256 sampled masks per batch the scaled mean square lay between $0.880$ and $1.149$, within the forecast interval $(0.6,1.5)$. Mean absolute mask bias exceeded $2{,}800|C_j|$ in every batch, against a forecast of ten. Individual masks at large $m$ still have ordinary sampling noise.
+
+\source{The sign averages use all $\binom nj$ masks analytically. The 256 masks are a separate diagnostic, with a common list for the two batches.}
+
+\start{families}{When the starts share a long prefix}
+\hd{Forecast 5. Sixteen families at each length}
+Draw surviving prefixes of length $m-10$ at the previous weight minus five, testing survival only through that cut. Complete all 1,024 lifts per prefix. Across 96 families exactly 48,779 of the 98,304 lifts were eligible. None reached either tail. Each dot below represents one family, in draw order within length.
+\fig{4}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$m$&Eligible&Families $+/-$&Pooled $Z_j$ & Pooled $F$ & Pooled $\score_j$\\\midrule
+1,000&8,032&6/10&$-0.376$&$-2.25\,10^{-4}$&0.415\\
+2,000&8,055&10/6&$-0.384$&$-7.49\,10^{-6}$&$-0.276$\\
+3,000&8,113&7/9&1.741&$1.04\,10^{-6}$&$-0.345$\\
+4,000&8,191&7/9&$-0.289$&$-5.13\,10^{-9}$&0.073\\
+6,000&8,245&7/9&$-0.550$&$-8.31\,10^{-12}$&0.055\\
+8,000&8,143&10/6&0.394&$4.99\,10^{-15}$&$-0.137$\\\bottomrule
+\end{tabular}
+\end{center}
+All 16 families were nonempty at each length, both signs occurred and $|F|<0.01$ after pooling by eligible lift. The forecast required at least 12 nonempty families. These rows share most of their initial digits, so the displayed $Z_j$ is descriptive.
+
+\hd{Exploratory Hahn measurements}
+The last column was added after registration. At $m=8000$, $\amp_{16}=1.03072$ and $e_{16}=16.26$. The uniform error bound still exceeds one. The measured mean is close to the constant term $-0.13635$. A small even-degree mean cannot validate this filter at these sizes.
+
+\source{The new filters were evaluated with exact rationals, both by Newton expansion and by the signed combination of all lower degrees.}
+
+\start{outlier}{One lift changes the sign}
+At $m=3000$, family 12 has a conspicuous $Z_6=9.78014$ in the plot on page 24. This was an exploratory finding. Direct iteration of all 1,024 starts, using zero-based lift numbers, located a single term with $a=3190$ at lift 1009. There are 487 eligible rows. That term contributes $+10.69056$ to the score. Omitting it and recomputing the score on the remaining rows gives $-0.91136$. The row is below the actual cutoff $k=3372$.
+
+Under a fair word, $|a-3000|\ge190$ has probability $9.8591\cdot10^{-7}$, yet carries $11.61\%$ of the second moment of the degree-six score. At $m=8000$ the most extreme of the 16,384 slice draws has $|a-8000|=272$. Weights at least this far from center carry $63.25\%$ of the fair second moment. These exact reference sums use the observed widths after the fact. They are not significance tests.
+
+\hd{Theorem 17. Why a variance-one reference can look small}
+Under independent fair words, if $M=2^{o(n)}$ and $j/n\to\delta\in(0,1)$, then $Z_j\to0$ in probability although $\E_{\rm fair} Z_j^2=1$.
+
+\textbf{Proof.} Write $\psi_i=\sqrt{\binom ni}\,p_i$, orthonormal under the fair weight law by selector orthogonality. For $x=1-2a/n$ the recurrence on page 3 gives
+\[
+ x\psi_i=\frac{\sqrt{(i+1)(n-i)}}n\psi_{i+1}
+       +\frac{\sqrt{i(n-i+1)}}n\psi_{i-1}.
+\]
+Under the probability measure $\psi_j^2$ times the fair law of $x$, the $r$th moment is the coefficient of $\psi_j$ in $x^r\psi_j$. For fixed $r$ each step coefficient tends to $c=\sqrt{\delta(1-\delta)}$. Returning walks give zero for odd $r$ and $\binom{2l}l c^{2l}$ for $r=2l$. These are the moments of $2c\cos U$ for uniform $U\in[0,\pi]$. Compact support implies weak convergence.
+
+For fixed $\epsilon>0$, the event $|x|>\epsilon$ has exponentially small fair probability $P$. With probability at least $1-MP$ the sample avoids it. Truncating there changes the scaled mean in expectation by at most $\sqrt{MP}$ by Cauchy--Schwarz. The truncated score variance is at most the above measure of $[-\epsilon,\epsilon]$. Its limit tends to zero as $\epsilon\downarrow0$ since the limit has no atom at zero. Apply Chebyshev. \done
+
+\source{This is a result for independent fair words only. The unusually large observed family score is reproducible. Its cause within the Collatz distribution is undetermined.}
+
+\start{checks}{What the experiment can resolve}
+The largest signed score magnitude across the independent batches was $1.133$ on the fair scale. Every registered finite comparison held. The mathematical hypothesis of a strict saving over $0.115^j$ on the full eligible shell remains undecided.
+
+\hd{How much probability could be missed?}
+As a descriptive sensitivity check added after registration, suppose the accepted slice draws are ideal independent samples. With zero hits in the union of the two tails at all six lengths, the simultaneous one-sided 95\% upper confidence bound on the union probability at each sampled slice is
+\[
+ 1-(0.05/6)^{1/16384}=0.00029216\ldots .
+\]
+Indeed at a probability above this value the chance of no hits is less than $0.05/6$ at that length. Use a union bound. This does not apply to shared lifts or to the full shell. A fixed number of draws cannot certify an exponential rate. For example at $m=8000$, $0.115^{16}$ is about $9.36\cdot10^{-16}$ and the magnitude of a single row score can be as large as one.
+
+\hd{Independent checks}
+A separate Python implementation iterated individual steps on two complete shells and three full 1,024-lift families, including the sums of the exact starts, middle integers and terminal integers. It reproduced the selector streams, first accepted slice starts and family prefixes. It verified each recorded Krawtchouk numerator by recurrence and checked the two ways of evaluating \eqref{eq:transform}. The full rerun reproduced all seven CSV files byte for byte.
+
+\begin{center}\small
+\begin{tabular}{@{}lp{0.50\linewidth}@{}}\toprule
+From the repository root & Result\\\midrule
+\texttt{make check-sparse-parity} & Rational bounds, scalar checks and forecasts.\\[3pt]
+\texttt{make reproduce-sparse-parity} & Full census, both long designs, all tables and checks.\\[3pt]
+\texttt{make sparse-parity} & Vector figures and this paper.\\\bottomrule
+\end{tabular}
+\end{center}
+The rational certificates check the inequalities used in the proofs. The computations do not enumerate the asymptotic mark graphs. They do not verify a bound on the residual signed sum.
+
+\source{\pre{}\quad / \quad\eprint{}\quad / \quad Project sources fixed at \href{https://github.com/johnjanik/ATG_Collatz/tree/e3104239a151d9e35af41ece173f8b4ff85f603a}{e310423}.}
+
+\start{open}{The remaining arithmetic question}
+\hd{The original degree}
+Let $s(x)=|1-2a(x)/n|$ and use $\Rr(0.0105)$ from Theorem 7. By \eqref{eq:fold} and \eqref{eq:sharper}, decay of the sharply normalized positive part is equivalent to the following uniform estimate for some $\eta>0$,
+\begin{equation}
+ \max_{s\ge0.064}
+ \frac{\#\{x\in\Rr(0.0105):s(x)=s\}}{N}
+                  2^{n(\bst-b(s))}\le 2^{-\eta m}. \label{eq:resid}
+\end{equation}
+The analogous statement for the preregistered rate uses $(0.008,b_0)$. Either would imply decay of $B_m/N$. Each demands a bound on low weights as well.
+
+\hd{A one-sided target equivalent to the goal}
+Use the plus graph with the shorter windows. At time $i$ let $z_{i,a,g}$ count rows at weight $a_i=a$ with $g_i=g$ earlier graph marks. Let $o_{i,a,g}$ count the odd votes among these same rows. Compute the marks before pooling by $(a,g)$. By Theorem 13 and Corollary 15 the following estimate for \emph{some} fixed $0<\delta\le0.001$, $\eta>0$ is necessary and sufficient for exponential decay, with $d=\min(j,\floor{\delta n})$,
+\begin{equation}
+ \boxed{\displaystyle
+   \sum_{i<n}\sum_{a=0}^i\sum_{g=\ceil{0.0065m}}^i
+      (o_{i,a,g}-0.55 z_{i,a,g})\,\Delta G_{i+1}(a)
+           \ \le\ N\,2^{-\eta m}.} \label{eq:open}
+\end{equation}
+The transformation by itself gives no cancellation in \eqref{eq:open}. The signed coefficient uses the whole range of formal completions. Each actual parity comes from the true integer $Y$ and its continuation. No conditioning on the final weight or on future marks occurs.
+
+\boxtext{The graph proves that an imbalance must repeatedly have many companions. It does not force the companions to remain the same. What is missing is a bound on the total signed contribution when one genuine history uses different partners at different queries.}
+
+\source{\hyperlink{overview}{Overview}\quad / \quad\hyperlink{main}{Theorem 7}\quad / \quad\hyperlink{high}{Corollary 8}\quad / \quad\hyperlink{signed}{Theorem 14}\quad / \quad\hyperlink{checks}{Checks and limits}}
+\end{document}

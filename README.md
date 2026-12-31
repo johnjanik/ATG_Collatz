@@ -1,5 +1,18 @@
 # Arithmetic tensor geometry and Collatz
 
+## Sparse parity on Collatz histories
+
+[**Sparse parity on Collatz histories** · 27-page PDF](output/pdf/sparse-parity.pdf) · [Preregistration at a1f4c2d](https://github.com/johnjanik/ATG_Collatz/blob/a1f4c2dfcf858ee41450c7b620f4893f269d15fc/note/sparse-parity-preregistration.md) · [LaTeX](note/sparse-parity.tex) · [Data guide and seven tables](note/sparse-parity-data.md) · [Exact checks](src/check_sparse_parity.py) · [Rate certificates](src/sparse_parity_bounds.py)
+
+This pursues [Equation (25) on page 22 of *Johnson spaces and Collatz pairs*](output/pdf/johnson.pdf#page=22). **Exponential decay of $B_m/|S|$ remains open.** A sharper bound on the number of marked endpoints in each parity class lowers the mark penalty from 9 to 1.725. All signs retain the exact middle integer and all starting multiplicities.
+
+* [Theorem 7, page 10](output/pdf/sparse-parity.pdf#page=10) bounds the contribution from histories with fewer than $0.008m$ graph marks in the relevant direction by $0.115^j 2^{-0.000021m+o(m)}$ in absolute value after averaging selectors. The exact exterior exponent $0.003064698329\ldots$ permits a threshold of $0.0105m$. [Corollary 8](output/pdf/sparse-parity.pdf#page=11) bounds high rows with fewer than $0.0137m$ marks even under the original plus rule.
+* [Pages 12–15](output/pdf/sparse-parity.pdf#page=12) explain how a reflected tail can defeat the even-degree test. Two families have genuine integer continuations with no high rows and miss the exact middle equality by an exponentially small amount.
+* [Pages 16–20](output/pdf/sparse-parity.pdf#page=16) combine sparse degrees using discrete Chebyshev polynomials. The contribution before $0.0065m$ graph marks is exponentially small at any fixed positive degree density through 0.001. [Equation (33), page 27](output/pdf/sparse-parity.pdf#page=27) gives the remaining one-sided estimate, equivalent to decay for a suitable choice of density.
+* [Pages 22–26](output/pdf/sparse-parity.pdf#page=22) report all five preregistered forecasts, which held. The complete shells contained 2,444,406 eligible starts. The restricted long designs reached $m=8000$ and saw neither tail. One lift at $m=3000$ reversed a family's signed score. [Theorem 17](output/pdf/sparse-parity.pdf#page=25) explains why small scores on the fair-word scale cannot certify the required rate.
+
+Run `make check-sparse-parity` to verify the tables and bounds, `make reproduce-sparse-parity` to regenerate them with GMP and `make sparse-parity` for the paper.
+
 ## Johnson spaces and Collatz pairs
 
 [**Johnson spaces and Collatz pairs** · 23-page PDF](output/pdf/johnson.pdf) · [Preregistration at 907c16c](https://github.com/johnjanik/ATG_Collatz/blob/907c16c32b565596e75f0b62ff395de3ded7096e/note/johnson-preregistration.md) · [LaTeX](note/johnson.tex) · [Data and certificates](note/johnson-data.md) · [Exact checks](src/check_johnson.py)

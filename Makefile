@@ -1987,3 +1987,28 @@ output/pdf/johnson.pdf: note/johnson.tex $(BUILD)/johnson/figures.pdf
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/johnson $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/johnson $<
 	cp $(BUILD)/johnson/johnson.pdf $@
+
+.PHONY: sparse-parity check-sparse-parity reproduce-sparse-parity
+sparse-parity: output/pdf/sparse-parity.pdf
+
+$(BUILD)/sparse-parity/scan: src/sparse_parity.cpp
+	mkdir -p $(BUILD)/sparse-parity
+	$(CXX) $(CXXFLAGS) $< -o $@ -lgmpxx -lgmp
+
+check-sparse-parity:
+	$(PYTHON) src/check_sparse_parity.py
+
+reproduce-sparse-parity: $(BUILD)/sparse-parity/scan
+	$(BUILD)/sparse-parity/scan
+	$(PYTHON) src/sparse_parity.py
+	$(PYTHON) src/check_sparse_parity.py
+
+$(BUILD)/sparse-parity/figures.pdf: src/plot_sparse_parity.py $(wildcard data/sparse_parity_*.csv)
+	mkdir -p $(BUILD)/sparse-parity
+	$(PYTHON) src/plot_sparse_parity.py
+
+output/pdf/sparse-parity.pdf: note/sparse-parity.tex $(BUILD)/sparse-parity/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/sparse-parity $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/sparse-parity $<
+	cp $(BUILD)/sparse-parity/sparse-parity.pdf $@
