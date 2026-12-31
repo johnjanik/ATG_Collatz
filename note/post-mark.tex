@@ -1,0 +1,703 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=79bp,bottom=68bp,headheight=22pt,headsep=20pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{fancyhdr,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Signed drift after the mark threshold},pdfsubject={Integer multiplicities, endpoint intervals and the remaining pair count}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ATG\quad /\quad COLLATZ}
+\fancyhead[R]{\sffamily\footnotesize\color{grayblue}Signed drift after the mark threshold}
+\fancyfoot[L]{\sffamily\footnotesize\color{grayblue}The four-block continuation problem}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayblue}\leaders\hrule height .35pt\hfill}}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/86f972018beed637cb883c18f12af219eb1ebacc}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\fig}[1]{\par\includegraphics[page=#1,width=\linewidth]{build/post-mark/figures.pdf}\par}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\pre}{\href{https://github.com/johnjanik/ATG_Collatz/blob/5264a5780ca6d14bf9d981a6486da53a5c2d6c34/note/post-mark-preregistration.md}{preregistration}}
+\newcommand{\rev}{\paper{paths-review}{the review}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\start{overview}{Signed drift after the mark threshold}
+{\sffamily\large\color{teal}How many integer pairs can still contribute?\par}
+
+Page 7 of \rev{} asks for cancellation among parity votes selected before the next bit is read. Here we bound the effect of repeated words and of starts that come close at any active query. The remaining pairs must share many earlier marks and remain far apart in integer value.
+
+\boxtext{\textbf{Result.} At an active query, an interval of length $2^{0.37m}$ contains the iterates of at most $2^{0.592m+o(m)}$ eligible starts. This holds simultaneously as a bound at every time and location. It counts all original starts after mergers. At the terminal time the bound improves for high starts.}
+
+Proposition 1 of the review controls how many genuine pasts can occupy one class of locally allowed continuations. \hyperlink{capacity}{Theorem 7} reduces its upper exponent from $0.72615824\ldots$ to $0.689819$. Large classes can still occupy a very sparse subset of the allowed words. The signed estimate must account for where that subset lies.
+
+\hd{What remains to prove}
+Split the $2m$ continuation bits into two words $U,V$ of length $m$. A pair at Hamming distance $d$ on the tested half receives weight $1.12^{m-d}0.88^d$. Normalize by the square of the number of eligible starts. The \hyperlink{criterion}{main estimate} leaves only the following ranges.
+\fig{1}
+
+The surviving count would suffice if its log growth per $m$ were strictly below $0.0023667682$. The \hyperlink{obstruction}{construction near the exact quotient} shows why even an exponentially accurate real test together with many congruences can be insufficient. \textbf{Exponential decay of $B_m/|S|$ remains open.}
+
+\hd{The registered experiment}
+Four of five forecasts held. The failed forecast overestimated repeats in $V$. We also sampled exact trajectories up to $m=3072$ under a prescribed starting weight. This tests a crossing rule derived from the signed score. The sample does not recreate the population-wide graph.
+
+\source{\hyperlink{notation}{Definitions}\quad / \quad\hyperlink{short}{Complete shells}\quad / \quad\hyperlink{long}{Longer histories}\quad / \quad\hyperlink{inverse}{Inverse count}\quad / \quad\hyperlink{criterion}{Remaining inequality}\quad / \quad\hyperlink{audit}{Checks}}
+
+\start{notation}{The event and the votes}
+All logarithms are binary except $\ln$. On $2^m\le n<2^{m+1}$, iterate $T(x)=x/2$ at an even input and $(3x+1)/2$ at an odd input, continuing through 1. Let $X_j=T^j n$, $W_j$ count odd inputs before $j$, $\alpha=\log 3$, $s_j=\alpha W_j-j$, and $L=2m$. Write
+\[
+ Y=X_L,\quad Z=X_{2L},\quad a_i=W_{L+i}-W_L,\quad b_i=X_{L+i}\bmod 2.
+\]
+$U$ records $b_0,\ldots,b_{m-1}$ and $V$ the remaining $m$ bits. Define
+\begin{align*}
+ S&=\{n:\min_{0\le j\le L}s_j\ge0,\ 5W_L<7m\},\quad N=|S|,\\
+ \theta&=2/\alpha-0.7,\quad k=\ceil{L\theta},\quad \calB=\{n\in S:a_L\ge k\},\quad B_m=|\calB|,\\
+ G&=\{n\in S:\min_{0\le j\le2L}s_j\ge-0.74m\},\qquad H=G\cap\calB.
+\end{align*}
+Call members of $\calB$ high. Use $\nu=0.79193428$, $\beta=1.4\alpha-2$, $p=0.55$ and $d_0=h_2(1/\alpha)$ with $h_2$ the binary entropy. Prior inputs are
+\begin{equation}
+ 2^{\nu m-o(m)}\le N\le2^{0.933472m},\qquad
+ |\calB\setminus H|/N\le 2^{-0.00877m+o(m)}. \label{eq:prior}
+\end{equation}
+
+\hd{Which information is available?}
+Use the all-$S$ construction of \rev{}, pp.~4--5. At query $i$, a state fixes $W_L,a_i$, the number $c_i$ of earlier marks and the ordered earlier bits, phase bins and marks in the current window. The 2,000 windows have boundaries $\floor{jm/1000}$. Reset only that local record. A state is active if $a_i\ge pi$. Small active states of size below $N2^{-0.0055m}$ mark automatically. In a larger active state with odd fraction above $p$, the signed-gap rule and vertex deletions of \paper{recurring-deficits}{Recurring multiplicity deficits, pp.~18--20} assign graph marks after reading $b_i$. Break ties by increasing gap. Keep every start.
+
+Let $r=\ceil{0.0015m}$, $J_i=\ind_{\{c_i\ge r\}}$. With the convention that an impossible mass is zero, put
+\[
+ \pi_{i,a}(q)=\pr\{\operatorname{Bin}(L-i-1,q)=k-a-1\},\qquad
+ C=\frac1N\sum_{n\in S}\sum_{0\le i<L}^{*} J_i\,\pi_{i,a_i}(p)(b_i-p).
+\]
+The star means $|k-a_i-1-p(L-i-1)|\le0.01m$. This is the signed drift in question. A row enters the vote using earlier marks alone. The state average of the next bit can differ from $p$.
+
+\source{\paper{continuation}{Signed continuation, Thm.~4 and Lemma~6}\quad / \quad\paper{four-block}{Four-block bound, Thm.~2}\quad / \quad\hyperlink{timing}{Timing of the test}}
+
+\start{timing}{What can be changed after entry?}
+Let $\tau$ be the first $i\le L$ with at least $r$ earlier marks, or infinity. For any $q\in(0,1)$ write $h_i^q(a)=\pr\{\operatorname{Bin}(L-i,q)\ge k-a\}$. On each trajectory the exact sum from entry is
+\begin{equation}
+ \sum_{\tau\le i<L}\pi_{i,a_i}(q)(b_i-q)
+ = \ind_{\{\tau\le L\}}\big(\ind_{\calB}-h_\tau^q(a_\tau)\big). \label{eq:stop}
+\end{equation}
+Read the right side as zero for $\tau=\infty$. Splitting the binomial tail on its first bit shows that each term equals $h_{i+1}^q(a_i+b_i)-h_i^q(a_i)$.
+
+\hd{Lemma 1. Uniformity over subsets}
+For $P\subseteq S$ let $C(P)$ keep only starts in $P$, with denominator $N$ and all marks computed on $S$. Then
+\begin{equation}
+ \sup_{P\subseteq S}\left|C(P)-|\calB\cap P|/N\right|\le2^{-0.0000015m+o(m)}. \label{eq:subset}
+\end{equation}
+The same bound holds with graph marks alone, or with the full sum in \eqref{eq:stop} at any $0<q\le p$.
+
+\textbf{Proof.} The proof of Proposition 4 of \rev{} gives the following \emph{absolute} cost before $\tau$, with $\Delta=2(\theta-p)-0.0135>0.010219$,
+\[
+ \frac1N\sum_S\sum_{i<\min(\tau,L)}\pi_{i,a_i}(p)|b_i-p|
+ \le O(m^2)\exp(-\Delta^2m/100).
+\]
+Here and below an inner sum of votes starts at zero unless a lower endpoint is given. The bound follows from the statewise potential with mark penalty nine, taking $\lambda=\Delta/50$. Also $h_0^p(0)\le2^{-0.00081m}$ and the absolute cost outside the band is at most $2^{-0.00014m+o(m)}$ by Hoeffding. All three bounds persist on every subset by positivity.
+
+Telescoping before entry bounds the average of $h^p_{\min(\tau,L)}(a_{\min(\tau,L)})$ by the first two costs. On never-entering rows this is the high indicator. On entrants it dominates $h_\tau^q$ for $q\le p$. Equation \eqref{eq:stop} proves the claims. Changing the flag to count graph marks alone affects only the $2^{-0.0005m+o(m)}$ fraction ever marked automatically, with at most $L$ votes each. \done
+
+\boxtext[sky]{The subset may use a terminal outcome because the errors were bounded absolutely on all of $S$. No next-bit law has been conditioned on a future decision.}
+
+\source{\hyperlink{level}{A computable substitute}\quad / \quad\hyperlink{absolute}{Controlling individual votes}\quad / \quad\hyperlink{criterion}{Final bound}}
+
+\start{level}{A second, directly observable entrance}
+The mark graph is a population calculation. To measure a related event on a single long history, use $D_i=a_i-pi$ and
+\begin{equation}
+ \tau_0=\min\{0\le i\le L:D_i\ge0.0135m\}. \label{eq:level}
+\end{equation}
+Here again an empty minimum is infinity. The bit $b_{\tau_0}$ is eligible when $\tau_0<L$. The bit that first caused the crossing has already been read.
+
+\hd{Proposition 2. A pathwise error}
+On every binary word of length $L$, even an unrealized formal word,
+\begin{equation}
+ \left|\ind_{\{a_L\ge k\}}-
+  \sum_{\tau_0\le i<L}^{*}\pi_{i,a_i}(p)(b_i-p)\right|
+       \le 2^{-0.00014m+o(m)} . \label{eq:proxy}
+\end{equation}
+For the unrestricted time sum the rate can be replaced by $0.00015$.
+
+\textbf{Proof.} Every high word crosses since $k-pL\ge2(\theta-p)m$. The first overshoot is at most $1-p=0.45$. At entry, the required remaining excess above the reference mean is at least $\Delta m-0.45$. When positive, Hoeffding bounds the entry credit by
+\[
+ h_{\tau_0}^{p}(a_{\tau_0})\le \exp(-(\Delta m-0.45)^2/m).
+\]
+If entry is at $L$, use the terminal indicator directly. Apply \eqref{eq:stop} and the uniform outside-band bound. \done
+
+\hd{How to interpret this experiment}
+Averaging \eqref{eq:proxy} over $S$ and using Lemma 1 compares the two signed totals. The crossing time and the graph entry need not agree. In particular the crossing frequency in a prescribed weight slice need not be the frequency of graph marks on $S$.
+
+At finite lengths the entry credit can exceed the high rate by a large factor. A negative signed sum is possible even for samples containing many high starts. Keeping both terms of \eqref{eq:stop} reveals the size of this effect. With $p=11/20$ all scores can be calculated in integer units of $20^{-L}$.
+
+\boxtext{For computation, the entrance test is $100(20a_i-11i)\ge27m$. The band is $|100(k-a_i-1)-55(L-i-1)|\le m$. Neither requires floating-point comparison.}
+
+\source{The boundary and timing were fixed in the \pre{} at 5264a57. \quad / \quad\hyperlink{short}{Forecasts and outcomes}}
+
+\start{short}{Six complete shells}
+Use $U$ on all $S$, and $V$ on $S_-=\{n\in S:\wt(U)<\theta m\}$. The two registered moments $M_U,M_V$ sum $1.12^{m-d}0.88^d$ at distance $d$ over ordered row pairs, including self-pairs. Divide both by $N^2$. The columns $C_{\rm full},C$ below use the actual all-mark flag. The full column includes every time after entry. The other uses the original band.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$m$ & $N$ & $B_m$ & $C_{\rm full}$ & $C$ & $M_U$ & $M_V$\\\midrule
+16&437&109&$-0.26404$&$-0.03019$&1.011113&0.423291\\
+18&1,500&307&$-0.19776$&$-0.02134$&1.003795&0.570743\\
+20&3,497&739&$-0.21991$&$-0.02773$&1.002309&0.547703\\
+22&14,123&3,159&$-0.23645$&$-0.03567$&1.000627&0.541091\\
+24&45,121&10,864&$-0.24375$&$-0.03294$&1.000334&0.523133\\
+26&166,513&27,671&$-0.23113$&$-0.03156$&1.000110&0.518800\\\bottomrule
+\end{tabular}
+\end{center}
+Every state at query zero met the automatic rule. Indeed its size $z$ satisfies $2^{11m}z^{2000}<N^{2000}$. Thus $\tau=1$ throughout, as $r=1$. This makes the registered score exact without ever simulating later graph deletions. It also prevents these data from testing graph recurrence.
+
+\fig{5}
+
+\textbf{Forecasts 1 and 3 held.} At $22,24,26$, both moments were below $2^{Rm}$ with $R$ defined on p.~\pageref{tiltpage}, and the full score was negative with larger magnitude than the band score. Much of the small $V$ moment reflects the denominator $N^2$.
+
+\textbf{Forecast 2 failed.} The ratio of all identical $V$ pairs to diagonal pairs was $10{,}661/10{,}383$, $33{,}487/32{,}627$ and $124{,}462/119{,}924$. I forecast more than two. Distinct rows added just $2.6$--$3.8\%$. At 26, distances zero and one together contributed $0.00012043$ to $M_U$ and $0.00009097$ to $M_V$.
+
+\source{The fair curve is $\operatorname{Bin}(26,0.44)$, since the kernel reweights a fair mismatch by $0.88$.}
+
+\start{long}{Long histories in one weight slice}
+Fix $W_m=\ceil{(2/\alpha-1/2)m}$. Choose a uniformly random first word of that weight, invert the parity map to obtain the unique start in the shell, and accept exactly when $n\in S$. The first $m$ bits determine the input modulo $2^m$. Lifting the input by $2^j$ preserves the earlier bits and changes $X_j$ by the odd number $3^{W_j}$, proving this fact by induction. The resulting law is uniform on this slice with replacement. Each continuation is evaluated from its actual $Y$ through $Z$.
+
+\fig{2}
+
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$m$ & Accepted & Crossed & High & Fair crossing & Full score & Band score\\\midrule
+64&16,384&10,536&1,509&0.640896&$-0.226731$&$-0.058611$\\
+96&16,384&8,850&775&0.541156&$-0.208344$&$-0.059126$\\
+128&16,384&7,387&427&0.452721&$-0.180235$&$-0.050359$\\
+192&16,384&5,310&122&0.324772&$-0.132365$&$-0.038284$\\
+256&16,384&3,619&30&0.226428&$-0.089568$&$-0.025615$\\
+384&16,384&1,876&6&0.114537&$-0.043665$&$-0.010189$\\
+512&16,384&930&2&0.056670&$-0.020393$&$-0.004087$\\
+768&16,384&258&0&0.014133&$-0.005156$&$-0.000810$\\
+1024&16,384&62&0&0.003523&$-0.001187$&$-0.000218$\\
+1536&8,192&4&0&0.000219&$-0.000132$&$-0.000016$\\
+2048&8,192&0&0&$1.36\cdot10^{-5}$&0&0\\
+3072&8,192&0&0&$5.14\cdot10^{-8}$&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Forecasts 4 and 5 held.} Through 384 the largest single-batch crossing discrepancy from the fair walk was $0.008396<0.03$. In each batch the 768 frequency was below a quarter of the 128 frequency. The pooled full scores were negative through 384. At 768 and 1024 together there were 320 crossings and no highs, against thresholds of at least ten and fewer than five. At those two lengths the full score equals minus the entry credit.
+
+\source{All scores use $\tau_0$. The zero counts at the largest lengths cannot establish a rate. \quad / \quad\hyperlink{audit}{Replay}}
+
+\start{inverse}{How many pasts can end at one integer?}
+The suffix part of Proposition 1 in \rev{} first bounds the number of possible integers at a cut. Its next step counts starts in a real interval. We add an independent bound using all genuine reverse branches, including their ternary restrictions.
+
+\boxtext{\textbf{Lemma 3.} Uniformly in the positive integer $x$ and the length $j$,
+\[
+ \#\{y\ge1:T^jy=x\}\ll (50/37)^j=2^{cj},\qquad c=\log(50/37)<0.434403.
+\]
+The proof uses a finite certificate at twelve reverse odd steps.}
+
+\textbf{Proof.} Read a preimage path backwards. A gap of $r\ge1$ steps consists of $r-1$ inverse even steps followed by the odd predecessor $(2^r x-1)/3$. Whenever integral, this predecessor is odd and positive. A multiple of three can have only inverse even steps thereafter.
+
+For a unit $x$ modulo three and $t=37/50$, let $F_k(x)$ sum $t^{\sum r_i}$ over $k$ successive gaps all ending at units. Extend by zero on nonunits, including for $F_0$, which is one on units. The sum converges and depends only on $x\bmod 3^{k+1}$. Separating a first even step gives
+\begin{equation}
+ F_k(x)=t\left(F_k(2x)+\ind_{\{2x\equiv1\pmod3\}}F_{k-1}((2x-1)/3)\right).
+ \label{eq:inv}
+\end{equation}
+Omit the second term when the quotient is undefined. Induction on the gaps verifies the modulus. Positive representatives differing by $3^{k+1}$ yield the same tests after each division.
+
+\hd{A finite certificate with upward rounding}
+Store upper bounds in units of $10^{-12}$. At level $k$, initialize the bound at $1$ by three times the preceding maximum, since $t/(1-t)<3$. With current residue $b$ move to $b/2\bmod 3^{k+1}$ and apply \eqref{eq:inv} with $2x=b$, rounding up. Make whole cycles totaling at least 120 updates, then record one full cycle. The code checks that the latter visits each of the $2\cdot3^k$ units once. Selected upper maxima are
+\[
+ \begin{array}{c|rrrr}
+ k&1&6&11&12\\\hline
+ \text{upper}&1.370224&1.263647&1.026599&0.977691
+ \end{array}
+\]
+Concatenation gives $\|F_{j+k}\|_\infty\le\|F_j\|_\infty\|F_k\|_\infty$. Hence $\sum_k\|F_k\|_\infty<\infty$. Allow one last gap ending anywhere at cost $t/(1-t)$, then the unique required even padding. A path of length $j$ has gap weight at least $t^j$. Add the unique all-even path. \done
+
+\source{The program \texttt{src/post\_mark\_bounds.py} verifies all 1,062,882 units at level 12.}
+
+\start{intervals}{Concentration at any active query}
+For a parity word the affine identity has the useful form
+\begin{equation}
+ X_j=2^{s_j}(n+E_j),\qquad E_j=\tfrac13\sum_{h<j,\ X_h\ {\rm odd}}2^{-s_h}.
+ \label{eq:aff}
+\end{equation}
+This holds from any origin with relative heights. On $S$, $E_L\le2m/3$, so for fixed $W_L$ a single $Y$ comes from $O(m)$ starts.
+
+\boxtext{\textbf{Theorem 4.} At any $0\le i\le L$, among $n\in S$ with $s_{L+i}\ge-0.26m$, any interval of length $2^{0.37m}$ for $X_{L+i}$ contains at most $2^{0.592m+o(m)}$ original starts. This includes every active vote. For high rows at $Z$, the interval can have length $2^{0.396m}$ and the exponent is at most $0.5751$.}
+
+\fig{3}
+
+\textbf{Proof.} Write $B=0.26$, $D=0.634$, $J=0.37$ for the first claim. For the second use $(B,D,J)=(0.219,0.616,0.396)$. Activity implies $s_{L+i}\ge(0.55\alpha-1)i$ and high rows have $s_{2L}\ge-\beta m$. In both cases $B+J<D$.
+
+\textbf{Shallow minimum.} Fix the weights and a minimizing time, at polynomial cost. If the minimum from the original start through the query is at least $-Dm$, then \eqref{eq:aff} confines $n$ to length $2^{(B+J)m}+O(m)2^{Dm}$. Cover by two aligned intervals of length $2^\ell$, $\ell=Dm+O(\log m)$ rounded up sufficiently. The first $2\ell$ steps survive. The uniform upper-digit bound of \paper{four-block}{Four-block bound, Theorem 2} gives at most $2^{0.933472 Dm+o(m)}$ starts. It applies after reduction modulo $2^{\ell+\floor{\ell/3}}$, which is injective on each interval.
+
+\textbf{Deep minimum.} The minimum now occurs at $L+j$. The gain from it to the query exceeds $(D-B)m$, hence $j\le 2m-(D-B)m/(\alpha-1)$. Applied from the minimum, \eqref{eq:aff} has correction $O(m)$ and the interval shrinks to length below one before correction. Thus $X_{L+j}$ has only $O(m)$ possibilities. Lemma 3 gives $O(2^{cj})$ values of $Y$ per possibility. Each allows $O(m)$ starts at fixed $W_L$. The larger of the two exponents gives each claim. \done
+
+\source{\hyperlink{separation}{Application to pairs}\quad / \quad\hyperlink{projection}{Projection capacities}}
+
+\start{projection}{The two half-word multiplicities}
+Write $s=s_L/m\in[0,\beta)$ and $a=a_m/m$. A word of length $j$ determines the incoming integer modulo $2^j$. We need an upper bound for its multiplicity \emph{in the original shell}. Weights can be fixed throughout at polynomial cost.
+
+\hd{Lemma 5. The first projection}
+For fixed $W_L$, a prescribed continuation prefix of length $j\le m$ occurs on at most
+\begin{equation}
+       2^{d_0(m+sm-j)+o(m)}
+ \label{eq:prefix}
+\end{equation}
+starts. In particular the maximum multiplicity of $U$ on $S$ is at most $2^{0.207991m+o(m)}$.
+
+\textbf{Proof.} For $j\le sm$ the count of surviving first $m$ input bits suffices. Otherwise put $\ell=\ceil{m+sm-j}\le m$. There are at most $2^{d_0\ell+o(m)}$ surviving first $\ell$ words. Within one, distinct starts differ by $2^\ell u$. For a common continuation prefix their $Y$ differ by $2^j v$. If $v=0$, both lie in an interval of length $O(m)$ by \eqref{eq:aff}. Otherwise put $A=3^{W_L}u$, $B=2^{L+j-\ell}v$. Then
+\[
+       |A-B|\le O(m)3^{W_L}2^{-\ell}.
+\]
+If $0<|u|<2^{j-sm-\eps m}$ for fixed $\eps>0$, the product of the two real forms $A,A-B$ and the coordinate forms at 2 and 3 is at most
+\[
+ |A||A-B|3^{-W_L}2^{-(L+j-\ell)}\le O(m)|u|2^{sm-j}<2^{-\eps m/2}.
+\]
+Both coordinates are $2^{O(m)}$. The $p$-adic Subspace Theorem therefore gives finitely many rational lines, as in \paper{continuation}{Signed continuation, Lemma 1}. On one such line $B\ne0$ forces $2^{L+j-\ell-O(1)}\mid u$, impossible for large $m$. In an index interval of length $2^{m-\ell}$ this spacing permits $2^{o(m)}$ distinct $Y$, letting $\eps$ tend to zero. This proves \eqref{eq:prefix}. \done
+
+\hd{Lemma 6. The second projection}
+On $S_-$, any prescribed $V$ occurs on at most $2^{cm+o(m)}$ starts. Indeed \eqref{eq:aff} gives $X_{3m}\ll m2^{(s+\alpha a)m}$ since the height before $3m$ never drops below $-m$. The residue fixed by $V$ allows $2^{(s+\alpha a-1)_+m+o(m)}$ choices. If $s+\alpha a\le1$, apply Lemma 3 over $m$ steps from $Y$. Otherwise the minimum is at least $-(1-a-s)_+m$ by counting even steps. Per fixed $X_{3m}$ the interval for $n$ has that exponent. The total exponent is at most $\max\{\beta+\alpha\theta-1,(\alpha-1)\theta\}<c$. \done
+
+\source{All capacities count starts with their original multiplicity, including identical terminal integers.}
+
+\start{capacity}{A sharper form of Proposition 1}
+In each of the four $m$-step blocks take cuts from its left endpoint at spacing $\ceil{(\log m)^3}$ and include its right endpoint. Record weights and residues of $X$ modulo $M=6^{\floor{(\log m)^2}}$ at each. There are $2^{o(m)}$ labels. For a label $\sigma$, let $D_\sigma$ be its number of $G$ starts. Let $\Omega_\sigma$ consist of all locally allowed continuation words. Within each interval, impose the weight, floor and two residues, without requiring the join to the genuine past. Explicitly a word of length $j$, weight $b$ and affine constant $C_w$ requires
+\[
+ 3^b r_{\rm in}+C_w\equiv 2^j r_{\rm out}\pmod M,\qquad
+ 2^j T^j x=3^b x+C_w .
+\]
+Local words on opposite sides of a cut can be combined freely in this formal set.
+
+\boxtext{\textbf{Theorem 7.} With zero for empty populations,
+\begin{equation}
+ \frac{D_\sigma^2}{|\Omega_\sigma|}\le 2^{\Gamma m+o(m)},\qquad
+ \Gamma=\begin{cases}
+ 0.642394 & a<\theta,\\
+ 0.689819 & \text{in general}.
+ \end{cases} \label{eq:capacity}
+\end{equation}
+The previous uniform upper exponent was $0.7261582403\ldots$.}
+
+\textbf{Proof.} If any prefix and suffix on opposite sides of a cut have capacities $P$ and $Q$, respectively, then at least $D_\sigma/P$ different prefixes and $D_\sigma/Q$ suffixes occur. Thus $D_\sigma^2/|\Omega_\sigma|\le PQ$. At the split $U,V$, Lemmas 5 and 6 give the first bound since $d_0\beta+c<0.642394$. The same holds whenever $s+\alpha a\le1$.
+
+Otherwise choose the last scheduled continuation cut $j\le m$ with $s+\alpha a_j/m\le1$. Write $x=j/m$ and $v=a_j/m=(1-s)/\alpha+o(1)$ by the mesh. The suffix fixes $X_{L+j}$ modulo $2^{L-j}$. Its size is $O(m)2^{L-j}$ by \eqref{eq:aff}. For each possible value, $n$ lies in an interval of exponent $(x-v-s)_+$, since only even inputs decrease height. The first input parities distinguish starts in such an interval and obey survival. This gives $Q\le2^{d_0(x-v-s)_+m+o(m)}$, using the trivial polynomial bound when the exponent vanishes. With Lemma 5,
+\[
+ m^{-1}\log(PQ)\le d_0(1+s-x+(x-v-s)_+)+o(1)
+ \le d_0(1+\beta-(1-\beta)/\alpha)+o(1)<0.689819
+\]
+eventually, since $x\ge v$. For the previous mesh, insert $3m$ and use a largest refined population. Its size is at least $2^{-o(m)}D_\sigma$ and its allowed words are a subset of the original ones. \done
+
+\source{\paper{conditional-h}{Conditional law, Thms.~1--2}\quad / \quad\rev{}, Prop.~1\quad / \quad\hyperlink{cohorts}{Which populations remain?}}
+
+\start{cohorts}{How much mass survives the class tests?}
+Because $Y<2^{2m}$ for large $m$, a full continuation fixes $Y$. The original residue modulo $M$ then distinguishes starts with the same $Y$ and $W_L$ since their possible interval has length $O(m)$. The occupied fraction of the ambient words is thus $D_\sigma/|\Omega_\sigma|$ for large $m$. For a nonempty class the reciprocal $\rho_\sigma$ is the ratio of the maximum number of genuine pasts to its average over the whole formal set.
+
+\hd{Corollary 8. A constraint on each large class}
+Discard classes with $D_\sigma<N2^{-0.0001m}$. The cost divided by $N$ is at most $2^{-0.0001m+o(m)}$. On every remaining class,
+\begin{equation}
+ \rho_\sigma\ge 2^{0.102m},\qquad
+ \rho_\sigma\ge2^{0.149m}\quad\text{if } a<\theta . \label{eq:spread}
+\end{equation}
+Indeed $\rho_\sigma\ge D_\sigma 2^{-\Gamma m-o(m)}$ by Theorem 7. Use $\nu-\Gamma-0.0001$ and round down. This bounds the population carried by classes with small ratios. It does not bound the number of starts in the exceptionally sparse classes.
+
+\hd{A population defined using actual votes}
+In the original all-$S$ computation, find the first query $i<L$ in the band with at least $r$ earlier \emph{graph} marks. Call its index $e(n)$, or set $e(n)=\infty$ when absent. Record the positions of the first $r$ graph marks on each row with finite $e(n)$. All of them precede $e(n)$.
+
+Define $\PP$ to be the rows of $G$ in the remaining classes with finite $e(n)$. Put $\PP_U=\PP$ and $\PP_V=\PP\cap S_-$. These are counting sets, fixed after the marks have been calculated. In particular no graph is recomputed on $G$ or $\PP$.
+
+\boxtext{\textbf{Lemma 9.} We have
+\[
+ \frac{|\calB\setminus\PP|}{N}\le2^{-0.0000015m+o(m)},\qquad
+ |C-C(\PP)|\le2^{-0.0000015m+o(m)}.
+\]
+The same replacement works for the full sums of Lemma 1.}
+
+\textbf{Proof.} The graph-only band sum on the rows with $e(n)=\infty$ vanishes. Use \eqref{eq:subset} there. Apply \eqref{eq:prior} and the discarded-class count to the remaining exclusions. Another application of Lemma 1 on the complement proves the second bound. \done
+
+\source{The definition of $\PP$ does not require a high terminal weight. \quad / \quad\hyperlink{tilt}{Weighted pair test}}
+
+\start{tilt}{A comparison on each half}\label{tiltpage}
+For $x\in\{-1,1\}^m$, with $x_j=2b_j-1$ on the relevant half, set $z=3/25$ and $l=13/1000$. Write $d(x,y)$ for Hamming distance. Define
+\begin{align}
+ K(x,y)&=\prod_{j=1}^m(1+zx_jy_j)=1.12^{m-d(x,y)}0.88^{d(x,y)},\nonumber\\
+ F_j(x)&=\prod_{h=1}^{j}(1+l x_h),\quad
+ A=(1+l)^\theta(1-l)^{1-\theta},\qquad D=1+l^2/z,\nonumber\\
+ R&=2\log A-\log D=0.002366768269\ldots . \label{eq:R}
+\end{align}
+For a row set $P$ on one fixed side write $M(P)=N^{-2}\sum_{n,n'\in P}K(x(n),x(n'))$. It includes every ordered pair with the original multiplicities.
+
+\hd{Lemma 10. Tilt and partial words}
+For $j\le m$,
+\begin{equation}
+ \frac1N\sum_{n\in P}F_j(x(n))\le D^{j/2}\sqrt{M(P)} . \label{eq:tilt}
+\end{equation}
+Indeed, put $b_I=N^{-1}\sum_P\prod_{i\in I}x_i$ for each subset of the coordinates. Expanding gives $M(P)=\sum_I z^{|I|}b_I^2$. The left side equals $\sum_{I\subseteq[1,j]}l^{|I|}b_I$. Cauchy--Schwarz gives \eqref{eq:tilt}. The same argument works with any $0<l<1$.
+
+On rows with at least $\theta m$ odd bits, $F_m\ge A^m$. Every high row has either a high first half, or a low first half and a high second half. Consequently
+\begin{equation}
+ \frac{|\calB\cap\PP|}{N}
+ \le 2^{-Rm/2}\left(\sqrt{M(\PP_U)}+\sqrt{M(\PP_V)}\right).
+ \label{eq:basic}
+\end{equation}
+
+\hd{What the registration tested}
+The preregistered $M_U$ on $S$ and $M_V$ on $S_-$ dominate the two terms inside the roots by positivity. Their proposed growth rate would suffice for exponential decay. We next control \emph{individual} votes under the same hypothesis and weaken the pair hypothesis by removing several parts of each sum.
+
+\boxtext[sky]{The projection calculation uses ordinary Cauchy--Schwarz on the empirical rows. A binomial model for the next bit after entry is unnecessary.}
+
+\source{\paper{continuation}{Earlier full-word kernel, Thm.~9}\quad / \quad\pre{}\quad / \quad\hyperlink{absolute}{Individual votes}}
+
+\start{absolute}{Absolute costs after changing the reference}
+There is a useful distinction between a small signed total and a small bound for each term. By Lemma 1 the signed total on $\PP$ can use the same original entry flag with reference $q=0.525$. We change neither the state rule nor its $0.55$ threshold.
+
+\hd{Theorem 11. A bound on all included votes}
+For this $q$, with $J_i$ as on p.~\pageref{eq:prior},
+\begin{equation}
+ \frac1N\sum_{n\in\PP}\sum_{i<L} J_i\pi_{i,a_i}(q)|b_i-q|
+ \ll m 2^{-Rm/2}\left(\sqrt{M(\PP_U)}+\sqrt{M(\PP_V)}\right). \label{eq:abs}
+\end{equation}
+The inequality also holds if each $J_i$ is replaced by any number in $[0,1]$.
+
+\textbf{Proof.} Write $F^{\rm all}_i$ for the product of the first $i$ factors on the entire continuation. Append a formal one and $L-i-1$ independent reference bits of parameter $q$ to the prefix. On the reference atom in $\pi_{i,a_i}$ the resulting product is at least $A^L$. Its expectation over all reference completions gives
+\[
+ \pi_{i,a_i}(q)\le A^{-L}F^{\rm all}_i(1+l)(1+(2q-1)l)^{L-i-1}.
+\]
+The reference factor $1+(2q-1)l$ is below $\sqrt D$. When $i\le m$, sum by \eqref{eq:tilt} on $\PP_U$ and obtain $O(2^{-Rm})\sqrt{M(\PP_U)}$. For $i>m$ bound rows with $\wt(U)\ge\theta m$ by their total mass as in \eqref{eq:basic}. On the others $F_m(U)\le A^m$, so \eqref{eq:tilt} on $\PP_V$ gives $O(2^{-Rm/2})\sqrt{M(\PP_V)}$. Sum over $i$. \done
+
+\hd{Keeping the reference at $0.55$}
+For an absolute estimate at $p$ itself, take $l'=0.02146$ and restrict temporarily to atoms within $10^{-5}m$ of their reference mean. The excluded mass is exponentially small by Hoeffding. For $i\le m$ the prefix has excess over $pi$ of at least $(\theta-p-10^{-5})m-O(1)$. For $i>m$ the $V$ prefix has the same excess over $p(i-m)$ when $U$ is low. With $D'=1+(l')^2/z$,
+\[
+ 2p\log(1+l')+2(1-p)\log(1-l')-\log D'>0,
+ \quad
+ 2(\theta-p-10^{-5})\log\frac{1+l'}{1-l'}>0.00146 .
+\]
+Thus each such prefix of length $j$ has squared tilt at least $(D')^j2^{0.00146m-O(1)}$. Apply Lemma 10 and handle high $U$ as above. A strict rate below $0.00146$ on both moments suffices for the original absolute estimate. The signed test retains $R$.
+
+\source{The formal completions bound a numerical coefficient only. Every observed bit is unchanged.}
+
+\start{close}{Removing nearby words by a tensor estimate}
+With $P$ on either side let $\mu(x)=\#\{n\in P:x(n)=x\}/N$. Lemmas 5 and 6 give $\|\mu\|_\infty\le2^{-gm+o(m)}$ where $g=\nu-d_0\beta$ on $U$ and $g=\nu-c$ on $V$ when $P\subseteq S_-$. Also $\|\mu\|_1\le1$.
+
+\hd{Lemma 12. A two-point inequality}
+For $0<t<1/2$ and $0<r'<1$ put
+\[
+ C_*=\max_{0\le x\le1}
+ \big\{x^{2(1-t)}+(1-x)^{2(1-t)}+2r'[x(1-x)]^{1-t}\big\}.
+\]
+Then
+\begin{equation}
+ \sum_{x,y}\mu(x)\mu(y)(r')^{d(x,y)}
+ \le C_*^m\|\mu\|_{1/(1-t)}^2\le C_*^m 2^{-2tgm+o(m)} . \label{eq:tensor}
+\end{equation}
+\textbf{Proof.} Split by the first bit. The kernel on the remaining positions is positive semidefinite, a tensor power of the matrix with ones on the diagonal and $r'$ off it. The mixed term is bounded by the geometric mean of the two diagonal quadratic forms. Use induction on both and normalize the two slice norms so that their $1/(1-t)$ powers sum to one. This gives exactly $C_*$. The second inequality uses $\|\mu\|_1\le1$ and the maximum atom bound. \done
+
+\hd{Corollary 13. Short distances have exponentially small cost}
+For $d\le \delta m$ and $r'<11/14$ multiply \eqref{eq:tensor} by $1.12^m(11/(14r'))^{\delta m}$. The resulting upper exponent is
+\[
+ \log(1.12 C_*)+\delta\log(11/(14r'))-2tg .
+\]
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Side& $t$& $r'$& upper $C_*$& $\delta$&upper exponent\\\midrule
+$U$&0.36&0.25&1.035&0.125&$-0.00079$\\
+$V$&0.43&0.105&1.014&0.042&$-0.00079$\\\bottomrule
+\end{tabular}
+\end{center}
+The check divides $[0,1/2]$ into 4,096 cells of length $1/8192$. Bound the increasing terms at the right end and the decreasing one at the left. Each rational power bound is verified after raising to the 100th power. The resulting enclosures are $1.034335$ and $1.013278$.
+
+\boxtext[sky]{This is an unconditional saving for a range of Hamming distances. The bound includes exact repeats, merged rows and every diagonal pair.}
+
+\source{\hyperlink{separation}{Removing close integer pairs}\quad / \quad\hyperlink{audit}{Certificate and code}}
+
+\start{separation}{The same pair at every active query}
+For a side $W\in\{U,V\}$ apply the following exclusions to $M(\PP_W)$ or any subcollection of its pairs. All upper bounds have denominator $N^2$.
+
+\hd{Near integer values}
+Exclude a pair when, at some $0\le i\le L$ active on both rows, one has
+\begin{equation}
+             |X_{L+i}(n)-X_{L+i}(n')|\le 2^{0.37m} . \label{eq:near}
+\end{equation}
+We extend activity to $i=L$ by the same weight inequality. For one fixed row use two intervals in Theorem 4 at each time. The total weight excluded is at most
+\[
+     2^{(0.592-\nu+\log 1.12)m+o(m)}\le2^{-0.0364m+o(m)} .
+\]
+There are only $L+1$ times and $K\le 1.12^m$. We can also exclude two high starts when $|Z-Z'|\le 2^{0.396m}$, using the stronger terminal bound. All pairs in Theorem 16 are high. The larger test on p.~19 uses only the active-query exclusion.
+
+\hd{Large Hamming distances}
+Write $x=d/m$ on the tested side. Its weight has log rate
+\begin{equation}
+       f(x)=\log 1.12+x\log(11/14). \label{eq:f}
+\end{equation}
+The entire part with $x\ge0.464$ costs at most $2^{0.002063m}$ since $f$ decreases. This part may grow. It has a strictly lower rate than $R$, which is what the signed estimate needs. The more demanding absolute test at $p$ can instead remove $x\ge0.466$ since $f(0.466)<0.001367$.
+
+\hd{One remaining difficulty}
+Pairs moderately far apart in word distance can have very large integer separation. To keep the structure of the graph marks in the test we must extract matching positions on \emph{one pair} across every short window. Multiplying individual window frequencies would be unjustified.
+
+\boxtext{For each pair we retain the exact $Y,Y',Z,Z'$ and all intermediate integers. No independent continuations are sampled in this argument.}
+
+\source{\hyperlink{sync}{Simultaneous matching}\quad / \quad\hyperlink{criterion}{The resulting population}}
+
+\start{sync}{Synchronized marks on the same pair}
+Make short windows of length $b=\ceil{(\log m)^3}$ separately in $U$ and $V$, with one possible shorter end piece in each. These analysis windows do not reset the graph. Use the cut labels of Theorem 7. Further record $e(n)$ and, in every short window $I$, the counts of the first $r$ graph marks by observed parity and phase bin. The bin for a marked position $i$ is
+\[
+ q_i=\floor{8\{X_{L+i}/2-\omega_i v\}},\quad
+ \omega_i=\frac{3^{W_{L+i}}}{2^{L+i+1-t_0}},\quad
+ t_0=\floor{3m/4},\quad v=\floor{n/2^{t_0}}.
+\]
+These 16 categories and their union give 17 sets of marked positions per window. The total number of refined labels is $2^{o(m)}$. Write $\ell=\log m$.
+
+\hd{Lemma 14. Simultaneous overlap}
+For two rows of the same refined label, let $A,A'$ denote corresponding marked position sets in $I$. Require all 17 tests in every window,
+\begin{equation}
+ |A\cap A'|\ \ge\ |A|^2/|I|-|I|/\sqrt{\ell} . \label{eq:markmatch}
+\end{equation}
+For any group of rows on one side, the same-label pairs passing every test carry at least $2^{-o(m)}$ of its $K$ weight. Include self-pairs at this stage.
+
+\textbf{Proof.} First work in any nonempty cell of a fixed label with uniform rows. For each test use the vector $(\ind_A-|A|\mathbf1/|I|)/\sqrt{|I|}$ in the space of coordinates of $I$. Its norm is at most one. Failure means inner product below $-1/\sqrt\ell$. A clique of $\ceil{\sqrt\ell}+2$ such failures is impossible by squaring the norm of the sum of the vectors.
+
+With $q=O(m/b)$ tests, color a failing pair by the first failure. On $(q+2)^{2+q(\ceil{\sqrt\ell}+2)}=2^{o(m)}$ sampled rows this cannot color every pair. Indeed, choose a vertex and retain its most frequent neighbor color repeatedly. Each choice keeps at least a $1/(q+2)$ fraction while enough vertices remain. Repetition of one color gives a forbidden clique. Thus some pair passes. Independent sampling with replacement and a union bound over pairs give the required unweighted fraction. Identical rows pass.
+
+For the weighted conclusion expand each factor as $(1-z)+2z\ind_{\{x_j=y_j\}}$. Each term counts pairs inside cells agreeing at selected positions, with nonnegative coefficients. Refining a cell by the $2^{o(m)}$ labels loses at most that factor by Cauchy--Schwarz on sizes. Apply the unweighted argument inside each refined cell, then sum. \done
+
+\source{Adapted from \paper{scatter}{Scattered runs, Lemma 2}. The equality expansion preserves the same two integer rows.}
+
+\start{penalty}{What varying window weights cost}
+Summing \eqref{eq:markmatch} for the unions and applying Cauchy--Schwarz gives at least $r^2/(2m)-o(m)$ common graph marks. Summing instead over the 16 categories gives at least $r^2/(32m)-o(m)$ common marks with matching parity and bin. Each precedes the common band query. The constants before $m$ are $1.125\cdot10^{-6}$ and $7.03125\cdot10^{-8}$. Neither statement follows by multiplying single-window probabilities.
+
+\hd{Lemma 15. A stronger tilt on a fixed label}
+In the tested half let $w_I$ be the odd fraction in $I$, $\bar w=\sum_I |I| w_I/m$ and $\mathcal V=\sum_I |I|(w_I-\bar w)^2/m$. For a same-label population $P$ with $\bar w\ge\theta$, define
+\[
+      E_W=0.075(\bar w-\theta)+0.43\mathcal V .
+\]
+Then
+\begin{equation}
+     M(P)\ \ge\ (|P|/N)^2\,2^{m(R+E_W)} . \label{eq:uneven}
+\end{equation}
+The amount $E_W$ is computed separately on each tested half. Both words in a common label give the same value.
+
+\textbf{Proof.} Let
+\[
+ \Phi(w,u)=2w\log(1+u)+2(1-w)\log(1-u)-\log(1+u^2/z).
+\]
+Use the product test of Lemma 10 with a separate parameter $u_I=l+0.1(w_I-\bar w)$ on each window. Cauchy--Schwarz gives \eqref{eq:uneven} with exponent $\sum_I |I|\Phi(w_I,u_I)/m$ in place of $R+E_W$. The product is constant across the population because the weights are fixed.
+
+For $-0.087\le u\le0.113$, we have $\partial_u^2\Phi\ge-(2/0.887^2+2/z)/\ln2>-29$. The slope in $w$ of $\partial_u\Phi(w,l)$ is $4/((1-l^2)\ln 2)>5.77$. In the average Taylor expansion the constant part of this derivative cancels. The net gain is at least $(0.577-0.145)\mathcal V$. Finally $\Phi(\bar w,l)=R+2(\bar w-\theta)\log((1+l)/(1-l))$, whose slope exceeds $0.075$. \done
+
+\boxtext[sky]{For example, a variance of $0.01$ would require at least another $0.0043m$ bits of log pair weight. This is a conditional demand on a large class. The estimate supplies no upper bound for its size by itself.}
+
+\source{This refinement and the restrictions on pairs were developed after registration.}
+
+\start{criterion}{The remaining signed estimate}\label{mainpage}
+Take $\calB\cap\PP$. Assign a row to side $U$ if $\wt(U)\ge\theta m$, otherwise to $V$. In both cases the assigned half has weight at least $\theta m$. Form ordered pairs on the same assigned side $W$. Keep only pairs that
+\begin{enumerate}[leftmargin=1.6em,nosep]
+\item share the full refined label and satisfy \eqref{eq:markmatch} in every window,
+\item have distance fraction $x=d/m$ in $(0.125,0.464)$ for $U$ or $(0.042,0.464)$ for $V$,
+\item stay more than $2^{0.37m}$ apart at every query active on both rows and more than $2^{0.396m}$ apart at $Z$.
+\end{enumerate}
+All restrictions use the very same integer pair. Define
+\begin{equation}
+ \KK_m=\frac1{N^2}\sum_{\text{kept pairs}} 2^{m(f(x)-E_W)}. \label{eq:K}
+\end{equation}
+\boxtext{\textbf{Theorem 16.} For the page-7 drift and the high fraction,
+\begin{equation}
+ \max\{C_+,B_m/N\}
+ \le 2^{-0.0000015m+o(m)}+
+             2^{-Rm/2+o(m)}\sqrt{\KK_m}. \label{eq:target}
+\end{equation}
+Consequently the following single upper estimate would suffice for some fixed $\eps>0$,
+\begin{equation}
+             \KK_m\le 2^{(R-\eps)m} \qquad(m\ \text{large}). \label{eq:open}
+\end{equation}
+No proof of \eqref{eq:open} is obtained here.}
+
+\textbf{Proof.} Apply \eqref{eq:uneven} to every side and label separately. After multiplying each moment by $2^{-mE_W}$ the lower bound is $2^{Rm}(|P|/N)^2$. The within-label part of Lemma 14 preserves this up to $2^{-o(m)}$. Summing and applying Cauchy--Schwarz over the subexponential list gives $2^{Rm-o(m)}(|\calB\cap\PP|/N)^2$ before the last two exclusions. Since $E_W\ge0$, the cost of these exclusions is at most $2^{0.002063m+o(m)}$ by Corollary 13 and p.~\pageref{eq:near}. After taking the square root the extra term has rate below $-0.00015$. Now apply Lemmas 1 and 9. \done
+
+\textbf{Interpretation.} Selecting high rows here is a deterministic count after telescoping, with no assertion of reference probabilities on that selection. If \eqref{eq:open} holds, the resulting decay rate is at least $\min\{0.0000015,\eps/2\}$ up to $o(1)$. The next page gives a stronger sufficient test that omits this selection entirely.
+
+\source{\hyperlink{unselected}{Test without selecting high rows}\quad / \quad\hyperlink{obstruction}{Why the integer join matters}}
+
+\start{unselected}{A test without selecting high rows}
+Take $\PP_U$ and $\PP_V$ from p.~\pageref{eq:spread}. These two sets overlap. For each side keep the common labels, shared marks and distances of p.~\pageref{mainpage}. Require separation at every jointly active query and drop the extra $Z$ restriction. Omit $E_W$. Let $\widetilde{\mathcal K}_m$ be the sum of the two resulting $K$ counts divided by $N^2$. Then
+\begin{equation}
+ M(\PP_U)+M(\PP_V)\le
+        2^{o(m)}\big(\widetilde{\mathcal K}_m+2^{0.002063m}\big).
+ \label{eq:larger}
+\end{equation}
+Indeed apply Lemma 14 first to each whole population, then the two unconditional exclusions. This is an upper test involving only rows that made it to an included vote. The $G$ and cut labels are used to count them after entry.
+
+If $\widetilde{\mathcal K}_m\le 2^{(R-\eps)m}$, Theorem 11 bounds even the absolute costs of the changed-reference votes on $\PP$. For absolute values with the original $p=0.55$, increase the distance ceiling to $0.466$ and replace $0.002063$ by $0.001367$ in \eqref{eq:larger}. A rate strictly below $0.00146$ then suffices by p.~\pageref{eq:abs}.
+
+\hd{What a failure would force}
+If the high fraction has no exponential upper saving, choose a subsequence where $B_m/N=2^{-o(m)}$. On that subsequence Theorem 16 and pigeonholing over sides, labels and the $m+1$ distances force a single one of those choices to support at least
+\begin{equation}
+ N^2\,2^{(R+E_W-f(x))m-o(m)}
+ \label{eq:forced}
+\end{equation}
+ordered pairs with all joint constraints. In particular $f(x)\ge R+E_W-o(1)$ and so $x<0.4632$ eventually. The table gives the minimum fraction in log units, with $E_W$ set to zero. Add $E_W$ to each entry when the window profile is known.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$x$ & 0.20 & 0.42 & 0.44 & 0.45 & 0.46\\\midrule
+$R-f(x)$ & $-0.09155$ & $-0.01500$ & $-0.00805$ & $-0.00457$ & $-0.00109$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\boxtext[sky]{A failure cannot be explained by mixing many unrelated low-weight populations. One label and distance must carry the indicated count. This necessary condition remains conditional on failure.}
+
+\source{\hyperlink{overview}{Summary}\quad / \quad\hyperlink{obstruction}{Near equality versus exact equality}}
+
+\start{obstruction}{A false join can pass very strong tests}
+The count in \eqref{eq:open} still involves exact middle quotients. Here is a limit on replacing that equality by congruences and a real error allowance. The construction uses genuine positive continuations. Their prescribed earlier word fails to join them.
+
+\fig{4}
+
+\hd{Theorem 17. Exponentially accurate near misses}
+Fix any sequence $n_*\in S$ with $s_L(n_*)=o(m)$. Such sequences exist by the construction in \paper{address-packing}{Address packing, proof of Theorem 2}. Let $P_*$ be its length-$L$ word, $u=W_L(n_*)$, $\lambda=3^u/2^L$, $Y_*=\lambda(n_*+E_*)$ as in \eqref{eq:aff}. Use
+\[
+ \rho=10^{-18},\qquad K_0=\floor{\rho m},\qquad L_0=\floor{0.004m}.
+\]
+For all sufficiently large $m$ there are at least $2^{0.9402m}$ pairs of positive integers $(n,Y)$ with all of the following properties.
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt,topsep=3pt]
+\item $n$ is in the original shell. Its first $K_0$ parities are those of $P_*$. Starting at $Y$ and reading the last $L_0$ bits of $P_*$ backwards gives actual positive integers at every step.
+\item Those two segments have all the matching residues modulo $M$ of the anchor. Between them the prescribed local word tests still pass using the anchor labels. Even the scaled real error satisfies
+\begin{equation}
+ \tfrac12\,2^{-\rho m}\le Y/\lambda-n-E_*<2^{-\rho m} . \label{eq:false}
+\end{equation}
+\item The genuine continuation of $Y$ is high, with $\wt(U)>\theta m$, and respects the $-0.74m$ floor from the prescribed entrance height. Its terminal quotient is evaluated exactly. The chosen $n$, $Y$, $U$ and $V$ are each distinct across the list.
+\item No selected $Y$ is the actual middle value of \emph{any} start of $S$. We may also require $n\notin S$.
+\end{enumerate}
+
+\boxtext{The construction rules out this relaxation of the join. It makes no assertion about graph marks on an unrealized history or about the existence of a Collatz counterexample.}
+
+\source{The tiny $\rho$ allows an explicit comparison of two asymptotic losses. There is no practical onset claim.}
+
+\start{construct}{Building the genuine continuations}\label{pathpage}
+\textbf{Proof of Theorem 17.} Write $e=\floor{(\log m)^2}$ and let $v_*$ be the number of ones in the last $L_0$ bits of $P_*$. Restrict
+\[
+ Y\equiv Y_*\pmod{2^e3^{e+v_*}},\qquad
+ \tfrac54\lambda 2^m\le Y<\tfrac74\lambda 2^m .
+\]
+Reversing the given suffix multiplies the difference from the anchor by $2^j/3^{v_j}$ after $j$ reversed steps with $v_j$ ones. The difference remains an integer multiple of $M$. Each reversed odd step therefore has an integral odd predecessor. Positivity follows by the inverse formulas.
+
+\hd{A long first word, with a short free interval left}
+Take $t=\floor{0.98m}$. The first $e$ parities are fixed. For the next $t-e$ choose a word of weight $\ceil{(t-e)/\alpha}$ staying above the zero relative height barrier on that segment. There are at least
+\[
+     2^{0.98d_0m-o(m)}
+\]
+choices, by rotating after a minimum and losing at most a factor $t-e$. The full $t$-bit word has a fixed weight $w=t/\alpha+O(e)$ and relative minimum at least $-e$.
+
+For each such word, the binary residue and the displayed ternary condition give a progression
+\[
+ Y=y_0+2^t3^{e+v_*}v,\qquad
+ T^tY=x_0+3^{w+e+v_*}v
+\]
+on an interval of $V_0=2^{m-t-\alpha v_*+o(m)}\ge2^{0.013m}$ consecutive integers. Distinct words give disjoint progressions. The middle symbol $v$ here is a free construction index.
+
+\hd{Controlling the remainder without a randomness assumption}
+Apply \paper{continuation}{Signed continuation, Lemma 2} to the second progression for $L-t$ steps. Take 10,200 blocks as equal as possible, tolerance $1/20000$ and the lemma's loss parameter $10^{-17}$. The block lengths are $0.0001m+O(1)$, below $\log V_0$. The entropy condition follows from
+\[
+ 10200\cdot10^{-17}<0.0001\big(1-h_2(0.50005)\big).
+\]
+The initial ternary exponent in binary units is at least $0.98m-o(m)$. Subtracting $(1-\alpha/2+\alpha/20000)(L-t)$ leaves more than $0.76m$. Thus except on a fraction $2^{-10^{-17}m+o(m)}$, every additional cumulative count differs from half the length by at most $0.00011m$. Indeed completed blocks lose at most $0.000051m+O(1)$ and the current part loses at most $0.00005m+O(1)$.
+
+\source{This use of the path estimate is uniform in the word and in the anchor.}
+
+\start{sieve}{Making the real discrepancy small}
+Require $n\equiv n_*\pmod{D_0}$ with $D_0=M2^{K_0}$. This ensures that the first $K_0$ steps are genuine with the required residues. The test \eqref{eq:false} is equivalent to
+\[
+ \left\{\frac{Y/\lambda-E_*-n_*}{D_0}\right\}
+ \in\left[\frac{2^{-\rho m}}{2D_0},\frac{2^{-\rho m}}{D_0}\right).
+\]
+Take $n=n_*+D_0\floor{(Y/\lambda-E_*-n_*)/D_0}$. This $n$ is in the shell by the chosen range of $Y$ and $E_*=O(m)$. The rotation step in the free index $v$ is
+\begin{equation}
+ \omega=2^{L+t-e-K_0}/3^{u-v_*}. \label{eq:realrot}
+\end{equation}
+Both exponents are linear in $m$. We need a lower count in a shrinking arc of length $2^{-2\rho m-o(m)}$.
+
+\hd{Spacing and a rational grid}
+For $Q=\floor{2^{0.004m}}$ Dirichlet approximation supplies a reduced $a/q$, $1\le q\le Q$, with $|q\omega-a|\le1/Q$. For large $m$, $q>2^{0.003m}$. Indeed write $\omega=2^A/3^B$. If $q$ is smaller, the forms of Lemma 5, now on $(2^Aq,3^Ba)$ with 2 and 3 interchanged, have product at most
+\[
+        q|q\omega-a|\le2^{-0.001m+O(1)} .
+\]
+The coordinates are $2^{O(m)}$ and $a\ne0$. On each of finitely many rational lines the factor $3^{B-O(1)}$ must divide $q$, impossible since $\alpha B\ge(2-0.004\alpha)m$. This is the same $p$-adic Subspace Theorem argument.
+
+In each full block of $q$ consecutive indices the points are within $1/Q$ of a translated uniform grid of mesh $1/q$, using the actual phase at the block start. Hence at least half the expected proportion lies in the target arc, by deleting $1/Q$ at both ends and allowing two grid points for rounding. The final incomplete block is negligible since $q/V_0\le 2^{-0.009m}$.
+
+\boxtext[sky]{The fraction just obtained has exponent $-2\rho$. The fraction excluded on p.~\pageref{pathpage} has upper exponent $-10^{-17}$. The strict inequality $2\rho<10^{-17}$ permits subtraction on each progression. No product of independent probabilities is involved.}
+
+\source{\hyperlink{finish}{Count and exact exclusions}\quad / \quad\paper{continuation}{Subspace argument, Lemma 1}}
+
+\start{finish}{Keeping distinct halves and removing all true joins}
+After the exclusions there are at least
+\begin{equation}
+ 2^{(0.98d_0+0.02-0.004\alpha-2\rho)m-o(m)} \label{eq:many}
+\end{equation}
+distinct $Y$. The corresponding $n$ are distinct as well, since the allowable interval in $Y$ per $n$ has length below one for large $m$ by $\lambda=2^{o(m)}$.
+
+\hd{The weights and the floor}
+In the genuine $2m$ steps from $Y$ the final weight divided by $m$ is at least
+\[
+ 0.98/\alpha+0.51-0.00011-o(1)>2\theta.
+\]
+Already $\wt(U)/m\ge0.98/\alpha+0.01-0.00011-o(1)>\theta$. Until $t$ the height from $Y$ is at least $-e$. After $t$ the relative height at $t+j$ differs from $-(1-\alpha/2)j$ by at most $0.00011\alpha m+o(m)$. It is therefore above $-0.212m$ throughout, and above $-0.00433m$ through $m$ steps from $Y$.
+
+\hd{How many times can either word occur?}
+Within our real interval a fixed $U$ occurs at most $2^{o(m)}$ times since it fixes $Y\bmod2^m$. The relative height at $m$ is at most
+\[
+      \big(-0.02(1-\alpha/2)+0.00011\alpha\big)m+o(m)<-0.0039m
+\]
+eventually. Thus $T^mY<2^m$ by \eqref{eq:aff}. A fixed $V$ determines $T^mY$ exactly. After fixing the first-half weight, \eqref{eq:aff} confines the possible $Y$ to a real interval of length $O(m)2^{0.00433m}$. This bounds the number of $Y$ with that $V$ up to polynomial factors.
+
+Select one row, delete all sharing either of its half-words and repeat. The exponent left by \eqref{eq:many} is at least $0.98d_0+0.02-0.004\alpha-2\rho-0.00433>0.9402$. Finally delete every $Y$ that actually comes from $S$ and every $n$ in $S$. This costs at most $2N\le2^{0.933472m+1}$ rows. All local past equations between the genuine segments hold with the old labels, but the full affine equation fails by \eqref{eq:false}. \done
+
+\boxtext{By Proposition 2 each of these false joins contributes $1+O(2^{-0.00014m+o(m)})$ to the level-based band score. The exact join is what excludes it. Pair uniqueness on both halves does not exclude it.}
+
+\source{\hyperlink{criterion}{Return to Theorem 16}\quad / \quad\hyperlink{audit}{Audit and references}}
+
+\start{audit}{Verification and scope}
+\hd{What can be replayed}
+The \pre{} fixes the five predictions, event definitions, seeds and populations. The \href{https://github.com/johnjanik/ATG_Collatz/blob/main/note/post-mark-data.md}{data guide} describes the seven CSV files. The complete shells use an input lift enumeration. Squared Walsh coefficients grouped by degree determine the exact ordered Hamming histogram by the coefficients of $(1-X)^j(1+X)^{m-j}$. For the first three shells we also count every pair directly.
+
+For the larger samples each proposal uses a new fixed-weight parity word. Python's generator is seeded by $861972000+10m+b$, $b=0,1$. The fair comparison is a separate exact count, advancing Pascal's recursion while dropping paths at their first crossing. The original graph rule and its comparison band were used on the small shells. The level proxy was used on the large slice. No confidence extrapolation across these populations is made.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.59\linewidth}@{}}\toprule
+From the repository root & What is checked or built\\\midrule
+\texttt{make check-post-mark} & Rational rate enclosures, inverse counts, tensor constants, direct trajectory checks, event tables and forecast scoring.\\[4pt]
+\texttt{make reproduce-post-mark} & Regenerates all seven tables from the registered designs.\\[4pt]
+\texttt{make post-mark} & Rebuilds the figures and this paper.\\\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Inputs and limits}
+The arithmetic estimates used here are from the project manuscripts at \href{https://github.com/johnjanik/ATG_Collatz/tree/86f972018beed637cb883c18f12af219eb1ebacc}{revision 86f9720}. In particular see \rev{}, Proposition 4, \paper{conditional-h}{Conditional law}, Theorems 1--2, \paper{continuation}{Signed continuation}, Lemmas 1--2 and 6 and Theorem 4, \paper{four-block}{Four-block bound}, Theorem 2, \paper{address-packing}{Address packing}, Theorem 2, and \paper{scatter}{Scattered runs}, Lemma 2. The Diophantine input is H.~P. Schlickewei, \emph{The $p$-adic Thue--Siegel--Roth--Schmidt theorem}, Archiv der Mathematik \textbf{29} (1977), 267--270. These arguments do not provide an effective threshold length.
+
+\boxtext{\textbf{Remaining problem.} Bound \eqref{eq:K} at a rate strictly below $R$ using exact middle-quotient equality across the same graph-marked pairs. The proof removes very close words, near coincidences of active integers and large Hamming distances. It does not bound the remaining population in \eqref{eq:forced}.}
+
+\source{\hyperlink{overview}{First page}\quad / \quad\hyperlink{criterion}{Theorem 16 and the open estimate}\quad / \quad\hyperlink{obstruction}{The near-join obstruction}}
+\end{document}

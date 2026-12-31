@@ -1,5 +1,17 @@
 # Arithmetic tensor geometry and Collatz
 
+## Signed drift after the mark threshold
+
+[**Signed drift after the mark threshold** · 24-page PDF](output/pdf/post-mark.pdf) · [Preregistration at 5264a57](https://github.com/johnjanik/ATG_Collatz/blob/5264a5780ca6d14bf9d981a6486da53a5c2d6c34/note/post-mark-preregistration.md) · [LaTeX](note/post-mark.tex) · [Data guide and seven tables](note/post-mark-data.md) · [Checks](src/check_post_mark.py) · [Rate certificates](src/post_mark_bounds.py)
+
+This follows the [signed drift estimate on page 7 of the review](output/pdf/paths-review.pdf#page=7). **Exponential decay of $B_m/|S|$ remains open.** Every vote uses only earlier marks for entry. All surviving pairs retain their actual middle and terminal integers.
+
+* [Pages 3–6](output/pdf/post-mark.pdf#page=3) derive a crossing rule for individual histories and report all five preregistered forecasts. Four held. At $m=22,24,26$ repeated second halves from different starts added only 2.6–3.8% to the self-pair count. The 172,032 longer draws test a prescribed weight slice and the crossing rule. They cannot measure recurrence in the full graph.
+* [Theorems 4 and 7, pages 8–10](output/pdf/post-mark.pdf#page=8) bound how many starts can come close at an active query. The exponent in Proposition 1 for $D_\sigma^2/|\Omega_\sigma|$ falls from $0.72615824\ldots$ to $0.689819$, and to $0.642394$ when the first continuation half has weight below $\theta m$.
+* [Theorem 16 and Equation (22), page 18](output/pdf/post-mark.pdf#page=18) give a sufficient estimate on pairs with shared earlier marks, intermediate Hamming distance and separated integer trajectories. [Theorem 17, pages 20–23](output/pdf/post-mark.pdf#page=20) constructs exponentially many false matches under a relaxation of the exact middle quotient.
+
+Use `make check-post-mark` to verify the results, `make reproduce-post-mark` to regenerate the tables and `make post-mark` to build the paper.
+
 ## Claude’s critique and the response
 
 [Critique and response](note/paths-exchange.md) · [Claude’s proposal](output/pdf/paths.pdf) · [Technical response and proofs](output/pdf/paths-review.pdf) · [Consolidated report](output/pdf/continuation-status.pdf) · [Checks](src/check_paths_review.py)

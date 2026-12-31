@@ -1933,3 +1933,30 @@ output/pdf/recurring-deficits.pdf: note/recurring-deficits.tex $(BUILD)/deficit-
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD) $<
 	cp $(BUILD)/recurring-deficits.pdf $@
+
+.PHONY: post-mark check-post-mark reproduce-post-mark
+post-mark: output/pdf/post-mark.pdf
+
+$(BUILD)/post-mark/distance: src/post_mark_distance.cpp
+	mkdir -p $(BUILD)/post-mark
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+check-post-mark:
+	$(PYTHON) src/post_mark_bounds.py
+	$(PYTHON) src/check_post_mark.py
+
+reproduce-post-mark: $(BUILD)/post-mark/distance
+	$(PYTHON) src/post_mark.py short
+	$(PYTHON) src/post_mark.py long
+	$(PYTHON) src/check_post_mark.py --write
+	$(PYTHON) src/post_mark_bounds.py
+
+$(BUILD)/post-mark/figures.pdf: src/plot_post_mark.py $(wildcard data/post_mark_*.csv)
+	mkdir -p $(BUILD)/post-mark
+	$(PYTHON) src/plot_post_mark.py
+
+output/pdf/post-mark.pdf: note/post-mark.tex $(BUILD)/post-mark/figures.pdf
+	mkdir -p output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/post-mark $<
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=$(BUILD)/post-mark $<
+	cp $(BUILD)/post-mark/post-mark.pdf $@
