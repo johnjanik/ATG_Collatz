@@ -1,0 +1,228 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=62bp,right=62bp,top=95bp,bottom=68bp]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype}
+\usepackage[scaled=.92]{helvet}
+\usepackage{eso-pic,graphicx,booktabs,xcolor,hyperref,array,enumitem}
+\definecolor{ink}{HTML}{0E2B42}
+\definecolor{teal}{HTML}{006E63}
+\definecolor{grayblue}{HTML}{476173}
+\definecolor{pale}{HTML}{E6F4F1}
+\definecolor{sky}{HTML}{EFF4F8}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={Collatz after Claude's critique | What can be known before the next bit?},pdfsubject={A review of paths.tex and two consequences of the integer counts}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.075}
+\pagestyle{empty}
+\raggedbottom
+\newcommand{\repo}{https://github.com/johnjanik/ATG_Collatz/blob/09f84f1ffec3655e9cde5bae83e09f554fd1e045}
+\newcommand{\paper}[2]{\href{\repo/note/#1.tex}{#2}}
+\newcommand{\start}[2]{\newpage\pdfbookmark[0]{#2}{#1}\hypertarget{#1}{}{\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\boxtext}[2][pale]{\par\smallskip\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#2}}\par\endgroup\smallskip}
+\newcommand{\source}[1]{\vfill{\color{grayblue}\sffamily\small #1\par}}
+\newcommand{\fig}[1]{\par\includegraphics[page=#1,width=\linewidth]{build/diagrams.pdf}\par}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\done}{\hfill$\square$}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[page=\number\value{page},width=\paperwidth,height=\paperheight]{build/frames.pdf}}}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\start{overview}{What can be known before the next bit?}
+{\sffamily\large\color{teal}A review of Claude's \emph{Paths to an unconditional proof}\par}
+
+The strongest point in the critique is the risk of conditioning on a decision made at the end of a trajectory. A mark can be computed in sequence while the final count of marks still depends on future bits. The remedy is to use the number of marks already earned when the next bit is read.
+
+\boxtext{\textbf{Main finding.} The signed contribution before the mark threshold is exponentially small even in absolute value. This yields a version of the page-16 test with the decision to include each vote made in advance. Proving cancellation among the included votes remains open.}
+
+\hd{Two results from the proposed paths}
+\textbf{\hyperlink{timing}{Path A, pp.~4--5.}} Restart the mark construction with every eligible integer, without selecting on the final height. A local counting estimate survives this change. The existing potential then bounds the cost of switching from final membership to a decision based on earlier marks. The new companion sets may differ from the original ones.
+
+\textbf{\hyperlink{flat}{Path B, pp.~2--3.}} A cut chosen by cumulative weight gives an upper bound on how many genuine histories can have a nearly uniform distribution over all locally allowed words. On the high population, a suitable flatness estimate would imply exponential decay directly. On the larger retained population, the existing construction contradicts flatness at the proposed small rates.
+
+The two tests in the opening of Claude's note have different logical force. The signed test is equivalent to decay up to exponential errors. The restricted pair test is sufficient. The $0.00011313m$ shortfall belongs to that particular comparison.
+
+\hd{Definitions and prior inputs}
+For $2^m\le n<2^{m+1}$ iterate $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$. Put $X_j=T^j n$, let $W_j$ count odd inputs before $j$, and set $s_j=\alpha W_j-j$, $\alpha=\log_2 3$. Write $Y=X_{2m}$, $Z=X_{4m}$, $a_i=W_{2m+i}-W_{2m}$ and $b_i=X_{2m+i}\bmod 2$. Define
+\begin{align*}
+ S&=\{n:\min_{j\le2m}s_j\ge0,\ 5W_{2m}<7m\},\quad N=|S|,\\
+ G&=\{n\in S:\min_{j\le4m}s_j\ge-0.74m\},\quad \theta=2/\alpha-0.7,\\
+ \calB&=\{n\in S:a_{2m}\ge k\},\quad k=\ceil{2m\theta},\quad B_m=|\calB|,\quad H=G\cap\calB.
+\end{align*}
+We use $N\ge2^{\nu m-o(m)}$, $\nu=0.79193428$, and $|\calB\setminus H|/N\le 2^{-0.00877m+o(m)}$. Rates use binary logarithms. These are deductions from the project manuscripts. No decay theorem for $B_m/N$ or exclusion of positive cycles is claimed.
+
+\source{Reviewed against \paper{continuation-status}{the consolidated report at 09f84f1} and \paper{continuation}{Signed continuation, Thm.~4 and Lemma~6}.}
+
+\start{flat}{How much of a class can be realized?}
+Use the cut labels of \paper{conditional-h}{The conditional law in $H$}. A label $\sigma$ fixes weights and residues modulo $M=6^{\floor{(\log_2m)^2}}$ at scheduled cuts including $0,2m,4m$. The gaps are $O((\log m)^3)$ and there are $2^{o(m)}$ labels. Let $D_\sigma$ count genuine starts in this class in $G$ or $H$. Let $\Omega_\sigma$ be all locally allowed continuations, before checking equality with a genuine middle quotient. The local restrictions include the height floor and the weights and residues at the cuts. Each genuine row retains its own exact $Z$. The ambient words fix only its residue, without a common exact terminal value.
+
+\boxtext{\textbf{Proposition 1.} Uniformly over these labels,
+\[
+ \frac{D_\sigma^2}{|\Omega_\sigma|}\le 2^{\gamma m+o(m)},\quad
+ \gamma=1+\beta-\frac{1-\beta}{\alpha}=0.7261582403\ldots,\quad
+ \beta=1.4\alpha-2 .
+\]
+Use zero for an empty class. The bound also applies to subsets of its genuine rows with the same ambient set.}
+
+\fig{1}
+\textbf{Proof.} Put $s=s_{2m}\in[0,\beta m)$. Take the last scheduled continuation cut $t$ with $s+\alpha a_t\le m$. The terminal floor guarantees a crossing, since $s+\alpha a_{2m}\ge1.26m$. The next cut is $o(m)$ steps away, so $a_t\ge(m-s)/\alpha-o(m)$.
+
+\textbf{Capacity of one prefix.} The first $t$ continuation bits fix $Y$ modulo $2^t$. The identity
+\[
+ X_j=2^{s_j}(n+E_j),\qquad E_j=\tfrac13\sum_{r<j,\ X_r\ {\rm odd}}2^{-s_r}
+\]
+gives $Y\le3\cdot2^{m+s}$ and $E_{2m}\le2m/3$. For fixed $Y$ and weight there are $O(m)$ possible starts. One prefix therefore has at most $2^{(m+s-t)_++o(m)}$ starts.
+
+\textbf{Capacity of one suffix.} The suffix fixes $X_{2m+t}$ modulo $2^{2m-t}$. Since $s_{2m+t}\le m-t$, the identity and floor put $X_{2m+t}\le3\cdot2^{2m-t}$ for large $m$. There are at most three positive values in that class. Each confines $n$ to an interval of length $O(m)2^D$, where
+\[
+ D=\min(0.74m,t-a_t).
+\]
+Indeed, from time $2m$ only even bits decrease $s_j$. Their total up to the cut is $t-a_t$. Consequently each suffix has at most $2^{D+o(m)}$ starts. The next page sharpens this in one case.
+
+\source{Claude, Path B, lines 80--83\quad /\quad \paper{conditional-h}{Conditional law, Thms.~1--2}\quad /\quad \hyperlink{bridge}{Continue the proof}}
+
+\start{bridge}{When flatness would be enough}
+\textbf{Completion of Proposition 1.} If $t\le m+s$, the product of the two capacities has log at most
+\[
+ (m+s-t)+(t-a_t)+o(m)\le m+s-(m-s)/\alpha+o(m)\le\gamma m+o(m).
+\]
+If $t>m+s$, the prefix capacity is subexponential. Each suffix interval fits within length $2^\ell$, $\ell=\ceil{0.74m+2\log_2m+4}$. The first $\ell$ input parities distinguish all starts in that interval. Survival requires at least $\ell/\alpha$ ones. By the binomial tail count the suffix capacity is at most $2^{0.74dm+o(m)}$, with $d=h_2(1/\alpha)$ and $0.74d<0.703<\gamma$.
+
+If $P,Q$ are the two capacities, at least $D_\sigma/P$ prefixes and $D_\sigma/Q$ suffixes occur. Every such prefix combines with every such suffix in $\Omega_\sigma$ because the common cut fixes the residue and weight. The resulting word need not have a genuine past. Thus $|\Omega_\sigma|\ge D_\sigma^2/(PQ)$. \done
+
+\hd{The precise implication for high starts}
+At a nonempty label let $A_w=g(a_w)$ be its genuine number of pasts and put $\rho_\sigma=\max_w A_w/\operatorname{avg}_{\Omega_\sigma} A_w$. Since $\sum_w A_w=D_\sigma$, we have $\rho_\sigma\ge|\Omega_\sigma|/D_\sigma$. Each word fixes $Y\bmod 2^{2m}$, hence $Y$ for large $m$. Occupied words then have weight one since $M>2m/3$ and the initial residue is fixed. Averaging only over occupied words would give no information.
+
+\boxtext{\textbf{Corollary 2.} The total number of starts in classes with $\rho_\sigma\le2^{\kappa m}$ is at most $2^{(\gamma+\kappa)m+o(m)}$. If the other classes in $H$ contain at most $N2^{-\xi m+o(m)}$ starts, then
+\[
+ \frac{B_m}{N}\le 2^{-0.00877m+o(m)}+2^{-(\nu-\gamma-\kappa)m+o(m)}+2^{-\xi m+o(m)}.
+\]
+This suffices for $\kappa<0.06577603$ and $\xi>0$. The estimate on the other classes is open.}
+
+\hd{Why the population matters}
+A $2^{-\kappa m}$ exceptional fraction by \emph{number of classes} permits no exceptions eventually. The \paper{address-packing}{ordinary-weight construction, proof of Thm.~2}, supplies $2^{\nu m-o(m)}$ genuine starts in $G$ with $s=o(m)$, minimum height at least $-(2-\alpha)m-o(m)$ and continuation weight $m+o(m)$. One label retains this rate. Its entire class has the same bounds up to $o(m)$, since cut weights agree and the mesh is $o(m)$. Applying the proof to that class replaces $\gamma$ by $\max(1-1/\alpha,(2-\alpha)d)=0.39426717\ldots$. Hence $\rho_\sigma\ge2^{0.39766711m-o(m)}$ there. These starts lie outside $H$.
+
+For comparison, if all of $G$ satisfied the flatness bound, then at $b=\ceil{m/20}$ the restricted pair moment $\widehat M_{\varnothing}(G)\le4^b(|G|/N)^2$ would have rate at most $0.1-2(\nu-\gamma-\kappa)$. This beats $0.0020783825$ for $\kappa<0.01681523$, where the ordinary family already rules out the premise. The implication for $H$ bypasses this moment.
+
+\source{\paper{address-packing}{Ordinary construction, pp.~13--14}\quad /\quad \paper{continuation}{Progression estimates, Cor.~3}\quad /\quad \hyperlink{timing}{Path A}}
+
+\start{timing}{A mark today cannot select yesterday's vote}
+For a fair bit $b$, the mark $I=b$ is known immediately after reading the bit. Yet $\E[I(b-1/2)]=1/4$. The event of reaching a specified mark count at a final time has the same timing problem. Even when every mark is adapted, the final decision is unavailable for earlier votes.
+
+\fig{2}
+\hd{An online version of the graph rule}
+Use the graph and deterministic grouping in \paper{recurring-deficits}{Recurring multiplicity deficits, pp.~15--22}, with a single change to its input population. Start with \emph{every} $n\in S$. No later height, final value, or high-event decision selects the voters. Resolve any ties by a fixed order. At query $i$, $0\le i<2m$, use the original 2,000 windows. The state records $(W_{2m},a_i,c_i)$ and the ordered bits, bins and marks since the window began, excluding $i$. Here $c_i$ counts all earlier marks, including automatic ones.
+
+Active states have $a_i\ge0.55i$. Inactive states give no marks. Active states of size $z<N2^{-0.0055m}$ mark every member automatically. In other active states with odd fraction above $0.55$, use precisely the original group tests and graph deletion thresholds. Give the remaining vertices graph marks. All other votes go unmarked. Write $I_i=c_{i+1}-c_i$. This computation uses the joint record of the voting population through the current bit. No claim of randomness given that record is needed.
+
+\hd{Why the local bound still applies}
+\textbf{Lemma 3.} In each active state, $\E_{\rm state}(b_i-9I_i)\le0.55$ for sufficiently large $m$. This is an average over the actual state, with one vote per integer.
+
+\textbf{Proof.} The original height floor enters the local count through the rotation size. Write $b=2m+i=b_0+h$ with $b_0$ the window entrance, $h\le m/1000$ and $t_0=\floor{3m/4}$. Here $s_b\ge(0.55\alpha-1)i$. Thus
+\[
+ \log_2\Omega=\alpha W_{b_0}-(b+1-t_0)
+ \ge s_b-\alpha h+t_0-1\ge0.491m-O(1).
+\]
+This more than suffices for the discrepancy bound, opportunity count and grouping in the original Proposition 5 and Theorem 6. The arc and sign identities use only the observed bits, bins and lifts. The denominator exponent is still at least $1.25m-O(1)$.
+
+The original bound on the number of earlier words, $2^{dt_0+o(m)}$, holds on all of $S$ by survival. Thus the small-cell, short-gap and low-support errors are still $O(2^{-0.0064m+o(m)})=o(z/N)$ in a large active state. The proof of Lemma 8 then retains a marked fraction at least $0.16(2\mu-1)^2$ for odd fraction $\mu>0.55$. Multiplying by nine covers $\mu-0.55$. \done
+
+\source{\paper{recurring-deficits}{Graph, groups and proof of Lemma 8}\quad /\quad \hyperlink{signed}{What the new marks allow}}
+
+\start{signed}{The signed test can use earlier marks alone}
+Put $p=0.55$, $T=2m$ in the formulas on this page, $r=\ceil{0.0015m}$ and
+\[
+ \pi_{i,a}=\pr\{\operatorname{Bin}(T-i-1,p)=k-a-1\},\qquad
+ J_i(n)=\ind_{\{c_i(n)\ge r\}} .
+\]
+A binomial mass outside its support is zero. The inclusion decision $J_i$ is known before reading $b_i$. Keep only $|k-a_i-1-p(T-i-1)|\le0.01m$, indicated below by a star.
+
+\boxtext{\textbf{Proposition 4.} With Lemma 3 and the original arithmetic estimates, define
+\[
+ C_m^{\rm past}=\frac1N\sum_{n\in S}\sum_{0\le i<T}^{*}
+     J_i(n)\,\pi_{i,a_i(n)}(b_i(n)-p).
+ \qquad
+ \left|\frac{B_m}{N}-C_m^{\rm past}\right|\le2^{-0.0000015m+o(m)} .
+\]
+The same estimate holds when $J_i$ counts only earlier graph marks.}
+
+\textbf{Proof.} For $\lambda>0$, let $F_i=N^{-1}\sum_S\exp(\lambda(a_i-pi-9c_i))$. Its summand is constant within each state. In active states Lemma 3 and Hoeffding's lemma with range length ten bound the mean multiplier by $e^{100\lambda^2/8}$. Inactive states contribute at most $e^\lambda$ in total at the next step. Consequently $F_i\le(1+i e^\lambda)e^{100\lambda^2 i/8}$.
+
+For $u=T-i-1$, bounding the mass of the single reference atom by its exponential moment gives
+\[
+ \pi_{i,a}\le\exp\{-\lambda(k-a-1-pu)+u\lambda^2/8\}.
+\]
+If $c_i<r$, then $9c_i<0.0135m$. With $\Delta=2(\theta-p)-0.0135=0.010219014\ldots$, the absolute contribution of all omitted pre-threshold terms, including outside the band, is at most
+\begin{align*}
+ \frac1N\sum_{n\in S}\sum_{i:c_i<r}\pi_{i,a_i}|b_i-p|
+ &\le \sum_{i<T}\exp\{-\lambda\Delta m+\lambda(1-p)+u\lambda^2/8\}F_i\\
+ &\le O_\lambda(m^2)\exp\{(-\lambda\Delta+25\lambda^2)m\}.
+\end{align*}
+Take $\lambda=\Delta/50$. The binary rate is $\Delta^2/(100\ln2)>0.0000015$.
+
+To see the telescoping step explicitly, let $h_i(a)=\pr\{\operatorname{Bin}(T-i,p)\ge k-a\}$. Splitting by the first reference bit gives, for either actual $b_i$,
+\[
+ h_{i+1}(a_i+b_i)-h_i(a_i)=\pi_{i,a_i}(b_i-p),\qquad h_T(a_T)=\ind_{\{a_T\ge k\}}.
+\]
+The reference tail $h_0(0)$ is at most $2^{-0.00081m}$. Outside the band the total absolute weight is at most $2^{-0.00014m+o(m)}$ by Hoeffding. Apply the pathwise telescoping identity of Proposition 11 to all of $S$. At most $\operatorname{poly}(m)32^{m/1000}$ states per time imply that starts ever automatically marked cost at most $2^{-0.0005m+o(m)}$ even after multiplying by $T$. This proves both forms. \done
+
+\textbf{High starts.} On rows that never reach $r$, every term is covered by the absolute bound. Applying the identity just to these paths, then adding the automatic-mark exception, shows that high starts with fewer than $r$ graph marks cost at most $2^{-0.0000015m+o(m)}$ of $S$.
+
+\source{\paper{recurring-deficits}{Theorem 9 and Proposition 11}\quad /\quad \paper{continuation-status}{Consolidated report, pp.~12--16}}
+
+\start{horizon}{What the growing horizon requires}
+Claude's observation about subexponential savings is valid for a sufficiently uniform estimate on populations. The future minimum is a minimum of the multiplicative gain $s_t$. On an escaping orbit the additive logarithmic correction is summable by the project's shell bound, so $s_t\to+\infty$. A future minimum of this sequence starts a surviving word of every length. Such starts occur in arbitrarily large shells.
+
+\hd{A sufficient form with explicit error terms}
+Let $U_j=H_{m,2j}$ count starts in the shell with $s_t\ge0$ for every $t\le 2jm$. If $U_1\le 2^{0.933472m}$ and
+\[
+ U_{j+1}\le q_m U_j+E_{m,j},\qquad q_m=2^{-\delta(m)m},\qquad E_{m,j}\ge0,
+\]
+then simple iteration gives
+\[
+ U_L\le 2^{(0.933472-(L-1)\delta(m))m}
+          +\sum_{j=1}^{L-1}q_m^{\,L-1-j}E_{m,j}.
+\]
+The \emph{whole} right side must fall below one to use integrality. For $\delta(m)=(\log_2m)^{-3}$ and $L=\ceil{2(\log_2m)^3}$ the first term vanishes in the limit. A uniform upper bound strictly below one on the limiting error sum would suffice. The last exceptional population has no discount at all. A positive absolute exponent for it cannot certify extinction.
+
+\boxtext[sky]{\textbf{A literal exact-past condition degenerates.} The first $m$ parity bits determine $n\bmod 2^m$, hence the entire start in this shell. On any single surviving $2jm$-step parity history with $j\ge1$, the conditional survival fraction is zero or one. Requiring a strict contraction on every such history already rules out every extension to which that bound applies.}
+
+\hd{Why this is a new problem}
+The rate must hold on pooled starts, with accumulated gain, class sizes and exceptional terms explicitly tracked. A later block can draw on height gained in earlier ones. The original definition of $S$ caps only the first gain. Moreover, if the desired per-block loss is $m/(\log m)^3$, generic $o(m)$ errors can be larger than that loss. Even the elementary bound on the number of cut labels can cost $O(m/\log m)$ bits. A proof must avoid or absorb this cost.
+
+\textbf{Scope.} Extinction at such a horizon would exclude divergent orbits. It would still leave the exclusion of other positive cycles. Neither the recurrence theorem nor Proposition 4 establishes this uniform recurrence for $U_j$.
+
+\source{Claude, \S1, lines 54--66\quad /\quad \paper{synthesis}{Synthesis, pp.~8--9}\quad /\quad \paper{four-block}{Four-block bound, Thm.~1}}
+
+\start{next}{Which estimate should come next?}
+\hd{First priority. Estimate the signed drift after the threshold}
+In the states of Lemma 3 let $z_s$ and $\mu_s$ be size and odd fraction. Both $J_i$ and $\pi_{i,a_i}$ are constant on a state. Proposition 4 reduces the question to an exponentially small upper bound on the positive part of
+\[
+        \frac1N\sum_{i,s}^{*}J_i(s)\,\pi_{i,a(s)}\,z_s\,(\mu_s-0.55).
+\]
+Use the all-mark version for this state formula. This is a predictable selection of votes. It does not make $\mu_s=0.55$, and the compressed states forget information at each window boundary. Applying a centered martingale inequality to these votes without a separate drift bound would be invalid.
+
+The original graph used a future height gate. Its terminal separation for companions need not hold after removing that gate. The new sum still uses genuine positive starts with every multiplicity intact. Its approximation to the high fraction and the earlier page-16 approximation imply that the two signed totals agree up to exponentially small error. The two recurrence sets have exponentially small symmetric difference \emph{on high starts} by the two exceptional bounds. This does not settle their difference on all of $S$.
+
+\hd{Path C. Count the entire high family}
+The forced address estimate already assumes a class in $H$. It is a lower bound conditional on large size. An ordinary-weight construction gives another lower bound. Comparing the two does not supply an upper bound. A useful next estimate would limit the \emph{total number of high starts} supporting those families. The fair value $2h_2(1/\alpha)-1\simeq0.899911$ is a benchmark for $N$. Its status as the true exponent is unproved.
+
+\hd{Path D. Specify what varies inside the class}
+At $m=60$ the measured class fixes $W_{120}=76$, so a weight depending only on $s_{120}$ multiplies every term by the same factor. A meaningful experiment needs a varying quantity, for example the actual entrance state $Y$ normalized by $2^m$, and an explicit inequality tying that weighting to the original votes. The product formula controls branch multipliers. It gives no automatic balance of signed event counts.
+
+\textbf{Reproduction.} At $m=14$, the example with modulus six gives two starts, $17{,}887$ and $26{,}863$, among $1{,}163\cdot174=202{,}362$ local words, hence $\rho=101{,}181$. The accompanying code also checks the timing identity for all ten-bit words and eleven target counts with a toy mark rule.
+
+\boxtext[sky]{\textbf{Finite checks.} The signed net from the first archived batch is $0.1994724\%$. The $9.01\%$ share of fours refers to all pooled odd blocks. The last-block share is $30{,}678/32{,}767$. Two total marks are required from $m=667$ onward. The count alone forces two in one of 2,000 windows only from $m=1{,}333{,}334$. No effective onset for the asymptotic estimates follows.}
+
+\source{\paper{address-packing}{Address bounds, Thms.~1--2}\quad /\quad \paper{recurring-deficits}{Signed accounting, pp.~5--10}\quad /\quad \hyperlink{overview}{Return to overview}}
+\end{document}

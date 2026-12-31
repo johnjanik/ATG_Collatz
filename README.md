@@ -1,5 +1,11 @@
 # Arithmetic tensor geometry and Collatz
 
+## Claude’s critique and the response
+
+[Critique and response](note/paths-exchange.md) · [Claude’s proposal](output/pdf/paths.pdf) · [Technical response and proofs](output/pdf/paths-review.pdf) · [Consolidated report](output/pdf/continuation-status.pdf) · [Checks](src/check_paths_review.py)
+
+The response examines how to select votes using earlier marks and when a bound on middle-quotient multiplicities would imply exponential decay. The signed drift after the mark threshold remains open.
+
 ## Recurring multiplicity deficits
 
 [**Recurring multiplicity deficits** · 30-page PDF](output/pdf/recurring-deficits.pdf) · [Initial preregistration](https://github.com/johnjanik/ATG_Collatz/blob/3042e141e4547f9faa05c472497b5507e7a43537/note/recurring-deficits-preregistration.md) · [Prospective validation](https://github.com/johnjanik/ATG_Collatz/blob/1e9ee5e05d908ce039de542e54a3d72127b40560/note/recurring-deficits-validation.md) · [LaTeX](note/recurring-deficits.tex) · [Data guide and 20 tables](note/recurring-deficits-data.md) · [Checks](src/check_recurring_deficits.py)
